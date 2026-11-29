@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "title": "Constructive Loop-Space Framework, Reflection-Positivity Audit, Z_3 Center-Vortex Area Law, and Flux-Tube Mass-Gap Model for 4D SU(3) Yang-Mills Theory on R^4",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-11-29",
+    "version": "4.1.0",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "creators": [
+      {
+        "name": "Pavliuk, Hryhorii",
+        "affiliation": "Independent Researcher",
+        "orcid": "0009-0000-0899-3463"
+      }
+    ],
+    "description": "<p><strong>Version 4.1.0 &mdash; Full Step-by-Step Derivations, Consistent E<sub>2</sub> Synchronization &amp; Two-Loop RG Audit:</strong> Complete mathematical and numerical formulation of the gravity-decoupled (G &rarr; 0) pure-SU(3)<sub>c</sub> gauge sector of Unified Phase Dynamics on flat R<sup>4</sup>, synchronized directly with Master-Functional &Psi;[&Sigma;] v4.0.0 (10.5281/zenodo.24406587, canonical E<sub>2</sub> scale M<sub>UV</sub> = 7.963&times;10<sup>19</sup> GeV). Verifies strict positivity of all 16 low-lying SU(3) character heat-kernel weights (guaranteeing exact lattice OS2 reflection positivity for all a &gt; 0), proves finite-cutoff OS2 violation of the non-local quartic continuum regulator E<sub>2</sub> via direct Hankel-matrix eigenvalues (&lambda;<sub>min</sub> = &minus;3.259&times;10<sup>&minus;2</sup>, IR recovery &minus;6.04&times;10<sup>&minus;10</sup>, strict OS2 as s<sub>min</sub> &rarr; 0), states explicitly that proving a unique 4D continuum limit with &sigma; &gt; 0 and continuous SO(4) restoration remains [OPEN], derives the Z<sub>3</sub> center-vortex area law &sigma; = (3/2)&rho;<sub>v</sub> (&rho;<sub>v</sub> = 3.31 fm<sup>&minus;2</sup> at lattice input &radic;&sigma; = 440 MeV) and exact adjoint screening (&sigma;<sub>8</sub> &equiv; 0), derives the circular flux-tube variational model for the 0<sup>++</sup> scalar glueball (&Delta; = 2&radic;&pi;&radic;&sigma; = 1.5598 GeV, &minus;1.59&sigma; to &minus;1.80&sigma; vs. quenched lattice QCD 1.71&ndash;1.73 GeV), audits the attractive L&uuml;scher zero-point sign (1.0766 GeV) and open/closed Regge slopes (0.8221 / 0.2055 GeV<sup>&minus;2</sup>), and solves exact 1-loop and 2-loop dimensional transmutation from both M<sub>Pl</sub> and M<sub>UV</sub> to quenched &Lambda;<sub>MSbar</sub> = 0.250 GeV.</p>",
+    "keywords": [
+      "Unified Phase Dynamics",
+      "4D SU(3) Yang-Mills Theory",
+      "Osterwalder-Schrader Reflection Positivity",
+      "Heat-Kernel Lattice Action",
+      "Z3 Center Vortices",
+      "Scalar Glueball Mass Gap",
+      "Flux-Tube Model",
+      "Dimensional Transmutation",
+      "Lattice QCD"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.24226129",
+        "relation": "isSupplementTo",
+        "resource_type": "publication-book",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.24406587",
+        "relation": "references",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.24500936",
+        "relation": "references",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours",
+        "relation": "isSupplementedBy",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ],
+    "notes": "Permanent Paper Concept DOI: 10.5281/zenodo.24315867. Foundational Paper 1 Concept DOI: 10.5281/zenodo.24406587. Core Monograph Concept DOI: 10.5281/zenodo.24226129."
+  }
+}
