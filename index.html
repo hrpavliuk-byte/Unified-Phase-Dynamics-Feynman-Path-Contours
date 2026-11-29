@@ -10,11 +10,13 @@
     <meta name="msvalidate.01" content="A7540ECF9CD692F6507B806E8705A3DA" />
     <meta name="keywords" content="Unified Phase Dynamics, Feynman Path Contours, Quantum Gravity, Vacuum-Depletion Floor, Yang-Mills Mass Gap, Voronoi-Delaunay, IBM Quantum, DESI DR2, Buchert-Wiltshire, Superfluid BEC, Closure III-SE">
     <link rel="canonical" href="https://hrpavliuk-byte.github.io/Unified-Phase-Dynamics-Feynman-Path-Contours/">
+
     <meta property="og:type" content="website">
     <meta property="og:title" content="Unified Phase Dynamics of Feynman Path Contours — Official Research Portal (v5.2.0-B4)">
     <meta property="og:description" content="Core Top-15 reproducible scientific publications, Core Monograph (v5.2.0-B4), live 156-qubit IBM Quantum hardware benchmarks, and DESI DR2 zero-Lambda cosmology by Hryhorii Pavliuk.">
     <meta property="og:url" content="https://hrpavliuk-byte.github.io/Unified-Phase-Dynamics-Feynman-Path-Contours/">
     <meta name="twitter:card" content="summary">
+
     <meta name="citation_title" content="Unified Phase Dynamics of Feynman Path Contours: Deductive Derivation of Fundamental Physical Laws, Resolution of the Dark Matter Problem, and Complete 29-Paper Synthesis (v5.2.0-B4)">
     <meta name="citation_author" content="Pavliuk, Hryhorii">
     <meta name="citation_publication_date" content="2026">
@@ -22,33 +24,65 @@
     <meta name="citation_abstract_html_url" content="https://hrpavliuk-byte.github.io/Unified-Phase-Dynamics-Feynman-Path-Contours/">
     <meta name="citation_language" content="en">
     <meta name="DC.identifier" content="10.5281/zenodo.24226129">
+
     <style>
-      :root { --bg:#f6f8fb; --card:#fff; --navy:#14345c; --teal:#1b7a46; --text:#1c2430; --muted:#5a6778; --border:#dce3ec; }
-      * { box-sizing:border-box; }
-      body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
-      header { background:linear-gradient(135deg,#0f2744 0%,#1d4e89 100%); color:#fff; padding:44px 20px 38px; text-align:center; }
-      header h1 { margin:0 0 10px; font-size:2rem; }
-      header p { margin:6px auto; max-width:820px; color:#dbe7f5; font-size:1.02rem; }
-      .badges { margin-top:18px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
-      .badge { display:inline-block; padding:6px 12px; border-radius:6px; font-size:0.86rem; font-weight:600; text-decoration:none; color:#fff; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.28); }
-      main { max-width:1120px; margin:28px auto 60px; padding:0 18px; }
-      .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-bottom:26px; }
-      .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; }
-      .kpi h3 { margin:0 0 6px; font-size:0.9rem; color:var(--navy); text-transform:uppercase; }
-      .kpi p { margin:0; font-size:0.92rem; color:var(--muted); }
-      section { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:22px 24px; margin-bottom:22px; }
-      h2 { margin:0 0 14px; font-size:1.3rem; color:var(--navy); border-bottom:2px solid #edf2f7; padding-bottom:8px; }
-      table { width:100%; border-collapse:collapse; }
-      th,td { text-align:left; padding:12px 10px; border-bottom:1px solid #edf2f7; vertical-align:middle; }
-      th { font-size:0.82rem; text-transform:uppercase; color:var(--muted); }
-      td.num { font-weight:700; color:var(--navy); width:42px; text-align:center; }
-      .ptitle { font-weight:600; font-size:0.96rem; }
-      .pmeta { font-size:0.82rem; color:var(--muted); margin-top:3px; }
-      td.actions { white-space:nowrap; text-align:right; }
-      .btn { display:inline-block; padding:5px 10px; border-radius:5px; font-size:0.8rem; font-weight:600; text-decoration:none; margin-left:4px; }
-      .btn-doi { background:var(--teal); color:#fff; }
-      .btn-code { background:#edf2f7; color:var(--navy); }
-      footer { text-align:center; color:var(--muted); font-size:0.86rem; padding:16px; }
+      :root {
+        --bg: #f6f8fb;
+        --card: #ffffff;
+        --navy: #14345c;
+        --accent: #1f6feb;
+        --teal: #1b7a46;
+        --text: #1c2430;
+        --muted: #5a6778;
+        --border: #dce3ec;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        background: var(--bg); color: var(--text); line-height: 1.55;
+      }
+      header {
+        background: linear-gradient(135deg, #0f2744 0%, #1d4e89 100%);
+        color: #fff; padding: 44px 20px 38px; text-align: center;
+      }
+      header h1 { margin: 0 0 10px; font-size: 2rem; letter-spacing: -0.02em; }
+      header p { margin: 6px auto; max-width: 820px; color: #dbe7f5; font-size: 1.02rem; }
+      .badges { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+      .badge {
+        display: inline-block; padding: 6px 12px; border-radius: 6px; font-size: 0.86rem; font-weight: 600;
+        text-decoration: none; color: #fff; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+      }
+      .badge:hover { background: rgba(255,255,255,0.26); }
+      main { max-width: 1120px; margin: 28px auto 60px; padding: 0 18px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 26px; }
+      .kpi {
+        background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px;
+        box-shadow: 0 2px 6px rgba(20,52,92,0.04);
+      }
+      .kpi h3 { margin: 0 0 6px; font-size: 0.92rem; color: var(--navy); text-transform: uppercase; letter-spacing: 0.03em; }
+      .kpi p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+      section {
+        background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+        padding: 22px 24px; margin-bottom: 22px; box-shadow: 0 2px 6px rgba(20,52,92,0.04);
+      }
+      h2 { margin: 0 0 14px; font-size: 1.32rem; color: var(--navy); border-bottom: 2px solid #edf2f7; padding-bottom: 8px; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid #edf2f7; vertical-align: middle; }
+      th { font-size: 0.82rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
+      td.num { font-weight: 700; color: var(--navy); width: 42px; text-align: center; }
+      .ptitle { font-weight: 600; color: var(--text); font-size: 0.96rem; }
+      .pmeta { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+      td.actions { white-space: nowrap; text-align: right; }
+      .btn {
+        display: inline-block; padding: 5px 10px; border-radius: 5px; font-size: 0.8rem; font-weight: 600;
+        text-decoration: none; margin-left: 4px;
+      }
+      .btn-primary { background: var(--navy); color: #fff; }
+      .btn-doi { background: var(--teal); color: #fff; }
+      .btn-code { background: #edf2f7; color: var(--navy); }
+      .btn:hover { opacity: 0.88; }
+      footer { text-align: center; color: var(--muted); font-size: 0.86rem; padding: 16px; }
+      @media (max-width: 760px) { td.actions { white-space: normal; text-align: left; } .btn { margin: 3px 4px 0 0; } }
     </style>
 </head>
 <body>
@@ -59,20 +93,36 @@
       <a class="badge" href="https://doi.org/10.5281/zenodo.24226129" target="_blank" rel="noopener">Core Monograph DOI: 10.5281/zenodo.24226129</a>
       <a class="badge" href="https://orcid.org/0009-0000-0899-3463" target="_blank" rel="noopener">ORCID: 0009-0000-0899-3463</a>
       <a class="badge" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours" target="_blank" rel="noopener">GitHub Repository</a>
-      <a class="badge" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/releases/tag/v5.2.0-B4" target="_blank" rel="noopener">Download Release v5.2.0-B4</a>
+      <a class="badge" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/releases/tag/v5.2.0-B4" target="_blank" rel="noopener">Release v5.2.0-B4</a>
     </div>
   </header>
+
   <main>
     <div class="grid">
-      <div class="kpi"><h3>UV-Regulator Hierarchy</h3><p>Physical vacuum-depletion floor <code>r0 = 2 l_P</code> (OS2 positive, fixes <code>G</code> &amp; <code>hbar</code>) shielding perturbative fakeon <code>G_LW^(2)</code> poles by exact factor <code>8*sqrt(3) = 13.86</code>.</p></div>
-      <div class="kpi"><h3>Zero-Lambda DESI DR2 Win</h3><p>Zero-shape-parameter Buchert-Wiltshire void relaxation (<code>Omega_Lambda = 0</code>, <code>f_v0 = 0.785</code>) beats flat LCDM on 13-bin DESI DR2 by <code>Delta chi^2 = -15.92</code>.</p></div>
-      <div class="kpi"><h3>Non-Singular BH &amp; 4D SU(3)</h3><p>Closure III-SE (<code>kappa_- = 0</code>, WEC+NEC+DEC) shuts off Cauchy mass inflation; 4D Voronoi <code>71x</code> isotropy, smooth crossover &amp; live 156-qubit IBM Heron r2 (<code>43-59 sigma</code>).</p></div>
-      <div class="kpi"><h3>100% Reproducible</h3><p>Every number, figure, and LaTeX macro is generated deterministically under <code>python -I</code> with SHA-256 manifests and <code>27/27</code> live cross-paper assertions in <code>P00</code>.</p></div>
+      <div class="kpi">
+        <h3>UV-Regulator Hierarchy</h3>
+        <p>Physical vacuum-depletion floor <code>r0 = 2 l_P</code> (OS2 positive, fixes <code>G</code> &amp; <code>hbar</code>) shielding perturbative fakeon <code>G_LW^(2)</code> poles by exact factor <code>8*sqrt(3) = 13.86</code>.</p>
+      </div>
+      <div class="kpi">
+        <h3>Zero-Lambda DESI DR2 Win</h3>
+        <p>Zero-shape-parameter Buchert-Wiltshire void relaxation (<code>Omega_Lambda = 0</code>, <code>f_v0 = 0.785</code>) beats flat LCDM on 13-bin DESI DR2 by <code>Delta chi^2 = -15.92</code>.</p>
+      </div>
+      <div class="kpi">
+        <h3>Non-Singular BH &amp; 4D SU(3)</h3>
+        <p>Closure III-SE (<code>kappa_- = 0</code>, WEC+NEC+DEC) shuts off Cauchy mass inflation; 4D Voronoi <code>71x</code> isotropy, smooth crossover &amp; live 156-qubit IBM Heron r2 (<code>43-59 sigma</code>).</p>
+      </div>
+      <div class="kpi">
+        <h3>100% Reproducible</h3>
+        <p>Every number, figure, and LaTeX macro is generated deterministically under <code>python -I</code> with SHA-256 manifests and <code>27/27</code> live cross-paper assertions in <code>P00</code>.</p>
+      </div>
     </div>
+
     <section>
-      <h2>Core Top-15 Flagship Publication Programme (Live on Zenodo)</h2>
+      <h2>Core Top-15 Flagship Publication Programme</h2>
       <table>
-        <thead><tr><th>#</th><th>Publication &amp; Verified Metrics</th><th style="text-align:right">Access</th></tr></thead>
+        <thead>
+          <tr><th>#</th><th>Publication &amp; Verified Metrics</th><th style="text-align:right">Access</th></tr>
+        </thead>
         <tbody>
         <tr>
           <td class="num">01</td>
@@ -81,8 +131,9 @@
             <div class="pmeta"><code>p00_core_monograph</code> &middot; v5.2.0-B4 &middot; 12 pp. &middot; 124 verified macros</div>
           </td>
           <td class="actions">
-            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24226129" target="_blank" rel="noopener">Zenodo PDF &amp; DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/releases/tag/v5.2.0-B4" target="_blank" rel="noopener">Release ZIP</a>
+            <a class="btn btn-primary" href="papers/01_p00_core_monograph/P00_Core_Monograph_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
+            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24226129" target="_blank" rel="noopener">Zenodo DOI</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/01_p00_core_monograph" target="_blank" rel="noopener">Code &amp; Data</a>
           </td>
         </tr>
         <tr>
@@ -92,8 +143,9 @@
             <div class="pmeta"><code>p03_emergent_gravitation</code> &middot; v4.2.0-B4 &middot; 8 pp. &middot; 44 verified macros</div>
           </td>
           <td class="actions">
-            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24348874" target="_blank" rel="noopener">Zenodo PDF &amp; DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/releases/tag/v5.2.0-B4" target="_blank" rel="noopener">Release ZIP</a>
+            <a class="btn btn-primary" href="papers/02_p03_emergent_gravitation/P03_Emergent_Gravitation_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
+            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24348874" target="_blank" rel="noopener">Zenodo DOI</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/02_p03_emergent_gravitation" target="_blank" rel="noopener">Code &amp; Data</a>
           </td>
         </tr>
         <tr>
@@ -103,8 +155,9 @@
             <div class="pmeta"><code>p07_quantum_galileo_wep</code> &middot; v4.2.0-B4 &middot; 6 pp. &middot; 42 verified macros</div>
           </td>
           <td class="actions">
-            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24408030" target="_blank" rel="noopener">Zenodo PDF &amp; DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/releases/tag/v5.2.0-B4" target="_blank" rel="noopener">Release ZIP</a>
+            <a class="btn btn-primary" href="papers/03_p07_quantum_galileo_wep/P07_Quantum_Galileo_WEP_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
+            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24408030" target="_blank" rel="noopener">Zenodo DOI</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/03_p07_quantum_galileo_wep" target="_blank" rel="noopener">Code &amp; Data</a>
           </td>
         </tr>
         <tr>
@@ -114,8 +167,9 @@
             <div class="pmeta"><code>p04_regular_black_holes</code> &middot; v4.2.0-B4 &middot; 7 pp. &middot; 52 verified macros</div>
           </td>
           <td class="actions">
-            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24312841" target="_blank" rel="noopener">Zenodo PDF &amp; DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/releases/tag/v5.2.0-B4" target="_blank" rel="noopener">Release ZIP</a>
+            <a class="btn btn-primary" href="papers/04_p04_regular_black_holes/P04_Regular_Black_Holes_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
+            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24312841" target="_blank" rel="noopener">Zenodo DOI</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/04_p04_regular_black_holes" target="_blank" rel="noopener">Code &amp; Data</a>
           </td>
         </tr>
         <tr>
@@ -125,8 +179,9 @@
             <div class="pmeta"><code>p02_yang_mills_r4</code> &middot; v4.2.0-B4 &middot; 11 pp. &middot; 44 verified macros</div>
           </td>
           <td class="actions">
-            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24315867" target="_blank" rel="noopener">Zenodo PDF &amp; DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/releases/tag/v5.2.0-B4" target="_blank" rel="noopener">Release ZIP</a>
+            <a class="btn btn-primary" href="papers/05_p02_yang_mills_r4/P02_Yang_Mills_R4_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
+            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24315867" target="_blank" rel="noopener">Zenodo DOI</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/05_p02_yang_mills_r4" target="_blank" rel="noopener">Code &amp; Data</a>
           </td>
         </tr>
         <tr>
@@ -136,8 +191,9 @@
             <div class="pmeta"><code>p20_voronoi_4d_gauge</code> &middot; v4.2.0-B4 &middot; 7 pp. &middot; 44 verified macros</div>
           </td>
           <td class="actions">
-            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24500936" target="_blank" rel="noopener">Zenodo PDF &amp; DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/releases/tag/v5.2.0-B4" target="_blank" rel="noopener">Release ZIP</a>
+            <a class="btn btn-primary" href="papers/06_p20_voronoi_4d_gauge/P20_Voronoi_4D_Gauge_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
+            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24500936" target="_blank" rel="noopener">Zenodo DOI</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/06_p20_voronoi_4d_gauge" target="_blank" rel="noopener">Code &amp; Data</a>
           </td>
         </tr>
         <tr>
@@ -147,8 +203,9 @@
             <div class="pmeta"><code>p29_ibm_quantum_hardware</code> &middot; v4.0.0-B4 &middot; 9 pp. &middot; 35 verified macros</div>
           </td>
           <td class="actions">
-            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24561412" target="_blank" rel="noopener">Zenodo PDF &amp; DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/releases/tag/v5.2.0-B4" target="_blank" rel="noopener">Release ZIP</a>
+            <a class="btn btn-primary" href="papers/07_p29_ibm_quantum_hardware/P29_IBM_Quantum_Hardware_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
+            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24561412" target="_blank" rel="noopener">Zenodo DOI</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/07_p29_ibm_quantum_hardware" target="_blank" rel="noopener">Code &amp; Data</a>
           </td>
         </tr>
         <tr>
@@ -158,8 +215,9 @@
             <div class="pmeta"><code>p15_cosmological_constant</code> &middot; v4.2.0-B4 &middot; 8 pp. &middot; 56 verified macros</div>
           </td>
           <td class="actions">
-            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24338193" target="_blank" rel="noopener">Zenodo PDF &amp; DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/releases/tag/v5.2.0-B4" target="_blank" rel="noopener">Release ZIP</a>
+            <a class="btn btn-primary" href="papers/08_p15_cosmological_constant/P15_Cosmological_Constant_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
+            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24338193" target="_blank" rel="noopener">Zenodo DOI</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/08_p15_cosmological_constant" target="_blank" rel="noopener">Code &amp; Data</a>
           </td>
         </tr>
         <tr>
@@ -169,8 +227,9 @@
             <div class="pmeta"><code>p08_sparc_galaxies_rar</code> &middot; v4.2.0-B4 &middot; 12 pp. &middot; 47 verified macros</div>
           </td>
           <td class="actions">
-            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24293023" target="_blank" rel="noopener">Zenodo PDF &amp; DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/releases/tag/v5.2.0-B4" target="_blank" rel="noopener">Release ZIP</a>
+            <a class="btn btn-primary" href="papers/09_p08_sparc_galaxies_rar/P08_Sparc_Galaxies_RAR_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
+            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24293023" target="_blank" rel="noopener">Zenodo DOI</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/09_p08_sparc_galaxies_rar" target="_blank" rel="noopener">Code &amp; Data</a>
           </td>
         </tr>
         <tr>
@@ -180,8 +239,9 @@
             <div class="pmeta"><code>p09_gaia_wide_binaries</code> &middot; v4.0.0-B4 &middot; 7 pp. &middot; 32 verified macros</div>
           </td>
           <td class="actions">
-            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24496118" target="_blank" rel="noopener">Zenodo PDF &amp; DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/releases/tag/v5.2.0-B4" target="_blank" rel="noopener">Release ZIP</a>
+            <a class="btn btn-primary" href="papers/10_p09_gaia_wide_binaries/P09_Gaia_Wide_Binaries_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
+            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24496118" target="_blank" rel="noopener">Zenodo DOI</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/10_p09_gaia_wide_binaries" target="_blank" rel="noopener">Code &amp; Data</a>
           </td>
         </tr>
         <tr>
@@ -191,8 +251,9 @@
             <div class="pmeta"><code>p10_relativistic_lensing</code> &middot; v4.2.0-B4 &middot; 7 pp. &middot; 45 verified macros</div>
           </td>
           <td class="actions">
-            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24293793" target="_blank" rel="noopener">Zenodo PDF &amp; DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/releases/tag/v5.2.0-B4" target="_blank" rel="noopener">Release ZIP</a>
+            <a class="btn btn-primary" href="papers/11_p10_relativistic_lensing/P10_Relativistic_Lensing_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
+            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24293793" target="_blank" rel="noopener">Zenodo DOI</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/11_p10_relativistic_lensing" target="_blank" rel="noopener">Code &amp; Data</a>
           </td>
         </tr>
         <tr>
@@ -202,8 +263,9 @@
             <div class="pmeta"><code>p11_cmb_perturbations</code> &middot; v4.2.0-B4 &middot; 8 pp. &middot; 51 verified macros</div>
           </td>
           <td class="actions">
-            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24301701" target="_blank" rel="noopener">Zenodo PDF &amp; DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/releases/tag/v5.2.0-B4" target="_blank" rel="noopener">Release ZIP</a>
+            <a class="btn btn-primary" href="papers/12_p11_cmb_perturbations/P11_CMB_Perturbations_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
+            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24301701" target="_blank" rel="noopener">Zenodo DOI</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/12_p11_cmb_perturbations" target="_blank" rel="noopener">Code &amp; Data</a>
           </td>
         </tr>
         <tr>
@@ -213,8 +275,9 @@
             <div class="pmeta"><code>p16_primordial_inflation</code> &middot; v4.1.0-B4 &middot; 10 pp. &middot; 54 verified macros</div>
           </td>
           <td class="actions">
-            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24338709" target="_blank" rel="noopener">Zenodo PDF &amp; DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/releases/tag/v5.2.0-B4" target="_blank" rel="noopener">Release ZIP</a>
+            <a class="btn btn-primary" href="papers/13_p16_primordial_inflation/P16_Primordial_Inflation_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
+            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24338709" target="_blank" rel="noopener">Zenodo DOI</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/13_p16_primordial_inflation" target="_blank" rel="noopener">Code &amp; Data</a>
           </td>
         </tr>
         <tr>
@@ -224,8 +287,9 @@
             <div class="pmeta"><code>p26_neutrino_mass_spectrum</code> &middot; v4.2.0-B4 &middot; 7 pp. &middot; 61 verified macros</div>
           </td>
           <td class="actions">
-            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24445777" target="_blank" rel="noopener">Zenodo PDF &amp; DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/releases/tag/v5.2.0-B4" target="_blank" rel="noopener">Release ZIP</a>
+            <a class="btn btn-primary" href="papers/14_p26_neutrino_mass_spectrum/P26_Neutrino_Mass_Spectrum_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
+            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24445777" target="_blank" rel="noopener">Zenodo DOI</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/14_p26_neutrino_mass_spectrum" target="_blank" rel="noopener">Code &amp; Data</a>
           </td>
         </tr>
         <tr>
@@ -235,22 +299,38 @@
             <div class="pmeta"><code>p28_bell_entanglement</code> &middot; v4.2.0-B4 &middot; 8 pp. &middot; 45 verified macros</div>
           </td>
           <td class="actions">
-            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24553270" target="_blank" rel="noopener">Zenodo PDF &amp; DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/releases/tag/v5.2.0-B4" target="_blank" rel="noopener">Release ZIP</a>
+            <a class="btn btn-primary" href="papers/15_p28_bell_entanglement/P28_Bell_Entanglement_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
+            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24553270" target="_blank" rel="noopener">Zenodo DOI</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/15_p28_bell_entanglement" target="_blank" rel="noopener">Code &amp; Data</a>
           </td>
         </tr>
         </tbody>
       </table>
     </section>
+
     <section>
       <h2>Erratum &amp; Tier-2 Reframing Record</h2>
-      <table><tbody><tr>
-        <td class="num">ER</td>
-        <td><div class="ptitle">Experimentum Crucis 1: Seven-Bound Channel III Synthesis, Legacy Erratum Audit, Superconducting Meissner 192Os/208Pb Interferometry, and Tier-1 vs. Tier-2 Unitary Experimental Hierarchy</div><div class="pmeta"><code>p06_experimentum_crucis_1</code> &middot; v4.2.0-B4 &middot; 7 pp. &middot; Supersedes legacy 1000x unit-conversion typo and point-mass r_loc formula; adds XENONnT 7th bound and Tier-1 vs. Tier-2 experimental hierarchy.</div></td>
-        <td class="actions"><a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24339964" target="_blank" rel="noopener">Zenodo PDF &amp; DOI</a><a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/releases/tag/v5.2.0-B4" target="_blank" rel="noopener">Release ZIP</a></td>
-      </tr></tbody></table>
+      <table>
+        <tbody>
+          <tr>
+            <td class="num">ER</td>
+            <td>
+              <div class="ptitle">Experimentum Crucis 1: Seven-Bound Channel III Synthesis, Legacy Erratum Audit, Superconducting Meissner 192Os/208Pb Interferometry, and Tier-1 vs. Tier-2 Unitary Experimental Hierarchy</div>
+              <div class="pmeta"><code>p06_experimentum_crucis_1</code> &middot; v4.2.0-B4 &middot; 7 pp. &middot; Supersedes legacy 1000x unit-conversion typo and point-mass r_loc formula; adds XENONnT 7th bound and Tier-1 vs. Tier-2 experimental hierarchy.</div>
+            </td>
+            <td class="actions">
+              <a class="btn btn-primary" href="erratum/p06_experimentum_crucis_1/P06_Experimentum_Crucis_1_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
+              <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24339964" target="_blank" rel="noopener">Zenodo DOI</a>
+              <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/erratum/p06_experimentum_crucis_1" target="_blank" rel="noopener">Code &amp; Data</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </section>
   </main>
-  <footer>&copy; 2026 Hryhorii Pavliuk (CC-BY-4.0) &middot; Permanent Concept DOIs Only &middot; <a href="REFERENCES_TOP15.bib">BibTeX</a> &middot; <a href="CITATION.cff">CITATION.cff</a></footer>
+
+  <footer>
+    &copy; 2026 Hryhorii Pavliuk (CC-BY-4.0) &middot; Permanent Concept DOIs Only &middot; <a href="REFERENCES_TOP15.bib">BibTeX</a> &middot; <a href="CITATION.cff">CITATION.cff</a>
+  </footer>
 </body>
 </html>

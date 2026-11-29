@@ -1,0 +1,266 @@
+{
+  "framework": "Unified Phase Dynamics of Feynman Path Contours (H. Pavliuk)",
+  "concept_dois": {
+    "monograph": "10.5281/zenodo.24226129",
+    "yang_mills_r4": "10.5281/zenodo.24315867",
+    "voronoi_delaunay_4d": "10.5281/zenodo.24500936",
+    "yang_mills_ibm_qpu_v1": "10.5281/zenodo.24561412"
+  },
+  "run_metadata": {
+    "backend": "ibm_fez",
+    "num_qubits": 156,
+    "job_id": "dc4d5nds2omc738f731g",
+    "shots_per_circuit": 4096,
+    "total_circuits": 37,
+    "total_shots": 151552,
+    "execution_wall_seconds": 52.36,
+    "max_transpiled_depth": 76,
+    "max_two_qubit_cz_gates": 19
+  },
+  "module_1a_closed_4p_luescher_ring": [
+    {
+      "g2": 1.0,
+      "Delta_exact": 1.763192,
+      "Delta_qpu": 1.551066,
+      "Delta_err": 0.02929,
+      "sigma_significance": 53.0,
+      "W_qpu": [
+        0.850098,
+        0.757324,
+        0.653809,
+        0.614258
+      ],
+      "W_exact": [
+        0.896366,
+        0.827557,
+        0.764567,
+        0.722335
+      ],
+      "sigma_lat_exact": 0.072675,
+      "sigma_lat_qpu": 0.112179
+    },
+    {
+      "g2": 1.25,
+      "Delta_exact": 1.483041,
+      "Delta_qpu": 1.411523,
+      "Delta_err": 0.027372,
+      "sigma_significance": 51.6,
+      "W_qpu": [
+        0.762207,
+        0.600098,
+        0.499023,
+        0.41748
+      ],
+      "W_exact": [
+        0.786253,
+        0.660001,
+        0.553674,
+        0.485408
+      ],
+      "sigma_lat_exact": 0.162253,
+      "sigma_lat_qpu": 0.199038
+    },
+    {
+      "g2": 1.6,
+      "Delta_exact": 1.376018,
+      "Delta_qpu": 1.238481,
+      "Delta_err": 0.028388,
+      "sigma_significance": 43.6,
+      "W_qpu": [
+        0.580566,
+        0.381348,
+        0.253418,
+        0.155273
+      ],
+      "W_exact": [
+        0.592442,
+        0.412976,
+        0.283423,
+        0.214578
+      ],
+      "sigma_lat_exact": 0.342319,
+      "sigma_lat_qpu": 0.436512
+    },
+    {
+      "g2": 2.0,
+      "Delta_exact": 1.476494,
+      "Delta_qpu": 1.380778,
+      "Delta_err": 0.032067,
+      "sigma_significance": 43.1,
+      "W_qpu": [
+        0.397461,
+        0.211914,
+        0.101562,
+        0.067871
+      ],
+      "W_exact": [
+        0.404818,
+        0.226874,
+        0.118708,
+        0.074936
+      ],
+      "sigma_lat_exact": 0.570811,
+      "sigma_lat_qpu": 0.603797
+    }
+  ],
+  "module_1b_glueball_tower_euclidean_decay": {
+    "0++": {
+      "target_GeV": 1.654,
+      "qpu_fitted_GeV": 1.5615,
+      "rel_err_pct": 5.59,
+      "points": [
+        {
+          "tau": 0.25,
+          "exact": 0.661332,
+          "qpu": 0.632155,
+          "n00": 2107,
+          "n01": 842
+        },
+        {
+          "tau": 0.5,
+          "exact": 0.437359,
+          "qpu": 0.455645,
+          "n00": 2023,
+          "n01": 420
+        },
+        {
+          "tau": 0.75,
+          "exact": 0.28924,
+          "qpu": 0.314459,
+          "n00": 1972,
+          "n01": 195
+        },
+        {
+          "tau": 1.0,
+          "exact": 0.191283,
+          "qpu": 0.211729,
+          "n00": 1963,
+          "n01": 88
+        }
+      ]
+    },
+    "2++": {
+      "target_GeV": 2.39,
+      "qpu_fitted_GeV": 2.1003,
+      "rel_err_pct": 12.12,
+      "points": [
+        {
+          "tau": 0.25,
+          "exact": 0.550185,
+          "qpu": 0.505983,
+          "n00": 2160,
+          "n01": 553
+        },
+        {
+          "tau": 0.5,
+          "exact": 0.302704,
+          "qpu": 0.32561,
+          "n00": 1943,
+          "n01": 206
+        },
+        {
+          "tau": 0.75,
+          "exact": 0.166543,
+          "qpu": 0.184231,
+          "n00": 1974,
+          "n01": 67
+        },
+        {
+          "tau": 1.0,
+          "exact": 0.09163,
+          "qpu": 0.143972,
+          "n00": 1978,
+          "n01": 41
+        }
+      ]
+    }
+  },
+  "module_2_z3_triality_confinement": [
+    {
+      "case": "z3_trivial_k0",
+      "exact": 1.0,
+      "qpu": 0.998535,
+      "err": 0.000845
+    },
+    {
+      "case": "z3_quark_k1",
+      "exact": -0.5,
+      "qpu": -0.48291,
+      "err": 0.013682
+    },
+    {
+      "case": "z3_quark_k2",
+      "exact": -0.5,
+      "qpu": -0.51123,
+      "err": 0.013429
+    },
+    {
+      "case": "z3_baryon_triality_singlet",
+      "exact": 1.0,
+      "qpu": 0.999023,
+      "err": 0.00069
+    }
+  ],
+  "module_3_os2_reflection_positivity": [
+    {
+      "test": "os2_vacuum_identity",
+      "exact_overlap": 1.0,
+      "qpu_overlap": 0.915527,
+      "err": 0.006285,
+      "os2_positive": true
+    },
+    {
+      "test": "os2_voronoi_lambda_min",
+      "exact_overlap": 0.4131,
+      "qpu_overlap": 0.432617,
+      "err": 0.014087,
+      "os2_positive": true
+    },
+    {
+      "test": "os2_schwinger_regulator_LambdaYM",
+      "exact_overlap": 0.3679,
+      "qpu_overlap": 0.410645,
+      "err": 0.014247,
+      "os2_positive": true
+    },
+    {
+      "test": "os2_orthogonal_floor",
+      "exact_overlap": 0.0,
+      "qpu_overlap": 0.085449,
+      "err": 0.015568,
+      "os2_positive": true
+    }
+  ],
+  "module_4_rayleigh_ritz_vortex_loop": [
+    {
+      "R_fm": 0.06,
+      "E_exact_GeV": 2.014262,
+      "E_qpu_GeV": 1.997314,
+      "E_err_GeV": 0.022112
+    },
+    {
+      "R_fm": 0.1,
+      "E_exact_GeV": 1.603086,
+      "E_qpu_GeV": 1.610596,
+      "E_err_GeV": 0.023374
+    },
+    {
+      "R_fm": 0.126511,
+      "E_exact_GeV": 1.559759,
+      "E_qpu_GeV": 1.563721,
+      "E_err_GeV": 0.023416
+    },
+    {
+      "R_fm": 0.18,
+      "E_exact_GeV": 1.657743,
+      "E_qpu_GeV": 1.634033,
+      "E_err_GeV": 0.023344
+    },
+    {
+      "R_fm": 0.28,
+      "E_exact_GeV": 2.078433,
+      "E_qpu_GeV": 2.063232,
+      "E_err_GeV": 0.021723
+    }
+  ]
+}

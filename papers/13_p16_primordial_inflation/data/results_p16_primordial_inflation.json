@@ -1,0 +1,287 @@
+{
+  "paper_id": "P16",
+  "version": "4.1.0-B4",
+  "slug": "p16_primordial_inflation",
+  "concept_doi": "10.5281/zenodo.24338709",
+  "starobinsky_ode": {
+    "total_efolds": 72.68264196788954,
+    "phi_end_MPlred": 0.6146439942846322,
+    "alpha_1L": 0.11947456237825663,
+    "As_at_1L_N55": 113.40271416910649,
+    "rows": [
+      {
+        "N_star": 50.0,
+        "phi_star_MPlred": 5.209636046457332,
+        "H_over_M": 0.4929163462458948,
+        "n_s": 0.9609488994730392,
+        "r": 0.004377860066350597,
+        "alpha_s": -0.0007681692886610214,
+        "As_over_M2": 11.246440668535971,
+        "As_over_M2_24pi2": 10.55428996274352,
+        "rel_diff_24pi2_pct": 6.154397877444668
+      },
+      {
+        "N_star": 55.0,
+        "phi_star_MPlred": 5.321309584847493,
+        "H_over_M": 0.4935318778980244,
+        "n_s": 0.9644447955930455,
+        "r": 0.0036430280443308914,
+        "alpha_s": -0.0006364032603482624,
+        "As_over_M2": 13.548739647860518,
+        "As_over_M2_24pi2": 12.770690854919657,
+        "rel_diff_24pi2_pct": 5.7425916591712145
+      },
+      {
+        "N_star": 57.0,
+        "phi_star_MPlred": 5.36325689537126,
+        "H_over_M": 0.49374904909429174,
+        "n_s": 0.9656734810551916,
+        "r": 0.0034001780528054204,
+        "alpha_s": -0.0005930503393411632,
+        "As_over_M2": 14.529204211891876,
+        "As_over_M2_24pi2": 13.716355235581476,
+        "rel_diff_24pi2_pct": 5.594587043143759
+      },
+      {
+        "N_star": 60.0,
+        "phi_star_MPlred": 5.423584269375547,
+        "H_over_M": 0.494048692458314,
+        "n_s": 0.9673647268279704,
+        "r": 0.0030791088380740976,
+        "alpha_s": -0.0005358905300667902,
+        "As_over_M2": 16.06366800936698,
+        "As_over_M2_24pi2": 15.198177546350667,
+        "rel_diff_24pi2_pct": 5.387875686372709
+      }
+    ],
+    "by_N": {
+      "N_50": {
+        "N_star": 50.0,
+        "phi_star_MPlred": 5.209636046457332,
+        "H_over_M": 0.4929163462458948,
+        "n_s": 0.9609488994730392,
+        "r": 0.004377860066350597,
+        "alpha_s": -0.0007681692886610214,
+        "As_over_M2": 11.246440668535971,
+        "As_over_M2_24pi2": 10.55428996274352,
+        "rel_diff_24pi2_pct": 6.154397877444668
+      },
+      "N_55": {
+        "N_star": 55.0,
+        "phi_star_MPlred": 5.321309584847493,
+        "H_over_M": 0.4935318778980244,
+        "n_s": 0.9644447955930455,
+        "r": 0.0036430280443308914,
+        "alpha_s": -0.0006364032603482624,
+        "As_over_M2": 13.548739647860518,
+        "As_over_M2_24pi2": 12.770690854919657,
+        "rel_diff_24pi2_pct": 5.7425916591712145
+      },
+      "N_57": {
+        "N_star": 57.0,
+        "phi_star_MPlred": 5.36325689537126,
+        "H_over_M": 0.49374904909429174,
+        "n_s": 0.9656734810551916,
+        "r": 0.0034001780528054204,
+        "alpha_s": -0.0005930503393411632,
+        "As_over_M2": 14.529204211891876,
+        "As_over_M2_24pi2": 13.716355235581476,
+        "rel_diff_24pi2_pct": 5.594587043143759
+      },
+      "N_60": {
+        "N_star": 60.0,
+        "phi_star_MPlred": 5.423584269375547,
+        "H_over_M": 0.494048692458314,
+        "n_s": 0.9673647268279704,
+        "r": 0.0030791088380740976,
+        "alpha_s": -0.0005358905300667902,
+        "As_over_M2": 16.06366800936698,
+        "As_over_M2_24pi2": 15.198177546350667,
+        "rel_diff_24pi2_pct": 5.387875686372709
+      }
+    }
+  },
+  "scale_and_obs_audit": {
+    "M_Pl_red_GeV": 2.4353234593382036e+18,
+    "M_UV_B4_GeV": 8.458574930075061e+19,
+    "M_scalaron_req_N55_GeV": 30319138083290.22,
+    "H_inf_N55_GeV": 14963461154495.729,
+    "UV_quartic_correction": 9.793534075780961e-28,
+    "T_reheat_grav_GeV": 106978609894.05017,
+    "alpha_req_N55": 6451780784.695484,
+    "alpha_req_N60": 7649365718.74618,
+    "alpha_shortfall_factor": 54001292461.47927,
+    "log10_alpha_shortfall": 10.732404154307622,
+    "pull_ns55_Planck": -0.1083820016558231,
+    "pull_ns57_Planck": 0.18416215599799854,
+    "pull_ns60_Planck": 0.5868397209453303,
+    "pull_ns55_ACT": -2.8985895314572154,
+    "pull_ns60_ACT": -2.0397862270675553,
+    "BK18_margin_N55": 9.881889340934803
+  },
+  "boundary_state_audit": {
+    "starobinsky_sr_N55": {
+      "N_star": 55.0,
+      "x_end": 0.9401775470004704,
+      "x_star": 5.352868523538469,
+      "eps_star": 0.00021864370589208312,
+      "eta_star": -0.016855457769425562,
+      "n_s": 0.9649772222257964,
+      "r": 0.00349829929427333,
+      "M_req_GeV": 29702002832808.027,
+      "H_inf_GeV": 14663230304769.324,
+      "R_inf_GeV2": 2.580123875648466e+27,
+      "alpha_R2_Lagrangian_req": 560222552.8903877,
+      "alpha_P16_Mpl_over_M_sq": 6722670634.684651
+    },
+    "mechanism_16A_horizon_species": {
+      "S_GH_horizon_entropy_at_H_inf": 2177929038696.0037,
+      "N_contour_edge_cells_at_H_inf": 104540593857408.17,
+      "dynamic_N_edge_R2_no_go": "alpha(R) ~ 1/R collapses alpha(R)*R^2 -> R (Einstein-Hilbert, not R^2)",
+      "N_species_needed_for_alpha_req": 56268635773.70275,
+      "Dvali_species_scale_GeV": 10266524771768.719,
+      "Lambda_species_over_H_inf": 0.7001543696977504,
+      "Lambda_species_over_M_scalaron": 0.34565092561463884,
+      "alpha_R2_from_heavy_boundary_tower_at_Lambda_sp": 157618395.34481668,
+      "alpha_R2_req": 560222552.8903877,
+      "status": "NO-GO (dynamic) / POSTULATE (frozen tower)"
+    },
+    "mechanism_16B_critical_boundary_xi": {
+      "required_xi_over_sqrt_lambda": 47338.041906711245,
+      "lambda_for_O1_xi_eq_1": 4.4625122410756416e-10,
+      "xi_max_strict_vac_unitarity_10H": 16608.369429661732,
+      "lambda_at_strict_vac_unitarity": 0.12309301619908744,
+      "scan": [
+        {
+          "lambda_eff": 0.1293,
+          "xi_required": 17021.95947459952,
+          "Lambda_U_vacuum_GeV": 143069513411322.47,
+          "Lambda_U_inf_GeV": 1.866602642038994e+16,
+          "Lambda_U_vac_over_H_inf": 9.757025596521393,
+          "Lambda_U_inf_over_H_inf": 1272.9818759184786,
+          "strictly_unitary_in_vacuum": true,
+          "unitary_during_inflation": true
+        },
+        {
+          "lambda_eff": 0.01,
+          "xi_required": 4733.804190671125,
+          "Lambda_U_vacuum_GeV": 514453779929782.2,
+          "Lambda_U_inf_GeV": 3.5395781655561892e+16,
+          "Lambda_U_vac_over_H_inf": 35.0846143201101,
+          "Lambda_U_inf_over_H_inf": 2413.9143230976297,
+          "strictly_unitary_in_vacuum": true,
+          "unitary_during_inflation": true
+        },
+        {
+          "lambda_eff": 0.0001,
+          "xi_required": 473.3804190671125,
+          "Lambda_U_vacuum_GeV": 5144537799297822.0,
+          "Lambda_U_inf_GeV": 1.1193128959358112e+17,
+          "Lambda_U_vac_over_H_inf": 350.846143201101,
+          "Lambda_U_inf_over_H_inf": 7633.46733749211,
+          "strictly_unitary_in_vacuum": true,
+          "unitary_during_inflation": true
+        },
+        {
+          "lambda_eff": 1e-06,
+          "xi_required": 47.33804190671125,
+          "Lambda_U_vacuum_GeV": 5.144537799297822e+16,
+          "Lambda_U_inf_GeV": 3.53957816555619e+17,
+          "Lambda_U_vac_over_H_inf": 3508.46143201101,
+          "Lambda_U_inf_over_H_inf": 24139.1432309763,
+          "strictly_unitary_in_vacuum": true,
+          "unitary_during_inflation": true
+        },
+        {
+          "lambda_eff": 1e-08,
+          "xi_required": 4.733804190671124,
+          "Lambda_U_vacuum_GeV": 5.144537799297823e+17,
+          "Lambda_U_inf_GeV": 1.1193128959358113e+18,
+          "Lambda_U_vac_over_H_inf": 35084.6143201101,
+          "Lambda_U_inf_over_H_inf": 76334.67337492111,
+          "strictly_unitary_in_vacuum": true,
+          "unitary_during_inflation": true
+        },
+        {
+          "lambda_eff": 1e-10,
+          "xi_required": 0.4733804190671125,
+          "Lambda_U_vacuum_GeV": 2.4353234593382036e+18,
+          "Lambda_U_inf_GeV": 2.4353234593382036e+18,
+          "Lambda_U_vac_over_H_inf": 166083.69429661735,
+          "Lambda_U_inf_over_H_inf": 166083.69429661735,
+          "strictly_unitary_in_vacuum": true,
+          "unitary_during_inflation": true
+        }
+      ],
+      "by_lambda": {
+        "0.1293": {
+          "lambda_eff": 0.1293,
+          "xi_required": 17021.95947459952,
+          "Lambda_U_vacuum_GeV": 143069513411322.47,
+          "Lambda_U_inf_GeV": 1.866602642038994e+16,
+          "Lambda_U_vac_over_H_inf": 9.757025596521393,
+          "Lambda_U_inf_over_H_inf": 1272.9818759184786,
+          "strictly_unitary_in_vacuum": true,
+          "unitary_during_inflation": true
+        },
+        "0.0100": {
+          "lambda_eff": 0.01,
+          "xi_required": 4733.804190671125,
+          "Lambda_U_vacuum_GeV": 514453779929782.2,
+          "Lambda_U_inf_GeV": 3.5395781655561892e+16,
+          "Lambda_U_vac_over_H_inf": 35.0846143201101,
+          "Lambda_U_inf_over_H_inf": 2413.9143230976297,
+          "strictly_unitary_in_vacuum": true,
+          "unitary_during_inflation": true
+        },
+        "1e-04": {
+          "lambda_eff": 0.0001,
+          "xi_required": 473.3804190671125,
+          "Lambda_U_vacuum_GeV": 5144537799297822.0,
+          "Lambda_U_inf_GeV": 1.1193128959358112e+17,
+          "Lambda_U_vac_over_H_inf": 350.846143201101,
+          "Lambda_U_inf_over_H_inf": 7633.46733749211,
+          "strictly_unitary_in_vacuum": true,
+          "unitary_during_inflation": true
+        },
+        "1e-06": {
+          "lambda_eff": 1e-06,
+          "xi_required": 47.33804190671125,
+          "Lambda_U_vacuum_GeV": 5.144537799297822e+16,
+          "Lambda_U_inf_GeV": 3.53957816555619e+17,
+          "Lambda_U_vac_over_H_inf": 3508.46143201101,
+          "Lambda_U_inf_over_H_inf": 24139.1432309763,
+          "strictly_unitary_in_vacuum": true,
+          "unitary_during_inflation": true
+        },
+        "1e-08": {
+          "lambda_eff": 1e-08,
+          "xi_required": 4.733804190671124,
+          "Lambda_U_vacuum_GeV": 5.144537799297823e+17,
+          "Lambda_U_inf_GeV": 1.1193128959358113e+18,
+          "Lambda_U_vac_over_H_inf": 35084.6143201101,
+          "Lambda_U_inf_over_H_inf": 76334.67337492111,
+          "strictly_unitary_in_vacuum": true,
+          "unitary_during_inflation": true
+        },
+        "1e-10": {
+          "lambda_eff": 1e-10,
+          "xi_required": 0.4733804190671125,
+          "Lambda_U_vacuum_GeV": 2.4353234593382036e+18,
+          "Lambda_U_inf_GeV": 2.4353234593382036e+18,
+          "Lambda_U_vac_over_H_inf": 166083.69429661735,
+          "Lambda_U_inf_over_H_inf": 166083.69429661735,
+          "strictly_unitary_in_vacuum": true,
+          "unitary_during_inflation": true
+        }
+      },
+      "status": "BREAKTHROUGH [DERIVED]/[POSTULATE] on near-critical lambda_eff"
+    },
+    "mechanism_16C_fakeon_UV_pole": {
+      "H_inf_over_M_UV": 1.7335343631742472e-07,
+      "quartic_fakeon_correction_at_H_inf": 9.030874763709369e-28,
+      "status": "NO-GO for alpha boost / PASS for UV stability"
+    }
+  },
+  "macro_count": 54
+}

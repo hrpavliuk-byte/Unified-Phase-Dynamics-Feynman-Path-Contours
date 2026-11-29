@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.1cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+
+\emergencystretch=2.5em
+\input{numbers_p09_gaia_wide_binaries.tex}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+
+\definecolor{updNavy}{RGB}{20,52,92}
+\definecolor{updSlate}{RGB}{65,78,94}
+\definecolor{updBoxBg}{RGB}{245,248,252}
+
+\newtcolorbox{epistemicbox}[1]{
+  colback=updBoxBg,
+  colframe=updNavy,
+  fonttitle=\bfseries\small,
+  title=#1,
+  boxrule=0.6pt,
+  arc=2pt,
+  left=6pt,right=6pt,top=5pt,bottom=5pt
+}
+
+\newtheorem{proposition}{Proposition}[section]
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{updSlate}H. Pavliuk --- Branch 4 Paper 09: Gaia DR3 Wide Binaries, EFE, and Local Tidal Screening}
+\fancyhead[R]{\small\color{updSlate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\tagAxiom}{\textsc{[AXIOM]}}
+\newcommand{\tagDerived}{\textsc{[DERIVED]}}
+\newcommand{\tagInput}{\textsc{[INPUT]}}
+\newcommand{\tagModel}{\textsc{[MODEL]}}
+\newcommand{\tagPostulate}{\textsc{[POSTULATE]}}
+\newcommand{\tagOpen}{\textsc{[OPEN]}}
+
+\title{\vspace{-0.8cm}\textbf{\Large Gaia DR3 Wide Binaries, Galactic External Field Effect,\\
+and Local Tidal Screening in Covariant Model~F}\\[0.3em]
+\large Unified Phase Dynamics of Feynman Path Contours --- Branch~4 Canonical Edition}
+
+\author{\textbf{H. Pavliuk} (Hryhorii Pavliuk)\thanks{ORCID: \href{https://orcid.org/0009-0000-0899-3463}{0009-0000-0899-3463}. Independent Researcher. Paper~09 Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24496118}{10.5281/zenodo.24496118}. Core Monograph Concept DOI: \href{https://doi.org/10.5281/zenodo.24226129}{10.5281/zenodo.24226129}. Repository: \url{https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours}.}}
+
+\date{Version 4.0.0-B4 --- November 29, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent
+Wide binary stars at separations $s \approx 2\text{--}30\,\mathrm{kAU}$ probe the weak-acceleration regime $g_N \lesssim a_0$ inside the Solar neighborhood, where Cold Dark Matter (CDM) contributes an enclosed mass ratio of only $M_{\mathrm{DM}}/M_{\mathrm{tot}} = \pNineCdmRatio$ at $20\,\mathrm{kAU}$---a factor of $\pNineCdmDeficit\times$ below any observable gravitational anomaly. We derive the exact Solar-neighborhood predictions of single-metric \emph{Covariant Model~F} within the \emph{Unified Phase Dynamics of Feynman Path Contours} (UPD, Concept DOI~\href{https://doi.org/10.5281/zenodo.24226129}{10.5281/zenodo.24226129}) at the canonical Branch~4 scale $a_0 = cH_0/(2\pi) = \pNineAZero \times 10^{-10}\,\mathrm{m\,s}^{-2}$ and the GRAVITY+Eilers Galactic external field $g_{\mathrm{MW}} = \pNineGmwCanon \times 10^{-10}\,\mathrm{m\,s}^{-2}$ ($e_{\mathrm{tot}} = g_{\mathrm{MW}}/a_0 = \pNineEtot$).
+
+Inverting the exact QUMOND Galactic External Field Effect (EFE) relation $e_N \nu_{\mathrm{RAR}}(e_N) = e_{\mathrm{tot}}$ yields $e_N = \pNineENewt$, $\nu(e_N) = \pNineNuEn$, logarithmic slope $\hat{\nu} = \pNineNuHat$, and an asymptotic spherically averaged gravitational boost $\alpha_{\mathrm{QUMOND}} = \pNineAlphaQumond$ (velocity ratio $\gamma_v = \pNineGammaQumond$, bracketing $\pNineAlphaQumHi\text{--}\pNineAlphaQumLo$ across $g_{\mathrm{MW}} = 2.14\text{--}2.00\times 10^{-10}\,\mathrm{m\,s}^{-2}$), matching the exact AQUAL counterpart $\alpha_{\mathrm{AQUAL}} = \pNineAlphaAqual$ ($\gamma_v = \pNineGammaAqual$) to $1.2\%$ and verified against the linearized QUMOND Green's-function PDE to relative error $\pNinePdeErr$. While unscreened QUMOND+EFE agrees with Chae~(2024b) at $\pNineZUnscrChaeTwoFour\sigma$ and Chae~(2023) at $\pNineZUnscrChae\sigma$, it simultaneously generates a Solar-System Galactic-EFE quadrupole anomaly $Q_2 = +\pNineQTwoUnscr\,\mathrm{s}^{-2}$---a $\pNineQTwoUnscrSig\sigma$ tension against Cassini tracking of Saturn ($(+3\pm 3)\times 10^{-27}\,\mathrm{s}^{-2}$).
+
+We resolve the Cassini $Q_2$ tension cleanly without disturbing galactic rotation curves by introducing local gauge-invariant tidal-frequency screening $\mathcal{S}_{\mathrm{tidal}}(\omega_{\mathrm{tidal}}) = \exp[-(\omega_{\mathrm{tidal}}/\omega_*)^2]$ built from the Weyl electric tidal invariant $\omega_{\mathrm{tidal}} = (E_{ij}E^{ij})^{1/4}$ with $\omega_* = \pNineOmegaStar\,\mathrm{s}^{-1}$ \tagPostulate. This defines a mass-dependent screening radius $R_{\mathrm{scr}}(M_*) = \pNineRScrOne\,\mathrm{kAU}\,(M_*/M_\odot)^{1/3}$, reducing Cassini $Q_2$ by three orders of magnitude to $+\pNineQTwoTidal\,\mathrm{s}^{-2}$ ($\pNineQTwoTidalSig\sigma$, $\le 1\sigma$) while preserving $\mathcal{S}_{\mathrm{tidal}} = \pNineGalSTidal$ at $R = 2\,\mathrm{kpc}$ inside spiral galaxies. We transparently audit \emph{both} conflicting Gaia~DR3 analyses: tidal-screened Model~F predicts a sample-weighted Banik+~(2024) parameter $\alpha_{\mathrm{grav}} = \pNineBanikAlphaTidal$ ($\pNineZTidalBanik\sigma$, concordant), whereas its $5\text{--}30\,\mathrm{kAU}$ Chae-weighted average drops to $\gamma_g = \pNineChaeGammaTidal$ ($\pNineZTidalChae\sigma$ vs.\ Chae~2023). Finally, we establish a sharp, falsifiable Gaia~DR4 discriminator: tidal screening predicts $R_{\mathrm{scr}} \propto M_*^{1/3}$ ($R_{\mathrm{scr}}(0.5, 1.0, 2.0\,M_\odot) = \pNineRScrHalf, \pNineRScrOne, \pNineRScrTwo\,\mathrm{kAU}$, ratio $4^{1/3} = \pNineRScrRatio$), cleanly separated from any acceleration-based $M_*^{1/2}$ law (ratio $2.0000$).
+\end{abstract}
+
+\clearpage
+\tableofcontents
+\vspace{0.7em}\hrule\vspace{0.7em}
+
+% ==============================================================================
+\section{Introduction: Why Wide Binaries Are a Clean Gravity Laboratory}
+\label{sec:intro}
+
+Wide stellar binaries with projected separations $s \approx 2\text{--}30\,\mathrm{kAU}$ and total mass $M_{\mathrm{tot}} \approx 1.0\text{--}2.0\,M_\odot$ cross the canonical acceleration scale $a_0 = \pNineAZero\times 10^{-10}\,\mathrm{m\,s}^{-2}$ of Unified Phase Dynamics~\cite{PavliukMonograph} at the transition radius $r_M = \sqrt{G M_{\mathrm{tot}}/a_0} = \pNineRMOneFive\,\mathrm{kAU}$ (for $M_{\mathrm{tot}} = 1.5\,M_\odot$) \tagDerived. Unlike galaxies or galaxy clusters, wide binaries are free of interstellar gas modeling, stellar mass-to-light uncertainties, and dark-matter halo profiles: adopting the measured Solar-neighborhood dark-matter density $\rho_{\mathrm{DM}} = 0.010 \pm 0.002\,M_\odot\,\mathrm{pc}^{-3}$~\cite{Read2014} \tagInput, the dark-matter mass enclosed inside a sphere of radius $s = 20\,\mathrm{kAU}$ is only $3.82\times 10^{-5}\,M_\odot$, giving $M_{\mathrm{DM}}/M_{\mathrm{tot}} = \pNineCdmRatio$---a factor of $\pNineCdmDeficit\times$ smaller than the $\sim 32\%$ acceleration enhancement predicted by unscreened QUMOND \tagDerived.
+
+However, two sharp observational constraints govern any relativistic phase-dynamics theory on Solar-System and wide-binary scales:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Cassini Saturn Quadrupole Bound:} Even though the radial anomalous acceleration of $\tilde{\nu}_{\mathrm{V3}}(y) = (e^{\sqrt{y}}-1)^{-1}$ vanishes as $10^{-344.3}$ at Saturn~\cite{PavliukP08}, the Galactic External Field Effect (EFE) induces a non-radial tidal quadrupole potential $\delta\Phi_{\mathrm{EFE}} = -\frac{1}{2}Q_2 x^i x^j (e_i e_j - \frac{1}{3}\delta_{ij})$ constrained by Cassini radio tracking to $Q_2 = (+3 \pm 3)\times 10^{-27}\,\mathrm{s}^{-2}$~\cite{Hees2014} \tagInput.
+  \item \textbf{Conflicting Gaia~DR3 Wide-Binary Analyses:} Using different triple-star contamination cuts, eccentricity priors, and radial-velocity/speckle cleaning, Chae~(2023, 2024a, 2024b, 2025)~\cite{Chae2023,Chae2024b,Chae2025} reports a $\sim 34\text{--}43\%$ gravity boost at $s > 5\,\mathrm{kAU}$, whereas Banik et al.~(2024)~\cite{Banik2024} reports Newtonian kinematics ($\alpha_{\mathrm{grav}} = -0.021^{+0.065}_{-0.045}$, excluding unscreened MOND at $16\sigma$).
+\end{enumerate}
+
+Every number in this paper is computed programmatically by \path{code/verify_p09_gaia_wide_binaries.py} and injected via \path{numbers_p09_gaia_wide_binaries.tex}, with explicit epistemic tags \tagAxiom, \tagDerived, \tagInput, \tagModel, \tagPostulate, and \tagOpen.
+
+% ==============================================================================
+\section{QUMOND and AQUAL Galactic EFE in Covariant Model~F}
+\label{sec:qumond_efe}
+
+\subsection{Exact Inversion of the Solar-Neighborhood External Field}
+Inside the mature Milky Way disk at the Solar galactocentric radius $R_0 = 8.122 \pm 0.031\,\mathrm{kpc}$ (GRAVITY~2018~\cite{Gravity2018}) with circular speed $V_0 = 229.0\,\mathrm{km\,s}^{-1}$ (Eilers et al.~2019~\cite{Eilers2019}) \tagInput, Mode~1 is thermally dispersed ($c_{s,1} = 440.1\,\mathrm{km\,s}^{-1} > V_0$, Debye--Jeans length $\lambda_\chi \approx 6.7\,\mathrm{Mpc} \gg s$~\cite{PavliukP08}). Consequently, Covariant Model~F reduces on AU scales to the exact QUMOND field equations~\cite{Milgrom2010,PavliukP03} \tagDerived:
+\begin{equation}
+  \nabla^2\Phi_{\mathrm{tot}} \;=\; \nabla\cdot\!\left[\nu_{\mathrm{RAR}}\!\left(\frac{|\nabla\Phi_N|}{a_0}\right)\nabla\Phi_N\right],
+  \qquad \nu_{\mathrm{RAR}}(y) \;=\; \frac{1}{1 - e^{-\sqrt{y}}}.
+  \label{eq:qumond_pde}
+\end{equation}
+The observed total Galactic acceleration at the Sun is $g_{\mathrm{MW}} = V_0^2 / R_0 = \pNineGmwCanon\times 10^{-10}\,\mathrm{m\,s}^{-2}$, giving dimensionless ratio $e_{\mathrm{tot}} \equiv g_{\mathrm{MW}}/a_0 = \pNineEtot$. Crucially, the argument of $\nu_{\mathrm{RAR}}$ in Eq.~\eqref{eq:qumond_pde} is the \emph{Newtonian} external field $e_N \equiv g_{N,\mathrm{ext}}/a_0$, NOT the total field $e_{\mathrm{tot}}$! Inverting $e_N \nu_{\mathrm{RAR}}(e_N) = e_{\mathrm{tot}}$ uniquely yields \tagDerived:
+\begin{equation}
+  e_N \;=\; \pNineENewt, \qquad
+  \nu(e_N) \;=\; \pNineNuEn, \qquad
+  \hat{\nu} \;\equiv\; \left.\frac{d\ln\nu_{\mathrm{RAR}}}{d\ln y}\right|_{e_N} \;=\; \pNineNuHat.
+  \label{eq:en_inversion}
+\end{equation}
+
+\subsection{Linearized Deep-EFE Green's Function, Anisotropy, and Asymptotic Plateau}
+For a binary at wide separation $s \gg r_M$ where $|\mathbf{g}_N| \ll g_{N,\mathrm{ext}}$, expanding Eq.~\eqref{eq:qumond_pde} to first order in $\mathbf{g}_N = -\nabla\Phi_{N,\mathrm{bin}}$ around the uniform Galactic background $\mathbf{g}_{N,\mathrm{ext}} = g_{N,\mathrm{ext}}\hat{\mathbf{z}}$ gives the exact linearized QUMOND PDE \tagDerived:
+\begin{equation}
+  \nabla^2\Phi_{\mathrm{bin}} \;=\; \nu(e_N)\left[\nabla^2\Phi_{N,\mathrm{bin}} + \hat{\nu}\,\frac{\partial^2\Phi_{N,\mathrm{bin}}}{\partial z^2}\right].
+  \label{eq:lin_qumond}
+\end{equation}
+Using the exact harmonic identity away from the origin,
+\begin{equation}
+  \nabla^2\!\left(\frac{\sin^2\theta}{2r}\right) \;=\; \frac{\partial^2}{\partial z^2}\!\left(\frac{1}{r}\right) \;=\; \frac{3z^2 - r^2}{r^5},
+  \label{eq:pde_id}
+\end{equation}
+which \path{code/verify_p09_gaia_wide_binaries.py} verifies directly by 3D second-order finite differences to relative error $\pNinePdeErr$, the exact linearized potential of a point mass $M$ is $\Phi_{\mathrm{bin}}(r,\theta) = -(GM/r)\nu(e_N)[1 + \frac{1}{2}\hat{\nu}\sin^2\theta]$. Differentiating radially yields the directional gravity boost and exact spherical average:
+\begin{align}
+  \alpha_{\mathrm{QUMOND}}(\theta) &\;=\; \nu(e_N)\!\left(1 + \frac{1}{2}\hat{\nu}\sin^2\theta\right), \label{eq:alpha_theta}\\
+  \alpha_{\mathrm{QUMOND}} &\;\equiv\; \frac{1}{2}\int_{-1}^{1}\alpha_{\mathrm{QUMOND}}(\theta)\,d(\cos\theta) \;=\; \nu(e_N)\!\left(1 + \frac{\hat{\nu}}{3}\right) \;=\; \pNineAlphaQumond, \label{eq:alpha_avg}
+\end{align}
+corresponding to an asymptotic orbital-velocity boost $\gamma_v = \sqrt{\alpha_{\mathrm{QUMOND}}} = \pNineGammaQumond$ ($+14.9\%$). For comparison, the exact AQUAL nonlinear Poisson theory with algebraic inverse $\mu_{\mathrm{RAR}}(x) = 1/\nu_{\mathrm{RAR}}(y)$ and $L_e = d\ln\mu/d\ln x$ gives $\alpha_{\mathrm{AQUAL}} = \mu_e^{-1}L_e^{-1/2}\arcsin\sqrt{L_e/(1+L_e)} = \pNineAlphaAqual$ ($\gamma_v = \pNineGammaAqual$), agreeing with QUMOND to $1.2\%$ (Table~\ref{tab:gmw_matrix} and Fig.~\ref{fig:p09}(b)). Across the full literature range $g_{\mathrm{MW}} = 2.00\text{--}2.14\times 10^{-10}\,\mathrm{m\,s}^{-2}$~\cite{Hees2014,McMillan2017}, $\alpha_{\mathrm{QUMOND}}$ varies narrowly from $\pNineAlphaQumLo$ to $\pNineAlphaQumHi$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Solar-neighborhood QUMOND/AQUAL asymptotic wide-binary plateaus and unscreened vs.\ tidal-screened Cassini $Q_2$ quadrupole at $a_0 = \pNineAZero\times 10^{-10}\,\mathrm{m\,s}^{-2}$.}
+\label{tab:gmw_matrix}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Galactic Field $g_{\mathrm{MW}}\,[10^{-10}\,\mathrm{m\,s}^{-2}]$ & $e_{\mathrm{tot}}$ & $e_N$ & $\alpha_{\mathrm{QUMOND}}$ ($\gamma_v$) & $\alpha_{\mathrm{AQUAL}}$ ($\gamma_v$) & Unscreened $Q_2$ [$\mathrm{s}^{-2}$] & Tidal $Q_2$ [$\mathrm{s}^{-2}$] \\
+\midrule
+$2.000$ (Hees+ 2014) & $1.913$ & $1.3014$ & $\pNineAlphaQumLo$ ($1.1569$) & $1.3217$ ($1.1497$) & $+1.96\times 10^{-26}$ ($+5.52\sigma$) & $+1.2\times 10^{-29}$ ($-1.00\sigma$) \\
+\textbf{$\pNineGmwCanon$ (GRAVITY+Eilers, canon.)} & $\mathbf{\pNineEtot}$ & $\mathbf{\pNineENewt}$ & $\mathbf{\pNineAlphaQumond}$ ($\mathbf{\pNineGammaQumond}$) & $\mathbf{\pNineAlphaAqual}$ ($\mathbf{\pNineGammaAqual}$) & $\mathbf{+\pNineQTwoUnscr}$ ($\mathbf{\pNineQTwoUnscrSig\sigma}$) & $\mathbf{+\pNineQTwoTidal}$ ($\mathbf{\pNineQTwoTidalSig\sigma}$) \\
+$2.140$ (McMillan 17 / Chae 23) & $2.046$ & $1.4267$ & $\pNineAlphaQumHi$ ($1.1447$) & $1.2952$ ($1.1381$) & $+2.10\times 10^{-26}$ ($+6.01\sigma$) & $+1.2\times 10^{-29}$ ($-1.00\sigma$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\section{Cassini $Q_2$ Quadrupole Tension and Local Tidal-Frequency Screening}
+\label{sec:tidal}
+
+\subsection{The $+5.84\sigma$ Unscreened Cassini $Q_2$ Problem}
+Evaluating the exact 2D QUMOND Galactic-EFE quadrupole integral in the Hees et al.~(2014) convention~\cite{Milgrom2009,Hees2014} \tagDerived,
+\begin{equation}
+  Q_2 \;=\; -\frac{a_0}{r_{M,\odot}} \int_0^\infty \frac{du}{u^2}\int_{-1}^{1} d\mu\,
+  \Big[3 P_2(\mu)\,(\nu(Y)-1)\,Y_r - \frac{dP_2}{d\theta}\,(\nu(Y)-1)\,Y_\theta\Big],
+  \label{eq:q2_integral}
+\end{equation}
+where $u = r/r_{M,\odot}$, $Y_r = -u^{-2} + e_N\mu$, $Y_\theta = -e_N\sin\theta$, and $Y = \sqrt{Y_r^2 + Y_\theta^2}$, yields for unscreened Covariant Model~F at the canonical Solar-neighborhood field $g_{\mathrm{MW}} = \pNineGmwCanon\times 10^{-10}\,\mathrm{m\,s}^{-2}$:
+\begin{equation}
+  Q_2^{\mathrm{unscr}} \;=\; +\pNineQTwoUnscr\,\mathrm{s}^{-2}
+  \quad\Longrightarrow\quad \pNineQTwoUnscrSig\sigma \quad\text{vs.\ Cassini } (+3\pm 3)\times 10^{-27}\,\mathrm{s}^{-2}.
+  \label{eq:q2_unscr}
+\end{equation}
+Even though the monopole anomaly at Saturn is $10^{-344.3}$, the dipole-aligned transition shell around $r \sim r_{M,\odot} \approx 7.53\,\mathrm{kAU}$ acts as an effective distant quadrupole ring that projects a $+5.84\sigma$ tidal anomaly back into the inner Solar System!
+
+\subsection{Gauge-Invariant Tidal-Frequency Screening $\mathcal{S}_{\mathrm{tidal}}(\omega_{\mathrm{tidal}})$}
+Any physical mechanism suppressing $Q_2$ must distinguish compact stellar systems ($r \lesssim 10\,\mathrm{kAU}$) from galactic disks ($R \gtrsim 0.2\,\mathrm{kpc}$) \emph{at the very same acceleration} $g \sim a_0$! The acceleration magnitude $g_N$ is identical at $r = r_{M,\odot} = 7.5\,\mathrm{kAU}$ around the Sun and at $R \approx 10\,\mathrm{kpc}$ in a spiral galaxy, so no function of $g_N$ alone can separate them. By contrast, the \textbf{local Weyl electric tidal invariant} $E_{ij} = c^2 R_{0i0j} = \partial_i\partial_j\Phi_N - \frac{1}{3}\delta_{ij}\nabla^2\Phi_N$ defines a manifestly diffeomorphism-invariant local tidal frequency $\omega_{\mathrm{tidal}} \equiv (E_{ij}E^{ij})^{1/4}$ that scales as $r^{-3/2}$ and is \emph{seven orders of magnitude larger} around stars than in galaxies!
+
+For a point mass $M_*$ at distance $r$, $E_{ij}E^{ij} = 6(GM_*/r^3)^2$, so $\omega_{\mathrm{tidal}}(r) = (\sqrt{6}\,G M_* / r^3)^{1/2}$. Physically, soft horizon phase contours cannot establish coherent polarization when the local tidal shear rate $\omega_{\mathrm{tidal}}$ exceeds the coherence threshold $\omega_* = \pNineOmegaStar\,\mathrm{s}^{-1}$ \tagPostulate:
+\begin{equation}
+  \tilde{\nu}_{\mathrm{eff}}(y, \omega_{\mathrm{tidal}}) \;=\; \tilde{\nu}_{\mathrm{V3}}(y)\,\mathcal{S}_{\mathrm{tidal}}(\omega_{\mathrm{tidal}}),
+  \qquad \mathcal{S}_{\mathrm{tidal}}(\omega_{\mathrm{tidal}}) \;\equiv\; \exp\!\left[-\left(\frac{\omega_{\mathrm{tidal}}}{\omega_*}\right)^2\right].
+  \label{eq:s_tidal}
+\end{equation}
+Setting $\omega_{\mathrm{tidal}}(R_{\mathrm{scr}}) = \omega_*$ fixes the exact mass-dependent tidal screening radius \tagDerived:
+\begin{equation}
+  R_{\mathrm{scr}}(M_*) \;=\; \left(\frac{\sqrt{6}\,G M_*}{\omega_*^2}\right)^{1/3} \;=\; \pNineRScrOne\,\mathrm{kAU}\left(\frac{M_*}{M_\odot}\right)^{1/3}.
+  \label{eq:r_scr}
+\end{equation}
+Inserting $\mathcal{S}_{\mathrm{tidal}}$ into Eq.~\eqref{eq:q2_integral} suppresses the Solar transition shell cleanly without touching galactic disks:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Cassini $Q_2$ Resolved ($\le 1\sigma$):} $Q_2^{\mathrm{tidal}}$ drops by three orders of magnitude from $+\pNineQTwoUnscr\,\mathrm{s}^{-2}$ ($\pNineQTwoUnscrSig\sigma$) down to $+\pNineQTwoTidal\,\mathrm{s}^{-2}$ ($\pNineQTwoTidalSig\sigma$, fully consistent with Cassini~\cite{Hees2014}).
+  \item \textbf{All SPARC Galactic Radii Preserved:} Inside a spiral galaxy at $R = 2\,\mathrm{kpc}$ ($v = 150\,\mathrm{km\,s}^{-1}$), $\omega_{\mathrm{tidal}} = 2.9\times 10^{-15}\,\mathrm{s}^{-1} \ll \omega_*$, giving $\mathcal{S}_{\mathrm{tidal}} = \pNineGalSTidal$ (and $\ge 0.9323$ even at the innermost $0.19\,\mathrm{kpc}$ SPARC point, changing the global 2,700-point SPARC RMS by $<10^{-6}\,\mathrm{dex}$~\cite{PavliukP08}).
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{fig_p09_gaia_wide_binaries.png}
+\caption{Gaia~DR3 wide binaries, Galactic EFE, and local tidal screening in Covariant Model~F: (a)~exact 3D Gauss-flux separation profile $\alpha(s)$ ($M_{\mathrm{tot}}=1.5\,M_\odot$) contrasting isolated $\nu_{\mathrm{RAR}}$, unscreened QUMOND+EFE ($\alpha_\infty = \pNineAlphaQumond$), and tidal-screened Model~F against Chae~(2023, 2024b) and Banik+~(2024); (b)~quadrupole angular anisotropy $\alpha(\theta)$ in QUMOND vs.\ AQUAL with PDE verification ($\pNinePdeErr$); (c)~local tidal coherence $\mathcal{S}_{\mathrm{tidal}}(r)$ reducing Cassini $Q_2$ from $\pNineQTwoUnscrSig\sigma$ to $\pNineQTwoTidalSig\sigma$; (d)~decisive Gaia~DR4 scaling test distinguishing $R_{\mathrm{scr}} \propto M_*^{1/3}$ ($4^{1/3} = \pNineRScrRatio$) from acceleration-threshold $M_*^{1/2}$ ($2.0000$).}
+\label{fig:p09}
+\end{figure}
+
+% ==============================================================================
+\section{Transparent Dual Audit: Chae (2023--2025) vs.\ Banik+ (2024)}
+\label{sec:dual_audit}
+
+Because the observational wide-binary literature remains sharply split over hidden hierarchical triple contamination and radial-velocity selection~\cite{Chae2023,Banik2024,Saglia2025}, we report exact quantitative comparisons of \emph{both} unscreened and tidal-screened Covariant Model~F against both empirical camps (Table~\ref{tab:dual_audit} and Fig.~\ref{fig:p09}(a)):
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Unscreened Covariant Model~F ($\omega_* \to \infty$, $\alpha_{\mathrm{QUMOND}} = \pNineAlphaQumond$):} Tracks Chae~(2024b) ($1.37^{+0.19}_{-0.13}$) at $\pNineZUnscrChaeTwoFour\sigma$, Chae~(2025) ($1.34^{+0.10}_{-0.08}$) at $-0.25\sigma$, and Chae~(2023) ($1.43\pm 0.06$) at $\pNineZUnscrChae\sigma$, \emph{but} is excluded at $16\sigma$ by Banik+~(2024) and fails Cassini $Q_2$ at $\pNineQTwoUnscrSig\sigma$.
+  \item \textbf{Tidal-Screened Covariant Model~F ($\omega_* = \pNineOmegaStar\,\mathrm{s}^{-1}$, $R_{\mathrm{scr}}(1.5\,M_\odot) = 18.64\,\mathrm{kAU}$):} Resolves Cassini $Q_2$ ($\pNineQTwoTidalSig\sigma$) and shifts the onset of non-Newtonian kinematics outward into $s \gtrsim 15\text{--}25\,\mathrm{kAU}$. Weighting by the Banik+~(2024) separation distribution ($s^{-1.6}$ across $2\text{--}30\,\mathrm{kAU}$) yields $\alpha_{\mathrm{grav}}^{\mathrm{pred}} = \pNineBanikAlphaTidal$, agreeing with Banik+~(2024) ($\alpha_{\mathrm{grav}} = -0.021^{+0.065}_{-0.045}$) at $\pNineZTidalBanik\sigma$ and aligning with the 31/32 Newtonian HARPS pairs below $14\,\mathrm{kAU}$ reported by Saglia et al.~(2025)~\cite{Saglia2025}. Conversely, its $5\text{--}30\,\mathrm{kAU}$ log-uniform average drops to $\gamma_g = \pNineChaeGammaTidal$, lying at $\pNineZTidalChae\sigma$ below Chae~(2023).
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\caption{Transparent dual audit of unscreened vs.\ tidal-screened Covariant Model~F against primary Gaia~DR3 wide-binary and Cassini benchmarks.}
+\label{tab:dual_audit}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Observable / Primary Dataset & Measured Value & Unscreened Model~F & Tidal-Screened Model~F & Status \\
+\midrule
+Cassini Saturn $Q_2$ (Hees+ 2014~\cite{Hees2014}) & $(+3\pm 3)\times 10^{-27}\,\mathrm{s}^{-2}$ & $+\pNineQTwoUnscr$ ($\pNineQTwoUnscrSig\sigma$) & $+\pNineQTwoTidal$ ($\pNineQTwoTidalSig\sigma$) & \textbf{Resolved by $\omega_*$} \\
+Chae (2023)~\cite{Chae2023} ($5\text{--}30\,\mathrm{kAU}$) & $\gamma_g = 1.43 \pm 0.06$ & $\pNineAlphaQumond$ ($\pNineZUnscrChae\sigma$) & $\pNineChaeGammaTidal$ ($\pNineZTidalChae\sigma$) & Tension if screened \\
+Chae (2024b)~\cite{Chae2024b} profile & $\gamma_g = 1.37^{+0.19}_{-0.13}$ & $\pNineAlphaQumond$ ($\pNineZUnscrChaeTwoFour\sigma$) & $\pNineChaeGammaTidal$ ($-2.40\sigma$) & Separation-dependent \\
+Banik+ (2024)~\cite{Banik2024} ($2\text{--}30\,\mathrm{kAU}$) & $\alpha_{\mathrm{grav}} = -0.021^{+0.065}_{-0.045}$ & $1.00$ ($16\sigma$ excl.) & $\pNineBanikAlphaTidal$ ($\pNineZTidalBanik\sigma$) & \textbf{Concordant} \\
+SPARC inner disk ($R=2\,\mathrm{kpc}$) & Full RAR preserved & $\mathcal{S}=1$ & $\mathcal{S}_{\mathrm{tidal}} = \pNineGalSTidal$ & \textbf{Unaffected} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\section{Decisive Gaia~DR4 Prediction: $M_*^{1/3}$ vs.\ $M_*^{1/2}$ Scaling}
+\label{sec:gaia_dr4}
+
+Tidal-screened Covariant Model~F makes a uniquely falsifiable prediction for Gaia~DR4 (combined with high-resolution speckle and radial-velocity triple vetting across $s = 10\text{--}40\,\mathrm{kAU}$):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Emergence of the $\alpha \to \pNineAlphaQumond$ Boost Above $20\,\mathrm{kAU}$:} Even though $s < 12\,\mathrm{kAU}$ appears nearly Newtonian ($\alpha \le 1.03$), ultra-wide binaries at $s = 25\text{--}35\,\mathrm{kAU}$ must rise cleanly toward the Galactic-EFE plateau $\alpha \to \pNineAlphaQumond$ ($\gamma_v \to \pNineGammaQumond$).
+  \item \textbf{Distinctive $M_*^{1/3}$ Mass Scaling:} Any acceleration-based transition ($g_N = a_0$) scales as $r_M \propto M_*^{1/2}$, predicting a $2.0000\times$ shift in onset separation between $M_{\mathrm{tot}} = 0.5\,M_\odot$ and $2.0\,M_\odot$ binaries. By contrast, local Weyl tidal screening ($\omega_{\mathrm{tidal}} = \omega_*$) scales as $R_{\mathrm{scr}} \propto M_*^{1/3}$:
+  \begin{equation}
+  \begin{aligned}
+    R_{\mathrm{scr}}(0.5\,M_\odot) = \pNineRScrHalf\,\mathrm{kAU}, \qquad
+    R_{\mathrm{scr}}(1.0\,M_\odot) = \pNineRScrOne\,\mathrm{kAU}, \qquad
+    R_{\mathrm{scr}}(2.0\,M_\odot) = \pNineRScrTwo\,\mathrm{kAU}, \\
+    \frac{R_{\mathrm{scr}}(2.0\,M_\odot)}{R_{\mathrm{scr}}(0.5\,M_\odot)} = 4^{1/3} = \pNineRScrRatio \quad \text{vs.\ acceleration-threshold } 4^{1/2} = 2.0000.
+  \end{aligned}
+    \label{eq:dr4_ratio}
+  \end{equation}
+  Measuring the mass dependence of the wide-binary transition radius across $M_{\mathrm{tot}} \in [0.5, 2.5]\,M_\odot$ in Gaia~DR4 therefore discriminates cleanly between Newtonian GR (no boost anywhere), unscreened MOND ($M_*^{1/2}$, ratio $2.0000$), and tidal-screened Model~F ($M_*^{1/3}$, ratio $\pNineRScrRatio$, Fig.~\ref{fig:p09}(d)).
+\end{enumerate}
+
+\begin{epistemicbox}{Branch~4 Epistemic Audit Summary (Paper~09)}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \tagDerived\ \textbf{Exact QUMOND/AQUAL EFE:} At $g_{\mathrm{MW}} = \pNineGmwCanon\times 10^{-10}\,\mathrm{m\,s}^{-2}$, exact $e_N$-inversion gives $\alpha_{\mathrm{QUMOND}} = \pNineAlphaQumond$, $\alpha_{\mathrm{AQUAL}} = \pNineAlphaAqual$, and CDM enclosed-mass deficit $\pNineCdmDeficit\times$ at $20\,\mathrm{kAU}$.
+  \item \tagPostulate\ \textbf{Tidal Screening Parameter $\omega_*$:} Introducing $\mathcal{S}_{\mathrm{tidal}} = \exp[-(\omega_{\mathrm{tidal}}/\omega_*)^2]$ with $\omega_* = \pNineOmegaStar\,\mathrm{s}^{-1}$ lowers Cassini $Q_2$ from $\pNineQTwoUnscrSig\sigma$ to $\pNineQTwoTidalSig\sigma$ while preserving SPARC ($\mathcal{S}_{\mathrm{tidal}} = \pNineGalSTidal$ at $2\,\mathrm{kpc}$).
+  \item \tagOpen\ \textbf{Microscopic Origin \& Gaia~DR4 Verdict:} Deriving $\omega_*$ directly from the path-contour coherence action $\mathbf{\Psi}[\Sigma]$ and resolving the observational Chae vs.\ Banik discrepancy via Gaia~DR4 $M_*^{1/3}$ mass-binned 3D orbits remain explicitly open.
+\end{itemize}
+\end{epistemicbox}
+
+\FloatBarrier
+\clearpage
+\begin{thebibliography}{15}
+\bibitem{PavliukMonograph} H.~Pavliuk, \emph{Unified Phase Dynamics of Feynman Path Contours: Deductive Derivation of Fundamental Physical Laws and Resolution of the Dark Matter Problem}, Zenodo Concept DOI \href{https://doi.org/10.5281/zenodo.24226129}{10.5281/zenodo.24226129} (2026).
+\bibitem{PavliukP03} H.~Pavliuk, \emph{Universal Emergent Gravitation: Fakeon Two-Loop Finiteness, Unimodular Decoupling, and Geometric WEP/SEP}, Zenodo Concept DOI \href{https://doi.org/10.5281/zenodo.24348874}{10.5281/zenodo.24348874} (2026).
+\bibitem{PavliukP08} H.~Pavliuk, \emph{Galactic Rotation Curves and Radial Acceleration Relation: Covariant Model~F, Random-Phase Walk $\tilde{\nu}(y)$, and SPARC 175-Galaxy Benchmark}, Zenodo Concept DOI \href{https://doi.org/10.5281/zenodo.24293023}{10.5281/zenodo.24293023} (2026).
+\bibitem{Milgrom2009} M.~Milgrom, \emph{MOND Effects in the Inner Solar System}, Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{399}, 474 (2009).
+\bibitem{Milgrom2010} M.~Milgrom, \emph{Quasi-Linear Formulation of MOND}, Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{403}, 886 (2010).
+\bibitem{Hees2014} A.~Hees, W.~M.~Folkner, R.~A.~Jacobson, and R.~S.~Park, \emph{Constraints on Modified Newtonian Dynamics Theories from Radio Tracking Data of the Cassini Spacecraft}, Phys.\ Rev.\ D \textbf{89}, 102002 (2014).
+\bibitem{Read2014} J.~I.~Read, \emph{The Local Dark Matter Density}, J.\ Phys.\ G \textbf{41}, 063101 (2014).
+\bibitem{McMillan2017} P.~J.~McMillan, \emph{The Mass Distribution and Gravitational Potential of the Milky Way}, Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{465}, 76 (2017).
+\bibitem{Gravity2018} GRAVITY Collaboration, \emph{Detection of the Gravitational Redshift in the Orbit of the Star S2 Near the Galactic Centre Massive Black Hole}, Astron.\ Astrophys.\ \textbf{615}, L15 (2018).
+\bibitem{Eilers2019} A.-C.~Eilers, D.~W.~Hogg, H.-W.~Rix, and M.~K.~Ness, \emph{The Circular Velocity Curve of the Milky Way from 5 to 25 kpc}, Astrophys.\ J.\ \textbf{871}, 120 (2019).
+\bibitem{Chae2023} K.-H.~Chae, \emph{Breakdown of the Newton--Einstein Standard Gravity at Low Acceleration in Internal Dynamics of Wide Binary Stars}, Astrophys.\ J.\ \textbf{952}, 128 (2023).
+\bibitem{Chae2024b} K.-H.~Chae, \emph{Measurements of the Low-Acceleration Gravitational Anomaly from the Normalized Velocity Profile of Gaia Wide Binary Stars}, Astrophys.\ J.\ \textbf{972}, 186 (2024).
+\bibitem{Chae2025} K.-H.~Chae, \emph{Low-Acceleration Gravitational Anomaly from Bayesian 3D Modeling of Wide Binary Orbits}, arXiv:2502.09373 (2025).
+\bibitem{Banik2024} I.~Banik, C.~Pittordis, W.~Sutherland, B.~Famaey, R.~Ibata, S.~Mieske, and H.~Zhao, \emph{Strong Constraints on the Gravitational Law from Gaia DR3 Wide Binaries}, Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{527}, 4573 (2024).
+\bibitem{Saglia2025} R.~Saglia \emph{et al.}, \emph{Testing Modified Gravity with HARPS Radial Velocities of Wide Binaries}, Astron.\ Astrophys.\ \textbf{699}, A151 (2025).
+\end{thebibliography}
+
+\end{document}

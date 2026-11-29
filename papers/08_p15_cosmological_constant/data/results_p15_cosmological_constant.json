@@ -1,0 +1,105 @@
+{
+  "paper_id": "P15",
+  "slug": "p15_cosmological_constant",
+  "version": "4.2.0-B4",
+  "concept_doi": "10.5281/zenodo.24338193",
+  "unimodular_decoupling": {
+    "N_G_exact": 48.0,
+    "s_min_m2": 5.442250629946412e-72,
+    "M_UV_GeV": 8.458574930075061e+19,
+    "A0_SM": -62,
+    "I0_LW2": 0.5,
+    "rho_vac_SM_J_m3": 5.238678682894581e+115,
+    "rho_de_obs_J_m3": 5.327277522401079e-10,
+    "rho_2_fourth_root_meV": 2.2482188485109846,
+    "log10_bare_over_obs": 124.9927164398127,
+    "bare_Omega_Lambda": 0.0,
+    "decoupling_factor": 0.0
+  },
+  "debye_kramers_kronig": {
+    "derived_exponent_p": 2,
+    "kramers_kronig_max_err": 3.3306690738754696e-16,
+    "tau_rel_Gyr": 7.376840352081248,
+    "cmb_z1100_suppression": 7.007798374001015e-09
+  },
+  "mode2_cosmology": {
+    "Omega_m": 0.31,
+    "Omega_2_z0": 0.69,
+    "H0_km_s_Mpc": 67.627,
+    "r_a": 1.96,
+    "w_amp": 0.14,
+    "NEC_min_1_plus_w": 0.028916060806345012,
+    "w2_z0": -0.971083939193655,
+    "w2_z1": -0.9360074026142162,
+    "w2_z2": -0.9012299926248921,
+    "q0_mode2": -0.5050718770654329,
+    "q0_lcdm": -0.5349999999999999,
+    "z_acc_onset": 0.6332010651833127,
+    "rel_DL_diff_z1_pct": 0.6996485728654038,
+    "rel_DL_diff_z2_pct": 0.7774561029052728,
+    "t0_mode2_Gyr": 13.718266892457558,
+    "t0_lcdm_Gyr": 13.806096646799286,
+    "t0_valcin25_pull_sigma": 0.5291872316129514
+  },
+  "buchert_wiltshire_void_wall": {
+    "Omega_Lambda_bare": 0.0,
+    "free_DE_shape_parameters": 0,
+    "closes_Mode2_open_parameters": [
+      "r_a",
+      "w_amp"
+    ],
+    "LCDM_ref": {
+      "H0_km_s_Mpc": 67.36,
+      "f_v0": null,
+      "r_drag_Mpc": 147.10418884754588,
+      "100theta_star": 1.0411913093330407,
+      "pull_100theta_sigma": 0.29454623561548715,
+      "chi2_DESI_13bins": 25.909150050240783,
+      "age_Gyr": 13.797158655123091,
+      "pull_age_sigma": 0.8107640070484389,
+      "z_pk_analytic": 0.0,
+      "w0_analytic": -1.0
+    },
+    "SDSS_DR7_fv0_0p785": {
+      "H0_km_s_Mpc": 66.68959040841,
+      "f_v0": 0.785,
+      "r_drag_Mpc": 147.10418886529538,
+      "100theta_star": 1.0411997680793201,
+      "pull_100theta_sigma": 0.32183251393618434,
+      "chi2_DESI_13bins": 9.987519401848697,
+      "age_Gyr": 13.749251392654974,
+      "pull_age_sigma": 0.639775655033744,
+      "z_pk_analytic": 0.4937140548805665,
+      "w0_analytic": -0.8225,
+      "Delta_chi2_vs_LCDM": -15.921630648392085,
+      "free_DE_shape_parameters": 0
+    },
+    "Wiltshire_fv0_0p762": {
+      "H0_km_s_Mpc": 67.77906148531756,
+      "f_v0": 0.762,
+      "r_drag_Mpc": 147.10418886529544,
+      "100theta_star": 1.0411125531716043,
+      "pull_100theta_sigma": 0.04049410194975354,
+      "chi2_DESI_13bins": 10.97596561437867,
+      "age_Gyr": 13.730539525505462,
+      "pull_age_sigma": 0.5729901373026396,
+      "z_pk_analytic": 0.36845970028220854,
+      "w0_analytic": -0.857,
+      "Delta_chi2_vs_LCDM": -14.933184435862113,
+      "free_DE_shape_parameters": 0
+    }
+  },
+  "conformal_62_audit": {
+    "SM_STr_M2_GeV2": -278688.46246072,
+    "SM_STr_M4_GeV4": -9968154985.932285,
+    "dN_s_conformal": 62,
+    "n1_bench": 56,
+    "n2_bench": 6,
+    "m1_GeV": 24.780828660211814,
+    "m2_GeV": 201.78348635433497,
+    "cauchy_schwarz_max_n2": 7.791538074832229,
+    "STr_M2_cancel_rel_err": 2.0886282984058424e-16,
+    "STr_M4_cancel_rel_err": 3.826883983052582e-16
+  },
+  "macro_count": 56
+}

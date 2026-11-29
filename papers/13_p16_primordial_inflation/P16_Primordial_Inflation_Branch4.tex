@@ -1,0 +1,416 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.1cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+
+\emergencystretch=2.5em
+\input{numbers_p16_primordial_inflation.tex}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+
+\definecolor{updNavy}{RGB}{20,52,92}
+\definecolor{updSlate}{RGB}{65,78,94}
+\definecolor{updBoxBg}{RGB}{245,248,252}
+
+\newtcolorbox{epistemicbox}[1]{
+  colback=updBoxBg,
+  colframe=updNavy,
+  fonttitle=\bfseries\small,
+  title=#1,
+  boxrule=0.6pt,
+  arc=2pt,
+  left=6pt,right=6pt,top=5pt,bottom=5pt
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{updSlate}H. Pavliuk --- UPD Branch 4 Paper P16: Primordial Inflation \& Critical-Boundary Closure}
+\fancyhead[R]{\small\color{updSlate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\tagAxiom}{\textsc{[AXIOM]}}
+\newcommand{\tagDerived}{\textsc{[DERIVED]}}
+\newcommand{\tagInput}{\textsc{[INPUT]}}
+\newcommand{\tagModel}{\textsc{[MODEL]}}
+\newcommand{\tagPostulate}{\textsc{[POSTULATE]}}
+\newcommand{\tagOpen}{\textsc{[OPEN]}}
+
+\title{\vspace{-0.9cm}\textbf{\Large Primordial Inflation from Conformal Phase Curvature: Spectral Observables $(n_s, r)$, One-Loop Scale Audit, and Critical Phase-Boundary Closure}\\[0.3em]
+\large Branch 4 Unified Programme --- Paper P16 (Concept DOI \href{https://doi.org/10.5281/zenodo.24338709}{10.5281/zenodo.24338709})}
+
+\author{\textbf{H. Pavliuk} (Hryhorii Pavliuk)\thanks{ORCID: \href{https://orcid.org/0009-0000-0899-3463}{0009-0000-0899-3463}. Independent Researcher. Paper P16 Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24338709}{10.5281/zenodo.24338709}. Core Monograph Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24226129}{10.5281/zenodo.24226129}. Repository: \url{https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours}.}}
+
+\date{Version 4.1.0-B4 --- November 29, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent
+We analyze primordial inflation in the Branch~4 Unified Phase Dynamics (UPD) programme (Core Monograph Concept DOI~\href{https://doi.org/10.5281/zenodo.24226129}{10.5281/zenodo.24226129}), where an effective Starobinsky-type conformal phase curvature action $S_{\mathrm{eff}} = \int d^4x\sqrt{-g}\,[\frac{1}{2}M_{\mathrm{Pl,red}}^2 R + \frac{\alpha}{12}R^2]$ ($M_{\mathrm{Pl,red}} = \pSixteenMplRed\,\mathrm{GeV}$) emerges from the Seeley--DeWitt expansion of the universal master-functional $\mathbf{\Psi}[\Sigma]$ regulated by the unitary double quartic Lee--Wick / Anselmi fakeon propagator $G_{\mathrm{LW}}^{(2)}(k)$ ($M_{\mathrm{UV}} = \pSixteenMuvGeV\,\mathrm{GeV}$). Exact numerical integration of the Einstein-frame Klein--Gordon and Friedmann equations down to $\epsilon_H = 1$ ($\phi_{\mathrm{end}} = \pSixteenPhiEnd\,M_{\mathrm{Pl,red}}$) yields at $N_* = 55$ ($\phi_* = \pSixteenPhiFiftyFive\,M_{\mathrm{Pl,red}}$): $n_s = \pSixteenNsFiftyFive$, $r = \pSixteenRFiftyFive$, $\alpha_s = \pSixteenAlpsFiftyFive$; at $N_* = 57$: $n_s = \pSixteenNsFiftySeven$, $r = \pSixteenRFiftySeven$; at $N_* = 60$: $n_s = \pSixteenNsSixty$, $r = \pSixteenRSixty$, $\alpha_s = \pSixteenAlpsSixty$ ($N_* = 50$: $n_s = \pSixteenNsFifty$, $r = \pSixteenRFifty$). These match Planck~2018 at sub-$1\sigma$ ($\pSixteenPullPlanckFF\sigma$, $\pSixteenPullPlanckFS\sigma$, $\pSixteenPullPlanckSixty\sigma$) and lie $\pSixteenBkMargin\times$ below the BICEP/Keck BK18 limit ($r < 0.036$), with mild $\pSixteenPullActSixty\sigma$--$\pSixteenPullActFF\sigma$ tension against ACT~DR6~2025.
+
+We next confront the $\pSixteenGapDex$-order one-loop amplitude shortfall ($\alpha_{\mathrm{1L}} = \pSixteenAlphaOneL$, $A_s = \pSixteenAsOneL$ vs.\ $\alpha_{\mathrm{req}} = \pSixteenAlphaReq$, $M_{\mathrm{req}} = \pSixteenMReqGeV\,\mathrm{GeV}$, shortfall $\pSixteenGapFac\times$) through a systematic three-mechanism boundary-state audit on the slow-roll benchmark ($n_s = \pSixteenSrNs$, $r = \pSixteenSrR$, $H_{\mathrm{inf}} = \pSixteenSrHInfGeV\,\mathrm{GeV}$). Mechanism~16A proves an algebraic no-go for dynamic horizon entropy $N_\partial(H) \propto 1/R$ (collapsing $R^2 \to R$), while a frozen boundary tower requires $N_{\mathrm{sp}} = \pSixteenNspReq$ at the Dvali species scale $\Lambda_{\mathrm{sp}} = \pSixteenLambdaSpGeV\,\mathrm{GeV}$ (\tagPostulate/\tagOpen). Mechanism~16C confirms that fakeon UV poles are decoupled at $(H_{\mathrm{inf}}/M_{\mathrm{UV}})^4 = \pSixteenSrUvPole$ (exact ODE: $\pSixteenUvSupp$), guaranteeing UV stability while giving a no-go for $\alpha$ enhancement. Crucially, Mechanism~16B resolves the amplitude gap via critical phase-boundary non-minimal coupling $\xi R\chi^2$: near the Core Monograph (Ch.~5) electroweak metastability boundary $\lambda_{\mathrm{eff}} \in [10^{-6}, 10^{-4}]$, the Einstein-frame potential reproduces the Starobinsky plateau identically ($A_s = 2.100\times 10^{-9}$) with moderate $\xi = \pSixteenXiLow$--$\pSixteenXiHigh$, keeping the vacuum unitarity cutoff $\Lambda_{U,\mathrm{vac}} = M_{\mathrm{Pl,red}}/\xi = \pSixteenLamUvacLow$--$\pSixteenLamUvacHigh\,\mathrm{GeV}$ strictly $\pSixteenLamUvacRatioLow\times$--$\pSixteenLamUvacRatioHigh\times$ above $H_{\mathrm{inf}}$ (\tagDerived/\tagPostulate\ on near-critical $\lambda_{\mathrm{eff}}$).
+\end{abstract}
+
+\clearpage
+\tableofcontents
+\vspace{0.7em}\hrule\vspace{0.7em}
+
+% ==============================================================================
+\section{Introduction and Branch 4 Epistemic Scope}
+\label{sec:intro}
+
+A self-contained ultraviolet completion of gravity and Standard Model gauge interactions must account not only for late-time kinematics and ultraviolet finiteness, but also for the primordial generation of nearly scale-invariant, adiabatic, Gaussian curvature perturbations~\cite{Planck2018Inf,BK18,ACTDR6}. Within the \emph{Unified Phase Dynamics of Feynman Path Contours} (UPD)~\cite{PavliukMonograph,PavliukP03}, no ad~hoc fundamental inflaton scalar field is added to the microscopic action. Instead, integrating out short-wavelength holonomy fluctuations of $\mathbf{\Psi}[\Sigma]$ regulated by the Branch~4 double quartic Lee--Wick / Anselmi fakeon propagator $G_{\mathrm{LW}}^{(2)}(k)$ naturally induces higher-curvature Seeley--DeWitt invariants, specifically the Starobinsky $R + \alpha R^2$ conformal phase curvature operator~\cite{Starobinsky1980,BirrellDavies1982}, alongside non-minimal conformal-boundary couplings $\xi R\chi^2$ of the elementary Higgs / phase-modulus sector analyzed in the Core Monograph (Ch.~5)~\cite{PavliukMonograph,BezrukovShaposhnikov2008}.
+
+The purpose of Paper~P16 (Version~4.1.0-B4) is threefold: (1)~to derive the exact Einstein-frame inflationary trajectory and spectral observables $(n_s, r, \alpha_s)$ via direct numerical Klein--Gordon + Friedmann integration without slow-roll approximations, checking UV stability under $G_{\mathrm{LW}}^{(2)}$ and confronting Planck~2018, BICEP/Keck~BK18, and ACT~DR6~2025; (2)~to perform an uncompromising one-loop trace-anomaly amplitude audit that quantifies the $\pSixteenGapDex$-order gap between $\alpha_{\mathrm{1L}}$ and $\alpha_{\mathrm{req}}$; and (3)~to evaluate three distinct boundary-state mechanisms (Mechanisms~16A, 16B, and~16C), demonstrating how critical phase-boundary non-minimal coupling $\xi R\chi^2$ near the Core Monograph (Ch.~5) electroweak metastability window eliminates the $10^{\pSixteenGapDex}$ gap while preserving strict vacuum perturbative unitarity.
+
+All 54 computed values are generated directly by \path{code/verify_p16_primordial_inflation.py} and injected via \path{numbers_p16_primordial_inflation.tex}.
+
+\begin{epistemicbox}{Epistemic Provenance Summary for Paper P16 (v4.1.0-B4)}
+\small
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \tagAxiom\ \textbf{UV foundation:} Master-functional $\mathbf{\Psi}[\Sigma]$ regulated by $G_{\mathrm{LW}}^{(2)}(k) = [k^2(1+s_{\min}^2 k^4)^2]^{-1}$ ($M_{\mathrm{UV}} = \pSixteenMuvGeV\,\mathrm{GeV}$), preserving ghost-free fakeon unitarity~\cite{PavliukMonograph,AnselmiPiva2018}.
+  \item \tagDerived\ \textbf{Exact results:} Conformal Weyl equivalence between Jordan $R + (\alpha/12)R^2$ and Einstein-frame Starobinsky plateau with $\alpha = (M_{\mathrm{Pl,red}}/M)^2$; exact ODE trajectories for $(n_s, r, \alpha_s)$ at $N_* = 50, 55, 57, 60$; UV decoupling $(H_{\mathrm{inf}}/M_{\mathrm{UV}})^4 = \pSixteenUvSupp$ (exact ODE) / $\pSixteenSrUvPole$ (SR); exact one-loop $\alpha_{\mathrm{1L}} = \pSixteenAlphaOneL$; Mechanism~16A algebraic no-go ($R^2 \to R$); and Mechanism~16B exact Einstein-frame plateau equivalence ($\alpha_{\mathrm{eff}} = 3\xi^2/\lambda_{\mathrm{eff}}$) with $\Lambda_{U,\mathrm{vac}}/H_{\mathrm{inf}} = \pSixteenLamUvacRatioLow\times$--$\pSixteenLamUvacRatioHigh\times$ for $\lambda_{\mathrm{eff}} \in [10^{-6}, 10^{-4}]$.
+  \item \tagInput\ \textbf{External observational benchmarks:} Planck~2018 ($A_s = (2.100\pm 0.030)\times 10^{-9}$, $n_s = 0.9649\pm 0.0042$)~\cite{Planck2018Inf}, BICEP/Keck BK18 ($r_{0.05} < 0.036$, $95\%$~CL)~\cite{BK18}, and ACT~DR6~2025 ($n_s = 0.9743\pm 0.0034$)~\cite{ACTDR6}.
+  \item \tagPostulate/\tagOpen\ \textbf{Boundary condition vs.\ pure-$R^2$ gap:} Purely geometric non-perturbative enhancement of $\alpha_{R^2}$ by $\pSixteenGapFac\times$ (or fixing a frozen boundary tower $N_{\mathrm{sp}} = \pSixteenNspReq$ in 16A) remains \tagOpen; under Mechanism~16B, closing the amplitude gap reduces to the near-critical metastability boundary $\lambda_{\mathrm{eff}} \in [10^{-6}, 10^{-4}]$ linked to the Core Monograph (Ch.~5)~\cite{PavliukMonograph} (\tagPostulate\ on exact top-quark criticality tuning).
+\end{itemize}
+\end{epistemicbox}
+
+% ==============================================================================
+\section{Conformal Phase Curvature Action from the Seeley--DeWitt Expansion}
+\label{sec:action}
+
+Expanding the one-loop effective action $\Gamma_{\mathrm{eff}}[g] = -i\ln\mathbf{\Psi}[\Sigma]$ over curved four-dimensional backgrounds via the Seeley--DeWitt heat kernel regulated by $F_{\mathrm{LW}}^{(2)}(k) = (1+s_{\min}^2 k^4)^{-2}$ yields the local curvature expansion~\cite{PavliukMonograph,PavliukP03,BirrellDavies1982} \tagDerived:
+\begin{equation}
+  S_{\mathrm{eff}}[g]
+  = \int d^4x\,\sqrt{-g}\left[
+    \frac{M_{\mathrm{Pl,red}}^2}{2}\,R
+    + \frac{\alpha}{12}\,R^2
+    + \mathcal{O}\!\left(s_{\min}^2 R\,\Box^2 R\right)
+  \right],
+  \label{eq:p16_seff}
+\end{equation}
+where $M_{\mathrm{Pl,red}} = M_P / \sqrt{8\pi} = \pSixteenMplRed\,\mathrm{GeV}$ is the reduced Planck mass, and the Weyl-squared operator $C_{\mu\nu\rho\sigma}^2$ is controlled by the Anselmi fakeon projection of $G_{\mathrm{LW}}^{(2)}$ so no Ostrogradsky ghost propagates on-shell~\cite{AnselmiPiva2018}. Writing the Starobinsky scalaron mass $M$ in the canonical form $\frac{M_{\mathrm{Pl,red}}^2}{2}\,[R + R^2/(6 M^2)]$ establishes the exact \emph{dimensionless} matching identity \tagDerived:
+\begin{equation}
+  \frac{\alpha}{12} = \frac{M_{\mathrm{Pl,red}}^2}{12\,M^2}
+  \;\;\Longleftrightarrow\;\;
+  \alpha = \left(\frac{M_{\mathrm{Pl,red}}}{M}\right)^2.
+  \label{eq:p16_alpha_match}
+\end{equation}
+Equation~\eqref{eq:p16_alpha_match} corrects dimensional ambiguities in older literature where $\alpha$ was written with mass-squared units: $\alpha$ is strictly dimensionless in natural units ($\hbar = c = 1$), while the Lagrangian $R^2$ coefficient is $\alpha_{R^2} \equiv \alpha/12$.
+
+\subsection{Exact Conformal Transformation to the Einstein Frame}
+\label{sec:einstein_frame}
+
+Introducing an auxiliary scalar $\chi$ to rewrite Eq.~\eqref{eq:p16_seff} linearly in $R$,
+\begin{equation}
+  S_{\mathrm{eff}}[g,\chi] = \int d^4x\,\sqrt{-g}\left[
+    \frac{M_{\mathrm{Pl,red}}^2}{2}\left(1 + \frac{\chi}{3 M^2}\right) R
+    - \frac{M_{\mathrm{Pl,red}}^2}{12 M^2}\,\chi^2
+  \right],
+  \label{eq:p16_aux}
+\end{equation}
+whose algebraic equation of motion recovers $\chi = R$, we perform the exact conformal Weyl rescaling $\tilde{g}_{\mu\nu} = \Omega^2 g_{\mu\nu}$ with $\Omega^2 \equiv 1 + \chi/(3 M^2) = \exp\!\left(\sqrt{2/3}\,\phi / M_{\mathrm{Pl,red}}\right)$ \tagDerived. Transforming the Ricci scalar $\sqrt{-g}\,\Omega^2 R = \sqrt{-\tilde{g}}\,[\tilde{R} - 6\tilde{g}^{\mu\nu}\partial_\mu\ln\Omega\,\partial_\nu\ln\Omega]$ produces the canonical Einstein-frame action of the conformal phase scalaron $\phi$:
+\begin{align}
+  S_E[\tilde{g},\phi] &= \int d^4x\,\sqrt{-\tilde{g}}\left[
+    \frac{M_{\mathrm{Pl,red}}^2}{2}\,\tilde{R}
+    - \frac{1}{2}\,\tilde{g}^{\mu\nu}\partial_\mu\phi\,\partial_\nu\phi
+    - V(\phi)
+  \right],
+  \label{eq:p16_se} \\
+  V(\phi) &= \frac{3}{4}\,M^2 M_{\mathrm{Pl,red}}^2\left(1 - e^{-\sqrt{2/3}\,\phi/M_{\mathrm{Pl,red}}}\right)^2.
+  \label{eq:p16_vphi}
+\end{align}
+For $\phi \gg M_{\mathrm{Pl,red}}$, Eq.~\eqref{eq:p16_vphi} forms an exponentially flat inflationary plateau $V(\phi) \to \frac{3}{4} M^2 M_{\mathrm{Pl,red}}^2$ (Fig.~\ref{fig:p16}(a)). Because the Branch~4 UV fakeon regulator $G_{\mathrm{LW}}^{(2)}(k)$ introduces quartic derivative corrections scaling as $(E/M_{\mathrm{UV}})^4$, evaluating this ratio at the exact-ODE inflationary Hubble scale $H_{\mathrm{inf}} = \pSixteenHInfGeV\,\mathrm{GeV}$ yields \tagDerived:
+\begin{equation}
+  \left(\frac{H_{\mathrm{inf}}}{M_{\mathrm{UV}}}\right)^4 = \pSixteenUvSupp \;\ll\; 1,
+  \label{eq:p16_uv_stab}
+\end{equation}
+proving that higher-order fakeon poles preserve the flatness and perturbative stability of the inflationary plateau to $27$ orders of magnitude.
+
+% ==============================================================================
+\section{Exact Klein--Gordon + Friedmann Integration and Spectral Observables}
+\label{sec:ode}
+
+Rather than relying solely on truncated leading-order slow-roll expressions ($n_s \simeq 1 - 2/N_*$, $r \simeq 12/N_*^2$), \path{verify_p16_primordial_inflation.py} integrates the full coupled dimensionless Einstein-frame equations ($M_{\mathrm{Pl,red}} = 1$, $M = 1$) \tagDerived:
+\begin{equation}
+  \ddot{\phi} + 3 H \dot{\phi} + V'(\phi) = 0,
+  \qquad
+  H^2 = \frac{1}{3}\left(\frac{1}{2}\dot{\phi}^2 + V(\phi)\right),
+  \qquad
+  \frac{dN}{dt} = H,
+  \label{eq:p16_kg}
+\end{equation}
+via adaptive Runge--Kutta (\texttt{RK45}, $\mathrm{rtol}=10^{-10}$, $\mathrm{atol}=10^{-12}$) from $\phi_0 = 5.65\,M_{\mathrm{Pl,red}}$ down to the exact inflation-end event $\epsilon_H \equiv -\dot{H}/H^2 = \frac{1}{2}\dot{\phi}^2/H^2 = 1$, which occurs at $\phi_{\mathrm{end}} = \pSixteenPhiEnd\,M_{\mathrm{Pl,red}}$.
+
+Along the exact trajectory, the Hubble flow parameters $\epsilon_1 = \epsilon_H$ and $\epsilon_2 = d\ln\epsilon_H / dN$ determine the primordial scalar tilt, tensor-to-scalar ratio, spectral running, and normalized scalar amplitude at horizon crossing $N_*$ e-folds before termination \tagDerived:
+\begin{equation}
+  n_s = 1 - 2\epsilon_1 - \epsilon_2,
+  \qquad
+  r = 16\epsilon_1,
+  \qquad
+  \alpha_s = \frac{dn_s}{dN},
+  \qquad
+  \frac{A_s}{(M/M_{\mathrm{Pl,red}})^2} = \frac{H^2}{8\pi^2\,\epsilon_1}.
+  \label{eq:p16_obs_eqs}
+\end{equation}
+At leading slow-roll order, the scalar amplitude satisfies $A_s/(M/M_{\mathrm{Pl,red}})^2 \simeq N_*^2 / (24\pi^2)$ (verifying the standard $24\pi^2$ denominator rather than erroneous $18\pi^2$ factors in older literature); at $N_* = 55$, exact ODE integration yields $A_s/(M/M_{\mathrm{Pl,red}})^2 = \pSixteenAsOverMFiftyFive$, matching $N_*^2/(24\pi^2) = 12.77$ within the expected $\mathcal{O}(1/N_*)$ next-to-leading shift of $\pSixteenDiffAnaPct\%$.
+
+Table~\ref{tab:p16_obs} and Fig.~\ref{fig:p16}(b) summarize the exact ODE results across $N_* \in \{50, 55, 57, 60\}$ compared against Planck~2018~\cite{Planck2018Inf}, BICEP/Keck BK18~\cite{BK18}, and ACT~DR6~2025~\cite{ACTDR6}:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Planck~2018 Agreement (PASS):} Across $N_* = 55$--$60$, $n_s$ spans $\pSixteenNsFiftyFive$--$\pSixteenNsSixty$ ($\pSixteenPullPlanckFF\sigma$, $\pSixteenPullPlanckFS\sigma$, and $\pSixteenPullPlanckSixty\sigma$ vs.\ Planck~2018 $n_s = 0.9649 \pm 0.0042$), with tiny negative running $\alpha_s = \pSixteenAlpsFiftyFive$ ($N_*=55$) to $\pSixteenAlpsSixty$ ($N_*=60$), fully consistent with Planck~2018 $\alpha_s = -0.0045 \pm 0.0067$.
+  \item \textbf{BICEP/Keck BK18 Tensor Bound (PASS):} At $N_* = 55$, $r = \pSixteenRFiftyFive$ lies a factor of $\pSixteenBkMargin\times$ below the $95\%$~CL upper limit $r_{0.05} < 0.036$, placing it squarely within the prime discovery target ($r \sim 3$--$4\times 10^{-3}$) of LiteBIRD~\cite{LiteBIRD2023} and CMB-S4.
+  \item \textbf{ACT~DR6~2025 Tension Audit:} Recent combined ACT~DR6 + Planck + DESI analyses favor a slightly bluer tilt $n_s = 0.9743 \pm 0.0034$~\cite{ACTDR6}, creating a transparent $\pSixteenPullActFF\sigma$ tension at $N_* = 55$ that relaxes to $\pSixteenPullActSixty\sigma$ at $N_* = 60$ (higher reheating temperature). Future Simons Observatory and LiteBIRD measurements will definitively test this e-fold window.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact numerical Einstein-frame ODE observables for conformal phase curvature inflation across $N_* \in \{50, 55, 57, 60\}$ e-folds compared against Planck~2018~\cite{Planck2018Inf}, BK18~\cite{BK18}, and ACT~DR6~2025~\cite{ACTDR6}.}
+\label{tab:p16_obs}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+E-folds $N_*$ & $\phi_* / M_{\mathrm{Pl,red}}$ & $n_s$ (ODE) & $r$ (ODE) & $\alpha_s$ (ODE) & Pull vs.\ Planck $n_s$ & Pull vs.\ ACT DR6 & BK18 Margin \\
+\midrule
+$50$ & $5.210$ & $\pSixteenNsFifty$ & $\pSixteenRFifty$ & $-7.68\times 10^{-4}$ & $-0.94\sigma$ & $-3.93\sigma$ & $8.2\times$ \\
+$55$ (fiducial) & $\pSixteenPhiFiftyFive$ & $\pSixteenNsFiftyFive$ & $\pSixteenRFiftyFive$ & $\pSixteenAlpsFiftyFive$ & $\pSixteenPullPlanckFF\sigma$ & $\pSixteenPullActFF\sigma$ & $\pSixteenBkMargin\times$ \\
+$57$ & $5.363$ & $\pSixteenNsFiftySeven$ & $\pSixteenRFiftySeven$ & $-5.93\times 10^{-4}$ & $\pSixteenPullPlanckFS\sigma$ & $-2.54\sigma$ & $10.6\times$ \\
+$60$ & $5.424$ & $\pSixteenNsSixty$ & $\pSixteenRSixty$ & $\pSixteenAlpsSixty$ & $\pSixteenPullPlanckSixty\sigma$ & $\pSixteenPullActSixty\sigma$ & $11.7\times$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{fig_p16_primordial_inflation.png}
+\caption{Four-panel audit of Branch~4 Paper~P16 (v4.1.0-B4): (a)~identical Einstein-frame Starobinsky and Mechanism~16B $\xi R\chi^2$ plateau potential with Mechanism~16C fakeon UV decoupling $(H_{\mathrm{inf}}/M_{\mathrm{UV}})^4 = \pSixteenSrUvPole$; (b)~exact ODE and 16B slow-roll predictions in the $(n_s, r)$ plane compared against Planck~2018, BICEP/Keck BK18, and ACT~DR6~2025; (c)~Mechanism~16B vacuum and inflationary unitarity cutoffs $\Lambda_{U,\mathrm{vac}}$, $\Lambda_{U,\mathrm{inf}}$ across $\lambda_{\mathrm{eff}}$, showing strict unitarity ($\pSixteenLamUvacRatioLow\times$--$\pSixteenLamUvacRatioHigh\times$ above $H_{\mathrm{inf}}$) inside the Core Monograph (Ch.~5) electroweak critical window $\lambda_{\mathrm{eff}} \in [10^{-6}, 10^{-4}]$ compared to the Mechanism~16A Dvali species scale $\Lambda_{\mathrm{sp}}$; and (d)~one-loop $R^2$ amplitude shortfall ($10^{\pSixteenGapDex}$) contrasted with exact Mechanism~16B closure $\alpha_{\mathrm{eff}} = 3\xi^2/\lambda_{\mathrm{eff}}$.}
+\label{fig:p16}
+\end{figure}
+
+% ==============================================================================
+\section{One-Loop Trace-Anomaly Scale Audit and Epistemic Transparency}
+\label{sec:oneloop_audit}
+
+While the \emph{shape} observables $(n_s, r, \alpha_s)$ of Starobinsky conformal curvature inflation are fixed purely by the dimensionless plateau geometry independent of $\alpha$, the \emph{amplitude} $A_s$ of primordial curvature fluctuations directly probes the magnitude of the dimensionless $R^2$ coupling $\alpha = (M_{\mathrm{Pl,red}}/M)^2$. Here Branch~4 enforces strict epistemic honesty rather than concealing a perturbative scale mismatch.
+
+\begin{proposition}[The $\pSixteenGapDex$-Order One-Loop Scale Shortfall \tagDerived\tagOpen]
+For the Standard Model particle spectrum ($N_s = 4$ real Higgs components, $N_{\mathrm{Weyl}} = 45$ Weyl fermions, $N_v = 12$ gauge bosons), the perturbative one-loop conformal trace-anomaly coefficient of the $\Box R$ / $R^2$ sector is
+\begin{equation}
+  \alpha_{\mathrm{1L}} = 12\,k_2 = \frac{N_s + 3 N_{\mathrm{Weyl}} + 12 N_v}{240\pi^2} = \frac{283}{240\pi^2} = \pSixteenAlphaOneL.
+  \label{eq:p16_alpha1l}
+\end{equation}
+Inserting $\alpha = \alpha_{\mathrm{1L}}$ into the exact ODE amplitude relation at $N_* = 55$ yields $A_s(\alpha_{\mathrm{1L}}) = \pSixteenAsOneL \gg 1$ (catastrophic breakdown of perturbativity). By contrast, matching the observed COBE/Planck scalar amplitude $A_s = 2.100\times 10^{-9}$ \tagInput\ requires
+\begin{equation}
+  M_{\mathrm{req}}(N_*=55) = \pSixteenMReqGeV\,\mathrm{GeV},
+  \qquad
+  \alpha_{\mathrm{req}}(N_*=55) = \left(\frac{M_{\mathrm{Pl,red}}}{M_{\mathrm{req}}}\right)^2 = \pSixteenAlphaReq,
+  \label{eq:p16_alphareq}
+\end{equation}
+(and $\alpha_{\mathrm{req}}(N_*=60) = \pSixteenAlphaReqSixty$), leaving an exact dimensionless enhancement gap of
+\begin{equation}
+  \frac{\alpha_{\mathrm{req}}(N_*=55)}{\alpha_{\mathrm{1L}}} = \pSixteenGapFac = 10^{\pSixteenGapDex}.
+  \label{eq:p16_gap}
+\end{equation}
+\end{proposition}
+
+\begin{remark}[Regularization Scheme Dependence of Local $R^2$ \tagOpen]
+In curved-spacetime quantum field theory~\cite{BirrellDavies1982}, the local $\Box R$ coefficient in the conformal trace anomaly is intrinsically regularization-dependent because it can be shifted by an arbitrary finite local $R^2$ counterterm in the bare action. Thus, Eq.~\eqref{eq:p16_gap} proves rigorously that one-loop perturbative trace anomalies alone cannot fix $\alpha_{\mathrm{req}} \sim 6.45\times 10^9$. Generating a purely geometric $R^2$ stiffness $\alpha \sim 10^{9}$--$10^{10}$ dynamically from collective non-perturbative contour condensation remains \tagOpen, motivating the three-mechanism boundary-state investigation of Section~\ref{sec:boundary_states}.
+\end{remark}
+
+\begin{table}[htbp]
+\centering
+\caption{One-loop trace-anomaly vs.\ COBE/Planck amplitude scale audit at $N_* = 55$ under Branch~4 $G_{\mathrm{LW}}^{(2)}$ regularization.}
+\label{tab:p16_scale}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Quantity & Value & Physical Interpretation & Provenance \\
+\midrule
+Reduced Planck mass $M_{\mathrm{Pl,red}}$ & $\pSixteenMplRed\,\mathrm{GeV}$ & Einstein-frame canonical scale & \tagDerived \\
+Branch~4 fakeon UV scale $M_{\mathrm{UV}}$ & $\pSixteenMuvGeV\,\mathrm{GeV}$ & $N_G = 48$ double quartic cutoff & \tagDerived \\
+1-loop SM $R^2$ coefficient $\alpha_{\mathrm{1L}}$ & $\pSixteenAlphaOneL$ & $283/(240\pi^2)$ ($4s, 45w, 12v$) & \tagDerived \\
+1-loop predicted amplitude $A_s(\alpha_{\mathrm{1L}})$ & $\pSixteenAsOneL$ & Violates perturbativity ($A_s \gg 1$) & \tagDerived \\
+COBE/Planck required scalaron mass $M_{\mathrm{req}}$ & $\pSixteenMReqGeV\,\mathrm{GeV}$ & $A_s = 2.100\times 10^{-9}$ at $N_* = 55$ & \tagInput\tagDerived \\
+Required dimensionless coupling $\alpha_{\mathrm{req}}$ & $\pSixteenAlphaReq$ & $(M_{\mathrm{Pl,red}}/M_{\mathrm{req}})^2$ ($\pSixteenAlphaReqSixty$ at $N_*=60$) & \tagDerived \\
+Enhancement shortfall $\alpha_{\mathrm{req}}/\alpha_{\mathrm{1L}}$ & $\pSixteenGapFac$ ($10^{\pSixteenGapDex}$) & Pure-1-loop $R^2$ deficit (closed by 16B) & \tagOpen \\
+UV stability ratio $(H_{\mathrm{inf}}/M_{\mathrm{UV}})^4$ & $\pSixteenUvSupp$ & Fakeon poles decoupled during slow roll & \tagDerived \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\section{Boundary-State Resolution of the Inflation Amplitude Gap}
+\label{sec:boundary_states}
+
+To test whether boundary or critical-state physics within UPD can close the $10^{\pSixteenGapDex}$ gap of Eq.~\eqref{eq:p16_gap} without introducing arbitrary free parameters, \path{verify_p16_primordial_inflation.py} evaluates three mathematically distinct boundary mechanisms on the exact potential-slow-roll Starobinsky benchmark at $N_* = 55$ ($\epsilon_V(\phi_{\mathrm{end}}^{\mathrm{SR}}) = 1$):
+\begin{equation}
+  n_s^{\mathrm{SR}} = \pSixteenSrNs,
+  \quad
+  r^{\mathrm{SR}} = \pSixteenSrR,
+  \quad
+  M_{\mathrm{req}}^{\mathrm{SR}} = \pSixteenSrMReqGeV\,\mathrm{GeV},
+  \quad
+  H_{\mathrm{inf}}^{\mathrm{SR}} = \pSixteenSrHInfGeV\,\mathrm{GeV},
+  \label{eq:p16_sr_bench}
+\end{equation}
+corresponding to $\alpha_{\mathrm{req}}^{\mathrm{SR}} = (M_{\mathrm{Pl,red}}/M_{\mathrm{req}}^{\mathrm{SR}})^2 = \pSixteenSrAlphaReq$ and Lagrangian $R^2$ coefficient $\alpha_{R^2,\mathrm{req}} = \alpha_{\mathrm{req}}^{\mathrm{SR}}/12 = \pSixteenSrAlphaRtwo$. Note that Eq.~\eqref{eq:p16_sr_bench} agrees with the full Klein--Gordon ODE trajectory of Section~\ref{sec:ode} to within $2\%$ ($H_{\mathrm{inf}} = \pSixteenHInfGeV\,\mathrm{GeV}$, $M_{\mathrm{req}} = \pSixteenMReqGeV\,\mathrm{GeV}$), with the tiny difference reflecting the exact kinetic end-point shift between $\epsilon_V = 1$ and $\epsilon_H = 1$.
+
+\subsection{Mechanism 16A: Horizon-Boundary Entropy No-Go and Dvali Species Scale}
+\label{sec:mech_16a}
+
+At the inflationary de~Sitter horizon $R_H = H_{\mathrm{inf}}^{-1}$, the Gibbons--Hawking horizon entropy and the count of minimal UPD path-contour cells ($s_{\min} = \ell_P^2 / 48$) on the horizon boundary $S_H^2$ are \tagDerived:
+\begin{equation}
+  S_{\mathrm{GH}}(H_{\mathrm{inf}}) = 8\pi^2\left(\frac{M_{\mathrm{Pl,red}}}{H_{\mathrm{inf}}^{\mathrm{SR}}}\right)^2 = \pSixteenSghEntropy,
+  \qquad
+  N_\partial(H_{\mathrm{inf}}) = 48\,S_{\mathrm{GH}} = \pSixteenNEdgeCells.
+  \label{eq:p16_16a_sgh}
+\end{equation}
+A tempting conjecture is that horizon edge states dynamically multiply the one-loop coefficient, $\alpha_{\mathrm{eff}}(H) \propto N_\partial(H)$. However, an immediate algebraic no-go kills any dynamic horizon scaling: since $N_\partial(H) \propto H^{-2} \propto R^{-1}$ in quasi-de~Sitter space ($R \simeq 12 H^2$),
+\begin{equation}
+  \alpha_{\mathrm{eff}}(R)\,R^2 \;\propto\; \left(\frac{1}{R}\right) R^2 \;=\; \mathrm{const}\cdot R,
+  \label{eq:p16_16a_nogo}
+\end{equation}
+which algebraically collapses the Starobinsky $R^2$ operator back into an Einstein--Hilbert $R$ term and destroys the inflationary plateau \tagDerived.
+
+The only way a multiplicity $N_{\mathrm{sp}}$ can enhance a genuine $R^2$ operator is as a \emph{frozen} boundary/brane tower of heavy modes decoupled below the inflationary scale. Matching $\alpha_{\mathrm{req}}^{\mathrm{SR}} / \alpha_{\mathrm{1L}}$ requires a tower multiplicity
+\begin{equation}
+  N_{\mathrm{sp}} = \frac{\alpha_{\mathrm{req}}^{\mathrm{SR}}}{\alpha_{\mathrm{1L}}} = \pSixteenNspReq,
+  \qquad
+  \Lambda_{\mathrm{sp}} = \frac{M_{\mathrm{Pl,red}}}{\sqrt{N_{\mathrm{sp}}}} = \pSixteenLambdaSpGeV\,\mathrm{GeV}
+  \quad \left(\frac{\Lambda_{\mathrm{sp}}}{H_{\mathrm{inf}}^{\mathrm{SR}}} = \pSixteenLambdaSpOverH\right),
+  \label{eq:p16_16a_dvali}
+\end{equation}
+where $\Lambda_{\mathrm{sp}}$ is the Dvali species scale~\cite{Dvali2010}. Remarkable though it is that $\Lambda_{\mathrm{sp}} \sim H_{\mathrm{inf}}$ simultaneously saturates induced gravity ($N_{\mathrm{sp}}\Lambda_{\mathrm{sp}}^2 = M_{\mathrm{Pl,red}}^2$) and generates $\alpha_{R^2} \sim 10^8$--$10^9$ without light low-energy species, $\Lambda_{\mathrm{sp}}/H_{\mathrm{inf}}^{\mathrm{SR}} = \pSixteenLambdaSpOverH < 1$ places the species cutoff slightly below $H_{\mathrm{inf}}$, and deriving a frozen multiplicity $N_{\mathrm{sp}} = \pSixteenNspReq$ from $\mathbf{\Psi}[\Sigma]$ without inserting it by hand remains \tagPostulate/\tagOpen.
+
+\subsection{Mechanism 16C: Fakeon UV Pole Decoupling Audit}
+\label{sec:mech_16c}
+
+Could the Branch~4 double quartic Lee--Wick / fakeon poles of $G_{\mathrm{LW}}^{(2)}(k) = [k^2(1 + k^4/M_{\mathrm{UV}}^4)^2]^{-1}$ near the UV conformal boundary enhance $\alpha$? Evaluating the quartic pole ratio on the slow-roll benchmark yields \tagDerived:
+\begin{equation}
+  \left(\frac{H_{\mathrm{inf}}^{\mathrm{SR}}}{M_{\mathrm{UV}}}\right)^4 = \pSixteenSrUvPole
+  \qquad \left(\text{exact ODE: } \pSixteenUvSupp\right).
+  \label{eq:p16_16c}
+\end{equation}
+Mechanism~16C is therefore a strict \emph{no-go} for generating $\alpha_{\mathrm{req}}$, while simultaneously certifying that UV fakeon poles cannot destabilize the inflationary plateau against Planckian corrections.
+
+\subsection{Mechanism 16B: Critical Phase-Boundary Non-Minimal Coupling $\xi R \chi^2$ (Breakthrough)}
+\label{sec:mech_16b}
+
+In contrast to Mechanisms~16A and~16C, a direct resolution emerges from the conformal-boundary non-minimal coupling $\xi R \chi^2$ of the elementary Higgs / phase-modulus condensate $\chi$ already established in the Core Monograph (Ch.~5)~\cite{PavliukMonograph,BezrukovShaposhnikov2008}:
+\begin{equation}
+  S_{\mathrm{16B}}[g,\chi] = \int d^4x\,\sqrt{-g}\left[
+    \frac{M_{\mathrm{Pl,red}}^2 + \xi\,\chi^2}{2}\,R
+    - \frac{1}{2}\,g^{\mu\nu}\partial_\mu\chi\,\partial_\nu\chi
+    - \frac{\lambda_{\mathrm{eff}}}{4}\,\chi^4
+  \right].
+  \label{eq:p16_16b_action}
+\end{equation}
+Performing the exact Weyl rescaling $\tilde{g}_{\mu\nu} = (1 + \xi\chi^2/M_{\mathrm{Pl,red}}^2)\,g_{\mu\nu}$ in the large-field regime ($\xi\chi^2 \gg M_{\mathrm{Pl,red}}^2$) maps Eq.~\eqref{eq:p16_16b_action} onto the canonical Einstein-frame potential \tagDerived:
+\begin{equation}
+  V_E(\phi) = \frac{\lambda_{\mathrm{eff}}\,M_{\mathrm{Pl,red}}^4}{4\,\xi^2}
+  \left(1 - e^{-\sqrt{2/3}\,\phi/M_{\mathrm{Pl,red}}}\right)^2,
+  \label{eq:p16_16b_ve}
+\end{equation}
+which is \emph{mathematically identical} to the Starobinsky plateau Eq.~\eqref{eq:p16_vphi} with effective scalaron mass and stiffness
+\begin{equation}
+  M_{\mathrm{eff}}^2 = \frac{\lambda_{\mathrm{eff}}}{3\,\xi^2}\,M_{\mathrm{Pl,red}}^2
+  \;\;\Longleftrightarrow\;\;
+  \alpha_{\mathrm{eff}} \equiv \left(\frac{M_{\mathrm{Pl,red}}}{M_{\mathrm{eff}}}\right)^2 = \frac{3\,\xi^2}{\lambda_{\mathrm{eff}}}.
+  \label{eq:p16_16b_map}
+\end{equation}
+Consequently, reproducing the exact Planck amplitude $A_s = 2.100\times 10^{-9}$, $n_s^{\mathrm{SR}} = \pSixteenSrNs$, and $r^{\mathrm{SR}} = \pSixteenSrR$ fixes the single universal ratio \tagDerived:
+\begin{equation}
+  \frac{\xi}{\sqrt{\lambda_{\mathrm{eff}}}}
+  = \frac{M_{\mathrm{Pl,red}}}{\sqrt{3}\,M_{\mathrm{req}}^{\mathrm{SR}}}
+  = \pSixteenXiOverSqrtLam.
+  \label{eq:p16_16b_ratio}
+\end{equation}
+
+\begin{proposition}[Elimination of the $10^{\pSixteenGapDex}$ Amplitude Gap and Unitarity Safety \tagDerived/\tagPostulate]
+At tree-level electroweak quartic coupling ($\lambda_{\mathrm{eff}} = 0.1293$), Eq.~\eqref{eq:p16_16b_ratio} demands $\xi = \pSixteenXiSmTree$, pushing the vacuum unitarity cutoff $\Lambda_{U,\mathrm{vac}} = M_{\mathrm{Pl,red}}/\xi$ down to $\sim 9.8\,H_{\mathrm{inf}}^{\mathrm{SR}}$ (the classic Higgs-inflation unitarity concern~\cite{Bezrukov2011}). However, the Core Monograph (Ch.~5)~\cite{PavliukMonograph} independently establishes that two-loop renormalization-group running under $G_{\mathrm{LW}}^{(2)}$ drives the Standard Model quartic coupling directly to the near-critical metastability boundary $\lambda_{\mathrm{eff}} \in [10^{-6}, 10^{-4}]$ at inflationary scales. Across this critical boundary window:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item Only moderate non-minimal coupling $\xi = \pSixteenXiLow$ ($\lambda_{\mathrm{eff}} = 10^{-6}$) to $\xi = \pSixteenXiHigh$ ($\lambda_{\mathrm{eff}} = 10^{-4}$) is required (reaching $\xi = 1$ at $\lambda_{\mathrm{eff}} = \pSixteenLamXiOne$), generating $\alpha_{\mathrm{eff}} = 3\xi^2/\lambda_{\mathrm{eff}} = \pSixteenSrAlphaReq$ directly with \emph{zero} need for a $10^{\pSixteenGapDex}$-fold $R^2$ loop enhancement (Fig.~\ref{fig:p16}(d)).
+  \item The strict vacuum unitarity cutoff $\Lambda_{U,\mathrm{vac}} = M_{\mathrm{Pl,red}}/\xi = \pSixteenLamUvacLow$--$\pSixteenLamUvacHigh\,\mathrm{GeV}$ stays $\pSixteenLamUvacRatioLow\times$--$\pSixteenLamUvacRatioHigh\times$ \emph{above} $H_{\mathrm{inf}}^{\mathrm{SR}} = \pSixteenSrHInfGeV\,\mathrm{GeV}$, while the large-field inflationary background cutoff $\Lambda_{U,\mathrm{inf}} = M_{\mathrm{Pl,red}}/\sqrt{\xi}$~\cite{Bezrukov2011} lies $\pSixteenLamUinfRatioLow\times$--$\pSixteenLamUinfRatioHigh\times$ above $H_{\mathrm{inf}}^{\mathrm{SR}}$ (Fig.~\ref{fig:p16}(c)).
+\end{enumerate}
+The sole remaining \tagPostulate\ requirement is the boundary condition placing $\lambda_{\mathrm{eff}}(\mu_{\mathrm{inf}}) \in [10^{-6}, 10^{-4}]$ (corresponding to top-quark mass $m_t$ within $\sim 0.5\sigma$ of the Core Monograph (Ch.~5) electroweak criticality boundary).
+\end{proposition}
+
+\begin{table}[htbp]
+\centering
+\caption{Quantitative audit of boundary-state mechanisms (16A, 16B, 16C) evaluated on the $N_* = 55$ slow-roll benchmark ($n_s = \pSixteenSrNs$, $r = \pSixteenSrR$, $H_{\mathrm{inf}}^{\mathrm{SR}} = \pSixteenSrHInfGeV\,\mathrm{GeV}$, $\alpha_{\mathrm{req}}^{\mathrm{SR}} = \pSixteenSrAlphaReq$).}
+\label{tab:p16_boundary}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Mechanism & Key Formula / Scale & Computed Benchmark & Unitarity / Consistency & Verdict \\
+\midrule
+16A (dynamic $N_\partial$) & $\alpha(R) \propto S_{\mathrm{GH}} \propto 1/R$ & $S_{\mathrm{GH}} = \pSixteenSghEntropy$, $N_\partial = \pSixteenNEdgeCells$ & Collapses $\alpha(R)R^2 \to R$ & \textsc{NO-GO} \tagDerived \\
+16A (frozen tower) & $\Lambda_{\mathrm{sp}} = M_{\mathrm{Pl,red}}/\sqrt{N_{\mathrm{sp}}}$ & $N_{\mathrm{sp}} = \pSixteenNspReq$, $\Lambda_{\mathrm{sp}} = \pSixteenLambdaSpGeV\,\mathrm{GeV}$ & $\Lambda_{\mathrm{sp}}/H_{\mathrm{inf}}^{\mathrm{SR}} = \pSixteenLambdaSpOverH$ & \tagPostulate/\tagOpen \\
+16B (SM tree $\lambda$) & $\xi = (\xi/\sqrt{\lambda})\sqrt{0.1293}$ & $\xi = \pSixteenXiSmTree$ ($\xi/\sqrt{\lambda} = \pSixteenXiOverSqrtLam$) & $\Lambda_{U,\mathrm{vac}}/H_{\mathrm{inf}}^{\mathrm{SR}} = 9.8\times$ & Marginal \tagDerived \\
+16B (Ch.~5 $\lambda = 10^{-4}$) & $\alpha_{\mathrm{eff}} = 3\xi^2/\lambda_{\mathrm{eff}}$ & $\xi = \pSixteenXiHigh$, $\Lambda_{U,\mathrm{vac}} = \pSixteenLamUvacLow\,\mathrm{GeV}$ & $\Lambda_{U,\mathrm{vac}}/H = \pSixteenLamUvacRatioLow\times$; $\Lambda_{U,\mathrm{inf}}/H = \pSixteenLamUinfRatioLow\times$ & \textbf{CLOSES GAP} \tagDerived/\tagPostulate \\
+16B (Ch.~5 $\lambda = 10^{-6}$) & $\alpha_{\mathrm{eff}} = 3\xi^2/\lambda_{\mathrm{eff}}$ & $\xi = \pSixteenXiLow$, $\Lambda_{U,\mathrm{vac}} = \pSixteenLamUvacHigh\,\mathrm{GeV}$ & $\Lambda_{U,\mathrm{vac}}/H = \pSixteenLamUvacRatioHigh\times$; $\Lambda_{U,\mathrm{inf}}/H = \pSixteenLamUinfRatioHigh\times$ & \textbf{CLOSES GAP} \tagDerived/\tagPostulate \\
+16B ($\mathcal{O}(1)$ limit) & $\xi = 1$ boundary & $\lambda_{\mathrm{eff}} = \pSixteenLamXiOne$ & $\Lambda_{U,\mathrm{vac}} = M_{\mathrm{Pl,red}}$ & Exact limit \tagDerived \\
+16C (fakeon UV pole) & $(H_{\mathrm{inf}}^{\mathrm{SR}}/M_{\mathrm{UV}})^4$ & $\pSixteenSrUvPole$ (exact ODE $\pSixteenUvSupp$) & Guarantees UV stability & \textsc{NO-GO} for $\alpha$ \tagDerived \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\section{Falsifiable Signatures and Programme Linkage}
+\label{sec:linkage}
+
+Paper~P16 makes three sharp experimental and cross-sector predictions testable in the coming decade:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Primordial $B$-Mode Detection Window:} Both the pure-$R^2$ plateau and the Mechanism~16B critical phase-boundary plateau predict $r = \pSixteenRSixty$--$\pSixteenRFiftyFive$ ($N_* = 60$--$55$, SR $N_*=55$: $\pSixteenSrR$). LiteBIRD~\cite{LiteBIRD2023} and Stage-4 ground-based CMB polarimeters ($\sigma(r) \lesssim 5\times 10^{-4}$) will either detect this signal at $>6\sigma$ or decisively falsify the conformal plateau class.
+  \item \textbf{Direct Electroweak Criticality Link (Core Monograph Ch.~5):} Mechanism~16B predicts that precision top-quark mass ($m_t$) and Higgs self-coupling ($\lambda_H$) measurements at HL-LHC and future lepton colliders must keep the electroweak running quartic (Core Monograph Ch.~5~\cite{PavliukMonograph}) inside the near-critical metastability window $\lambda_{\mathrm{eff}} \in [10^{-6}, 10^{-4}]$ at inflationary scales.
+  \item \textbf{Direct Baseline for PBHs and NANOGrav SGWB (Core Monograph Ch.~3):} Propagating the exact $N_* = 55$ P16 spectrum ($n_s = \pSixteenNsFiftyFive$, $r = \pSixteenRFiftyFive$, $\alpha_s = \pSixteenAlpsFiftyFive$) directly to pulsar-timing frequencies (Core Monograph Ch.~3~\cite{PavliukMonograph}) establishes that the unmodified Starobinsky / 16B plateau yields zero primordial black holes and negligible stochastic gravitational waves, sharply separating baseline predictions from late-time phase-boundary transitions.
+\end{enumerate}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Exact numerical integration of the conformal phase curvature sector in Branch~4 confirms sub-$1\sigma$ agreement with Planck~2018 ($n_s = \pSixteenNsFiftyFive$--$\pSixteenNsSixty$, $r = \pSixteenRFiftyFive$--$\pSixteenRSixty$, $\pSixteenBkMargin\times$ below BK18) and exact plateau stability against $G_{\mathrm{LW}}^{(2)}$ UV corrections ($(H_{\mathrm{inf}}/M_{\mathrm{UV}})^4 = \pSixteenUvSupp$, SR $\pSixteenSrUvPole$). While our one-loop trace-anomaly audit proves that pure perturbative $R^2$ ($\alpha_{\mathrm{1L}} = \pSixteenAlphaOneL$) falls $\pSixteenGapFac\times$ ($\pSixteenGapDex$ orders) below $\alpha_{\mathrm{req}} = \pSixteenAlphaReq$, and Mechanisms~16A and~16C rule out dynamic horizon-entropy scaling ($R^2 \to R$) and fakeon UV pole boosts, Mechanism~16B resolves the amplitude gap cleanly: near the Core Monograph (Ch.~5) critical metastability boundary $\lambda_{\mathrm{eff}} \in [10^{-6}, 10^{-4}]$, non-minimal coupling $\xi R\chi^2$ with moderate $\xi = \pSixteenXiLow$--$\pSixteenXiHigh$ reproduces the exact Starobinsky observables ($n_s = \pSixteenSrNs$, $r = \pSixteenSrR$, $A_s = 2.100\times 10^{-9}$) while maintaining strict vacuum unitarity $\Lambda_{U,\mathrm{vac}}/H_{\mathrm{inf}} = \pSixteenLamUvacRatioLow\times$--$\pSixteenLamUvacRatioHigh\times$ (\tagDerived/\tagPostulate).
+
+\FloatBarrier\clearpage
+\begin{thebibliography}{15}
+\small
+\bibitem{PavliukMonograph} H.~Pavliuk, \emph{Unified Phase Dynamics of Feynman Path Contours: Deductive Derivation of Fundamental Physical Laws and Resolution of the Dark Matter Problem}, Zenodo Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24226129}{10.5281/zenodo.24226129} (2026).
+\bibitem{PavliukP03} H.~Pavliuk, \emph{Universal Emergent Gravitation: Fakeon Two-Loop Finiteness, Unimodular Decoupling, and Geometric WEP/SEP}, Branch~4 Paper~P03, Zenodo Concept DOI: \href{https://doi.org/10.5281/zenodo.24348874}{10.5281/zenodo.24348874} (2026).
+\bibitem{Starobinsky1980} A.~A.~Starobinsky, \emph{A new type of isotropic cosmological models without singularity}, Phys.\ Lett.\ B \textbf{91}, 99--102 (1980).
+\bibitem{BirrellDavies1982} N.~D.~Birrell and P.~C.~W.~Davies, \emph{Quantum Fields in Curved Space}, Cambridge University Press (1982).
+\bibitem{AnselmiPiva2018} D.~Anselmi and M.~Piva, \emph{Quantum gravity, fakeons and microcausality}, JHEP \textbf{11}, 021 (2018).
+\bibitem{BezrukovShaposhnikov2008} F.~L.~Bezrukov and M.~Shaposhnikov, \emph{The Standard Model Higgs boson as the inflaton}, Phys.\ Lett.\ B \textbf{659}, 703--706 (2008).
+\bibitem{Bezrukov2011} F.~Bezrukov, A.~Magnin, M.~Shaposhnikov, and S.~Sibiryakov, \emph{Higgs inflation: consistency and generalisations}, JHEP \textbf{01}, 016 (2011).
+\bibitem{Dvali2010} G.~Dvali, \emph{Black Holes and Large $N$ Species Solution to the Hierarchy Problem}, Fortsch.\ Phys.\ \textbf{58}, 528--536 (2010).
+\bibitem{Planck2018Inf} Planck Collaboration (Y.~Akrami \emph{et al.}), \emph{Planck 2018 results. X. Constraints on inflation}, Astron.\ Astrophys.\ \textbf{641}, A10 (2020).
+\bibitem{BK18} BICEP/Keck Collaboration (P.~A.~R.~Ade \emph{et al.}), \emph{Improved Constraints on Primordial Gravitational Waves using Planck, WMAP, and BICEP/Keck Observations through the 2018 Observing Season}, Phys.\ Rev.\ Lett.\ \textbf{127}, 151301 (2021).
+\bibitem{ACTDR6} ACT Collaboration (T.~Louis \emph{et al.}), \emph{The Atacama Cosmology Telescope: DR6 Power Spectra, Likelihoods and $\Lambda$CDM Parameters}, arXiv:2503.14452 (2025).
+\bibitem{LiteBIRD2023} LiteBIRD Collaboration (E.~Allys \emph{et al.}), \emph{Probing Cosmic Inflation with the LiteBIRD Cosmic Microwave Background Polarization Survey}, PTEP \textbf{2023}, 042F01 (2023).
+\end{thebibliography}
+
+\end{document}

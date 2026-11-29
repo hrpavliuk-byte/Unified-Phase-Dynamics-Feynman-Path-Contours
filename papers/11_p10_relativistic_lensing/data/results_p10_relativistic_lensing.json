@@ -1,0 +1,231 @@
+{
+  "version": "4.2.0-B4",
+  "concept_doi": "10.5281/zenodo.24293793",
+  "meta": {
+    "paper": "Branch 4 Paper 10: Relativistic Gravitational Lensing and Merging Clusters",
+    "version": "4.2.0-B4",
+    "concept_doi": "10.5281/zenodo.24293793",
+    "H0_canon_kms_Mpc": 67.627,
+    "a0_canon_m_s2": 1.0457079541270907e-10,
+    "Sigma_crit_Bullet_Msun_kpc2": 2756685569.49143,
+    "D_l_Bullet_Mpc": 940.1736417161627
+  },
+  "solar_lensing": {
+    "alpha_sun_arcsec": 1.7512432813682448,
+    "PPN_gamma": 1.0,
+    "gravitational_slip_eta": 0.0,
+    "cT_over_c": 1.0,
+    "gw170817_delay_ModelF_s": 0.0
+  },
+  "galaxy_galaxy_lensing": {
+    "M_bar_gal_Msun": 60000000000.0,
+    "table": [
+      {
+        "R_kpc": 50.0,
+        "g_bar_m_s2": 3.3452988258632167e-12,
+        "g_RAR_m_s2": 2.0425974974906197e-11,
+        "boost_nu": 6.105874553564136,
+        "DeltaSigma_RAR_Msun_pc2": 36.63524732138481,
+        "DeltaSigma_ModelF_Msun_pc2": 36.64587106402327
+      },
+      {
+        "R_kpc": 100.0,
+        "g_bar_m_s2": 8.363247064658042e-13,
+        "g_RAR_m_s2": 9.776139498323659e-12,
+        "boost_nu": 11.689406545976993,
+        "DeltaSigma_RAR_Msun_pc2": 17.534109818965486,
+        "DeltaSigma_ModelF_Msun_pc2": 17.53701732711823
+      },
+      {
+        "R_kpc": 300.0,
+        "g_bar_m_s2": 9.292496738508937e-14,
+        "g_RAR_m_s2": 3.163941747465986e-12,
+        "boost_nu": 34.048349291900514,
+        "DeltaSigma_RAR_Msun_pc2": 5.674724881983419,
+        "DeltaSigma_ModelF_Msun_pc2": 5.6709527455059145
+      },
+      {
+        "R_kpc": 1000.0,
+        "g_bar_m_s2": 8.363247064658043e-15,
+        "g_RAR_m_s2": 9.39362384200829e-13,
+        "boost_nu": 112.32029580597326,
+        "DeltaSigma_RAR_Msun_pc2": 1.684804437089599,
+        "DeltaSigma_ModelF_Msun_pc2": 1.6617035149840533
+      },
+      {
+        "R_kpc": 2000.0,
+        "g_bar_m_s2": 2.0908117661645108e-15,
+        "g_RAR_m_s2": 4.686334489602605e-13,
+        "boost_nu": 224.1394737413139,
+        "DeltaSigma_RAR_Msun_pc2": 0.8405230265299272,
+        "DeltaSigma_ModelF_Msun_pc2": 0.5883597263307141
+      }
+    ]
+  },
+  "cluster_core_and_mode1": {
+    "pure_baryon_deficit": {
+      "R_kpc": 100.0,
+      "M_bar_Msun": 6040000000000.0,
+      "M_lens_obs_Msun": 31177379280136.574,
+      "kappa_obs": 0.36,
+      "kappa_err": 0.06,
+      "g_bar_over_a0": 0.8051006987048209,
+      "nu_RAR": 1.688275083105822,
+      "M_eff_QUMOND_Msun": 10197181501959.164,
+      "deficit_factor": 3.0574506567473105
+    },
+    "mode1_cluster_collapse": {
+      "z_bullet": 0.296,
+      "dt_Gyr": 6.0,
+      "cs1_kms": 373.03905079571837,
+      "v_vir_kms": 1350.0,
+      "v_vir_over_cs1": 3.618924070068149,
+      "R200_kpc": 2022.1582307691242,
+      "sigma_over_m": 0.0,
+      "cored_nfw": {
+        "c_2p0": {
+          "c_nfw": 2.0,
+          "Rs_kpc": 1011.0791153845621,
+          "Jeans_core_r_c_kpc": 29.38058157849425,
+          "lambda_chi_100kpc_kpc": 29.218419733587034,
+          "kappa_mode1_nfw": 0.33278720474091744,
+          "kappa_mode1_cored": 0.32907445571426897,
+          "kappa_bar": 0.06974287288429443,
+          "kappa_chi_ModelF": 1.2635266452556196e-33,
+          "kappa_total": 0.3988173285985634,
+          "pull_vs_Clowe06_sigma": 0.6469554766427235
+        },
+        "c_2p5": {
+          "c_nfw": 2.5,
+          "Rs_kpc": 808.8632923076498,
+          "Jeans_core_r_c_kpc": 23.438658833430775,
+          "lambda_chi_100kpc_kpc": 26.685752002059115,
+          "kappa_mode1_nfw": 0.3816750366067107,
+          "kappa_mode1_cored": 0.3787413419714018,
+          "kappa_bar": 0.06974287288429443,
+          "kappa_chi_ModelF": 1.774109224515926e-36,
+          "kappa_total": 0.44848421485569623,
+          "pull_vs_Clowe06_sigma": 1.474736914261604
+        },
+        "c_3p0": {
+          "c_nfw": 3.0,
+          "Rs_kpc": 674.0527435897081,
+          "Jeans_core_r_c_kpc": 19.22212599954612,
+          "lambda_chi_100kpc_kpc": 24.70567889548624,
+          "kappa_mode1_nfw": 0.43019693134831855,
+          "kappa_mode1_cored": 0.4278188290493584,
+          "kappa_bar": 0.06974287288429443,
+          "kappa_chi_ModelF": 4.087028686130485e-39,
+          "kappa_total": 0.49756170193365284,
+          "pull_vs_Clowe06_sigma": 2.292695032227548
+        }
+      }
+    }
+  },
+  "dual_phase_superfluid_bullet": {
+    "m_mode_eV": 11.847775698878166,
+    "v_crit_kms": 500.0,
+    "sigma_over_m": 0.0,
+    "regimes": [
+      {
+        "key": "dwarf",
+        "system": "Dwarf galaxy (DDO 154)",
+        "v_dispersion_kms": 50.0,
+        "T_over_Tc": 0.010000000000000002,
+        "f_sf": 0.999,
+        "dominant_regime": "Coherent superfluid phonon RAR"
+      },
+      {
+        "key": "spiral",
+        "system": "Spiral galaxy (Milky Way / SPARC)",
+        "v_dispersion_kms": 220.0,
+        "T_over_Tc": 0.1936,
+        "f_sf": 0.914816,
+        "dominant_regime": "Coherent superfluid phonon RAR"
+      },
+      {
+        "key": "group",
+        "system": "Massive elliptical / galaxy group",
+        "v_dispersion_kms": 420.0,
+        "T_over_Tc": 0.7055999999999999,
+        "f_sf": 0.4072960000000001,
+        "dominant_regime": "Normal collisionless 3D wave-inertia (NFW)"
+      },
+      {
+        "key": "bullet",
+        "system": "Rich cluster (Bullet 1E 0657-56)",
+        "v_dispersion_kms": 1350.0,
+        "T_over_Tc": 7.290000000000001,
+        "f_sf": 0.0,
+        "dominant_regime": "Normal collisionless 3D wave-inertia (NFW)"
+      },
+      {
+        "key": "shock",
+        "system": "Bullet shock collision core",
+        "v_dispersion_kms": 4500.0,
+        "T_over_Tc": 81.0,
+        "f_sf": 0.0,
+        "dominant_regime": "Normal collisionless 3D wave-inertia (NFW)"
+      }
+    ],
+    "bullet_T_over_Tc": 7.290000000000001,
+    "bullet_f_sf": 0.0,
+    "shock_T_over_Tc": 81.0,
+    "Sigma_crit_Clowe06_Msun_kpc2": 2754000000.0,
+    "g_N_100kpc_m_s2": 8.418747463065691e-11,
+    "nu_RAR_100kpc": 1.6862308281125178,
+    "kappa_obs": 0.36,
+    "kappa_sigma": 0.06,
+    "kappa_Newton_pure_baryon": 0.06981088280864545,
+    "pull_Newton_sigma": -4.836485286522576,
+    "deficit_Newton_factor": 5.156789106746795,
+    "kappa_RAR_pure_baryon": 0.11771726272968815,
+    "pull_RAR_pure_baryon_sigma": -4.0380456211718645,
+    "deficit_RAR_factor": 3.0581750853879517,
+    "kappa_3D_wave_inertia_c2p0": 0.40336711384427604,
+    "pull_3D_wave_c2p0_sigma": 0.7227852307379342,
+    "kappa_3D_wave_inertia_c2p5": 0.4522071726218089,
+    "pull_3D_wave_c2p5_sigma": 1.5367862103634815
+  },
+  "bullet_and_elgordo": {
+    "axis_profile": {
+      "pure_baryon_QUMOND": {
+        "kappa_main_gal_m350": 0.620180256497577,
+        "kappa_main_gas_m100": 0.6417955183982963,
+        "kappa_bul_gas_p150": 0.4343809596527307,
+        "kappa_bul_gal_p370": 0.31859081406736117,
+        "peak_x_kpc": -100.0
+      },
+      "ModelF_plus_Mode1": {
+        "kappa_main_gal_m350": 1.2339582540932277,
+        "kappa_main_gas_m100": 0.7171067190364149,
+        "kappa_bul_gas_p150": 0.47193464262652246,
+        "kappa_bul_gal_p370": 0.774299002276676,
+        "peak_x_kpc": -350.0
+      }
+    },
+    "infall": {
+      "Bullet": {
+        "M_bar_Msun": 247000000000000.0,
+        "M_tot_Msun": 2000000000000000.0,
+        "R_ini_Mpc": 5.0,
+        "R_coll_Mpc": 0.2,
+        "v_Newton_bar_kms": 3193.531497773469,
+        "v_Newton_Mode1_tot_kms": 9087.359832362981,
+        "v_deep_MOND_kms": 3452.432071102918,
+        "v_exact_nuRAR_kms": 4267.234734765833
+      },
+      "ElGordo": {
+        "M_bar_Msun": 334677951815691.56,
+        "M_tot_Msun": 2130000000000000.0,
+        "R_ini_Mpc": 7.0,
+        "R_coll_Mpc": 0.4,
+        "v_Newton_bar_kms": 2605.0053045637,
+        "v_Newton_Mode1_tot_kms": 6571.807935389484,
+        "v_deep_MOND_kms": 3512.413385634792,
+        "v_exact_nuRAR_kms": 4027.1634105526696,
+        "f_b_planck": 0.15712579897450307
+      }
+    }
+  }
+}

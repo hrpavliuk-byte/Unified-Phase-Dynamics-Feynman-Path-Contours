@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use this paper, its raw IBM Quantum hardware datasets, or its verification code, please cite it using the metadata below."
+type: software
+title: "Non-Perturbative Yang-Mills Spectral Mass Gap, Confinement Area Law, and OS2 Reflection Positivity on 156-Qubit IBM Quantum Hardware (ibm_marrakesh & ibm_fez) (Branch 4 Edition)"
+version: "4.0.0-B4"
+date-released: "2026-11-29"
+doi: "10.5281/zenodo.24561412"
+license: CC-BY-4.0
+repository-code: "https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours"
+authors:
+  - family-names: "Pavliuk"
+    given-names: "Hryhorii"
+    orcid: "https://orcid.org/0009-0000-0899-3463"
+    affiliation: "Independent Researcher"
+keywords:
+  - "Unified Phase Dynamics"
+  - "IBM Quantum hardware"
+  - "ibm_marrakesh"
+  - "ibm_fez"
+  - "Yang-Mills mass gap"
+  - "Kogut-Susskind lattice gauge theory"
+  - "Wilson loop area law"
+  - "Z3 center vortex triality"
+  - "Osterwalder-Schrader reflection positivity"
+  - "Double quartic Lee-Wick fakeon"
+references:
+  - type: book
+    title: "Unified Phase Dynamics of Feynman Path Contours: Deductive Derivation of Fundamental Physical Laws and Resolution of the Dark Matter Problem"
+    authors:
+      - family-names: "Pavliuk"
+        given-names: "Hryhorii"
+        orcid: "https://orcid.org/0009-0000-0899-3463"
+    doi: "10.5281/zenodo.24226129"
+  - type: article
+    title: "Constructive Loop-Space Measure and Non-Perturbative Mass Spectrum for 4D SU(3) Yang-Mills Theory on R^4"
+    authors:
+      - family-names: "Pavliuk"
+        given-names: "Hryhorii"
+        orcid: "https://orcid.org/0009-0000-0899-3463"
+    doi: "10.5281/zenodo.24315867"
+  - type: article
+    title: "Four-Dimensional Foliated Voronoi-Delaunay SU(3) Gauge Dynamics: SO(4) Isotropy, Multi-State Glueball Spectrum, and RG Bridge"
+    authors:
+      - family-names: "Pavliuk"
+        given-names: "Hryhorii"
+        orcid: "https://orcid.org/0009-0000-0899-3463"
+    doi: "10.5281/zenodo.24500936"

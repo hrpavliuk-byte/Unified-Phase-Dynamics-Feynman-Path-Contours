@@ -1,0 +1,1062 @@
+{
+  "paper": "P00_Core_Monograph",
+  "version": "5.2.0-B4",
+  "concept_doi": "10.5281/zenodo.24226129",
+  "author": "H. Pavliuk (Hryhorii Pavliuk, ORCID: 0009-0000-0899-3463)",
+  "companion_papers_count": 29,
+  "grand_synthesis_v42_papers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    15,
+    20,
+    23,
+    26,
+    28
+  ],
+  "boundary_upgraded_papers": [
+    16,
+    17,
+    18,
+    23,
+    24,
+    25,
+    26
+  ],
+  "total_volumes_count": 30,
+  "companion_macros_sum": 1276,
+  "companion_en_pages_sum": 227,
+  "companion_ru_pages_sum": 193,
+  "p00_macros_count": 124,
+  "total_programme_macros": 1400,
+  "cross_paper_consistency_audit": {
+    "N_G": {
+      "category": "core_zero_drift",
+      "target": 48.0,
+      "sources_checked": 6,
+      "max_rel_drift": 2.9605947323337506e-16,
+      "PASS": true
+    },
+    "s_min_m2": {
+      "category": "core_zero_drift",
+      "target": 5.442250629946412e-72,
+      "sources_checked": 7,
+      "max_rel_drift": 3.694730030112098e-16,
+      "PASS": true
+    },
+    "M_UV_GeV": {
+      "category": "core_zero_drift",
+      "target": 8.458574930075061e+19,
+      "sources_checked": 11,
+      "max_rel_drift": 3.873938609149286e-16,
+      "PASS": true
+    },
+    "H0_km_s_Mpc": {
+      "category": "core_zero_drift",
+      "target": 67.627,
+      "sources_checked": 5,
+      "max_rel_drift": 0.0,
+      "PASS": true
+    },
+    "a0_m_s2": {
+      "category": "core_zero_drift",
+      "target": 1.0457079541270907e-10,
+      "sources_checked": 2,
+      "max_rel_drift": 0.0,
+      "PASS": true
+    },
+    "Omega_Lambda_bare": {
+      "category": "core_zero_drift",
+      "target": 0.0,
+      "sources_checked": 5,
+      "max_abs_drift": 0.0,
+      "PASS": true
+    },
+    "c14_bench": {
+      "category": "core_zero_drift",
+      "target": 1e-07,
+      "sources_checked": 3,
+      "max_rel_drift": 0.0,
+      "PASS": true
+    },
+    "cT_sq": {
+      "category": "core_zero_drift",
+      "target": 1.0,
+      "sources_checked": 3,
+      "max_rel_drift": 0.0,
+      "PASS": true
+    },
+    "eta_WEP": {
+      "category": "core_zero_drift",
+      "target": 0.0,
+      "sources_checked": 5,
+      "max_abs_drift": 0.0,
+      "PASS": true
+    },
+    "r_loc_m": {
+      "category": "core_zero_drift",
+      "target": 2.05e-13,
+      "sources_checked": 2,
+      "max_rel_drift": 0.0,
+      "PASS": true
+    },
+    "Delta_0pp_sommer_GeV": {
+      "category": "core_zero_drift",
+      "target": 1.6859581029813264,
+      "sources_checked": 5,
+      "max_rel_drift": 0.0,
+      "PASS": true
+    },
+    "w2_z0": {
+      "category": "core_zero_drift",
+      "target": -0.971083939193655,
+      "sources_checked": 6,
+      "max_rel_drift": 0.0,
+      "PASS": true
+    },
+    "boundary_P16_16B_xi_unitarity": {
+      "category": "boundary_state_closure",
+      "xi_range": [
+        47.33804190671125,
+        473.3804190671125
+      ],
+      "LamU_over_H_range": [
+        350.846143201101,
+        3508.46143201101
+      ],
+      "PASS": true
+    },
+    "boundary_P17_17AB_wall_vs_PT": {
+      "category": "boundary_state_closure",
+      "wall_shortfall_vs_QCD": 4.884797198247313e+16,
+      "PT_120MeV_Omega_sw_range": [
+        6.402815711775643e-10,
+        1.940990763306057e-09
+      ],
+      "PASS": true
+    },
+    "boundary_P18_18ABC_lithium": {
+      "category": "boundary_state_closure",
+      "B9_shortfall": 201.36162819558206,
+      "NGC6397_pull_sigma": 0.9508568169956927,
+      "PASS": true
+    },
+    "boundary_P23_23AB_veltman_mpp": {
+      "category": "boundary_state_closure",
+      "C_Velt_MUV": -0.13666729593780522,
+      "mt_MPP_GeV": 170.92113553259534,
+      "two_loop_residual_GeV": 2.6782275745081542e+17,
+      "PASS": true
+    },
+    "boundary_P24_4x4_nelson_barr": {
+      "category": "boundary_state_closure",
+      "arg_det_M4": 0.0,
+      "J_CP": 3.077571436722706e-05,
+      "Delta_theta_2L_y1e2": 2.456401954472554e-11,
+      "PASS": true
+    },
+    "boundary_P25_25AB_wall_leptogenesis": {
+      "category": "boundary_state_closure",
+      "M1_bench_GeV": 250000000000.0,
+      "sin_phi_CP": 0.11015896297685904,
+      "eta_B_reproduced": 6.120000000002931e-10,
+      "PASS": true
+    },
+    "boundary_P26_26ABC_unified_seesaw": {
+      "category": "boundary_state_closure",
+      "y_nu3_at_Minf": 0.22169201848448647,
+      "IR_Sum_mnu_meV": 61.30640120370795,
+      "UV_no_go_ueV": 0.3583599418410662,
+      "PASS": true
+    },
+    "gs_P01_P03_P02_uv_regulator_hierarchy": {
+      "category": "grand_synthesis_v42",
+      "mu_floor_GeV": 6.10445064104932e+18,
+      "shielding_margin_8sqrt3": 13.85640646055102,
+      "hbar_rel_err": 2.0275639208303975e-16,
+      "PASS": true
+    },
+    "gs_P03_P07_scattering_optical_1L_wep": {
+      "category": "grand_synthesis_v42",
+      "moller_LHC_14TeV_rel_dev": 1.5009054513639203e-63,
+      "optical_fakeon_residual": 6.04665461417537e-17,
+      "wep_1L_max_delta_eta": 0.0,
+      "PASS": true
+    },
+    "gs_P04_P05_closure_IIISE_cavity": {
+      "category": "grand_synthesis_v42",
+      "M_over_r0": 3715.2983840097672,
+      "kappa_minus_exact": 2.6645352591003757e-15,
+      "kB_Tmax_GeV": 4.872237492910197e+16,
+      "PASS": true
+    },
+    "gs_P06_7bound_xenonnt_erratum_trl": {
+      "category": "grand_synthesis_v42",
+      "xenonnt_lorentzian_margin": 218218973082220.84,
+      "legacy_tau_s": 3943.129242415013,
+      "trl_gap_decades": 7.566244451394152,
+      "PASS": true
+    },
+    "gs_P15_buchert_wiltshire_desi": {
+      "category": "grand_synthesis_v42",
+      "SDSS_chi2_DESI_13": 9.987519401848697,
+      "Delta_chi2_vs_LCDM": -15.921630648392085,
+      "w0_analytic": -0.8225,
+      "PASS": true
+    },
+    "gs_P08_P10_P11_bec_misalignment_cmb": {
+      "category": "grand_synthesis_v42",
+      "m_mode_eV": 11.847775698878166,
+      "cs2_at_CMB": 8.66937346701961e-58,
+      "phi_i_GeV": 327428142818.49664,
+      "H3_over_H2": 1.1319863384176017,
+      "PASS": true
+    },
+    "gs_P02_P20_P28_balaban_tomboulis_bell": {
+      "category": "grand_synthesis_v42",
+      "N_MK_decimations": 64.08666837951942,
+      "CV_finite_peak": 6.01795832442887,
+      "bell_2b_CHSH_S": 2.8284271247461916,
+      "PASS": true
+    },
+    "gs_P23_P24_P25_P26_P11_flavor_4way": {
+      "category": "grand_synthesis_v42",
+      "Delta_r_over_xi": 3.7331640884375537,
+      "A4_PMNS_J_lep": -0.03233909555218069,
+      "four_way_span_decades": 1.5151160047811896,
+      "PASS": true
+    }
+  },
+  "all_consistency_checks_pass": true,
+  "boundary_states_7": {
+    "p16_inflation": {
+      "version": "4.1.0-B4",
+      "M_sr_N55_GeV": 29702002832808.027,
+      "H_inf_sr_GeV": 14663230304769.324,
+      "mech16A_Dvali_Lambda_sp_GeV": 10266524771768.719,
+      "mech16A_N_species_req": 56268635773.70275,
+      "mech16B_xi_over_sqrt_lam": 47338.041906711245,
+      "mech16B_xi_at_1e6": 47.33804190671125,
+      "mech16B_xi_at_1e4": 473.3804190671125,
+      "mech16B_LamU_over_H_at_1e4": 350.846143201101,
+      "mech16B_LamU_over_H_at_1e6": 3508.46143201101,
+      "mech16B_unitary_1e4": true,
+      "mech16B_unitary_1e6": true,
+      "mech16C_quartic_corr": 9.030874763709369e-28
+    },
+    "p17_pbh_sgwb": {
+      "version": "4.1.0-B4",
+      "mech17A_T155_fpeak_nHz": 18.671930974708083,
+      "mech17A_T155_sigma_cbrt_GeV": 173856.40373972495,
+      "mech17A_T155_shortfall_vs_QCD": 4.884797198247313e+16,
+      "mech17A_BBN_margin": 654.7619047619048,
+      "mech17B_T_star_MeV": 120.0,
+      "mech17B_a0p5_Omega_sw_h2": 6.402815711775643e-10,
+      "mech17B_a1p0_Omega_sw_h2": 1.940990763306057e-09,
+      "mech17B_a0p5_f_sw_nHz": 49.480959402549345,
+      "mech17B_a1p0_f_sw_nHz": 74.221439103824
+    },
+    "p18_bbn_lithium": {
+      "version": "4.1.0-B4",
+      "mech18A_req_boost": 302.0424422933731,
+      "mech18A_shortfall": 201.36162819558206,
+      "mech18B_q97_pull_sigma": 8.181067894356948,
+      "mech18B_q107_pull_sigma": 33.105243232464574,
+      "mech18C_Korn2006_dex": 0.45,
+      "mech18C_pull_sigma": 0.9508568169956927
+    },
+    "p23_higgs_hierarchy": {
+      "version": "4.2.0-B4",
+      "C_Velt_at_mt": -3.4211682499556386,
+      "C_Velt_at_MUV": -0.13666729593780522,
+      "C_Velt_suppression": 25.032823152603747,
+      "log10_mu_Veltman_GeV": 22.781442888808233,
+      "mech23A_mt_Velt_GeV": 170.19067452534716,
+      "mech23A_pull_sigma": -8.20457060225114,
+      "mech23B_mt_MPP_GeV": 170.92113553259534,
+      "mech23B_pull_sigma": -5.685739542774654,
+      "mech23B_log10_mu_MPP_GeV": 17.664847892748252,
+      "honest_2loop_residual_GeV": 2.6782275745081542e+17
+    },
+    "p24_strong_cp": {
+      "version": "4.1.0-B4",
+      "arg_det_M4": 0.0,
+      "exact_zero_tree": true,
+      "J_CP": 3.077571436722706e-05,
+      "J_CP_rel_err_pct": 0.02289739242481992,
+      "Delta_theta_1L_y1e2": 9.16657838419775e-12,
+      "Delta_theta_2L_y1e2": 2.456401954472554e-11,
+      "PASS_nEDM_y1e2": true,
+      "quality_eta_max_GeV": 8458574930.075062
+    },
+    "p25_baryogenesis": {
+      "version": "4.1.0-B4",
+      "mech25A_grad_lo": 547520845196484.1,
+      "mech25A_grad_hi": 1095041690392968.2,
+      "mech25B_K": 13.888888888888888,
+      "mech25B_kappa_f": 0.020864371537820097,
+      "mech25B_M1_DI_min_GeV": 27539740744.214752,
+      "mech25B_M1_bench_GeV": 250000000000.0,
+      "mech25B_sin_phi_CP": 0.11015896297685904,
+      "mech25B_eta_B": 6.120000000002931e-10,
+      "mech25B_H_inf_P16_GeV": 14660000000000.0,
+      "mech25B_compat_P16": true,
+      "mech25B_preserves_A1_Neff": true
+    },
+    "p26_neutrino_scales": {
+      "version": "4.2.0-B4",
+      "mech26A_rho2_meV": 2.249,
+      "mech26A_Sum_meV": 61.30640120370795,
+      "mech26A_m_beta_meV": 9.073753734315254,
+      "mech26A_Euclid_sigma": 4.08709341358053,
+      "mech26A_passes_DESI_LCDM": true,
+      "mech26A_passes_DESI_Mode2": true,
+      "mech26B_M3_P16_GeV": 29700000000000.0,
+      "mech26B_y_nu3": 0.22169201848448647,
+      "mech26B_M1_P25_GeV": 250000000000.0,
+      "mech26B_y_nu1": 0.004306816843978817,
+      "mech26C_UV_no_go_ueV": 0.3583599418410662,
+      "mech26C_shortfall": 139971.90287993112
+    }
+  },
+  "grand_synthesis_v42": {
+    "p1_uv_regulator_hierarchy": {
+      "r0_over_lP_exact": 2,
+      "r0_m": 3.2325100478571e-35,
+      "mu_floor_p01_GeV": 6.10445064104932e+18,
+      "mu_floor_p03_GeV": 6.10445064104932e+18,
+      "mu_floor_p02_GeV": 6.104450641049321e+18,
+      "shielding_margin_p01": 13.85640646055102,
+      "shielding_margin_p03": 13.856406460551014,
+      "G_rel_closure_err_p01": 0.0,
+      "hbar_rel_closure_err_p01": 2.0275639208303975e-16,
+      "G_rel_closure_err_p04": 0.0,
+      "hbar_rel_closure_err_p04": 2.0275639208303975e-16,
+      "os2_standard_2deriv_pass": true,
+      "os2_discrete_transfer_pass": true,
+      "os2_lw2_unproj_pass": false,
+      "os2_p02_floor_pass": true,
+      "bsw_all_6_sectors_exact": true
+    },
+    "p2_qft_scattering_optical_1l_wep": {
+      "moller_LHC_14TeV_rel_dev": 1.5009054513639203e-63,
+      "optical_max_fakeon_heavy_residual": 6.04665461417537e-17,
+      "tegr_symbolic_residual": 0,
+      "wep_1L_species_count": 6,
+      "wep_1L_max_delta_eta": 0.0,
+      "wep_1L_ward_rel_diff": 0.0
+    },
+    "p3_closure_IIISE_echo_cavity": {
+      "p04_M_over_r0": 3715.2983840097672,
+      "p05_M_over_r0": 3715.2983840097672,
+      "p04_kappa_minus": 2.6645352591003757e-15,
+      "p05_kappa_minus": 2.6645352591003757e-15,
+      "p04_s_min": 6.8833827526759706e-15,
+      "p04_s_max": 3.999999999999993,
+      "p05_s_min": 6.8833827526759706e-15,
+      "p05_s_max": 3.999999999999993,
+      "p04_WEC_NEC_DEC": true,
+      "p05_WEC_NEC_DEC": true,
+      "cauchy_growth_IIISE": 1.0,
+      "cauchy_rho_unbounded_v25": 278235624849854.62,
+      "cavity_amp_100_cycles": 1.000000000000533,
+      "exp_throat_nec": -0.2706705664732254,
+      "exp_throat_violates_NEC": true,
+      "EHT_SgrA_delta_b_over_b": -1.1897745774330157e-30,
+      "Closure_IIIS_kB_Tmax_GeV": 4.872237492910197e+16
+    },
+    "p4_ec1_7bounds_xenonnt_trl": {
+      "n_bounds": 7,
+      "ALL_7_BOUNDS_PASSED": true,
+      "r0_xenonnt_m": 4.5e-10,
+      "xenonnt_markov_excess": 10577327665.007761,
+      "xenonnt_lorentzian_margin": 218218973082220.84,
+      "legacy_R_nm": 81.10103500607626,
+      "legacy_tau_uniform_sphere_s": 3943.129242415013,
+      "unitary_core_DeltaC_81nm": 4.765134999522276e-38,
+      "arndt_record_amu": 170000.0,
+      "mass_gap_decades_Os_vs_Arndt": 7.566244451394152
+    },
+    "p5_buchert_wiltshire_desi": {
+      "Omega_Lambda_bare": 0.0,
+      "free_DE_shape_parameters": 0,
+      "closes_Mode2_open_parameters": [
+        "r_a",
+        "w_amp"
+      ],
+      "LCDM_chi2_DESI_13": 25.909150050240783,
+      "SDSS_fv0": 0.785,
+      "SDSS_chi2_DESI_13": 9.987519401848697,
+      "SDSS_Delta_chi2_vs_LCDM": -15.921630648392085,
+      "SDSS_w0": -0.8225,
+      "SDSS_z_pk": 0.4937140548805665,
+      "SDSS_pull_100theta_sigma": 0.32183251393618434
+    },
+    "p6_bec_misalignment_6peak_cmb": {
+      "m_mode_p08_eV": 11.847775698878166,
+      "m_mode_p10_eV": 11.847775698878166,
+      "m_mode_p11_eV": 11.847775698878166,
+      "v_crit_p08_kms": 500.0,
+      "v_crit_p10_kms": 500.0,
+      "f_sf_dwarf_p08": 0.999,
+      "f_sf_dwarf_p10": 0.999,
+      "f_sf_bullet_p08": 0.0,
+      "f_sf_bullet_p10": 0.0,
+      "bullet_T_over_Tc_p08": 7.290000000000004,
+      "bullet_T_over_Tc_p10": 7.290000000000001,
+      "sigma_over_m_p10": 0.0,
+      "R_scr_kAU": 26.356834137040142,
+      "ADM_T_over_Tc_MW": 1.9745038307887673e+22,
+      "WDM_LymanAlpha_fail_factor": 447.3413520566432,
+      "cs2_at_CMB_k0p1": 8.66937346701961e-58,
+      "Omega_wave_over_Omega_b": 5.364327223960661,
+      "required_phi_i_GeV": 327428142818.49664,
+      "log10_phi_i_GeV": 11.51511600478119,
+      "cmb_5ode_n_peaks": 6,
+      "cmb_5ode_H3_over_H2": 1.1319863384176017
+    },
+    "p7_balaban_tomboulis_and_timeless_bell": {
+      "N_MK_decimations": 64.08666837951942,
+      "F_vortex_at_1p5fm": 6.614157852803886e-06,
+      "n_lattice_plaq_p02": 16,
+      "n_lattice_plaq_p20": 16,
+      "plaq_RMS_p02": 0.008425185386595058,
+      "plaq_RMS_p20": 0.008425185386595058,
+      "CV_beta_p02": 5.48796992481203,
+      "CV_beta_p20": 5.48796992481203,
+      "CV_peak_p02": 6.01795832442887,
+      "CV_peak_p20": 6.01795832442887,
+      "first_order_absent_p02": true,
+      "first_order_absent_p20": true,
+      "NeccoSommer_RMS_pct_p02": 4.1420339586602175,
+      "NeccoSommer_RMS_pct_p20": 4.1420339586602175,
+      "OS2_bridge_p02": true,
+      "OS2_bridge_p20": true,
+      "bell_2b_CHSH_S": 2.8284271247461916,
+      "bell_2b_no_sig_Alice": 2.220446049250313e-16,
+      "bell_2b_quasar_DPI_loss": 0.0,
+      "bell_2b_Beltrami_dH_zero": true,
+      "bell_2b_v_le_c0": true
+    },
+    "p8_vortex_hopfion_a4_4way": {
+      "Delta_r_over_xi": 3.7331640884375537,
+      "lambda_C_p23": 0.22431,
+      "lambda_C_p26": 0.22431,
+      "Q_leptons_pole": 0.6666605114773855,
+      "CKM_max_abs_pull_sigma": 0.4736320199792127,
+      "hopfions_all_bound": true,
+      "hopfions_virial_max_err": 2.2835214084082622e-06,
+      "A4_PMNS_max_pull_sigma": 1.2024569374401696e-13,
+      "A4_PMNS_J_lep": -0.03233909555218069,
+      "A4_PMNS_unitarity_err": 2.220446049250313e-16,
+      "four_way_M_NB_GeV": 10000000000.0,
+      "four_way_mu_inst_GeV": 48786604821.882484,
+      "four_way_M1_GeV": 250000000000.0,
+      "four_way_phi_i_GeV": 327428142818.49664,
+      "four_way_log10_M_NB": 10.0,
+      "four_way_log10_mu_inst": 10.688300595557898,
+      "four_way_log10_M1": 11.397940008672037,
+      "four_way_log10_phi_i": 11.51511600478119,
+      "four_way_span_decades": 1.5151160047811896
+    }
+  },
+  "chapter_summary": {
+    "ch1_foundations": {
+      "N_G": 48.0,
+      "I1_LW2": 0.7853981633974483,
+      "I0_LW2": 0.5,
+      "s_min_m2": 5.442250629946412e-72,
+      "M_UV_GeV": 8.458574930075061e+19,
+      "mu_floor_GeV": 6.10445064104932e+18,
+      "shielding_margin": 13.85640646055102,
+      "tau_acausal_tP": 0.2041241452319315,
+      "tau_acausal_s": 1.1004835726595573e-44,
+      "l_acausal_m": 3.2991667523623025e-36,
+      "bounded_all_angles_LW2": true,
+      "bounded_all_angles_E2": false,
+      "max_F_R3_E2": 1.5060973145850734e+35,
+      "max_F_R3_LW2": 0.0001562499999999999,
+      "S_tau_min_LW2_w1": 2.102980034243079e-08,
+      "S_tau_min_E2_w1": -0.00010187899662420367,
+      "S_tau_strictly_pos_LW2": true,
+      "I_GS_LW2": 1.3987675653148572e-06,
+      "I_GS_E2": 2.4026208454844798e-06,
+      "I_GS_tighter_vs_E2_pct": 41.78159371489175,
+      "one_loop_optical_err": 5.1429034642058724e-12,
+      "two_loop_optical_rel_err": 1.2166650014400101e-09,
+      "two_loop_spectator_im": 2.451649629453994e-16,
+      "bare_Omega_Lambda": 0.0,
+      "solar_deflection_arcsec": 1.7512432813682448,
+      "gw170817_dt_s": 0.0,
+      "gw170817_disformal_days": 168.12474151940327,
+      "A0_SM": -62,
+      "A1_SM": 1
+    },
+    "ch2_gauge_qcd_ibm": {
+      "two_sqrt_pi": 3.5449077018110318,
+      "sqrt_sigma_sommer_MeV": 475.5999999999999,
+      "sqrt_sigma_legacy_MeV": 440.0,
+      "Delta_0pp_sommer_GeV": 1.6859581029813264,
+      "Delta_0pp_legacy_GeV": 1.559759388796854,
+      "Chen2006_pull": -0.4274182255595149,
+      "MP1999_pull": -0.8731202447031543,
+      "rg_2loop": 1.793612207696948,
+      "rg_lattice": 1.9269102990033222,
+      "rg_pull": -0.8657765203265559,
+      "voronoi_4d_scan": [
+        {
+          "pa": 0.2,
+          "gain": 2.865319061022536
+        },
+        {
+          "pa": 0.5,
+          "gain": 17.873553986841927
+        },
+        {
+          "pa": 0.8,
+          "gain": 45.5970057709876
+        },
+        {
+          "pa": 1.0,
+          "gain": 71.02568468490595
+        }
+      ],
+      "voronoi_3d_scan": [
+        {
+          "pa": 0.2,
+          "gain": 4.266281896244548
+        },
+        {
+          "pa": 0.5,
+          "gain": 26.915784671760758
+        },
+        {
+          "pa": 0.8,
+          "gain": 70.12898204280421
+        },
+        {
+          "pa": 1.0,
+          "gain": 111.39643303571202
+        }
+      ],
+      "nucleon_frac_QCD_pct": 91.56039768089713,
+      "nucleon_r_p_fm": 0.8489959942911038,
+      "nucleon_Delta_M_np_MeV": 1.2940030807551466,
+      "ns_UPD_Mmax_solar": 2.1814578955533825,
+      "ns_UPD_R1p4_km": 12.067775470765705,
+      "ns_UPD_Lambda1p4": 391.08822503158603,
+      "ns_GW170817_in_90CI": true,
+      "ibm_total_circuits": 70,
+      "ibm_total_raw_shots": 286720,
+      "ibm_marrakesh_shots": 135168,
+      "ibm_fez_shots": 151552,
+      "ibm_mar_sig_min": 49.253351692151604,
+      "ibm_mar_sig_max": 59.94602064872775,
+      "ibm_fez_sig_min": 43.05915738921633,
+      "ibm_fez_sig_max": 52.955479685899626,
+      "ibm_euclid_err_pct": 0.9454215323281455,
+      "ibm_ghost_qpu": -0.568359,
+      "ibm_ghost_sigma": -44.209629744866206,
+      "ibm_z3_area_factor": 1.49707,
+      "ibm_rr_sommer_GeV": 1.690240244545454,
+      "ibm_rr_sommer_err_GeV": 0.025310567272727267,
+      "ibm_rr_chen_pull": -0.20298068882324247
+    },
+    "ch3_cosmology_modelf": {
+      "H0_kms_Mpc": 67.627,
+      "a0_m_s2": 1.0457079541270907e-10,
+      "tau_rel_Gyr": 7.376840352081248,
+      "c14_bench": 1e-07,
+      "sparc_n_gal": 175,
+      "sparc_rms_ModelF_dex": 0.13368037682116587,
+      "sparc_max_dc_pct": 0.01765158236929901,
+      "mw_max_dc_120kpc_pct": 0.03575596483408971,
+      "saturn_log10_nu": -344.26468262391967,
+      "cassini_Q2_z_unscreened": 5.841647823165927,
+      "cassini_Q2_z_screened": -0.9960414471184622,
+      "gaia_banik_z_tidal": 1.3001234176488867,
+      "bullet_deficit_factor": 3.0574506567473105,
+      "bullet_kappa_total_c2": 0.3988173285985634,
+      "bullet_pull_c2": 0.6469554766427235,
+      "cmb_rms_TT_pct": 0.41955139735694025,
+      "cmb_rms_EE_pct": 0.5828952126829271,
+      "cmb_Phi_chi_over_PhiN": 1.2198107719741452e-30,
+      "cmb_ell_A": 301.9161456806948,
+      "jwst_z14p2_log10Phi_pred": -5.495462041237832,
+      "jwst_Donnan24_log10Phi_obs": -5.52,
+      "jwst_Donnan24_err_plus": 0.4,
+      "jwst_eps_match": 0.09822009767956452,
+      "kbc_H0_local_pred": 73.05815947199437,
+      "kbc_SH0ES_obs": 73.04,
+      "kbc_SH0ES_err": 1.04,
+      "s8_WL_ModelF": 0.7826412073367816,
+      "s8_DES_Y3_obs": 0.776,
+      "s8_DES_Y3_err": 0.017,
+      "mode2_w2_z0": -0.971083939193655,
+      "mode2_NEC_min": 0.028916060806345012,
+      "mode2_DL_diff_z1_pct": 0.6996485728654038,
+      "inf_ns_N55": 0.9644447955930455,
+      "inf_r_N55": 0.0036430280443308914,
+      "inf_M_scalaron_GeV": 30319138083290.22,
+      "inf_pull_ns55_Planck": -0.1083820016558231,
+      "inf_log10_alpha_shortfall": 10.732404154307622,
+      "pbh_M_rem_over_MP": 0.18749999999999997,
+      "pbh_M_rem_GeV": 2.2891689903934953e+18,
+      "pbh_enhancement_req": 4312340.027848203,
+      "bbn_Neff": 3.044,
+      "bbn_abs_dG_over_G": 2.0000000000575113e-07,
+      "bbn_Yp_pull": 0.5258137313503988,
+      "bbn_Li7_ratio_Spite": 3.558860759493671
+    },
+    "ch4_black_holes": {
+      "l0_core_m": 2.3328631828605833e-36,
+      "M_crit_over_MP": 0.1875,
+      "M_crit_kg": 4.080814391345863e-09,
+      "K0_over_lP4": 55296.0,
+      "T_max_over_TP": 0.12251753231587521,
+      "tau_page_grey": 0.5381008927875504,
+      "qnm_gw150914_f_det_Hz": 249.91206971705833,
+      "qnm_gw150914_prompt_shift": 5.207467432089996e-83,
+      "echo_gw150914_dt_det_s": 0.2938312377526875,
+      "echo_gw150914_df_det_Hz": 3.403314118840156,
+      "echo_gw190521_dt_det_s": 1.1785878620381414,
+      "echo_l0_vs_r0_shift_pct": 2.876182527198523
+    },
+    "ch5_sm_particle": {
+      "A1_Higgs": 4.0,
+      "A1_fermion": 45.0,
+      "A1_vector": -48.0,
+      "A1_total": 1.0,
+      "m_H_GeV": 125.2,
+      "v_EW_GeV": 246.21965,
+      "log10_mu_inst_GeV": 10.688300595557898,
+      "log10_tau_EW_over_t0": 862.9101266112775,
+      "log10_v2_over_MUV2": -35.071948982441626,
+      "strong_cp_parity_err": 1.734723475976807e-17,
+      "strong_cp_chi_3f_MeV": 75.67622758205646,
+      "strong_cp_theta_bound": 1e-10,
+      "baryo_s_over_ngamma": 7.039433661546651,
+      "baryo_T_fo_GeV": 132.05284214035672,
+      "baryo_eta_B_Planck": 6.12e-10,
+      "baryo_Hubble_shortfall": 178912400.4335545,
+      "nu_Sum_NO_min_eV": 0.058718014952133135,
+      "nu_Sum_IO_min_eV": 0.09921311493271007,
+      "nu_Mode2_DESI_lo_eV": 0.1135258105259502,
+      "nu_Mode2_DESI_hi_eV": 0.16750936420968549,
+      "nu_A1_Majorana": 1,
+      "nu_A1_Dirac_3nuR": 4,
+      "muon_Delta_a_LW2": -1.0623761358448378e-84,
+      "muon_pull_2025_WP25": 0.6046519625428081,
+      "muon_Lambda_min_95CL_GeV": 8.074774676605312
+    },
+    "ch6_experimental": {
+      "ec1_r_loc_fm": 205.0,
+      "ec1_all_7_bounds_pass": true,
+      "ec1_Os192_R_nm": 478.97466609386004,
+      "ec1_Os192_M_amu": 6261716093171.733,
+      "ec1_Os192_SNR": 263.31649984224373,
+      "ec1_Os192_Gamma_DP": 99.99999999999956,
+      "ec1_Os192_Gamma_env": 0.37977111217835136,
+      "ec1_Pb208_R_nm": 631.0064723177336,
+      "ec1_Pb208_SNR": 151.73438264730663,
+      "ec1_Pb208_Gamma_DP": 99.99999999999956,
+      "ec1_Pb208_Gamma_env": 0.6590464089634902,
+      "ec1_Si28_legacy_SNR": 0.4277348296043134,
+      "ec1_slope_DP": 5.0,
+      "ec1_slope_env": 1.9993169114699902,
+      "ec1_mc_sigma": 22.23186776745494,
+      "wep_experiments": [
+        {
+          "experiment": "MICROSCOPE (Ti-Pt, LEO, 2022)",
+          "pull_sigma": 0.5555555555555555,
+          "PASS": true
+        },
+        {
+          "experiment": "Eot-Wash (Be-Ti, torsion bal., 2008)",
+          "pull_sigma": -0.16666666666666666,
+          "PASS": true
+        },
+        {
+          "experiment": "Stanford Quantum Galileo (85Rb-87Rb, 2020)",
+          "pull_sigma": -0.3076923076923077,
+          "PASS": true
+        },
+        {
+          "experiment": "Lunar Laser Ranging (Earth-Moon, 2018)",
+          "pull_sigma": 0.18545454545454546,
+          "PASS": true
+        },
+        {
+          "experiment": "PSR J0337+1715 Triple Pulsar (NS-WD, 2020)",
+          "pull_sigma": 0.2611111111111111,
+          "PASS": true
+        }
+      ],
+      "wep_torsion_eta": 7.678332092595158e-59,
+      "bell_S_CHSH": 2.82842712474619,
+      "bell_no_sig_pass": true,
+      "bell_no_sig_err": 1.1443916996305594e-16,
+      "bell_t_Bell_Os_ms": 3.4526238348627496,
+      "bmv_ratio_Gamma_over_Omega": 16.014551656951888,
+      "bmv_S_Hor_unitary_max": 2.3538019632199743,
+      "bmv_S_Hor_ChIII_max": 2.0
+    }
+  },
+  "portfolio": [
+    {
+      "id": 1,
+      "slug": "p01_master_functional",
+      "version": "4.2.0-B4",
+      "publication_status": "consolidated_in_P00",
+      "concept_doi": "Consolidated in P00 (10.5281/zenodo.24226129)",
+      "chapter": "Ch. 1",
+      "short_title": "Master-Functional Psi[Sigma], Vacuum Floor r0=2lP & Fakeon G_LW^(2) [v4.2]",
+      "macros": 44,
+      "en_pages": 10,
+      "ru_pages": 7
+    },
+    {
+      "id": 2,
+      "slug": "p02_yang_mills_r4",
+      "version": "4.2.0-B4",
+      "publication_status": "active_flagship",
+      "concept_doi": "10.5281/zenodo.24315867",
+      "chapter": "Ch. 2",
+      "short_title": "4D SU(3) Loop Measure, Physical Floor r0 & Balaban-Tomboulis Bridge [v4.2]",
+      "macros": 44,
+      "en_pages": 11,
+      "ru_pages": 9
+    },
+    {
+      "id": 3,
+      "slug": "p03_emergent_gravitation",
+      "version": "4.2.0-B4",
+      "publication_status": "active_flagship",
+      "concept_doi": "10.5281/zenodo.24348874",
+      "chapter": "Ch. 1",
+      "short_title": "Emergent Gravitation, 2->2 Scattering, TEGR & UV Shielding 8sqrt(3) [v4.2]",
+      "macros": 44,
+      "en_pages": 8,
+      "ru_pages": 7
+    },
+    {
+      "id": 4,
+      "slug": "p04_regular_black_holes",
+      "version": "4.2.0-B4",
+      "publication_status": "active_flagship",
+      "concept_doi": "10.5281/zenodo.24312841",
+      "chapter": "Ch. 4",
+      "short_title": "Regular Black Holes, Closure III-SE (kappa-=0) & Unitary Page Curve [v4.2]",
+      "macros": 52,
+      "en_pages": 7,
+      "ru_pages": 6
+    },
+    {
+      "id": 5,
+      "slug": "p05_qnm_gw_echoes",
+      "version": "4.2.0-B4",
+      "publication_status": "consolidated_in_P00",
+      "concept_doi": "Consolidated in P00 (10.5281/zenodo.24226129)",
+      "chapter": "Ch. 4",
+      "short_title": "QNM, GW Echoes, Closure III-SE Cavity & Exp-Throat NEC No-Go [v4.2]",
+      "macros": 47,
+      "en_pages": 7,
+      "ru_pages": 5
+    },
+    {
+      "id": 6,
+      "slug": "p06_experimentum_crucis_1",
+      "version": "4.2.0-B4",
+      "publication_status": "active_erratum",
+      "concept_doi": "10.5281/zenodo.24339964",
+      "chapter": "Ch. 6",
+      "short_title": "EC1: 7-Bound XENONnT, Unitary Baseline, Legacy Erratum & Tier-1/2 [v4.2, Erratum]",
+      "macros": 50,
+      "en_pages": 7,
+      "ru_pages": 7
+    },
+    {
+      "id": 7,
+      "slug": "p07_quantum_galileo_wep",
+      "version": "4.2.0-B4",
+      "publication_status": "active_flagship",
+      "concept_doi": "10.5281/zenodo.24408030",
+      "chapter": "Ch. 6",
+      "short_title": "Quantum Galileo, 1-Loop Quantum WEP (<1e-16) & 5-Test WEP/SEP [v4.2]",
+      "macros": 42,
+      "en_pages": 6,
+      "ru_pages": 5
+    },
+    {
+      "id": 8,
+      "slug": "p08_sparc_galaxies_rar",
+      "version": "4.2.0-B4",
+      "publication_status": "active_flagship",
+      "concept_doi": "10.5281/zenodo.24293023",
+      "chapter": "Ch. 3",
+      "short_title": "SPARC 175 Galaxies, 3D BEC m_mode=11.85 eV, R_scr & ADM/WDM No-Go [v4.2]",
+      "macros": 47,
+      "en_pages": 12,
+      "ru_pages": 11
+    },
+    {
+      "id": 9,
+      "slug": "p09_gaia_wide_binaries",
+      "version": "4.0.0-B4",
+      "publication_status": "active_flagship",
+      "concept_doi": "10.5281/zenodo.24496118",
+      "chapter": "Ch. 3",
+      "short_title": "Gaia DR3 Wide Binaries, EFE & Local Tidal Screening",
+      "macros": 32,
+      "en_pages": 7,
+      "ru_pages": 6
+    },
+    {
+      "id": 10,
+      "slug": "p10_relativistic_lensing",
+      "version": "4.2.0-B4",
+      "publication_status": "active_flagship",
+      "concept_doi": "10.5281/zenodo.24293793",
+      "chapter": "Ch. 3",
+      "short_title": "Bullet/El Gordo Lensing & Dual-Phase Superfluid Meltdown (T/Tc=7.29) [v4.2]",
+      "macros": 45,
+      "en_pages": 7,
+      "ru_pages": 6
+    },
+    {
+      "id": 11,
+      "slug": "p11_cmb_perturbations",
+      "version": "4.2.0-B4",
+      "publication_status": "active_flagship",
+      "concept_doi": "10.5281/zenodo.24301701",
+      "chapter": "Ch. 3",
+      "short_title": "CMB CAMB TT/EE, Cold Misalignment (cs2=8.7e-58) & 5-ODE 6-Peak [v4.2]",
+      "macros": 51,
+      "en_pages": 8,
+      "ru_pages": 8
+    },
+    {
+      "id": 12,
+      "slug": "p12_jwst_highz_galaxies",
+      "version": "4.0.0-B4",
+      "publication_status": "consolidated_in_P00",
+      "concept_doi": "Consolidated in P00 (10.5281/zenodo.24226129)",
+      "chapter": "Ch. 3",
+      "short_title": "JWST High-z Galaxies (z=14.2) via Causal Relaxation Lag",
+      "macros": 31,
+      "en_pages": 7,
+      "ru_pages": 7
+    },
+    {
+      "id": 13,
+      "slug": "p13_hubble_tension_kbc",
+      "version": "4.0.0-B4",
+      "publication_status": "consolidated_in_P00",
+      "concept_doi": "Consolidated in P00 (10.5281/zenodo.24226129)",
+      "chapter": "Ch. 3",
+      "short_title": "Hubble Tension Audit: Mode-2 & Local KBC Supervoid",
+      "macros": 31,
+      "en_pages": 7,
+      "ru_pages": 6
+    },
+    {
+      "id": 14,
+      "slug": "p14_s8_cosmic_shear",
+      "version": "4.0.0-B4",
+      "publication_status": "consolidated_in_P00",
+      "concept_doi": "Consolidated in P00 (10.5281/zenodo.24226129)",
+      "chapter": "Ch. 3",
+      "short_title": "S_8 Tension & Nonlinear Cosmic Shear Suppression",
+      "macros": 32,
+      "en_pages": 6,
+      "ru_pages": 6
+    },
+    {
+      "id": 15,
+      "slug": "p15_cosmological_constant",
+      "version": "4.2.0-B4",
+      "publication_status": "active_flagship",
+      "concept_doi": "10.5281/zenodo.24338193",
+      "chapter": "Ch. 3",
+      "short_title": "Unimodular SDiff(M), Mode-2 & 0-Param Buchert-Wiltshire DESI Win [v4.2]",
+      "macros": 56,
+      "en_pages": 8,
+      "ru_pages": 7
+    },
+    {
+      "id": 16,
+      "slug": "p16_primordial_inflation",
+      "version": "4.1.0-B4",
+      "publication_status": "active_flagship",
+      "concept_doi": "10.5281/zenodo.24338709",
+      "chapter": "Ch. 3",
+      "short_title": "Primordial Inflation: Critical-Boundary xi R chi^2 [v4.1]",
+      "macros": 54,
+      "en_pages": 10,
+      "ru_pages": 8
+    },
+    {
+      "id": 17,
+      "slug": "p17_pbh_nanograv_sgwb",
+      "version": "4.1.0-B4",
+      "publication_status": "consolidated_in_P00",
+      "concept_doi": "Consolidated in P00 (10.5281/zenodo.24226129)",
+      "chapter": "Ch. 3",
+      "short_title": "PBH & NANOGrav SGWB: Phase-Boundary Walls vs 120 MeV PT [v4.1]",
+      "macros": 53,
+      "en_pages": 9,
+      "ru_pages": 6
+    },
+    {
+      "id": 18,
+      "slug": "p18_bbn_lithium",
+      "version": "4.1.0-B4",
+      "publication_status": "consolidated_in_P00",
+      "concept_doi": "Consolidated in P00 (10.5281/zenodo.24226129)",
+      "chapter": "Ch. 3",
+      "short_title": "BBN & Lithium Boundary Audit: NGC 6397 Closure [v4.1]",
+      "macros": 46,
+      "en_pages": 8,
+      "ru_pages": 5
+    },
+    {
+      "id": 19,
+      "slug": "p19_nuclear_eos_ns",
+      "version": "4.0.0-B4",
+      "publication_status": "consolidated_in_P00",
+      "concept_doi": "Consolidated in P00 (10.5281/zenodo.24226129)",
+      "chapter": "Ch. 2",
+      "short_title": "Phase Nuclear EOS with SLy Crust, NICER & GW170817",
+      "macros": 31,
+      "en_pages": 6,
+      "ru_pages": 6
+    },
+    {
+      "id": 20,
+      "slug": "p20_voronoi_4d_gauge",
+      "version": "4.2.0-B4",
+      "publication_status": "active_flagship",
+      "concept_doi": "10.5281/zenodo.24500936",
+      "chapter": "Ch. 2",
+      "short_title": "4D Foliated Voronoi SU(3), SO(4) Isotropy & Balaban-Tomboulis [v4.2]",
+      "macros": 44,
+      "en_pages": 7,
+      "ru_pages": 7
+    },
+    {
+      "id": 21,
+      "slug": "p21_voronoi_3d_mass_gap",
+      "version": "4.0.0-B4",
+      "publication_status": "consolidated_in_P00",
+      "concept_doi": "Consolidated in P00 (10.5281/zenodo.24226129)",
+      "chapter": "Ch. 2",
+      "short_title": "Hamiltonian 3D Voronoi SU(3), Percolation & Mass Gap",
+      "macros": 35,
+      "en_pages": 7,
+      "ru_pages": 5
+    },
+    {
+      "id": 22,
+      "slug": "p22_hadronic_nucleon_mass",
+      "version": "4.0.0-B4",
+      "publication_status": "consolidated_in_P00",
+      "concept_doi": "Consolidated in P00 (10.5281/zenodo.24226129)",
+      "chapter": "Ch. 2",
+      "short_title": "Hadronic Nucleon Mass & 3-Quark Y-Junction Flux Tube",
+      "macros": 34,
+      "en_pages": 7,
+      "ru_pages": 5
+    },
+    {
+      "id": 23,
+      "slug": "p23_electroweak_higgs",
+      "version": "4.2.0-B4",
+      "publication_status": "consolidated_in_P00",
+      "concept_doi": "Consolidated in P00 (10.5281/zenodo.24226129)",
+      "chapter": "Ch. 5",
+      "short_title": "Higgs Veltman/MPP, 3D Vortex/Hopfion Flavor & 4-Way Convergence [v4.2]",
+      "macros": 82,
+      "en_pages": 10,
+      "ru_pages": 8
+    },
+    {
+      "id": 24,
+      "slug": "p24_strong_cp_problem",
+      "version": "4.1.0-B4",
+      "publication_status": "consolidated_in_P00",
+      "concept_doi": "Consolidated in P00 (10.5281/zenodo.24226129)",
+      "chapter": "Ch. 5",
+      "short_title": "Strong CP: 4x4 Boundary Nelson-Barr Closure [v4.1]",
+      "macros": 38,
+      "en_pages": 8,
+      "ru_pages": 7
+    },
+    {
+      "id": 25,
+      "slug": "p25_primordial_baryogenesis",
+      "version": "4.1.0-B4",
+      "publication_status": "consolidated_in_P00",
+      "concept_doi": "Consolidated in P00 (10.5281/zenodo.24226129)",
+      "chapter": "Ch. 5",
+      "short_title": "Baryogenesis: Moving EW Wall & Dim-5 Leptogenesis [v4.1]",
+      "macros": 39,
+      "en_pages": 7,
+      "ru_pages": 6
+    },
+    {
+      "id": 26,
+      "slug": "p26_neutrino_mass_spectrum",
+      "version": "4.2.0-B4",
+      "publication_status": "active_flagship",
+      "concept_doi": "10.5281/zenodo.24445777",
+      "chapter": "Ch. 5",
+      "short_title": "Neutrino Seesaw/IR Anchor & Exact A4-Vortex PMNS Closure [v4.2]",
+      "macros": 61,
+      "en_pages": 7,
+      "ru_pages": 7
+    },
+    {
+      "id": 27,
+      "slug": "p27_muon_g2_leptons",
+      "version": "4.0.0-B4",
+      "publication_status": "consolidated_in_P00",
+      "concept_doi": "Consolidated in P00 (10.5281/zenodo.24226129)",
+      "chapter": "Ch. 5",
+      "short_title": "Muon g-2 under G_LW^(2) & Fermilab 2025 / WP25",
+      "macros": 31,
+      "en_pages": 6,
+      "ru_pages": 5
+    },
+    {
+      "id": 28,
+      "slug": "p28_bell_entanglement",
+      "version": "4.2.0-B4",
+      "publication_status": "active_flagship",
+      "concept_doi": "10.5281/zenodo.24553270",
+      "chapter": "Ch. 6",
+      "short_title": "Bell CHSH, Two-Boundary Local Bell (v<=c0) & BMV Fork [v4.2]",
+      "macros": 45,
+      "en_pages": 8,
+      "ru_pages": 6
+    },
+    {
+      "id": 29,
+      "slug": "p29_ibm_quantum_hardware",
+      "version": "4.0.0-B4",
+      "publication_status": "active_flagship",
+      "concept_doi": "10.5281/zenodo.24561412",
+      "chapter": "Ch. 2",
+      "short_title": "156-Qubit IBM Heron r2 Hardware (ibm_marrakesh & ibm_fez)",
+      "macros": 35,
+      "en_pages": 9,
+      "ru_pages": 9
+    }
+  ]
+}

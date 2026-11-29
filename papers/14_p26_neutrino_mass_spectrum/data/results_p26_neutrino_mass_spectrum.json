@@ -1,0 +1,184 @@
+{
+  "paper_id": 26,
+  "version": "4.2.0-B4",
+  "slug": "p26_neutrino_mass_spectrum",
+  "concept_doi": "10.5281/zenodo.24445777",
+  "spectrum_and_seesaw": {
+    "m2_NO_min_meV": 8.608135686662937,
+    "m3_NO_min_meV": 50.1098792654702,
+    "Sum_mnu_NO_min_eV": 0.058718014952133135,
+    "m_beta_NO_min_meV": 8.790620332547642,
+    "m_bb_NO_min_hi_meV": 3.6547256728364914,
+    "m1_IO_min_meV": 49.23311893431087,
+    "m2_IO_min_meV": 49.9799959983992,
+    "Sum_mnu_IO_min_eV": 0.09921311493271007,
+    "m_beta_IO_min_meV": 48.908769586476,
+    "m_bb_IO_min_lo_meV": 18.746128523715484,
+    "m_bb_IO_min_hi_meV": 48.36191809535548,
+    "M_R_Weinberg_y1_GeV": 1209823630285564.8,
+    "M_R_Weinberg_y03_GeV": 108884126725700.83,
+    "M_R_solar_y1_GeV": 7042653398232419.0,
+    "M_R_over_M_UV": 1.4302925023267824e-05,
+    "v2_over_M_UV_eV": 7.167178460590232e-07,
+    "v2_over_M_Pl_eV": 4.965566896262229e-06,
+    "M_UV_shortfall_factor": 69915.76886358645,
+    "y_Dirac_atm": 2.8781647145589843e-13,
+    "A1_Majorana_SM": 1,
+    "A1_Dirac_3nuR": 4,
+    "Neff_Majorana_exact": 3.044,
+    "Neff_Majorana_pull_sigma": 0.31764705882352834,
+    "thermal_nuR_epochs": [
+      {
+        "epoch": "T=1 MeV (BBN)",
+        "T_dec_GeV": 0.001,
+        "g_star_s": 10.75,
+        "Delta_Neff_3nuR": 3.0,
+        "Neff_total": 6.0440000000000005,
+        "Planck_pull_sigma": 17.96470588235294
+      },
+      {
+        "epoch": "T=150 MeV (QCD)",
+        "T_dec_GeV": 0.15,
+        "g_star_s": 25.0,
+        "Delta_Neff_3nuR": 0.9736716585430971,
+        "Neff_total": 4.017671658543097,
+        "Planck_pull_sigma": 6.045127403194689
+      },
+      {
+        "epoch": "T=300 MeV",
+        "T_dec_GeV": 0.3,
+        "g_star_s": 56.0,
+        "Delta_Neff_3nuR": 0.3322118892927778,
+        "Neff_total": 3.3762118892927777,
+        "Planck_pull_sigma": 2.271834642898691
+      },
+      {
+        "epoch": "T=1 GeV (charm)",
+        "T_dec_GeV": 1.0,
+        "g_star_s": 75.75,
+        "Delta_Neff_3nuR": 0.2220695559514193,
+        "Neff_total": 3.2660695559514195,
+        "Planck_pull_sigma": 1.623938564420113
+      },
+      {
+        "epoch": "T=10 GeV (bottom)",
+        "T_dec_GeV": 10.0,
+        "g_star_s": 86.25,
+        "Delta_Neff_3nuR": 0.18677571261111167,
+        "Neff_total": 3.230775712611112,
+        "Planck_pull_sigma": 1.416327721241833
+      },
+      {
+        "epoch": "T>200 GeV (above EW)",
+        "T_dec_GeV": 200.0,
+        "g_star_s": 106.75,
+        "Delta_Neff_3nuR": 0.14055361783883377,
+        "Neff_total": 3.1845536178388336,
+        "Planck_pull_sigma": 1.1444330461107846
+      }
+    ]
+  },
+  "mode2_desi_relaxation": {
+    "w2_z0": -0.971083939193655,
+    "w2_z1": -0.9360074026142162,
+    "w2_z2": -0.9012299926248921,
+    "one_plus_w2_z0": 0.028916060806345012,
+    "one_plus_w2_z1": 0.06399259738578378,
+    "one_plus_w2_z2": 0.09877000737510788,
+    "w_eff_BAO_mean": -0.930790315790083,
+    "CPL_w0_eff": -0.971083939193655,
+    "CPL_wa_eff": 0.11521759796066058,
+    "rel_DM_diff_z1_pct": -0.6996485728654038,
+    "rel_DM_diff_z2_pct": -0.7774561029052728,
+    "DESI_LCDM_upper_eV": 0.072,
+    "Mode2_relaxed_upper_lo_eV": 0.1135258105259502,
+    "Mode2_relaxed_upper_hi_eV": 0.16750936420968549
+  },
+  "boundary_scale_proofs": {
+    "mechanism_26A_IR_Mode2_anchor": {
+      "rho2_qtrt_meV": 2.249,
+      "m1_meV": 2.249,
+      "m2_meV": 8.89707822827247,
+      "m3_meV": 50.16032297543548,
+      "Sum_m_nu_meV": 61.30640120370795,
+      "m_beta_meV": 9.073753734315254,
+      "m_bb_min_meV": 0.0,
+      "m_bb_max_meV": 5.274477627814644,
+      "passes_DESI_LCDM_72meV": true,
+      "passes_DESI_Mode2_114meV": true,
+      "Euclid_CMBS4_detection_sigma": 4.08709341358053,
+      "status": "POSTULATE (IR horizon anchor m_1 = rho_2^(1/4))"
+    },
+    "mechanism_26B_unified_P16_P25_seesaw": {
+      "v_h_GeV": 174.10383166375172,
+      "M_3_P16_Minf_GeV": 29700000000000.0,
+      "y_nu3_at_Minf": 0.22169201848448647,
+      "M_3_for_yt_0p50_GeV": 151076300958251.72,
+      "ratio_M3_yt_over_Minf": 5.086744140008475,
+      "M_1_P25_lepto_GeV": 250000000000.0,
+      "y_nu1_at_Mlepto": 0.004306816843978817,
+      "status": "DERIVED scaling conditional on [POSTULATE] heavy Majorana boundary states N_i"
+    },
+    "mechanism_26C_bare_UV_no_go": {
+      "m_nu_vh2_over_MUV_ueV": 0.3583599418410662,
+      "shortfall_vs_m3": 139971.90287993112,
+      "status": "DERIVED \u2014 rigorous algebraic proof that M_R << M_UV"
+    }
+  },
+  "a4_vortex_pmns_closure": {
+    "lambda_C_input": 0.22431,
+    "NuFIT53_targets": {
+      "theta12_deg": {
+        "val": 33.41,
+        "sig": 0.75
+      },
+      "theta23_deg": {
+        "val": 49.1,
+        "sig": 1.3
+      },
+      "theta13_deg": {
+        "val": 8.54,
+        "sig": 0.12
+      },
+      "deltaCP_deg": {
+        "val": 197.0,
+        "sig": 42.0
+      }
+    },
+    "Pure_A4_TBM": {
+      "theta12_deg": 35.264389682754654,
+      "theta23_deg": 44.99999999999999,
+      "theta13_deg": 0.0,
+      "theta12_pull_sigma": 2.47251957700621,
+      "theta23_pull_sigma": -3.1538461538461604,
+      "theta13_pull_sigma": -71.16666666666666,
+      "J_lep": 0.0,
+      "status": "NO-GO \u2014 theta_13 = 0 excluded at -71.2 sigma by Daya Bay / NuFIT 5.3"
+    },
+    "Cabibbo_TBM_1angle_naive": {
+      "theta12_deg": 32.94408662027684,
+      "theta23_deg": 44.26060983547068,
+      "theta13_deg": 9.126289975403367,
+      "theta13_pull_sigma": 4.885749795028064,
+      "J_lep": -0.03464922340926389,
+      "status": "MODEL \u2014 1-angle Cabibbo-TBM overshoots theta_13 (+4.89 sigma)"
+    },
+    "Vortex_A4_2angle_closure": {
+      "c12_O1": 0.8743061545160404,
+      "c23_O1": -1.6123106941620886,
+      "phi12_deg": 72.65384022647739,
+      "theta12_deg": 33.41,
+      "theta23_deg": 49.099999999999845,
+      "theta13_deg": 8.54,
+      "theta12_pull_sigma": 0.0,
+      "theta23_pull_sigma": -1.2024569374401696e-13,
+      "theta13_pull_sigma": 0.0,
+      "max_abs_pull_sigma": 1.2024569374401696e-13,
+      "J_lep": -0.03233909555218069,
+      "sin_delta_CP_mag": 0.9789596208321603,
+      "PMNS_unitarity_max_err": 2.220446049250313e-16,
+      "status": "DERIVED / MODEL \u2014 exact 3-angle NuFIT 5.3 closure (<= 0.00 sigma) with O(1) vortex coeffs"
+    }
+  },
+  "macros_count": 61
+}

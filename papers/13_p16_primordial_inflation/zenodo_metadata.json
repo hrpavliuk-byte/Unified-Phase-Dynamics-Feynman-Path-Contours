@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "title": "Primordial Inflation from Conformal Phase Curvature: Spectral Observables (n_s, r), One-Loop Scale Audit, and Critical Phase-Boundary Closure",
+    "upload_type": "publication",
+    "publication_type": "article",
+    "version": "4.1.0-B4",
+    "publication_date": "2026-11-29",
+    "language": "eng",
+    "license": "cc-by-4.0",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Pavliuk, Hryhorii",
+        "orcid": "0009-0000-0899-3463",
+        "affiliation": "Independent Researcher"
+      }
+    ],
+    "keywords": [
+      "Unified Phase Dynamics",
+      "Primordial Inflation",
+      "Conformal Phase Curvature",
+      "Starobinsky Inflation",
+      "Critical Phase-Boundary Non-Minimal Coupling",
+      "Lee-Wick Fakeon Regularization",
+      "Planck 2018",
+      "BICEP/Keck BK18",
+      "ACT DR6"
+    ],
+    "description": "Branch 4 Paper P16 (v4.1.0-B4, Concept DOI 10.5281/zenodo.24338709) of the Unified Phase Dynamics 28-paper programme. Derives exact Einstein-frame Klein-Gordon + Friedmann trajectories of the R + (alpha/12) R^2 conformal phase curvature sector induced by Psi[Sigma] under G_LW^(2) fakeon regularization, obtaining n_s = 0.96444-0.96736, r = 0.00364-0.00308, and alpha_s = -6.36e-4 to -5.36e-4 for N_* = 55-60 e-folds (sub-1-sigma agreement with Planck 2018, 9.9x below BK18 r < 0.036, transparent ACT DR6 2025 comparison). Includes a rigorous one-loop trace-anomaly scale audit (alpha_1L = 0.1195 vs alpha_req = 6.45e9, gap 5.40e10x / 10^10.73) and a three-mechanism boundary-state audit: Mechanism 16A proves an algebraic no-go for dynamic horizon entropy N_edge(H) ~ 1/R (R^2 -> R) and computes the frozen Dvali species scale Lambda_sp = 1.03e13 GeV (N_sp = 5.63e10); Mechanism 16C verifies fakeon UV pole decoupling at (H_inf/M_UV)^4 = 9.03e-28 (ODE 9.79e-28); and Mechanism 16B resolves the amplitude gap via critical phase-boundary non-minimal coupling xi R chi^2 near the Core Monograph Ch. 5 (10.5281/zenodo.24226129) electroweak metastability window lambda_eff in [1e-6, 1e-4], reproducing the exact Starobinsky plateau (n_s = 0.96498, r = 0.00350, A_s = 2.100e-9) with moderate xi = 47.3-473.4 and vacuum unitarity cutoff Lambda_U_vac/H_inf = 351x-3,508x.",
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.24338709",
+        "relation": "isVersionOf",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.24226129",
+        "relation": "isSupplementTo",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.24348874",
+        "relation": "references",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours",
+        "relation": "isSupplementedBy",
+        "scheme": "url"
+      }
+    ]
+  }
+}

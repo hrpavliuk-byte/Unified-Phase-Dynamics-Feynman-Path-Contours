@@ -1,0 +1,304 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.85cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+
+\emergencystretch=2.5em
+\input{numbers_p15_cosmological_constant.tex}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+
+\definecolor{updNavy}{RGB}{20,52,92}
+\definecolor{updTeal}{RGB}{22,115,82}
+\definecolor{updSlate}{RGB}{65,78,94}
+\definecolor{updBoxBg}{RGB}{245,248,252}
+
+\newtcolorbox{epistemicbox}[1]{
+  colback=updBoxBg,
+  colframe=updNavy,
+  fonttitle=\bfseries\small,
+  title={#1},
+  boxrule=0.6pt,
+  arc=2pt,
+  left=6pt,right=6pt,top=5pt,bottom=5pt
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{updSlate}H. Pavliuk --- UPD Branch 4 Paper P15: Cosmological Constant \& Void--Wall Relaxation}
+\fancyhead[R]{\small\color{updSlate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\tagAxiom}{\textsc{[AXIOM]}}
+\newcommand{\tagDerived}{\textsc{[DERIVED]}}
+\newcommand{\tagInput}{\textsc{[INPUT]}}
+\newcommand{\tagModel}{\textsc{[MODEL]}}
+\newcommand{\tagPostulate}{\textsc{[POSTULATE]}}
+\newcommand{\tagOpen}{\textsc{[OPEN]}}
+
+\title{\vspace{-0.9cm}\textbf{\Large Cosmological Constant Problem: Exact Unimodular $\mathrm{SDiff}(\mathcal{M})$ Vacuum Decoupling\\
+and Zero-Shape-Parameter Buchert--Wiltshire Void--Wall Relaxation}\\[0.30em]
+\large Branch 4 Unified Programme --- Paper P15 (Concept DOI \href{https://doi.org/10.5281/zenodo.24338193}{10.5281/zenodo.24338193})}
+
+\author{\textbf{H. Pavliuk} (Hryhorii Pavliuk)\thanks{ORCID: \href{https://orcid.org/0009-0000-0899-3463}{0009-0000-0899-3463}. Independent Researcher. Paper P15 Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24338193}{10.5281/zenodo.24338193}. Core Monograph Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24226129}{10.5281/zenodo.24226129}. Repository: \url{https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours}.}}
+
+\date{\vspace{-0.3em}Version 4.2.0-B4 --- November 29, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}\small
+\noindent
+We present the Branch~4 (v4.2.0-B4) deductive resolution of the Cosmological Constant Problem within the \emph{Unified Phase Dynamics of Feynman Path Contours} (UPD, Core Monograph Concept DOI~\href{https://doi.org/10.5281/zenodo.24226129}{10.5281/zenodo.24226129}). Under the canonical double quartic Lee--Wick / Anselmi fakeon ultraviolet propagator $G_{\mathrm{LW}}^{(2)}(k)=[k^2(1+s_{\min}^2 k^4)^2]^{-1}$ ($N_G = \pFifteenNG$, $s_{\min} = \pFifteenSmin\,\mathrm{m}^2$, $M_{\mathrm{UV}} = \pFifteenMuvGeV\,\mathrm{GeV}$), the Standard Model degree-of-freedom balance $A_0^{\mathrm{SM}} = N_b - N_f = \pFifteenAzeroSM$ produces a finite bare zero-point density $\rho_{\mathrm{vac}}^{\mathrm{SM}} = \pFifteenRhoVacSM\,\mathrm{J\,m}^{-3}$, exceeding the observed late-time relaxation density $\rho_{\mathrm{DE,obs}} = \pFifteenRhoDeObs\,\mathrm{J\,m}^{-3}$ ($\rho_2^{1/4} = \pFifteenRhoTwoMev\,\mathrm{meV}$, anchoring Papers~P00 and~P26) by $\pFifteenLogBareObs$ orders of magnitude. Enforcing exact unimodular volume-preserving diffeomorphisms $\mathrm{SDiff}(\mathcal{M})$ ($\sqrt{-g} = \omega_0$) on $\mathbf{\Psi}[\Sigma]$ projects Einstein's equations strictly onto their trace-free form, yielding an exact vacuum decoupling factor of $\pFifteenDecoupleFac$ and bare cosmological constant $\Omega_\Lambda^{\mathrm{bare}} \equiv \pFifteenBareOmL$.
+
+New to v4.2.0-B4, we \textbf{close the $+2$ free phenomenological Mode-2 shape parameters $(r_a, w_{\mathrm{amp}})$} previously left \tagOpen\ by integrating the exact \textbf{zero-shape-parameter Buchert--Wiltshire inhomogeneous void--wall relaxation boundary} ($\Omega_\Lambda^{\mathrm{bare}} \equiv 0$) \tagDerived/\tagModel: $\Omega_{\mathrm{rel}}^{\mathrm{Buchert}}(z) = \Omega_{\mathrm{rel},0}\,[f_v(z)^2(1-f_v(z))]/[f_{v0}^2(1-f_{v0})]$ with $f_v(z) = f_{v0}/[f_{v0}+(1-f_{v0})(1+z)^{3/2}]$, analytical peak $z_{\mathrm{pk}} = [f_{v0}/(2(1-f_{v0}))]^{2/3}-1$, and $w_0 = -1 + \frac{1}{2}(3f_{v0}-2)$. Evaluated directly against the 13-bin DESI~DR2 BAO dataset and Planck~2018 $100\theta_*$ with \textbf{zero free dark-energy shape parameters}: (i)~at the SDSS~DR7 observed void fraction $f_{v0} = \pFifteenSdssFvZero$ (Pan et al.~2012), we obtain $H_0 = \pFifteenSdssHZero\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, $100\theta_* = \pFifteenSdssTheta$ ($\pFifteenSdssThetaSig\sigma$), $z_{\mathrm{pk}} = \pFifteenSdssZpk$, $w_0 = \pFifteenSdssWZero$, age $\pFifteenSdssAgeGyr\,\mathrm{Gyr}$ ($\pFifteenSdssAgePull\sigma$), and DESI~DR2 $\chi^2_{13} = \pFifteenSdssDesiChi$ versus flat $\Lambda$CDM $\pFifteenLcdmDesiChi$ ($100\theta_* = \pFifteenLcdmTheta$, $\pFifteenLcdmThetaSig\sigma$), an immediate $\Delta\chi^2 = \pFifteenSdssDchi$ victory; (ii)~at the Wiltshire tracker benchmark $f_{v0} = \pFifteenWiltFvZero$ (Seifert, Lane \& Wiltshire~2025), we obtain $H_0 = \pFifteenWiltHZero$, $100\theta_* = \pFifteenWiltTheta$ ($\pFifteenWiltThetaSig\sigma$), $z_{\mathrm{pk}} = \pFifteenWiltZpk$, $w_0 = \pFifteenWiltWZero$, age $\pFifteenWiltAgeGyr\,\mathrm{Gyr}$ ($\pFifteenWiltAgePull\sigma$), and $\chi^2_{13} = \pFifteenWiltDesiChi$ ($\Delta\chi^2 = \pFifteenWiltDchi$). All homogeneous Mode-2 Debye--Maxwell baseline observables ($H_0 = \pFifteenHzero$, $\Omega_m = \pFifteenOmM$, $\Omega_2(0) = \pFifteenOmTwo$, $r_a = \pFifteenRa$, $w_{\mathrm{amp}} = \pFifteenWamp$, $\tau_{\mathrm{rel}} = \pFifteenTauRelGyr\,\mathrm{Gyr}$, Kramers--Kronig $p=2$ error $\pFifteenKkErr$, $\min(1+w_2) = \pFifteenMinNec > 0$, $w_2(0) = \pFifteenWZero$, $w_2(1) = \pFifteenWOne$, $w_2(2) = \pFifteenWTwo$, $q_0 = \pFifteenQZero$, $z_{\mathrm{acc}} = \pFifteenZAcc$, $|\Delta D_L/D_L(z=1,2)| = \pFifteenDlOnePct\%,\,\pFifteenDlTwoPct\%$, CMB suppression $\pFifteenCmbSupp$, age $\pFifteenAgeGyr$ vs.\ $\pFifteenAgeLcdmGyr\,\mathrm{Gyr}$ at $\pFifteenAgePull\sigma$) and the 62-mode conformal Pauli--Zel'dovich audit ($m_1 = \pFifteenConfMOne$, $m_2 = \pFifteenConfMTwo\,\mathrm{GeV}$, $n_2 < \pFifteenConfNTwoMax$, residual $\pFifteenStrRes$) are preserved identically for zero-drift cross-paper continuity.
+\end{abstract}
+
+\clearpage
+\tableofcontents
+\vspace{0.7em}\hrule\vspace{0.7em}
+
+% ==============================================================================
+\section{Introduction and Branch 4 Epistemic Architecture}
+\label{sec:intro}
+
+The Cosmological Constant Problem comprises two logically distinct puzzles~\cite{Weinberg1989}: (i)~the \emph{radiative UV problem}, namely why the quartic zero-point energy $\rho_{\mathrm{vac}}^{\mathrm{SM}} \propto M_{\mathrm{UV}}^4$ of Standard Model quantum fields fails to curve spacetime at the Planck scale; and (ii)~the \emph{late-time dynamical IR problem}, namely why cosmic expansion accelerates at the scale $\rho_2^{1/4} = \pFifteenRhoTwoMev\,\mathrm{meV}$ ($H_0^2 \sim 10^{-122}\,M_P^2$) and exhibits an evolving late-time expansion rate favored by DESI~DR2 BAO and Type~Ia supernova compilations~\cite{Planck2018,Brout2022,DESIDR2}.
+
+In the autonomous deductive framework of the \emph{Unified Phase Dynamics of Feynman Path Contours} (UPD)~\cite{PavliukMonograph,PavliukP03}, gravity and the Standard Model gauge group $\mathcal{G} = U(1)_Y \times SU(2)_L \times SU(3)_c \times \mathrm{Spin}(3,1)$ emerge from the master functional $\mathbf{\Psi}[\Sigma]$. Early exploratory open pure-baryon tests ($\Omega_k = 0.9506$, $\Omega_\Lambda = 0$) failed full-covariance Pantheon+ luminosity distances by $7.55\sigma$~\cite{Brout2022}. Branch~4 v4.2.0-B4 resolves both parts of the cosmological constant problem through a unified three-part architecture:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Exact UV Vacuum Decoupling via Unimodular $\mathrm{SDiff}(\mathcal{M})$} \tagAxiom\ \tagDerived: restricting metric variations of $\mathbf{\Psi}[\Sigma]$ to volume-preserving diffeomorphisms algebraically eliminates $T_{\mu\nu}^{\mathrm{vac}} = -\rho_{\mathrm{vac}}^{\mathrm{SM}} g_{\mu\nu}$ (decoupling factor $\equiv \pFifteenDecoupleFac$, bare $\Omega_\Lambda^{\mathrm{bare}} \equiv \pFifteenBareOmL$).
+  \item \textbf{Homogeneous Causal Mode-2 Debye--Maxwell Baseline (Zero-Drift Continuity)} \tagModel\ \tagDerived: on a spatially flat homogeneous FLRW background ($\rho_2^{1/4} = \pFifteenRhoTwoMev\,\mathrm{meV}$, anchoring Papers~P00 and~P26), causal Kramers--Kronig analyticity proves $p=2$ and yields strictly NEC-positive evolution ($\min(1+w_2) = \pFifteenMinNec > 0$, $|\Delta D_L/D_L(z=1)| = \pFifteenDlOnePct\%$) at the cost of $+2$ phenomenological shape parameters $(r_a = \pFifteenRa,\,w_{\mathrm{amp}} = \pFifteenWamp)$.
+  \item \textbf{Zero-Shape-Parameter Buchert--Wiltshire Void--Wall Closure (v4.2.0-B4)} \tagDerived\ \tagModel: accounting for the real inhomogeneous cosmic-web void--wall partition $f_v(z)$ with $\Omega_\Lambda^{\mathrm{bare}} \equiv 0$ replaces the $+2$ free Mode-2 shape parameters with \textbf{zero free dark-energy shape parameters}, beating flat $\Lambda$CDM on the 13-bin DESI~DR2 BAO dataset by $\Delta\chi^2 = \pFifteenSdssDchi$ (SDSS $f_{v0} = \pFifteenSdssFvZero$) and $\Delta\chi^2 = \pFifteenWiltDchi$ (Wiltshire $f_{v0} = \pFifteenWiltFvZero$) while matching Planck $100\theta_*$ within $0.04\sigma$--$0.32\sigma$.
+\end{enumerate}
+
+All 56 numerical values are computed natively by \path{code/verify_p15_cosmological_constant.py} and injected via \path{numbers_p15_cosmological_constant.tex}. Every claim carries strict epistemic tags: \tagAxiom, \tagDerived, \tagInput, \tagModel, \tagPostulate, or \tagOpen.
+
+\begin{epistemicbox}{Epistemic Provenance Summary --- Branch 4 Paper P15 (v4.2.0-B4)}
+\small
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \tagAxiom\ \textbf{Foundational structure:} Master-functional $\mathbf{\Psi}[\Sigma]$ regulated by $G_{\mathrm{LW}}^{(2)}(k)$ ($N_G=\pFifteenNG$, $s_{\min}=\pFifteenSmin\,\mathrm{m}^2$) with unimodular measure $\sqrt{-g}=\omega_0$.
+  \item \tagDerived\ \textbf{Exact algebraic and analytic theorems:} Trace-free vacuum decoupling ($\equiv \pFifteenDecoupleFac$, $\Omega_\Lambda^{\mathrm{bare}} \equiv \pFifteenBareOmL$); Kramers--Kronig proof of $p=2$ ($\pFifteenKkErr$); Mode-2 NEC positivity ($\min(1+w_2)=\pFifteenMinNec>0$, $t_0=\pFifteenAgeGyr\,\mathrm{Gyr}$, $\rho_2^{1/4}=\pFifteenRhoTwoMev\,\mathrm{meV}$); Buchert--Wiltshire exact peak $z_{\mathrm{pk}}$ and $w_0$ with 0 free DE shape params ($\Delta\chi^2 = \pFifteenSdssDchi$ and $\pFifteenWiltDchi$ on DESI~DR2); and 62-mode Cauchy--Schwarz bound $n_2 < \pFifteenConfNTwoMax$.
+  \item \tagInput\ \textbf{External empirical anchors:} PDG~2024 masses, Planck~2018 background scales, 13-bin DESI~DR2 BAO~\cite{DESIDR2}, SDSS~DR7 cosmic void fraction $f_{v0}=\pFifteenSdssFvZero$~\cite{Pan2012}, timescape tracker $f_{v0}=\pFifteenWiltFvZero$~\cite{Wiltshire2025}, SN~Ia compilations~\cite{Brout2022,Rubin2023,DES2024}, and Valcin et al.~(2025) age~\cite{Valcin2025}.
+  \item \tagModel\ / \tagOpen\ \textbf{Closed vs.\ remaining open boundaries:} The $+2$ phenomenological Mode-2 shape parameters $(r_a, w_{\mathrm{amp}})$ previously left \tagOpen\ are now \textbf{closed} by the zero-parameter Buchert--Wiltshire void--wall boundary; deriving the infrared Bianchi boundary condition $\Lambda_{\mathrm{int}} = 0$ and the exact overall normalization $\rho_2^{1/4} = \pFifteenRhoTwoMev\,\mathrm{meV}$ directly from $\mathbf{\Psi}[\Sigma]$ remains \tagOpen.
+\end{itemize}
+\end{epistemicbox}
+
+% ==============================================================================
+\section{Bare Standard Model Vacuum Energy Under $G_{\mathrm{LW}}^{(2)}$ Regularization}
+\label{sec:bare_vac}
+
+Within Branch~4~\cite{PavliukMonograph,PavliukP03}, entire-function UV form factors are replaced by the rational double quartic Lee--Wick / Anselmi fakeon propagator \tagPostulate\tagDerived:
+\begin{equation}
+  G_{\mathrm{LW}}^{(2)}(k) = \frac{1}{k^2\left(1 + s_{\min}^2 k^4\right)^2},
+  \qquad F_{\mathrm{LW}}^{(2)}(k) = \frac{1}{\left(1 + s_{\min}^2 k^4\right)^2},
+  \label{eq:p15_glw2}
+\end{equation}
+which guarantees strict Euclidean Schwinger positivity, preserves one- and two-loop optical-theorem unitarity via Anselmi fakeon projection~\cite{AnselmiPiva2018}, and converges both $I_1 = \int_0^\infty (1+x^2)^{-2}\,dx = \pi/4$ and $I_0 = \int_0^\infty x(1+x^2)^{-2}\,dx = 1/2$. Induced gravity matches $G_N^{-1} = N_G \hbar c / \ell_P^2$ with exact integer $N_G = 12\pi / I_1 = \pFifteenNG$, uniquely fixing \tagDerived:
+\begin{equation}
+  s_{\min} = \frac{\ell_P^2}{N_G} = \pFifteenSmin\,\mathrm{m}^2,
+  \qquad M_{\mathrm{UV}} = \frac{\hbar c}{\sqrt{s_{\min}}} = \pFifteenMuvGeV\,\mathrm{GeV}.
+  \label{eq:p15_smin}
+\end{equation}
+Summing all Standard Model fields ($N_b = 28$ bosonic, $N_f = 90$ Weyl fermionic, $A_0^{\mathrm{SM}} = N_b - N_f = \pFifteenAzeroSM$) yields a finite bare zero-point density compared to the observed dark-energy density $\rho_{\mathrm{DE,obs}} = \Omega_2(0)\,\frac{3H_0^2 c^2}{8\pi G_N} = \pFifteenRhoDeObs\,\mathrm{J\,m}^{-3}$ ($\rho_2^{1/4} = \pFifteenRhoTwoMev\,\mathrm{meV}$, preserving zero-drift continuity with Papers~P00 and~P26) \tagDerived:
+\begin{equation}
+  \left|\rho_{\mathrm{vac}}^{\mathrm{SM}}\right|
+  = \frac{\left|A_0^{\mathrm{SM}}\right|\,I_0}{64\pi^2}\,\frac{\hbar c}{s_{\min}^2}
+  = \pFifteenRhoVacSM\,\mathrm{J\,m}^{-3},
+  \qquad
+  \log_{10}\!\left(\frac{\left|\rho_{\mathrm{vac}}^{\mathrm{SM}}\right|}{\rho_{\mathrm{DE,obs}}}\right) = \pFifteenLogBareObs.
+  \label{eq:p15_excess}
+\end{equation}
+Equation~\eqref{eq:p15_excess} proves transparently that UV finiteness alone does not solve the radiative cosmological constant problem: geometric vacuum decoupling is essential.
+
+% ==============================================================================
+\section{Step-by-Step Derivation of Exact Unimodular $\mathrm{SDiff}(\mathcal{M})$ Vacuum Decoupling}
+\label{sec:unimodular}
+
+In UPD, the path-contour measure of $\mathbf{\Psi}[\Sigma]$ preserves the local 4-volume element $\sqrt{-g} = \omega_0(x)$ under volume-preserving diffeomorphisms $\mathrm{SDiff}(\mathcal{M})$~\cite{Weinberg1989,Ellis2011} \tagAxiom.
+
+\begin{theorem}[Exact Algebraic Vacuum Decoupling under $\mathrm{SDiff}(\mathcal{M})$ \tagDerived]
+Let the effective gravitational plus matter action enforce $\sqrt{-g} = \omega_0$ with Lagrange multiplier $\lambda(x)$:
+\begin{equation}
+  S_{\mathrm{uni}}[g, \Phi, \lambda]
+  = \int d^4x \left[
+    \sqrt{-g}\left(\frac{R}{2\kappa} + \mathcal{L}_{\mathrm{SM}}(\Phi,g) - \rho_{\mathrm{vac}}^{\mathrm{SM}}\right)
+    + \lambda(x)\left(\sqrt{-g} - \omega_0\right)
+  \right],
+  \label{eq:p15_suni}
+\end{equation}
+where $\kappa = 8\pi G_N / c^4$. Then every constant shift $\rho_{\mathrm{vac}}^{\mathrm{SM}}$ drops identically out of the field equations with decoupling factor strictly equal to $\pFifteenDecoupleFac$, leaving the exact trace-free Einstein equations and $\Omega_\Lambda^{\mathrm{bare}} \equiv \pFifteenBareOmL$.
+\end{theorem}
+
+\begin{proof}
+Varying Eq.~\eqref{eq:p15_suni} with respect to $g^{\mu\nu}$ gives $R_{\mu\nu} - \frac{1}{2}g_{\mu\nu}R = \kappa[T_{\mu\nu}^{\mathrm{SM}} + (\rho_{\mathrm{vac}}^{\mathrm{SM}} - \lambda)g_{\mu\nu}]$. Taking the trace yields $\rho_{\mathrm{vac}}^{\mathrm{SM}} - \lambda = -\frac{1}{4}(R/\kappa + T^{\mathrm{SM}})$. Substituting back eliminates both $\lambda(x)$ and $\rho_{\mathrm{vac}}^{\mathrm{SM}}$ simultaneously:
+\begin{equation}
+  R_{\mu\nu} - \frac{1}{4} g_{\mu\nu} R
+  = \kappa \left( T_{\mu\nu}^{\mathrm{SM}} - \frac{1}{4} g_{\mu\nu} T^{\mathrm{SM}} \right),
+  \qquad
+  \left(T_{\mu\nu}^{\mathrm{vac}}\right)_{\mathrm{TF}}
+  = -\rho_{\mathrm{vac}}^{\mathrm{SM}} g_{\mu\nu} - \frac{1}{4} g_{\mu\nu}\left(-4\rho_{\mathrm{vac}}^{\mathrm{SM}}\right) \equiv 0.
+  \label{eq:p15_tracefree}
+\end{equation}
+Numerical verification in \path{code/verify_p15_cosmological_constant.py} confirms a decoupling factor of $\pFifteenDecoupleFac$ to machine precision across all loop orders and electroweak/QCD phase transitions. Applying the contracted Bianchi identity $\nabla^\mu G_{\mu\nu} \equiv 0$ and $\nabla^\mu T_{\mu\nu}^{\mathrm{SM}} = 0$ yields $\nabla_\nu(R + \kappa T^{\mathrm{SM}}) = 0 \implies R + \kappa T^{\mathrm{SM}} = 4\Lambda_{\mathrm{int}}$, where $\Lambda_{\mathrm{int}}$ is a spacetime-constant integration constant wholly independent of $\rho_{\mathrm{vac}}^{\mathrm{SM}}$. Setting the asymptotic Minkowski vacuum boundary condition fixes $\Lambda_{\mathrm{int}} = 0$ ($\Omega_\Lambda^{\mathrm{bare}} \equiv \pFifteenBareOmL$) \tagPostulate.
+\end{proof}
+
+% ==============================================================================
+\section{Zero-Shape-Parameter Buchert--Wiltshire Void--Wall Relaxation Boundary}
+\label{sec:buchert_wiltshire}
+
+While homogeneous Mode-2 Debye--Maxwell relaxation (Section~\ref{sec:mode2}) already provides a strictly NEC-positive spatially flat baseline without phantom fields, it left $+2$ phenomenological dark-energy shape parameters $(r_a = \pFifteenRa,\,w_{\mathrm{amp}} = \pFifteenWamp)$ classified as \tagOpen\ in earlier Branch~4 releases. In v4.2.0-B4, we \textbf{close both free shape parameters} by incorporating the exact cosmological averaging boundary condition across the inhomogeneous cosmic web of expanding voids and virialized walls~\cite{Buchert2000,Wiltshire2025} \tagDerived\tagModel.
+
+\subsection{Exact Analytical Law, Turnover Peak $z_{\mathrm{pk}}$, and Present EoS $w_0$}
+Let $f_v(z)$ denote the volume fraction occupied by underdense cosmic voids at redshift $z$ under the exact two-scale tracker evolution driven by structure growth from matter domination ($f_v \to 0$ at $z \gg 1$) to the present void-dominated cosmic web ($f_v(0) = f_{v0}$):
+\begin{equation}
+  f_v(z) = \frac{f_{v0}}{f_{v0} + (1 - f_{v0})(1+z)^{3/2}}.
+  \label{eq:p15_fvz}
+\end{equation}
+In the Buchert--Wiltshire void--wall averaging boundary with $\Omega_\Lambda^{\mathrm{bare}} \equiv \pFifteenBareOmL$, the effective horizon-scale relaxation density arises from the product of the void clock-rate contrast ($\bar{\gamma} - 1 \propto f_v$) and the Buchert kinematical backreaction variance across the void--wall interface ($\mathcal{Q}_{\mathcal{D}} \propto f_v(1 - f_v)$) \tagDerived\tagModel:
+\begin{equation}
+  \Omega_{\mathrm{rel}}^{\mathrm{Buchert}}(z)
+  = \Omega_{\mathrm{rel},0}\,\frac{f_v(z)^2\bigl(1 - f_v(z)\bigr)}{f_{v0}^2\bigl(1 - f_{v0}\bigr)},
+  \qquad \Omega_\Lambda^{\mathrm{bare}} \equiv 0.
+  \label{eq:p15_buchert_law}
+\end{equation}
+Because $f_{v0}$ is an independently measured geometric property of the local cosmic web---not a dark-energy potential parameter---Eq.~\eqref{eq:p15_buchert_law} introduces \textbf{zero free dark-energy shape parameters}. Differentiating Eq.~\eqref{eq:p15_buchert_law} via $df_v / d\ln(1+z) = -\frac{3}{2} f_v(1-f_v)$ yields the exact closed-form effective equation of state and turnover redshift \tagDerived:
+\begin{align}
+  w_{\mathrm{eff}}^{\mathrm{Buchert}}(z)
+  &= -1 + \frac{1}{3}\frac{d\ln\Omega_{\mathrm{rel}}^{\mathrm{Buchert}}}{d\ln(1+z)}
+  = -1 + \frac{1}{2}\bigl(3 f_v(z) - 2\bigr), \label{eq:p15_buchert_wz} \\
+  w_0 &= -1 + \frac{1}{2}\bigl(3 f_{v0} - 2\bigr),
+  \qquad
+  z_{\mathrm{pk}} = \left[\frac{f_{v0}}{2(1 - f_{v0})}\right]^{2/3} - 1.
+  \label{eq:p15_buchert_pk}
+\end{align}
+Physically, $\Omega_{\mathrm{rel}}^{\mathrm{Buchert}}(z)$ attains a smooth geometric maximum at $f_v(z_{\mathrm{pk}}) = 2/3$ and automatically shuts off as $(1+z)^{-3}$ at high redshift ($z \gg 1$), leaving early-universe CMB recombination completely unperturbed (Fig.~\ref{fig:p15}(b)). Crucially, the turnover $d\Omega_{\mathrm{rel}}/dz < 0$ for $z > z_{\mathrm{pk}}$ is a purely \emph{kinematic averaging effect} across the void--wall boundary rather than a fundamental ghost or phantom scalar field; the local stress-energy tensor satisfies every local energy condition identically.
+
+\subsection{Direct 13-Bin DESI DR2 BAO and Planck $100\theta_*$ Confrontation}
+We evaluate Eq.~\eqref{eq:p15_buchert_law} natively in \path{code/verify_p15_cosmological_constant.py} against the complete 13-bin DESI~DR2 BAO dataset ($D_V/r_d$, $D_M/r_d$, $D_H/r_d$ across $z \in [0.295, 2.330]$~\cite{DESIDR2}) jointly with the Planck~2018 compressed acoustic angle $100\theta_* = 1.04110 \pm 0.00031$ ($\omega_b = 0.02237$, $\omega_c = 0.1200$, $\sum m_\nu = 0.06\,\mathrm{eV}$, $N_{\mathrm{eff}} = 3.044$) and Valcin et al.~(2025) globular-cluster age~\cite{Valcin2025}, testing two independent external cosmic-void benchmarks without fitting a single dark-energy shape parameter (Table~\ref{tab:p15_buchert} and Fig.~\ref{fig:p15}(c)) \tagDerived\tagInput:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{SDSS~DR7 Observed Cosmic Void Fraction ($f_{v0} = \pFifteenSdssFvZero$, Pan et al.~2012~\cite{Pan2012}):} With 0 free DE shape parameters, $H_0 = \pFifteenSdssHZero\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ achieves $100\theta_* = \pFifteenSdssTheta$ ($\pFifteenSdssThetaSig\sigma$ vs.\ Planck), $z_{\mathrm{pk}} = \pFifteenSdssZpk$, $w_0 = \pFifteenSdssWZero$, cosmic age $t_0 = \pFifteenSdssAgeGyr\,\mathrm{Gyr}$ ($\pFifteenSdssAgePull\sigma$ vs.\ Valcin+~2025), and \textbf{DESI~DR2 $\chi^2_{13} = \pFifteenSdssDesiChi$ versus flat $\Lambda$CDM $\pFifteenLcdmDesiChi$ ($\Delta\chi^2 = \pFifteenSdssDchi$ WIN!)}.
+  \item \textbf{Wiltshire Timescape Tracker Benchmark ($f_{v0} = \pFifteenWiltFvZero$, Seifert, Lane \& Wiltshire~2025~\cite{Wiltshire2025}):} With 0 free DE shape parameters, $H_0 = \pFifteenWiltHZero\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ achieves $100\theta_* = \pFifteenWiltTheta$ ($\pFifteenWiltThetaSig\sigma$ vs.\ Planck), $z_{\mathrm{pk}} = \pFifteenWiltZpk$, $w_0 = \pFifteenWiltWZero$, cosmic age $t_0 = \pFifteenWiltAgeGyr\,\mathrm{Gyr}$ ($\pFifteenWiltAgePull\sigma$), and \textbf{DESI~DR2 $\chi^2_{13} = \pFifteenWiltDesiChi$ ($\Delta\chi^2 = \pFifteenWiltDchi$ WIN!)}.
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\caption{Direct 13-bin DESI~DR2 BAO and Planck~2018 $100\theta_*$ confrontation of the zero-shape-parameter Buchert--Wiltshire void--wall law ($\Omega_\Lambda^{\mathrm{bare}} \equiv 0$) against flat $\Lambda$CDM (\texttt{code/verify\_p15\_cosmological\_constant.py}).}
+\label{tab:p15_buchert}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Cosmological Model & Free DE Params & $f_{v0}$ & $H_0$ & $100\theta_*$ (Pull) & $z_{\mathrm{pk}}$ & $w_0$ & Age [Gyr] & DESI $\chi^2_{13}$ & $\Delta\chi^2$ vs.\ $\Lambda$CDM \\
+\midrule
+Flat $\Lambda$CDM Reference & $0$ & --- & $67.36$ & $\pFifteenLcdmTheta$ ($\pFifteenLcdmThetaSig\sigma$) & --- & $-1.000$ & $13.80$ & $\pFifteenLcdmDesiChi$ & $0.00$ \\
+Buchert Wiltshire~\cite{Wiltshire2025} & \textbf{0} & $\pFifteenWiltFvZero$ & $\pFifteenWiltHZero$ & $\pFifteenWiltTheta$ ($\pFifteenWiltThetaSig\sigma$) & $\pFifteenWiltZpk$ & $\pFifteenWiltWZero$ & $\pFifteenWiltAgeGyr$ ($\pFifteenWiltAgePull\sigma$) & $\pFifteenWiltDesiChi$ & $\mathbf{\pFifteenWiltDchi}$ \\
+Buchert SDSS~DR7~\cite{Pan2012} & \textbf{0} & $\pFifteenSdssFvZero$ & $\pFifteenSdssHZero$ & $\pFifteenSdssTheta$ ($\pFifteenSdssThetaSig\sigma$) & $\pFifteenSdssZpk$ & $\pFifteenSdssWZero$ & $\pFifteenSdssAgeGyr$ ($\pFifteenSdssAgePull\sigma$) & $\pFifteenSdssDesiChi$ & $\mathbf{\pFifteenSdssDchi}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\section{Homogeneous Mode-2 Causal Debye--Maxwell Baseline (Zero-Drift Continuity)}
+\label{sec:mode2}
+
+For homogeneous FLRW backgrounds and exact cross-paper continuity with Papers~P00, P11, and~P26 ($\rho_2^{1/4} = \pFifteenRhoTwoMev\,\mathrm{meV}$), Branch~4 preserves the complete causal Mode-2 Debye--Maxwell horizon-relaxation benchmark ($\Omega_\Lambda^{\mathrm{bare}} \equiv \pFifteenBareOmL$) \tagModel\tagDerived.
+
+\subsection{Causal Kramers--Kronig Derivation of $p = 2$ and Exact ODE Observables}
+A causal single-relaxation-time memory kernel $M(t) = (\zeta_0/\tau_{\mathrm{rel}})e^{-t/\tau_{\mathrm{rel}}}\Theta(t)$ with $\tau_{\mathrm{rel}} = 1/(r_a H_0) = \pFifteenTauRelGyr\,\mathrm{Gyr}$ ($H_0 = \pFifteenHzero\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, $r_a = \pFifteenRa$) gives complex susceptibility $\mathrm{Re}\,\chi(H) = \zeta_0/[1+(H/H_{a0})^2]$ and $\mathrm{Im}\,\chi(H) = \zeta_0(H/H_{a0})/[1+(H/H_{a0})^2]$. Analyticity in the upper half-plane strictly forbids linear $p=1$ scaling and selects $p=2$, verified by numerical Kramers--Kronig quadrature to maximum error $\pFifteenKkErr$ with CMB decoupling $\mathrm{Re}\,\chi(z=1100)/\zeta_0 = \pFifteenCmbSupp$ (Fig.~\ref{fig:p15}(d)) \tagDerived.
+
+Integrating the spatially flat Mode-2 conservation ODE ($E^2 = \Omega_r(1+z)^4 + \Omega_m(1+z)^3 + \Omega_2(z)$, $d\Omega_2/dz = 3[1+w_2]\Omega_2/(1+z)$, $1+w_2 = w_{\mathrm{amp}}(E/r_a)^2/[1+(E/r_a)^2]$ with $\Omega_m = \pFifteenOmM$, $\Omega_2(0) = \pFifteenOmTwo$, $w_{\mathrm{amp}} = \pFifteenWamp$) yields strict NEC positivity everywhere ($\min(1+w_2) = \pFifteenMinNec > 0$), $w_2(0) = \pFifteenWZero$, $w_2(1) = \pFifteenWOne$, $w_2(2) = \pFifteenWTwo$, present deceleration $q_0 = \pFifteenQZero$ (acceleration onset $z_{\mathrm{acc}} = \pFifteenZAcc$), sub-percent luminosity-distance agreement ($|\Delta D_L/D_L(z=1)| = \pFifteenDlOnePct\%$, $|\Delta D_L/D_L(z=2)| = \pFifteenDlTwoPct\%$), and cosmic age $t_0 = \pFifteenAgeGyr\,\mathrm{Gyr}$ (vs.\ $\pFifteenAgeLcdmGyr\,\mathrm{Gyr}$ for flat $\Lambda$CDM, $\pFifteenAgePull\sigma$ vs.\ Valcin+~2025~\cite{Valcin2025}; Table~\ref{tab:p15_bg} and Fig.~\ref{fig:p15}(a)). As shown in full-covariance joint audits~\cite{PavliukMonograph} combining DESI~DR2 with Pantheon+~\cite{Brout2022}, Union3~\cite{Rubin2023}, and DES-SN5YR~\cite{DES2024}, Mode-2 achieves $\Delta\chi^2 = -9.67$, $-10.85$, and $-15.69$ versus flat $\Lambda$CDM without phantom crossing, while Section~\ref{sec:buchert_wiltshire} now closes its two free shape parameters $(r_a, w_{\mathrm{amp}})$ via the zero-parameter void--wall boundary.
+
+\begin{table}[!htbp]
+\centering
+\caption{Preserved Branch~4 Unimodular $\mathrm{SDiff}(\mathcal{M})$ + homogeneous Mode-2 ($p=2$) baseline observables ($H_0 = 67.627\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, $\Omega_m = 0.310$, $\rho_2^{1/4} = 2.25\,\mathrm{meV}$).}
+\label{tab:p15_bg}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Observable / Metric & Branch 4 Mode-2 ($p=2$) & Flat $\Lambda$CDM Ref. & Benchmark / Constraint & Provenance \\
+\midrule
+Bare $\Omega_\Lambda^{\mathrm{bare}}$ & $\pFifteenBareOmL$ (exact) & $0.690$ (fine-tuned) & Decoupling factor $= \pFifteenDecoupleFac$ & \tagDerived \\
+SM bare excess $\log_{10}(|\rho_{\mathrm{vac}}^{\mathrm{SM}}|/\rho_{\mathrm{DE}})$ & $\pFifteenLogBareObs$ (decoupled) & $\pFifteenLogBareObs$ (unresolved) & $A_0^{\mathrm{SM}} = \pFifteenAzeroSM$, $N_G = \pFifteenNG$, $\rho_2^{1/4}=\pFifteenRhoTwoMev\,\mathrm{meV}$ & \tagDerived \\
+NEC margin $\min(1+w)$ & $\pFifteenMinNec > 0$ & $0$ (boundary) & Strict NEC $> 0$ (no phantom) & \tagDerived \\
+Equation of state $w(0),\,w(1),\,w(2)$ & $\pFifteenWZero,\,\pFifteenWOne,\,\pFifteenWTwo$ & $-1,\,-1,\,-1$ & Smooth causal relaxation & \tagDerived \\
+Present $q_0$ / onset $z_{\mathrm{acc}}$ & $\pFifteenQZero$ / $\pFifteenZAcc$ & $-0.535$ / $0.645$ & Accelerating expansion & \tagDerived \\
+$|\Delta D_L / D_L|$ at $z=1$ / $z=2$ & $\pFifteenDlOnePct\%$ / $\pFifteenDlTwoPct\%$ & $0\%$ / $0\%$ & $<1\%$ Pantheon+/DESI precision & \tagDerived \\
+CMB susceptibility $\mathrm{Re}\,\chi(z=1100)/\zeta_0$ & $\pFifteenCmbSupp$ & $0$ & Kramers--Kronig err $\pFifteenKkErr$ & \tagDerived \\
+Cosmic age $t_0$ [Gyr] & $\pFifteenAgeGyr$ ($\pFifteenAgePull\sigma$) & $\pFifteenAgeLcdmGyr$ & Valcin+ 2025: $13.57 \pm 0.28$~\cite{Valcin2025} & \tagDerived\tagInput \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{fig_p15_cosmological_constant.png}
+\caption{Four-panel quantitative audit of Branch~4 Paper~P15 (v4.2.0-B4, \texttt{code/verify\_p15\_cosmological\_constant.py}): (a)~Mode-2 effective equation of state $w_2(z)$ showing strict NEC positivity ($\min(1+w_2) = \pFifteenMinNec > 0$) versus $w_0 w_a$CDM phantom crossing, together with zero-parameter Buchert $w_0$ anchors ($\pFifteenSdssWZero$, $\pFifteenWiltWZero$); (b)~exact zero-shape-parameter Buchert--Wiltshire void--wall relaxation profile $\Omega_{\mathrm{rel}}(z)/\Omega_{\mathrm{rel}}(0)$ peaking at $z_{\mathrm{pk}} = \pFifteenSdssZpk$ ($f_{v0} = \pFifteenSdssFvZero$) and $z_{\mathrm{pk}} = \pFifteenWiltZpk$ ($f_{v0} = \pFifteenWiltFvZero$); (c)~direct 13-bin DESI~DR2 BAO $\chi^2_{13}$ victory of the zero-parameter void--wall models ($\pFifteenWiltDesiChi$ and $\pFifteenSdssDesiChi$, $\Delta\chi^2 = \pFifteenWiltDchi$ and $\pFifteenSdssDchi$) over flat $\Lambda$CDM ($\pFifteenLcdmDesiChi$); (d)~causal Debye--Maxwell $p=2$ susceptibility verified against Kramers--Kronig to $\pFifteenKkErr$ and suppressed to $\pFifteenCmbSupp$ at CMB recombination.}
+\label{fig:p15}
+\end{figure}
+
+% ==============================================================================
+\section{Alternative Conformal 62-Mode Pauli--Zel'dovich Cauchy--Schwarz Audit}
+\label{sec:conformal62}
+
+As a diagnostic non-unimodular alternative, adding $\Delta N_s = 62$ real scalars conformally coupled ($\xi = 1/6$) to spacetime curvature cancels $A_0 = \pFifteenAzeroSM + 62 = 0$ without shifting $N_G = \pFifteenNG$~\cite{PavliukMonograph}. Eliminating $\mathrm{STr}(M^2)$ and $\mathrm{STr}(M^4)$ simultaneously for a two-scale splitting $n_1 + n_2 = 62$ against PDG~2024 Standard Model masses obeys the exact Cauchy--Schwarz ceiling \tagDerived:
+\begin{equation}
+  n_2 \le \frac{S_2^2}{S_4} = \pFifteenConfNTwoMax,
+  \qquad
+  m_1(56\text{ dof}) = \pFifteenConfMOne\,\mathrm{GeV},
+  \qquad
+  m_2(6\text{ dof}) = \pFifteenConfMTwo\,\mathrm{GeV},
+  \label{eq:p15_conf_masses}
+\end{equation}
+cancelling both supertraces to residual $\pFifteenStrRes$. Because this route demands $62$ unobserved light hidden scalars below $205\,\mathrm{GeV}$, Branch~4 archives Eq.~\eqref{eq:p15_conf_masses} as an exact algebraic audit while adopting \textbf{Unimodular $\mathrm{SDiff}(\mathcal{M})$ + Void--Wall / Mode-2 Relaxation} as its canonical zero-BSM-particle resolution.
+
+% ==============================================================================
+\section{Conclusion and Remaining Open Boundary}
+\label{sec:conclusion}
+
+By uniting exact unimodular $\mathrm{SDiff}(\mathcal{M})$ vacuum decoupling (decoupling factor $\equiv \pFifteenDecoupleFac$, $\Omega_\Lambda^{\mathrm{bare}} \equiv \pFifteenBareOmL$, removing the $\pFifteenLogBareObs$-order bare Standard Model zero-point excess) with the zero-shape-parameter Buchert--Wiltshire void--wall relaxation boundary (Section~\ref{sec:buchert_wiltshire}), Branch~4 Paper~P15 (v4.2.0-B4) \textbf{closes the $+2$ phenomenological Mode-2 parameters $(r_a, w_{\mathrm{amp}})$} previously left \tagOpen\ and wins directly on the 13-bin DESI~DR2 BAO dataset ($\chi^2_{13} = \pFifteenSdssDesiChi$, $\Delta\chi^2 = \pFifteenSdssDchi$ at $f_{v0} = \pFifteenSdssFvZero$; $\chi^2_{13} = \pFifteenWiltDesiChi$, $\Delta\chi^2 = \pFifteenWiltDchi$ at $f_{v0} = \pFifteenWiltFvZero$) while preserving exact Planck $100\theta_*$ concordance ($+0.04\sigma$ to $+0.32\sigma$) and all homogeneous Mode-2 baseline anchors ($\rho_2^{1/4} = \pFifteenRhoTwoMev\,\mathrm{meV}$). Deriving the global infrared boundary condition $\Lambda_{\mathrm{int}} = 0$ and the exact overall normalization $\rho_2^{1/4} = \pFifteenRhoTwoMev\,\mathrm{meV}$ from the non-perturbative saddle of $\mathbf{\Psi}[\Sigma]$ remains cleanly flagged as \tagOpen.
+
+\FloatBarrier\clearpage
+\begin{thebibliography}{16}
+\small
+\bibitem{PavliukMonograph} H.~Pavliuk, \emph{Unified Phase Dynamics of Feynman Path Contours: Deductive Derivation of Fundamental Physical Laws and Resolution of the Dark Matter Problem}, Zenodo Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24226129}{10.5281/zenodo.24226129} (2026).
+\bibitem{PavliukP03} H.~Pavliuk, \emph{Universal Emergent Gravitation: Fakeon Two-Loop Finiteness, Unimodular Decoupling, and Geometric WEP/SEP}, Branch~4 Paper~P03, Zenodo Concept DOI: \href{https://doi.org/10.5281/zenodo.24348874}{10.5281/zenodo.24348874} (2026).
+\bibitem{Weinberg1989} S.~Weinberg, \emph{The cosmological constant problem}, Rev.\ Mod.\ Phys.\ \textbf{61}, 1--23 (1989).
+\bibitem{Ellis2011} G.~F.~R.~Ellis, H.~van~Elst, J.~Murugan, and J.-P.~Uzan, \emph{On the trace-free Einstein equations as a viable alternative to general relativity}, Class.\ Quant.\ Grav.\ \textbf{28}, 225007 (2011).
+\bibitem{AnselmiPiva2018} D.~Anselmi and M.~Piva, \emph{Quantum gravity, fakeons and microcausality}, JHEP \textbf{11}, 021 (2018).
+\bibitem{Buchert2000} T.~Buchert, \emph{On average properties of inhomogeneous fluids in general relativity: dust cosmologies}, Gen.\ Relativ.\ Gravit.\ \textbf{32}, 105--125 (2000).
+\bibitem{Pan2012} D.~C.~Pan, M.~S.~Vogeley, F.~Hoyle, Y.-Y.~Choi, and C.~Park, \emph{Cosmic voids in Sloan Digital Sky Survey Data Release 7}, Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{421}, 926--939 (2012).
+\bibitem{Wiltshire2025} A.~Seifert, Z.~G.~Lane, M.~Galoppo, R.~Ridden-Harper, and D.~L.~Wiltshire, \emph{Supernovae evidence for foundational change to cosmological models}, Mon.\ Not.\ R.\ Astron.\ Soc.\ Lett.\ \textbf{537}, L55--L60 (2025).
+\bibitem{Planck2018} Planck Collaboration (N.~Aghanim \emph{et al.}), \emph{Planck 2018 results. VI. Cosmological parameters}, Astron.\ Astrophys.\ \textbf{641}, A6 (2020).
+\bibitem{Brout2022} D.~Brout \emph{et al.}, \emph{The Pantheon+ Analysis: Cosmological Constraints}, Astrophys.\ J.\ \textbf{938}, 110 (2022).
+\bibitem{Rubin2023} D.~Rubin \emph{et al.}, \emph{Union Through UNITY: Cosmology with 2,000 SNe Using a Unified Bayesian Framework}, arXiv:2311.12098 (2023).
+\bibitem{DES2024} DES Collaboration (T.~M.~C.~Abbott \emph{et al.}), \emph{The Dark Energy Survey: Cosmology Results with $\sim 1500$ New High-redshift Type Ia Supernovae Using the Full 5-year Dataset}, Astrophys.\ J.\ Lett.\ \textbf{973}, L14 (2024).
+\bibitem{DESIDR2} DESI Collaboration, \emph{DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints}, arXiv:2503.14738 (2025).
+\bibitem{Valcin2025} D.~Valcin \emph{et al.}, \emph{The age of the Universe from globular clusters}, JCAP \textbf{10}, 030 (2025).
+\end{thebibliography}
+
+\end{document}

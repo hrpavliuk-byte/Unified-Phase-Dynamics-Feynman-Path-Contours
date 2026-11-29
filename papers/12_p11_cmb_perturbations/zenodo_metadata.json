@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "title": "CMB Acoustic Peaks, Non-Thermal Coherent Misalignment, and Linear Cosmological Perturbations in Covariant Model F with Causal Debye-Jeans Screening",
+    "upload_type": "publication",
+    "publication_type": "article",
+    "version": "4.2.0-B4",
+    "publication_date": "2026-11-29",
+    "language": "eng",
+    "license": "cc-by-4.0",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Pavliuk, Hryhorii",
+        "orcid": "0009-0000-0899-3463",
+        "affiliation": "Independent Researcher"
+      }
+    ],
+    "keywords": [
+      "Unified Phase Dynamics",
+      "Feynman Path Contours",
+      "Cosmic Microwave Background",
+      "Non-Thermal Coherent Misalignment",
+      "Covariant Model F",
+      "Causal Debye-Jeans Screening",
+      "Linear Cosmological Perturbations",
+      "Acoustic Peaks"
+    ],
+    "description": "Branch 4 standalone technical paper v4.2.0-B4 (Concept DOI 10.5281/zenodo.24301701) deriving CMB acoustic peaks, the non-thermal coherent misalignment origin of Omega_wave/Omega_b = 5.364, and linear cosmological perturbation stability in Single-Metric Covariant Model F coupled to a Two-Mode causal phase medium (Unimodular Omega_Lambda_bare === 0 + NEC-positive Mode-2 relaxation). Solves the radiation-era Klein-Gordon misalignment ODE (DOP853) vs analytical Bessel Gamma(5/4)(2/x)^(1/4) J_{1/4}(x) (err 9.38e-7) for m_mode = 11.848 eV (Paper P08), obtaining T_osc = 53.02 TeV, <w> -> 0, c_s^2(CMB) = 8.67e-58 (100% cold dust), and phi_i = 3.274e11 GeV (10^11.52 GeV, unified with the Core Monograph Ch. 5 electroweak/CP/leptogenesis intermediate boundary scales). Integrates an independent coupled 5-ODE 6-peak relativistic Einstein-Boltzmann solver at z_* = 1090 reproducing all 6 Planck 2018 peaks within 1.7%-4.6% (H_3/H_2 = 1.132 vs Planck 0.962 and pure-baryon 0.644 [NO-GO]), alongside 4x4 FLRW determinant stability (err 8.65e-15), 30-order recombination screening (Phi_chi/Phi_N = 1.22e-30), and full lensed CAMB TT/EE spectra matching Planck 2018 to 0.42% RMS over ell in [30, 2000].",
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.24226129",
+        "relation": "isSupplementTo",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.24301701",
+        "relation": "isVersionOf",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.24293023",
+        "relation": "references",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours",
+        "relation": "isSupplementedBy",
+        "scheme": "url"
+      }
+    ]
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "meta": {
+    "paper": "Branch 4 Paper 09: Gaia DR3 Wide Binaries, Galactic EFE, and Local Tidal Screening",
+    "concept_doi": "10.5281/zenodo.24496118",
+    "H0_canon_kms_Mpc": 67.627,
+    "a0_canon_m_s2": 1.0457079541270907e-10,
+    "omega_star_s_m1": 1.5e-13
+  },
+  "canonical": {
+    "label": "2.092e-10 m/s^2 (GRAVITY 18 + Eilers+ 19)",
+    "g_MW_m_s2": 2.0924612991597138e-10,
+    "e_tot": 2.0009996968096173,
+    "e_N": 1.3839177355447956,
+    "g_N_ext_m_s2": 1.4471737839167443e-10,
+    "nu_eN": 1.4458949729566757,
+    "nu_hat": -0.2622754965824649,
+    "alpha_qumond": 1.3194873656105752,
+    "gamma_qumond": 1.1486894121609093,
+    "alpha_aqual": 1.3038076387054758,
+    "alpha_aqual_quad_err": 0.0,
+    "gamma_aqual": 1.1418439642549572,
+    "alpha_qumond_polar": 1.4458949729566757,
+    "alpha_qumond_equatorial": 1.2562835619375248,
+    "mu_etot": 0.6916131660346108,
+    "L_etot": 0.35551956776190846,
+    "r_M_1p5Msun_AU": 9223.110145615108,
+    "cassini_Q2": {
+      "r_M_sun_AU": 7530.524039154327,
+      "e_tot": 2.0009996968096173,
+      "e_N": 1.3839177355447956,
+      "q_unscreened": -0.22111701832555108,
+      "Q2_unscreened_s_m2": 2.052494346949778e-26,
+      "z_unscreened_sigma": 5.841647823165927,
+      "q_tidal_screened": -0.00012793751339930883,
+      "Q2_tidal_screened_s_m2": 1.1875658644613211e-29,
+      "z_tidal_screened_sigma": -0.9960414471184622
+    }
+  },
+  "g_mw_benchmarks": {
+    "gMW_2p00": {
+      "label": "2.00e-10 m/s^2 (Hees+ 2014)",
+      "g_MW_m_s2": 2e-10,
+      "e_tot": 1.9125798862929266,
+      "e_N": 1.3013767866668375,
+      "g_N_ext_m_s2": 1.360860057133866e-10,
+      "nu_eN": 1.4696588304696998,
+      "nu_hat": -0.26788847163977253,
+      "alpha_qumond": 1.3384239444942252,
+      "gamma_qumond": 1.1569027376984744,
+      "alpha_aqual": 1.3217296997723302,
+      "alpha_aqual_quad_err": 0.0,
+      "gamma_aqual": 1.1496650380751474,
+      "alpha_qumond_polar": 1.4696588304696998,
+      "alpha_qumond_equatorial": 1.2728065015064882,
+      "mu_etot": 0.680430028566933,
+      "L_etot": 0.36591210664260665,
+      "r_M_1p5Msun_AU": 9223.110145615108,
+      "cassini_Q2": {
+        "r_M_sun_AU": 7530.524039154327,
+        "e_tot": 1.9125798862929266,
+        "e_N": 1.3013767866668375,
+        "q_unscreened": -0.21060315202434265,
+        "Q2_unscreened_s_m2": 1.954900542043978e-26,
+        "z_unscreened_sigma": 5.516335140146593,
+        "q_tidal_screened": -0.00014988808768055497,
+        "Q2_tidal_screened_s_m2": 1.3913196504237686e-29,
+        "z_tidal_screened_sigma": -0.9953622678319208
+      }
+    },
+    "gMW_2p092": {
+      "label": "2.092e-10 m/s^2 (GRAVITY 18 + Eilers+ 19)",
+      "g_MW_m_s2": 2.0924612991597138e-10,
+      "e_tot": 2.0009996968096173,
+      "e_N": 1.3839177355447956,
+      "g_N_ext_m_s2": 1.4471737839167443e-10,
+      "nu_eN": 1.4458949729566757,
+      "nu_hat": -0.2622754965824649,
+      "alpha_qumond": 1.3194873656105752,
+      "gamma_qumond": 1.1486894121609093,
+      "alpha_aqual": 1.3038076387054758,
+      "alpha_aqual_quad_err": 0.0,
+      "gamma_aqual": 1.1418439642549572,
+      "alpha_qumond_polar": 1.4458949729566757,
+      "alpha_qumond_equatorial": 1.2562835619375248,
+      "mu_etot": 0.6916131660346108,
+      "L_etot": 0.35551956776190846,
+      "r_M_1p5Msun_AU": 9223.110145615108,
+      "cassini_Q2": {
+        "r_M_sun_AU": 7530.524039154327,
+        "e_tot": 2.0009996968096173,
+        "e_N": 1.3839177355447956,
+        "q_unscreened": -0.22111701832555108,
+        "Q2_unscreened_s_m2": 2.052494346949778e-26,
+        "z_unscreened_sigma": 5.841647823165927,
+        "q_tidal_screened": -0.00012793751339930883,
+        "Q2_tidal_screened_s_m2": 1.1875658644613211e-29,
+        "z_tidal_screened_sigma": -0.9960414471184622
+      }
+    },
+    "gMW_2p14": {
+      "label": "2.14e-10 m/s^2 (McMillan 17 / Chae 23)",
+      "g_MW_m_s2": 2.14e-10,
+      "e_tot": 2.0464604783334317,
+      "e_N": 1.4266259907679186,
+      "g_N_ext_m_s2": 1.491834146110454e-10,
+      "nu_eN": 1.434475813266256,
+      "nu_hat": -0.2594721049918311,
+      "alpha_qumond": 1.3104069936569014,
+      "gamma_qumond": 1.1447300964231268,
+      "alpha_aqual": 1.2952124513027483,
+      "alpha_aqual_quad_err": 0.0,
+      "gamma_aqual": 1.138074009589336,
+      "alpha_qumond_polar": 1.434475813266256,
+      "alpha_qumond_equatorial": 1.248372583852224,
+      "mu_etot": 0.6971187598646981,
+      "L_etot": 0.35038802284266707,
+      "r_M_1p5Msun_AU": 9223.110145615108,
+      "cassini_Q2": {
+        "r_M_sun_AU": 7530.524039154327,
+        "e_tot": 2.0464604783334317,
+        "e_N": 1.4266259907679186,
+        "q_unscreened": -0.2264560527894881,
+        "Q2_unscreened_s_m2": 2.1020533457929462e-26,
+        "z_unscreened_sigma": 6.006844485976487,
+        "q_tidal_screened": -0.00011828198557565676,
+        "Q2_tidal_screened_s_m2": 1.0979394918513024e-29,
+        "z_tidal_screened_sigma": -0.996340201693829
+      }
+    }
+  },
+  "separation_table": [
+    {
+      "s_AU": 1000.0,
+      "alpha_qumond_unscr": 1.0000987632375518,
+      "gamma_qumond_unscr": 1.000049380399564,
+      "S_tidal": 3.720075976020836e-44,
+      "alpha_tidal_scr": 1.0,
+      "gamma_tidal_scr": 1.0
+    },
+    {
+      "s_AU": 2000.0,
+      "alpha_qumond_unscr": 1.0100171152085355,
+      "gamma_qumond_unscr": 1.004996077210521,
+      "S_tidal": 3.720075976020836e-44,
+      "alpha_tidal_scr": 1.0,
+      "gamma_tidal_scr": 1.0
+    },
+    {
+      "s_AU": 5000.0,
+      "alpha_qumond_unscr": 1.1751927148689396,
+      "gamma_qumond_unscr": 1.0840630585297792,
+      "S_tidal": 3.2290987662840176e-23,
+      "alpha_tidal_scr": 1.0,
+      "gamma_tidal_scr": 1.0
+    },
+    {
+      "s_AU": 10000.0,
+      "alpha_qumond_unscr": 1.3152528326445985,
+      "gamma_qumond_unscr": 1.1468447290913442,
+      "S_tidal": 0.0015439568764406611,
+      "alpha_tidal_scr": 1.000486736778779,
+      "gamma_tidal_scr": 1.000243338782508
+    },
+    {
+      "s_AU": 20000.0,
+      "alpha_qumond_unscr": 1.319243132007025,
+      "gamma_qumond_unscr": 1.1485830975628297,
+      "S_tidal": 0.44522484948194907,
+      "alpha_tidal_scr": 1.1421349753959738,
+      "gamma_tidal_scr": 1.0687071513730848
+    },
+    {
+      "s_AU": 30000.0,
+      "alpha_qumond_unscr": 1.3194393117229435,
+      "gamma_qumond_unscr": 1.1486684951381505,
+      "S_tidal": 0.786819974456044,
+      "alpha_tidal_scr": 1.2513412310901026,
+      "gamma_tidal_scr": 1.1186336447157768
+    }
+  ],
+  "pde_check": {
+    "h": 1e-05,
+    "max_rel_err": 4.566498068956401e-05
+  },
+  "empirical_audit": {
+    "Chae2023_val": 1.43,
+    "Chae2023_err": 0.06,
+    "z_unscr_asymp_vs_Chae2023": -1.8418772398237453,
+    "z_tidal_samp_vs_Chae2023": -6.096091576464491,
+    "Chae2024b_val": 1.37,
+    "Chae2024b_err_hi": 0.18867962264113208,
+    "Chae2024b_err_lo": 0.12727922061357855,
+    "z_unscr_asymp_vs_Chae2024b": -0.3968647368039904,
+    "Chae2025_trans_val": 1.34,
+    "Chae2025_trans_err_hi": 0.1,
+    "Chae2025_trans_err_lo": 0.08,
+    "z_unscr_asymp_vs_Chae2025": -0.2564079298678107,
+    "Banik2024_alpha_grav": -0.021,
+    "Banik2024_err_hi": 0.065,
+    "Banik2024_err_lo": 0.045,
+    "Banik2024_sample_alpha_unscr": 0.5332622663167679,
+    "Banik2024_sample_alpha_tidal": 0.06350802214717764,
+    "z_unscr_samp_vs_Banik2024": 8.527111789488737,
+    "z_tidal_samp_vs_Banik2024": 1.3001234176488867,
+    "Chae_sample_gamma_unscr": 1.300793792096438,
+    "Chae_sample_gamma_tidal": 1.0642345054121305,
+    "Banik2024_rescaled_alpha": {
+      "val": 0.993290765322178,
+      "err_hi": 0.02076667876468739,
+      "err_lo": 0.014376931452475884
+    }
+  },
+  "gaia_dr4_scaling": {
+    "omega_star_s_m1": 1.5e-13,
+    "R_scr_0p5Msun_AU": 12922.22248258065,
+    "R_scr_1p0Msun_AU": 16280.980117228146,
+    "R_scr_1p5Msun_AU": 18637.069822918675,
+    "R_scr_2p0Msun_AU": 20512.74956261564,
+    "ratio_2Msun_over_0p5Msun": 1.5874010519681994,
+    "ratio_acceleration_scaling": 2.0
+  },
+  "cdm_bound": {
+    "M_dm_20kAU_Msun": 3.818591458333821e-05,
+    "M_dm_over_Mtot_20kAU": 2.545727638889214e-05,
+    "deficit_factor_QUMOND": 12549.942921230106
+  },
+  "galactic_preservation_2kpc": {
+    "omega_tidal_s_m1": 2.8904683418705266e-15,
+    "S_tidal": 0.9996287441664927
+  }
+}

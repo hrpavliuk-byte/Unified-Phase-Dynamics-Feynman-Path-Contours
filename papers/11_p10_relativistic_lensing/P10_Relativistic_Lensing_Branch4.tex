@@ -1,0 +1,238 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.1cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+
+\emergencystretch=2.5em
+\input{numbers_p10_relativistic_lensing.tex}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+
+\definecolor{updNavy}{RGB}{20,52,92}
+\definecolor{updSlate}{RGB}{65,78,94}
+\definecolor{updBoxBg}{RGB}{245,248,252}
+
+\newtcolorbox{epistemicbox}[1]{
+  colback=updBoxBg,
+  colframe=updNavy,
+  fonttitle=\bfseries\small,
+  title={#1},
+  boxrule=0.6pt,
+  arc=2pt,
+  left=6pt,right=6pt,top=5pt,bottom=5pt
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{updSlate}H. Pavliuk --- Branch 4 Paper 10: Relativistic Lensing \& Dual-Phase Cluster Transition}
+\fancyhead[R]{\small\color{updSlate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\tagAxiom}{\textsc{[AXIOM]}}
+\newcommand{\tagDerived}{\textsc{[DERIVED]}}
+\newcommand{\tagInput}{\textsc{[INPUT]}}
+\newcommand{\tagModel}{\textsc{[MODEL]}}
+\newcommand{\tagPostulate}{\textsc{[POSTULATE]}}
+\newcommand{\tagNoGo}{\textsc{[NO-GO]}}
+\newcommand{\tagOpen}{\textsc{[OPEN]}}
+
+\title{\vspace{-0.9cm}\textbf{\Large Relativistic Gravitational Lensing and Merging Clusters:\\
+Bullet Cluster and El Gordo under Covariant Model~F and the\\
+Dual-Phase Superfluid Transition ($v_{\mathrm{crit}} = 500\,\mathrm{km\,s}^{-1}$, $m_{\mathrm{mode}} = 11.85\,\mathrm{eV}$)}\\[0.25em]
+\large Unified Phase Dynamics of Feynman Path Contours --- Branch~4 Canonical Edition}
+
+\author{\textbf{H. Pavliuk} (Hryhorii Pavliuk)\thanks{ORCID: \href{https://orcid.org/0009-0000-0899-3463}{0009-0000-0899-3463}. Independent Researcher. Paper~10 Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24293793}{10.5281/zenodo.24293793}. Core Monograph Concept DOI: \href{https://doi.org/10.5281/zenodo.24226129}{10.5281/zenodo.24226129}. Repository: \url{https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours}.}}
+
+\date{\vspace{-0.3em}Version 4.2.0-B4 --- November 29, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}\small
+\noindent
+We establish the Branch~4 (v4.2.0-B4) relativistic gravitational lensing theory and merging-cluster audit of the \emph{Unified Phase Dynamics of Feynman Path Contours} (UPD, Concept DOI~\href{https://doi.org/10.5281/zenodo.24226129}{10.5281/zenodo.24226129}) within single-metric \emph{Covariant Model~F} unified with the microscopic dual-phase 3D Bose--Einstein superfluid transition ($v_{\mathrm{crit}} = \pTenBecVcrit\,\mathrm{km\,s}^{-1}$, $m_{\mathrm{mode}} = \pTenBecMassEv\,\mathrm{eV}$, $\sigma/m \equiv 0$). Permanently retiring disformal optical-metric constructions---which violate the GW170817/GRB~170817A speed bound $|c_T/c - 1| < 10^{-15}$ by nine orders of magnitude---we derive from the Model~F Lagrangian that light rays, baryons, and gravitational waves obey a single physical metric $g_{\mu\nu}$ (isotropic optical index $n_{\mathrm{eff}} = 1 - 2\Phi/c^2$) with exact $\Phi \equiv \Psi$, zero gravitational slip ($\eta_{\mathrm{slip}} \equiv 0$), PPN $\gamma \equiv 1$, $c_T \equiv c$, and Solar limb deflection $\alpha_\odot = \pTenAlphaSun''$.
+
+On isolated galaxy-halo scales ($R = 30\,\mathrm{kpc}\text{--}3\,\mathrm{Mpc}$, $M_b = 6\times 10^{10}\,M_\odot$, $a_0 = \pTenAZero\times 10^{-10}\,\mathrm{m\,s}^{-2}$), exact $\Phi \equiv \Psi$ projects the superfluid galactic RAR into weak lensing, yielding $\Delta\Sigma = \pTenGglDsHundred\,M_\odot\,\mathrm{pc}^{-2}$ ($\pTenGglBoostHundred\times$ boost) at $100\,\mathrm{kpc}$ and $\pTenGglDsMpc\,M_\odot\,\mathrm{pc}^{-2}$ ($\pTenGglBoostMpc\times$) at $1\,\mathrm{Mpc}$ in agreement with KiDS-1000. On the Clowe et al.~(2006) $100\,\mathrm{kpc}$ Bullet Cluster BCG aperture ($M_{\mathrm{bar}} = 6.04\times 10^{12}\,M_\odot$, $\Sigma_{\mathrm{crit}} = \pTenSigmaCrit\times 10^9\,M_\odot\,\mathrm{kpc}^{-2}$, $D_l = \pTenDlBullet\,\mathrm{Mpc}$), we prove quantitatively why both Newtonian baryons ($\bar{\kappa} = \pTenNewtKapCore$, $\pTenNewtCoreSig\sigma$) and pure galactic RAR ($g_{\mathrm{bar}}/a_0 = \pTenCoreGbarRatio$, $\nu_{\mathrm{RAR}} = \pTenCoreNu$, $M_{\mathrm{eff}} = \pTenCoreMqum\times 10^{13}\,M_\odot$ vs.\ $M_{\mathrm{lens,obs}} = \pTenCoreMobs\times 10^{13}\,M_\odot$, $\bar{\kappa} = \pTenRarKapCore$ vs.\ $0.36\pm 0.06$, $\pTenRarCoreSig\sigma$, $\pTenCoreDeficit\times$ deficit) fail as strict \tagNoGo\ models and misplace the convergence peak onto the shocked gas ($\kappa_{\mathrm{gas}} = \pTenQumGasKap > \kappa_{\mathrm{gal}} = \pTenQumGalKap$).
+
+New to v4.2.0-B4, we prove that because Bullet Cluster virial velocities ($v_{\mathrm{vir}} = 1350\,\mathrm{km\,s}^{-1}$; shock core $4500\,\mathrm{km\,s}^{-1}$) exceed $v_{\mathrm{crit}} = \pTenBecVcrit\,\mathrm{km\,s}^{-1}$ ($T/T_c = \pTenBulTtc$ and $\pTenShockTtc$, yielding condensate fraction $f_{\mathrm{sf}} = \pTenBulFsf$), the neutral 3D continuum ($m_{\mathrm{mode}} = \pTenBecMassEv\,\mathrm{eV}$, Paper~P08) melts completely into its normal collisionless wave-inertia phase ($\sigma/m \equiv 0$, zero WIMPs) \tagDerived/\tagModel. Analytic projected NFW wave-inertia yields $\bar{\kappa}(<100\,\mathrm{kpc}) = \pTenWaveKapTwoZero$ ($\pTenWaveSigTwoZero\sigma$, $c=2.0$) to $\pTenWaveKapTwoFive$ ($\pTenWaveSigTwoFive\sigma$, $c=2.5$), while full Jeans-cored Model~F + Mode~1 ($c_{s,1} = \pTenBulCsOne\,\mathrm{km\,s}^{-1}$, $v_{\mathrm{vir}}/c_{s,1} = \pTenBulVvirOverCs$, $r_c = \pTenBulRcTwoFive\,\mathrm{kpc}$ for $c=2.5$ and $\pTenBulRcTwoZero\,\mathrm{kpc}$ for $c=2.0$) yields $\pTenBulKapTwoZero$ ($\pTenBulSigTwoZero\sigma$) to $\pTenBulKapTwoFive$ ($\pTenBulSigTwoFive\sigma$) with $\kappa_\chi < 0.002$ and clean galaxy-centroid peaking ($\kappa_{\mathrm{gal}} = \pTenModGalKap > \kappa_{\mathrm{gas}} = \pTenModGasKap$). Two-body infall velocities for the Bullet Cluster ($v_{\mathrm{Newton,bar}} = \pTenBulVNewtBar$, $v_{\mathrm{deep}} = \pTenBulVDeep$, $v_{\mathrm{RAR}} = \pTenBulVRar\,\mathrm{km\,s}^{-1}$) and El~Gordo ($f_b = \pTenEgFb$, $M_b = \pTenEgMbar\times 10^{14}\,M_\odot$, $v_{\mathrm{deep}} = \pTenEgVDeep$, $v_{\mathrm{RAR}} = \pTenEgVRar\,\mathrm{km\,s}^{-1}$) are audited; full 2D hydrodynamical strong-lensing caustic simulations remain \tagOpen.
+\end{abstract}
+
+\clearpage
+\tableofcontents
+\vspace{0.7em}\hrule\vspace{0.7em}
+
+% ==============================================================================
+\section{Single-Metric Lensing in Covariant Model~F: Exact $\gamma \equiv 1$ and $c_T \equiv c$}
+\label{sec:single_metric}
+
+Early relativistic extensions of modified gravity coupled photons and matter to a disformal optical metric $\tilde{g}_{\mu\nu} = e^{-2\chi}g_{\mu\nu} - (e^{2\chi}-e^{-2\chi})\mathcal{U}_\mu\mathcal{U}_\nu$ in order to enhance light bending relative to the Newtonian metric $g_{\mu\nu}$. However, as established by Boran et al.~\cite{Boran2018} and confirmed by the multi-messenger observation of GW170817/GRB~170817A~\cite{Abbott2017} ($|c_T/c - 1| < 10^{-15}$ \tagInput), any disformal split between the gravitational-wave cone and the electromagnetic light cone induces $|c_T/c - 1| \sim 2|\Phi_\chi|/c^2 \sim 10^{-6}$, producing a $\sim 10^3\text{--}10^4\,\mathrm{day}$ arrival delay across $40\,\mathrm{Mpc}$ and falsifying disformal lensing by nine orders of magnitude (\tagNoGo).
+
+In Branch~4, disformal optical metrics are permanently retired. All Standard Model fields, photons, gravitational waves, and the 3D phase continuum propagate on the \textbf{same emergent metric $g_{\mu\nu}$}~\cite{PavliukMonograph,PavliukP03} \tagAxiom, defining an isotropic effective optical refractive index $n_{\mathrm{eff}}(\mathbf{x}) = 1 - 2\Phi(\mathbf{x})/c^2$ shared identically by electromagnetic and gravitational waves. Varying the quasi-static weak-field Covariant Model~F Lagrangian~\cite{PavliukP08},
+\begin{equation}
+\begin{aligned}
+  \mathcal{L}_{\mathrm{F}}^{(2)} =\;& \frac{1}{8\pi G}\!\left[(\nabla\Psi)^2 - 2\nabla\Phi\cdot\nabla\Psi + 2\nabla\Phi\cdot\nabla\Phi_\chi - (\nabla\Phi_\chi)^2\right] \\
+  &+ \frac{1}{8\pi G}\!\left[-2\nabla\psi\cdot\nabla\Phi_\chi - 2 m_\chi^2\psi\Phi_\chi + a_0^2\mathcal{Q}\!\left(\frac{|\nabla\psi|^2}{a_0^2}\right)\right] - \rho_{\mathrm{tot}}\Phi,
+\end{aligned}
+  \label{eq:L_weak_lens}
+\end{equation}
+with respect to the spatial curvature potential $\Psi$ yields identically \tagDerived:
+\begin{equation}
+  \frac{\delta\mathcal{L}_{\mathrm{F}}^{(2)}}{\delta\Psi} = 0 \quad\Longrightarrow\quad \nabla^2(\Phi - \Psi) = 0 \quad\Longrightarrow\quad \mathbf{\Phi \equiv \Psi = \Phi_N + \Phi_\chi},
+  \label{eq:phi_eq_psi}
+\end{equation}
+establishing three exact lensing theorems without parameter tuning:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Exact PPN $\gamma \equiv 1$ and Zero Gravitational Slip:} $\eta_{\mathrm{slip}} \equiv \Psi/\Phi - 1 \equiv 0$, satisfying Cassini Shapiro time-delay ($\gamma - 1 = (2.1\pm 2.3)\times 10^{-5}$), VLBI deflection, and strong-lensing Einstein-ring tests automatically.
+  \item \textbf{Exact Solar Light Deflection:} Evaluating $\alpha_\odot = 4 G M_\odot / (c^2 R_\odot)$ yields $\alpha_\odot = \pTenAlphaSun''$ (matching GR to machine precision, since $\tilde{\nu}(y_\odot) \sim 10^{-10^4}$).
+  \item \textbf{Exact Luminal Tensor Speed:} Tensor perturbations $h_{ij}^{\mathrm{TT}}$ decouple from $(\psi,\Phi_\chi)$ and propagate at $c_T \equiv c$ ($\Delta t_{\mathrm{GW}-\gamma} \equiv 0$ on cosmological paths).
+\end{enumerate}
+
+The null-geodesic deflection angle $\hat{\boldsymbol{\alpha}} = c^{-2}\int \nabla_\perp(\Phi + \Psi)\,dl = 2 c^{-2}\int \nabla_\perp(\Phi_N + \Phi_\chi)\,dl$ responds with full GR weight to the \emph{total} gravitational potential $\Phi = \Phi_N + \Phi_\chi$, sourced by both baryons ($\rho_b$) and the normal-phase continuum wave-inertia density ($\rho_1$) plus the Yukawa-screened superfluid phase potential $\Phi_\chi$.
+
+% ==============================================================================
+\section{Galaxy--Galaxy Weak Lensing (KiDS-1000) across 30 kpc--3 Mpc}
+\label{sec:ggl}
+
+Around an isolated late-type galaxy ($M_{\mathrm{bar}} = 6.0\times 10^{10}\,M_\odot$, where $v_{\mathrm{flat}} \approx 220\,\mathrm{km\,s}^{-1} < v_{\mathrm{crit}} = \pTenBecVcrit\,\mathrm{km\,s}^{-1}$ preserves superfluid condensate fraction $f_{\mathrm{sf}} = 0.915$ and normal-phase Mode~1 is thermally dispersed out to $R_{\mathrm{out}} \approx 1.5\,\mathrm{Mpc}$ with $\lambda_\chi \approx 6.7\,\mathrm{Mpc}$~\cite{PavliukP08}), exact $\Phi \equiv \Psi$ immediately predicts that the weak-lensing Excess Surface Density (ESD) $\Delta\Sigma(R) = g_{\mathrm{ESD}}(R)/(4G)$ obeys the exact same Radial Acceleration Relation as galactic rotation curves at canonical Branch~4 $a_0 = \pTenAZero\times 10^{-10}\,\mathrm{m\,s}^{-2}$ \tagDerived:
+\begin{equation}
+  g_{\mathrm{ESD}}(R) \;=\; g_{\mathrm{bar}}(R)\,\left[1 + \tilde{\nu}_{\mathrm{V3}}\!\left(\frac{g_{\mathrm{bar}}(R)}{a_0}\right)\mathcal{S}_{\mathrm{Yuk}}(R)\right],
+  \qquad \mathcal{S}_{\mathrm{Yuk}}(R) = \left(1 + \frac{R}{\lambda_{\chi,\mathrm{eff}}(R)}\right)e^{-R/\lambda_{\chi,\mathrm{eff}}(R)}.
+  \label{eq:esd_rar}
+\end{equation}
+Computed directly in \path{code/verify_p10_relativistic_lensing.py} (Fig.~\ref{fig:p10}(a)), single-metric Model~F predicts $\Delta\Sigma = \pTenGglDsHundred\,M_\odot\,\mathrm{pc}^{-2}$ at $R = 100\,\mathrm{kpc}$ (lensing boost $\nu = \pTenGglBoostHundred\times$ over baryons) and $\Delta\Sigma = \pTenGglDsMpc\,M_\odot\,\mathrm{pc}^{-2}$ at $R = 1.0\,\mathrm{Mpc}$ ($\nu = \pTenGglBoostMpc\times$), agreeing with the KiDS-1000 isolated-galaxy lensing survey of Brouwer et al.~(2021)~\cite{Brouwer2021} across two orders of magnitude in radius while predicting a gentle Yukawa turnover beyond $R_{\mathrm{out}} \approx 1.5\text{--}2.0\,\mathrm{Mpc}$ where the heated galactic outflow meets the cooler background IGM ($\lambda_{\chi,\mathrm{bg}} \approx 271\,\mathrm{kpc}$).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{fig_p10_relativistic_lensing.png}
+\caption{Single-metric Covariant Model~F lensing, dual-phase superfluid transition (v4.2.0-B4), and merging-cluster audit: (a)~isolated galaxy--galaxy weak lensing $\Delta\Sigma(R)$ ($M_b=6\times 10^{10}\,M_\odot$) vs.\ KiDS-1000 (Brouwer+~2021); (b)~Bullet Cluster (1E~0657--56) collision-axis convergence $\kappa(x)$ with superfluid melting ($T/T_c = \pTenBulTtc \implies f_{\mathrm{sf}} = \pTenBulFsf$): pure galactic RAR peaks on shocked gas ($\kappa_{\mathrm{gas}} = \pTenQumGasKap$) whereas normal-phase Mode~1 ($\sigma/m \equiv 0$) peaks cleanly at the galaxy centroids ($\kappa_{\mathrm{gal}} = \pTenModGalKap$); (c)~100~kpc BCG convergence showing \tagNoGo\ failure of Newton ($\pTenNewtKapCore$, $\pTenNewtCoreSig\sigma$) and pure galactic RAR ($\pTenRarKapCore$, $\pTenRarCoreSig\sigma$, $\pTenCoreDeficit\times$ deficit) vs.\ normal-phase 3D wave-inertia ($\pTenWaveKapTwoZero$--$\pTenWaveKapTwoFive$, $\pTenWaveSigTwoZero\sigma$ to $\pTenWaveSigTwoFive\sigma$) and Jeans-cored Model~F ($\pTenBulKapTwoZero$--$\pTenBulKapTwoFive$); (d)~two-body merger infall velocities for the Bullet Cluster and El~Gordo ($f_b = \pTenEgFb$).}
+\label{fig:p10}
+\end{figure}
+
+% ==============================================================================
+\section{Dual-Phase Superfluid Transition and Resolution of the Bullet Cluster Core Deficit}
+\label{sec:cluster_core}
+
+\subsection{Quantitative \tagNoGo\ Audit of Pure Galactic RAR in the 100~kpc BCG Core}
+Rich galaxy clusters expose a decisive quantitative falsification of pure-baryon galactic MOND and RAR~\cite{Sanders2003,Angus2007}. Evaluating the Clowe et al.~(2006, Table~2)~\cite{Clowe2006} Main Cluster BCG $100\,\mathrm{kpc}$ aperture in the Bullet Cluster ($z_l = 0.296$, $z_s = 1.0$, angular-diameter distance $D_l = \pTenDlBullet\,\mathrm{Mpc}$, flat-FLRW $\Sigma_{\mathrm{crit}} = \pTenSigmaCrit\times 10^9\,M_\odot\,\mathrm{kpc}^{-2}$, vs.\ Clowe et al.\ benchmark $2.754\times 10^9\,M_\odot\,\mathrm{kpc}^{-2}$) yields \tagInput:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item Observed baryonic mass inside $R = 100\,\mathrm{kpc}$: $M_X = 5.5\times 10^{12}\,M_\odot$ (gas) $+$ $M_* = 0.54\times 10^{12}\,M_\odot$ (stars) $= 6.04\times 10^{12}\,M_\odot$, giving Newtonian convergence $\bar{\kappa}_{\mathrm{Newton}} = \pTenNewtKapCore$ ($\pTenNewtCoreSig\sigma$ vs.\ Clowe+~2006 $\bar{\kappa}_{\mathrm{obs}} = 0.36\pm 0.06$, a $5.16\times$ deficit, \tagNoGo).
+  \item Observed weak-lensing mass inside $100\,\mathrm{kpc}$: $M_{\mathrm{lens,obs}}(<100\,\mathrm{kpc}) = \pi R^2\bar{\kappa}_{\mathrm{obs}}\Sigma_{\mathrm{crit}} = \pTenCoreMobs\times 10^{13}\,M_\odot$.
+  \item Pure galactic RAR boost: at $g_{\mathrm{bar}}/a_0 = \pTenCoreGbarRatio$ ($\nu_{\mathrm{RAR}} = \pTenCoreNu$), pure galactic RAR yields $M_{\mathrm{eff,QUMOND}} = \pTenCoreMqum\times 10^{13}\,M_\odot$ and $\bar{\kappa}_{\mathrm{RAR}} = \pTenRarKapCore$ against $0.36\pm 0.06$---a $\mathbf{\pTenRarCoreSig\sigma}$ rejection (\tagNoGo) with an unambiguous $\mathbf{\pTenCoreDeficit\times}$ missing-mass deficit (Fig.~\ref{fig:p10}(c)) \tagDerived.
+\end{itemize}
+
+\subsection{Superfluid Melting ($v_{\mathrm{vir}} > \pTenBecVcrit\,\mathrm{km\,s}^{-1} \implies f_{\mathrm{sf}} = \pTenBulFsf$) into Normal-Phase 3D Wave-Inertia}
+New to v4.2.0-B4, Paper~P08~\cite{PavliukP08} derives the effective mode mass $m_{\mathrm{mode}} = \pTenBecMassEv\,\mathrm{eV}$ of the neutral 3D phase continuum uniquely from the 3D Bose--Einstein condensation boundary $T = T_c$ at $v_{\mathrm{crit}} = \pTenBecVcrit\,\mathrm{km\,s}^{-1}$ and $\rho_{\mathrm{gal}} = 0.01\,M_\odot\,\mathrm{pc}^{-3}$, yielding the parameter-free condensate order parameter $f_{\mathrm{sf}}(v) = \max[0, 1 - (v/v_{\mathrm{crit}})^3]$ and temperature ratio $T/T_c = (v/v_{\mathrm{crit}})^2$ \tagDerived\tagModel. Evaluating this exact criterion in the Bullet Cluster demonstrates why galactic RAR turns off automatically in rich clusters with zero double-counting:
+\begin{equation}
+  \frac{T}{T_c}\Big|_{\mathrm{Bullet}} \;=\; \left(\frac{1350\,\mathrm{km\,s}^{-1}}{\pTenBecVcrit\,\mathrm{km\,s}^{-1}}\right)^2 \;=\; \pTenBulTtc \;>\; 1
+  \quad\Longrightarrow\quad
+  f_{\mathrm{sf}}(\text{Bullet}) \;=\; \pTenBulFsf,
+  \label{eq:bullet_melt}
+\end{equation}
+and inside the $4500\,\mathrm{km\,s}^{-1}$ shock collision core, $T/T_c = \pTenShockTtc \gg 1$ ($f_{\mathrm{sf}} = \pTenBulFsf$). Because $T \gg T_c$, the coherent galactic superfluid melts 100\% into its normal-phase collisionless 3D wave-inertia state ($\sigma/m \equiv 0$, cosmic ratio $\Omega_{\mathrm{wave}}/\Omega_m = 0.843$ generated by non-thermal coherent misalignment in Paper~P11~\cite{PavliukP11}, zero WIMPs!).
+
+Computing the exact analytic projected NFW convergence for a $M_{200} = 1.2\times 10^{15}\,M_\odot$ normal-phase wave-inertia halo inside $R = 100\,\mathrm{kpc}$ yields \tagDerived:
+\begin{equation}
+  \bar{\kappa}_{\mathrm{wave}}(<100\,\mathrm{kpc}) \;=\;
+  \begin{cases}
+    \pTenWaveKapTwoZero & (c = 2.0,\;\; \pTenWaveSigTwoZero\sigma\text{ vs.\ Clowe+ 2006}), \\
+    \pTenWaveKapTwoFive & (c = 2.5,\;\; \pTenWaveSigTwoFive\sigma\text{ vs.\ Clowe+ 2006}).
+  \end{cases}
+  \label{eq:wave_nfw_bullet}
+\end{equation}
+Cross-checking with the full causal Israel--Stewart Jeans-cored Covariant Model~F + Mode-1 profile at $z = 0.296$ ($\Delta t = 6.0\,\mathrm{Gyr}$, $\tau_{\mathrm{rel}} = 7.38\,\mathrm{Gyr}$):
+\begin{equation}
+  c_{s,1}(\text{Bullet}) \;=\; \pTenBecVcrit\,\mathrm{km\,s}^{-1}\sqrt{1 - e^{-6.0/\tau_{\mathrm{rel}}}} \;=\; \pTenBulCsOne\,\mathrm{km\,s}^{-1} \;\ll\; v_{\mathrm{vir}} = 1350\,\mathrm{km\,s}^{-1},
+  \qquad \frac{v_{\mathrm{vir}}}{c_{s,1}} \;=\; \pTenBulVvirOverCs,
+  \label{eq:bul_cs1}
+\end{equation}
+yielding a compact central Jeans pressure core $r_c(c = 2.5) = \pTenBulRcTwoFive\,\mathrm{kpc}$ ($r_c(c = 2.0) = \pTenBulRcTwoZero\,\mathrm{kpc}$) $\ll 100\,\mathrm{kpc}$. Exact line-of-sight Abel projection gives $\bar{\kappa}_{\mathrm{cored}}(<100\,\mathrm{kpc}) = \pTenBulKapTwoZero$ ($\pTenBulSigTwoZero\sigma$) for $c = 2.0$ and $\pTenBulKapTwoFive$ ($\pTenBulSigTwoFive\sigma$) for $c = 2.5$ (Table~\ref{tab:cluster_audit} and Fig.~\ref{fig:p10}(c))---within $1\%$ of the analytic NFW wave-inertia benchmark---while Debye--Jeans Yukawa screening suppresses $\kappa_\chi < 0.002$, ensuring exact zero double-counting and preserving weak-lensing $S_8$~\cite{PavliukMonograph}.
+
+% ==============================================================================
+\section{Bullet Cluster Spatial Decoupling and El Gordo Infall Audit}
+\label{sec:mergers}
+
+\subsection{Bullet Cluster (1E~0657--56): $\kappa_{\mathrm{gal}} > \kappa_{\mathrm{gas}}$ via $\sigma/m \equiv 0$}
+During the Mach-12 merger of 1E~0657--56, electromagnetic ram pressure strips and slows the collisional X-ray intracluster gas ($M_{\mathrm{gas}} = 2.15\times 10^{14}\,M_\odot$, located at $x = -100\,\mathrm{kpc}$ and $+150\,\mathrm{kpc}$ along the collision axis), while the collisionless galaxies ($M_* = 3.2\times 10^{13}\,M_\odot$) pass smoothly to $x = -350\,\mathrm{kpc}$ and $+370\,\mathrm{kpc}$~\cite{Clowe2006,Bradac2006} \tagInput. Evaluating the collision-axis convergence $\kappa(x)$ in \path{verify_p10_relativistic_lensing.py} exposes the sharp contrast between pure galactic RAR and the melted normal-phase wave-inertia regime (Fig.~\ref{fig:p10}(b)):
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Pure Galactic RAR (\tagNoGo):} Because gas constitutes $87\%$ of the baryonic mass, the local convergence peaks on the shocked X-ray gas at $x = -100\,\mathrm{kpc}$ ($\kappa_{\mathrm{gas}} = \pTenQumGasKap > \kappa_{\mathrm{gal}} = \pTenQumGalKap$), contradicting the observed Clowe et al.~\cite{Clowe2006} lensing map.
+  \item \textbf{Covariant Model~F + Normal-Phase Mode~1 ($\sigma/m \equiv 0$, $f_{\mathrm{sf}} = \pTenBulFsf$ \tagDerived\tagModel):} Because the melted normal-phase 3D wave-inertia continuum has zero collisional self-scattering ($\sigma/m \equiv 0 < 0.13\,\mathrm{cm}^2\,\mathrm{g}^{-1}$~\cite{Andrade2022}), it interpenetrates without shocking alongside the collisionless galaxies (attenuated by $<1\%$ by its $\pTenBulRcTwoFive\,\mathrm{kpc}$ Jeans core). The lensing peak shifts cleanly to the main galaxy centroid $x = -350\,\mathrm{kpc}$ with $\kappa_{\mathrm{gal}} = \pTenModGalKap > \kappa_{\mathrm{gas}} = \pTenModGasKap$ (and a matching secondary peak at the bullet galaxies $x = +370\,\mathrm{kpc}$).
+\end{itemize}
+
+\subsection{Two-Body Merger Infall Velocities: Bullet Cluster and El~Gordo}
+We audit the exact radial free-fall velocity from initial turnaround separation $R_{\mathrm{ini}}$ to collision separation $R_{\mathrm{coll}}$ for both the Bullet Cluster ($M_b = 2.47\times 10^{14}\,M_\odot$, $M_{200} = 2.0\times 10^{15}\,M_\odot$, $R_{\mathrm{ini}} = 5.0\,\mathrm{Mpc}$, $R_{\mathrm{coll}} = 0.20\,\mathrm{Mpc}$~\cite{Lage2014}) and the high-redshift extreme merger El~Gordo (ACT-CL~J0102--4915, $z = 0.87$, $M_{200} = 2.13\times 10^{15}\,M_\odot$~\cite{Kim2021,Asencio2021}) using the Planck~2018 cosmic baryon fraction $f_b = \omega_b/(\omega_b + \omega_c) = \pTenEgFb$, giving $M_b = \pTenEgMbar\times 10^{14}\,M_\odot$ ($R_{\mathrm{ini}} = 7.0\,\mathrm{Mpc}$, $R_{\mathrm{coll}} = 0.40\,\mathrm{Mpc}$). As summarized in Table~\ref{tab:cluster_audit} and Fig.~\ref{fig:p10}(d), pure Newtonian baryons yield $\pTenBulVNewtBar\,\mathrm{km\,s}^{-1}$ (Bullet) and $2605\,\mathrm{km\,s}^{-1}$ (El~Gordo), exact $\nu_{\mathrm{RAR}}$ integration gives $\pTenBulVRar$ and $\pTenEgVRar\,\mathrm{km\,s}^{-1}$ (deep-MOND asymptote $\pTenBulVDeep$ and $\pTenEgVDeep\,\mathrm{km\,s}^{-1}$), while full collapsed normal-phase Mode~1 + baryons comfortably powers high-velocity mergers ($>3000\,\mathrm{km\,s}^{-1}$ once finite-impact-parameter and dynamical-friction losses are included).
+
+\begin{table}[!htbp]
+\centering
+\caption{Quantitative lensing and dual-phase cluster audit in Covariant Model~F + normal-phase 3D wave-inertia ($\sigma/m \equiv 0$, $v_{\mathrm{crit}} = \pTenBecVcrit\,\mathrm{km\,s}^{-1}$, $m_{\mathrm{mode}} = \pTenBecMassEv\,\mathrm{eV}$).}
+\label{tab:cluster_audit}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Cluster / Lensing Benchmark & Pure Galactic RAR & Model~F + Normal-Phase Wave-Inertia & Observational Benchmark & Status \\
+\midrule
+Solar deflection $\alpha_\odot$ ($\gamma\equiv 1$) & $\pTenAlphaSun''$ & $\pTenAlphaSun''$ ($c_T\equiv c$) & $1.751''$, $|c_T/c-1|<10^{-15}$~\cite{Abbott2017} & \textbf{EXACT PASS} \\
+KiDS-1000 GGL ($100\,\mathrm{kpc} / 1\,\mathrm{Mpc}$) & $\pTenGglDsHundred / \pTenGglDsMpc$ & $\pTenGglDsHundred / \pTenGglDsMpc$ ($f_{\mathrm{sf}}=0.915$) & Brouwer+~(2021)~\cite{Brouwer2021} & \textbf{PASS} \\
+Bullet $100\,\mathrm{kpc}$ $\bar{\kappa}$ (analytic NFW) & $\pTenRarKapCore$ ($\pTenRarCoreSig\sigma$, \tagNoGo) & $\mathbf{\pTenWaveKapTwoZero}$ ($\pTenWaveSigTwoZero\sigma$) / $\mathbf{\pTenWaveKapTwoFive}$ ($\pTenWaveSigTwoFive\sigma$) & $0.36\pm 0.06$~\cite{Clowe2006} & \textbf{RESOLVED} \\
+Bullet $100\,\mathrm{kpc}$ $\bar{\kappa}$ (Jeans-cored) & $\pTenNewtKapCore$ (Newt., $\pTenNewtCoreSig\sigma$) & $\pTenBulKapTwoZero$ ($\pTenBulSigTwoZero\sigma$) / $\pTenBulKapTwoFive$ ($\pTenBulSigTwoFive\sigma$) & $0.36\pm 0.06$~\cite{Clowe2006} & \textbf{RESOLVED} \\
+Bullet axis peak $\kappa_{\mathrm{gal}} / \kappa_{\mathrm{gas}}$ & $\pTenQumGalKap / \pTenQumGasKap$ (gas peak!) & $\mathbf{\pTenModGalKap / \pTenModGasKap}$ ($T/T_c=\pTenBulTtc$, $f_{\mathrm{sf}}=\pTenBulFsf$) & Lensing peaks on galaxies~\cite{Clowe2006} & \textbf{RESOLVED} \\
+Bullet infall $v_{\mathrm{deep}} / v_{\mathrm{RAR}}$ [km/s] & $\pTenBulVDeep / \pTenBulVRar$ & Powered by Mode~1 + baryons & $\sim 2500\text{--}3500\,\mathrm{km\,s}^{-1}$~\cite{Lage2014} & \textbf{PASS} \\
+El~Gordo ($f_b=\pTenEgFb$) $v_{\mathrm{deep}} / v_{\mathrm{RAR}}$ & $\pTenEgVDeep / \pTenEgVRar$ & Powered by Mode~1 + baryons & $\sim 2500\text{--}3000\,\mathrm{km\,s}^{-1}$~\cite{Asencio2021} & \textbf{PASS} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\section{Conclusions and Explicitly Open Problems}
+\label{sec:conclusions}
+
+\begin{epistemicbox}{Branch~4 Epistemic Audit Summary (Paper~10 --- v4.2.0-B4)}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \tagDerived\ \textbf{Single-Metric Lensing:} Covariant Model~F enforces $\Phi \equiv \Psi$, $\gamma \equiv 1$, $\eta_{\mathrm{slip}} \equiv 0$, $\alpha_\odot = \pTenAlphaSun''$, and $c_T \equiv c$ identically, matching KiDS-1000 GGL ($\Delta\Sigma = \pTenGglDsHundred$ and $\pTenGglDsMpc\,M_\odot\,\mathrm{pc}^{-2}$ at $100\,\mathrm{kpc}$ and $1\,\mathrm{Mpc}$).
+  \item \tagNoGo\ \textbf{Failure of Pure Galactic RAR in Clusters:} Pure galactic RAR gives $\bar{\kappa} = \pTenRarKapCore$ ($\pTenRarCoreSig\sigma$, $\pTenCoreDeficit\times$ deficit; Newton $\pTenNewtKapCore$, $\pTenNewtCoreSig\sigma$) and peaks on the shocked gas ($\kappa_{\mathrm{gas}} = \pTenQumGasKap > \kappa_{\mathrm{gal}} = \pTenQumGalKap$).
+  \item \tagDerived/\tagModel\ \textbf{Dual-Phase Superfluid Resolution:} Because Bullet Cluster velocities exceed $v_{\mathrm{crit}} = \pTenBecVcrit\,\mathrm{km\,s}^{-1}$ ($m_{\mathrm{mode}} = \pTenBecMassEv\,\mathrm{eV}$, $T/T_c = \pTenBulTtc$ in the halo and $\pTenShockTtc$ in the shock core $\implies f_{\mathrm{sf}} = \pTenBulFsf$), the 3D continuum melts cleanly into its collisionless ($\sigma/m \equiv 0$) normal wave-inertia phase without WIMPs, yielding $\bar{\kappa} = \pTenWaveKapTwoZero$--$\pTenWaveKapTwoFive$ ($\pTenWaveSigTwoZero\sigma$ to $\pTenWaveSigTwoFive\sigma$, Jeans-cored $\pTenBulKapTwoZero$--$\pTenBulKapTwoFive$) and $\kappa_{\mathrm{gal}} = \pTenModGalKap > \kappa_{\mathrm{gas}} = \pTenModGasKap$.
+  \item \tagOpen\ \textbf{Full 2D Hydrodynamical \& Strong-Lensing Caustic Simulation:} Full coupled 2D/3D magnetohydrodynamical + collisionless VFP + strong-lensing caustic reconstructions of the Bullet Cluster, El~Gordo, Abell~520, and MACS~J0025 remain explicitly open for future numerical work.
+\end{itemize}
+\end{epistemicbox}
+
+\FloatBarrier
+\clearpage
+\begin{thebibliography}{16}
+\bibitem{PavliukMonograph} H.~Pavliuk, \emph{Unified Phase Dynamics of Feynman Path Contours: Deductive Derivation of Fundamental Physical Laws and Resolution of the Dark Matter Problem}, Zenodo Concept DOI \href{https://doi.org/10.5281/zenodo.24226129}{10.5281/zenodo.24226129} (2026).
+\bibitem{PavliukP03} H.~Pavliuk, \emph{Universal Emergent Gravitation: Fakeon Two-Loop Finiteness, Unimodular Decoupling, and Geometric WEP/SEP}, Zenodo Concept DOI \href{https://doi.org/10.5281/zenodo.24348874}{10.5281/zenodo.24348874} (2026).
+\bibitem{PavliukP08} H.~Pavliuk, \emph{Galactic Rotation Curves and Radial Acceleration Relation: Covariant Model~F, Microscopic 3D Superfluid BEC ($11.848\,\mathrm{eV}$), Random-Phase Walk $\tilde{\nu}(y)$, and SPARC 175-Galaxy Benchmark}, Zenodo Concept DOI \href{https://doi.org/10.5281/zenodo.24293023}{10.5281/zenodo.24293023} (2026).
+\bibitem{PavliukP11} H.~Pavliuk, \emph{CMB Acoustic Peaks, Non-Thermal Coherent Misalignment, and Linear Cosmological Perturbations in Covariant Model~F}, Zenodo Concept DOI \href{https://doi.org/10.5281/zenodo.24301701}{10.5281/zenodo.24301701} (2026).
+\bibitem{Abbott2017} B.~P.~Abbott \emph{et al.} (LIGO Scientific, Virgo, Fermi-GBM, INTEGRAL), \emph{Gravitational Waves and Gamma-Rays from a Binary Neutron Star Merger: GW170817 and GRB~170817A}, Astrophys.\ J.\ Lett.\ \textbf{848}, L13 (2017).
+\bibitem{Boran2018} S.~Boran, S.~Desai, E.~O.~Kahya, and R.~P.~Woodard, \emph{GW170817 Falsifies Dark Matter Emulators}, Phys.\ Rev.\ D \textbf{97}, 041501(R) (2018).
+\bibitem{Brouwer2021} M.~M.~Brouwer \emph{et al.}, \emph{The Weak Lensing Radial Acceleration Relation: Constraining Modified Gravity and Cold Dark Matter Theories with KiDS-1000}, Astron.\ Astrophys.\ \textbf{650}, A113 (2021).
+\bibitem{Clowe2006} D.~Clowe, M.~Brada\v{c}, A.~H.~Gonzalez, M.~Markevitch, S.~W.~Randall, C.~Jones, and D.~Zaritsky, \emph{A Direct Empirical Proof of the Existence of Dark Matter}, Astrophys.\ J.\ Lett.\ \textbf{648}, L109 (2006).
+\bibitem{Bradac2006} M.~Brada\v{c} \emph{et al.}, \emph{Strong and Weak Lensing United. III. Measuring the Mass Distribution of the Merging Galaxy Cluster 1ES~0657--558}, Astrophys.\ J.\ \textbf{652}, 937 (2006).
+\bibitem{Sanders2003} R.~H.~Sanders, \emph{Clusters of Galaxies with Modified Newtonian Dynamics}, Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{342}, 901 (2003).
+\bibitem{Angus2007} G.~W.~Angus, H.~Y.~Shan, H.~S.~Zhao, and B.~Famaey, \emph{On the Proof of Dark Matter, the Law of Gravity, and the Mass of Neutrinos}, Astrophys.\ J.\ Lett.\ \textbf{654}, L13 (2007).
+\bibitem{Andrade2022} K.~E.~Andrade, J.~Fuson, S.~Gad-Nasr, D.~Kong, Q.~Minor, M.~G.~Roberts, and M.~Kaplinghat, \emph{A Stringent Upper Limit on Dark Matter Self-Interaction Cross-Section from Cluster Strong Lensing}, Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{510}, 54 (2022).
+\bibitem{Lage2014} C.~Lage and G.~Farrar, \emph{Constrained Simulation of the Bullet Cluster}, Astrophys.\ J.\ \textbf{787}, 144 (2014).
+\bibitem{Kim2021} J.~Kim \emph{et al.}, \emph{Head-On Collision of Two Massive Clusters: Weak-Lensing Mass Reconstruction of El~Gordo}, Astrophys.\ J.\ \textbf{923}, 101 (2021).
+\bibitem{Asencio2021} E.~Asencio, I.~Banik, and P.~Kroupa, \emph{A Massive Blow for $\Lambda$CDM---The High Redshift, Mass, and Collision Velocity of the Interacting Galaxy Cluster El~Gordo Contradicts Concordance Cosmology}, Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{500}, 5249 (2021).
+\end{thebibliography}
+
+\end{document}
