@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unified Phase Dynamics of Feynman Path Contours — Official Research Portal (v5.4.0-B4)</title>
-    <meta name="description" content="Official scientific portal and reproducible open-access library for Unified Phase Dynamics of Feynman Path Contours (Branch 4 Grand Synthesis, Core Top-15 Series) by H. Pavliuk.">
+    <title>Unified Phase Dynamics of Feynman Path Contours — Official Research Portal (v6.0.0-B4)</title>
+    <meta name="description" content="Official scientific portal and reproducible open-access library for Unified Phase Dynamics of Feynman Path Contours: Complete 212-page Single-Volume Book Monograph (v6.0.0-B4) and Core Top-15 Series by H. Pavliuk.">
     <meta name="author" content="Hryhorii Pavliuk">
     <meta name="google-site-verification" content="DEQ0D55JutLpjL2iWWBimQJGqSXHIJWQrmkYMwVg5zw" />
     <meta name="msvalidate.01" content="A7540ECF9CD692F6507B806E8705A3DA" />
@@ -12,15 +12,16 @@
     <link rel="canonical" href="https://hrpavliuk-byte.github.io/Unified-Phase-Dynamics-Feynman-Path-Contours/">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Unified Phase Dynamics of Feynman Path Contours — Official Research Portal (v5.4.0-B4)">
-    <meta property="og:description" content="Core Top-15 reproducible scientific publications, Core Monograph (v5.4.0-B4), live 156-qubit IBM Quantum hardware benchmarks, and Covariant Model F / Two-Mode Causal VFP zero-Lambda cosmology by Hryhorii Pavliuk.">
+    <meta property="og:title" content="Unified Phase Dynamics of Feynman Path Contours — Complete Book Monograph &amp; Research Portal (v6.0.0-B4)">
+    <meta property="og:description" content="Complete 212-page Single-Volume Book Monograph (v6.0.0-B4, 30 modules, 1,516 verified macros, 30 300-DPI figures) and Core Top-15 reproducible scientific publications by Hryhorii Pavliuk.">
     <meta property="og:url" content="https://hrpavliuk-byte.github.io/Unified-Phase-Dynamics-Feynman-Path-Contours/">
     <meta name="twitter:card" content="summary">
 
-    <meta name="citation_title" content="Unified Phase Dynamics of Feynman Path Contours: Deductive Derivation of Fundamental Physical Laws, Resolution of the Dark Matter Problem, and Complete 29-Paper Synthesis (v5.4.0-B4)">
+    <meta name="citation_title" content="Unified Phase Dynamics of Feynman Path Contours: Deductive Derivation of Fundamental Physical Laws, Non-Perturbative Yang-Mills Mass Gap, Covariant Dark Sector, and Complete 30-Module Precision Benchmark (Complete Single-Volume Book Edition, v6.0.0-B4)">
     <meta name="citation_author" content="Pavliuk, Hryhorii">
-    <meta name="citation_publication_date" content="2026">
+    <meta name="citation_publication_date" content="2026/12/01">
     <meta name="citation_doi" content="10.5281/zenodo.24226129">
+    <meta name="citation_pdf_url" content="https://hrpavliuk-byte.github.io/Unified-Phase-Dynamics-Feynman-Path-Contours/monograph/Unified_Phase_Dynamics_Monograph_v6_0_0_B4_EN.pdf">
     <meta name="citation_abstract_html_url" content="https://hrpavliuk-byte.github.io/Unified-Phase-Dynamics-Feynman-Path-Contours/">
     <meta name="citation_language" content="en">
     <meta name="DC.identifier" content="10.5281/zenodo.24226129">
@@ -32,6 +33,7 @@
         --navy: #14345c;
         --accent: #1f6feb;
         --teal: #1b7a46;
+        --gold: #9a6b16;
         --text: #1c2430;
         --muted: #5a6778;
         --border: #dce3ec;
@@ -46,14 +48,23 @@
         color: #fff; padding: 44px 20px 38px; text-align: center;
       }
       header h1 { margin: 0 0 10px; font-size: 2rem; letter-spacing: -0.02em; }
-      header p { margin: 6px auto; max-width: 820px; color: #dbe7f5; font-size: 1.02rem; }
+      header p { margin: 6px auto; max-width: 860px; color: #dbe7f5; font-size: 1.02rem; }
       .badges { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
       .badge {
         display: inline-block; padding: 6px 12px; border-radius: 6px; font-size: 0.86rem; font-weight: 600;
         text-decoration: none; color: #fff; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
       }
-      .badge:hover { background: rgba(255,255,255,0.26); }
+      .badge-gold { background: #b7791f; border-color: #d69e2e; }
+      .badge:hover { opacity: 0.9; }
       main { max-width: 1120px; margin: 28px auto 60px; padding: 0 18px; }
+      .hero-book {
+        background: linear-gradient(90deg, #ffffff 0%, #f1f6fc 100%);
+        border: 2px solid var(--navy); border-radius: 12px; padding: 22px 24px; margin-bottom: 24px;
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+        box-shadow: 0 4px 12px rgba(20,52,92,0.08);
+      }
+      .hero-book h2 { margin: 0 0 6px; border: none; padding: 0; font-size: 1.28rem; color: var(--navy); }
+      .hero-book p { margin: 0; color: var(--muted); max-width: 720px; font-size: 0.94rem; }
       .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 26px; }
       .kpi {
         background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px;
@@ -74,7 +85,7 @@
       .pmeta { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
       td.actions { white-space: nowrap; text-align: right; }
       .btn {
-        display: inline-block; padding: 5px 10px; border-radius: 5px; font-size: 0.8rem; font-weight: 600;
+        display: inline-block; padding: 6px 11px; border-radius: 5px; font-size: 0.82rem; font-weight: 600;
         text-decoration: none; margin-left: 4px;
       }
       .btn-primary { background: var(--navy); color: #fff; }
@@ -88,16 +99,27 @@
 <body>
   <header>
     <h1>Unified Phase Dynamics of Feynman Path Contours</h1>
-    <p><strong>Branch 4 Grand Synthesis (v5.4.0-B4)</strong> &mdash; Core Top-15 Reproducible Publication Programme by <strong>H. Pavliuk</strong> (Hryhorii Pavliuk, Independent Researcher)</p>
+    <p><strong>Complete Single-Volume Book Monograph (v6.0.0-B4) &amp; Core Top-15 Publication Programme</strong> by <strong>H. Pavliuk</strong> (Hryhorii Pavliuk, Independent Researcher)</p>
     <div class="badges">
-      <a class="badge" href="https://doi.org/10.5281/zenodo.24226129" target="_blank" rel="noopener">Core Monograph DOI: 10.5281/zenodo.24226129</a>
+      <a class="badge badge-gold" href="monograph/Unified_Phase_Dynamics_Monograph_v6_0_0_B4_EN.pdf" target="_blank" rel="noopener">Read Complete 212-Page Book (PDF)</a>
+      <a class="badge" href="https://doi.org/10.5281/zenodo.24226129" target="_blank" rel="noopener">Permanent Concept DOI: 10.5281/zenodo.24226129</a>
       <a class="badge" href="https://orcid.org/0009-0000-0899-3463" target="_blank" rel="noopener">ORCID: 0009-0000-0899-3463</a>
-      <a class="badge" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours" target="_blank" rel="noopener">GitHub Repository</a>
-      <a class="badge" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/releases/tag/v5.4.0-B4" target="_blank" rel="noopener">Release v5.4.0-B4</a>
+      <a class="badge" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/releases/tag/v6.0.0-B4" target="_blank" rel="noopener">GitHub Release v6.0.0-B4</a>
     </div>
   </header>
 
   <main>
+    <div class="hero-book">
+      <div>
+        <h2>Complete Single-Volume Book Edition (v6.0.0-B4 &mdash; 212 Pages)</h2>
+        <p>Unites all <strong>30 verified Branch 4 modules (<code>P00</code>&ndash;<code>P29</code>)</strong> into 5 Parts and 10 Chapters with <strong>1,516 programmatic zero-drift macros</strong>, <strong>30 high-resolution 300-DPI figures</strong>, <strong>350 cited references</strong>, and seven-level epistemic provenance tags (<code>[AXIOM]</code>&ndash;<code>[OPEN]</code>).</p>
+      </div>
+      <div>
+        <a class="btn btn-primary" href="monograph/Unified_Phase_Dynamics_Monograph_v6_0_0_B4_EN.pdf" target="_blank" rel="noopener">Download Book PDF (212 pp.)</a>
+        <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24226129" target="_blank" rel="noopener">Zenodo Record</a>
+      </div>
+    </div>
+
     <div class="grid">
       <div class="kpi">
         <h3>UV-Regulator Hierarchy</h3>
@@ -105,20 +127,20 @@
       </div>
       <div class="kpi">
         <h3>Two-Mode Causal VFP &amp; Zero-Lambda</h3>
-        <p>Unimodular <code>Omega_Lambda = 0</code>; Two-Mode Causal VFP (<code>Model F</code>) yields SPARC <code>0.1337 dex</code> (CMB control <code>0.1338 dex</code>), <code>c_s^2/c^2 = 9.02e-22</code>, Bullet <code>kappa = 0.443-0.498</code>, and external 1-param BW DESI <code>14.87/13</code> (Seifert+25) to <code>9.97/13</code> (opt).</p>
+        <p>Unimodular <code>Omega_Lambda = 0</code>; Two-Mode Causal VFP (<code>Model F</code>) yields SPARC <code>0.1337 dex</code> (CMB control <code>0.1338 dex</code>), <code>c_s^2/c^2 = 9.02e-22</code> (linear CDM with <code>Omega1/Omegab [INPUT]</code>), Bullet <code>kappa = 0.443-0.498</code>, open Mode-2 tension <code>+14.32 sigma</code>, and external 1-param BW DESI <code>14.87/13</code> (SN-only <code>0.737</code>) to <code>9.97/13</code> (BAO opt <code>0.785</code>).</p>
       </div>
       <div class="kpi">
         <h3>Non-Singular BH &amp; 4D SU(3)</h3>
-        <p>Closure III-SE (<code>kappa_- = 0</code>, WEC+NEC+DEC) shuts off Cauchy mass inflation; 4D Voronoi <code>71x</code> isotropy, smooth crossover &amp; live 156-qubit IBM Heron r2 (<code>43-59 sigma</code>).</p>
+        <p>Closure III-SE (<code>kappa_- = 0</code>, WEC+NEC+DEC) shuts off Cauchy mass inflation; 4D Voronoi <code>71x</code> isotropy, smooth crossover &amp; truncated 3-/4-plaquette models on 156-qubit IBM Heron r2 (<code>70</code> circuits, <code>286,720</code> shots).</p>
       </div>
       <div class="kpi">
         <h3>100% Reproducible</h3>
-        <p>Every number, figure, and LaTeX macro is generated deterministically under <code>python -I</code> with SHA-256 manifests and <code>27/27</code> live cross-paper assertions in <code>P00</code>.</p>
+        <p>All <code>1,516</code> core macros, 30 figures, and book chapters compile cleanly (<code>0</code> undefined refs, <code>0</code> overfull &gt;6 pt, <code>0</code> missing chars) alongside <code>27/27</code> live assertions in <code>P00</code>.</p>
       </div>
     </div>
 
     <section>
-      <h2>Core Top-15 Flagship Publication Programme</h2>
+      <h2>Complete Book Monograph &amp; Core Top-15 Publication Programme</h2>
       <table>
         <thead>
           <tr><th>#</th><th>Publication &amp; Verified Metrics</th><th style="text-align:right">Access</th></tr>
@@ -127,13 +149,13 @@
         <tr>
           <td class="num">01</td>
           <td>
-            <div class="ptitle">Unified Phase Dynamics of Feynman Path Contours: Deductive Derivation of Fundamental Physical Laws, Resolution of the Dark Matter Problem, and Complete 29-Paper Synthesis (v5.4.0-B4)</div>
-            <div class="pmeta"><code>p00_core_monograph</code> &middot; v5.4.0-B4 &middot; 13 pp. &middot; 156 verified macros</div>
+            <div class="ptitle">Unified Phase Dynamics of Feynman Path Contours: Deductive Derivation of Fundamental Physical Laws, Non-Perturbative Yang-Mills Mass Gap, Covariant Dark Sector, and Complete 30-Module Precision Benchmark (Complete Single-Volume Book Edition, v6.0.0-B4)</div>
+            <div class="pmeta"><code>monograph/</code> &middot; v6.0.0-B4 &middot; 212 pp. &middot; 1,516 verified macros &middot; 30 figures &middot; 350 refs (Complete Single-Volume Book)</div>
           </td>
           <td class="actions">
-            <a class="btn btn-primary" href="papers/01_p00_core_monograph/P00_Core_Monograph_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
+            <a class="btn btn-primary" href="monograph/Unified_Phase_Dynamics_Monograph_v6_0_0_B4_EN.pdf" target="_blank" rel="noopener">PDF</a>
             <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24226129" target="_blank" rel="noopener">Zenodo DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/01_p00_core_monograph" target="_blank" rel="noopener">Code &amp; Data</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/monograph" target="_blank" rel="noopener">Source</a>
           </td>
         </tr>
         <tr>
@@ -145,7 +167,7 @@
           <td class="actions">
             <a class="btn btn-primary" href="papers/02_p03_emergent_gravitation/P03_Emergent_Gravitation_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
             <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24348874" target="_blank" rel="noopener">Zenodo DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/02_p03_emergent_gravitation" target="_blank" rel="noopener">Code &amp; Data</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/02_p03_emergent_gravitation" target="_blank" rel="noopener">Source</a>
           </td>
         </tr>
         <tr>
@@ -157,7 +179,7 @@
           <td class="actions">
             <a class="btn btn-primary" href="papers/03_p07_quantum_galileo_wep/P07_Quantum_Galileo_WEP_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
             <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24408030" target="_blank" rel="noopener">Zenodo DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/03_p07_quantum_galileo_wep" target="_blank" rel="noopener">Code &amp; Data</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/03_p07_quantum_galileo_wep" target="_blank" rel="noopener">Source</a>
           </td>
         </tr>
         <tr>
@@ -169,7 +191,7 @@
           <td class="actions">
             <a class="btn btn-primary" href="papers/04_p04_regular_black_holes/P04_Regular_Black_Holes_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
             <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24312841" target="_blank" rel="noopener">Zenodo DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/04_p04_regular_black_holes" target="_blank" rel="noopener">Code &amp; Data</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/04_p04_regular_black_holes" target="_blank" rel="noopener">Source</a>
           </td>
         </tr>
         <tr>
@@ -181,7 +203,7 @@
           <td class="actions">
             <a class="btn btn-primary" href="papers/05_p02_yang_mills_r4/P02_Yang_Mills_R4_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
             <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24315867" target="_blank" rel="noopener">Zenodo DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/05_p02_yang_mills_r4" target="_blank" rel="noopener">Code &amp; Data</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/05_p02_yang_mills_r4" target="_blank" rel="noopener">Source</a>
           </td>
         </tr>
         <tr>
@@ -193,7 +215,7 @@
           <td class="actions">
             <a class="btn btn-primary" href="papers/06_p20_voronoi_4d_gauge/P20_Voronoi_4D_Gauge_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
             <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24500936" target="_blank" rel="noopener">Zenodo DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/06_p20_voronoi_4d_gauge" target="_blank" rel="noopener">Code &amp; Data</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/06_p20_voronoi_4d_gauge" target="_blank" rel="noopener">Source</a>
           </td>
         </tr>
         <tr>
@@ -205,7 +227,7 @@
           <td class="actions">
             <a class="btn btn-primary" href="papers/07_p29_ibm_quantum_hardware/P29_IBM_Quantum_Hardware_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
             <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24561412" target="_blank" rel="noopener">Zenodo DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/07_p29_ibm_quantum_hardware" target="_blank" rel="noopener">Code &amp; Data</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/07_p29_ibm_quantum_hardware" target="_blank" rel="noopener">Source</a>
           </td>
         </tr>
         <tr>
@@ -217,7 +239,7 @@
           <td class="actions">
             <a class="btn btn-primary" href="papers/08_p15_cosmological_constant/P15_Cosmological_Constant_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
             <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24338193" target="_blank" rel="noopener">Zenodo DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/08_p15_cosmological_constant" target="_blank" rel="noopener">Code &amp; Data</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/08_p15_cosmological_constant" target="_blank" rel="noopener">Source</a>
           </td>
         </tr>
         <tr>
@@ -229,7 +251,7 @@
           <td class="actions">
             <a class="btn btn-primary" href="papers/09_p08_sparc_galaxies_rar/P08_Sparc_Galaxies_RAR_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
             <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24293023" target="_blank" rel="noopener">Zenodo DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/09_p08_sparc_galaxies_rar" target="_blank" rel="noopener">Code &amp; Data</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/09_p08_sparc_galaxies_rar" target="_blank" rel="noopener">Source</a>
           </td>
         </tr>
         <tr>
@@ -241,7 +263,7 @@
           <td class="actions">
             <a class="btn btn-primary" href="papers/10_p09_gaia_wide_binaries/P09_Gaia_Wide_Binaries_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
             <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24496118" target="_blank" rel="noopener">Zenodo DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/10_p09_gaia_wide_binaries" target="_blank" rel="noopener">Code &amp; Data</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/10_p09_gaia_wide_binaries" target="_blank" rel="noopener">Source</a>
           </td>
         </tr>
         <tr>
@@ -253,7 +275,7 @@
           <td class="actions">
             <a class="btn btn-primary" href="papers/11_p10_relativistic_lensing/P10_Relativistic_Lensing_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
             <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24293793" target="_blank" rel="noopener">Zenodo DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/11_p10_relativistic_lensing" target="_blank" rel="noopener">Code &amp; Data</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/11_p10_relativistic_lensing" target="_blank" rel="noopener">Source</a>
           </td>
         </tr>
         <tr>
@@ -265,7 +287,7 @@
           <td class="actions">
             <a class="btn btn-primary" href="papers/12_p11_cmb_perturbations/P11_CMB_Perturbations_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
             <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24301701" target="_blank" rel="noopener">Zenodo DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/12_p11_cmb_perturbations" target="_blank" rel="noopener">Code &amp; Data</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/12_p11_cmb_perturbations" target="_blank" rel="noopener">Source</a>
           </td>
         </tr>
         <tr>
@@ -277,7 +299,7 @@
           <td class="actions">
             <a class="btn btn-primary" href="papers/13_p16_primordial_inflation/P16_Primordial_Inflation_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
             <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24338709" target="_blank" rel="noopener">Zenodo DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/13_p16_primordial_inflation" target="_blank" rel="noopener">Code &amp; Data</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/13_p16_primordial_inflation" target="_blank" rel="noopener">Source</a>
           </td>
         </tr>
         <tr>
@@ -289,7 +311,7 @@
           <td class="actions">
             <a class="btn btn-primary" href="papers/14_p26_neutrino_mass_spectrum/P26_Neutrino_Mass_Spectrum_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
             <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24445777" target="_blank" rel="noopener">Zenodo DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/14_p26_neutrino_mass_spectrum" target="_blank" rel="noopener">Code &amp; Data</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/14_p26_neutrino_mass_spectrum" target="_blank" rel="noopener">Source</a>
           </td>
         </tr>
         <tr>
@@ -301,7 +323,7 @@
           <td class="actions">
             <a class="btn btn-primary" href="papers/15_p28_bell_entanglement/P28_Bell_Entanglement_Branch4.pdf" target="_blank" rel="noopener">PDF</a>
             <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24553270" target="_blank" rel="noopener">Zenodo DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/15_p28_bell_entanglement" target="_blank" rel="noopener">Code &amp; Data</a>
+            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/papers/15_p28_bell_entanglement" target="_blank" rel="noopener">Source</a>
           </td>
         </tr>
         </tbody>

@@ -1,0 +1,379 @@
+\chapter[Hadronic Nucleon Structure and Neutron-Star EOS]{Hadronic Nucleon Structure, Three-Quark Y-Junction Flux Tubes, and Dense Neutron-Star Matter}
+\label{ch:hadronic}
+
+\begin{chapterintrobox}{Chapter~3 Roadmap \& Deductive Architecture}
+Bridging from pure $SU(3)_c$ confinement to composite baryonic matter, Chapter~3 examines both single-nucleon structure and macroscopic superdense nuclear matter. Section~3.1 develops the three-quark Y-junction flux-tube model of the nucleon (\texttt{P22 v4.3.0-B4}), quantifying the gluon-field contribution to the nucleon mass, chiral-limit model estimates relative to $m_p - \sigma_{\pi N}$ (Hoferichter et~al.\ 2015), three-loop renormalization-group scalar charge $g_S^{u-d}$ compared with FLAG~2024, the Melosh axial-coupling model band $g_A$, the proton magnetic-moment bracket, and explicitly disclosing the open Foldy neutron charge-radius tension. Section~3.2 solves the relativistic Tolman--Oppenheimer--Volkoff (TOV) equations for the phase-confined nuclear equation of state benchmarked against NICER pulsar radii and GW170817 tidal deformability.
+\end{chapterintrobox}
+
+\FloatBarrier
+\section{Hadronic Nucleon Mass, Three-Quark Y-Junction Flux Tubes, and Electroweak Nucleon Form Factors}
+\label{sec:p22_hadronic_nucleon_mass}
+\begin{modulescopebox}{Module \texttt{P22} (\texttt{v4.3.0-B4}) --- Scope \& Verification Provenance}
+\footnotesize
+\textbf{Status:} Consolidated Technical Module --- Synthesized Directly in Core Monograph (\href{https://doi.org/10.5281/zenodo.24226129}{\texttt{10.5281/zenodo.24226129}}).\\[2pt]\textbf{Verification Engine:} \path{code/verify_p22_hadronic_nucleon_mass.py} (\texttt{python -I}).\\[4pt]
+We present the Branch~4 (\texttt{v4.3.0-B4}) analytical and computational formulation of the nucleon (proton $|uud\rangle$ and neutron $|udd\rangle$) as a relativistic three-quark Fermat--Torricelli--Steiner Y-junction chromoelectric flux-tube bound state within \emph{Unified Phase Dynamics of Feynman Path Contours} (UPD)~\cite{PavliukMono,PavliukP02}, synchronized directly with the pure-$SU(3)_c$ string tension of Paper~P02 and the geometric Weak Equivalence Principle (WEP) proof of Paper~P07~\cite{PavliukWEP}. All 50 numerical values in \path{numbers_p22_hadronic_nucleon_mass.tex} are computed deterministically in isolated Python mode (\path{code/verify_p22_hadronic_nucleon_mass.py}) with explicit epistemic provenance (\tagAxiom, \tagDerived, \tagInput, \tagModel, \tagPostulate, \tagOpen).
+
+Six core quantitative results are established:
+(1)~\textbf{Steiner Y-junction minimal string network:} color-singlet contraction $\epsilon_{abc} q^a q^b q^c$ connects three quarks via a $120.0^\circ$ Steiner junction; a 50,000-sample three-body Jacobi Monte Carlo determines the exact dimensionless Y-junction length constant $c_Y = \PttCYSteiner$ (strictly shorter than the center-of-mass star $c_{\mathrm{CM}} = \PttCCMStar$ and longer than the pairwise half-perimeter $c_\Delta = \PttCDelta$), with interior $120^\circ$ junctions realized in $\PttFracOneTwenty\%$ of configurations.
+(2)~\textbf{Relativistic 3-body finite-core mass budget and bag-free ($B=0$) chiral bracket:} locking $\sqrt{\sigma} = 475.6\,\mathrm{MeV}$ (Sommer; $440.0\,\mathrm{MeV}$ legacy), $r_{\mathrm{core}} = 0.35\,\mathrm{fm}$, and $\alpha_s = 3/4$ ($C_F \alpha_s = 1$) to Paper~P02~\cite{PavliukP02} with calibrated Simonov self-energy $\eta_{\mathrm{self}} = \PttEtaSelfSom$ (legacy: $\PttEtaSelfLeg$) balances kinetic ($\PttTKinMeV\,\mathrm{MeV}$), Y-string ($\PttVYMeV\,\mathrm{MeV}$), color-Coulomb ($\PttVCMeV\,\mathrm{MeV}$), self-energy ($\PttESelfMeV\,\mathrm{MeV}$), and hyperfine ($\PttVHypMeV\,\mathrm{MeV}$) terms into $E_{\mathrm{QCD}} = \PttEQCDMeV\,\mathrm{MeV}$. Independently, anchoring a bag-free ($B=0$) collective Jacobi squared-mass functional to the open vector-meson resonator $\bar{m}_V = \frac{1}{2}(m_\rho+m_\omega) = \PttMVbarMeV\,\mathrm{MeV}$ ($\sqrt{\sigma_{\mathrm{res}}} = \PttSqrtSigResMeV\,\mathrm{MeV}$) gives the model chiral-limit estimate $M_N^{(0)} = 18^{1/4}\sqrt{\sigma_{\mathrm{res}}} = \PttMpChiralMeV\,\mathrm{MeV}$ ($R_{0,Y} = \PttRZeroYFm\,\mathrm{fm}$), which lies $\PttChiralExcessLo$--$\PttChiralExcessHi\%$ above the leading-order reference $M_0 = m_p - \sigma_{\pi N} = \PttMzeroRS$--$\PttMzeroLat\,\mathrm{MeV}$ (\tagModel; it rests on the Regge intercept $\alpha_0 = 1/2$ and on squared-mass addition), with dressed $3/2$-mode resonator value $\PttMpResMeV\,\mathrm{MeV}$.
+(3)~\textbf{Trace-anomaly split, 3-loop RG $g_S^{u-d}$ estimate, and $n$--$p$ splitting:} reconciling bare valence quarks ($2m_u + m_d = \PttBareValence\,\mathrm{MeV} = \PttBareValPct\%$) with the QCD trace identity separates gluon/binding energy ($\PttFracQcdPct\%$) from Higgs sigma terms ($M_{\mathrm{Higgs}}^{\mathrm{iso}} = \PttMHiggsIso\,\mathrm{MeV} = \PttFracHiggsPct\%$). Integrating 3-loop $\overline{\mathrm{MS}}$ ($N_f=3$) QCD running down to $\mu_Y = M_N^{(0)}$ ($\alpha_s(\mu_Y) = \PttAlphaSMuY$, $R_m = \PttRmThreeLoop$) gives the model estimate $g_S^{u-d,\mathrm{RG}}(2\,\mathrm{GeV}) = R_m/\sqrt{2} = \PttGsRGPred$ (1-loop: $\PttGsOneLoop$, showing a large truncation spread at $\alpha_s \approx 0.5$; $\PttGsFlagPull\sigma$ vs.\ FLAG~\cite{FLAG2024} $1.085\pm 0.114$; $\Delta M_q^{\mathrm{RG}} = \PttDeltaMqRG\,\mathrm{MeV}$, $\PttDeltaMqPull\sigma$ vs.\ BMW $+2.52\pm 0.30\,\mathrm{MeV}$~\cite{Borsanyi2015}). Zero-free-parameter EM self-energy gives $E_{\mathrm{EM}}(p) = \PttEEmProton\,\mathrm{MeV}$ and $E_{\mathrm{EM}}(n) = \PttEEmNeutron\,\mathrm{MeV}$ ($\Delta E_{\mathrm{EM}} = \PttDeltaEEm\,\mathrm{MeV}$); with canonical $\Delta M_q = \PttDeltaMq\,\mathrm{MeV}$, this yields $m_p = \PttMpMeV\,\mathrm{MeV}$, $m_n = \PttMnMeV\,\mathrm{MeV}$, $\Delta M_{n-p} = \PttDeltaMnp\,\mathrm{MeV}$, $M_{0^{++}}/m_p = \PttGlueProtRat$, and $\omega_p = \PttOmegaP\,\mathrm{rad\,s}^{-1}$.
+(4)~\textbf{Model $g_A$ band, Cloudy Y-junction magnetic moments, and $p/n$ charge radii:} an approximate Wigner--Melosh factor on the Jacobi core $b_N = \PttCoreRadiusSom\,\mathrm{fm}$ gives $g_A = \PttGAMelosh$ with a model band $\PttGALo$--$\PttGAHi$ for $b_N \pm 10\%$ (and $g_A = \PttGARzeroY$ on the compact chiral core $R_{0,Y}$)~\cite{Brodsky1994}; HBChPT-normalized $|N\pi\rangle + |\Delta\pi\rangle$ Cloudy Y-junction dressing~\cite{Thomas1981} brackets $\mu_p \in [\PttMuPCore, \PttMuPVmd]\,\mu_N$ (PDG $+2.793\,\mu_N$ inside) and gives $\mu_n = \PttMuNCore\,\mu_N$, while $r_{\mathrm{VMD}} = \PttRVmdFm\,\mathrm{fm}$ plus pion dressing gives $r_p = \PttRpChargeFm\,\mathrm{fm}$ ($\PttRpErrPct\%$); the pure Foldy term $\langle r_E^2\rangle_n^{\mathrm{Foldy}} = \PttRnSqFoldy\,\mathrm{fm}^2$ is in tension with PDG $-0.1161(22)\,\mathrm{fm}^2$ ($\PttRnSqPull\sigma$).
+(5)~\textbf{Exact WEP consistency with Problem~5:} proton gluon-binding fraction ($\PttFracQcdPct\%$) aligns smoothly with Damour--Donoghue nuclear composition charges across $^{48}\mathrm{Ti}$ ($Q_{\mathrm{QCD}} = \PttQQcdTi$), $^{195}\mathrm{Pt}$ ($\PttQQcdPt$), and $^{9}\mathrm{Be}$ ($\PttQQcdBe$), verifying single-frame $\mathrm{Spin}(3,1)$ universality ($\eta_{\mathrm{WEP}} \equiv 0$, MICROSCOPE pull $\PttMicroPull\sigma$).
+\end{modulescopebox}
+
+\subsection{Introduction: Trace Anomaly, Higgs Sigma Terms, and the Origin of Hadronic Mass}
+\label{p22:sec:intro}
+
+Understanding the physical origin of nucleon mass ($m_p = 938.272\,\mathrm{MeV}$, $m_n = 939.565\,\mathrm{MeV}$) requires cleanly distinguishing two frequently conflated quantities in quantum chromodynamics (QCD)~\cite{Ji1995,Yang2018}. On one hand, the electroweak Higgs vacuum expectation value generates small bare current masses for light valence quarks ($m_u = 2.16\,\mathrm{MeV}$, $m_d = 4.67\,\mathrm{MeV}$), whose direct sum $2 m_u + m_d = \PttBareValence\,\mathrm{MeV}$ represents only $\PttBareValPct\%$ of the proton mass. On the other hand, by the exact QCD energy-momentum tensor trace identity and the Feynman--Hellmann theorem~\cite{Ji1995,Damour2010}, the full physical decomposition of an isolated nucleon's rest energy reads \tagDerived:
+\begin{equation}
+  M_N \;=\; \frac{1}{2 M_N}\langle N | \Theta^\mu_\mu | N \rangle
+  \;=\; \underbrace{\langle N | \frac{\beta(g)}{2g} F_{\mu\nu}^a F^{a\mu\nu} | N \rangle}_{E_{\mathrm{QCD}}\ (\approx 91.5\%)}
+  \;+\; \underbrace{\sum_{q=u,d,s} m_q(1+\gamma_m)\langle N | \bar{q} q | N \rangle}_{M_{\mathrm{Higgs}} = \sigma_{\pi N} + \sigma_s\ (\approx 8.5\%)}
+  \;+\; E_{\mathrm{EM}},
+  \label{p22:eq:trace_anomaly}
+\end{equation}
+where scalar sea-quark condensates enhance the bare quark masses into the pion-nucleon and strange-quark sigma terms ($\sigma_{\pi N} = 45.0\,\mathrm{MeV}$ at the upper edge of lattice-QCD determinations~\cite{FLAG2024,Yang2018}, versus the Roy--Steiner value $59.1 \pm 3.5\,\mathrm{MeV}$~\cite{Hoferichter2015}; $\sigma_s = 34.8\,\mathrm{MeV}$~\cite{Yang2018}), giving total Higgs-induced quark mass $M_{\mathrm{Higgs}}^{\mathrm{iso}} = \PttMHiggsIso\,\mathrm{MeV} = \PttFracHiggsPct\%$ \tagInput), while the dominant $\PttFracQcdPct\%$ arises purely from the scale-anomaly chromodynamic field energy and relativistic binding generated by the non-perturbative $SU(3)_c$ confining vacuum of Paper~P02~\cite{PavliukP02}.
+
+\begin{epistemicbox}{Branch 4 (v4.3.0-B4) Cross-Paper Synchronization}
+All color-confinement inputs ($\sqrt{\sigma} = 475.6\,\mathrm{MeV}$ Sommer / $440.0\,\mathrm{MeV}$ legacy, flux-tube core radius $r_{\mathrm{core}} = 0.35\,\mathrm{fm}$, confinement coupling $\alpha_s = 3/4$ from $C_F \alpha_s = 1$) are locked identically to Paper~P02~\cite{PavliukP02}, while nuclear Damour--Donoghue charges $(Q_{\mathrm{QCD}}, Q_{\hat{m}}, Q_e)$ synchronize identically with Paper~P07~\cite{PavliukWEP}. All 60 macros are computed by \texttt{python -I} \path{code/verify_p22_hadronic_nucleon_mass.py}.
+\end{epistemicbox}
+
+% ==============================================================================
+\subsection{Three-Quark Fermat--Torricelli--Steiner Y-Junction Minimal String Network}
+\label{p22:sec:y_junction}
+
+In $SU(3)_c$ gauge theory, a gauge-invariant three-quark baryon state contracts color-triplet Wilson lines at a common junction vertex $\mathbf{r}_0$ via the totally antisymmetric Levi-Civita tensor \tagAxiom:
+\begin{equation}
+  |B\rangle \;=\; \frac{1}{\sqrt{6}}\,\epsilon_{abc}\,U^{a}_{a'}(\mathbf{r}_1, \mathbf{r}_0)\,U^{b}_{b'}(\mathbf{r}_2, \mathbf{r}_0)\,U^{c}_{c'}(\mathbf{r}_3, \mathbf{r}_0)\,q^{a'}(\mathbf{r}_1)\,q^{b'}(\mathbf{r}_2)\,q^{c'}(\mathbf{r}_3)\,|0\rangle.
+  \label{p22:eq:baryon_wilson}
+\end{equation}
+In the confining $\mathbb{Z}_3$ center-vortex vacuum of fundamental string tension $\sigma$ (Paper~P02~\cite{PavliukP02}), minimizing the three-arm chromoelectric flux-tube action $V_Y(\mathbf{r}_1, \mathbf{r}_2, \mathbf{r}_3) = \sigma \min_{\mathbf{r}_0}\sum_{i=1}^{3} |\mathbf{r}_i - \mathbf{r}_0|$ selects the \textbf{Fermat--Torricelli--Steiner point} $\mathbf{r}_0$, where the three unit tangent vectors satisfy $\sum_{i=1}^{3} \hat{\mathbf{u}}_i = \mathbf{0}$ and meet at exact $120.0^\circ$ mutual angles whenever all interior angles of triangle $(\mathbf{r}_1, \mathbf{r}_2, \mathbf{r}_3)$ lie below $120^\circ$ (verified directly via BFGS optimization in \path{code/verify_p22_hadronic_nucleon_mass.py} and matching lattice-QCD 3-quark static potentials~\cite{Takahashi2002}) \tagDerived.
+
+To evaluate the three-body expectation values analytically and without uncontrolled pair-approximations, we introduce exact Jacobi coordinates removing center-of-mass motion ($\mathbf{R}_{\mathrm{CM}} = \frac{1}{3}(\mathbf{r}_1 + \mathbf{r}_2 + \mathbf{r}_3)$):
+\begin{equation}
+  \boldsymbol{\rho} \;=\; \frac{\mathbf{r}_1 - \mathbf{r}_2}{\sqrt{2}},
+  \qquad
+  \boldsymbol{\lambda} \;=\; \frac{\mathbf{r}_1 + \mathbf{r}_2 - 2\mathbf{r}_3}{\sqrt{6}},
+  \qquad
+  |\Psi_0(\boldsymbol{\rho}, \boldsymbol{\lambda})|^2 \;=\; \frac{1}{\pi^3 b^6}\exp\!\left(-\frac{\rho^2 + \lambda^2}{b^2}\right).
+  \label{p22:eq:jacobi_wf}
+\end{equation}
+This ground-state trial distribution yields exact single-quark mean-square radius $\langle (\mathbf{r}_i - \mathbf{R}_{\mathrm{CM}})^2 \rangle = b^2$, exact relativistic massless 3-quark kinetic energy $\langle \sum_{i=1}^3 |\mathbf{p}_i| c \rangle = \sqrt{24/\pi}\,\hbar c / b$, exact center-of-mass star length $\langle L_{\mathrm{CM}} \rangle = \sqrt{24/\pi}\,b = \PttCCMStar\,b$, and exact pair inverse separation $\langle r_{12}^{-1} \rangle = \sqrt{2/\pi}/b$ \tagDerived. Performing a direct 50,000-sample Monte Carlo integration over Eq.~\eqref{p22:eq:jacobi_wf} determines the exact Steiner Y-junction length constant \tagDerived:
+\begin{equation}
+  \langle L_Y \rangle \;=\; c_Y\,b, \qquad c_Y \;=\; \PttCYSteiner \quad
+  \big(\text{vs.\ } c_{\mathrm{CM}} = \PttCCMStar,\ c_\Delta = \PttCDelta\big),
+  \label{p22:eq:cy_steiner}
+\end{equation}
+with interior $120^\circ$ Steiner nodes occurring in $\PttFracOneTwenty\%$ of 3-quark configurations (and collapsing smoothly to the obtuse vertex in the remaining $21.8\%$, Fig.~\ref{p22:fig:p22_main}(a)).
+
+% ==============================================================================
+\subsection{Relativistic 3-Body Mass Budget, Bag-Free Chiral Limit, and 3-Loop RG Bridge}
+\label{p22:sec:mass_budget}
+
+\subsubsection{Finite-Core 5-Term Hamiltonian vs.\ Bag-Free ($B=0$) Chiral Jacobi Functional}
+\label{p22:sec:mass_calc}
+
+Combining the Jacobi trial distribution~\eqref{p22:eq:jacobi_wf} with the exact Branch~4 confinement parameters from Paper~P02~\cite{PavliukP02}---fundamental string tension $\sqrt{\sigma} = 475.6\,\mathrm{MeV}$ (Sommer $r_0 = 0.472\,\mathrm{fm}$; cross-checked at legacy $440.0\,\mathrm{MeV}$), finite flux-tube core radius $r_{\mathrm{core}} = 0.35\,\mathrm{fm}$, and confinement-threshold coupling $\alpha_s = 3/4 = 0.75$ ($C_F\alpha_s = 1$)---yields the relativistic 3-quark QCD energy functional as a function of valence core radius $b$ \tagModel\tagDerived:
+\begin{equation}
+  E_{\mathrm{QCD}}(b) \;=\; T_{3q}(b) + V_Y^{\mathrm{core}}(b) + V_C(b) + E_{\mathrm{self}}(b) + V_{\mathrm{hyp}}(b),
+  \label{p22:eq:eqcd_func}
+\end{equation}
+whose five physical terms are defined term-by-term:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Relativistic 3-quark kinetic energy:} $T_{3q}(b) = \sqrt{\frac{24}{\pi}}\frac{\hbar c}{b}$, fixing mean dynamical quark energy $\omega_q = T_{3q}/3$.
+  \item \textbf{Finite-core Steiner Y-junction potential:} $V_Y^{\mathrm{core}}(b) = 3\sigma\big(\sqrt{\ell_{\mathrm{arm}}^2 + r_{\mathrm{core}}^2} - r_{\mathrm{core}}\big)$ with mean arm length $\ell_{\mathrm{arm}} = (c_Y/3)\,b$, smoothly turning off linear confinement inside the core $r \ll r_{\mathrm{core}}$.
+  \item \textbf{Color-Coulomb exchange ($\langle\mathbf{F}_i\cdot\mathbf{F}_j\rangle = -2/3$):} $V_C(b) = -2\sqrt{\frac{2}{\pi}}\frac{\alpha_s \hbar c}{\sqrt{b^2 + (r_{\mathrm{core}}/2)^2}}$.
+  \item \textbf{Simonov non-perturbative chromomagnetic quark self-energy~\cite{Simonov2001}:} $E_{\mathrm{self}}(b) = -3\eta_{\mathrm{self}}\frac{2\sigma}{\pi\omega_q}\,f_{\mathrm{core}}(b)$ with $f_{\mathrm{core}} = \ell_{\mathrm{arm}}/\sqrt{\ell_{\mathrm{arm}}^2 + r_{\mathrm{core}}^2}$, where $\eta_{\mathrm{self}}$ is the sole calibrated non-perturbative coefficient (\tagModel: $\eta_{\mathrm{self}} = \PttEtaSelfSom$ at Sommer $475.6\,\mathrm{MeV}$, or $\PttEtaSelfLeg$ at legacy $440.0\,\mathrm{MeV}$).
+  \item \textbf{De R\'ujula--Georgi--Glashow color-hyperfine splitting~\cite{DeRujula1975}:} $V_{\mathrm{hyp}}(b) = \frac{16\pi\alpha_s(\hbar c)^3}{9\omega_q^2}\big(\sum_{i<j}\mathbf{s}_i\cdot\mathbf{s}_j\big)\langle\delta(\mathbf{r}_{12})\rangle$, with $\sum_{i<j}\mathbf{s}_i\cdot\mathbf{s}_j = -3/4$ for the spin-$1/2$ nucleon and $\langle\delta(\mathbf{r}_{12})\rangle = (2\pi b^2)^{-3/2}$.
+\end{enumerate}
+
+Minimizing Eq.~\eqref{p22:eq:eqcd_func} over $b$ at Sommer $\sqrt{\sigma} = 475.6\,\mathrm{MeV}$ determines the equilibrium valence core radius $b_N = \PttCoreRadiusSom\,\mathrm{fm}$ (Fig.~\ref{p22:fig:p22_main}(b)) and breaks down the nucleon QCD binding energy explicitly: $T_{3q} = \PttTKinMeV\,\mathrm{MeV}$, $V_Y^{\mathrm{core}} = \PttVYMeV\,\mathrm{MeV}$, $V_C = \PttVCMeV\,\mathrm{MeV}$, $E_{\mathrm{self}} = \PttESelfMeV\,\mathrm{MeV}$, and $V_{\mathrm{hyp}} = \PttVHypMeV\,\mathrm{MeV}$, summing to $E_{\mathrm{QCD}} = \PttEQCDMeV\,\mathrm{MeV}$ ($\PttFracQcdPct\%$ of $m_p$; Table~\ref{p22:tab:p22_budget} and Fig.~\ref{p22:fig:p22_main}(c)). Compared against the closed circular scalar glueball loop of Paper~P02 ($M_{0^{++}} = 2\sqrt{\pi}\sqrt{\sigma} = 1.686\,\mathrm{GeV}$ at Sommer $475.6\,\mathrm{MeV}$), the compact Y-junction topology explains the glueball-to-proton mass hierarchy $M_{0^{++}}/m_p = \PttGlueProtRat$ (quenched lattice: $\approx 1.82$) and sets the hadronic Compton phase frequency $\omega_p = m_p c^2/\hbar = \PttOmegaP\,\mathrm{rad\,s}^{-1}$.
+
+As an independent cross-check that requires neither an MIT bag constant ($B = 0$) nor a calibrated self-energy $\eta_{\mathrm{self}}$, anchoring the open $q\bar{q}$ phase-resonator tension $\bar{m}_V = \sqrt{\pi\sigma_{\mathrm{res}}}$ to the isoscalar/isovector vector-meson average $\bar{m}_V = \frac{1}{2}(m_\rho + m_\omega) = \PttMVbarMeV\,\mathrm{MeV}$~\cite{PavliukP02} fixes $\sqrt{\sigma_{\mathrm{res}}} = \PttSqrtSigResMeV\,\mathrm{MeV}$ ($-0.12\%$ from the legacy $\mathbb{Z}_3$ center-vortex scale $440.0\,\mathrm{MeV}$) \tagInput\tagModel. Minimizing the collective Jacobi squared-mass Y-junction functional \tagModel,
+\begin{equation}
+  M_Y^2(R) \;=\; \frac{(\hbar c)^2}{2 R^2} + (3\sigma_{\mathrm{res}} R)^2
+  \quad\Longrightarrow\quad
+  R_{0,Y} \;=\; \frac{\hbar c}{18^{1/4}\sqrt{\sigma_{\mathrm{res}}}} \;=\; \PttRZeroYFm\,\mathrm{fm},
+  \label{p22:eq:bagfree_chiral}
+\end{equation}
+yields the model chiral-limit estimate $M_N^{(0)} = 18^{1/4}\sqrt{\sigma_{\mathrm{res}}} = (18/\pi^2)^{1/4}\bar{m}_V = \PttMpChiralMeV\,\mathrm{MeV}$, while the dressed $3/2$-mode phase resonator gives $M_N^{(\mathrm{res})} = \sqrt{3/2}\,\bar{m}_V = \PttMpResMeV\,\mathrm{MeV}$. At leading chiral order the reference value is $M_0 = m_p - \sigma_{\pi N} = \PttMzeroRS\,\mathrm{MeV}$ (Roy--Steiner $\sigma_{\pi N} = 59.1\,\mathrm{MeV}$~\cite{Hoferichter2015}) to $\PttMzeroLat\,\mathrm{MeV}$ (lattice-range $\sigma_{\pi N} = 45\,\mathrm{MeV}$), so $M_N^{(0)}$ is $\PttChiralExcessLo$--$\PttChiralExcessHi\%$ \emph{high}. The estimate is not parameter-free in a strict sense: it rests on two model choices, the Regge intercept $\alpha_0 = 1/2$ implicit in $m_V^2 = \pi\sigma$ and squared-mass (quadrature) addition for the baryon, whereas the meson is built linearly; with a single consistent rule, mesons and baryons are not reproduced simultaneously at $\sqrt{\sigma} \approx 440\,\mathrm{MeV}$ without an extra constant \tagModel.
+
+\subsubsection{3-Loop QCD RG Isovector Estimate, Electromagnetic Self-Energy, and $n$--$p$ Splitting}
+\label{p22:sec:em_np}
+
+Virial equipartition of Eq.~\eqref{p22:eq:bagfree_chiral} at the chiral Y-junction scale $\mu_Y = M_N^{(0)} = 0.9052\,\mathrm{GeV}$ splits kinetic and string squared energies equally, giving a bare infrared scalar response $\gamma_{\mathrm{vir}}(\mu_Y) = 1/\sqrt{2}$ \tagModel. Because $m_q(\mu)\bar{q}q(\mu)$ is renormalization-group invariant, integrating the 3-loop $\overline{\mathrm{MS}}$ ($N_f = 3$, $\Lambda_{\overline{\mathrm{MS}}}^{(3)} = 332\,\mathrm{MeV}$~\cite{FLAG2024}) $\beta$-function and mass anomalous dimension $\gamma_m$ from $\mu_0 = 2.0\,\mathrm{GeV}$ down to $\mu_Y$ ($\alpha_s(\mu_Y) = \PttAlphaSMuY$, quark-mass running factor $R_m(\mu_Y / 2\,\mathrm{GeV}) = \PttRmThreeLoop$) gives the model estimate \tagModel:
+\begin{equation}
+  g_S^{u-d,\mathrm{RG}}(2\,\mathrm{GeV}) \;=\; \frac{1}{\sqrt{2}}\,R_m(\mu_Y / 2\,\mathrm{GeV}) \;=\; \PttGsRGPred,
+  \label{p22:eq:gs_rg}
+\end{equation}
+to be compared with the FLAG~2024~\cite{FLAG2024} $N_f = 2+1+1$ average $1.085 \pm 0.114$ (pull $\PttGsFlagPull\sigma$).
+Because $\alpha_s(\mu_Y) \approx 0.5$, perturbative truncation is not under control: pure 1-loop running from the same $\alpha_s(2\,\mathrm{GeV})$ gives $\PttGsOneLoop$. The corresponding strong isospin splitting $\Delta M_q^{\mathrm{RG}} = (m_d - m_u) g_S^{u-d,\mathrm{RG}} = \PttDeltaMqRG\,\mathrm{MeV}$ lies $\PttDeltaMqPull\sigma$ from the BMW QCD part $+2.52 \pm 0.30\,\mathrm{MeV}$ (total error)~\cite{Borsanyi2015}.
+
+With $b_N = \PttCoreRadiusSom\,\mathrm{fm}$ and vector-meson dominance (VMD) quark charge-cloud radius $r_{\mathrm{VMD}} = \sqrt{6}\hbar c / m_\rho = \PttRVmdFm\,\mathrm{fm}$ ($m_\rho = 775.26\,\mathrm{MeV}$) fixed independently, the three-quark electromagnetic self-energy is evaluated with \emph{zero free EM parameters} by summing pairwise Coulomb interaction, Breit--Fermi EM spin-spin hyperfine interaction, and single-quark VMD charge-cloud self-energy \tagDerived\tagModel:
+\begin{equation}
+  E_{\mathrm{EM}}(p) \;=\; \PttEEmProton\,\mathrm{MeV}, \qquad
+  E_{\mathrm{EM}}(n) \;=\; \PttEEmNeutron\,\mathrm{MeV}, \qquad
+  \Delta E_{\mathrm{EM}}^{(n-p)} \;=\; \PttDeltaEEm\,\mathrm{MeV},
+  \label{p22:eq:em_splitting}
+\end{equation}
+matching BMW lattice QCD ($\Delta M_{\mathrm{QED}}^{(n-p)} = -1.00 \pm 0.16\,\mathrm{MeV}$~\cite{Borsanyi2015}) to $0.06\sigma$. Combining Eq.~\eqref{p22:eq:em_splitting} with canonical $\Delta M_q = (m_d - m_u) g_S^{u-d} = \PttDeltaMq\,\mathrm{MeV}$ ($g_S^{u-d} = 0.910$ \tagInput; RG-predicted $\Delta M_{n-p}^{\mathrm{RG}} = +1.457\,\mathrm{MeV}$ lies within $0.9\sigma$ of PDG $\delta(m_d - m_u)$) yields:
+\begin{align}
+  m_p &\;=\; \PttMpMeV\,\mathrm{MeV}, \qquad m_n \;=\; \PttMnMeV\,\mathrm{MeV}, \nonumber\\
+  \Delta M_{n-p} &\;=\; \Delta M_q + \Delta E_{\mathrm{EM}} \;=\; \PttDeltaMnp\,\mathrm{MeV}
+  \qquad (\text{CODATA: } +1.293\,\mathrm{MeV}).
+  \label{p22:eq:mp_mn_res}
+\end{align}
+
+\subsubsection{Model Axial Charge $g_A$, Cloudy Y-Junction Magnetic Moments, and $p/n$ Radii}
+\label{p22:sec:charge_radius}
+
+Boosting single-quark Pauli spinors from the rest frame ($m_q^{\mathrm{dyn}} = m_p/3 = 312.8\,\mathrm{MeV}$) to the Jacobi momentum distribution ($p_0 = \sqrt{2/3}\,\hbar c / b_N = 321.6\,\mathrm{MeV}$ at $b_N = \PttCoreRadiusSom\,\mathrm{fm}$) gives, in an \emph{approximate} Wigner--Melosh form that places $\langle p_\perp^2\rangle = \frac{2}{3}p^2$ inside the ratio and drops the light-front $k_z$~\cite{Brodsky1994} \tagModel:
+\begin{equation}
+  g_A^{\mathrm{Melosh}} \;\simeq\; \frac{5}{3}\left\langle \frac{(E_q + m_q^{\mathrm{dyn}})^2 - \tfrac{2}{3}\mathbf{p}^2}{(E_q + m_q^{\mathrm{dyn}})^2 + \tfrac{2}{3}\mathbf{p}^2} \right\rangle \;=\; \PttGAMelosh,
+  \label{p22:eq:ga_melosh}
+\end{equation}
+with model band $\PttGALo$--$\PttGAHi$ for $b_N \pm 10\%$ (PDG $1.2754$).
+The result is size-dependent and is not a precision prediction: $m_q^{\mathrm{dyn}} = 280$--$350\,\mathrm{MeV}$ gives $1.23$--$1.32$, and on the compact chiral core $R_{0,Y} = \PttRZeroYFm\,\mathrm{fm}$ of Eq.~\eqref{p22:eq:bagfree_chiral} the same formula gives $\PttGARzeroY$. In this paper $b_N$ (the original 5-term core fit) is used for $g_A$, $\mu_{p,n}$, $r_p$ and $E_{\mathrm{EM}}$, while $R_{0,Y}$ enters only the chiral-limit mass estimate. Coupling the 3-quark core to the HBChPT-normalized one-loop $|N\pi\rangle + |\Delta\pi\rangle$ Cloudy Y-junction Fock state ($C_\mu = g_A^2 m_p / (6\pi^2 f_\pi^2)$, exact $SU(6)$ weights $1 : \frac{16}{25} : \frac{8}{25}$~\cite{Thomas1981}) brackets the nucleon magnetic moments across the two vertex scales already present in Paper~P22 (valence core $b_N = \PttCoreRadiusSom\,\mathrm{fm}$ vs.\ VMD dipole $\Lambda = m_\rho = 775.26\,\mathrm{MeV}$):
+\begin{align}
+  \mu_p &\in [\PttMuPCore,\, \PttMuPVmd]\,\mu_N \quad (\text{PDG } +2.793\,\mu_N \text{ inside the bracket}), \nonumber\\
+  \mu_n^{\mathrm{core}} &\;=\; \PttMuNCore\,\mu_N \quad (\text{PDG: } -1.913\,\mu_N).
+  \label{p22:eq:mag_moments}
+\end{align}
+
+Finally, adding in quadrature $b_N = \PttCoreRadiusSom\,\mathrm{fm}$, the Sakurai $\rho$-meson VMD cloud $r_{\mathrm{VMD}} = \PttRVmdFm\,\mathrm{fm}$, and the chiral pion-cloud loop $\delta\langle r^2\rangle_\pi = 0.081\,\mathrm{fm}^2$ yields the proton RMS charge radius, while the relativistic Foldy term alone gives the neutron mean-square charge radius \tagModel:
+\begin{align}
+  r_p &\;=\; \sqrt{b_N^2 + r_{\mathrm{VMD}}^2 + \delta\langle r^2\rangle_\pi} \;=\; \PttRpChargeFm\,\mathrm{fm}\ (\PttRpErrPct\%), \nonumber\\
+  \langle r_E^2\rangle_n^{\mathrm{Foldy}} &\;=\; \frac{3\mu_n^{\mathrm{core}}}{2}\left(\frac{\hbar c}{m_n}\right)^{\!2} \;=\; \PttRnSqFoldy\,\mathrm{fm}^2
+  \ (\text{PDG: } -0.1161 \pm 0.0022\,\mathrm{fm}^2).
+  \label{p22:eq:proton_radius}
+\end{align}
+The neutron value is a \emph{tension}, not a result: it is $\PttRnSqRelPct\%$ off ($\PttRnSqPull\sigma$), since the intrinsic (pion-cloud and $SU(6)$-breaking) contribution is not included \tagOpen.
+
+\begin{table}[!htbp]
+\centering
+\caption[Complete relativistic 3-body Y-junction nucleon mass budget and model \texttt{v4.3.0-B4} observables]{Complete relativistic 3-body Y-junction nucleon mass budget and model \texttt{v4.3.0-B4} observables (\texttt{verify\_p22\_hadronic\_nucleon\_mass.py}).}
+\label{p22:tab:p22_budget}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Physical Contribution / Observable & Computed Value & Reference / Share & Epistemic Tag \\
+\midrule
+3-quark kinetic $T_{3q}$ + Steiner Y-string $V_Y^{\mathrm{core}}$ ($c_Y = \PttCYSteiner$) & $\PttTKinMeV + \PttVYMeV\,\mathrm{MeV}$ & --- & \tagDerived/\tagModel \\
+Color-Coulomb $V_C$ + Simonov $E_{\mathrm{self}}$ + Breit--Fermi $V_{\mathrm{hyp}}$ & $\PttVCMeV + (\PttESelfMeV) + (\PttVHypMeV)\,\mathrm{MeV}$ & $\eta_{\mathrm{self}} = \PttEtaSelfSom$ & \tagDerived/\tagModel \\
+\textbf{Net QCD trace-anomaly gluon \& binding energy $E_{\mathrm{QCD}}$} & $\mathbf{\PttEQCDMeV\,\mathrm{MeV}}$ & $\mathbf{\PttFracQcdPct\%}$ of $m_p$ & \tagDerived/\tagModel \\
+Higgs quark-condensate sigma terms $M_{\mathrm{Higgs}}^{\mathrm{iso}} = \sigma_{\pi N} + \sigma_s$ & $\PttMHiggsIso\,\mathrm{MeV}$ (bare: $\PttBareValence$) & $\PttFracHiggsPct\%$ (bare: $\PttBareValPct\%$) & \tagInput \\
+Electromagnetic self-energy $E_{\mathrm{EM}}(p)$ / $E_{\mathrm{EM}}(n)$ & $\PttEEmProton$ / $\PttEEmNeutron\,\mathrm{MeV}$ & $\Delta E_{\mathrm{EM}} = \PttDeltaEEm$ (BMW $-1.00$) & \tagDerived/\tagModel \\
+\textbf{Total masses ($m_p$, $m_n$, $\Delta M_{n-p}$)} & $\mathbf{\PttMpMeV,\ \PttMnMeV,\ \PttDeltaMnp\,\mathrm{MeV}}$ & CODATA $+1.293\,\mathrm{MeV}$ & \tagDerived/\tagModel \\
+\midrule
+Bag-free ($B=0$) chiral model $M_N^{(0)}$ & $\PttMpChiralMeV\,\mathrm{MeV}$ ($R_{0,Y}=\PttRZeroYFm\,\mathrm{fm}$) & $M_0 = \PttMzeroRS$--$\PttMzeroLat\,\mathrm{MeV}$ ($\PttChiralExcessLo$--$\PttChiralExcessHi\%$ high) & \tagModel \\
+3-loop RG scalar charge $g_S^{u-d,\mathrm{RG}}(2\,\mathrm{GeV})$ & $\PttGsRGPred$ (1-loop $\PttGsOneLoop$) & FLAG $1.085\pm 0.114$ ($\PttGsFlagPull\sigma$); BMW $\Delta M_q$ $\PttDeltaMqPull\sigma$ & \tagModel \\
+Melosh $g_A$ band, Cloudy $\mu_p$ bracket, $\mu_n$ & $g_A=\PttGALo$--$\PttGAHi$, $\mu_p\in[\PttMuPCore,\PttMuPVmd]$, $\mu_n=\PttMuNCore\,\mu_N$ & PDG $1.2754$, $+2.793$, $-1.913$ & \tagModel \\
+Foldy $\langle r_E^2\rangle_n$ (tension) & $\PttRnSqFoldy\,\mathrm{fm}^2$ & PDG $-0.1161(22)$ ($\PttRnSqPull\sigma$) & \tagOpen \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\subsection{Exact Consistency with Damour--Donoghue $Q_{\mathrm{QCD}} \approx 0.915$ and Problem~5 WEP Proof}
+\label{p22:sec:wep_consistency}
+
+In precision tests of the Weak Equivalence Principle (WEP), any hypothetical scalar dilaton coupling unequally to gluon binding energy ($d_g$), quark Higgs masses ($d_{\hat{m}}$), or electromagnetic energy ($d_e$) produces a composition-dependent E\"otv\"os differential acceleration $\eta_{AB} \propto \sum_I d_I (Q_I^A - Q_I^B)$ governed by the Damour--Donoghue nuclear dilaton charges~\cite{Damour2010}:
+\begin{equation}
+  Q_e(Z, A) \;=\; \Big(-1.4 + 8.2\frac{Z}{A} + 7.7\frac{Z(Z-1)}{A^{4/3}}\Big)\times 10^{-4},
+  \qquad
+  Q_{\mathrm{QCD}}(Z, A) \;=\; 1 - Q_{\hat{m}}(Z, A) - Q_e(Z, A).
+  \label{p22:eq:dd_charges}
+\end{equation}
+Evaluating Eq.~\eqref{p22:eq:dd_charges} across the test masses of MICROSCOPE ($^{48}\mathrm{Ti}$ vs.\ $^{195}\mathrm{Pt}$~\cite{Touboul2022}) and E\"ot-Wash ($^{9}\mathrm{Be}$ vs.\ $^{48}\mathrm{Ti}$~\cite{Schlamminger2008}) yields $Q_{\mathrm{QCD}}(^{48}\mathrm{Ti}) = \PttQQcdTi$, $Q_{\mathrm{QCD}}(^{195}\mathrm{Pt}) = \PttQQcdPt$, and $Q_{\mathrm{QCD}}(^{9}\mathrm{Be}) = \PttQQcdBe$ (Fig.~\ref{p22:fig:p22_main}(d))---matching our isolated-proton trace-anomaly binding fraction $\PttFracQcdPct\%$ ($Q_{\mathrm{QCD}}^{(p)} = 0.9156$) seamlessly across nuclear binding corrections \tagDerived.
+
+Crucially, in the single-frame $\mathrm{Spin}(3,1)$ gauge soldering of the UPD master-functional $\mathbf{\Psi}[\Sigma]$ (Paper~P07~\cite{PavliukWEP}), all Standard Model gauge connections ($SU(3)_c, SU(2)_L, U(1)_Y$) and quark spinors couple universally to the \emph{unique} emergent spacetime metric $g_{\mu\nu} = e_\mu^a e_\nu^b \eta_{ab}$ without an independent Brans--Dicke dilaton. Consequently, all three mass-energy fractions fall identically ($d_g \equiv d_{\hat{m}} \equiv d_e \equiv 0 \implies \eta_{\mathrm{WEP}} \equiv 0$), agreeing directly with MICROSCOPE ($\eta = (-1.5 \pm 2.7)\times 10^{-15}$, pull $\PttMicroPull\sigma$), E\"ot-Wash ($-0.17\sigma$), and Stanford $^{85}\mathrm{Rb}$--$^{87}\mathrm{Rb}$ atom interferometry ($-0.31\sigma$).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig_p22_hadronic_nucleon_mass.png}
+  \caption[Four-panel computational audit of Paper~P22 (\texttt{v4.3.0-B4})]{Four-panel computational audit of Paper~P22 (\texttt{v4.3.0-B4}, \texttt{code/verify\_p22\_hadronic\_nucleon\_mass.py}): (a)~three-quark $120^\circ$ Steiner Y-junction geometry ($b_N = \PttCoreRadiusSom\,\mathrm{fm}$, $r_p = \PttRpChargeFm\,\mathrm{fm}$, $c_Y = \PttCYSteiner$), Wigner--Melosh model band $g_A = \PttGALo$--$\PttGAHi$, and Cloudy magnetic-moment bracket ($\mu_p \in [\PttMuPCore, \PttMuPVmd]\,\mu_N$, $\mu_n = \PttMuNCore\,\mu_N$); (b)~relativistic 3-body variational minimum ($m_p = \PttMpMeV\,\mathrm{MeV}$, $m_n = \PttMnMeV\,\mathrm{MeV}$) with the bag-free ($B=0$) chiral-model and resonator values $[\PttMpChiralMeV, \PttMpResMeV]\,\mathrm{MeV}$ and the 3-loop RG estimate $g_S^{u-d} = \PttGsRGPred$ ($\PttGsFlagPull\sigma$); (c)~QCD trace-anomaly decomposition ($\PttFracQcdPct\%$ gluon/binding vs.\ $\PttFracHiggsPct\%$ Higgs sigma terms); (d)~Damour--Donoghue $Q_{\mathrm{QCD}}$ WEP alignment ($\eta_{\mathrm{WEP}} \equiv 0$, MICROSCOPE pull $\PttMicroPull\sigma$).}
+  \label{p22:fig:p22_main}
+\end{figure}
+
+% ==============================================================================
+\subsection{Section Synthesis and Epistemic Status}
+\label{p22:sec:conclusions}
+
+Edition \texttt{v4.3.0-B4} of Paper~P22 unifies the three-quark hadronic nucleon sector of UPD:
+(1)~50,000-sample Jacobi Monte Carlo verifies the $120^\circ$ Steiner Y-junction constant $c_Y = \PttCYSteiner$ ($\PttFracOneTwenty\%$ interior nodes);
+(2)~locking $\sqrt{\sigma} = 475.6\,\mathrm{MeV}$, $r_{\mathrm{core}} = 0.35\,\mathrm{fm}$, and $\alpha_s = 3/4$ to Paper~P02~\cite{PavliukP02} reproduces $m_p = \PttMpMeV\,\mathrm{MeV}$, $m_n = \PttMnMeV\,\mathrm{MeV}$, and $\Delta M_{n-p} = \PttDeltaMnp\,\mathrm{MeV}$ ($\Delta E_{\mathrm{EM}} = \PttDeltaEEm\,\mathrm{MeV}$), complemented by the bag-free ($B=0$) chiral model estimate $M_N^{(0)} = \PttMpChiralMeV\,\mathrm{MeV}$ ($\PttChiralExcessLo$--$\PttChiralExcessHi\%$ above $m_p - \sigma_{\pi N}$; $\sqrt{\sigma_{\mathrm{res}}} = \PttSqrtSigResMeV\,\mathrm{MeV}$ from $\bar{m}_V = \PttMVbarMeV\,\mathrm{MeV}$) and the 3-loop RG estimate $g_S^{u-d,\mathrm{RG}}(2\,\mathrm{GeV}) = \PttGsRGPred$ ($\PttGsFlagPull\sigma$ vs.\ FLAG~\cite{FLAG2024}; 1-loop $\PttGsOneLoop$);
+(3)~approximate Wigner--Melosh kinematics and Cloudy Y-junction dressing give a model band $g_A = \PttGALo$--$\PttGAHi$, $\mu_p \in [\PttMuPCore, \PttMuPVmd]\,\mu_N$, $\mu_n = \PttMuNCore\,\mu_N$, and $r_p = \PttRpChargeFm\,\mathrm{fm}$, while the pure Foldy term $\langle r_E^2\rangle_n^{\mathrm{Foldy}} = \PttRnSqFoldy\,\mathrm{fm}^2$ remains an open tension ($\PttRnSqPull\sigma$); and
+(4)~the $\PttFracQcdPct\%$ gluon-binding fraction aligns seamlessly with Damour--Donoghue $Q_{\mathrm{QCD}} \approx 0.915$ in the Problem~5 WEP proof (Paper~P07~\cite{PavliukWEP}).
+
+\FloatBarrier
+
+\FloatBarrier
+
+\FloatBarrier
+\section{Non-Perturbative Phase Nuclear Equation of State and Relativistic Neutron-Star Structure}
+\label{sec:p19_nuclear_eos_ns}
+\begin{modulescopebox}{Module \texttt{P19} (\texttt{v4.0.0-B4}) --- Scope \& Verification Provenance}
+\footnotesize
+\textbf{Status:} Consolidated Technical Module --- Synthesized Directly in Core Monograph (\href{https://doi.org/10.5281/zenodo.24226129}{\texttt{10.5281/zenodo.24226129}}).\\[2pt]\textbf{Verification Engine:} \path{code/verify_p19_nuclear_eos_ns.py} (\texttt{python -I}).\\[4pt]
+We construct and benchmark the Branch~4 relativistic nuclear equation of state (EOS) and neutron-star structure audit within the \emph{Unified Phase Dynamics of Feynman Path Contours} (UPD, Concept DOI~\href{https://doi.org/10.5281/zenodo.24226129}{10.5281/zenodo.24226129}). Eliminating an earlier crustless construction whose artificial pressure floor below $\varepsilon = \pNineteenFloorEdge\,\mathrm{MeV\,fm}^{-3}$ masked an overly stiff core ($R_{1.4} = \pNineteenLegNoCrustR\,\mathrm{km}$, $\Lambda_{1.4} = \pNineteenLegNoCrustLam$ without a crust, inflating to $R_{1.4} = \pNineteenLegCrustR\,\mathrm{km}$ and $\Lambda_{1.4} = \pNineteenLegCrustLam > 580$ once a physical crust is attached), we match a smooth, strictly causal supranuclear phase-transition sound-speed profile (UPD-Peak) continuously in $(P, \varepsilon, c_s^2)$ to the physical SLy/BPS low-density crust and outer core of Read et al.~(2009) at $\varepsilon_{\mathrm{match}} = \pNineteenEpsMatch\,\mathrm{MeV\,fm}^{-3}$ ($P_{\mathrm{match}} = \pNineteenPMatch\,\mathrm{MeV\,fm}^{-3}$, $c_s^2 = \pNineteenCsMatch$).
+
+In accordance with Branch~4 epistemic transparency standards, all five phenomenological core parameters ($\varepsilon_{\mathrm{match}}$, $c_{\mathrm{peak}}^2 = \pNineteenCsPeakParam$, $x_{\mathrm{peak}} = 4.0$, $w_{\mathrm{peak}} = 1.4$, $\delta_{\mathrm{trans}} = 0.9$) are explicitly tagged \tagModel/\tagInput\ with \emph{zero} claim of being parameter-free; a first-principles derivation of finite-baryon-density ($\mu_B > 0$) nuclear matter from $\mathbf{\Psi}[\Sigma]$ is explicitly flagged \tagOpen. The resulting EOS remains strictly causal everywhere ($\max c_s^2 = \pNineteenMaxCsSq < 1$ at $x = \pNineteenXPeakMax\,\varepsilon_0$) and relaxes smoothly to the perturbative QCD conformal limit $c_s^2 \to 1/3$ at asymptotic density.
+
+Integrating the exact relativistic Tolman--Oppenheimer--Volkoff (TOV) equations coupled to the Hinderer $\ell = 2$ tidal perturbation ODE via adaptive RK45 yields a maximum neutron-star mass $M_{\max} = \pNineteenMMaxUpd\,M_\odot$ ($R = \pNineteenRMMaxUpd\,\mathrm{km}$ at $\varepsilon_c = \pNineteenEpsCMaxUpd\,\mathrm{MeV\,fm}^{-3}$), exceeding the $2.08\,M_\odot$ heavy-pulsar floor while a conformal-capped EOS ($c_s^2 \le 1/3$) stalls at $M_{\max} = \pNineteenMMaxConf\,M_\odot$. At canonical masses, UPD-Peak + SLy predicts $R_{1.4} = \pNineteenROneFourUpd\,\mathrm{km}$, $\Lambda_{1.4} = \pNineteenLamOneFourUpd \le 580$ (comfortably inside the LIGO/Virgo GW170817 90\% credible interval $[70, 580]$), and $R_{2.073} = \pNineteenRTwoZeroSevenUpd\,\mathrm{km}$ ($\Lambda_{2.073} = \pNineteenLamTwoZeroSevenUpd$). Direct comparison against exact Read+~(2009) SLy ($M_{\max} = \pNineteenMMaxSly\,M_\odot$, $R_{1.4} = \pNineteenROneFourSly\,\mathrm{km}$, $\Lambda_{1.4} = \pNineteenLamOneFourSly$) and APR4 ($M_{\max} = \pNineteenMMaxApr\,M_\odot$, $R_{1.4} = \pNineteenROneFourApr\,\mathrm{km}$, $\Lambda_{1.4} = \pNineteenLamOneFourApr$) confirms complete multi-messenger concordance across NASA NICER PSR~J0030+0451 ($\pNineteenZMiller\sigma$), PSR~J0437--4715 ($\pNineteenZChoudhury\sigma$), and PSR~J0740+6620 ($\pNineteenZRileyTwoOne\sigma$ Riley~2021, $\pNineteenZMillerTwoOne\sigma$ Miller~2021, $\pNineteenZDittmann\sigma$ Dittmann~2024, $\pNineteenZSalmi\sigma$ Salmi~2024).
+\end{modulescopebox}
+
+\subsection{Introduction, Crust Audit, and Epistemic Provenance}
+\label{p19:sec:intro}
+
+Neutron stars probe non-perturbative $SU(3)_c$ quantum chromodynamics at baryon densities $\varepsilon \sim 2\text{--}8\,\varepsilon_0$ ($\varepsilon_0 = 150\,\mathrm{MeV\,fm}^{-3}$ \tagInput) where lattice Monte Carlo suffers from the fermion sign problem. In the \emph{Unified Phase Dynamics of Feynman Path Contours} (UPD)~\cite{PavliukMonograph,PavliukP02,PavliukP22}, zero-density pure-gauge confinement and the nucleon mass spectrum arise from center-vortex condensation and $Y$-junction flux tubes, while strong-field compact-object gravity on a single emergent metric reduces identically to General Relativity to better than $10^{-500000}$~\cite{PavliukP03}.
+
+A decisive lesson learned during our Branch~4 technical audit is that \textbf{neutron-star radii and tidal deformabilities cannot be computed reliably without a physical low-density crust}:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Exposure of the Crustless Floor Artifact:} Reproducing an earlier crustless nuclear EOS construction directly in \path{code/verify_p19_nuclear_eos_ns.py} reveals that its downward pressure integration hit a constant artificial floor $P = 10^{-5}\,\mathrm{MeV\,fm}^{-3}$ below $\varepsilon = \pNineteenFloorEdge\,\mathrm{MeV\,fm}^{-3}$ ($0.96\,\varepsilon_0$). Truncating the star at this floor produced deceptively compact values ($R_{1.4} = \pNineteenLegNoCrustR\,\mathrm{km}$, $\Lambda_{1.4} = \pNineteenLegNoCrustLam$).
+  \item \textbf{Attaching a Real SLy Crust Exposes Stiffness Failure:} Gluing the exact physical SLy/BPS crust of Read et al.~(2009)~\cite{Read2009} onto that same core immediately inflates the canonical star by $+1.33\,\mathrm{km}$ to $R_{1.4} = \pNineteenLegCrustR\,\mathrm{km}$ and drives the tidal deformability to $\Lambda_{1.4} = \pNineteenLegCrustLam$, exceeding the LIGO/Virgo GW170817 90\% upper bound $\Lambda_{1.4} \le 580$~\cite{Abbott2018} (Fig.~\ref{p19:fig:p19}(c,d))!
+\end{itemize}
+
+Accordingly, in Branch~4 we retire the crustless construction permanently, attach the exact Read et al.~(2009) SLy/BPS crust to \emph{every} EOS model, and explicitly label every supranuclear EOS parameter as \tagModel\ or \tagInput\ with \emph{zero} false ``zero tunable parameters'' claims. Every numerical result is computed by \path{code/verify_p19_nuclear_eos_ns.py} and injected via \path{numbers_p19_nuclear_eos_ns.tex}.
+
+% ==============================================================================
+\subsection{SLy/BPS Crust Matching and Causal Phase-Peak EOS}
+\label{p19:sec:eos}
+
+\subsubsection{Physical Low-Density Crust and Outer Core ($\varepsilon < \pNineteenEpsMatch\,\mathrm{MeV\,fm}^{-3}$)}
+For densities from the outer iron/neutron-drip crust ($\rho = 10^4\,\mathrm{g\,cm}^{-3}$) through nuclear saturation up to $\varepsilon_{\mathrm{match}} = \pNineteenEpsMatch\,\mathrm{MeV\,fm}^{-3}$ ($\approx 1.87\,\varepsilon_0$, the upper boundary of chiral effective field theory control~\cite{Hebeler2013}), we adopt the exact four-segment SLy/BPS piecewise-polytropic crust and outer-core representation of Douchin \& Haensel~(2001)~\cite{Douchin2001} and Read et al.~(2009, Tables~II--III)~\cite{Read2009} \tagInput:
+\begin{equation}
+  P(\rho) \;=\; K_i\,\rho^{\Gamma_i},
+  \qquad
+  \varepsilon(\rho) \;=\; (1 + a_i)\,\rho c^2 + \frac{P(\rho)}{\Gamma_i - 1},
+  \qquad
+  c_s^2(\rho) \;=\; \frac{dP}{d\varepsilon} \;=\; \frac{\Gamma_i P}{\varepsilon + P},
+  \label{p19:eq:sly_poly}
+\end{equation}
+with exact thermodynamic internal-energy continuity offsets $a_i$ across all segment boundaries ($\rho_{b,1} = 2.440\times 10^7$, $\rho_{b,2} = 3.784\times 10^{11}$, $\rho_{b,3} = 2.628\times 10^{12}\,\mathrm{g\,cm}^{-3}$). At the matching interface $\varepsilon_{\mathrm{match}} = \pNineteenEpsMatch\,\mathrm{MeV\,fm}^{-3}$, the SLy outer core supplies $P_{\mathrm{match}} = \pNineteenPMatch\,\mathrm{MeV\,fm}^{-3}$ and $c_{s,\mathrm{match}}^2 = \pNineteenCsMatch$.
+
+\subsubsection{Explicitly Tagged Supranuclear Phase-Peak Model ($\varepsilon \ge \pNineteenEpsMatch\,\mathrm{MeV\,fm}^{-3}$)}
+Above $\varepsilon_{\mathrm{match}}$, hadronic quarkyonic / flux-tube overlap stiffening followed by asymptotic deconfinement toward conformal quark matter ($c_s^2 \to 1/3$) is parametrized by a smooth non-monotonic sound-speed profile ($x \equiv \varepsilon/\varepsilon_0$, $x_0 = \varepsilon_{\mathrm{match}}/\varepsilon_0$) \tagModel:
+\begin{equation}
+  c_s^2(x) \;=\; \frac{1}{3} + \left(c_{\mathrm{peak}}^2 - \frac{1}{3}\right)\exp\!\left[-\frac{(x - x_{\mathrm{peak}})^2}{2 w_{\mathrm{peak}}^2}\right] - \Delta_0\,\exp\!\left(-\frac{x - x_0}{\delta_{\mathrm{trans}}}\right),
+  \label{p19:eq:upd_cs2}
+\end{equation}
+where $\Delta_0 \equiv \frac{1}{3} + (c_{\mathrm{peak}}^2 - \frac{1}{3})\exp[-(x_0 - x_{\mathrm{peak}})^2/(2w_{\mathrm{peak}}^2)] - c_{s,\mathrm{match}}^2$ enforces exact $C^0$ continuity of $c_s^2$ (and $C^1$ continuity of $P(\varepsilon)$) at $\varepsilon_{\mathrm{match}}$, and $P(\varepsilon) = P_{\mathrm{match}} + \int_{\varepsilon_{\mathrm{match}}}^{\varepsilon} c_s^2(\varepsilon')\,d\varepsilon'$. Table~\ref{p19:tab:params} lists all model parameters and their exact epistemic status; Eq.~\eqref{p19:eq:upd_cs2} attains its causal maximum $\max c_s^2 = \pNineteenMaxCsSq < 1$ at $x = \pNineteenXPeakMax\,\varepsilon_0$ and approaches $1/3$ smoothly for $x \gg 8$ (Fig.~\ref{p19:fig:p19}(a,b)).
+
+\begin{table}[!htbp]
+\centering
+\caption[Complete parameter ledger for the UPD-Peak + SLy-crust EOS (zero hidden or unlabelled parameters)]{Complete parameter ledger for the UPD-Peak + SLy-crust EOS (zero hidden or unlabelled parameters).}
+\label{p19:tab:params}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Parameter & Value & Physical Role & Epistemic Tag \\
+\midrule
+SLy/BPS crust ($K_i, \Gamma_i, \rho_{b,i}$) & Read+ (2009) Table~II~\cite{Read2009} & Outer/inner crust \& saturation core & \tagInput \\
+$\varepsilon_0$ & $150.0\,\mathrm{MeV\,fm}^{-3}$ & Reference nuclear saturation density & \tagInput \\
+$\varepsilon_{\mathrm{match}}$ & $\pNineteenEpsMatch\,\mathrm{MeV\,fm}^{-3}$ ($P = \pNineteenPMatch$, $c_s^2 = \pNineteenCsMatch$) & Continuous SLy-to-core matching scale & \tagModel \\
+$c_{\mathrm{peak}}^2$ & $\pNineteenCsPeakParam$ (actual peak $\max c_s^2 = \pNineteenMaxCsSq$) & Supranuclear sound-speed peak amplitude & \tagModel \\
+$x_{\mathrm{peak}},\; w_{\mathrm{peak}}$ & $4.0,\; 1.4$ (actual peak at $x = \pNineteenXPeakMax$) & Peak density location and width & \tagModel \\
+$\delta_{\mathrm{trans}}$ & $0.9$ & Exponential continuity healing width & \tagModel \\
+$c_s^2(x\to\infty)$ & $1/3$ & Perturbative QCD conformal asymptote & \tagInput/\tagDerived \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\subsection{Relativistic TOV and Hinderer $\ell = 2$ Tidal Deformability Equations}
+\label{p19:sec:tov}
+
+In static spherically symmetric General Relativity ($ds^2 = -e^{2\Phi(r)}c^2dt^2 + [1 - 2GM(r)/(rc^2)]^{-1}dr^2 + r^2d\Omega^2$), hydrostatic equilibrium is governed by the Tolman--Oppenheimer--Volkoff (TOV) system~\cite{Oppenheimer1939} \tagDerived:
+\begin{equation}
+  \frac{dP}{dr} = -\frac{G(\varepsilon + P)}{c^2 r^2}\frac{M + 4\pi r^3 P/c^2}{1 - 2GM/(rc^2)},
+  \qquad
+  \frac{dM}{dr} = \frac{4\pi r^2 \varepsilon}{c^2},
+  \qquad
+  \frac{d\Phi}{dr} = \frac{G}{c^2 r^2}\frac{M + 4\pi r^3 P/c^2}{1 - 2GM/(rc^2)}.
+  \label{p19:eq:tov}
+\end{equation}
+Simultaneously, the linear quadrupolar ($\ell = 2$) metric perturbation $H(r)$ induced by a binary companion obeys the first-order Riccati equation for $y(r) \equiv r H'(r)/H(r)$ ($y(0) = 2$) of Hinderer~(2008)~\cite{Hinderer2008} and Postnikov et al.~(2010)~\cite{Postnikov2010} \tagDerived:
+\begin{equation}
+  r\,\frac{dy}{dr} + y^2 + y\,F(r) + r^2 Q(r) \;=\; 0,
+  \label{p19:eq:hinderer}
+\end{equation}
+where $e^{2\lambda} \equiv [1 - 2GM/(rc^2)]^{-1}$, $F(r) = e^{2\lambda}[1 - 4\pi G r^2(\varepsilon - P)/c^4]$, and
+\begin{equation}
+  Q(r) \;=\; \frac{4\pi G}{c^4}e^{2\lambda}\!\left(5\varepsilon + 9P + \frac{\varepsilon + P}{c_s^2}\right) - \frac{6 e^{2\lambda}}{r^2} - 4\left(\frac{d\Phi}{dr}\right)^2.
+  \label{p19:eq:hinderer_Q}
+\end{equation}
+Integrating Eqs.~\eqref{p19:eq:tov}--\eqref{p19:eq:hinderer} simultaneously from $r_0 = 1\,\mathrm{m}$ to the outer crust surface ($P = P_{\mathrm{surf}}$) via adaptive fifth-order Runge--Kutta (\texttt{scipy.integrate.solve\_ivp}) yields the compactness $C = GM/(Rc^2)$, the $\ell=2$ tidal Love number $k_2(C, y(R))$, and the dimensionless tidal deformability $\Lambda = \frac{2}{3} k_2 C^{-5}$ directly measured by LIGO/Virgo gravitational-wave inspiral phasing.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{fig_p19_nuclear_eos_ns.png}
+\caption[Branch~4 nuclear EOS and relativistic neutron-star benchmark]{Branch~4 nuclear EOS and relativistic neutron-star benchmark: (a)~causal sound-speed profiles $c_s^2(\varepsilon)$ showing UPD-Peak + SLy ($\max c_s^2 = \pNineteenMaxCsSq$, relaxing to $1/3$) vs.\ SLy, APR4, and conformal-capped ($c_s^2 \le 1/3$); (b)~relativistic pressure $P(\varepsilon)$; (c)~TOV Mass--Radius sequences vs.\ NASA NICER PSR~J0030+0451, PSR~J0437--4715, and PSR~J0740+6620, exposing the retired core+SLy crust ($R_{1.4} = \pNineteenLegCrustR\,\mathrm{km}$); (d)~Hinderer $\ell=2$ tidal deformability $\Lambda(M)$ vs.\ LIGO/Virgo GW170817 ($\Lambda_{1.4} \le 580$).}
+\label{p19:fig:p19}
+\end{figure}
+
+% ==============================================================================
+\subsection{Multi-Messenger Benchmark: NICER, GW170817, SLy, and APR4}
+\label{p19:sec:benchmark}
+
+Table~\ref{p19:tab:eos_bench} compares UPD-Peak + SLy directly against four exact control EOS families integrated by the identical adaptive RK45 solver, and Table~\ref{p19:tab:nicer_gw} reports the exact asymmetric $\sigma$-pulls against every primary NASA NICER and LIGO/Virgo constraint:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Maximum Mass ($M_{\max} \ge 2.08\,M_\odot$):} UPD-Peak + SLy reaches $M_{\max} = \pNineteenMMaxUpd\,M_\odot$ ($R = \pNineteenRMMaxUpd\,\mathrm{km}$ at $\varepsilon_c = \pNineteenEpsCMaxUpd\,\mathrm{MeV\,fm}^{-3}$), matching APR4 ($\pNineteenMMaxApr\,M_\odot$), surpassing SLy ($\pNineteenMMaxSly\,M_\odot$), and clearing PSR~J0740+6620 ($M = 2.08 \pm 0.07\,M_\odot$~\cite{Fonseca2021}). By contrast, enforcing the conformal bound $c_s^2 \le 1/3$ above $\pNineteenEpsMatch\,\mathrm{MeV\,fm}^{-3}$ caps the sequence at $M_{\max} = \pNineteenMMaxConf\,M_\odot$---proving that a causal supranuclear peak $c_s^2 > 1/3$ is observationally required!
+  \item \textbf{LIGO/Virgo GW170817 Tidal Limit ($\Lambda_{1.4} \le 580$):} At $1.4\,M_\odot$, UPD-Peak + SLy yields $R_{1.4} = \pNineteenROneFourUpd\,\mathrm{km}$ and $\Lambda_{1.4} = \pNineteenLamOneFourUpd$, sitting comfortably inside the GW170817 90\% credible interval $[70, 580]$~\cite{Abbott2018}, whereas the retired legacy core + SLy crust ($\Lambda_{1.4} = \pNineteenLegCrustLam$) is decisively excluded.
+  \item \textbf{NASA NICER X-Ray Pulse-Profile Concordance:} Across all six primary-source NICER measurements---PSR~J0030+0451 (Riley+~2019~\cite{Riley2019}, Miller+~2019~\cite{Miller2019}: $\pNineteenZMiller\sigma$), PSR~J0437--4715 (Choudhury+~2024~\cite{Choudhury2024}: $\pNineteenZChoudhury\sigma$), and PSR~J0740+6620 ($R_{2.073} = \pNineteenRTwoZeroSevenUpd\,\mathrm{km}$, $\Lambda_{2.073} = \pNineteenLamTwoZeroSevenUpd$: Riley+~2021~\cite{Riley2021} $\pNineteenZRileyTwoOne\sigma$, Miller+~2021~\cite{Miller2021} $\pNineteenZMillerTwoOne\sigma$, Dittmann+~2024~\cite{Dittmann2024} $\pNineteenZDittmann\sigma$, Salmi+~2024~\cite{Salmi2024} $\pNineteenZSalmi\sigma$)---UPD-Peak + SLy achieves complete concordance within $\pm 1.25\sigma$.
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\caption[TOV + Hinderer $\ell = 2$ neutron-star comparison across EOS models (identical RK45 solver and SLy/BPS crust)]{TOV + Hinderer $\ell = 2$ neutron-star comparison across EOS models (identical RK45 solver and SLy/BPS crust).}
+\label{p19:tab:eos_bench}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+EOS Model & $M_{\max}\,[M_\odot]$ & $R(M_{\max})$ [km] & $R_{1.4}$ [km] & $\Lambda_{1.4}$ & $R_{2.073}$ [km] & GW170817 / $2.08\,M_\odot$ \\
+\midrule
+\textbf{UPD-Peak \tagModel\ + SLy Crust} & $\mathbf{\pNineteenMMaxUpd}$ & $\mathbf{\pNineteenRMMaxUpd}$ & $\mathbf{\pNineteenROneFourUpd}$ & $\mathbf{\pNineteenLamOneFourUpd}$ & $\mathbf{\pNineteenRTwoZeroSevenUpd}$ & \textbf{PASS / PASS} \\
+SLy (Read+ 2009 exact~\cite{Read2009}) & $\pNineteenMMaxSly$ & $10.01$ & $\pNineteenROneFourSly$ & $\pNineteenLamOneFourSly$ & --- & PASS / Marginal \\
+APR4 (Read+ 2009 exact~\cite{Read2009}) & $\pNineteenMMaxApr$ & $9.89$ & $\pNineteenROneFourApr$ & $\pNineteenLamOneFourApr$ & $10.69$ & PASS / PASS \\
+Conformal-Capped ($c_s^2 \le 1/3$) + SLy & $\pNineteenMMaxConf$ & $10.63$ & $11.80$ & $317.4$ & --- & PASS / \textbf{EXCLUDED} \\
+Retired Core (no crust, floor $\pNineteenFloorEdge$) & $2.579$ & $13.96$ & $\pNineteenLegNoCrustR$ & $\pNineteenLegNoCrustLam$ & $13.90$ & Artifact (retired) \\
+Retired Core + Real SLy Crust & $2.582$ & $14.51$ & $\pNineteenLegCrustR$ & $\pNineteenLegCrustLam$ & $14.77$ & \textbf{FAIL GW170817} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption[Multi-messenger tension audit of UPD-Peak \ + SLy crust against primary NASA NICER and LIGO/Virgo measurements]{Multi-messenger tension audit of UPD-Peak \tagModel\ + SLy crust against primary NASA NICER and LIGO/Virgo measurements.}
+\label{p19:tab:nicer_gw}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Observatory / Target & Primary Source & Observed Constraint & UPD-Peak + SLy & Pull / Verdict \\
+\midrule
+NICER PSR~J0030+0451 ($1.34\,M_\odot$) & Riley et al.~(2019)~\cite{Riley2019} & $R = 12.71^{+1.14}_{-1.19}\,\mathrm{km}$ & $\pNineteenROneFourUpd\,\mathrm{km}$ ($1.4\,M_\odot$) & $-0.54\sigma$ (\textbf{PASS}) \\
+NICER PSR~J0030+0451 ($1.44\,M_\odot$) & Miller et al.~(2019)~\cite{Miller2019} & $R = 13.02^{+1.24}_{-1.06}\,\mathrm{km}$ & $12.07\,\mathrm{km}$ & $\pNineteenZMiller\sigma$ (\textbf{PASS}) \\
+NICER PSR~J0437--4715 ($1.418\,M_\odot$) & Choudhury et al.~(2024)~\cite{Choudhury2024} & $R = 11.36^{+0.95}_{-0.63}\,\mathrm{km}$ & $12.07\,\mathrm{km}$ & $\pNineteenZChoudhury\sigma$ (\textbf{PASS}) \\
+NICER PSR~J0740+6620 ($2.072\,M_\odot$) & Riley et al.~(2021)~\cite{Riley2021} & $R = 12.39^{+1.30}_{-0.98}\,\mathrm{km}$ & $\pNineteenRTwoZeroSevenUpd\,\mathrm{km}$ & $\pNineteenZRileyTwoOne\sigma$ (\textbf{PASS}) \\
+NICER PSR~J0740+6620 ($2.08\,M_\odot$) & Miller et al.~(2021)~\cite{Miller2021} & $R = 13.70^{+2.60}_{-1.50}\,\mathrm{km}$ & $\pNineteenRTwoZeroSevenUpd\,\mathrm{km}$ & $\pNineteenZMillerTwoOne\sigma$ (\textbf{PASS}) \\
+NICER PSR~J0740+6620 ($2.073\,M_\odot$) & Dittmann et al.~(2024)~\cite{Dittmann2024} & $R = 12.76^{+1.49}_{-1.02}\,\mathrm{km}$ & $\pNineteenRTwoZeroSevenUpd\,\mathrm{km}$ & $\pNineteenZDittmann\sigma$ (\textbf{PASS}) \\
+NICER PSR~J0740+6620 ($2.073\,M_\odot$) & Salmi et al.~(2024)~\cite{Salmi2024} & $R = 12.49^{+1.28}_{-0.88}\,\mathrm{km}$ & $\pNineteenRTwoZeroSevenUpd\,\mathrm{km}$ & $\pNineteenZSalmi\sigma$ (\textbf{PASS}) \\
+LIGO/Virgo GW170817 ($1.4\,M_\odot$) & Abbott et al.~(2018)~\cite{Abbott2018} & $\Lambda_{1.4} = 190^{+390}_{-120}$ ($\le 580$) & $\pNineteenLamOneFourUpd$ & \textbf{In 90\% CI (PASS)} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\subsection{Conclusions and Explicitly Open Microscopic Program}
+\label{p19:sec:conclusions}
+
+\begin{epistemicbox}{Branch~4 Epistemic Audit Summary (Paper~19)}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \tagDerived\ \textbf{Mandatory SLy Crust Matching:} Attaching the exact Read+~(2009) SLy/BPS crust retires the crustless floor artifact ($\pNineteenFloorEdge\,\mathrm{MeV\,fm}^{-3}$) and eliminates the $\Lambda_{1.4} = \pNineteenLegCrustLam$ GW170817 failure.
+  \item \tagModel\ \textbf{Causal Multi-Messenger Concordance:} The explicitly tagged UPD-Peak + SLy EOS ($\max c_s^2 = \pNineteenMaxCsSq \le 1$, $c_s^2 \to 1/3$) achieves $M_{\max} = \pNineteenMMaxUpd\,M_\odot$, $R_{1.4} = \pNineteenROneFourUpd\,\mathrm{km}$, $\Lambda_{1.4} = \pNineteenLamOneFourUpd \le 580$, and concordance within $\pm 1.25\sigma$ across all NICER PSR~J0030, J0437, and J0740 datasets.
+  \item \tagOpen\ \textbf{Microscopic Finite-$\mu_B$ Derivation from $\mathbf{\Psi}[\Sigma]$:} Computing the dense-matter pressure $P(\mu_B)$ and sound-speed peak directly from non-perturbative $SU(3)_c$ center-vortex holonomies at finite chemical potential $\mu_B > 0$ (bypassing the lattice sign problem) remains an explicitly open theoretical frontier.
+\end{itemize}
+\end{epistemicbox}
+
+\FloatBarrier
+
+\FloatBarrier
