@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Branch 4 Unified Programme -- Paper P20 (v4.2.0-B4, Concept DOI: 10.5281/zenodo.24500936):
+Branch 4 Unified Programme -- Paper P20 (v4.3.0-B4, Concept DOI: 10.5281/zenodo.24500936):
   Four-Dimensional Foliated Voronoi-Delaunay SU(3) Gauge Dynamics:
   SO(4) Isotropy, Smooth UV-IR Crossover Bridge, Multi-State Glueball Spectrum, and RG Bridge
 
@@ -71,11 +71,13 @@ TWO_SQRT_PI = 2.0 * math.sqrt(math.pi)
 SQRT_SIGMA_SOMMER_GEV = 1.160 * 0.410  # 0.4756 GeV
 SQRT_SIGMA_LEGACY_GEV = 0.440
 
+# Athenodorou & Teper, JHEP 11 (2020) 172, arXiv:2007.06422v2, Table 14 (continuum, units of sqrt(sigma)):
+# A1++ ground 3.405(21), A1++ first excited 5.855(41); 2++ = mean of E++ 4.904(20) and T2++ 4.884(19); A1-+ 5.276(45)
 AT2020 = {
     "0++": (3.405, 0.021),
-    "2++": (4.730, 0.070),
-    "0-+": (5.120, 0.100),
-    "0++*": (5.670, 0.140),
+    "2++": (4.894, 0.020),
+    "0-+": (5.276, 0.045),
+    "0++*": (5.855, 0.041),
 }
 
 
@@ -640,7 +642,7 @@ def make_figure(res: dict, bt_curves: dict, out_path: Path) -> None:
     })
     fig, axes = plt.subplots(2, 2, figsize=(13.8, 9.4), dpi=300)
     fig.suptitle(
-        r"Paper P20 (v4.2.0-B4): 4D Foliated Voronoi-Delaunay $SU(3)_c$ Isotropy, OS2, Smooth Crossover & Necco-Sommer Scaling",
+        r"Paper P20 (v4.3.0-B4): 4D Foliated Voronoi-Delaunay $SU(3)_c$ Isotropy, OS2, Smooth Crossover & Necco-Sommer Scaling",
         fontsize=11.3, fontweight="bold", y=0.985,
     )
 
@@ -777,7 +779,7 @@ def main() -> None:
 
     res = {
         "paper": "P20_Voronoi_4D_Gauge",
-        "version": "v4.2.0-B4",
+        "version": "v4.3.0-B4",
         "concept_doi": "10.5281/zenodo.24500936",
         "geometry_poisson": gp,
         "geometry_lloyd2": gl,
@@ -796,7 +798,7 @@ def main() -> None:
     fig_path = root_dir / "fig_p20_voronoi_4d_gauge.png"
     make_figure(res, bt_curves, fig_path)
 
-    print("=== P20 (v4.2.0-B4): 4D Foliated Voronoi-Delaunay SU(3) Gauge Dynamics ===")
+    print("=== P20 (v4.3.0-B4): 4D Foliated Voronoi-Delaunay SU(3) Gauge Dynamics ===")
     print(f"T^3 x S^1 (Poisson): N_V={gp['n_vertices']}, N_E={gp['n_edges']}, chi={gp['euler_T3']}, <z3D>={gp['z3D_mean']:.3f}, A4={gp['A4_SO3']:.4f} ({gp['A4_err_pct']:+.2f}%)")
     print(f"Physical floor a_min=r_0: alpha_s={fl['alpha_s_at_r0']:.5f}, beta={fl['beta_Wilson_at_r0']:.2f}, c_fund={fl['c_fund_heat_kernel_at_r0']:.4f}, N_MK={fl['N_MK_decimations_r0_to_conf']:.1f}, F(1.5fm)={fl['F_vortex_at_1p5fm']:.2e}")
     print(f"Balaban-Tomboulis bridge: Plaq RMS={bt['plaquette_bridge_RMS_vs_lattice']:.4f}, CV_peak={bt['specific_heat_finite_peak_CV']:.2f} at beta_c={bt['specific_heat_peak_beta']:.2f}, Necco-Sommer RMS={bt['string_tension_NeccoSommer_rel_RMS_pct']:.2f}%, min c_fund={bt['heat_kernel_OS2_min_c_fund_positive']:.2e}")

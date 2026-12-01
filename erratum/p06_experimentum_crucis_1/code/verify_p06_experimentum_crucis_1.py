@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Branch 4 (v4.2.0-B4) -- Paper 6 (Concept DOI: 10.5281/zenodo.24339964):
+Branch 4 (v4.3.0-B4) -- Paper 6 (Concept DOI: 10.5281/zenodo.24339964):
   Experimentum Crucis 1: Seven-Bound Channel III Synthesis, Legacy Erratum
   Audit, Superconducting Meissner 192Os/208Pb Interferometry, and Tier-1 vs
   Tier-2 Unitary Experimental Hierarchy.
@@ -106,7 +106,7 @@ def audit_seven_empirical_bounds() -> dict:
     donadi_markov_excess = (r0_donadi / r_loc) ** 3
     donadi_margin_lorentz = ((omega_mev / omega_c) ** 2) / donadi_markov_excess
 
-    # 2. XENONnT keV X-ray bound (E_gamma ~ 1 keV, R_0 > 4.5e-10 m) [v4.2.0-B4 NEW BOUND]
+    # 2. XENONnT keV X-ray bound (E_gamma ~ 1 keV, R_0 > 4.5e-10 m) [v4.3.0-B4 NEW BOUND]
     r0_xenonnt = 4.5e-10
     omega_kev = 1.0e3 * E_CHARGE / HBAR
     xenonnt_markov_excess = (r0_xenonnt / r_loc) ** 3
@@ -172,7 +172,7 @@ def audit_seven_empirical_bounds() -> dict:
 
 def audit_legacy_erratum_and_si28_microspheres() -> dict:
     """
-    Explicit v4.2.0-B4 erratum audit of the legacy 81.1 nm 28Si nanosphere
+    Explicit v4.3.0-B4 erratum audit of the legacy 81.1 nm 28Si nanosphere
     (M = 5.204e-18 kg = 3.134e9 amu, NOT 3.134e12 amu) and exact comparison of
     asymptotic (d >> 2R, f = 6/5) vs touching (d = 2R, f = 7/10) 28Si microspheres.
     """
@@ -351,7 +351,7 @@ def make_figure(res: dict, out_path: Path) -> None:
 
     fig, axes = plt.subplots(2, 2, figsize=(13.6, 9.4), dpi=300)
     fig.suptitle(
-        r"Experimentum Crucis 1 (v4.2.0-B4): Seven-Bound Audit (inc. XENONnT), Meissner $^{192}\mathrm{Os}/^{208}\mathrm{Pb}$ SNR, $R^5$ Fingerprint & Unitary BMV Fork",
+        r"Experimentum Crucis 1 (v4.3.0-B4): Seven-Bound Audit (inc. XENONnT), Meissner $^{192}\mathrm{Os}/^{208}\mathrm{Pb}$ SNR, $R^5$ Fingerprint & Unitary BMV Fork",
         fontsize=10.9, fontweight="bold", y=0.985,
     )
 
@@ -611,7 +611,7 @@ def main() -> None:
 
     res = {
         "paper": "p06_experimentum_crucis_1",
-        "version": "4.2.0-B4",
+        "version": "4.3.0-B4",
         "concept_doi": "10.5281/zenodo.24339964",
         "seven_empirical_bounds": b7,
         "legacy_erratum_audit": leg,
@@ -650,7 +650,7 @@ def main() -> None:
     fig_path = root_dir / "fig_p06_experimentum_crucis_1.png"
     make_figure(res, fig_path)
 
-    print("=== PAPER 6: EXPERIMENTUM CRUCIS 1 (v4.2.0-B4) ===")
+    print("=== PAPER 6: EXPERIMENTUM CRUCIS 1 (v4.3.0-B4) ===")
     print(f"All 7 bounds passed: {b7['ALL_7_BOUNDS_PASSED']} (XENONnT Markov excl={b7['markovian_diagnostics']['xenonnt_markov_excess']:.2e}x, colored margin={b7['bounds']['XENONnT_keV_Lorentzian_margin']:.2e}x, min LISA={b7['bounds']['LISAPathfinder_Armano2018_margin']:.1f}x)")
     print(f"Legacy 81.1 nm 28Si erratum: M={leg['legacy_M_amu_exact']:.3e} amu, tau_sphere={leg['legacy_tau_uniform_sphere_s']:.1f} s, tau_nuc={leg['legacy_tau_incoherent_nuclear_s']:.2e} s, DeltaC={leg['unitary_core_DeltaC_81nm']:.2e}")
     print(f"28Si microsphere (10 ms): asym R={leg['Si28_asymptotic_R_um']:.3f} um ({leg['Si28_asymptotic_M_amu']:.2e} amu), touch R={leg['Si28_touching_R_um']:.3f} um ({leg['Si28_touching_M_amu']:.2e} amu)")

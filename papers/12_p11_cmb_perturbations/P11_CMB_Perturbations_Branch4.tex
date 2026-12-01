@@ -48,7 +48,7 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{updSlate}H. Pavliuk --- UPD Branch 4 Paper 11: CMB Peaks, Misalignment \& Model F}
+\fancyhead[L]{\small\color{updSlate}H. Pavliuk --- UPD Branch 4 Paper 11: CMB Peaks, Causal VFP Cold Limit \& Model F}
 \fancyhead[R]{\small\color{updSlate}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
@@ -60,13 +60,13 @@
 \newcommand{\tagNoGo}{\textsc{[NO-GO]}}
 \newcommand{\tagOpen}{\textsc{[OPEN]}}
 
-\title{\vspace{-0.9cm}\textbf{\Large CMB Acoustic Peaks, Non-Thermal Coherent Misalignment, and Linear\\
+\title{\vspace{-0.9cm}\textbf{\Large CMB Acoustic Peaks, Causal Two-Mode VFP Cold Limit, and Linear\\
 Cosmological Perturbations in Covariant Model~F with Debye--Jeans Screening}\\[0.25em]
 \large Unified Phase Dynamics of Feynman Path Contours --- Branch 4 Programme (Paper~11)}
 
 \author{\textbf{H. Pavliuk} (Hryhorii Pavliuk)\thanks{ORCID: \href{https://orcid.org/0009-0000-0899-3463}{0009-0000-0899-3463}. Independent Researcher. Paper~11 Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24301701}{10.5281/zenodo.24301701}. Core Monograph Concept DOI: \href{https://doi.org/10.5281/zenodo.24226129}{10.5281/zenodo.24226129}. Repository: \url{https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours}.}}
 
-\date{\vspace{-0.3em}Version 4.2.0-B4 --- November 29, 2026}
+\date{\vspace{-0.3em}Version 4.4.0-B4 --- December 1, 2026}
 
 \begin{document}
 \maketitle
@@ -74,11 +74,11 @@ Cosmological Perturbations in Covariant Model~F with Debye--Jeans Screening}\\[0
 
 \begin{abstract}\small
 \noindent
-Reproducing the Cosmic Microwave Background (CMB) acoustic peak hierarchy ($\ell_1$ through $\ell_6$) without non-baryonic WIMP particles is the primary relativistic benchmark for any emergent-spacetime theory. Within Branch~4 (v4.2.0-B4) of the \emph{Unified Phase Dynamics of Feynman Path Contours} (UPD, Concept DOI~\href{https://doi.org/10.5281/zenodo.24226129}{10.5281/zenodo.24226129}), this paper establishes both the microscopic cosmological origin of the cold phase-wave component ($\Omega_{\mathrm{wave}}/\Omega_b = \pElevenMisRatioOm$) and the full relativistic perturbation spectrum of \textbf{Single-Metric Covariant Model~F} coupled to the \textbf{Two-Mode Causal Phase Medium} ($\Omega_\Lambda^{\mathrm{bare}} \equiv 0$, $w_2(0) = \pElevenWTwoZero$).
+Maintaining linear-order consistency with the Cosmic Microwave Background (CMB) acoustic peak hierarchy ($\ell_1$ through $\ell_6$) and the COBE/FIRAS blackbody monopole without elementary WIMP particles is an essential relativistic viability test for any emergent-spacetime theory. Within Branch~4 (v4.4.0-B4) of the \emph{Unified Phase Dynamics of Feynman Path Contours} (UPD, Concept DOI~\href{https://doi.org/10.5281/zenodo.24226129}{10.5281/zenodo.24226129}), this paper establishes the causal early-universe cold limit, first-principles COBE/FIRAS spectral-distortion upper bounds, and linear cosmological perturbation consistency of \textbf{Single-Metric Covariant Model~F} coupled to the \textbf{Collisionless Causally Relaxing Two-Mode Vlasov--Fokker--Planck (VFP) Phase Medium} ($\Omega_\Lambda^{\mathrm{bare}} \equiv 0$, $w_2(0) = \pElevenWTwoZero$).
 
-New to v4.2.0-B4, we solve the radiation-era Klein--Gordon misalignment ODE (\texttt{DOP853}) for the 3D superfluid continuum mode ($m_{\mathrm{mode}} = \pElevenMisMassEv\,\mathrm{eV}$, Paper~P08) against the exact analytical Bessel solution $\Gamma(5/4)(2/x)^{1/4}J_{1/4}(x)$ (maximum residual $\pElevenMisBesselErr$, comoving invariant $\kappa_{\mathrm{rad}} = \pElevenMisKappaRad$) \tagDerived/\tagModel. Coherent oscillations begin at $T_{\mathrm{osc}} = \pElevenMisToscTev\,\mathrm{TeV}$, driving the cycle-averaged equation of state to pressureless dust ($\langle w\rangle = \pElevenMisLateW \to 0$) with quantum-pressure sound speed $c_s^2(\mathrm{CMB}) = \pElevenMisCsSqCmb$ ($c_s^2(\mathrm{Ly}\alpha) = \pElevenMisCsSqLya$)---100\% cold at recombination! The exact Planck ratio $\Omega_{\mathrm{wave}}/\Omega_b = \pElevenMisRatioOm$ emerges at initial amplitude $\phi_i = \pElevenMisPhiIGev\,\mathrm{GeV}$ ($10^{\pElevenMisLogPhiI}\,\mathrm{GeV}$), converging cleanly onto the unified $10^{10}\text{--}10^{11.5}\,\mathrm{GeV}$ intermediate phase-boundary window shared by the Core Monograph (Ch.~5) Higgs metastability ($\mu_{\mathrm{inst}}$), Nelson--Barr CP ($M_{\mathrm{NB}}$), and seesaw leptogenesis ($M_1 = 2.50\times 10^{11}\,\mathrm{GeV}$) boundaries.
+Replacing heuristic thermal 3D BEC misalignment models, we integrate the exact causal Israel--Stewart dispersion relaxation ODE (\texttt{DOP853}) from deep radiation domination ($z_{\mathrm{init}} = 10^6$) to $z = 0$ under the canonical asymptotic ceiling $c_{s0} = \pElevenCsZeroPost\,\mathrm{km\,s}^{-1}$, expansion-rate threshold $\alpha_\theta = \pElevenAlphaTheta$, and relaxation time $\tau_{\mathrm{rel}} = \pElevenTauRelGyr\,\mathrm{Gyr}$ \tagPostulate, verifying agreement with the exact analytical integrating-factor quadrature to relative error $\pElevenVfpOdeErr$ \tagDerived. At recombination ($z_* = 1089.9$), Hubble friction locks the Mode-1 phase medium into an ultra-cold pressureless dust state with dimensionless sound speed $c_{s,\mathrm{bg}}^2(z_*)/c^2 = \pElevenVfpCsSqCmb$---a safety margin of $\pElevenVfpGdmMargin\times$ below the Thomas et al.\ Planck Generalized Dark Matter (GDM) 99.7\% CL upper bound ($3.21\times 10^{-6}$), and $c_{s,\mathrm{bg}}^2(z=3)/c^2 = \pElevenVfpCsSqLya$ in the Lyman-$\alpha$ forest---whereas an unrelaxed constant-$c_{s0}$ warm medium yields $(c_{s0}/c)^2 = \pElevenUnrelCsSq$ and erases galaxy/LSS scales above $k_{J,0}^{\mathrm{unrel}} = \pElevenUnrelKJZero\,h\,\mathrm{Mpc}^{-1}$ (\tagNoGo). Integrating the same causal VFP relaxation ODE ($z=10^7\to 1090$) with Chluba--Sunyaev visibility Green's functions under the conservative $100\%$ photon-coupling upper bound ($\epsilon_\gamma = 1$) yields $\mu_{\mathrm{VFP}}^{\max} = \pElevenFirasMuVfpMax$ and $y_{\mathrm{VFP}}^{\max} = \pElevenFirasYVfpMax$ (vastly below standard Silk damping $\mu_{\mathrm{Silk}} = \pElevenFirasMuSilk$), passing all 43 raw NASA LAMBDA COBE/FIRAS channels at $\chi^2 = \pElevenFirasChiSq/43$ (raw 95\% CL bounds $|\mu| < \pElevenFirasMuBound$, $|y| < \pElevenFirasYBound$; consistency/upper-bound check, non-discriminating vs.\ $\Lambda$CDM). The background cosmic density ratio $\Omega_1/\Omega_b = \pElevenRatioOmInput$ ($\Omega_1 = \pElevenOmegaOne$, $\Omega_b = \pElevenOmegaB$; Planck reference $\omega_c/\omega_b = \pElevenPlanckRatioOm$) enters explicitly as a cosmological \tagInput, with its ab initio derivation from $\mathbf{\Psi}[\Sigma]$ recorded as \tagOpen.
 
-Independently of CAMB, a self-contained coupled 5-ODE relativistic Einstein--Boltzmann solver with spherical-Bessel line-of-sight projection at $z_* = 1090$ reproduces all 6 Planck~2018 acoustic peaks ($\ell_1$ through $\ell_6 = \pElevenFiveOdeEllSix$) within $\pElevenFiveOdeMinErrPct\%$--$\pElevenFiveOdeMaxErrPct\%$ and yields $H_3/H_2 = \pElevenFiveOdeHThreeTwo$ versus Planck $\pElevenFiveOdePlanckHThreeTwo$ and catastrophic pure-baryon failure $\pElevenFiveOdeBarHThreeTwo$ (\tagNoGo). Complementarily, on the 1PN curve ($c_{14}=10^{-7}$), Model~F gives $c_T^2 \equiv 1$, $c_S^2 \equiv 1$, $\alpha_1 = \pElevenAlphaOne$, $|\alpha_2| < 10^{-22}$, $\Delta G_{\mathrm{BBN}}/G = \pElevenDeltaGBBN$, exact $4\times 4$ FLRW determinant $\det\mathbf{A} = k^4(k^2+m_\chi^2)^2$ (err $\pElevenDetErr$), and recombination Debye--Jeans screening ($\tau_{\mathrm{rel}} = \pElevenTauRelGyr\,\mathrm{Gyr}$, $c_{s,\mathrm{bg}} = \pElevenCSCMB\,\mathrm{km\,s}^{-1}$, $w_1 = \pElevenWOneCMB$, $k_J = \pElevenKJCMB\,h\,\mathrm{Mpc}^{-1}$, $\psi/\Phi_N = \pElevenPsiCMB$, $\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$). On the canonical flat background ($H_0 = \pElevenHZero$, $\Omega_m = \pElevenOmegaM$, $\Omega_b = \pElevenOmegaB$, $\Omega_1 = \pElevenOmegaOne$, $\Omega_2 = \pElevenOmegaTwo$), quadrature yields $r_s = \pElevenRsMpc\,\mathrm{Mpc}$, $D_M = \pElevenDMMpc\,\mathrm{Mpc}$, $100\theta_* = \pElevenThetaStar$ (Planck: $\pElevenPlanckTheta$), and $\ell_A = \pElevenEllA$ (Planck: $\pElevenPlanckEllA$); full lensed CAMB spectra give $\ell_1 = \pElevenEllOne$, $\ell_2 = \pElevenEllTwo$, $\ell_3 = \pElevenEllThree$, $A_1/A_2 = \pElevenRatioOneTwo$, $A_1/A_3 = \pElevenRatioOneThree$ (Planck $\pElevenPlanckOneThree$, pure baryons $\pElevenBaryonOneThree$), $TT$ RMS $\pElevenRMSTTPct\%$, and linear growth $f_0 = \pElevenFZeroMF$ vs.\ GR $\pElevenFZeroGR$.
+Because the cold-limit \tagPostulate\ ($c_{s,\mathrm{bg}}^2(z_*)/c^2 = \pElevenVfpCsSqCmb$) and 30-order Debye--Jeans screening ($\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$ at $z=1100$) reduce Model~F identically to cold pressureless matter / $\Lambda$CDM at linear order once $\Omega_1/\Omega_b$ is supplied as \tagInput, the resulting CMB spectra constitute a \textbf{linear-order consistency verification by reduction to $\Lambda$CDM} rather than an independent parameter-free peak prediction. Specifically, an autonomous coupled 5-ODE relativistic Einstein--Boltzmann solver fed Planck's $\omega_1 = 0.1200$, $\omega_b = 0.02237$ \tagInput\ verifies all 6 Planck~2018 acoustic peaks ($\ell_1$ through $\ell_6 = \pElevenFiveOdeEllSix$) within $\pElevenFiveOdeMinErrPct\%$--$\pElevenFiveOdeMaxErrPct\%$ ($H_3/H_2 = \pElevenFiveOdeHThreeTwo$ vs.\ Planck $\pElevenFiveOdePlanckHThreeTwo$ and pure-baryon \tagNoGo\ $\pElevenFiveOdeBarHThreeTwo$). On the luminal spin-0 1PN curve ($c_{14}=10^{-7}$, $c_2 = c_{14}/(1 - 2c_{14})$), Model~F gives $c_T^2 \equiv 1$, $c_S^2 \equiv 1$, $\alpha_1 = \pElevenAlphaOne$, $|\alpha_2| < 10^{-22}$, $\Delta G_{\mathrm{BBN}}/G = \pElevenDeltaGBBN$, exact $4\times 4$ FLRW determinant $\det\mathbf{A} = k^4(k^2+m_\chi^2)^2$ (err $\pElevenDetErr$), and recombination screening ($c_{s,\mathrm{bg}} = \pElevenCSCMB\,\mathrm{km\,s}^{-1}$, $w_1 = \pElevenWOneCMB$, $k_J = \pElevenKJCMB\,h\,\mathrm{Mpc}^{-1}$, $\psi/\Phi_N = \pElevenPsiCMB$). On the canonical flat background ($H_0 = \pElevenHZero$, $\Omega_m = \pElevenOmegaM$, $\Omega_2 = \pElevenOmegaTwo$), quadrature yields $r_s = \pElevenRsMpc\,\mathrm{Mpc}$, $D_M = \pElevenDMMpc\,\mathrm{Mpc}$, $100\theta_* = \pElevenThetaStar$ (Planck: $\pElevenPlanckTheta$), and $\ell_A = \pElevenEllA$ (Planck: $\pElevenPlanckEllA$); full lensed CAMB spectra confirm linear-order consistency ($\ell_1 = \pElevenEllOne$, $\ell_2 = \pElevenEllTwo$, $\ell_3 = \pElevenEllThree$, $A_1/A_2 = \pElevenRatioOneTwo$, $A_1/A_3 = \pElevenRatioOneThree$ vs.\ Planck $\pElevenPlanckOneThree$ and pure baryons $\pElevenBaryonOneThree$; RMS $TT = \pElevenRMSTTPct\%$, $EE = \pElevenRMSEEPct\%$, linear growth $f_0 = \pElevenFZeroMF$ vs.\ GR $\pElevenFZeroGR$).
 \end{abstract}
 
 \clearpage
@@ -91,15 +91,16 @@ Independently of CAMB, a self-contained coupled 5-ODE relativistic Einstein--Bol
 
 Any relativistic theory that accounts for galactic rotation curves and the Radial Acceleration Relation (RAR) without elementary particle WIMP Dark Matter must confront the Cosmic Microwave Background (CMB) acoustic power spectrum measured by Planck~\cite{Planck2018VI}. Purely baryonic universes ($\Omega_c = 0$) fail this test decisively: because photons and baryons remain tightly coupled until recombination ($z_* \approx 1090$), baryon density perturbations experience Silk damping and oscillate without deep static gravitational potential wells, collapsing the third acoustic peak relative to the first ($A_1/A_3 = \pElevenBaryonOneThree$ vs.\ Planck $\pElevenPlanckOneThree$, $H_3/H_2 = \pElevenFiveOdeBarHThreeTwo$ vs.\ Planck $\pElevenFiveOdePlanckHThreeTwo$) and shifting $\ell_A$ by more than $40\%$~\cite{HuSugiyama1995,Dodelson2020} (\tagNoGo).
 
-In the autonomous deductive framework of the \emph{Unified Phase Dynamics of Feynman Path Contours} (UPD)~\cite{PavliukMonograph}, macroscopic gravitation emerges from the path-contour master functional $\mathbf{\Psi}[\Sigma] = \exp(\chi + i\Theta)$ over $\mathcal{G} = U(1)_Y \times SU(2)_L \times SU(3)_c \times \mathrm{Spin}(3,1)$. The Branch~4 v4.2.0-B4 consolidation resolves the relativistic cosmological perturbation problem through four interconnected results~\cite{PavliukPaper3,PavliukPaper08,PavliukPaper15}:
+In the autonomous deductive framework of the \emph{Unified Phase Dynamics of Feynman Path Contours} (UPD)~\cite{PavliukMonograph}, macroscopic gravitation emerges from the path-contour master functional $\mathbf{\Psi}[\Sigma] = \exp(\chi + i\Theta)$ over $\mathcal{G} = U(1)_Y \times SU(2)_L \times SU(3)_c \times \mathrm{Spin}(3,1)$. Synchronized with companion Papers~P08 and~P10~\cite{PavliukPaper3,PavliukPaper08,PavliukPaper15}, this v4.4.0-B4 edition establishes \textbf{linear-order CMB and spectral-distortion consistency} of Covariant Model~F (explicitly demonstrating that its galactic/cluster fields reduce to cold pressureless matter / $\Lambda$CDM at recombination once $\Omega_1/\Omega_b$ is supplied as \tagInput) through five interconnected results:
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item \textbf{Non-Thermal Coherent Misalignment Origin of $\Omega_{\mathrm{wave}}/\Omega_b = \pElevenMisRatioOm$:} Building on the microscopic 3D BEC mode mass $m_{\mathrm{mode}} = \pElevenMisMassEv\,\mathrm{eV}$ derived in Paper~P08~\cite{PavliukPaper08} (where thermal relics are ruled out by Lyman-$\alpha$ free-streaming by $447\times$), exact integration of the radiation-era Klein--Gordon misalignment ODE demonstrates that coherent oscillations starting at $T_{\mathrm{osc}} = \pElevenMisToscTev\,\mathrm{TeV}$ yield exact pressureless cold dust ($c_s^2(\mathrm{CMB}) = \pElevenMisCsSqCmb$) and $\Omega_{\mathrm{wave}}/\Omega_b = \pElevenMisRatioOm$ at $\phi_i = \pElevenMisPhiIGev\,\mathrm{GeV}$ ($10^{\pElevenMisLogPhiI}\,\mathrm{GeV}$), unifying directly with the $10^{10}\text{--}10^{11.5}\,\mathrm{GeV}$ intermediate boundary of the Core Monograph (Ch.~5) electroweak, Strong~CP, and leptogenesis sectors~\cite{PavliukMonograph}.
-  \item \textbf{First-Principles Coupled 5-ODE 6-Peak Boltzmann Verification:} Independently of CAMB, a transparent self-contained 5-ODE Einstein--Boltzmann integration with spherical-Bessel line-of-sight projection reproduces all 6 Planck~2018 acoustic peaks ($\ell_1$--$\ell_6$) within $\pElevenFiveOdeMinErrPct\%$--$\pElevenFiveOdeMaxErrPct\%$ ($H_3/H_2 = \pElevenFiveOdeHThreeTwo$ vs.\ pure-baryon \tagNoGo\ $\pElevenFiveOdeBarHThreeTwo$).
-  \item \textbf{Causal Debye--Jeans Screening of Covariant Model~F:} Along the expanding early-universe background ($\tau_{\mathrm{rel}} = \pElevenTauRelGyr\,\mathrm{Gyr}$), the transverse QUMOND scalar $\chi$ acquires mass $m_\chi^2 = 8\pi G \rho_1 / c_{s1}^2$, extinguishing non-Newtonian linear metric modifications by thirty orders of magnitude at $z=1100$ ($\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$).
-  \item \textbf{Precision CAMB $TT/EE$ Concordance and Unimodular Mode-2 Background:} Full lensed CAMB spectra match Planck~2018 to $\pElevenRMSTTPct\%$ RMS across $\ell \in [30, 2000]$ under $\Omega_\Lambda^{\mathrm{bare}} \equiv 0$ and NEC-positive relaxation ($w_2(0) = \pElevenWTwoZero$)~\cite{PavliukPaper15}.
+  \item \textbf{Causal Two-Mode VFP Cold Recombination Limit:} Without invoking thermal 3D BEC particles or ad hoc scalar misalignment potentials, exact integration of the causal Israel--Stewart dispersion relaxation ODE ($c_{s0} = \pElevenCsZeroPost\,\mathrm{km\,s}^{-1}$, $\alpha_\theta = \pElevenAlphaTheta$, $\tau_{\mathrm{rel}} = \pElevenTauRelGyr\,\mathrm{Gyr}$ \tagPostulate) proves that rapid early-universe expansion locks Mode~1 into pressureless dust at recombination ($c_{s,\mathrm{bg}}^2(z_*)/c^2 = \pElevenVfpCsSqCmb$, $\pElevenVfpGdmMargin\times$ below the Planck GDM bound~\cite{Thomas2016}), whereas an unrelaxed $c_{s0} = \pElevenCsZeroPost\,\mathrm{km\,s}^{-1}$ warm medium is ruled out (\tagNoGo). The density ratio $\Omega_1/\Omega_b = \pElevenRatioOmInput$ (Planck $\pElevenPlanckRatioOm$) enters transparently as a cosmological \tagInput.
+  \item \textbf{First-Principles COBE/FIRAS 43-Channel Upper-Bound Check (New in v4.4.0-B4):} Integrating the causal VFP ODE ($z = 10^7 \to 1090$) with Chluba--Sunyaev visibility kernels~\cite{Chluba2012} at $\epsilon_\gamma = 1$ bounds primordial VFP distortions at $\mu_{\mathrm{VFP}}^{\max} = \pElevenFirasMuVfpMax$ and $y_{\mathrm{VFP}}^{\max} = \pElevenFirasYVfpMax$ ($\chi^2 = \pElevenFirasChiSq/43$ on all 43 raw Fixsen et al.~1996 channels~\cite{Fixsen1996}; consistency check, non-discriminating vs.\ $\Lambda$CDM).
+  \item \textbf{Causal Debye--Jeans Screening of Covariant Model~F:} Along the expanding early-universe background, the QUMOND--Yukawa scalar $\chi$ acquires screening mass $m_\chi^2 = 8\pi G \rho_1 / c_{s,\mathrm{bg}}^2$, extinguishing non-Newtonian linear metric modifications at $z=1100$ ($\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$).
+  \item \textbf{5-ODE 6-Peak Linear Consistency Verification:} An autonomous 5-ODE Einstein--Boltzmann solver supplied with Planck's $\omega_1 = 0.1200$, $\omega_b = 0.02237$ \tagInput\ confirms that cold Mode-1 VFP recovers all 6 acoustic peaks ($\ell_1$--$\ell_6$) within $\pElevenFiveOdeMinErrPct\%$--$\pElevenFiveOdeMaxErrPct\%$ ($H_3/H_2 = \pElevenFiveOdeHThreeTwo$ vs.\ pure-baryon \tagNoGo\ $\pElevenFiveOdeBarHThreeTwo$).
+  \item \textbf{CAMB $TT/EE$ Linear Reduction Consistency:} Because $c_{s,\mathrm{bg}}^2(z_*)/c^2 = \pElevenVfpCsSqCmb$ and $\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$ reduce Model~F to $\Lambda$CDM at linear order given \tagInput\ $\Omega_1/\Omega_b$, full lensed CAMB spectra exhibit linear-order consistency to $TT = \pElevenRMSTTPct\%$ and $EE = \pElevenRMSEEPct\%$ RMS across $\ell \in [30, 2000]$ (reflecting the small canonical background shift $\Omega_m = 0.310, H_0 = 67.627$ vs.\ Planck $0.315, 67.36$; see Paper~P15~\cite{PavliukPaper15} for late-time Mode-2 $\theta_*$ tension).
 \end{enumerate}
 
-Every quantitative statement carries an explicit epistemic tag: \tagAxiom, \tagDerived, \tagInput, \tagModel, \tagPostulate, \tagNoGo, or \tagOpen. All 51 numerical values are injected automatically from \path{numbers_p11_cmb_perturbations.tex} generated by \texttt{python -I}~\path{code/verify_p11_cmb_perturbations.py}.
+Every quantitative statement carries an explicit epistemic tag: \tagAxiom, \tagDerived, \tagInput, \tagModel, \tagPostulate, \tagNoGo, or \tagOpen. All 58 numerical values are injected automatically from \path{numbers_p11_cmb_perturbations.tex} generated by \texttt{python -I}~\path{code/verify_p11_cmb_perturbations.py}.
 
 % ==============================================================================
 \section{Covariant Model~F Action and 1PN/GW170817 Stability}
@@ -110,14 +111,18 @@ To guarantee exact universality of free fall (WEP/SEP) and exact equality of gra
   S_{\mathrm{Model\,F}} = \frac{c^3}{16\pi G}\int d^4x\,\sqrt{-g}\Bigl[
     R - K^{\alpha\beta}{}_{\mu\nu}\nabla_\alpha u^\mu \nabla_\beta u^\nu
     + \lambda(u_\mu u^\mu + 1) \\
-    - 2\mathcal{F}(Q_\perp)
-    - \mathcal{L}_{\psi\chi}(\psi,\chi,\nabla\psi,\nabla\chi; u, \rho_1, c_{s1})
+    - \mathcal{L}_{\psi\chi}(\psi,\chi,\nabla\psi,\nabla\chi; u, \rho_1, c_{s,1})
   \Bigr] + S_{\mathrm{matter}}[g_{\mu\nu},\Psi_{\mathrm{SM}}] + S_{\mathrm{phase}}[g_{\mu\nu}, u^\mu],
   \label{eq:action}
 \end{multline}
-where $K^{\alpha\beta}{}_{\mu\nu} = c_1 g^{\alpha\beta}g_{\mu\nu} + c_2 \delta^\alpha_\mu \delta^\beta_\nu + c_3 \delta^\alpha_\nu \delta^\beta_\mu - c_4 u^\alpha u^\beta g_{\mu\nu}$ is the first-order Einstein--Aether kinetic tensor~\cite{FosterJacobson2006,Jacobson2008}, and $Q_\perp = h^{\mu\nu}a_\mu a_\nu / a_0^2$ is the transverse invariant of $a^\mu = u^\nu\nabla_\nu u^\mu$ normalized to $a_0 = c H_0 / (2\pi)$.
+where $K^{\alpha\beta}{}_{\mu\nu} = c_1 g^{\alpha\beta}g_{\mu\nu} + c_2 \delta^\alpha_\mu \delta^\beta_\nu + c_3 \delta^\alpha_\nu \delta^\beta_\mu - c_4 u^\alpha u^\beta g_{\mu\nu}$ is the first-order Einstein--Aether kinetic tensor~\cite{FosterJacobson2006,Jacobson2008}, and $\mathcal{L}_{\psi\chi}$ generates the spatially projected QUMOND--Yukawa equations normalized to $a_0 = c H_0 / (2\pi)$.
 
-Setting $c_{13} \equiv c_1 + c_3 = 0$ enforces $c_T^2 = (1 - c_{13})^{-1} \equiv 1$ identically across all frequencies \tagDerived. Choosing $c_2 = c_{14}/(1 - 2c_{14})$ with $c_1 = 2c_{14}$ at the canonical Branch~4 benchmark $c_{14} = 10^{-7}$ simultaneously locks the spin-0 wave speed to unity, eliminates $\alpha_2$, avoids gravitational Cherenkov radiation ($c_V^2 = 2.0 \ge 1$), and satisfies BBN expansion bounds \tagDerived:
+Setting $c_{13} \equiv c_1 + c_3 = 0$ enforces $c_T^2 = (1 - c_{13})^{-1} \equiv 1$ identically across all frequencies \tagDerived. Rather than tuning $(c_1, c_2, c_3, c_4)$ to an isolated point, Covariant Model~F admits a broad \textbf{viable Einstein--Aether parameter window} \tagPostulate\tagDerived:
+\begin{equation}
+  c_{13} \;=\; 0, \qquad 0 < c_{14} \equiv c_1 + c_4 \lesssim 3\times 10^{-9}, \qquad 1.6\times 10^{-4} \lesssim c_2 \lesssim 0.08,
+  \label{eq:ae_window}
+\end{equation}
+across which binary-pulsar bounds ($|\alpha_1| = 4c_{14} < 4\times 10^{-5}$, $|\alpha_2| \simeq c_{14}/2 < 1.6\times 10^{-9}$ for $c_2 \gg c_{14}$), moving-galaxy aether backreaction ($\bar{\eta}_{\mathrm{ae}} = 2\beta^2/(3c_2) < 5\%$ and peak $\eta_{\max} < 5\%$ at $v_{\mathrm{pec}} = 600\,\mathrm{km\,s}^{-1}$), and BBN expansion ($|\Delta G_{\mathrm{BBN}}/G| \simeq \frac{3}{2}c_2 < 0.12$) are simultaneously satisfied---for example at $(c_1, c_2, c_3, c_4) = (10^{-3}, 10^{-3}, -10^{-3}, -10^{-3}+10^{-10})$---with superluminal spin-1 and spin-0 aether speeds $c_V, c_S \sim 10^2\text{--}3\times 10^3\,c$ (ghost-free and causal along the cosmological aether frame in Einstein--Aether theory~\cite{FosterJacobson2006,Jacobson2008}) and QUMOND--Yukawa observables completely independent of $c_i$ inside the window. Complementarily, on the luminal spin-0 reference curve $c_2 = c_{14}/(1 - 2c_{14})$ ($c_{14} = 10^{-7}$, $c_1 = -c_3 = 2c_{14}$), $\alpha_2$ vanishes identically:
 \begin{align}
   c_T^2 &\equiv 1, \qquad c_S^2 \equiv 1, \qquad c_V^2 = 2.0, \qquad \gamma = \beta \equiv 1, \label{eq:speeds}\\
   \alpha_1 &= -4 c_{14} = \pElevenAlphaOne, \qquad |\alpha_2| < 10^{-22}, \qquad
@@ -125,50 +130,55 @@ Setting $c_{13} \equiv c_1 + c_3 = 0$ enforces $c_T^2 = (1 - c_{13})^{-1} \equiv
 \end{align}
 
 % ==============================================================================
-\section{Non-Thermal Coherent Misalignment Origin of $\Omega_{\mathrm{wave}}/\Omega_b = \pElevenMisRatioOm$}
-\label{sec:misalignment}
+\section{Causal Two-Mode VFP Cold Recombination Limit and Warm-Medium No-Go}
+\label{sec:vfp_cold}
 
-In Paper~P08~\cite{PavliukPaper08}, setting the 3D Bose--Einstein condensation threshold $T = T_c$ at $v_{\mathrm{crit}} = 500\,\mathrm{km\,s}^{-1}$ and $\rho_{\mathrm{gal}} = 0.01\,M_\odot\,\mathrm{pc}^{-3}$ uniquely derives the neutral continuum mode mass $m_{\mathrm{mode}} = \pElevenMisMassEv\,\mathrm{eV}$ while proving that any thermal relic at this mass violates Lyman-$\alpha$ free-streaming bounds by $447\times$ (\tagNoGo). Consequently, the cosmological Mode-1 wave-inertia medium must originate \emph{non-thermally} as a homogeneous zero-momentum coherent condensate displaced by an initial amplitude $\phi_i$ prior to radiation-era horizon entry \tagDerived\tagModel.
+In companion Papers~P08 and~P10~\cite{PavliukPaper08}, the Mode-1 continuum phase medium is modeled as a collisionless ($\sigma/m \equiv 0$) Vlasov--Fokker--Planck (VFP) fluid whose effective velocity dispersion $c_{s,1}^2$ relaxes causally toward an expansion-gated equilibrium ceiling governed by $c_{s0} = \pElevenCsZeroPost\,\mathrm{km\,s}^{-1}$, $\alpha_\theta = \pElevenAlphaTheta$, and $\tau_{\mathrm{rel}} = 1/(r_a H_0) = \pElevenTauRelGyr\,\mathrm{Gyr}$ ($r_a = 1.96$) \tagPostulate. Crucially, unlike a constant-dispersion warm fluid, the causal VFP closure renders Mode~1 dynamically ultra-cold throughout the early universe while activating Yukawa cluster screening at late times.
 
-\subsection{Exact Radiation-Era Klein--Gordon ODE vs.\ Analytical Bessel Solution}
-During radiation domination ($a(t) \propto t^{1/2}$, $H(t) = 1/(2t)$), the homogeneous phase-modulus amplitude $\phi(t)$ obeys $\ddot{\phi} + 3H\dot{\phi} + m_{\mathrm{mode}}^2\phi = 0$. In dimensionless variables $x \equiv m_{\mathrm{mode}} t$ and $y(x) \equiv \phi(t)/\phi_i$, this becomes
+\subsection{Exact Israel--Stewart ODE vs.\ Analytical Integrating-Factor Quadrature}
+Along the spatially flat FLRW background ($\theta_{\mathrm{exp}} = 3H(z) = 3 H_0 E(z)$ with $E(z) = [\Omega_r(1+z)^4 + \Omega_m(1+z)^3 + \Omega_2]^{1/2}$), the homogeneous Mode-1 dispersion $c_{s,\mathrm{bg}}^2(a)$ obeys the linear first-order causal relaxation equation \tagPostulate\tagModel:
 \begin{equation}
-  \frac{d^2 y}{dx^2} + \frac{3}{2x}\frac{dy}{dx} + y = 0,
-  \qquad y(x_0) = 1,\;\; y'(x_0) = 0 \;\;(x_0 = 10^{-3}),
-  \label{eq:kg_misalignment}
+  \frac{d(c_{s,\mathrm{bg}}^2)}{d\ln a} + \frac{r_a}{E(a)}\,c_{s,\mathrm{bg}}^2
+  = \frac{r_a\,c_{s0}^2}{E(a)\bigl[1 + \bigl(E(a)/\alpha_\theta\bigr)^2\bigr]}.
+  \label{eq:vfp_ode}
 \end{equation}
-which admits the exact analytical Bessel solution \tagDerived:
+Equation~\eqref{eq:vfp_ode} admits the exact analytical integrating-factor representation from $a_{\mathrm{init}} = (1 + z_{\mathrm{init}})^{-1}$ ($z_{\mathrm{init}} = 10^6$, deep radiation domination where $c_{s,\mathrm{bg}}^2 \simeq r_a c_{s0}^2 \alpha_\theta^2 / [6 E^3]$) \tagDerived:
 \begin{equation}
-  y_{\mathrm{exact}}(x) = \Gamma\!\left(\tfrac{5}{4}\right)\left(\frac{2}{x}\right)^{1/4} J_{1/4}(x).
-  \label{eq:bessel_exact}
+  c_{s,\mathrm{bg}}^2(a) = c_{s,\mathrm{bg}}^2(a_{\mathrm{init}})\,e^{-\mathcal{I}(a_{\mathrm{init}}, a)}
+  + \int_{\ln a_{\mathrm{init}}}^{\ln a} \frac{r_a\,c_{s0}^2\,e^{-\mathcal{I}(e^u, a)}}{E(e^u)\bigl[1 + (E(e^u)/\alpha_\theta)^2\bigr]}\,du,
+  \qquad \mathcal{I}(a_1, a_2) \equiv \int_{\ln a_1}^{\ln a_2}\frac{r_a\,d\tilde{u}}{E(e^{\tilde{u}})}.
+  \label{eq:vfp_exact_quad}
 \end{equation}
-Direct numerical integration of Eq.~\eqref{eq:kg_misalignment} in \path{code/verify_p11_cmb_perturbations.py} via 8th-order Runge--Kutta (\texttt{DOP853}, $\mathrm{rtol}=10^{-11}$, $\mathrm{atol}=10^{-13}$) over $x \in [10^{-3}, 45]$ matches Eq.~\eqref{eq:bessel_exact} to a maximum absolute error of $\pElevenMisBesselErr$ (Fig.~\ref{fig:p11}(b)). For $x \ll 1$ the field is Hubble-frozen ($w = -1$); once $3H(T_{\mathrm{osc}}) = m_{\mathrm{mode}}$ ($x_{\mathrm{osc}} = 3/2$), coherent oscillations commence at plasma temperature ($g_* = 106.75$)
-\begin{equation}
-  T_{\mathrm{osc}} = \sqrt{\frac{m_{\mathrm{mode}} M_{\mathrm{Pl,red}}}{3\sqrt{\pi^2 g_*/90}}} = \pElevenMisToscTev\,\mathrm{TeV}.
-  \label{eq:t_osc}
-\end{equation}
-In the oscillatory regime ($x \ge 20$), the cycle-averaged equation of state relaxes to pressureless cold dust $\langle w \rangle = \pElevenMisLateW \to 0$, and the comoving energy density $\rho_{\mathrm{wave}} a^3$ approaches a constant fixed by the exact Bessel asymptotic invariant $\kappa_{\mathrm{rad}} = \Gamma(5/4)^2 \pi^{-1} (2/x_{\mathrm{osc}})^{3/2} = \pElevenMisKappaRad$ (numerical average $0.4031$).
+Direct numerical integration of Eq.~\eqref{eq:vfp_ode} in \path{code/verify_p11_cmb_perturbations.py} via 8th-order Runge--Kutta (\texttt{DOP853}, $\mathrm{rtol}=10^{-12}$, $\mathrm{atol}=10^{-26}$) agrees with exact quadrature~\eqref{eq:vfp_exact_quad} across twelve benchmark redshifts $z \in [0, 10^4]$ to a maximum relative error of $\pElevenVfpOdeErr$ (Fig.~\ref{fig:p11}(b)).
 
-\subsection{Ultra-Cold Quantum Pressure and Unified $10^{10}\text{--}10^{11.5}\,\mathrm{GeV}$ Boundary Scale}
-Because the condensate occupies the $k = 0$ zero-momentum mode rather than a thermal distribution, its perturbation sound speed is governed purely by non-relativistic wave quantum pressure \tagDerived:
+\subsection{Planck GDM Safety Margin, Unrelaxed Warm \tagNoGo, and $\Omega_1/\Omega_b$ Provenance}
+Evaluating the verified trajectory at recombination ($z_* = 1089.9$) and at the Lyman-$\alpha$ forest epoch ($z = 3.0$) establishes exact cold-dust behavior \tagDerived:
 \begin{equation}
-  c_s^2(k, z) = \frac{\bigl[k_{\mathrm{phys}}/(2 m_{\mathrm{mode}})\bigr]^2}{1 + \bigl[k_{\mathrm{phys}}/(2 m_{\mathrm{mode}})\bigr]^2}
-  \;\Longrightarrow\;
-  \begin{cases}
-    c_s^2(\mathrm{CMB},\; k = 0.1\,\mathrm{Mpc}^{-1},\; z_* = 1090) = \pElevenMisCsSqCmb, \\
-    c_s^2(\mathrm{Ly}\alpha,\; k = 10\,\mathrm{Mpc}^{-1},\; z = 3) = \pElevenMisCsSqLya,
-  \end{cases}
-  \label{eq:cs2_wave}
+  \frac{c_{s,\mathrm{bg}}^2(z_* = 1089.9)}{c^2} = \pElevenVfpCsSqCmb,
+  \qquad
+  \frac{c_{s,\mathrm{bg}}^2(z = 3.0)}{c^2} = \pElevenVfpCsSqLya.
+  \label{eq:cs2_vfp}
 \end{equation}
-confirming that the $\pElevenMisMassEv\,\mathrm{eV}$ condensate is \textbf{100\% cold dust} at both CMB recombination and Lyman-$\alpha$ structure formation---fifty-two orders of magnitude below the Thomas et al.~\cite{Thomas2016} GDM limit $c_s^2 < 3.21\times 10^{-6}$!
+Comparing Eq.~\eqref{eq:cs2_vfp} against the Planck Generalized Dark Matter (GDM) 99.7\% CL upper bound $c_{s,\mathrm{GDM}}^2 < 3.21\times 10^{-6}$ established by Thomas et al.~\cite{Thomas2016} yields a recombination safety margin of $\mathbf{\pElevenVfpGdmMargin\times}$! Conversely, removing the causal expansion gate ($\alpha_\theta \to \infty$, leaving an unrelaxed constant dispersion $c_{s,1} \equiv c_{s0} = \pElevenCsZeroPost\,\mathrm{km\,s}^{-1}$) produces $(c_{s0}/c)^2 = \pElevenUnrelCsSq$ right against the GDM acoustic-damping ceiling and sets a present-day Jeans wavenumber $k_{J,0}^{\mathrm{unrel}} = \pElevenUnrelKJZero\,h\,\mathrm{Mpc}^{-1}$, erasing all galactic and nonlinear large-scale structure above $k > \pElevenUnrelKJZero\,h\,\mathrm{Mpc}^{-1}$ (\tagNoGo, Fig.~\ref{fig:p11}(b)).
 
-Conserving entropy $s(T) \propto g_{*S} T^3$ from $T_{\mathrm{osc}} = \pElevenMisToscTev\,\mathrm{TeV}$ to today ($T_0 = 2.7255\,\mathrm{K}$, $g_{*S,0} = 3.938$), matching the Planck~2018 cosmic ratio $\Omega_{\mathrm{wave}}/\Omega_b = 0.1200 / 0.02237 = \pElevenMisRatioOm$ uniquely fixes the initial coherent amplitude \tagDerived:
+In contrast to retired scalar-misalignment ans\"atze, the background Mode-1-to-baryon density ratio on our canonical flat cosmology ($\Omega_1 = \pElevenOmegaOne$, $\Omega_b = \pElevenOmegaB$) is stated transparently with strict epistemic discipline:
 \begin{equation}
-  \phi_i = \sqrt{\frac{2\,\rho_{\mathrm{wave},0}\,(s_{\mathrm{osc}}/s_0)}{\kappa_{\mathrm{rad}}\,m_{\mathrm{mode}}^2}} = \pElevenMisPhiIGev\,\mathrm{GeV} = 10^{\pElevenMisLogPhiI}\,\mathrm{GeV}
-  \qquad \left(\frac{\phi_i}{M_{\mathrm{Pl}}} = 2.68\times 10^{-8}\right).
-  \label{eq:phi_i_scale}
+  \frac{\Omega_1}{\Omega_b} = \pElevenRatioOmInput \;\;\tagInput
+  \qquad \left(\text{Planck~2018 reference }\frac{\omega_c}{\omega_b} = \frac{0.1200}{0.02237} = \pElevenPlanckRatioOm\right),
+  \label{eq:omega_ratio_input}
 \end{equation}
-Remarkably, as illustrated in Fig.~\ref{fig:p11}(d), this required amplitude $\phi_i = 10^{\pElevenMisLogPhiI}\,\mathrm{GeV}$ lands directly on the \textbf{unified $10^{10}\text{--}10^{11.5}\,\mathrm{GeV}$ intermediate phase-boundary window} already established independently across three particle-physics sectors of the Core Monograph (Ch.~5)~\cite{PavliukMonograph}: the two-loop Standard Model Higgs metastability / MPP boundary scale $\mu_{\mathrm{inst}} \in [10^{9.61}, 10^{11.29}]\,\mathrm{GeV}$, the $4\times 4$ boundary Nelson--Barr CP-breaking scale $M_{\mathrm{NB}} \sim 10^{10}\text{--}10^{11}\,\mathrm{GeV}$, and the thermal seesaw leptogenesis benchmark $M_1 = 2.50\times 10^{11}\,\mathrm{GeV}$ ($10^{11.40}\,\mathrm{GeV}$). Thus the cosmic abundance ratio $\Omega_{\mathrm{wave}}/\Omega_b = \pElevenMisRatioOm$ requires no separate dark-sector scale beyond the single intermediate Standard Model boundary scale already present in Branch~4.
+while an ab initio derivation of Eq.~\eqref{eq:omega_ratio_input} from the primordial path-contour measure $\mathbf{\Psi}[\Sigma]$ remains explicitly \tagOpen.
+
+\subsection{First-Principles COBE/FIRAS 43-Channel VFP Distortion Consistency Check}
+\label{sec:firas_check}
+To verify directly against raw monopole spectrophotometry that causal VFP relaxation does not overheat the pre-recombination photon bath, \path{code/verify_p11_cmb_perturbations.py} integrates Eq.~\eqref{eq:vfp_ode} from $z = 10^7$ to $z = 1090$ on the Planck~2018 background and applies the Chluba--Sunyaev $\mu$- and $y$-visibility Green's functions ($z_{\mathrm{DC}} = 1.98\times 10^6$, $z_{\mu y} = 5\times 10^4$)~\cite{Chluba2012} under the maximally conservative upper bound of $100\%$ photon coupling ($\epsilon_\gamma = 1$) \tagDerived:
+\begin{equation}
+  \mu_{\mathrm{VFP}}^{\max} = \pElevenFirasMuVfpMax, \qquad
+  y_{\mathrm{VFP}}^{\max} = \pElevenFirasYVfpMax, \qquad
+  \mu_{\mathrm{Silk}} = \pElevenFirasMuSilk.
+  \label{eq:firas_bounds}
+\end{equation}
+Evaluating the Kompaneets spectral template directly against all 43 official NASA LAMBDA COBE/FIRAS monopole channels (Fixsen et al.~1996, Table~4~\cite{Fixsen1996}) gives $\chi^2 = \pElevenFirasChiSq/43$ ($\chi^2/\mathrm{dof} = 1.05$; raw 43-channel GLS 95\% CL bounds $|\mu| < \pElevenFirasMuBound$, $|y| < \pElevenFirasYBound$). \textbf{Epistemic note:} because $\mu_{\mathrm{VFP}}^{\max}$ and $y_{\mathrm{VFP}}^{\max}$ lie more than 16--27 orders of magnitude below FIRAS sensitivity (and 23 orders below standard Silk damping $\mu_{\mathrm{Silk}}$), this test is strictly a \emph{consistency / upper-bound check} confirming non-violation of COBE/FIRAS, not a discriminating test against $\Lambda$CDM.
 
 % ==============================================================================
 \section{Exact $4\times 4$ FLRW Perturbation System and Causal Debye--Jeans Screening}
@@ -209,10 +219,10 @@ Solving the screened Helmholtz--Poisson system $(\nabla^2 - m_\chi^2)\psi = 4\pi
 Cosmic Epoch & Redshift $z$ & $c_{s,\mathrm{bg}}\;[\mathrm{km\,s}^{-1}]$ & $w_1 = \tfrac{1}{2}(c_{s,\mathrm{bg}}/c)^2$ & $k_J\;[h\,\mathrm{Mpc}^{-1}]$ & $\psi/\Phi_N$ & $\Phi_\chi/\Phi_N$ \\
 \midrule
 CMB Recombination & $1100.0$ & $\pElevenCSCMB$ & $\pElevenWOneCMB$ & $\pElevenKJCMB$ & $\pElevenPsiCMB$ & $\pElevenPhiChiCMB$ \\
-JWST Cosmic Dawn & $14.2$ & $0.172$ & $1.65\times 10^{-13}$ & $1418$ & $2.49\times 10^{-9}$ & $\pElevenPhiChiJWST$ \\
-Lyman-$\alpha$ Forest & $3.0$ & $3.32$ & $6.13\times 10^{-11}$ & $37.7$ & $3.52\times 10^{-6}$ & $2.41\times 10^{-8}$ \\
-Intermediate LSS & $1.0$ & $14.2$ & $1.12\times 10^{-9}$ & $6.23$ & $1.29\times 10^{-4}$ & $7.53\times 10^{-6}$ \\
-Present Universe & $0.0$ & $35.6$ & $7.05\times 10^{-9}$ & $\pElevenKJZero$ & $1.62\times 10^{-3}$ & $\pElevenPhiChiZero$ \\
+JWST Cosmic Dawn & $14.2$ & $0.172$ & $1.65\times 10^{-13}$ & $1414$ & $2.50\times 10^{-9}$ & $\pElevenPhiChiJWST$ \\
+Lyman-$\alpha$ Forest & $3.0$ & $3.33$ & $6.17\times 10^{-11}$ & $37.6$ & $3.54\times 10^{-6}$ & $2.43\times 10^{-8}$ \\
+Intermediate LSS & $1.0$ & $13.5$ & $1.02\times 10^{-9}$ & $6.54$ & $1.17\times 10^{-4}$ & $6.51\times 10^{-6}$ \\
+Present Universe & $0.0$ & $35.7$ & $7.07\times 10^{-9}$ & $\pElevenKJZero$ & $1.63\times 10^{-3}$ & $\pElevenPhiChiZero$ \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -225,27 +235,27 @@ Present Universe & $0.0$ & $35.6$ & $7.05\times 10^{-9}$ & $\pElevenKJZero$ & $1
 \label{sec:5ode}
 To verify the CMB acoustic peak structure completely transparently without black-box Boltzmann codes, \path{code/verify_p11_cmb_perturbations.py} integrates the coupled 5-ODE tight-coupling Einstein--Boltzmann system for $(\Theta_0, \theta_r, \delta_w, \theta_w, \Phi)$ with exact Bashinsky--Seljak neutrino anisotropic stress ($\Psi = -\Phi/(1 + 0.4 f_\nu f_r)$) from $\eta_{\min} = 0.03\,\mathrm{Mpc}$ to recombination ($z_* = 1089.92$) and projects the monopole plus dipole plus early-ISW source onto the sky via exact non-aliased spherical-Bessel integration $j_\ell(k D_M(z_*))$ \tagDerived\tagModel.
 
-As shown in Fig.~\ref{fig:p11}(a) and Table~\ref{tab:camb_peaks}, the coherent 3D wave-inertia component ($\omega_{\mathrm{wave}} = 0.1200$, $\omega_b = 0.02237$) reproduces \textbf{all 6 Planck~2018 acoustic peaks} ($\ell_1 = 210.0$, $\ell_2 = 526.0$, $\ell_3 = 790.8$, $\ell_4 = 1101.4$, $\ell_5 = 1392.5$, and $\ell_6 = \pElevenFiveOdeEllSix$ vs.\ Planck $220.0, 537.5, 810.8, 1120.9, 1444.2, 1735.0$) within $\mathbf{\pElevenFiveOdeMinErrPct\%\text{--}\pElevenFiveOdeMaxErrPct\%}$ and sustains the third-to-second peak ratio at $H_3/H_2 = \pElevenFiveOdeHThreeTwo$ (Planck~2018: $\pElevenFiveOdePlanckHThreeTwo$). By contrast, removing the wave-inertia component (Pure Baryons, $\omega_{\mathrm{wave}} = 0$) causes catastrophic peak collapse to $H_3/H_2 = \pElevenFiveOdeBarHThreeTwo$ and shifts $\ell_1 \to 270.3$, $\ell_2 \to 778.2$, $\ell_3 \to 1213.8$ (\tagNoGo).
+As shown in Fig.~\ref{fig:p11}(a) and Table~\ref{tab:camb_peaks}, once the cold Mode-1 VFP component is supplied with Planck's \tagInput\ density anchors ($\omega_1 = 0.1200$, $\omega_b = 0.02237$), the autonomous 5-ODE solver verifies \textbf{linear-order consistency} across all 6 Planck~2018 acoustic peaks ($\ell_1 = 210.0$, $\ell_2 = 526.0$, $\ell_3 = 790.8$, $\ell_4 = 1101.4$, $\ell_5 = 1392.5$, and $\ell_6 = \pElevenFiveOdeEllSix$ vs.\ Planck $220.0, 537.5, 810.8, 1120.9, 1444.2, 1735.0$) within $\mathbf{\pElevenFiveOdeMinErrPct\%\text{--}\pElevenFiveOdeMaxErrPct\%}$ and $H_3/H_2 = \pElevenFiveOdeHThreeTwo$ (Planck~2018: $\pElevenFiveOdePlanckHThreeTwo$). By contrast, removing Mode~1 (Pure Baryons, $\omega_1 = 0$) causes catastrophic peak collapse to $H_3/H_2 = \pElevenFiveOdeBarHThreeTwo$ and shifts $\ell_1 \to 270.3$, $\ell_2 \to 778.2$, $\ell_3 \to 1213.8$ (\tagNoGo).
 
-\subsection{Analytical Sound Horizon and Full Lensed CAMB Confrontation}
+\subsection{Analytical Sound Horizon and Full Lensed CAMB Linear-Reduction Audit}
 \label{sec:camb}
-On the canonical Branch~4 flat background ($H_0 = \pElevenHZero\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, $\Omega_b = \pElevenOmegaB$, $\Omega_1 = \pElevenOmegaOne$, $\Omega_m = \pElevenOmegaM$, $\Omega_r = 9.15\times 10^{-5}$, $\Omega_2(0) = \pElevenOmegaTwo$, $\Omega_\Lambda^{\mathrm{bare}} \equiv 0$), direct quadrature gives comoving sound horizon $r_s(z_*) = \pElevenRsMpc\,\mathrm{Mpc}$, $D_M(z_*) = \pElevenDMMpc\,\mathrm{Mpc}$, $100\theta_* = \pElevenThetaStar$ (Planck~2018: $\pElevenPlanckTheta$), and $\ell_A = \pElevenEllA$ (Planck~2018: $\pElevenPlanckEllA$), while dynamic NEC-positive Mode-2 ($w_2(0) = \pElevenWTwoZero$) gives $100\theta_*^{\mathrm{Mode\,2}} = \pElevenThetaModeTwo$~\cite{PavliukMonograph,PavliukPaper15} \tagDerived.
+On the canonical Branch~4 flat background ($H_0 = \pElevenHZero\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, $\Omega_b = \pElevenOmegaB$, $\Omega_1 = \pElevenOmegaOne$, $\Omega_m = \pElevenOmegaM$, $\Omega_r = 9.15\times 10^{-5}$, $\Omega_2(0) = \pElevenOmegaTwo$, $\Omega_\Lambda^{\mathrm{bare}} \equiv 0$), direct quadrature gives comoving sound horizon $r_s(z_*) = \pElevenRsMpc\,\mathrm{Mpc}$, $D_M(z_*) = \pElevenDMMpc\,\mathrm{Mpc}$, $100\theta_* = \pElevenThetaStar$ (Planck~2018: $\pElevenPlanckTheta$), and $\ell_A = \pElevenEllA$ (Planck~2018: $\pElevenPlanckEllA$), while dynamic Mode-2 at fixed $H_0$ shifts $100\theta_*^{\mathrm{Mode\,2}} = \pElevenThetaModeTwo$ (flagged as a joint CMB+DESI tension in Paper~P15~\cite{PavliukMonograph,PavliukPaper15}) \tagDerived.
 
-Because both Eq.~\eqref{eq:cs2_wave} ($c_s^2(\mathrm{CMB}) = \pElevenMisCsSqCmb$) and Table~\ref{tab:screening} ($\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$) prove exact cold-dust behavior at recombination, mapping onto the full lensed Boltzmann solver CAMB~\cite{Lewis2000} ($\ell_{\max}=2200$, $A_s = 2.100\times 10^{-9}$, $n_s = 0.9649$, $\tau_{\mathrm{reio}} = 0.0544$, $\sum m_\nu = 0.06\,\mathrm{eV}$) reproduces $\ell_1 = \pElevenEllOne$, $\ell_2 = \pElevenEllTwo$, $\ell_3 = \pElevenEllThree$, $A_1/A_2 = \pElevenRatioOneTwo$, and $A_1/A_3 = \pElevenRatioOneThree$ (Planck: $\pElevenPlanckOneThree$, pure baryons: $\pElevenBaryonOneThree$) with $TT$ RMS agreement of $\pElevenRMSTTPct\%$ across $\ell \in [30, 2000]$ and linear growth $f_0^{\mathrm{Model\,F}} = \pElevenFZeroMF$ versus GR $f_0^{\mathrm{GR}} = \pElevenFZeroGR$ (Table~\ref{tab:camb_peaks}) \tagDerived.
+Because both Eq.~\eqref{eq:cs2_vfp} ($c_{s,\mathrm{bg}}^2(z_*)/c^2 = \pElevenVfpCsSqCmb$) and Table~\ref{tab:screening} ($\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$) reduce Model~F mathematically to cold pressureless matter / $\Lambda$CDM at linear order given \tagInput\ $\Omega_1/\Omega_b = \pElevenRatioOmInput$, evaluating the standard lensed Boltzmann solver CAMB~\cite{Lewis2000} ($\ell_{\max}=2200$, $A_s = 2.100\times 10^{-9}$, $n_s = 0.9649$, $\tau_{\mathrm{reio}} = 0.0544$, $\sum m_\nu = 0.06\,\mathrm{eV}$) serves explicitly as a \textbf{linear-order reduction consistency check} (not an independent prediction of acoustic peaks): it yields $\ell_1 = \pElevenEllOne$, $\ell_2 = \pElevenEllTwo$, $\ell_3 = \pElevenEllThree$, $A_1/A_2 = \pElevenRatioOneTwo$, and $A_1/A_3 = \pElevenRatioOneThree$ (Planck: $\pElevenPlanckOneThree$, pure baryons: $\pElevenBaryonOneThree$) with RMS difference $TT = \pElevenRMSTTPct\%$ and $EE = \pElevenRMSEEPct\%$ across $\ell \in [30, 2000]$ (purely reflecting the canonical background shift from Planck~2018) and linear growth $f_0^{\mathrm{Model\,F}} = \pElevenFZeroMF$ versus GR $f_0^{\mathrm{GR}} = \pElevenFZeroGR$ (Table~\ref{tab:camb_peaks}, Fig.~\ref{fig:p11}(d)) \tagDerived.
 
 \begin{table}[!htbp]
 \centering
-\caption{Coupled 5-ODE 6-peak verification and full lensed CAMB Boltzmann comparison (\texttt{code/verify\_p11\_cmb\_perturbations.py}).}
+\caption{Linear-order reduction consistency check via coupled 5-ODE solver (with Planck $\omega_1,\omega_b$ \tagInput) and full lensed CAMB (\texttt{code/verify\_p11\_cmb\_perturbations.py}).}
 \label{tab:camb_peaks}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
 Cosmological Model / Solver & $\ell_1$ & $\ell_2$ & $\ell_3$ & $A_1/A_2$ / $H_3/H_2$ & $A_1/A_3$ or $\ell_6$ & Global Metric & Status \\
 \midrule
-5-ODE 3D Wave-Inertia ($z_*=1090$) & $210.0$ & $526.0$ & $790.8$ & $H_3/H_2 = \pElevenFiveOdeHThreeTwo$ & $\ell_6 = \pElevenFiveOdeEllSix$ & 6 peaks: $\pElevenFiveOdeMinErrPct\%$--$\pElevenFiveOdeMaxErrPct\%$ & \textbf{PASS} \\
-5-ODE Pure Baryons ($\omega_{\mathrm{wave}}=0$) & $270.3$ & $778.2$ & $1213.8$ & $H_3/H_2 = \pElevenFiveOdeBarHThreeTwo$ & Peaks shifted $+50\%$ & Peak collapse & \textbf{\tagNoGo} \\
+5-ODE Mode-1 Cold VFP (\tagInput\ $\omega_1,\omega_b$) & $210.0$ & $526.0$ & $790.8$ & $H_3/H_2 = \pElevenFiveOdeHThreeTwo$ & $\ell_6 = \pElevenFiveOdeEllSix$ & 6 peaks: $\pElevenFiveOdeMinErrPct\%$--$\pElevenFiveOdeMaxErrPct\%$ & \textbf{Consistent} \\
+5-ODE Pure Baryons ($\omega_1=0$) & $270.3$ & $778.2$ & $1213.8$ & $H_3/H_2 = \pElevenFiveOdeBarHThreeTwo$ & Peaks shifted $+50\%$ & Peak collapse & \textbf{\tagNoGo} \\
 \midrule
-CAMB Branch~4 Model~F + Mode~1 & $\pElevenEllOne$ & $\pElevenEllTwo$ & $\pElevenEllThree$ & $A_1/A_2 = \pElevenRatioOneTwo$ & $A_1/A_3 = \pElevenRatioOneThree$ & $TT$ RMS $\pElevenRMSTTPct\%$ & \textbf{PASS} \\
+CAMB Model~F Cold Limit (\tagInput\ $\Omega_1/\Omega_b$) & $\pElevenEllOne$ & $\pElevenEllTwo$ & $\pElevenEllThree$ & $A_1/A_2 = \pElevenRatioOneTwo$ & $A_1/A_3 = \pElevenRatioOneThree$ & $TT = \pElevenRMSTTPct\%$, $EE = \pElevenRMSEEPct\%$ & \textbf{Consistent} \\
 CAMB Planck~2018 $\Lambda$CDM \tagInput & $220$ & $536$ & $813$ & $2.210$ / $\pElevenFiveOdePlanckHThreeTwo$ & $A_1/A_3 = \pElevenPlanckOneThree$ & Reference & Reference \\
 CAMB Pure Baryons ($\Omega_1 = 0$) & $295$ & $770$ & $1212$ & $A_1/A_2 = 2.566$ & $A_1/A_3 = \pElevenBaryonOneThree$ & $>100\%$ & \textbf{\tagNoGo} \\
 \bottomrule
@@ -255,7 +265,7 @@ CAMB Pure Baryons ($\Omega_1 = 0$) & $295$ & $770$ & $1212$ & $A_1/A_2 = 2.566$ 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{fig_p11_cmb_perturbations.png}
-  \caption{Branch~4 Paper~11 (v4.2.0-B4) CMB perturbation and misalignment audit (\texttt{code/verify\_p11\_cmb\_perturbations.py}): (a)~first-principles coupled 5-ODE 6-peak spectrum vs.\ Planck~2018 ($\pElevenFiveOdeMinErrPct\%$--$\pElevenFiveOdeMaxErrPct\%$, $H_3/H_2 = \pElevenFiveOdeHThreeTwo$ vs.\ pure-baryon \tagNoGo\ $\pElevenFiveOdeBarHThreeTwo$) with full lensed CAMB RMS $\pElevenRMSTTPct\%$; (b)~exact \texttt{DOP853} Klein--Gordon misalignment ODE vs.\ Bessel $J_{1/4}(mt)$ (err $\pElevenMisBesselErr$, $T_{\mathrm{osc}} = \pElevenMisToscTev\,\mathrm{TeV}$, $c_s^2(\mathrm{CMB}) = \pElevenMisCsSqCmb$); (c)~multi-redshift Debye--Jeans screening ($\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$ at $z=1100$) and $4\times 4$ FLRW stability ($\le \pElevenDetErr$); (d)~unified $10^{10}\text{--}10^{11.5}\,\mathrm{GeV}$ intermediate boundary convergence linking $\phi_i = \pElevenMisPhiIGev\,\mathrm{GeV}$ ($10^{\pElevenMisLogPhiI}$) to the Core Monograph (Ch.~5) electroweak/CP/leptogenesis boundaries.}
+  \caption{Branch~4 Paper~11 (v4.4.0-B4) linear-order CMB consistency and causal VFP audit (\texttt{code/verify\_p11\_cmb\_perturbations.py}): (a)~coupled 5-ODE 6-peak consistency check supplied with Planck $\omega_1,\omega_b$ \tagInput\ ($\pElevenFiveOdeMinErrPct\%$--$\pElevenFiveOdeMaxErrPct\%$, $H_3/H_2 = \pElevenFiveOdeHThreeTwo$ vs.\ pure-baryon \tagNoGo\ $\pElevenFiveOdeBarHThreeTwo$, $\Omega_1/\Omega_b = \pElevenRatioOmInput$ \tagInput); (b)~causal Two-Mode VFP dispersion trajectory $c_{s,\mathrm{bg}}^2(z)/c^2$ (\texttt{DOP853} vs.\ exact quadrature err $\pElevenVfpOdeErr$) proving $c_{s,\mathrm{bg}}^2(z_*)/c^2 = \pElevenVfpCsSqCmb$ ($\pElevenVfpGdmMargin\times$ below the Planck GDM ceiling) vs.\ unrelaxed $c_{s0} = \pElevenCsZeroPost\,\mathrm{km\,s}^{-1}$ (\tagNoGo, $\pElevenUnrelCsSq$); (c)~multi-redshift Debye--Jeans screening ($\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$ at $z=1100$) and $4\times 4$ FLRW stability ($\le \pElevenDetErr$); (d)~full lensed CAMB $\mathcal{D}_\ell^{TT}$ linear-reduction consistency check ($TT = \pElevenRMSTTPct\%$, $EE = \pElevenRMSEEPct\%$ RMS across $\ell\in[30,2000]$).}
   \label{fig:p11}
 \end{figure}
 
@@ -263,12 +273,12 @@ CAMB Pure Baryons ($\Omega_1 = 0$) & $295$ & $770$ & $1212$ & $A_1/A_2 = 2.566$ 
 \section{Epistemic Audit, Open Channels, and Conclusions}
 \label{sec:conclusions}
 
-\begin{epistemicbox}{Epistemic Provenance Summary --- Branch 4 Paper 11 (v4.2.0-B4)}
+\begin{epistemicbox}{Epistemic Provenance Summary --- Branch 4 Paper 11 (v4.4.0-B4)}
 \begin{itemize}[leftmargin=1.4em,itemsep=2pt]
-  \item \tagDerived/\tagModel\ \textbf{Coherent Misalignment Origin of $\Omega_{\mathrm{wave}}/\Omega_b = \pElevenMisRatioOm$:} Exact \texttt{DOP853} Klein--Gordon ODE vs.\ Bessel $J_{1/4}$ ($\pElevenMisBesselErr$) at $m_{\mathrm{mode}} = \pElevenMisMassEv\,\mathrm{eV}$ yields $T_{\mathrm{osc}} = \pElevenMisToscTev\,\mathrm{TeV}$, $\langle w\rangle = \pElevenMisLateW \to 0$, $c_s^2(\mathrm{CMB}) = \pElevenMisCsSqCmb$, and $\phi_i = \pElevenMisPhiIGev\,\mathrm{GeV}$ ($10^{\pElevenMisLogPhiI}\,\mathrm{GeV}$, converging onto the Core Monograph Ch.~5 intermediate boundary).
-  \item \tagDerived/\tagModel\ \textbf{Dual 5-ODE + CAMB CMB Verification:} Independent 5-ODE spherical-Bessel projection reproduces all 6 Planck peaks ($\ell_1$--$\ell_6 = \pElevenFiveOdeEllSix$) within $\pElevenFiveOdeMinErrPct\%$--$\pElevenFiveOdeMaxErrPct\%$ ($H_3/H_2 = \pElevenFiveOdeHThreeTwo$ vs.\ pure-baryon \tagNoGo\ $\pElevenFiveOdeBarHThreeTwo$), corroborated by full lensed CAMB ($\pElevenRMSTTPct\%$ RMS across $\ell\in[30,2000]$).
-  \item \tagAxiom/\tagDerived\ \textbf{Stability and Screening:} Exact $c_T^2=c_S^2=1$, $\alpha_1=\pElevenAlphaOne$, $\Delta G_{\mathrm{BBN}}/G = \pElevenDeltaGBBN$, $\det\mathbf{A} = k^4(k^2+m_\chi^2)^2$ ($\pElevenDetErr$), $r_s=\pElevenRsMpc\,\mathrm{Mpc}$, $\ell_A=\pElevenEllA$, and $\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$ at $z=1100$.
-  \item \tagOpen\ \textbf{Nonlinear Boltzmann and Ab Initio $\phi_i$ Selection:} Full nonlinear coupled $(\Phi,\Psi,\psi,\chi,u^\mu)$ late-time ISW/lensing integration at $k > 0.3\,h\,\mathrm{Mpc}^{-1}$ and first-principles derivation of the exact initial misalignment angle fixing $\phi_i = 10^{\pElevenMisLogPhiI}\,\mathrm{GeV}$ from $\mathbf{\Psi}[\Sigma]$ remain open.
+  \item \tagPostulate/\tagDerived\ \textbf{Causal Two-Mode VFP Cold Recombination Limit \& COBE/FIRAS Upper Bound:} Under $c_{s0} = \pElevenCsZeroPost\,\mathrm{km\,s}^{-1}$, $\alpha_\theta = \pElevenAlphaTheta$, and $\tau_{\mathrm{rel}} = \pElevenTauRelGyr\,\mathrm{Gyr}$ \tagPostulate, exact \texttt{DOP853} integration matches analytical quadrature to $\pElevenVfpOdeErr$ and proves $c_{s,\mathrm{bg}}^2(z_*)/c^2 = \pElevenVfpCsSqCmb$ ($\pElevenVfpGdmMargin\times$ below Planck GDM~\cite{Thomas2016}, $c_{s,\mathrm{bg}}^2(z=3)/c^2 = \pElevenVfpCsSqLya$), whereas unrelaxed constant $c_{s0}$ fails at $(c_{s0}/c)^2 = \pElevenUnrelCsSq$ and $k_{J,0}^{\mathrm{unrel}} = \pElevenUnrelKJZero\,h\,\mathrm{Mpc}^{-1}$ (\tagNoGo). At $\epsilon_\gamma = 1$, causal VFP relaxation produces $\mu_{\mathrm{VFP}}^{\max} = \pElevenFirasMuVfpMax$ and $y_{\mathrm{VFP}}^{\max} = \pElevenFirasYVfpMax$ ($\chi^2 = \pElevenFirasChiSq/43$ on raw NASA LAMBDA COBE/FIRAS~\cite{Fixsen1996}, consistency/upper-bound check).
+  \item \tagDerived/\tagModel\ \textbf{Linear-Order CMB Consistency by Reduction to $\Lambda$CDM:} Given \tagInput\ $\Omega_1/\Omega_b = \pElevenRatioOmInput$ (and Planck's $\omega_1,\omega_b$ in the 5-ODE solver) plus the cold-limit \tagPostulate, Model~F reduces identically to cold pressureless matter / $\Lambda$CDM at linear order ($\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$); thus the 5-ODE 6-peak check ($\ell_1$--$\ell_6 = \pElevenFiveOdeEllSix$, $\pElevenFiveOdeMinErrPct\%$--$\pElevenFiveOdeMaxErrPct\%$, $H_3/H_2 = \pElevenFiveOdeHThreeTwo$) and full lensed CAMB check ($TT = \pElevenRMSTTPct\%$, $EE = \pElevenRMSEEPct\%$) establish \emph{linear-order consistency} rather than an independent prediction of the acoustic peaks.
+  \item \tagAxiom/\tagPostulate/\tagDerived\ \textbf{Einstein--Aether Viable Window, Stability, and Screening:} Across the viable $(c_1, c_2, c_3, c_4)$ window ($c_{13}=0$, $0<c_{14}\lesssim 3\times 10^{-9}$, $1.6\times 10^{-4}\lesssim c_2\lesssim 0.08$, $c_V, c_S \sim 10^2\text{--}3\times 10^3\,c$, $\bar{\eta}_{\mathrm{ae}}<5\%$; listed explicitly as action couplings with zero new screening parameters) and on the luminal spin-0 curve ($c_T^2=c_S^2=1$, $\alpha_1=\pElevenAlphaOne$, $\Delta G_{\mathrm{BBN}}/G = \pElevenDeltaGBBN$), $\det\mathbf{A} = k^4(k^2+m_\chi^2)^2$ ($\pElevenDetErr$), $r_s=\pElevenRsMpc\,\mathrm{Mpc}$, $\ell_A=\pElevenEllA$, and $\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$ at $z=1100$.
+  \item \tagInput/\tagOpen\ \textbf{Cosmic Ratio $\Omega_1/\Omega_b$ and Nonlinear Boltzmann Closure:} The cosmic density ratio $\Omega_1/\Omega_b = \pElevenRatioOmInput$ (Planck $\pElevenPlanckRatioOm$) enters as a cosmological \tagInput; its ab initio derivation from $\mathbf{\Psi}[\Sigma]$ and full nonlinear $(\Phi,\Psi,\psi,\chi,u^\mu)$ ISW/lensing integration at $k > 0.3\,h\,\mathrm{Mpc}^{-1}$ remain \tagOpen.
 \end{itemize}
 \end{epistemicbox}
 
@@ -282,13 +292,19 @@ H.~Pavliuk, \emph{Unified Phase Dynamics of Feynman Path Contours: Deductive Der
 H.~Pavliuk, \emph{Universal Emergent Gravitation: Fakeon Two-Loop Finiteness, Unimodular Decoupling, and Geometric WEP/SEP}, Branch~4 Paper~3, Concept DOI: \href{https://doi.org/10.5281/zenodo.24348874}{10.5281/zenodo.24348874} (2026).
 
 \bibitem{PavliukPaper08}
-H.~Pavliuk, \emph{Galactic Rotation Curves and Radial Acceleration Relation: Covariant Model~F, Microscopic 3D Superfluid BEC ($11.848\,\mathrm{eV}$), Random-Phase Walk $\tilde{\nu}(y)$, and SPARC 175-Galaxy Benchmark}, Branch~4 Paper~8, Concept DOI: \href{https://doi.org/10.5281/zenodo.24293023}{10.5281/zenodo.24293023} (2026).
+H.~Pavliuk, \emph{Galactic Rotation Curves and Radial Acceleration Relation: Single-Metric Covariant Model~F (QUMOND--Yukawa), Two-Mode VFP Phase Medium, and SPARC 175-Galaxy Benchmark}, Branch~4 Paper~8, Concept DOI: \href{https://doi.org/10.5281/zenodo.24293023}{10.5281/zenodo.24293023} (2026).
 
 \bibitem{PavliukPaper15}
-H.~Pavliuk, \emph{Cosmological Constant Problem: Exact Unimodular $\mathrm{SDiff}(\mathcal{M})$ Vacuum Decoupling and Zero-Shape-Parameter Buchert--Wiltshire Void--Wall Relaxation}, Branch~4 Paper~15, Concept DOI: \href{https://doi.org/10.5281/zenodo.24338193}{10.5281/zenodo.24338193} (2026).
+H.~Pavliuk, \emph{Cosmological Constant Problem: Exact Unimodular $\mathrm{SDiff}(\mathcal{M})$ Vacuum Decoupling, Mode-2 CMB/DESI Audit, and External Buchert--Wiltshire Void--Wall Backreaction}, Branch~4 Paper~15, Concept DOI: \href{https://doi.org/10.5281/zenodo.24338193}{10.5281/zenodo.24338193} (2026).
 
 \bibitem{Planck2018VI}
 Planck Collaboration (N.~Aghanim et al.), \emph{Planck 2018 results. VI. Cosmological parameters}, Astron.\ Astrophys.\ \textbf{641}, A6 (2020).
+
+\bibitem{Fixsen1996}
+D.~J.~Fixsen, E.~S.~Cheng, J.~M.~Gales, J.~C.~Mather, R.~A.~Shafer, and E.~L.~Wright, \emph{The Cosmic Microwave Background Spectrum from the Full COBE FIRAS Data Set}, Astrophys.\ J.\ \textbf{473}, 576--587 (1996).
+
+\bibitem{Chluba2012}
+J.~Chluba, R.~Khatri, and R.~A.~Sunyaev, \emph{CMB at $2\times 2$ order: the dissipation of primordial acoustic waves and the observable part of the associated energy release}, Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{425}, 1129--1169 (2012).
 
 \bibitem{Lewis2000}
 A.~Lewis, A.~Challinor, and A.~Lasenby, \emph{Efficient computation of CMB anisotropies in closed FRW models}, Astrophys.\ J.\ \textbf{538}, 473 (2000).

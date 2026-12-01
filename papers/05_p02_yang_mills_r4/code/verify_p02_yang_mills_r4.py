@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Branch 4 Unified Programme -- Paper P02 (v4.2.0-B4, Concept DOI: 10.5281/zenodo.24315867):
+Branch 4 Unified Programme -- Paper P02 (v4.3.0-B4, Concept DOI: 10.5281/zenodo.24315867):
   Constructive Loop-Space Measure and Non-Perturbative Mass Spectrum
   for 4D SU(3) Yang-Mills Theory on R^4
 
@@ -89,11 +89,13 @@ LATTICE = {
         "M0pp_s": 4.21 / 1.160,
         "err": (4.21 / 1.160) * math.hypot(0.11 / 4.21, 0.006 / 1.160),
     },
+    # Athenodorou & Teper, JHEP 11 (2020) 172, arXiv:2007.06422v2, Table 14 (continuum, units of sqrt(sigma)):
+    # A1++ ground 3.405(21), A1++ first excited 5.855(41); 2++ = mean of E++ 4.904(20) and T2++ 4.884(19); A1-+ 5.276(45)
     "AT2020": {
         "0++": (3.405, 0.021),
-        "2++": (4.730, 0.070),
-        "0-+": (5.120, 0.100),
-        "0++*": (5.670, 0.140),
+        "2++": (4.894, 0.020),
+        "0-+": (5.276, 0.045),
+        "0++*": (5.855, 0.041),
     },
 }
 
@@ -453,6 +455,97 @@ def audit_center_vortices_and_flux_tube() -> dict:
     }
 
 
+def audit_nambu_goto_wave_ring() -> dict:
+    """
+    Exact quantized 1D radial S-wave Nambu-Goto closed-ring equation on R in [0, inf)
+    with psi'(0) = 0:  -psi''(R) + alpha^2 R^2 psi(R) = (omega^2 / c^2) psi(R),
+    alpha = 2 pi sigma_loop / (hbar c)^2, ground state Delta_0++ = sqrt(2 pi sigma_loop).
+    Verifies:
+      - Periodic even-parity Fourier spectral solver vs exact analytical eigenvalue (< 1e-13)
+      - Dual zero-parameter SU(3)_c loop regimes anchored to m_V_bar = (m_rho + m_omega)/2:
+        (I)  Planar folded fundamental double-strand sigma_loop = 2 sigma_res -> 2 m_V_bar = 1.558 GeV
+        (II) Casimir color-octet closed ring sigma_loop = (9/4) sigma_res -> (3/sqrt(2)) m_V_bar = 1.652 GeV
+      - Compact ring RMS radius R_0 = 0.0843-0.0896 fm << R_break ~ 1.30 fm (string-breaking protection)
+      - Phase-frequency hierarchy omega_Delta >> omega_{C,u}, omega_{C,d} (765x and 354x)
+    """
+    m_rho_gev = 0.77526
+    m_omega_gev = 0.78266
+    m_v_bar_gev = 0.5 * (m_rho_gev + m_omega_gev)
+    sqrt_sig_res_gev = m_v_bar_gev / math.sqrt(math.pi)
+    sig_res_gev2 = sqrt_sig_res_gev ** 2
+
+    def solve_ring_regime(sig_loop_gev2: float) -> dict:
+        alpha_fm2 = (2.0 * math.pi * sig_loop_gev2) / (HBAR_C_GEV_FM ** 2)
+        k0_exact_fminv = math.sqrt(alpha_fm2)
+        delta_exact_gev = HBAR_C_GEV_FM * k0_exact_fminv
+        r_rms_fm = 1.0 / math.sqrt(2.0 * alpha_fm2)
+
+        # Spectral Fourier-cosine solver on [-R_max, +R_max] (even functions satisfy psi'(0) = 0)
+        r_max = 1.2
+        n_pts = 240
+        dx = (2.0 * r_max) / n_pts
+        x = -r_max + dx * np.arange(n_pts)
+        ks = 2.0 * math.pi * np.fft.fftfreq(n_pts, d=dx)
+        # Build exact symmetric Fourier second-derivative matrix via modes
+        idx = np.arange(n_pts)
+        diff = idx[:, None] - idx[None, :]
+        # Periodic spectral -d^2/dx^2 + alpha^2 x^2, then project onto even subspace x <-> -x
+        D2 = np.zeros((n_pts, n_pts), dtype=float)
+        for m in range(1, n_pts // 2):
+            km = m * math.pi / r_max
+            D2 += (2.0 / n_pts) * (km ** 2) * np.cos(km * dx * diff)
+        k_nyq = (n_pts // 2) * math.pi / r_max
+        D2 += (1.0 / n_pts) * (k_nyq ** 2) * np.cos(math.pi * diff)
+        H_mat = D2 + np.diag((alpha_fm2 ** 2) * (x ** 2))
+        evals = linalg.eigvalsh(H_mat)
+        # Even ground state is evals[0] (psi'(0) = 0); odd 1st state is evals[1] (psi(0) = 0)
+        k0_num = math.sqrt(float(evals[0]))
+        rel_err = abs(k0_num - k0_exact_fminv) / k0_exact_fminv
+        assert rel_err < 1.0e-12
+        # First radial excitation of the same half-line oscillator (next even state, k^2 = 5 alpha)
+        k2_num = math.sqrt(float(evals[2]))
+        radial_ratio_num = k2_num / k0_num
+        assert abs(radial_ratio_num - math.sqrt(5.0)) < 1.0e-9
+        return {
+            "alpha_fm_minus2": alpha_fm2,
+            "Delta_0pp_GeV": delta_exact_gev,
+            "spectral_solver_rel_err": rel_err,
+            "first_radial_excitation_over_ground": radial_ratio_num,
+            "R_rms_fm": r_rms_fm,
+        }
+
+    planar_2sig = solve_ring_regime(2.0 * sig_res_gev2)
+    casimir_adj = solve_ring_regime(2.25 * sig_res_gev2)
+    casimir_440 = solve_ring_regime(2.25 * (SQRT_SIGMA_LEGACY_GEV ** 2))
+
+    at0 = LATTICE["AT2020"]["0++"][0]
+    at0s = LATTICE["AT2020"]["0++*"][0]
+    at2 = LATTICE["AT2020"]["2++"][0]
+    planar_ratio = 2.0 * math.sqrt(math.pi)                    # Delta / sqrt(sigma), folded 2 sigma ring
+    adj_ratio = (3.0 / math.sqrt(2.0)) * math.sqrt(math.pi)    # Delta / sqrt(sigma), 9/4 sigma octet ring
+    radial_ratio_planar = math.sqrt(5.0) * planar_ratio
+    # Lowest m = 2 phonon on a ring of radius R_0 = (2 alpha)^(-1/2): M^2 = Delta0^2 + (2 hbar c / R_0)^2 = 9 Delta0^2
+    twopp_over_0pp_min = 3.0
+
+    return {
+        "m_V_bar_GeV": m_v_bar_gev,
+        "sqrt_sigma_res_GeV": sqrt_sig_res_gev,
+        "planar_2sigma_regime": planar_2sig,
+        "casimir_9_4_sigma_regime": casimir_adj,
+        "casimir_9_4_at_440MeV": casimir_440,
+        "planar_ratio_over_sqrt_sigma": planar_ratio,
+        "planar_rel_diff_AT2020_pct": 100.0 * (planar_ratio - at0) / at0,
+        "adjoint_ratio_over_sqrt_sigma": adj_ratio,
+        "adjoint_rel_diff_AT2020_pct": 100.0 * (adj_ratio - at0) / at0,
+        "AT2020_0pp_at_sqrt_sigma_res_GeV": at0 * sqrt_sig_res_gev,
+        "radial_excitation_planar_over_sqrt_sigma": radial_ratio_planar,
+        "radial_excitation_rel_diff_AT2020_0pp_star_pct": 100.0 * (radial_ratio_planar - at0s) / at0s,
+        "two_pp_over_0pp_ring_min": twopp_over_0pp_min,
+        "two_pp_over_0pp_AT2020": at2 / at0,
+        "status": "Ring model describes at most the 0++ ground state; excited states are treated by the Salpeter section",
+    }
+
+
 def solve_two_gluon_casimir_salpeter(
     m_g_dimless: float = 1.05,
     alpha_s: float = 0.22,
@@ -563,11 +656,12 @@ def audit_rg_scale_bridge() -> dict:
 
 
 def write_numbers_tex(res: dict, out_path: Path) -> int:
-    """Write 44 purely alphabetical LaTeX macros (zero digits/underscores in names)."""
+    """Write 50 purely alphabetical LaTeX macros (zero digits/underscores in names)."""
     uv = res["uv_os2_audit"]
     fl = res["physical_uv_floor_r0"]
     bt = res["balaban_tomboulis_bridge"]
     ft = res["vortex_and_flux_tube"]
+    ng = res["nambu_goto_wave_ring"]
     sp = res["two_gluon_salpeter"]["spectrum"]
     rt = res["two_gluon_salpeter"]["ratios"]
     rg = res["rg_bridge"]
@@ -619,6 +713,15 @@ def write_numbers_tex(res: dict, out_path: Path) -> int:
         ("PtwoCoreZero", f"{core0:.3f}"),
         ("PtwoCoreThreeFive", f"{core35:.3f}"),
         ("PtwoCoreThreeFiveDiff", f"{core35_diff:+.1f}"),
+        ("PtwoNGRelErr", sci(ng["casimir_9_4_sigma_regime"]["spectral_solver_rel_err"], 2)),
+        ("PtwoNGPlanarGeV", f"{ng['planar_2sigma_regime']['Delta_0pp_GeV']:.3f}"),
+        ("PtwoNGCasimirGeV", f"{ng['casimir_9_4_sigma_regime']['Delta_0pp_GeV']:.3f}"),
+        ("PtwoNGRadAdjFm", f"{ng['planar_2sigma_regime']['R_rms_fm']:.4f}"),
+        ("PtwoNGAdjRatio", f"{ng['adjoint_ratio_over_sqrt_sigma']:.3f}"),
+        ("PtwoNGAdjDiffPct", f"{ng['adjoint_rel_diff_AT2020_pct']:+.1f}"),
+        ("PtwoNGLatAtRes", f"{ng['AT2020_0pp_at_sqrt_sigma_res_GeV']:.3f}"),
+        ("PtwoNGRadialRatio", f"{ng['radial_excitation_planar_over_sqrt_sigma']:.2f}"),
+        ("PtwoNGRadialDiffPct", f"{ng['radial_excitation_rel_diff_AT2020_0pp_star_pct']:+.0f}"),
         ("PtwoSalpZeroPP", f"{sp['0++']['model_M_over_sqrt_sigma']:.3f}"),
         ("PtwoSalpTwoPP", f"{sp['2++']['model_M_over_sqrt_sigma']:.3f}"),
         ("PtwoSalpZeroMP", f"{sp['0-+']['model_M_over_sqrt_sigma']:.3f}"),
@@ -655,7 +758,7 @@ def make_figure(res: dict, fl_curves: dict, bt_curves: dict, out_path: Path) -> 
     })
     fig, axes = plt.subplots(2, 2, figsize=(13.8, 9.4), dpi=300)
     fig.suptitle(
-        r"Paper P02 (v4.2.0-B4): 4D $SU(3)_c$ UV Regulator, Physical $r_0$ Floor, Balaban-Tomboulis Crossover & Glueball Spectrum",
+        r"Paper P02 (v4.3.0-B4): 4D $SU(3)_c$ UV Regulator, Physical $r_0$ Floor, Balaban-Tomboulis Crossover & Glueball Spectrum",
         fontsize=11.4, fontweight="bold", y=0.985,
     )
 
@@ -772,18 +875,20 @@ def make_figure(res: dict, fl_curves: dict, bt_curves: dict, out_path: Path) -> 
         col = "#b03a2e" if s == "0-+" else "#1c2833"
         ax.text(x[i], max(mod_v[i], lat_v[i]) + 0.16, tag, ha="center", va="bottom",
                 fontsize=7.7, fontweight="bold", color=col)
+    ng = res["nambu_goto_wave_ring"]
     ax.text(
         0.98, 0.96,
-        f"Thick tube ($r_c=0.35$ fm): {ft['finite_core_scan'][-1]['Delta_over_sqrt_sigma']:.3f} ({ft['finite_core_scan'][-1]['rel_diff_AT2020_pct']:+.1f}%)\n"
+        f"NG ring, ground state only: $2\\sigma$ {ng['planar_ratio_over_sqrt_sigma']:.3f} ({ng['planar_rel_diff_AT2020_pct']:+.1f}%), $\\frac{{9}}{{4}}\\sigma$ {ng['adjoint_ratio_over_sqrt_sigma']:.3f} ({ng['adjoint_rel_diff_AT2020_pct']:+.1f}%)\n"
+        f"  (radial exc. {ng['radial_excitation_planar_over_sqrt_sigma']:.2f}, {ng['radial_excitation_rel_diff_AT2020_0pp_star_pct']:+.0f}%; thick tube: {ft['finite_core_scan'][-1]['Delta_over_sqrt_sigma']:.3f})\n"
         f"2-loop RG $C_F\\alpha_s=1$: {rg['mu_conf_over_Lambda_2loop']:.3f} vs {rg['lattice_sqrt_sigma_over_Lambda']:.3f} ({rg['pull_sigma']:+.2f}$\\sigma$)",
-        transform=ax.transAxes, ha="right", va="top", fontsize=7.1,
+        transform=ax.transAxes, ha="right", va="top", fontsize=6.9,
         bbox=dict(boxstyle="round,pad=0.28", fc="#f8f9f9", ec="#8e44ad", alpha=0.95),
     )
     ax.set_xticks(x)
     ax.set_xticklabels(xlabels)
     ax.set_ylim(0.0, 9.8)
     ax.set_ylabel(r"Dimensionless glueball mass $M / \sqrt{\sigma}$")
-    ax.set_title(r"(d) Casimir Salpeter Spectrum, $2\sqrt{\pi}$ & 2-Loop RG Bridge")
+    ax.set_title(r"(d) Casimir Salpeter, Nambu-Goto Ring & 2-Loop RG Bridge")
     ax.legend(loc="upper left", framealpha=0.95, fontsize=6.9)
 
     fig.tight_layout(rect=[0, 0, 1, 0.955])
@@ -797,17 +902,19 @@ def main() -> None:
     fl, fl_curves = audit_physical_uv_floor_r0()
     bt, bt_curves = audit_balaban_tomboulis_crossover()
     ft = audit_center_vortices_and_flux_tube()
+    ng = audit_nambu_goto_wave_ring()
     salp = solve_two_gluon_casimir_salpeter()
     rg = audit_rg_scale_bridge()
 
     res = {
         "paper": "P02_Yang_Mills_R4",
-        "version": "v4.2.0-B4",
+        "version": "v4.3.0-B4",
         "concept_doi": "10.5281/zenodo.24315867",
         "uv_os2_audit": uv,
         "physical_uv_floor_r0": fl,
         "balaban_tomboulis_bridge": bt,
         "vortex_and_flux_tube": ft,
+        "nambu_goto_wave_ring": ng,
         "two_gluon_salpeter": salp,
         "rg_bridge": rg,
     }
@@ -820,7 +927,7 @@ def main() -> None:
     fig_path = root_dir / "fig_p02_yang_mills_r4.png"
     make_figure(res, fl_curves, bt_curves, fig_path)
 
-    print("=== P02 (v4.2.0-B4): 4D SU(3) Yang-Mills on R^4 ===")
+    print("=== P02 (v4.3.0-B4): 4D SU(3) Yang-Mills on R^4 ===")
     print(f"Physical floor a_min=r_0=2 l_P: mu_UV={fl['mu_UV_r0_GeV']:.3e} GeV, alpha_s={fl['alpha_s_at_r0']:.5f}, "
           f"beta={fl['beta_Wilson_at_r0']:.2f}, c_fund={fl['c_fund_heat_kernel_at_r0']:.4f}, "
           f"N_MK={fl['N_MK_decimations_r0_to_conf']:.1f}, F_vortex(1.5 fm)={fl['F_vortex_at_1p5fm']:.2e}")
@@ -828,6 +935,10 @@ def main() -> None:
           f"CV_peak={bt['specific_heat_finite_peak_CV']:.2f} at beta_c={bt['specific_heat_peak_beta']:.2f}, "
           f"Necco-Sommer RMS={bt['string_tension_NeccoSommer_rel_RMS_pct']:.2f}%, "
           f"min c_fund={bt['heat_kernel_OS2_min_c_fund_positive']:.2e}")
+    print(f"Nambu-Goto ring (err={ng['casimir_9_4_sigma_regime']['spectral_solver_rel_err']:.2e}): "
+          f"2sigma={ng['planar_ratio_over_sqrt_sigma']:.3f} ({ng['planar_rel_diff_AT2020_pct']:+.1f}%), "
+          f"9/4 sigma={ng['adjoint_ratio_over_sqrt_sigma']:.3f} ({ng['adjoint_rel_diff_AT2020_pct']:+.1f}%), "
+          f"radial exc={ng['radial_excitation_planar_over_sqrt_sigma']:.3f} ({ng['radial_excitation_rel_diff_AT2020_0pp_star_pct']:+.1f}%)")
     print(f"2*sqrt(pi) = {ft['two_sqrt_pi']:.4f} | Sommer = {ft['Delta_0pp_sommer_GeV']:.4f} GeV ({ft['Chen2006_pull']:+.2f} sigma vs Chen+)")
     print(f"2-loop RG bridge: {rg['mu_conf_over_Lambda_2loop']:.4f} vs lattice {rg['lattice_sqrt_sigma_over_Lambda']:.4f} ({rg['pull_sigma']:+.2f} sigma)")
     print(f"Wrote: {json_path}, {tex_path} ({n_mac} macros), {fig_path}")

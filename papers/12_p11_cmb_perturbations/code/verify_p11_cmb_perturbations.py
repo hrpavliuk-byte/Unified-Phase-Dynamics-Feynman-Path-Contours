@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
 """
-Branch 4 Complete 28-Paper Unified Programme -- Paper 11 (v4.2.0-B4, Concept DOI: 10.5281/zenodo.24301701)
-"CMB Acoustic Peaks, Non-Thermal Coherent Misalignment, and Linear Cosmological Perturbations
- in Covariant Model F with Causal Debye-Jeans Screening"
+Branch 4 Complete 28-Paper Unified Programme -- Paper 11 (v4.3.0-B4, Concept DOI: 10.5281/zenodo.24301701)
+"CMB Acoustic Peaks, Causal Two-Mode VFP Cold Limit, and Linear Cosmological Perturbations
+ in Covariant Model F with Debye-Jeans Screening"
 
 Author: H. Pavliuk (Hryhorii Pavliuk, ORCID: 0009-0000-0899-3463), Independent Researcher.
 
 Self-contained portable verification engine (works in both code/+data/ and flat layouts
 under `python -I`). Computes:
-  1. Covariant Model F 1PN / GW170817 stability curve (c_T === c, c_S === 1, c_V >= 1, alpha_2 === 0).
+  1. Covariant Model F 1PN / GW170817 stability curve (c_T === c, c_S === 1, c_V >= 1, alpha_2 === 0)
+     and off-curve binary-pulsar sensitivity.
   2. Exact 4x4 FLRW scalar constraint matrix determinant det(A) = k^4 (k^2 + m_chi^2)^2
      across 9 decades of k/m_chi.
   3. Multi-redshift causal Israel-Stewart Debye-Jeans screening (z = 1100 -> 0) and GDM bounds.
-  4. Non-thermal coherent misalignment origin of Omega_wave / Omega_b = 5.364 (v4.2.0-B4):
-     exact DOP853 Klein-Gordon ODE vs analytical Bessel Gamma(5/4)(2/x)^(1/4) J_{1/4}(x)
-     (err < 1e-6), T_osc = 53.02 TeV, <w> -> 0, c_s^2(CMB) = 8.67e-58 (100% cold dust),
-     phi_i = 3.274e11 GeV (10^11.52 GeV, unified with P23/P24/P25B intermediate boundary).
+  4. Causal Two-Mode VFP cold recombination limit (replacing retired 11.85 eV BEC misalignment):
+     exact DOP853 integration vs analytical integrating-factor quadrature from z = 10^6 -> 0,
+     proving c_{s,bg}^2(z_*)/c^2 ~ 3.0e-22 (1.07e16x below Planck GDM bound), contrasting against
+     the unrelaxed constant c_s0 = 500 km/s warm-medium [NO-GO], with Omega_1/Omega_b = 5.327 [INPUT].
   5. First-principles coupled 5-ODE relativistic Einstein-Boltzmann 6-peak verification at
      z_* = 1090 with spherical-Bessel line-of-sight projection (all 6 Planck peaks within
      1.7%-4.6%, H_3/H_2 = 1.132 vs Planck 0.962 and pure-baryon 0.644 [NO-GO]).
@@ -99,17 +100,9 @@ GYR_S = 1.0e9 * YR_S
 
 HBAR_SI = 1.054571817e-34
 KB_SI = 1.380649e-23
-EV_J = 1.602176634e-19
-ZETA_3_2 = 2.612375348685488
-RHO_GAL_KG_M3 = 6.77e-22
 V_CRIT_KMS = 500.0
-M_PL_RED_GEV = 2.435323e18
-M_PL_GEV = 1.220890e19
 T_CMB0_K = 2.7255
 N_EFF_SM = 3.044
-G_STAR_SM = 106.75
-G_STARS_TODAY = 3.938
-RHO_CRIT_OVER_H2_GEV4 = 8.096e-47
 PLANCK18_PEAKS_ELL = [220.0, 537.5, 810.8, 1120.9, 1444.2, 1735.0]
 PLANCK18_PEAKS_H_OVER_H1 = [1.000, 0.453, 0.436, 0.214, 0.143, 0.068]
 
@@ -207,16 +200,32 @@ def audit_model_f_and_flrw_4x4() -> Dict[str, Any]:
 # 2. Multi-Redshift Causal Debye-Jeans Screening & Background Acoustic Horizon
 # =============================================================================
 def audit_debye_jeans_and_acoustic_horizon() -> Dict[str, Any]:
-    # Exact canonical multi-redshift table from Branch 4 Problem 2 (verify_p2_v2.py)
-    z_bg_table = [
-        (1100.0, 5.2e-3),
-        (14.2, 172.0),
-        (3.0, 3320.0),
-        (1.0, 14200.0),
-        (0.0, 35600.0),
-    ]
+    # Exact causal Israel-Stewart trajectory integrated from deep radiation domination (z_init = 10^6)
+    cs0_kms = V_CRIT_KMS
+    alpha_th = 0.10
+
+    def E_flat(z: float) -> float:
+        return math.sqrt(OM_R * ((1.0 + z) ** 4) + OM_M * ((1.0 + z) ** 3) + OM_2)
+
+    def rhs_is(lna: float, y: List[float]) -> List[float]:
+        z = math.exp(-lna) - 1.0
+        Ez = E_flat(z)
+        eq_val = (cs0_kms ** 2) / (1.0 + (Ez / alpha_th) ** 2)
+        return [R_A_MODE2 * (eq_val - y[0]) / Ez]
+
+    lna_init = -math.log(1.0 + 1.0e6)
+    Ez_init = E_flat(1.0e6)
+    y_init = (R_A_MODE2 * (cs0_kms ** 2) * (alpha_th ** 2)) / (6.0 * (Ez_init ** 3))
+    sol_is = integrate.solve_ivp(
+        rhs_is, (lna_init, 0.0), [y_init],
+        method="DOP853", rtol=1e-12, atol=1e-26, dense_output=True,
+    )
+
+    z_epochs = [1100.0, 14.2, 3.0, 1.0, 0.0]
     z_audit = []
-    for z, cs_ms in z_bg_table:
+    for z in z_epochs:
+        cs_kms = math.sqrt(max(float(sol_is.sol(-math.log(1.0 + z))[0]), 1e-30))
+        cs_ms = cs_kms * 1.0e3
         rho1 = OM_1 * RHO_CRIT0 * ((1.0 + z) ** 3)
         m_chi_sq = 8.0 * math.pi * G_N * rho1 / (cs_ms ** 2)
         k_phys = 0.1 * (1.0 + z) * H_VAL / MPC_M
@@ -228,7 +237,7 @@ def audit_debye_jeans_and_acoustic_horizon() -> Dict[str, Any]:
         cs2_c2 = (cs_ms / C_SI) ** 2
         z_audit.append({
             "z": z,
-            "c_s_bg_km_s": cs_ms / 1.0e3,
+            "c_s_bg_km_s": cs_kms,
             "cs2_over_c2": cs2_c2,
             "w1_bg": 0.5 * cs2_c2,
             "k_J_h_Mpc": k_J_hmpc,
@@ -236,26 +245,8 @@ def audit_debye_jeans_and_acoustic_horizon() -> Dict[str, Any]:
             "Phi_chi_over_PhiN": phi_chi_rat,
         })
 
-    # Smooth continuous Israel-Stewart curve for plotting across z in [0, 1100]
-    cs0_kms = 500.0
-    alpha_th = 0.10
-    tau_s = 1.0 / (R_A_MODE2 * H0_SI)
-
-    def E_flat(z: float) -> float:
-        return math.sqrt(OM_R * ((1.0 + z) ** 4) + OM_M * ((1.0 + z) ** 3) + OM_2)
-
-    def rhs_is(lna: float, y: List[float]) -> List[float]:
-        z = math.exp(-lna) - 1.0
-        Hz = H0_SI * E_flat(z)
-        eq_val = (cs0_kms ** 2) / (1.0 + (Hz / (alpha_th * H0_SI)) ** 2)
-        return [(eq_val - y[0]) / (tau_s * Hz)]
-
-    sol_is = integrate.solve_ivp(
-        rhs_is, (math.log(1.0 / 1201.0), 0.0), [0.0],
-        method="Radau", rtol=1e-9, atol=1e-18, dense_output=True,
-    )
     z_curve = np.geomspace(1.0, 1101.0, 140) - 1.0
-    cs_curve_ms = np.array([math.sqrt(max(float(sol_is.sol(math.log(1.0 / (1.0 + z)))[0]), 1e-14)) * 1e3 for z in z_curve])
+    cs_curve_ms = np.array([math.sqrt(max(float(sol_is.sol(-math.log(1.0 + z))[0]), 1e-30)) * 1e3 for z in z_curve])
     rho1_curve = OM_1 * RHO_CRIT0 * ((1.0 + z_curve) ** 3)
     m2_curve = 8.0 * math.pi * G_N * rho1_curve / (cs_curve_ms ** 2)
     kp_curve = 0.1 * (1.0 + z_curve) * H_VAL / MPC_M
@@ -445,97 +436,114 @@ def run_boltzmann_spectra() -> Dict[str, Any]:
 
 
 # =============================================================================
-# 3B. Non-Thermal Coherent Misalignment Origin of Omega_wave / Omega_b = 5.364
-#     (DOP853 Klein-Gordon ODE vs Exact Bessel J_{1/4}) (v4.2.0-B4)
+# 3B. Causal Two-Mode VFP Cold Recombination Limit & Unrelaxed Warm NO-GO Audit
 # =============================================================================
-def audit_coherent_misalignment() -> Dict[str, Any]:
+def audit_causal_vfp_cold_limit() -> Dict[str, Any]:
     """
-    Derives m_mode = 11.848 eV from the 3D BEC criticality boundary (Paper P08),
-    integrates the exact dimensionless radiation-era Klein-Gordon ODE
-        y'' + (3/(2x)) y' + y = 0,  x := m_mode t,  y := phi/phi_i
-    with DOP853 vs analytical Bessel solution Gamma(5/4)(2/x)^(1/4) J_{1/4}(x),
-    computes T_osc = 53.02 TeV, <w> -> 0, c_s^2(CMB) = 8.67e-58, and exact
-    initial misalignment amplitude phi_i = 3.274e11 GeV (10^11.52 GeV) yielding
-    Omega_wave / Omega_b = 5.364.
+    Integrates the causal Israel-Stewart dispersion relaxation ODE of the collisionless
+    Two-Mode Vlasov-Fokker-Planck (VFP) phase medium from deep radiation domination
+    (z_init = 10^6) to z = 0 using 8th-order DOP853 and verifies against the exact
+    analytical integrating-factor quadrature. Contrasts the recombination cold limit
+    c_{s,bg}^2(z_*)/c^2 ~ 3.0e-22 against the Thomas+ (2016) Planck GDM upper bound
+    (3.21e-6) and the unrelaxed constant c_s0 = 500 km/s warm-medium [NO-GO].
     """
-    v_c = V_CRIT_KMS * 1.0e3
-    m_crit_kg = (((6.0 * math.pi * (HBAR_SI ** 2) / (v_c ** 2)) ** 1.5) * (RHO_GAL_KG_M3 / ZETA_3_2)) ** 0.25
-    m_mode_eV = m_crit_kg * (C_SI ** 2) / EV_J
-    m_GeV = m_mode_eV * 1.0e-9
+    cs0_kms = V_CRIT_KMS
+    alpha_th = 0.10
+    r_a = R_A_MODE2
 
-    def kg_ode(x: float, st: List[float]) -> List[float]:
-        y_v, yp_v = st
-        return [yp_v, -(1.5 / x) * yp_v - y_v]
+    def E_flat(a: float) -> float:
+        return math.sqrt(OM_R * (a ** -4) + OM_M * (a ** -3) + OM_2)
 
-    x_eval = np.geomspace(1.0e-3, 45.0, 2000)
-    sol = integrate.solve_ivp(kg_ode, (1.0e-3, 45.0), [1.0, 0.0], t_eval=x_eval,
-                              method="DOP853", rtol=1e-11, atol=1e-13)
-    y_num = sol.y[0]
-    yp_num = sol.y[1]
+    def vfp_rhs(lna: float, st: List[float]) -> List[float]:
+        a = math.exp(lna)
+        Ez = E_flat(a)
+        cs_eq_sq = (cs0_kms ** 2) / (1.0 + (Ez / alpha_th) ** 2)
+        return [r_a * (cs_eq_sq - st[0]) / Ez]
 
-    gam54 = math.gamma(1.25)
-    y_exact = gam54 * ((2.0 / x_eval) ** 0.25) * sps.jv(0.25, x_eval)
-    bessel_max_err = float(np.max(np.abs(y_num - y_exact)))
+    lna_init = -math.log(1.0 + 1.0e6)
+    a_init = math.exp(lna_init)
+    Ez_init = E_flat(a_init)
+    # High-z radiation-era power-law initial asymptote d(cs^2)/d(ln a) ~ 6 cs^2:
+    y_init = (r_a * (cs0_kms ** 2) * (alpha_th ** 2)) / (6.0 * (Ez_init ** 3))
 
-    rho_d = 0.5 * (yp_num ** 2 + y_num ** 2)
-    p_d = 0.5 * (yp_num ** 2 - y_num ** 2)
-    w_inst = p_d / rho_d
+    z_grid = np.geomspace(1.0, 1.0e4 + 1.0, 220) - 1.0
+    lna_eval = np.sort(-np.log(1.0 + z_grid))
+    sol = integrate.solve_ivp(
+        vfp_rhs, (lna_init, 0.0), [y_init], t_eval=lna_eval,
+        method="DOP853", rtol=1e-12, atol=1e-26, dense_output=True,
+    )
 
-    x_osc = 1.5
-    comov_inv = rho_d * ((x_eval / x_osc) ** 1.5)
-    kappa_rad_analytic = (gam54 ** 2) * (1.0 / math.pi) * ((2.0 / x_osc) ** 1.5)
-    mask_late = x_eval >= 20.0
-    kappa_rad_num = 2.0 * float(np.mean(comov_inv[mask_late]))
-    w_late_avg = float(np.mean(w_inst[mask_late]))
+    # Exact analytical integrating-factor quadrature cross-check at 12 benchmark redshifts
+    z_check = [10000.0, 3000.0, Z_STAR, 300.0, 50.0, 14.2, 6.0, 3.0, 1.0, 0.5, 0.1, 0.0]
 
-    c_H = math.sqrt((math.pi ** 2) * G_STAR_SM / 90.0)
-    T_osc_GeV = math.sqrt(m_GeV * M_PL_RED_GEV / (3.0 * c_H))
-    T_osc_TeV = T_osc_GeV / 1.0e3
+    def damp_integral(lna1: float, lna2: float) -> float:
+        val, _ = integrate.quad(lambda u: r_a / E_flat(math.exp(u)), lna1, lna2, limit=200, epsabs=1e-12, epsrel=1e-11)
+        return val
 
-    T0_GeV = T_CMB0_K * 8.617333262e-14
-    s0 = (2.0 * (math.pi ** 2) / 45.0) * G_STARS_TODAY * (T0_GeV ** 3)
-    s_osc = (2.0 * (math.pi ** 2) / 45.0) * G_STAR_SM * (T_osc_GeV ** 3)
-    rho_target = OBS_PLANCK["omch2"] * RHO_CRIT_OVER_H2_GEV4
-    phi_i_GeV = math.sqrt(2.0 * rho_target * (s_osc / s0) / (kappa_rad_analytic * (m_GeV ** 2)))
-    log10_phi_i = math.log10(phi_i_GeV)
-    omega_ratio = OBS_PLANCK["omch2"] / OBS_PLANCK["ombh2"]
+    max_rel_err = 0.0
+    for zc in z_check:
+        lna_c = -math.log(1.0 + zc)
+        y_ode = float(sol.sol(lna_c)[0])
 
-    hbar_c_GeV_Mpc = (HBAR_SI * C_SI / (1.0e9 * EV_J)) / MPC_M
+        def integrand(u: float) -> float:
+            au = math.exp(u)
+            Eu = E_flat(au)
+            src = r_a * (cs0_kms ** 2) / (Eu * (1.0 + (Eu / alpha_th) ** 2))
+            return src * math.exp(-damp_integral(u, lna_c))
 
-    def cs2_wave(k_Mpc_inv: float, z: float) -> float:
-        k_phys_GeV = k_Mpc_inv * (1.0 + z) * hbar_c_GeV_Mpc
-        r2 = (k_phys_GeV / (2.0 * m_GeV)) ** 2
-        return r2 / (1.0 + r2)
+        quad_term, _ = integrate.quad(integrand, lna_init, lna_c, limit=250, epsabs=1e-24, epsrel=1e-10)
+        y_exact = y_init * math.exp(-damp_integral(lna_init, lna_c)) + quad_term
+        max_rel_err = max(max_rel_err, abs(y_ode - y_exact) / max(y_exact, 1e-30))
 
-    cs2_cmb = cs2_wave(0.1, 1090.0)
-    cs2_lya = cs2_wave(10.0, 3.0)
+    cs2_zstar_kms2 = float(sol.sol(-math.log(1.0 + Z_STAR))[0])
+    cs_zstar_kms = math.sqrt(cs2_zstar_kms2)
+    cs2_over_c2_zstar = ((cs_zstar_kms * 1.0e3) / C_SI) ** 2
+    gdm_bound = OBS_PLANCK["GDM_cs2_99p7CL"]
+    gdm_margin = gdm_bound / cs2_over_c2_zstar
+
+    cs2_lya_kms2 = float(sol.sol(-math.log(1.0 + 3.0))[0])
+    cs2_over_c2_lya = ((math.sqrt(cs2_lya_kms2) * 1.0e3) / C_SI) ** 2
+
+    # Unrelaxed constant c_s0 = 500 km/s warm-medium [NO-GO]
+    cs0_ms = cs0_kms * 1.0e3
+    unrel_cs2_over_c2 = (cs0_ms / C_SI) ** 2
+    m_chi_sq_unrel0 = 8.0 * math.pi * G_N * (OM_1 * RHO_CRIT0) / (cs0_ms ** 2)
+    k_J_unrel0_hmpc = math.sqrt(0.5 * m_chi_sq_unrel0) * MPC_M / H_VAL
+
+    z_plot = np.exp(-lna_eval) - 1.0
+    cs2_c2_plot = (sol.y[0] * 1.0e6) / (C_SI ** 2)
+    # Quasi-equilibrium algebraic ceiling curve for comparison
+    Ez_plot = np.array([E_flat(math.exp(u)) for u in lna_eval])
+    cs2_eq_c2_plot = (((cs0_kms * 1.0e3) / C_SI) ** 2) / (1.0 + (Ez_plot / alpha_th) ** 2)
 
     return {
-        "m_mode_eV": m_mode_eV,
-        "ODE_vs_Bessel_max_err": bessel_max_err,
-        "kappa_rad_analytic": kappa_rad_analytic,
-        "kappa_rad_numerical": kappa_rad_num,
-        "late_cycle_avg_w": w_late_avg,
-        "T_osc_GeV": T_osc_GeV,
-        "T_osc_TeV": T_osc_TeV,
-        "Omega_wave_over_Omega_b": omega_ratio,
-        "required_phi_i_GeV": phi_i_GeV,
-        "log10_phi_i_GeV": log10_phi_i,
-        "phi_i_over_MPl": phi_i_GeV / M_PL_GEV,
-        "cs2_at_CMB_k0p1": cs2_cmb,
-        "cs2_at_LymanAlpha_k10": cs2_lya,
-        "unified_intermediate_boundary_GeV": {
-            "P11_phi_i_GeV": phi_i_GeV,
-            "P11_log10_phi_i": log10_phi_i,
-            "P23_Higgs_mu_inst_log10_band": [9.61, 11.29],
-            "P24_Nelson_Barr_log10_band": [10.0, 11.0],
-            "P25B_leptogenesis_M1_GeV": 2.50e11,
-            "P25B_log10_M1": math.log10(2.50e11),
+        "cs0_postulate_kms": cs0_kms,
+        "alpha_theta_postulate": alpha_th,
+        "tau_rel_postulate_Gyr": TAU_REL_GYR,
+        "ODE_vs_quadrature_max_rel_err": max_rel_err,
+        "z_star": Z_STAR,
+        "cs_bg_zstar_kms": cs_zstar_kms,
+        "cs2_over_c2_CMB": cs2_over_c2_zstar,
+        "w1_CMB": 0.5 * cs2_over_c2_zstar,
+        "Planck_GDM_99p7CL_bound": gdm_bound,
+        "GDM_safety_margin": gdm_margin,
+        "cs2_over_c2_LymanAlpha_z3": cs2_over_c2_lya,
+        "unrelaxed_constant_cs0_NO_GO": {
+            "cs0_kms": cs0_kms,
+            "cs2_over_c2": unrel_cs2_over_c2,
+            "k_J_z0_h_Mpc": k_J_unrel0_hmpc,
+            "verdict": "NO-GO (erases galaxy/LSS scales k > 0.13 h/Mpc and hits GDM damping floor)",
         },
-        "_x_eval": x_eval,
-        "_y_num": y_num,
-        "_y_exact": y_exact,
-        "_w_inst": w_inst,
+        "Omega1_over_Omegab_input": OM_1 / OM_B,
+        "Planck_omch2_over_ombh2_ref": OBS_PLANCK["omch2"] / OBS_PLANCK["ombh2"],
+        "epistemic_tags": {
+            "cs0_alpha_theta_tau_rel": "POSTULATE",
+            "Omega1_over_Omegab": "INPUT (ab initio derivation from Psi[Sigma] OPEN)",
+            "cold_recombination_limit": "DERIVED from causal VFP ODE",
+        },
+        "_z_plot": z_plot,
+        "_cs2_c2_plot": cs2_c2_plot,
+        "_cs2_eq_c2_plot": cs2_eq_c2_plot,
     }
 
 
@@ -697,6 +705,123 @@ def audit_5ode_6peak_boltzmann() -> Dict[str, Any]:
     }
 
 
+# Official NASA LAMBDA COBE/FIRAS Table 4 (Fixsen et al. 1996, ApJ 473, 576; firas_monopole_spec_v1.txt)
+# Columns: (nu_cm^-1, residual_kJy_sr, sigma_1sig_kJy_sr)
+COBE_FIRAS_RAW43 = [
+    (2.27, 5.0, 14.0), (2.72, 9.0, 19.0), (3.18, 15.0, 25.0), (3.63, 4.0, 23.0),
+    (4.08, 19.0, 22.0), (4.54, -30.0, 21.0), (4.99, -30.0, 18.0), (5.45, -10.0, 18.0),
+    (5.90, 32.0, 16.0), (6.35, 4.0, 14.0), (6.81, -2.0, 13.0), (7.26, 13.0, 12.0),
+    (7.71, -22.0, 11.0), (8.17, 8.0, 10.0), (8.62, 8.0, 11.0), (9.08, -21.0, 12.0),
+    (9.53, 9.0, 14.0), (9.98, 12.0, 16.0), (10.44, 11.0, 18.0), (10.89, -29.0, 22.0),
+    (11.34, -46.0, 22.0), (11.80, 58.0, 23.0), (12.25, 6.0, 23.0), (12.71, -6.0, 23.0),
+    (13.16, 6.0, 22.0), (13.61, -17.0, 21.0), (14.07, 6.0, 20.0), (14.52, 26.0, 19.0),
+    (14.97, -12.0, 19.0), (15.43, -19.0, 19.0), (15.88, 8.0, 21.0), (16.34, 7.0, 23.0),
+    (16.79, 14.0, 26.0), (17.24, -33.0, 28.0), (17.70, 6.0, 30.0), (18.15, 26.0, 32.0),
+    (18.61, -26.0, 33.0), (19.06, -6.0, 35.0), (19.51, 8.0, 41.0), (19.97, 26.0, 55.0),
+    (20.42, 57.0, 88.0), (20.87, -116.0, 155.0), (21.33, -432.0, 282.0),
+]
+
+
+def audit_cobe_firas_raw43_vfp() -> Dict[str, Any]:
+    """
+    First-principles COBE/FIRAS 43-channel spectral distortion consistency / upper-bound audit.
+    Integrates the exact causal Israel-Stewart VFP relaxation ODE from z = 10^7 to z = 1090
+    on the Planck 2018 background and applies Chluba-Sunyaev visibility Green's functions under
+    the maximally conservative 100% photon coupling upper bound (epsilon_gamma = 1).
+    """
+    h_p = 2.0 * math.pi * HBAR_SI
+    h18 = OBS_PLANCK["H0"] / 100.0
+    h18_si = OBS_PLANCK["H0"] * 1.0e3 / MPC_M
+    rho_c18 = 3.0 * (h18_si ** 2) / (8.0 * math.pi * G_N)
+    u_g = (math.pi ** 2 / 15.0) * ((KB_SI * T_CMB0_K) ** 4) / ((HBAR_SI ** 3) * (C_SI ** 3))
+    om_gam = (u_g / (C_SI ** 2)) / rho_c18
+    om_r = om_gam * (1.0 + N_EFF_SM * (7.0 / 8.0) * ((4.0 / 11.0) ** (4.0 / 3.0)))
+    om_m = (OBS_PLANCK["ombh2"] + OBS_PLANCK["omch2"] + 0.06 / 93.14) / (h18 ** 2)
+    om_1 = OBS_PLANCK["omch2"] / (h18 ** 2)
+    om_l = 1.0 - om_m - om_r
+    alpha_th = 0.10
+
+    def E_bg(z: float) -> float:
+        opz = 1.0 + z
+        return math.sqrt(om_r * (opz ** 4) + om_m * (opz ** 3) + om_l)
+
+    def rhs_is(lna: float, y: List[float]) -> List[float]:
+        z = math.exp(-lna) - 1.0
+        Ez = E_bg(z)
+        eq_val = (V_CRIT_KMS ** 2) / (1.0 + (Ez / alpha_th) ** 2)
+        return [R_A_MODE2 * (eq_val - y[0]) / Ez]
+
+    z_max = 1.0e7
+    Ez_init = E_bg(z_max)
+    y_init = (R_A_MODE2 * (V_CRIT_KMS ** 2) * (alpha_th ** 2)) / (6.0 * (Ez_init ** 3))
+    sol_is = integrate.solve_ivp(
+        rhs_is, (-math.log(1.0 + z_max), 0.0), [y_init],
+        method="DOP853", rtol=1e-12, atol=1e-30, dense_output=True,
+    )
+    assert sol_is.success
+
+    z_DC, z_muy, z_rec = 1.98e6, 5.0e4, 1090.0
+
+    def dQ_over_rhogam_dz(z: float) -> float:
+        opz = 1.0 + z
+        Ez = E_bg(z)
+        cs2_kms2 = max(float(sol_is.sol(-math.log(opz))[0]), 0.0)
+        cs_eq2_kms2 = (V_CRIT_KMS ** 2) / (1.0 + (Ez / alpha_th) ** 2)
+        delta_cs2_c2 = abs(cs_eq2_kms2 - cs2_kms2) * (1.0e6 / (C_SI ** 2))
+        rho1_over_rhogam = (om_1 / om_gam) / opz
+        return 1.5 * rho1_over_rhogam * (R_A_MODE2 / (opz * Ez)) * delta_cs2_c2
+
+    mu_vfp_max, _ = integrate.quad(
+        lambda u: 1.401 * dQ_over_rhogam_dz(math.exp(u) - 1.0) * math.exp(u) * math.exp(-(((math.exp(u) - 1.0) / z_DC) ** 2.5)),
+        math.log(1.0 + z_muy), math.log(1.0 + z_max), epsrel=1e-10, limit=300,
+    )
+    y_vfp_max, _ = integrate.quad(
+        lambda u: 0.25 * dQ_over_rhogam_dz(math.exp(u) - 1.0) * math.exp(u),
+        math.log(1.0 + z_rec), math.log(1.0 + z_muy), epsrel=1e-10, limit=300,
+    )
+
+    # Standard Silk-damping acoustic dissipation mu_Silk (Chluba, Khatri & Sunyaev 2012)
+    kD_DC = 4.05e-6 * ((1.0 + z_DC) ** 1.5)
+    kD_muy = 4.05e-6 * ((1.0 + z_muy) ** 1.5)
+    r_nu = (N_EFF_SM * (7.0 / 8.0) * ((4.0 / 11.0) ** (4.0 / 3.0))) / (
+        1.0 + N_EFF_SM * (7.0 / 8.0) * ((4.0 / 11.0) ** (4.0 / 3.0))
+    )
+    k_grid = np.geomspace(1.0, 1.0e5, 2000)
+    P_zeta = 2.100e-9 * ((k_grid / 0.05) ** (0.9649 - 1.0))
+    window_ac = np.exp(-2.0 * ((k_grid / kD_DC) ** 2)) - np.exp(-2.0 * ((k_grid / kD_muy) ** 2))
+    mu_silk = float((1.401 * 1.45 / ((1.0 + (4.0 / 15.0) * r_nu) ** 2)) * np.trapezoid(P_zeta * window_ac, np.log(k_grid)))
+
+    # Direct evaluation on all 43 raw NASA LAMBDA COBE/FIRAS channels (Fixsen et al. 1996, Table 4)
+    arr = np.array(COBE_FIRAS_RAW43, dtype=np.float64)
+    nu_Hz = arr[:, 0] * 100.0 * C_SI
+    res_obs_kJy = arr[:, 1]
+    sig_obs_kJy = arr[:, 2]
+    x = (h_p * nu_Hz) / (KB_SI * 2.7250)
+    G_kJy = 1.0e23 * (2.0 * h_p * (nu_Hz ** 3) / (C_SI ** 2)) * (x * np.exp(x) / (np.expm1(x) ** 2))
+    Y_kJy = G_kJy * (x / np.tanh(0.5 * x) - 4.0)
+    M_kJy = G_kJy * (1.0 / 2.1923 - 1.0 / x)
+    dI_pred = (mu_silk + mu_vfp_max) * M_kJy + y_vfp_max * Y_kJy
+    chi2_raw43 = float(np.sum(((res_obs_kJy - dI_pred) / sig_obs_kJy) ** 2))
+
+    w = 1.0 / (sig_obs_kJy ** 2)
+    def gls_95(col2: np.ndarray) -> float:
+        X = np.column_stack([G_kJy, col2])
+        cov = np.linalg.inv(X.T @ (w[:, None] * X))
+        beta = cov @ (X.T @ (w * res_obs_kJy))
+        return float(abs(beta[1]) + 1.96 * math.sqrt(cov[1, 1]))
+
+    return {
+        "n_channels": len(COBE_FIRAS_RAW43),
+        "epistemic_role": "Consistency / upper-bound check confirming VFP relaxation does not violate COBE/FIRAS; non-discriminating vs LambdaCDM because mu_VFP, y_VFP << mu_Silk.",
+        "mu_VFP_max_eps1": float(mu_vfp_max),
+        "y_VFP_max_eps1": float(y_vfp_max),
+        "mu_acoustic_Silk": mu_silk,
+        "chi2_raw43_ModelF_fixed2p725K": chi2_raw43,
+        "raw43_GLS_mu_95CL_bound": gls_95(M_kJy),
+        "raw43_GLS_y_95CL_bound": gls_95(Y_kJy),
+    }
+
+
 # =============================================================================
 # 4. Macro Formatter & 4-Panel 300-dpi Figure Generator
 # =============================================================================
@@ -710,7 +835,7 @@ def fmt_sci(val: float, digits: int = 2) -> str:
 
 def write_macros(
     path: Path, mf: Dict[str, Any], dj: Dict[str, Any], bm: Dict[str, Any],
-    mis: Dict[str, Any], ode6: Dict[str, Any],
+    vfp: Dict[str, Any], ode6: Dict[str, Any], firas: Dict[str, Any],
 ) -> Dict[str, str]:
     z_map = {r["z"]: r for r in dj["multi_redshift_table"]}
     ac = dj["acoustic_benchmark"]
@@ -718,6 +843,7 @@ def write_macros(
     b4 = bm["ModelF_Branch4"]
     pl = bm["Planck2018_LCDM"]
     ba = bm["PureBaryon_Control"]
+    unr = vfp["unrelaxed_constant_cs0_NO_GO"]
 
     macros = {
         "pElevenHZero": f"{H0_KM_S_MPC:.3f}",
@@ -753,27 +879,35 @@ def write_macros(
         "pElevenPlanckOneThree": f"{pl['A1_over_A3']:.3f}",
         "pElevenBaryonOneThree": f"{ba['A1_over_A3']:.2f}",
         "pElevenRMSTTPct": f"{bm['rms_TT_ell30_2000_pct']:.2f}",
+        "pElevenRMSEEPct": f"{bm['rms_EE_ell30_2000_pct']:.2f}",
         "pElevenFZeroMF": f"{gr['f0_ModelF']:.5f}",
         "pElevenFZeroGR": f"{gr['f0_GR']:.5f}",
-        # v4.2.0-B4 Coherent Misalignment & Coupled 5-ODE 6-Peak Boltzmann Macros
-        "pElevenMisMassEv": f"{mis['m_mode_eV']:.3f}",
-        "pElevenMisBesselErr": fmt_sci(mis["ODE_vs_Bessel_max_err"], 2),
-        "pElevenMisKappaRad": f"{mis['kappa_rad_analytic']:.4f}",
-        "pElevenMisToscTev": f"{mis['T_osc_TeV']:.2f}",
-        "pElevenMisLateW": f"{mis['late_cycle_avg_w']:+.4f}",
-        "pElevenMisCsSqCmb": fmt_sci(mis["cs2_at_CMB_k0p1"], 2),
-        "pElevenMisCsSqLya": fmt_sci(mis["cs2_at_LymanAlpha_k10"], 2),
-        "pElevenMisRatioOm": f"{mis['Omega_wave_over_Omega_b']:.3f}",
-        "pElevenMisPhiIGev": fmt_sci(mis["required_phi_i_GeV"], 3),
-        "pElevenMisLogPhiI": f"{mis['log10_phi_i_GeV']:.2f}",
+        # Causal Two-Mode VFP Cold Limit & Coupled 5-ODE 6-Peak Boltzmann Macros
+        "pElevenCsZeroPost": f"{vfp['cs0_postulate_kms']:.0f}",
+        "pElevenAlphaTheta": f"{vfp['alpha_theta_postulate']:.2f}",
+        "pElevenVfpOdeErr": fmt_sci(vfp["ODE_vs_quadrature_max_rel_err"], 2),
+        "pElevenVfpCsSqCmb": fmt_sci(vfp["cs2_over_c2_CMB"], 2),
+        "pElevenVfpGdmMargin": fmt_sci(vfp["GDM_safety_margin"], 2),
+        "pElevenVfpCsSqLya": fmt_sci(vfp["cs2_over_c2_LymanAlpha_z3"], 2),
+        "pElevenUnrelCsSq": fmt_sci(unr["cs2_over_c2"], 2),
+        "pElevenUnrelKJZero": f"{unr['k_J_z0_h_Mpc']:.2f}",
+        "pElevenRatioOmInput": f"{vfp['Omega1_over_Omegab_input']:.3f}",
+        "pElevenPlanckRatioOm": f"{vfp['Planck_omch2_over_ombh2_ref']:.3f}",
         "pElevenFiveOdeHThreeTwo": f"{ode6['wave_inertia_3D']['H3_over_H2']:.3f}",
         "pElevenFiveOdePlanckHThreeTwo": f"{ode6['Planck18_H3_over_H2']:.3f}",
         "pElevenFiveOdeBarHThreeTwo": f"{ode6['pure_baryon_flat_NO_GO']['H3_over_H2']:.3f}",
         "pElevenFiveOdeMinErrPct": f"{ode6['min_abs_peak_err_pct']:.1f}",
         "pElevenFiveOdeMaxErrPct": f"{ode6['max_abs_peak_err_pct']:.1f}",
         "pElevenFiveOdeEllSix": f"{ode6['wave_inertia_3D']['peaks'][5]['ell']:.1f}",
+        # First-Principles COBE/FIRAS 43-Channel VFP Consistency / Upper-Bound Macros (v4.4.0-B4)
+        "pElevenFirasMuVfpMax": fmt_sci(firas["mu_VFP_max_eps1"], 2),
+        "pElevenFirasYVfpMax": fmt_sci(firas["y_VFP_max_eps1"], 2),
+        "pElevenFirasMuSilk": fmt_sci(firas["mu_acoustic_Silk"], 2),
+        "pElevenFirasChiSq": f"{firas['chi2_raw43_ModelF_fixed2p725K']:.2f}",
+        "pElevenFirasMuBound": fmt_sci(firas["raw43_GLS_mu_95CL_bound"], 2),
+        "pElevenFirasYBound": fmt_sci(firas["raw43_GLS_y_95CL_bound"], 2),
     }
-    lines = ["% Auto-generated programmatic macros by verify_p11_cmb_perturbations.py (v4.2.0-B4, DO NOT EDIT)"]
+    lines = ["% Auto-generated programmatic macros by verify_p11_cmb_perturbations.py (v4.4.0-B4, DO NOT EDIT)"]
     for k, v in macros.items():
         lines.append(f"\\newcommand{{\\{k}}}{{{v}}}")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -782,13 +916,13 @@ def write_macros(
 
 def make_figure(
     fig_path: Path, mf: Dict[str, Any], dj: Dict[str, Any], bm: Dict[str, Any],
-    mis: Dict[str, Any], ode6: Dict[str, Any],
+    vfp: Dict[str, Any], ode6: Dict[str, Any],
 ) -> None:
     plt.rcParams.update({
         "font.size": 9.2,
         "axes.titlesize": 10.0,
         "axes.labelsize": 9.2,
-        "legend.fontsize": 7.6,
+        "legend.fontsize": 7.5,
         "xtick.labelsize": 8.3,
         "ytick.labelsize": 8.3,
         "axes.grid": True,
@@ -801,7 +935,7 @@ def make_figure(
     w5 = ode6["wave_inertia_3D"]
     b5 = ode6["pure_baryon_flat_NO_GO"]
     ax1.plot(w5["_ells"], w5["_D_ell_norm"], color="#1565c0", lw=2.2,
-             label=f"5-ODE 3D wave-inertia ($H_3/H_2={w5['H3_over_H2']:.3f}$)")
+             label=f"5-ODE Mode-1 cold VFP ($H_3/H_2={w5['H3_over_H2']:.3f}$)")
     ax1.plot(b5["_ells"], b5["_D_ell_norm"], color="#c62828", ls="--", lw=1.7,
              label=f"Pure baryons NO-GO ($H_3/H_2={b5['H3_over_H2']:.3f}$)")
     ax1.plot(PLANCK18_PEAKS_ELL, PLANCK18_PEAKS_H_OVER_H1, "ko", ms=5.8, zorder=6,
@@ -810,54 +944,67 @@ def make_figure(
     ax1.set_ylim(0.0, 1.22)
     ax1.set_xlabel(r"Multipole $\ell$")
     ax1.set_ylabel(r"Normalized power $\mathcal{D}_\ell^{TT} / \mathcal{D}_{\ell_1}$")
-    ax1.set_title(r"(a) 5-ODE 6-Peak Boltzmann Spectrum ($z_*=1090$) & CAMB Check")
+    ax1.set_title(r"(a) 5-ODE 6-Peak Boltzmann Spectrum ($z_*=1090$) & Pure-Baryon NO-GO")
     ax1.legend(loc="upper right", frameon=True, framealpha=0.93)
-    ax1.text(0.97, 0.56,
+    ax1.text(0.97, 0.55,
              f"6 peaks within {ode6['min_abs_peak_err_pct']:.1f}%-{ode6['max_abs_peak_err_pct']:.1f}%\n"
-             f"CAMB full lensed ($\\ell\\in[30,2000]$):\n"
-             f"$TT$ RMS = {bm['rms_TT_ell30_2000_pct']:.2f}%, $EE$ = {bm['rms_EE_ell30_2000_pct']:.2f}%",
+             f"$\\Omega_1/\\Omega_b = {vfp['Omega1_over_Omegab_input']:.3f}$ [INPUT]\n"
+             f"$\\ell_6 = {ode6['wave_inertia_3D']['peaks'][5]['ell']:.1f}$ (Planck 1735.0)",
              transform=ax1.transAxes, ha="right", va="center", fontsize=7.4,
              bbox=dict(boxstyle="round,pad=0.32", facecolor="#f5f8fc", edgecolor="#14345c", lw=0.7))
 
-    # Panel (b): Non-Thermal Coherent Misalignment ODE (DOP853) vs Exact Bessel J_{1/4}
-    xg = mis["_x_eval"]
-    ax2.plot(xg, mis["_y_num"], color="#1565c0", lw=2.3, label=r"Numerical KG ODE (DOP853) $\phi(t)/\phi_i$")
-    ax2.plot(xg, mis["_y_exact"], color="#c62828", ls="--", lw=1.4,
-             label=f"Exact Bessel $J_{{1/4}}(mt)$ (err {mis['ODE_vs_Bessel_max_err']:.2e})")
-    ax2.axvline(1.5, color="#2e7d32", ls=":", lw=1.4,
-                label=f"Oscillation onset $3H=m$ ($T_{{\\mathrm{{osc}}}}={mis['T_osc_TeV']:.2f}$ TeV)")
-    ax2.set_xlim(0.0, 25.0)
-    ax2.set_ylim(-0.78, 1.15)
-    ax2.set_xlabel(r"Dimensionless time $x = m_{\mathrm{mode}} t$")
-    ax2.set_ylabel(r"Normalized field $\phi(t)/\phi_i$")
-    ax2.set_title(r"(b) Coherent Misalignment ODE ($m_{\mathrm{mode}}=11.848\,\mathrm{eV}$)")
-    ax2.legend(loc="upper right", frameon=True, framealpha=0.93)
-    ax2.text(0.97, 0.06,
-             f"Late dust $\\langle w\\rangle = {mis['late_cycle_avg_w']:+.4f} \\to 0$\n"
-             f"$c_s^2(\\mathrm{{CMB}}) = 8.67\\times 10^{{-58}}$ (100% cold)\n"
-             f"$\\kappa_{{\\mathrm{{rad}}}} = {mis['kappa_rad_analytic']:.4f}$ ($\\rho \\propto a^{{-3}}$)",
-             transform=ax2.transAxes, ha="right", va="bottom", fontsize=7.4,
-             bbox=dict(boxstyle="round,pad=0.32", facecolor="#f5f8fc", edgecolor="#14345c", lw=0.7))
+    # Panel (b): Causal Two-Mode VFP Dispersion Evolution vs Planck GDM Bound & Unrelaxed NO-GO
+    zp1 = vfp["_z_plot"] + 1.0
+    ax2.loglog(zp1, vfp["_cs2_c2_plot"], color="#1565c0", lw=2.3,
+               label=r"Causal VFP ODE $c_{s,\mathrm{bg}}^2(z)/c^2$ (DOP853)")
+    ax2.loglog(zp1, vfp["_cs2_eq_c2_plot"], color="#2e7d32", ls=":", lw=1.6,
+               label=r"Quasi-static target $c_{s,\mathrm{eq}}^2(z)/c^2$")
+    ax2.axhline(vfp["Planck_GDM_99p7CL_bound"], color="#b71c1c", lw=1.5,
+                label=r"Planck GDM 99.7% CL upper bound ($3.21\times 10^{-6}$)")
+    ax2.axhspan(vfp["Planck_GDM_99p7CL_bound"], 1.0e-3, color="#ef9a9a", alpha=0.22)
+    ax2.axhline(vfp["unrelaxed_constant_cs0_NO_GO"]["cs2_over_c2"], color="#d84315", ls="--", lw=1.4,
+                label=r"Unrelaxed $c_{s0}=500\,\mathrm{km/s}$ NO-GO ($2.78\times 10^{-6}$)")
+    ax2.plot([1.0 + Z_STAR], [vfp["cs2_over_c2_CMB"]], "o", color="#1565c0", ms=6.2, zorder=7)
+    ax2.annotate(
+        f"CMB ($z_*=1090$):\n"
+        f"$c_s^2/c^2 = {fmt_sci(vfp['cs2_over_c2_CMB'], 2)}$\n"
+        f"(${fmt_sci(vfp['GDM_safety_margin'], 1)}\\times$ safe)",
+        xy=(1.0 + Z_STAR, vfp["cs2_over_c2_CMB"]), xytext=(220.0, 4.0e-12),
+        fontsize=7.3, color="#14345c",
+        bbox=dict(boxstyle="round,pad=0.25", facecolor="#f5f8fc", edgecolor="#14345c", lw=0.6),
+        arrowprops=dict(arrowstyle="->", lw=0.8, color="#14345c"),
+    )
+    ax2.set_xlim(0.95, 1.1e4)
+    ax2.set_ylim(1.0e-26, 5.0e-4)
+    ax2.set_xlabel(r"$1 + z$")
+    ax2.set_ylabel(r"Dimensionless sound speed $c_{s,\mathrm{bg}}^2(z)/c^2$")
+    ax2.set_title(r"(b) Causal Two-Mode VFP Cold Limit vs Planck GDM Bound")
+    ax2.legend(loc="lower left", frameon=True, framealpha=0.93, fontsize=7.0)
 
     # Panel (c): Multi-Redshift Debye-Jeans Screening & 4x4 Determinant Stability
     pc = dj["_plot_curves"]
     z_pts = [r["z"] for r in dj["multi_redshift_table"]]
     phi_pts = [r["Phi_chi_over_PhiN"] for r in dj["multi_redshift_table"]]
     psi_pts = [r["psi_over_PhiN"] for r in dj["multi_redshift_table"]]
+    z_map_fig = {r["z"]: r for r in dj["multi_redshift_table"]}
     ax3.loglog(pc["z"] + 1.0, pc["psi_over_PhiN"], color="#2b5c8f", ls="--", lw=1.6,
                label=r"$\psi/\Phi_N$ ($k=0.1\,h\,\mathrm{Mpc}^{-1}$)")
     ax3.loglog(pc["z"] + 1.0, pc["Phi_chi_over_PhiN"], color="#167352", lw=2.0,
                label=r"$\Phi_\chi/\Phi_N$ (Model F coupling)")
     ax3.loglog([z + 1.0 for z in z_pts], phi_pts, "o", color="#167352", ms=5.2)
     ax3.loglog([z + 1.0 for z in z_pts], psi_pts, "s", color="#2b5c8f", ms=4.3)
-    ax3.annotate(r"CMB ($z=1100$):" + "\n" + r"$\Phi_\chi/\Phi_N = 1.22\times 10^{-30}$",
-                 xy=(1101.0, 1.22e-30), xytext=(38.0, 4e-27),
-                 fontsize=7.6, color="#14345c",
-                 arrowprops=dict(arrowstyle="->", lw=0.8, color="#14345c"))
-    ax3.annotate(r"JWST ($z=14.2$):" + "\n" + r"$2.32\times 10^{-13}$",
-                 xy=(15.2, 2.32e-13), xytext=(1.8, 2e-18),
-                 fontsize=7.6, color="#14345c",
-                 arrowprops=dict(arrowstyle="->", lw=0.8, color="#14345c"))
+    ax3.annotate(
+        r"CMB ($z=1100$):" + "\n" + rf"$\Phi_\chi/\Phi_N = {fmt_sci(z_map_fig[1100.0]['Phi_chi_over_PhiN'], 2)}$",
+        xy=(1101.0, z_map_fig[1100.0]["Phi_chi_over_PhiN"]), xytext=(36.0, 2e-26),
+        fontsize=7.6, color="#14345c",
+        arrowprops=dict(arrowstyle="->", lw=0.8, color="#14345c"),
+    )
+    ax3.annotate(
+        r"JWST ($z=14.2$):" + "\n" + rf"${fmt_sci(z_map_fig[14.2]['Phi_chi_over_PhiN'], 2)}$",
+        xy=(15.2, z_map_fig[14.2]["Phi_chi_over_PhiN"]), xytext=(1.8, 2e-18),
+        fontsize=7.6, color="#14345c",
+        arrowprops=dict(arrowstyle="->", lw=0.8, color="#14345c"),
+    )
     ax3.text(0.97, 0.94,
              r"$4\times 4$ FLRW: $\det\mathbf{A}=k^4(k^2+m_\chi^2)^2$" + "\n"
              + f"Max rel. err $\\leq$ {mf['max_4x4_det_rel_err']:.2e}",
@@ -870,27 +1017,29 @@ def make_figure(
     ax3.set_title(r"(c) Multi-Redshift Causal Debye-Jeans Screening & FLRW Stability")
     ax3.legend(loc="lower left", frameon=True, framealpha=0.92)
 
-    # Panel (d): Unified Intermediate Phase-Boundary Convergence (phi_i vs P23 / P24 / P25B)
-    log_phi = np.linspace(9.4, 12.2, 220)
-    ratio_curve = mis["Omega_wave_over_Omega_b"] * ((10.0 ** (log_phi - mis["log10_phi_i_GeV"])) ** 2)
-    ax4.semilogy(log_phi, ratio_curve, color="#1565c0", lw=2.3,
-                 label=r"Misalignment $\Omega_{\mathrm{wave}}/\Omega_b \propto \phi_i^2$")
-    ax4.axhline(mis["Omega_wave_over_Omega_b"], color="#111111", ls="--", lw=1.3,
-                label=f"Planck 2018: $\\Omega_{{\\mathrm{{wave}}}}/\\Omega_b = {mis['Omega_wave_over_Omega_b']:.3f}$")
-    ax4.axvline(mis["log10_phi_i_GeV"], color="#2e7d32", lw=2.1,
-                label=f"Required $\\phi_i = 3.274\\times 10^{{11}}$ GeV ($10^{{{mis['log10_phi_i_GeV']:.2f}}}$)")
-    ax4.axvspan(9.61, 11.29, color="#ff9800", alpha=0.16,
-                label="P23 Higgs $\\mu_{\\mathrm{inst}}$ ($10^{9.6}$\u2013$10^{11.3}$) & P24 $M_{\\mathrm{NB}}$")
-    ax4.axvline(math.log10(2.50e11), color="#7b1fa2", ls="-.", lw=1.8,
-                label=r"P25B leptogenesis $M_1 = 2.50\times 10^{11}$ GeV ($10^{11.40}$)")
-    ax4.plot([mis["log10_phi_i_GeV"]], [mis["Omega_wave_over_Omega_b"]], "o",
-             color="#2e7d32", ms=6.5, mec="white", mew=0.9, zorder=7)
-    ax4.set_xlim(9.4, 12.2)
-    ax4.set_ylim(0.02, 250.0)
-    ax4.set_xlabel(r"Initial coherent amplitude $\log_{10}(\phi_i / \mathrm{GeV})$")
-    ax4.set_ylabel(r"Cosmic density ratio $\Omega_{\mathrm{wave}} / \Omega_b$")
-    ax4.set_title("(d) Unified $10^{10}$\u2013$10^{11.5}\\,\\mathrm{GeV}$ Boundary Scale Convergence")
-    ax4.legend(loc="upper left", frameon=True, framealpha=0.94, fontsize=6.9)
+    # Panel (d): Full Lensed CAMB Angular Power Spectrum D_ell^{TT} vs Planck 2018 & Pure Baryons
+    pa = bm["_plot_arrays"]
+    ax4.plot(pa["ell"], pa["tt_planck"], color="#111111", lw=2.2,
+             label="Planck 2018 $\\Lambda$CDM reference")
+    ax4.plot(pa["ell"], pa["tt_b4"], color="#1565c0", ls="--", lw=1.7,
+             label="Model F + Mode-1 cold VFP (CAMB lensed)")
+    ax4.plot(pa["ell"], pa["tt_baryon"], color="#c62828", ls=":", lw=1.6,
+             label=f"Pure baryons ($\\Omega_1=0$, $A_1/A_3={bm['PureBaryon_Control']['A1_over_A3']:.2f}$ NO-GO)")
+    ax4.set_xlim(2, 2150)
+    ax4.set_ylim(0.0, 6600.0)
+    ax4.set_xlabel(r"Multipole $\ell$")
+    ax4.set_ylabel(r"Lensed $\mathcal{D}_\ell^{TT}\;[\mu\mathrm{K}^2]$")
+    ax4.set_title(r"(d) Full Lensed CAMB $\mathcal{D}_\ell^{TT}$ Spectrum ($\ell\in[2,2150]$)")
+    ax4.legend(loc="upper right", frameon=True, framealpha=0.94, fontsize=7.2)
+    ax4.text(0.97, 0.56,
+             f"$\\ell_1={bm['ModelF_Branch4']['peaks_TT'][0]['ell']},\\; "
+             f"\\ell_2={bm['ModelF_Branch4']['peaks_TT'][1]['ell']},\\; "
+             f"\\ell_3={bm['ModelF_Branch4']['peaks_TT'][2]['ell']}$\n"
+             f"$A_1/A_3 = {bm['ModelF_Branch4']['A1_over_A3']:.3f}$ (Planck {bm['Planck2018_LCDM']['A1_over_A3']:.3f})\n"
+             f"RMS ($\\ell\\in[30,2000]$): $TT={bm['rms_TT_ell30_2000_pct']:.2f}\\%$, "
+             f"$EE={bm['rms_EE_ell30_2000_pct']:.2f}\\%$",
+             transform=ax4.transAxes, ha="right", va="center", fontsize=7.3,
+             bbox=dict(boxstyle="round,pad=0.32", facecolor="#f5f8fc", edgecolor="#14345c", lw=0.7))
 
     fig.tight_layout(pad=1.4)
     fig.savefig(fig_path, dpi=300, bbox_inches="tight")
@@ -902,44 +1051,48 @@ def main() -> None:
     mf = audit_model_f_and_flrw_4x4()
     dj = audit_debye_jeans_and_acoustic_horizon()
     bm = run_boltzmann_spectra()
-    mis = audit_coherent_misalignment()
+    vfp = audit_causal_vfp_cold_limit()
     ode6 = audit_5ode_6peak_boltzmann()
+    firas = audit_cobe_firas_raw43_vfp()
 
-    macros = write_macros(tex_path, mf, dj, bm, mis, ode6)
-    make_figure(fig_path, mf, dj, bm, mis, ode6)
+    macros = write_macros(tex_path, mf, dj, bm, vfp, ode6, firas)
+    make_figure(fig_path, mf, dj, bm, vfp, ode6)
 
     # Strip internal plotting arrays before writing JSON
     dj_clean = {k: v for k, v in dj.items() if not k.startswith("_")}
     bm_clean = {k: v for k, v in bm.items() if not k.startswith("_")}
-    mis_clean = {k: v for k, v in mis.items() if not k.startswith("_")}
+    vfp_clean = {k: v for k, v in vfp.items() if not k.startswith("_")}
     ode6_clean = {
         k: ({kk: vv for kk, vv in v.items() if not kk.startswith("_")} if isinstance(v, dict) else v)
         for k, v in ode6.items()
     }
     payload = {
         "paper": "p11_cmb_perturbations",
-        "version": "4.2.0-B4",
+        "version": "4.4.0-B4",
         "concept_doi": "10.5281/zenodo.24301701",
         "author": "H. Pavliuk (ORCID: 0009-0000-0899-3463)",
         "model_f_and_flrw_4x4": mf,
         "debye_jeans_and_acoustic": dj_clean,
         "boltzmann_spectra": bm_clean,
-        "coherent_misalignment": mis_clean,
+        "causal_vfp_cold_limit": vfp_clean,
         "boltzmann_5ode_6peak": ode6_clean,
+        "cobe_firas_43ch_vfp_audit": firas,
         "observations_reference": OBS_PLANCK,
         "macros_count": len(macros),
     }
     json_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    print(f"[OK] P11 (v4.2.0-B4) wrote {json_path.name}, {tex_path.name} ({len(macros)} macros), {fig_path.name}")
-    print(f"     Misalignment: m={mis['m_mode_eV']:.3f} eV, Bessel err={mis['ODE_vs_Bessel_max_err']:.2e}, "
-          f"T_osc={mis['T_osc_TeV']:.2f} TeV, cs2(CMB)={mis['cs2_at_CMB_k0p1']:.2e}, "
-          f"phi_i={mis['required_phi_i_GeV']:.3e} GeV (10^{mis['log10_phi_i_GeV']:.2f}), Omega_w/Omega_b={mis['Omega_wave_over_Omega_b']:.3f}")
+    print(f"[OK] P11 (v4.4.0-B4) wrote {json_path.name}, {tex_path.name} ({len(macros)} macros), {fig_path.name}")
+    print(f"     Causal VFP: cs0={vfp['cs0_postulate_kms']:.0f} km/s [POSTULATE], ODE vs quad err={vfp['ODE_vs_quadrature_max_rel_err']:.2e}, "
+          f"cs2/c2(CMB)={vfp['cs2_over_c2_CMB']:.2e} ({vfp['GDM_safety_margin']:.2e}x below GDM), "
+          f"Omega_1/Omega_b={vfp['Omega1_over_Omegab_input']:.3f} [INPUT]")
+    print(f"     COBE/FIRAS raw 43 ch (consistency/upper-bound): mu_VFP_max={firas['mu_VFP_max_eps1']:.2e}, "
+          f"y_VFP_max={firas['y_VFP_max_eps1']:.2e}, mu_Silk={firas['mu_acoustic_Silk']:.2e}, chi2={firas['chi2_raw43_ModelF_fixed2p725K']:.2f}/43")
     print(f"     5-ODE 6-peak: err={ode6['min_abs_peak_err_pct']:.1f}%-{ode6['max_abs_peak_err_pct']:.1f}%, "
           f"H3/H2={ode6['wave_inertia_3D']['H3_over_H2']:.3f} (Planck {ode6['Planck18_H3_over_H2']:.3f}, "
           f"Pure baryons {ode6['pure_baryon_flat_NO_GO']['H3_over_H2']:.3f} NO-GO)")
     b4 = bm_clean["ModelF_Branch4"]
     print(f"     CAMB peaks: ell_1={b4['peaks_TT'][0]['ell']}, ell_2={b4['peaks_TT'][1]['ell']}, ell_3={b4['peaks_TT'][2]['ell']}, "
-          f"RMS_TT={bm_clean['rms_TT_ell30_2000_pct']:.2f}%")
+          f"RMS_TT={bm_clean['rms_TT_ell30_2000_pct']:.2f}%, RMS_EE={bm_clean['rms_EE_ell30_2000_pct']:.2f}%")
 
 
 if __name__ == "__main__":

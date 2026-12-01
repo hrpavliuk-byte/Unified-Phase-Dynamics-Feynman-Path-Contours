@@ -1,6 +1,6 @@
 {
   "paper": "P02_Yang_Mills_R4",
-  "version": "v4.2.0-B4",
+  "version": "v4.3.0-B4",
   "concept_doi": "10.5281/zenodo.24315867",
   "uv_os2_audit": {
     "N_v_gluons": 8,
@@ -980,6 +980,41 @@
     "alpha_prime_open_legacy": 0.8220813176234263,
     "alpha_prime_closed_legacy": 0.20552032940585657
   },
+  "nambu_goto_wave_ring": {
+    "m_V_bar_GeV": 0.77896,
+    "sqrt_sigma_res_GeV": 0.43948111800036027,
+    "planar_2sigma_regime": {
+      "alpha_fm_minus2": 62.332904650829505,
+      "Delta_0pp_GeV": 1.55792,
+      "spectral_solver_rel_err": 2.4141889173491327e-13,
+      "first_radial_excitation_over_ground": 2.236067977499526,
+      "R_rms_fm": 0.08956252307686206
+    },
+    "casimir_9_4_sigma_regime": {
+      "alpha_fm_minus2": 70.12451773218321,
+      "Delta_0pp_GeV": 1.6524236948192192,
+      "spectral_solver_rel_err": 2.727948940561111e-13,
+      "first_radial_excitation_over_ground": 2.2360679775005576,
+      "R_rms_fm": 0.08444035654376775
+    },
+    "casimir_9_4_at_440MeV": {
+      "alpha_fm_minus2": 70.29020325823767,
+      "Delta_0pp_GeV": 1.6543746612564603,
+      "spectral_solver_rel_err": 3.4239244189117836e-13,
+      "first_radial_excitation_over_ground": 2.23606797750071,
+      "R_rms_fm": 0.08434077795046384
+    },
+    "planar_ratio_over_sqrt_sigma": 3.5449077018110318,
+    "planar_rel_diff_AT2020_pct": 4.1088899210288385,
+    "adjoint_ratio_over_sqrt_sigma": 3.7599424119465,
+    "adjoint_rel_diff_AT2020_pct": 10.424153067444943,
+    "AT2020_0pp_at_sqrt_sigma_res_GeV": 1.4964332067912267,
+    "radial_excitation_planar_over_sqrt_sigma": 7.926654595212022,
+    "radial_excitation_rel_diff_AT2020_0pp_star_pct": 35.38265747586715,
+    "two_pp_over_0pp_ring_min": 3.0,
+    "two_pp_over_0pp_AT2020": 1.4372980910425845,
+    "status": "Ring model describes at most the 0++ ground state; excited states are treated by the Salpeter section"
+  },
   "two_gluon_salpeter": {
     "params": {
       "m_g_over_sqrt_sigma": 1.05,
@@ -1003,35 +1038,35 @@
       "2++": {
         "model_M_over_sqrt_sigma": 5.104731659967475,
         "model_GeV_sommer": 2.4278103774805304,
-        "AT2020_M_over_sqrt_sigma": 4.73,
-        "AT2020_err": 0.07,
-        "rel_err_pct": 7.922445242441312,
-        "pull_sigma": 5.3533094281067735
+        "AT2020_M_over_sqrt_sigma": 4.894,
+        "AT2020_err": 0.02,
+        "rel_err_pct": 4.305918675265109,
+        "pull_sigma": 10.536582998373722
       },
       "0-+": {
         "model_M_over_sqrt_sigma": 6.302932190318676,
         "model_GeV_sommer": 2.9976745497155615,
-        "AT2020_M_over_sqrt_sigma": 5.12,
-        "AT2020_err": 0.1,
-        "rel_err_pct": 23.104144342161632,
-        "pull_sigma": 11.829321903186756
+        "AT2020_M_over_sqrt_sigma": 5.276,
+        "AT2020_err": 0.045,
+        "rel_err_pct": 19.46421892188544,
+        "pull_sigma": 22.82071534041502
       },
       "0++*": {
         "model_M_over_sqrt_sigma": 6.319006806889831,
         "model_GeV_sommer": 3.0053196373568034,
-        "AT2020_M_over_sqrt_sigma": 5.67,
-        "AT2020_err": 0.14,
-        "rel_err_pct": 11.446328163841821,
-        "pull_sigma": 4.635762906355938
+        "AT2020_M_over_sqrt_sigma": 5.855,
+        "AT2020_err": 0.041,
+        "rel_err_pct": 7.924966812806675,
+        "pull_sigma": 11.317239192434899
       }
     },
     "ratios": {
       "M2pp_over_M0pp_model": 1.5812235397111072,
-      "M2pp_over_M0pp_AT2020": 1.3891336270190897,
+      "M2pp_over_M0pp_AT2020": 1.4372980910425845,
       "M0mp_over_M0pp_model": 1.9523738782771356,
-      "M0mp_over_M0pp_AT2020": 1.5036710719530104,
+      "M0mp_over_M0pp_AT2020": 1.5494860499265786,
       "M0pp_star_over_M0pp_model": 1.9573530943862745,
-      "M0pp_star_over_M0pp_AT2020": 1.6651982378854626
+      "M0pp_star_over_M0pp_AT2020": 1.719530102790015
     }
   },
   "rg_bridge": {

@@ -49,7 +49,7 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{updSlate}H. Pavliuk --- Paper P02 (v4.2.0-B4): Constructive 4D $SU(3)$ Yang--Mills Theory on $\mathbb{R}^4$}
+\fancyhead[L]{\small\color{updSlate}H. Pavliuk --- Paper P02 (v4.3.0-B4): Constructive 4D $SU(3)$ Yang--Mills Theory on $\mathbb{R}^4$}
 \fancyhead[R]{\small\color{updSlate}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
@@ -65,7 +65,7 @@
 
 \author{\textbf{H. Pavliuk} (Hryhorii Pavliuk)\thanks{ORCID: \href{https://orcid.org/0009-0000-0899-3463}{0009-0000-0899-3463}. Independent Researcher. Paper Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24315867}{10.5281/zenodo.24315867}. Core Monograph Concept DOI: \href{https://doi.org/10.5281/zenodo.24226129}{10.5281/zenodo.24226129}. Repository: \url{https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours}.}}
 
-\date{\vspace{-0.3em}Branch 4 Unified Edition (v4.2.0-B4) --- November 29, 2026}
+\date{\vspace{-0.3em}Branch 4 Unified Edition (v4.3.0-B4) --- November 29, 2026}
 
 \begin{document}
 \maketitle
@@ -73,14 +73,14 @@
 
 \begin{abstract}\small\sloppy
 \noindent
-We formulate and computationally audit the gravity-decoupled ($G \to 0$) pure four-dimensional $SU(3)_c$ Yang--Mills sector of the universal Feynman path-contour master-functional $\mathbf{\Psi}[\Sigma]$~\cite{PavliukMono} on flat Euclidean space $\mathbb{R}^4$, upgraded to Branch~4 edition \texttt{v4.2.0-B4}. Every numerical result is produced deterministically in isolated Python mode (\path{code/verify_p02_yang_mills_r4.py}) and injected via 44 programmatic LaTeX macros in \path{numbers_p02_yang_mills_r4.tex} with zero hardcoded outputs.
+We formulate and computationally audit the gravity-decoupled ($G \to 0$) pure four-dimensional $SU(3)_c$ Yang--Mills sector of the universal Feynman path-contour master-functional $\mathbf{\Psi}[\Sigma]$~\cite{PavliukMono} on flat Euclidean space $\mathbb{R}^4$, upgraded to Branch~4 edition \texttt{v4.3.0-B4}. Every numerical result is produced deterministically in isolated Python mode (\path{code/verify_p02_yang_mills_r4.py}) and injected via 53 programmatic LaTeX macros in \path{numbers_p02_yang_mills_r4.tex} with zero hardcoded outputs.
 
 Six interconnected pillars are established with explicit epistemic provenance (\tagAxiom, \tagDerived, \tagInput, \tagModel, \tagPostulate, \tagOpen):
 (1)~\textbf{UV regulator OS2 audit:} pure $SU(3)_c$ glue ($N_v = 8$, $\mathcal{A}_1 = -32 < 0$) decouples autonomously as $G \to 0$. Replacing the legacy entire quartic form factor $\mathcal{E}_2(k) = e^{-s_{\min}^2 k^4}$ ($\max|F|=\PtwoMaxAbsEtwo$ at $|k|=3s_{\min}^{-1/2}$, $\min S_{\mathcal{E}_2} = \PtwoSEtwomin$, UV Hankel $\PtwoEtwoHankel$) by the rational \textbf{double quartic Lee--Wick / Anselmi fakeon propagator} $G_{\mathrm{LW}}^{(2)}(k) = [k^2(1 + s_{\min}^2 k^4)^2]^{-1}$ ($s_{\min} = \PtwoSminBfour\,\mathrm{m}^2$, $M_{\mathrm{UV}} = \PtwoMuvBfour\,\mathrm{GeV}$) eliminates complex-plane growth wedges ($\max|F|=\PtwoMaxAbsLWtwo$), preserves strict Schwinger positivity ($\min S_{\mathrm{LW}}^{(2)} = \PtwoSLWmin > 0$, quadrature agreement $\PtwoPFRelErr$), and reduces the IR Hankel residual to $\PtwoLWtwoHankelIR$, complemented by exact lattice heat-kernel OS2 across 16 $SU(3)$ irreps.
 (2)~\textbf{Physical UV coherence floor $a_{\min} = r_0 = 2\ell_P$ closure (\tagDerived):} at $\mu_{\mathrm{UV}} = M_{\mathrm{Pl}}/2 = \PtwoMuUVrZero\,\mathrm{GeV}$, pure $SU(3)_c$ sits deep in asymptotic freedom ($\alpha_s(r_0) = \PtwoAlphaSrZero$, Wilson coupling $\beta(r_0) = \PtwoBetaWrZero$) with strictly positive heat-kernel transfer weight $c_{\mathrm{fund}}(r_0) = \PtwoCFundrZero > 0$; exactly $\PtwoNMKSteps$ finite two-loop Migdal--Kadanoff blocking steps reach $\mu_{\mathrm{conf}} = \PtwoMuConfGeV\,\mathrm{GeV}$ and drive the 't~Hooft--Tomboulis twisted vortex free energy to $F_{\mathrm{vortex}}(1.5\,\mathrm{fm}) = \PtwoFVortex$, establishing physical confinement ($\sigma > 0$) and a positive mass gap ($\Delta > 0$).
 (3)~\textbf{Balaban--Tomboulis smooth UV--IR crossover bridge (\tagDerived/\tagModel):} connecting Tomboulis--Yaffe strong-coupling center-vortex confinement ($\beta \le 5.0$) smoothly into Ba\l{}aban two-loop asymptotic freedom ($\beta \ge 7.0$) reproduces 16 published 4D $SU(3)_c$ lattice plaquette benchmarks across $\beta \in [1, 10]$ with RMS $\PtwoBridgePlaqRMS$, displays a smooth finite specific-heat peak $C_V = \PtwoBridgeCVPeak$ at $\beta_c = \PtwoBridgeBetaC$ (zero first-order deconfining jump), matches Necco--Sommer (2002) string tensions across $\beta \in [5.7, 6.92]$ via tadpole-improved two-loop scaling to $\PtwoBridgeSigRMS\%$ RMS, and maintains heat-kernel OS2 positivity everywhere ($\min c_{\mathrm{fund}} = \PtwoBridgeCFundMin > 0$). The pure-mathematics idealization $r_0 \equiv 0$, $a \to 0$ on $\mathbb{R}^4$ is cleanly isolated as \tagOpen\ to a single uniform-in-$a$ analytic lemma across $\beta \in [5.4, 6.2]$.
 (4)~\textbf{$\mathbb{Z}_3$ center-vortex area law and adjoint screening:} Poisson summation yields $\sigma = \frac{3}{2}\rho_v$ ($\rho_v = \PtwoRhoVSomFm\,\mathrm{fm}^{-2}$ at Sommer $475.6\,\mathrm{MeV}$; $\PtwoRhoVLegFm\,\mathrm{fm}^{-2}$ at $440\,\mathrm{MeV}$) and $\sigma_{\mathbf{8}}^{\mathrm{vortex}} \equiv 0$.
-(5)~\textbf{Scale-free $2\sqrt{\pi}$ and finite-core thick flux tube:} $\Delta_{0^{++}}/\sqrt{\sigma} = 2\sqrt{\pi} = \PtwoTwoSqrtPi$ matches Chen et~al.~\cite{Chen2006} ($\PtwoChenLat$) at $\PtwoChenPull\sigma$ and Morningstar--Peardon~\cite{MP1999} at $\PtwoMPPull\sigma$ ($\PtwoDeltaSomGeV\,\mathrm{GeV}$ Sommer vs.\ $\PtwoDeltaLegGeV\,\mathrm{GeV}$ legacy), while finite-core L\"uscher regularization lifts $\PtwoCoreZero$ ($r_{\mathrm{core}}=0$) to $\PtwoCoreThreeFive$ at $r_{\mathrm{core}} = 0.35\,\mathrm{fm}$ ($\PtwoCoreThreeFiveDiff\%$ vs.\ AT2020~\cite{AT2020}).
+(5)~\textbf{Quantized Nambu--Goto ring (ground state only), scale-free $2\sqrt{\pi}$, and thick flux tube:} quantizing the radial S-wave Nambu--Goto closed ring $-\psi''(R) + \alpha^2 R^2\psi(R) = (\omega^2/c^2)\psi(R)$ ($\psi'(0)=0$, spectral error $\PtwoNGRelErr$) gives $\Delta_{0^{++}}/\sqrt{\sigma} = 2\sqrt{\pi}$ for the folded $2\sigma$ ring ($\PtwoNGPlanarGeV\,\mathrm{GeV}$ at $\bar{m}_V = 778.96\,\mathrm{MeV}$) and $\PtwoNGAdjRatio$ for the $\frac{9}{4}\sigma$ octet ring ($\PtwoNGAdjDiffPct\%$ vs.\ AT2020; at the same $\sqrt{\sigma_{\mathrm{res}}}$ the lattice value is $\PtwoNGLatAtRes\,\mathrm{GeV}$), while its own radial excitation ($\PtwoNGRadialRatio$, $\PtwoNGRadialDiffPct\%$ vs.\ $0^{++*}$) shows that the ring describes at most the ground state; $\Delta_{0^{++}}/\sqrt{\sigma} = 2\sqrt{\pi} = \PtwoTwoSqrtPi$ matches Chen et~al.~\cite{Chen2006} ($\PtwoChenLat$) at $\PtwoChenPull\sigma$ and Morningstar--Peardon~\cite{MP1999} at $\PtwoMPPull\sigma$ ($\PtwoDeltaSomGeV\,\mathrm{GeV}$ Sommer vs.\ $\PtwoDeltaLegGeV\,\mathrm{GeV}$ legacy), and finite-core L\"uscher regularization lifts $\PtwoCoreZero$ ($r_{\mathrm{core}}=0$) to $\PtwoCoreThreeFive$ at $r_{\mathrm{core}} = 0.35\,\mathrm{fm}$ ($\PtwoCoreThreeFiveDiff\%$ vs.\ AT2020~\cite{AT2020}).
 (6)~\textbf{Casimir Salpeter spectroscopy and two-loop RG bridge:} exact $SU(3)$ factors reproduce $0^{++}(\PtwoSalpZeroPP) < 2^{++}(\PtwoSalpTwoPP) < 0^{-+}(\PtwoSalpZeroMP) < 0^{++*}(\PtwoSalpZeroPPStar)$ ($M_{2^{++}}/M_{0^{++}} = \PtwoRatioTwoMod$ vs.\ $\PtwoRatioTwoLat$; $\PtwoSalpZeroMPErr\%$ $0^{-+}$ gap \tagOpen), while $C_F \alpha_s^{(2\text{-loop})}(\mu_{\mathrm{conf}}) = 1$ yields $\mu_{\mathrm{conf}}/\Lambda_{\overline{\mathrm{MS}}} = \PtwoRGTwoLoop$ vs.\ lattice $\PtwoRGLat \pm \PtwoRGLatErr$ ($\PtwoRGPull\sigma$) with $g_0^2(M_{\mathrm{UV}}) = \PtwoGsqMuvTwo$.
 \end{abstract}
 
@@ -101,7 +101,7 @@ Taking the strict flat-space decoupling limit $G \to 0$ on flat Euclidean $\math
 \end{equation}
 evaluated in finite-dimensional irreducible representations $R = (p, q)$ of $SU(3)$ of Weyl dimension $d_{(p,q)} = \frac{1}{2}(p+1)(q+1)(p+q+2)$ and quadratic Casimir $C_2(p,q) = \frac{1}{3}(p^2 + q^2 + pq + 3p + 3q)$.
 
-\begin{epistemicbox}{Branch 4 Epistemic Provenance Protocol (v4.2.0-B4)}
+\begin{epistemicbox}{Branch 4 Epistemic Provenance Protocol (v4.3.0-B4)}
 Every claim in this study carries one of six explicit tags: \tagAxiom\ (foundational postulate of $\mathbf{\Psi}[\Sigma]$), \tagDerived\ (analytical theorem or exact numerical identity), \tagInput\ (external lattice QCD or CODATA benchmark), \tagModel\ (effective phenomenological parametrization), \tagPostulate\ (falsifiable structural ansatz), and \tagOpen\ (explicitly unsolved non-perturbative channel or pure-mathematics idealization). Every numerical entry is generated programmatically by \texttt{python -I} \path{code/verify_p02_yang_mills_r4.py}.
 \end{epistemicbox}
 
@@ -176,7 +176,7 @@ Lattice heat kernel $K_\beta(U_{\partial p})$ ($\beta=6.0$, 16 irreps) & Local $
 \section{Physical UV Coherence Floor $a_{\min}=r_0=2\ell_P$ and 4D $SU(3)_c$ Balaban--Tomboulis UV--IR Crossover Bridge}
 \label{sec:floor_crossover}
 
-A central advance of Branch~4 edition \texttt{v4.2.0-B4} is separating the \emph{physical} non-perturbative closure of 4D $SU(3)_c$ Yang--Mills theory at the universal UPD ultraviolet coherence floor $a_{\min} = r_0 = 2\ell_P > 0$ from the \emph{pure-mathematics} $r_0 \equiv 0$, $a \to 0$ continuum idealization on $\mathbb{R}^4$, and mapping the complete coupling axis $\beta = 6/g_0^2 \in [0.4, 10.5]$ connecting strong-coupling center-vortex confinement to two-loop asymptotic freedom.
+A central advance of Branch~4 edition \texttt{v4.3.0-B4} is separating the \emph{physical} non-perturbative closure of 4D $SU(3)_c$ Yang--Mills theory at the universal UPD ultraviolet coherence floor $a_{\min} = r_0 = 2\ell_P > 0$ from the \emph{pure-mathematics} $r_0 \equiv 0$, $a \to 0$ continuum idealization on $\mathbb{R}^4$, and mapping the complete coupling axis $\beta = 6/g_0^2 \in [0.4, 10.5]$ connecting strong-coupling center-vortex confinement to two-loop asymptotic freedom.
 
 \subsection{Physical Closure at $a_{\min} = r_0 = 2\ell_P$ via Finite Two-Loop Migdal--Kadanoff Blocking}
 \label{sec:physical_floor}
@@ -287,6 +287,16 @@ Setting $dE/dR = 0$ determines the unique minimum $R_* = \frac{1}{2\sqrt{\pi}}\f
   \label{eq:two_sqrt_pi}
 \end{equation}
 
+\paragraph{Quantized Radial Nambu--Goto Wave Ring (\tagDerived\ / \tagModel).}
+Equation~\eqref{eq:two_sqrt_pi} emerges directly as the exact quantum ground state of a relativistic circular Nambu--Goto flux ring of radius $R \in [0, \infty)$ and loop string tension $\sigma_{\mathrm{loop}}$. Quantizing the squared-mass operator $M^2 = P_R^2 c^2 + (2\pi\sigma_{\mathrm{loop}} R)^2$ in the radial S-wave ($\psi'(0) = 0$) yields the exact one-dimensional radial harmonic-oscillator wave equation:
+\begin{equation}
+  -\psi''(R) + \alpha^2 R^2\psi(R) \;=\; \frac{\omega^2}{c^2}\psi(R),
+  \qquad \alpha \;=\; \frac{2\pi\sigma_{\mathrm{loop}}}{(\hbar c)^2},
+  \qquad \psi_0(R) \;=\; \left(\frac{4\alpha}{\pi}\right)^{\!1/4} e^{-\frac{1}{2}\alpha R^2},
+  \label{eq:ng_wave_ring}
+\end{equation}
+verified numerically via an even-parity Fourier spectral solver to relative error $\PtwoNGRelErr$, with ground-state mass $\Delta_{0^{++}} = \hbar c\sqrt{\alpha} = \sqrt{2\pi\sigma_{\mathrm{loop}}}$ and RMS radius $R_0 = (2\alpha)^{-1/2}$. In scale-free units the two standard loop tensions give: (I)~folded fundamental double strand ($\sigma_{\mathrm{loop}} = 2\sigma$): $\Delta_{0^{++}}/\sqrt{\sigma} = 2\sqrt{\pi} = \PtwoTwoSqrtPi$ ($+4.1\%$ vs.\ AT2020~\cite{AT2020}); (II)~closed color-octet Casimir ring ($\sigma_{\mathrm{loop}} = \frac{9}{4}\sigma$): $\frac{3}{\sqrt{2}}\sqrt{\pi} = \PtwoNGAdjRatio$ ($\PtwoNGAdjDiffPct\%$). Anchored to the vector-meson resonator $\bar{m}_V = \frac{1}{2}(m_\rho + m_\omega) = 778.96\,\mathrm{MeV} = \sqrt{\pi\sigma_{\mathrm{res}}}$ ($\sqrt{\sigma_{\mathrm{res}}} = 439.48\,\mathrm{MeV}$, \tagModel), these read $\PtwoNGPlanarGeV\,\mathrm{GeV}$ and $\PtwoNGCasimirGeV\,\mathrm{GeV}$; however, the familiar $1.65\,\mathrm{GeV}$ lattice figure uses $\sqrt{\sigma} \approx 485\,\mathrm{MeV}$, and at the same $\sqrt{\sigma_{\mathrm{res}}}$ the AT2020 ratio corresponds to $\PtwoNGLatAtRes\,\mathrm{GeV}$, so the octet ring does \emph{not} match lattice directly and the folded $2\sigma$ variant is the closer one ($R_0 = \PtwoNGRadAdjFm\,\mathrm{fm}$). The ring describes at most the ground state: its first radial excitation (next even oscillator level, $\sqrt{5}\,\Delta_0$) gives $\PtwoNGRadialRatio\sqrt{\sigma}$ ($\PtwoNGRadialDiffPct\%$ vs.\ lattice $0^{++*}$), and any $m = 2$ phonon on a ring of radius $R_0$ gives $M_{2^{++}}/M_{0^{++}} \ge 3$ against lattice $\PtwoRatioTwoLat$. Excited states are therefore treated only in the Salpeter section below \tagModel.
+
 \paragraph{Sommer Scale-Setting Resolution (\tagDerived/\tagInput).}
 Comparing Eq.~\eqref{eq:two_sqrt_pi} directly in scale-free dimensionless units resolves the apparent tension between earlier $1.56\,\mathrm{GeV}$ flux-tube estimates and $1.65$--$1.73\,\mathrm{GeV}$ lattice QCD determinations purely as a \emph{scale-setting convention}:
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt]
@@ -335,9 +345,9 @@ so $V_C(r) = -3\alpha_s / \sqrt{r^2 + r_s^2}$. The smeared Breit--Fermi spin-spi
 State $J^{PC}$ & Channel $(L, S)$ & Salpeter $M/\sqrt{\sigma}$ & AT2020 Lattice $M/\sqrt{\sigma}$ & Rel.\ Diff. & Epistemic Tag \\
 \midrule
 $0^{++}$ & $1S\ (L=0, S=0)$ & $\PtwoSalpZeroPP$ & $3.405 \pm 0.021$ & $-5.2\%$ & \tagModel/\tagDerived \\
-$2^{++}$ & $1S\ (L=0, S=2)$ & $\PtwoSalpTwoPP$ & $4.730 \pm 0.070$ & $+7.9\%$ & \tagModel/\tagDerived \\
-$0^{-+}$ & $1P\ (L=1, S=1)$ & $\PtwoSalpZeroMP$ & $5.120 \pm 0.100$ & $\PtwoSalpZeroMPErr\%$ & \tagOpen\ ($F\tilde{F}$ gap) \\
-$0^{++*}$ & $2S\ (L=0, S=0)$ & $\PtwoSalpZeroPPStar$ & $5.670 \pm 0.140$ & $+11.4\%$ & \tagModel/\tagDerived \\
+$2^{++}$ & $1S\ (L=0, S=2)$ & $\PtwoSalpTwoPP$ & $4.894 \pm 0.020$ & $+4.3\%$ & \tagModel/\tagDerived \\
+$0^{-+}$ & $1P\ (L=1, S=1)$ & $\PtwoSalpZeroMP$ & $5.276 \pm 0.045$ & $\PtwoSalpZeroMPErr\%$ & \tagOpen\ ($F\tilde{F}$ gap) \\
+$0^{++*}$ & $2S\ (L=0, S=0)$ & $\PtwoSalpZeroPPStar$ & $5.855 \pm 0.041$ & $+7.9\%$ & \tagModel/\tagDerived \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -360,7 +370,7 @@ Running upward to the canonical Branch~4 fakeon scale $M_{\mathrm{UV}} = \PtwoMu
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{fig_p02_yang_mills_r4.png}
-  \caption{Four-panel computational audit of Paper~P02 (\texttt{v4.2.0-B4}, \texttt{code/\allowbreak verify\_p02\_\allowbreak yang\_mills\_r4.py}): (a)~Euclidean Schwinger propagator audit showing strict positivity $S_{\mathrm{LW}}^{(2)}(\tau;1) > 0$ vs.\ the negative dip of legacy $\mathcal{E}_2$ (zoom inset); (b)~physical UV floor $a_{\min}=r_0=2\ell_P$ closure ($\alpha_s(r_0)=\PtwoAlphaSrZero$, $\beta(r_0)=\PtwoBetaWrZero$, $c_{\mathrm{fund}}(r_0)=\PtwoCFundrZero>0$, $\PtwoNMKSteps$ finite MK steps) driving $F_{\mathrm{vortex}}(1.5\,\mathrm{fm})=\PtwoFVortex$; (c)~Balaban--Tomboulis smooth UV--IR crossover bridge matching 16 lattice QCD plaquettes (RMS $\PtwoBridgePlaqRMS$) with finite specific-heat peak $C_V=\PtwoBridgeCVPeak$ at $\beta_c=\PtwoBridgeBetaC$ (zero 1st-order jump, Necco--Sommer RMS $\PtwoBridgeSigRMS\%$, $\min c_{\mathrm{fund}}=\PtwoBridgeCFundMin>0$); (d)~two-gluon Casimir Salpeter 4-state spectrum vs.\ AT2020 ($\PtwoSalpZeroMPErr\%$ $0^{-+}$ \tagOpen\ gap), scale-free $2\sqrt{\pi}=\PtwoTwoSqrtPi$ ($\PtwoDeltaSomGeV\,\mathrm{GeV}$ Sommer), thick flux tube ($\PtwoCoreThreeFive$), and 2-loop RG bridge ($\PtwoRGTwoLoop$ vs.\ $\PtwoRGLat\pm\PtwoRGLatErr$, $\PtwoRGPull\sigma$).}
+  \caption{Four-panel computational audit of Paper~P02 (\texttt{v4.3.0-B4}, \texttt{code/\allowbreak verify\_p02\_\allowbreak yang\_mills\_r4.py}): (a)~Euclidean Schwinger propagator audit showing strict positivity $S_{\mathrm{LW}}^{(2)}(\tau;1) > 0$ vs.\ the negative dip of legacy $\mathcal{E}_2$ (zoom inset); (b)~physical UV floor $a_{\min}=r_0=2\ell_P$ closure ($\alpha_s(r_0)=\PtwoAlphaSrZero$, $\beta(r_0)=\PtwoBetaWrZero$, $c_{\mathrm{fund}}(r_0)=\PtwoCFundrZero>0$, $\PtwoNMKSteps$ finite MK steps) driving $F_{\mathrm{vortex}}(1.5\,\mathrm{fm})=\PtwoFVortex$; (c)~Balaban--Tomboulis smooth UV--IR crossover bridge matching 16 lattice QCD plaquettes (RMS $\PtwoBridgePlaqRMS$) with finite specific-heat peak $C_V=\PtwoBridgeCVPeak$ at $\beta_c=\PtwoBridgeBetaC$ (zero 1st-order jump, Necco--Sommer RMS $\PtwoBridgeSigRMS\%$, $\min c_{\mathrm{fund}}=\PtwoBridgeCFundMin>0$); (d)~two-gluon Casimir Salpeter 4-state spectrum vs.\ AT2020 ($\PtwoSalpZeroMPErr\%$ $0^{-+}$ \tagOpen\ gap), scale-free $2\sqrt{\pi}=\PtwoTwoSqrtPi$ ($\PtwoDeltaSomGeV\,\mathrm{GeV}$ Sommer), thick flux tube ($\PtwoCoreThreeFive$), and 2-loop RG bridge ($\PtwoRGTwoLoop$ vs.\ $\PtwoRGLat\pm\PtwoRGLatErr$, $\PtwoRGPull\sigma$).}
   \label{fig:p02_main}
 \end{figure}
 
@@ -368,7 +378,7 @@ Running upward to the canonical Branch~4 fakeon scale $M_{\mathrm{UV}} = \PtwoMu
 \section{Conclusions and Programme Synthesis}
 \label{sec:conclusions}
 
-This \texttt{v4.2.0-B4} Branch~4 edition establishes a sharp, fully auditable hierarchy of theorems, physical closures, effective models, and pure-mathematics open boundaries for 4D pure $SU(3)_c$ Yang--Mills theory on $\mathbb{R}^4$:
+This \texttt{v4.3.0-B4} Branch~4 edition establishes a sharp, fully auditable hierarchy of theorems, physical closures, effective models, and pure-mathematics open boundaries for 4D pure $SU(3)_c$ Yang--Mills theory on $\mathbb{R}^4$:
 (1)~the double quartic Lee--Wick / Anselmi fakeon propagator $G_{\mathrm{LW}}^{(2)}$ removes complex-plane growth wedges and guarantees $S_{\mathrm{LW}}^{(2)}(\tau;1) \ge \PtwoSLWmin > 0$, while the local lattice heat-kernel measure satisfies exact OS2 for all $a > 0$;
 (2)~at the physical UV coherence floor $a_{\min} = r_0 = 2\ell_P$ ($\mu_{\mathrm{UV}} = \PtwoMuUVrZero\,\mathrm{GeV}$), pure $SU(3)_c$ is constructively closed in $\PtwoNMKSteps$ finite two-loop Migdal--Kadanoff steps ($c_{\mathrm{fund}}(r_0) = \PtwoCFundrZero > 0$, $F_{\mathrm{vortex}}(1.5\,\mathrm{fm}) = \PtwoFVortex$, $\sigma > 0$, $\Delta > 0$);
 (3)~the Balaban--Tomboulis smooth UV--IR crossover bridge matches 16 lattice QCD plaquette benchmarks (RMS $\PtwoBridgePlaqRMS$), displays a smooth finite specific-heat peak $C_V = \PtwoBridgeCVPeak$ at $\beta_c = \PtwoBridgeBetaC$, reproduces Necco--Sommer string tensions to $\PtwoBridgeSigRMS\%$ RMS, preserves heat-kernel OS2 everywhere ($\min c_{\mathrm{fund}} = \PtwoBridgeCFundMin > 0$), and isolates the pure-mathematics $r_0 \equiv 0$, $a \to 0$ continuum idealization sharply to a single uniform-in-$a$ crossover lemma across $\beta \in [5.4, 6.2]$;

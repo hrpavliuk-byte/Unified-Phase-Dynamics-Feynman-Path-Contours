@@ -1,6 +1,6 @@
 {
   "paper": "p11_cmb_perturbations",
-  "version": "4.2.0-B4",
+  "version": "4.4.0-B4",
   "concept_doi": "10.5281/zenodo.24301701",
   "author": "H. Pavliuk (ORCID: 0009-0000-0899-3463)",
   "model_f_and_flrw_4x4": {
@@ -55,48 +55,48 @@
     "multi_redshift_table": [
       {
         "z": 1100.0,
-        "c_s_bg_km_s": 5.199999999999999e-06,
-        "cs2_over_c2": 3.0086057515689846e-22,
-        "w1_bg": 1.5043028757844923e-22,
-        "k_J_h_Mpc": 399260364.6211285,
-        "psi_over_PhiN": 3.136588936332117e-20,
-        "Phi_chi_over_PhiN": 1.2198107719741452e-30
+        "c_s_bg_km_s": 8.801053004373862e-06,
+        "cs2_over_c2": 8.618424218112946e-22,
+        "w1_bg": 4.309212109056473e-22,
+        "k_J_h_Mpc": 235898351.59475592,
+        "psi_over_PhiN": 8.985043665841711e-20,
+        "Phi_chi_over_PhiN": 5.9140683977209535e-30
       },
       {
         "z": 14.2,
-        "c_s_bg_km_s": 0.172,
-        "cs2_over_c2": 3.2916639258290247e-13,
-        "w1_bg": 1.6458319629145123e-13,
-        "k_J_h_Mpc": 1418.2710244364737,
-        "psi_over_PhiN": 2.4857162000455876e-09,
-        "Phi_chi_over_PhiN": 2.316088949548634e-13
+        "c_s_bg_km_s": 0.17246127617351292,
+        "cs2_over_c2": 3.3093430205542436e-13,
+        "w1_bg": 1.6546715102771218e-13,
+        "k_J_h_Mpc": 1414.4776242850212,
+        "psi_over_PhiN": 2.4990666553293025e-09,
+        "Phi_chi_over_PhiN": 2.3347730954754465e-13
       },
       {
         "z": 3.0,
-        "c_s_bg_km_s": 3.32,
-        "cs2_over_c2": 1.2264073977845404e-10,
-        "w1_bg": 6.132036988922702e-11,
-        "k_J_h_Mpc": 37.69274749629074,
-        "psi_over_PhiN": 3.5192724167214923e-06,
-        "Phi_chi_over_PhiN": 2.405188103735065e-08
+        "c_s_bg_km_s": 3.330762601859176,
+        "cs2_over_c2": 1.234371692359656e-10,
+        "w1_bg": 6.17185846179828e-11,
+        "k_J_h_Mpc": 37.57095195491694,
+        "psi_over_PhiN": 3.5421265050015452e-06,
+        "Phi_chi_over_PhiN": 2.4286549681686487e-08
       },
       {
         "z": 1.0,
-        "c_s_bg_km_s": 14.2,
-        "cs2_over_c2": 2.2435475730265164e-09,
-        "w1_bg": 1.1217737865132582e-09,
-        "k_J_h_Mpc": 6.231499100177166,
-        "psi_over_PhiN": 0.00012874459766240573,
-        "Phi_chi_over_PhiN": 7.526243031231298e-06
+        "c_s_bg_km_s": 13.530721440767662,
+        "cs2_over_c2": 2.0370444258798662e-09,
+        "w1_bg": 1.0185222129399331e-09,
+        "k_J_h_Mpc": 6.539731647708465,
+        "psi_over_PhiN": 0.00011689592678924672,
+        "Phi_chi_over_PhiN": 6.5115410732834906e-06
       },
       {
         "z": 0.0,
-        "c_s_bg_km_s": 35.6,
-        "cs2_over_c2": 1.4101281750401138e-08,
-        "w1_bg": 7.050640875200569e-09,
-        "k_J_h_Mpc": 1.7575831697708604,
-        "psi_over_PhiN": 0.0016159795302459104,
-        "Phi_chi_over_PhiN": 0.0004733185192690575
+        "c_s_bg_km_s": 35.660159062324354,
+        "cs2_over_c2": 1.4148980439117446e-08,
+        "w1_bg": 7.074490219558723e-09,
+        "k_J_h_Mpc": 1.7546181085307886,
+        "psi_over_PhiN": 0.0016214368443699541,
+        "Phi_chi_over_PhiN": 0.00047571820382384016
       }
     ],
     "acoustic_benchmark": {
@@ -247,33 +247,30 @@
     "rms_TT_ell30_2000_pct": 0.41955139735694025,
     "rms_EE_ell30_2000_pct": 0.5828952126829271
   },
-  "coherent_misalignment": {
-    "m_mode_eV": 11.847775698878166,
-    "ODE_vs_Bessel_max_err": 9.38030199404416e-07,
-    "kappa_rad_analytic": 0.4026246864822428,
-    "kappa_rad_numerical": 0.40313306399245635,
-    "late_cycle_avg_w": -0.0014160111402303432,
-    "T_osc_GeV": 53018.787279141536,
-    "T_osc_TeV": 53.018787279141534,
-    "Omega_wave_over_Omega_b": 5.364327223960661,
-    "required_phi_i_GeV": 327428142818.49664,
-    "log10_phi_i_GeV": 11.51511600478119,
-    "phi_i_over_MPl": 2.6818807822039385e-08,
-    "cs2_at_CMB_k0p1": 8.66937346701961e-58,
-    "cs2_at_LymanAlpha_k10": 1.1653548655511914e-58,
-    "unified_intermediate_boundary_GeV": {
-      "P11_phi_i_GeV": 327428142818.49664,
-      "P11_log10_phi_i": 11.51511600478119,
-      "P23_Higgs_mu_inst_log10_band": [
-        9.61,
-        11.29
-      ],
-      "P24_Nelson_Barr_log10_band": [
-        10.0,
-        11.0
-      ],
-      "P25B_leptogenesis_M1_GeV": 250000000000.0,
-      "P25B_log10_M1": 11.397940008672037
+  "causal_vfp_cold_limit": {
+    "cs0_postulate_kms": 500.0,
+    "alpha_theta_postulate": 0.1,
+    "tau_rel_postulate_Gyr": 7.376840352081248,
+    "ODE_vs_quadrature_max_rel_err": 7.649028401326604e-12,
+    "z_star": 1089.9,
+    "cs_bg_zstar_kms": 9.003159398743577e-06,
+    "cs2_over_c2_CMB": 9.018794113999836e-22,
+    "w1_CMB": 4.509397056999918e-22,
+    "Planck_GDM_99p7CL_bound": 3.21e-06,
+    "GDM_safety_margin": 3559234149737525.0,
+    "cs2_over_c2_LymanAlpha_z3": 1.2343716923596568e-10,
+    "unrelaxed_constant_cs0_NO_GO": {
+      "cs0_kms": 500.0,
+      "cs2_over_c2": 2.7816251401340463e-06,
+      "k_J_z0_h_Mpc": 0.12513992168768526,
+      "verdict": "NO-GO (erases galaxy/LSS scales k > 0.13 h/Mpc and hits GDM damping floor)"
+    },
+    "Omega1_over_Omegab_input": 5.326530612244898,
+    "Planck_omch2_over_ombh2_ref": 5.364327223960661,
+    "epistemic_tags": {
+      "cs0_alpha_theta_tau_rel": "POSTULATE",
+      "Omega1_over_Omegab": "INPUT (ab initio derivation from Psi[Sigma] OPEN)",
+      "cold_recombination_limit": "DERIVED from causal VFP ODE"
     }
   },
   "boltzmann_5ode_6peak": {
@@ -379,6 +376,16 @@
     "min_abs_peak_err_pct": 1.7390500683591312,
     "max_abs_peak_err_pct": 4.557337048323443
   },
+  "cobe_firas_43ch_vfp_audit": {
+    "n_channels": 43,
+    "epistemic_role": "Consistency / upper-bound check confirming VFP relaxation does not violate COBE/FIRAS; non-discriminating vs LambdaCDM because mu_VFP, y_VFP << mu_Silk.",
+    "mu_VFP_max_eps1": 1.0525706951870592e-31,
+    "y_VFP_max_eps1": 1.2259079848110467e-21,
+    "mu_acoustic_Silk": 1.401322690870475e-08,
+    "chi2_raw43_ModelF_fixed2p725K": 45.02589818739483,
+    "raw43_GLS_mu_95CL_bound": 7.25111193135327e-05,
+    "raw43_GLS_y_95CL_bound": 5.539260054218395e-06
+  },
   "observations_reference": {
     "H0": 67.36,
     "ombh2": 0.02237,
@@ -395,5 +402,5 @@
     "ell_A_err": 0.15,
     "GDM_cs2_99p7CL": 3.21e-06
   },
-  "macros_count": 51
+  "macros_count": 58
 }

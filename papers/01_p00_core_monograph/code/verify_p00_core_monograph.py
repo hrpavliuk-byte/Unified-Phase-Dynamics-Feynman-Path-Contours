@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Branch 4 Complete Unified Programme -- Core Monograph P00 (v5.2.0-B4, Grand Synthesis Edition)
+Branch 4 Complete Unified Programme -- Core Monograph P00 (v5.4.0-B4, Raw-Data Audit & Grand Synthesis Edition)
 Permanent Concept DOI: 10.5281/zenodo.24226129
 
 Author: H. Pavliuk (Hryhorii Pavliuk, ORCID: 0009-0000-0899-3463)
@@ -8,13 +8,14 @@ Author: H. Pavliuk (Hryhorii Pavliuk, ORCID: 0009-0000-0899-3463)
 100% Portable Verification, Cross-Consistency Aggregation, and Synthesis Engine:
   - Live structured mode (papers_28/p00_core_monograph/zenodo_github_en/code/):
       Reads live from all 29 sibling companion paper JSONs (p01..p29, including
-      the 15 newly upgraded v4.2.0-B4 Grand Synthesis volumes P01, P02, P03,
-      P04, P05, P06, P07, P08, P10, P11, P15, P20, P23, P26, P28 and the 5
-      v4.1.0-B4 boundary-state volumes P16, P17, P18, P24, P25) and the 5
-      Branch 4 foundation JSONs (release_v2_0_0), enforces 27 strict zero-drift,
-      boundary-state, and Grand Synthesis cross-paper assertions, writes a
-      compact portable snapshot data/branch4_29paper_snapshot.json, and
-      generates all outputs from that exact verified snapshot.
+      the 16 upgraded v4.2-v4.4-B4 Grand Synthesis & Raw-Data Audit volumes
+      P01, P02, P03, P04, P05, P06, P07, P08, P10, P11, P15, P20, P22, P23,
+      P26, P28 and the 6 v4.1.0-B4 boundary-state & raw-data volumes P14, P16,
+      P17, P18, P24, P25) and the 5 Branch 4 foundation JSONs (release_v2_0_0),
+      enforces 27 strict zero-drift, boundary-state, raw-data, and Grand
+      Synthesis cross-paper assertions, writes a compact portable snapshot
+      data/branch4_29paper_snapshot.json, and generates all outputs from that
+      exact verified snapshot.
   - Standalone flat mode (without sibling p01..p29 directories):
       Automatically falls back to branch4_29paper_snapshot.json, executes the
       exact same 27 consistency assertions, and produces byte-identical
@@ -75,28 +76,28 @@ CONSOLIDATED_DOI = "Consolidated in P00 (10.5281/zenodo.24226129)"
 #   - 14 early standalone technical modules consolidated directly into Core Monograph P00
 COMPANION_REGISTRY = [
     (1,  "p01_master_functional",      CONSOLIDATED_DOI,         "Ch. 1", "Master-Functional Psi[Sigma], Vacuum Floor r0=2lP & Fakeon G_LW^(2) [v4.2]"),
-    (2,  "p02_yang_mills_r4",          "10.5281/zenodo.24315867", "Ch. 2", "4D SU(3) Loop Measure, Physical Floor r0 & Balaban-Tomboulis Bridge [v4.2]"),
+    (2,  "p02_yang_mills_r4",          "10.5281/zenodo.24315867", "Ch. 2", "4D SU(3) Loop Measure, Nambu-Goto Ring & Balaban-Tomboulis [v4.3]"),
     (3,  "p03_emergent_gravitation",   "10.5281/zenodo.24348874", "Ch. 1", "Emergent Gravitation, 2->2 Scattering, TEGR & UV Shielding 8sqrt(3) [v4.2]"),
     (4,  "p04_regular_black_holes",    "10.5281/zenodo.24312841", "Ch. 4", "Regular Black Holes, Closure III-SE (kappa-=0) & Unitary Page Curve [v4.2]"),
     (5,  "p05_qnm_gw_echoes",          CONSOLIDATED_DOI,         "Ch. 4", "QNM, GW Echoes, Closure III-SE Cavity & Exp-Throat NEC No-Go [v4.2]"),
-    (6,  "p06_experimentum_crucis_1",  "10.5281/zenodo.24339964", "Ch. 6", "EC1: 7-Bound XENONnT, Unitary Baseline, Legacy Erratum & Tier-1/2 [v4.2, Erratum]"),
+    (6,  "p06_experimentum_crucis_1",  "10.5281/zenodo.24339964", "Ch. 6", "EC1: 7-Bound XENONnT, Unitary Baseline, Legacy Erratum & Tier-1/2 [v4.3, Erratum]"),
     (7,  "p07_quantum_galileo_wep",    "10.5281/zenodo.24408030", "Ch. 6", "Quantum Galileo, 1-Loop Quantum WEP (<1e-16) & 5-Test WEP/SEP [v4.2]"),
-    (8,  "p08_sparc_galaxies_rar",     "10.5281/zenodo.24293023", "Ch. 3", "SPARC 175 Galaxies, 3D BEC m_mode=11.85 eV, R_scr & ADM/WDM No-Go [v4.2]"),
+    (8,  "p08_sparc_galaxies_rar",     "10.5281/zenodo.24293023", "Ch. 3", "SPARC 175 Galaxies, Two-Mode VFP, Noether Recoil & Planck Control [v4.4]"),
     (9,  "p09_gaia_wide_binaries",     "10.5281/zenodo.24496118", "Ch. 3", "Gaia DR3 Wide Binaries, EFE & Local Tidal Screening"),
-    (10, "p10_relativistic_lensing",   "10.5281/zenodo.24293793", "Ch. 3", "Bullet/El Gordo Lensing & Dual-Phase Superfluid Meltdown (T/Tc=7.29) [v4.2]"),
-    (11, "p11_cmb_perturbations",      "10.5281/zenodo.24301701", "Ch. 3", "CMB CAMB TT/EE, Cold Misalignment (cs2=8.7e-58) & 5-ODE 6-Peak [v4.2]"),
+    (10, "p10_relativistic_lensing",   "10.5281/zenodo.24293793", "Ch. 3", "Bullet/El Gordo, Mistele+24 1 Mpc Lensing & Coma/Fornax 2D Audit [v4.3]"),
+    (11, "p11_cmb_perturbations",      "10.5281/zenodo.24301701", "Ch. 3", "CMB CAMB TT/EE, Causal VFP Cold Limit, 5-ODE 6-Peak & FIRAS 43ch [v4.4]"),
     (12, "p12_jwst_highz_galaxies",    CONSOLIDATED_DOI,         "Ch. 3", "JWST High-z Galaxies (z=14.2) via Causal Relaxation Lag"),
     (13, "p13_hubble_tension_kbc",     CONSOLIDATED_DOI,         "Ch. 3", "Hubble Tension Audit: Mode-2 & Local KBC Supervoid"),
-    (14, "p14_s8_cosmic_shear",        CONSOLIDATED_DOI,         "Ch. 3", "S_8 Tension & Nonlinear Cosmic Shear Suppression"),
-    (15, "p15_cosmological_constant",  "10.5281/zenodo.24338193", "Ch. 3", "Unimodular SDiff(M), Mode-2 & 0-Param Buchert-Wiltshire DESI Win [v4.2]"),
+    (14, "p14_s8_cosmic_shear",        CONSOLIDATED_DOI,         "Ch. 3", "S_8 Tension, Nonlinear Cosmic Shear & Planck-Locked SDSS DR16 [v4.1]"),
+    (15, "p15_cosmological_constant",  "10.5281/zenodo.24338193", "Ch. 3", "Unimodular SDiff(M), Mode-2 & Ext. 1-Param Buchert-Wiltshire DESI [v4.3]"),
     (16, "p16_primordial_inflation",   "10.5281/zenodo.24338709", "Ch. 3", "Primordial Inflation: Critical-Boundary xi R chi^2 [v4.1]"),
     (17, "p17_pbh_nanograv_sgwb",      CONSOLIDATED_DOI,         "Ch. 3", "PBH & NANOGrav SGWB: Phase-Boundary Walls vs 120 MeV PT [v4.1]"),
     (18, "p18_bbn_lithium",            CONSOLIDATED_DOI,         "Ch. 3", "BBN & Lithium Boundary Audit: NGC 6397 Closure [v4.1]"),
     (19, "p19_nuclear_eos_ns",         CONSOLIDATED_DOI,         "Ch. 2", "Phase Nuclear EOS with SLy Crust, NICER & GW170817"),
-    (20, "p20_voronoi_4d_gauge",       "10.5281/zenodo.24500936", "Ch. 2", "4D Foliated Voronoi SU(3), SO(4) Isotropy & Balaban-Tomboulis [v4.2]"),
+    (20, "p20_voronoi_4d_gauge",       "10.5281/zenodo.24500936", "Ch. 2", "4D Foliated Voronoi SU(3), SO(4) Isotropy & Balaban-Tomboulis [v4.3]"),
     (21, "p21_voronoi_3d_mass_gap",    CONSOLIDATED_DOI,         "Ch. 2", "Hamiltonian 3D Voronoi SU(3), Percolation & Mass Gap"),
-    (22, "p22_hadronic_nucleon_mass",  CONSOLIDATED_DOI,         "Ch. 2", "Hadronic Nucleon Mass & 3-Quark Y-Junction Flux Tube"),
-    (23, "p23_electroweak_higgs",      CONSOLIDATED_DOI,         "Ch. 5", "Higgs Veltman/MPP, 3D Vortex/Hopfion Flavor & 4-Way Convergence [v4.2]"),
+    (22, "p22_hadronic_nucleon_mass",  CONSOLIDATED_DOI,         "Ch. 2", "Hadronic Nucleon Mass, Chiral Model, 3-Loop RG & Spin/EM [v4.3]"),
+    (23, "p23_electroweak_higgs",      CONSOLIDATED_DOI,         "Ch. 5", "Higgs Veltman/MPP, 3D Vortex/Hopfion Flavor & 3-Way Convergence [v4.3]"),
     (24, "p24_strong_cp_problem",      CONSOLIDATED_DOI,         "Ch. 5", "Strong CP: 4x4 Boundary Nelson-Barr Closure [v4.1]"),
     (25, "p25_primordial_baryogenesis",CONSOLIDATED_DOI,         "Ch. 5", "Baryogenesis: Moving EW Wall & Dim-5 Leptogenesis [v4.1]"),
     (26, "p26_neutrino_mass_spectrum", "10.5281/zenodo.24445777", "Ch. 5", "Neutrino Seesaw/IR Anchor & Exact A4-Vortex PMNS Closure [v4.2]"),
@@ -107,7 +108,7 @@ COMPANION_REGISTRY = [
 
 ACTIVE_PUBLISHED_IDS = {2, 3, 4, 6, 7, 8, 9, 10, 11, 15, 16, 20, 26, 28, 29}
 CONSOLIDATED_IN_P00_IDS = {1, 5, 12, 13, 14, 17, 18, 19, 21, 22, 23, 24, 25, 27}
-GRAND_SYNTHESIS_V42_IDS = {1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 15, 20, 23, 26, 28}
+GRAND_SYNTHESIS_V42_IDS = {1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 15, 20, 22, 23, 26, 28}
 BOUNDARY_UPGRADED_IDS = {16, 17, 18, 23, 24, 25, 26}
 
 
@@ -190,10 +191,10 @@ def _build_live_snapshot(papers_root: Path, v2_data: Path) -> dict:
             record_doi = CONSOLIDATED_DOI
 
         j_ver = _norm_ver(obj)
-        if pid in GRAND_SYNTHESIS_V42_IDS and j_ver != "4.2.0-B4":
-            raise AssertionError(f"Expected 4.2.0-B4 in {slug}, got {j_ver}")
-        if pid in BOUNDARY_UPGRADED_IDS and j_ver not in {"4.1.0-B4", "4.2.0-B4"}:
-            raise AssertionError(f"Expected 4.1.0-B4 or 4.2.0-B4 in {slug}, got {j_ver}")
+        if pid in GRAND_SYNTHESIS_V42_IDS and j_ver not in {"4.2.0-B4", "4.3.0-B4", "4.4.0-B4"}:
+            raise AssertionError(f"Expected 4.2.0-B4..4.4.0-B4 in {slug}, got {j_ver}")
+        if pid in BOUNDARY_UPGRADED_IDS and j_ver not in {"4.1.0-B4", "4.2.0-B4", "4.3.0-B4", "4.4.0-B4"}:
+            raise AssertionError(f"Expected 4.1.0-B4..4.4.0-B4 in {slug}, got {j_ver}")
 
         num_files = sorted(en_dir.glob("numbers_*.tex"))
         macros_n = 0
@@ -431,16 +432,19 @@ def _build_live_snapshot(papers_root: Path, v2_data: Path) -> dict:
     p06_err = p06["legacy_erratum_audit"]
     p06_trl = p06["trl_hierarchy"]
     p07_1l = p07["one_loop_quantum_wep"]
-    p08_bec = p08["superfluid_bec_and_nogos"]
-    p10_bec = p10["dual_phase_superfluid_bullet"]
-    p11_mis = p11["coherent_misalignment"]
+    p08_deb = p08["debye_recoil_highz_and_ngc2419"]
+    p10_cl = p10["cluster_wave_and_member_galaxies"]
+    p10_ggl = p10["galaxy_galaxy_lensing"]["mistele2024_1Mpc_audit"]
+    p11_vfp = p11["causal_vfp_cold_limit"]
     p11_6pk = p11["boltzmann_5ode_6peak"]
     p15_bw = p15["buchert_wiltshire_void_wall"]
     p02_vf = p02["physical_uv_floor_r0"]
     p02_bt = p02["balaban_tomboulis_bridge"]
+    p02_ng = p02["nambu_goto_wave_ring"]
     p20_bt = p20["balaban_tomboulis_bridge"]
+    p22_v42 = p22["v42_zero_param_extensions"]
     p23_fl = p23["vortex_hopfion_flavor_micro_topology"]
-    p23_4w = p23["four_way_intermediate_convergence"]
+    p23_3w = p23["three_way_intermediate_convergence"]
     p26_a4 = p26["a4_vortex_pmns_closure"]
     p28_tb = p28["two_boundary_timeless_bell"]
 
@@ -505,37 +509,61 @@ def _build_live_snapshot(papers_root: Path, v2_data: Path) -> dict:
         "p5_buchert_wiltshire_desi": {
             "Omega_Lambda_bare": p15_bw["Omega_Lambda_bare"],
             "free_DE_shape_parameters": p15_bw["free_DE_shape_parameters"],
-            "closes_Mode2_open_parameters": p15_bw["closes_Mode2_open_parameters"],
-            "LCDM_chi2_DESI_13": p15_bw["LCDM_ref"]["chi2_DESI_13bins"],
-            "SDSS_fv0": p15_bw["SDSS_DR7_fv0_0p785"]["f_v0"],
-            "SDSS_chi2_DESI_13": p15_bw["SDSS_DR7_fv0_0p785"]["chi2_DESI_13bins"],
-            "SDSS_Delta_chi2_vs_LCDM": p15_bw["SDSS_DR7_fv0_0p785"]["Delta_chi2_vs_LCDM"],
-            "SDSS_w0": p15_bw["SDSS_DR7_fv0_0p785"]["w0_analytic"],
-            "SDSS_z_pk": p15_bw["SDSS_DR7_fv0_0p785"]["z_pk_analytic"],
-            "SDSS_pull_100theta_sigma": p15_bw["SDSS_DR7_fv0_0p785"]["pull_100theta_sigma"],
+            "LCDM_chi2_DESI_13": p15_bw["LCDM_ref"]["chi2_DESI_13bins_fullcov"],
+            "LCDM_chi2_DESI_13_diag": p15_bw["LCDM_ref"]["chi2_DESI_13bins_diag"],
+            "LCDM_chi2_SDSS_12": p15_bw["LCDM_ref"]["chi2_SDSS_DR16_12pts_fullcov"],
+            "Mode2_fix_pull_100theta_sigma": p15_bw["Mode2_fixed_PlanckH0"]["pull_100theta_sigma"],
+            "Mode2_fix_chi2_DESI_13": p15_bw["Mode2_fixed_PlanckH0"]["chi2_DESI_13bins_fullcov"],
+            "Mode2_lock_H0": p15_bw["Mode2_PlanckTheta_locked"]["H0_km_s_Mpc"],
+            "Mode2_lock_chi2_DESI_13": p15_bw["Mode2_PlanckTheta_locked"]["chi2_DESI_13bins_fullcov"],
+            "Mode2_lock_chi2_SDSS_12": p15_bw["Mode2_PlanckTheta_locked"]["chi2_SDSS_DR16_12pts_fullcov"],
+            "Pan12_fv0": p15_bw["Pan2012_SDSS_DR7_fv0_0p620"]["f_v0"],
+            "Pan12_chi2_DESI_13": p15_bw["Pan2012_SDSS_DR7_fv0_0p620"]["chi2_DESI_13bins_fullcov"],
+            "Pan12_chi2_SDSS_12": p15_bw["Pan2012_SDSS_DR7_fv0_0p620"]["chi2_SDSS_DR16_12pts_fullcov"],
+            "Seifert_fv0": p15_bw["Seifert25_SN_only_fv0_0p737"]["f_v0"],
+            "Seifert_chi2_DESI_13": p15_bw["Seifert25_SN_only_fv0_0p737"]["chi2_DESI_13bins_fullcov"],
+            "Seifert_Delta_chi2_vs_LCDM": p15_bw["Seifert25_SN_only_fv0_0p737"]["Delta_chi2_vs_LCDM"],
+            "Seifert_chi2_SDSS_12": p15_bw["Seifert25_SN_only_fv0_0p737"]["chi2_SDSS_DR16_12pts_fullcov"],
+            "Wiltshire_fv0": p15_bw["Wiltshire_tracker_fv0_0p762"]["f_v0"],
+            "Wiltshire_chi2_DESI_13": p15_bw["Wiltshire_tracker_fv0_0p762"]["chi2_DESI_13bins_fullcov"],
+            "Wiltshire_Delta_chi2_vs_LCDM": p15_bw["Wiltshire_tracker_fv0_0p762"]["Delta_chi2_vs_LCDM"],
+            "Wiltshire_chi2_SDSS_12": p15_bw["Wiltshire_tracker_fv0_0p762"]["chi2_SDSS_DR16_12pts_fullcov"],
+            "Wiltshire_w0": p15_bw["Wiltshire_tracker_fv0_0p762"]["w0_analytic"],
+            "Wiltshire_z_pk": p15_bw["Wiltshire_tracker_fv0_0p762"]["z_pk_analytic"],
+            "Opt_fv0": p15_bw["BAO_1param_opt_fv0_0p785"]["f_v0"],
+            "Opt_chi2_DESI_13": p15_bw["BAO_1param_opt_fv0_0p785"]["chi2_DESI_13bins_fullcov"],
+            "Opt_Delta_chi2_vs_LCDM": p15_bw["BAO_1param_opt_fv0_0p785"]["Delta_chi2_vs_LCDM"],
+            "Opt_chi2_SDSS_12": p15_bw["BAO_1param_opt_fv0_0p785"]["chi2_SDSS_DR16_12pts_fullcov"],
+            "Opt_w0": p15_bw["BAO_1param_opt_fv0_0p785"]["w0_analytic"],
+            "Opt_z_pk": p15_bw["BAO_1param_opt_fv0_0p785"]["z_pk_analytic"],
+            "Opt_pull_100theta_sigma": p15_bw["BAO_1param_opt_fv0_0p785"]["pull_100theta_sigma"],
         },
-        "p6_bec_misalignment_6peak_cmb": {
-            "m_mode_p08_eV": p08_bec["derived_m_mode_eV"],
-            "m_mode_p10_eV": p10_bec["m_mode_eV"],
-            "m_mode_p11_eV": p11_mis["m_mode_eV"],
-            "v_crit_p08_kms": p08_bec["v_crit_kms"],
-            "v_crit_p10_kms": p10_bec["v_crit_kms"],
-            "f_sf_dwarf_p08": p08_bec["regimes"][0]["f_sf"],
-            "f_sf_dwarf_p10": p10_bec["regimes"][0]["f_sf"],
-            "f_sf_bullet_p08": p08_bec["regimes"][4]["f_sf"],
-            "f_sf_bullet_p10": p10_bec["regimes"][3]["f_sf"],
-            "bullet_T_over_Tc_p08": p08_bec["regimes"][4]["T_over_Tc"],
-            "bullet_T_over_Tc_p10": p10_bec["regimes"][3]["T_over_Tc"],
-            "sigma_over_m_p10": p10_bec["sigma_over_m"],
-            "R_scr_kAU": p08_bec["solar_tidal_screening_P09_link"]["R_scr_kAU"],
-            "ADM_T_over_Tc_MW": p08_bec["NO_GO_1_ADM_5GeV"]["T_over_Tc_MW"],
-            "WDM_LymanAlpha_fail_factor": p08_bec["NO_GO_2_thermal_11p85eV_WDM"]["LymanAlpha_fail_factor"],
-            "cs2_at_CMB_k0p1": p11_mis["cs2_at_CMB_k0p1"],
-            "Omega_wave_over_Omega_b": p11_mis["Omega_wave_over_Omega_b"],
-            "required_phi_i_GeV": p11_mis["required_phi_i_GeV"],
-            "log10_phi_i_GeV": p11_mis["log10_phi_i_GeV"],
+        "p6_two_mode_vfp_6peak_cmb": {
+            "cs0_p08_kms": p08_deb["cs0_postulate_kms"],
+            "cs0_p10_kms": p10_cl["cs0_postulate_kms"],
+            "cs0_p11_kms": p11_vfp["cs0_postulate_kms"],
+            "noether_rel_err": p08_deb["noether_momentum_recoil"]["exact_recoil_residual_rel"],
+            "mw_R_half_Mpc": p08_deb["noether_momentum_recoil"]["mw_60shell_R_half_Mpc"],
+            "R_scr_kAU": p08_deb["solar_tidal_screening_P09_link"]["R_scr_kAU"],
+            "highz_delta_chi2": p08_deb["high_z_rc100_a0_audit"]["delta_chi2_run_minus_const"],
+            "ngc2419_R_scr_pc": p08_deb["ngc2419_open_globular_audit"]["R_scr_pc"],
+            "sparc_planck18_rms_dex": p08["sparc_benchmark"]["planck_cmb_out_of_sample_control"]["rms_Planck18_dex"],
+            "bullet_cs1_kms": p10["cluster_core_and_mode1"]["mode1_cluster_collapse"]["cs1_kms"],
+            "sigma_over_m_p10": p10_cl["sigma_over_m"],
+            "mistele_chi2_1h2h": p10_ggl["chi2_ModelF_1h2h_R1000"],
+            "coma_fornax_2d_chi2": p10_cl["cluster_member_galaxies_22"]["chi2_2D_PDE_total_sys15"],
+            "coma_fornax_2d_dchi2": p10_cl["cluster_member_galaxies_22"]["delta_chi2_2D_PDE_vs_null"],
+            "cs2_over_c2_CMB": p11_vfp["cs2_over_c2_CMB"],
+            "GDM_safety_margin": p11_vfp["GDM_safety_margin"],
+            "Omega1_over_Omegab_input": p11_vfp["Omega1_over_Omegab_input"],
             "cmb_5ode_n_peaks": len(p11_6pk["wave_inertia_3D"]["peaks"]),
             "cmb_5ode_H3_over_H2": p11_6pk["wave_inertia_3D"]["H3_over_H2"],
+            "firas_n_channels": p11["cobe_firas_43ch_vfp_audit"]["n_channels"],
+            "firas_mu_VFP_max": p11["cobe_firas_43ch_vfp_audit"]["mu_VFP_max_eps1"],
+            "firas_y_VFP_max": p11["cobe_firas_43ch_vfp_audit"]["y_VFP_max_eps1"],
+            "firas_chi2_raw43": p11["cobe_firas_43ch_vfp_audit"]["chi2_raw43_ModelF_fixed2p725K"],
+            "s8_WL_PlanckLocked": p14["out_of_sample_planck_locked_and_sdss_dr16"]["S8_WL_ModelF_PlanckLocked"],
+            "sdss16_chi2_PlanckLocked": p14["out_of_sample_planck_locked_and_sdss_dr16"]["SDSS_DR16_fullcov_12pts_PlanckLocked"]["chi2_total_12"],
         },
         "p7_balaban_tomboulis_and_timeless_bell": {
             "N_MK_decimations": p02_vf["N_MK_decimations_r0_to_conf"],
@@ -554,13 +582,32 @@ def _build_live_snapshot(papers_root: Path, v2_data: Path) -> dict:
             "NeccoSommer_RMS_pct_p20": p20_bt["string_tension_NeccoSommer_rel_RMS_pct"],
             "OS2_bridge_p02": p02_bt["OS2_positive_across_entire_bridge"],
             "OS2_bridge_p20": p20_bt["OS2_positive_across_entire_bridge"],
+            "ng_planar_GeV": p02_ng["planar_2sigma_regime"]["Delta_0pp_GeV"],
+            "ng_casimir_GeV": p02_ng["casimir_9_4_sigma_regime"]["Delta_0pp_GeV"],
+            "ng_R_rms_fm": p02_ng["casimir_9_4_sigma_regime"]["R_rms_fm"],
+            "ng_spectral_err": p02_ng["casimir_9_4_sigma_regime"]["spectral_solver_rel_err"],
+            "p22_M_N_chiral_MeV": p22_v42["chiral_bagfree_y_junction"]["M_N_chiral_MeV"],
+            "p22_g_S_RG_2GeV": p22_v42["qcd_rg_isovector_bridge"]["g_S_RG_2GeV"],
+            "p22_g_S_pull_sigma": p22_v42["qcd_rg_isovector_bridge"]["pull_vs_FLAG_sigma"],
+            "p22_Delta_Mq_RG_MeV": p22_v42["qcd_rg_isovector_bridge"]["Delta_M_q_RG_MeV"],
+            "p22_g_A_Melosh": p22_v42["electroweak_spin_observables"]["g_A_Melosh"],
+            "p22_mu_p_mid_muN": p22_v42["electroweak_spin_observables"]["mu_p_bracket_mid_muN"],
+            "p22_mu_p_lo_muN": p22_v42["electroweak_spin_observables"]["cloudy_core_chiral"]["mu_p_muN"],
+            "p22_mu_p_hi_muN": p22_v42["electroweak_spin_observables"]["cloudy_vmd_mp3"]["mu_p_muN"],
+            "p22_g_A_band": p22_v42["electroweak_spin_observables"]["g_A_band_bN_pm10pct"],
+            "p22_rn_sq_pull_sigma": p22_v42["electroweak_spin_observables"]["rn_sq_Foldy_pull_sigma"],
+            "p22_chiral_excess_pct": [p22_v42["chiral_bagfree_y_junction"]["chiral_excess_vs_lattice_pct"], p22_v42["chiral_bagfree_y_junction"]["chiral_excess_vs_RoySteiner_pct"]],
+            "ng_adj_ratio": p02_ng["adjoint_ratio_over_sqrt_sigma"],
+            "ng_adj_diff_pct": p02_ng["adjoint_rel_diff_AT2020_pct"],
+            "ng_lat_at_res_GeV": p02_ng["AT2020_0pp_at_sqrt_sigma_res_GeV"],
+            "p22_rn_sq_Foldy_fm2": p22_v42["electroweak_spin_observables"]["rn_sq_Foldy_pred_fm2"],
             "bell_2b_CHSH_S": p28_tb["CHSH_S_two_boundary"],
             "bell_2b_no_sig_Alice": p28_tb["no_signaling_max_err_Alice"],
             "bell_2b_quasar_DPI_loss": p28_tb["quasar_DPI_scattering_loss"],
             "bell_2b_Beltrami_dH_zero": p28_tb["SymPy_ABC_Beltrami_helicity_dH_dlambda_exact_zero"],
             "bell_2b_v_le_c0": p28_tb["propagation_speed_strictly_le_c0"],
         },
-        "p8_vortex_hopfion_a4_4way": {
+        "p8_vortex_hopfion_a4_3way": {
             "Delta_r_over_xi": p23_fl["slater_3d_vortex_overlap"]["vortex_shell_spacing_Delta_r_over_xi"],
             "lambda_C_p23": p23_fl["slater_3d_vortex_overlap"]["lambda_C_target"],
             "lambda_C_p26": p26_a4["lambda_C_input"],
@@ -582,20 +629,18 @@ def _build_live_snapshot(papers_root: Path, v2_data: Path) -> dict:
             "A4_PMNS_max_pull_sigma": p26_a4["Vortex_A4_2angle_closure"]["max_abs_pull_sigma"],
             "A4_PMNS_J_lep": p26_a4["Vortex_A4_2angle_closure"]["J_lep"],
             "A4_PMNS_unitarity_err": p26_a4["Vortex_A4_2angle_closure"]["PMNS_unitarity_max_err"],
-            "four_way_M_NB_GeV": p23_4w["P24_Nelson_Barr_M_NB_GeV"],
-            "four_way_mu_inst_GeV": p23_4w["P23_Higgs_2L_mu_inst_GeV"],
-            "four_way_M1_GeV": p23_4w["P25B_Leptogenesis_M1_GeV"],
-            "four_way_phi_i_GeV": p23_4w["P11_BEC_misalignment_phi_i_GeV"],
-            "four_way_log10_M_NB": p23_4w["P24_Nelson_Barr_M_NB_log10"],
-            "four_way_log10_mu_inst": p23_4w["P23_Higgs_2L_mu_inst_log10"],
-            "four_way_log10_M1": p23_4w["P25B_Leptogenesis_M1_log10"],
-            "four_way_log10_phi_i": p23_4w["P11_BEC_misalignment_phi_i_log10"],
-            "four_way_span_decades": p23_4w["window_span_decades"],
+            "three_way_M_NB_GeV": p23_3w["P24_Nelson_Barr_M_NB_GeV"],
+            "three_way_mu_inst_GeV": p23_3w["P23_Higgs_2L_mu_inst_GeV"],
+            "three_way_M1_GeV": p23_3w["P25B_Leptogenesis_M1_GeV"],
+            "three_way_log10_M_NB": p23_3w["P24_Nelson_Barr_M_NB_log10"],
+            "three_way_log10_mu_inst": p23_3w["P23_Higgs_2L_mu_inst_log10"],
+            "three_way_log10_M1": p23_3w["P25B_Leptogenesis_M1_log10"],
+            "three_way_span_decades": p23_3w["window_span_decades"],
         },
     }
 
     snapshot = {
-        "schema": "branch4_29paper_snapshot_v5_2_0_B4",
+        "schema": "branch4_29paper_snapshot_v5_4_0_B4",
         "author": "H. Pavliuk (Hryhorii Pavliuk, ORCID: 0009-0000-0899-3463)",
         "core_monograph_concept_doi": "10.5281/zenodo.24226129",
         "active_published_companions": sorted(ACTIVE_PUBLISHED_IDS),
@@ -657,6 +702,14 @@ def _build_live_snapshot(papers_root: Path, v2_data: Path) -> dict:
             "nucleon_frac_QCD_pct": 100.0 * p22["nucleon_y_junction"]["sommer_476MeV"]["frac_QCD_proton"],
             "nucleon_r_p_fm": p22["nucleon_y_junction"]["sommer_476MeV"]["r_p_charge_fm"],
             "nucleon_Delta_M_np_MeV": p22["nucleon_y_junction"]["sommer_476MeV"]["Delta_M_np_MeV"],
+            "ng_planar_GeV": p02_ng["planar_2sigma_regime"]["Delta_0pp_GeV"],
+            "ng_casimir_GeV": p02_ng["casimir_9_4_sigma_regime"]["Delta_0pp_GeV"],
+            "ng_R_rms_fm": p02_ng["casimir_9_4_sigma_regime"]["R_rms_fm"],
+            "nucleon_M_chiral_MeV": p22_v42["chiral_bagfree_y_junction"]["M_N_chiral_MeV"],
+            "nucleon_g_S_RG_2GeV": p22_v42["qcd_rg_isovector_bridge"]["g_S_RG_2GeV"],
+            "nucleon_g_A_Melosh": p22_v42["electroweak_spin_observables"]["g_A_Melosh"],
+            "nucleon_mu_p_mid_muN": p22_v42["electroweak_spin_observables"]["mu_p_bracket_mid_muN"],
+            "nucleon_rn_sq_Foldy_fm2": p22_v42["electroweak_spin_observables"]["rn_sq_Foldy_pred_fm2"],
             "ns_UPD_Mmax_solar": p19["models"]["UPD_Peak_SLy"]["M_max_solar"],
             "ns_UPD_R1p4_km": p19["models"]["UPD_Peak_SLy"]["R_1p4_km"],
             "ns_UPD_Lambda1p4": p19["models"]["UPD_Peak_SLy"]["Lambda_1p4"],
@@ -713,7 +766,7 @@ def _build_live_snapshot(papers_root: Path, v2_data: Path) -> dict:
             "bullet_pull_c2": p10["cluster_core_and_mode1"]["mode1_cluster_collapse"]["cored_nfw"]["c_2p0"]["pull_vs_Clowe06_sigma"],
             "cmb_rms_TT_pct": p11["boltzmann_spectra"]["rms_TT_ell30_2000_pct"],
             "cmb_rms_EE_pct": p11["boltzmann_spectra"]["rms_EE_ell30_2000_pct"],
-            "cmb_Phi_chi_over_PhiN": v2["p2"]["linear_cosmology_cmb"]["multi_redshift_suppression"][0]["Phi_chi_over_PhiN"],
+            "cmb_Phi_chi_over_PhiN": p11["debye_jeans_and_acoustic"]["multi_redshift_table"][0]["Phi_chi_over_PhiN"],
             "cmb_ell_A": p11["boltzmann_spectra"]["ModelF_Branch4"]["ell_A"],
             "jwst_z14p2_log10Phi_pred": p12["uvlf_z14p2_scan"]["0.10"]["log10_Phi_m20p25"],
             "jwst_Donnan24_log10Phi_obs": p12["observations_reference"]["Donnan24_z14p5_Muv_m20p25_log10Phi"],
@@ -910,7 +963,7 @@ def _assert_all_27(snapshot: dict) -> dict:
     }
 
     b23 = bs["p23_higgs_hierarchy"]
-    assert b23["version"] in {"4.1.0-B4", "4.2.0-B4"}
+    assert b23["version"] in {"4.1.0-B4", "4.2.0-B4", "4.3.0-B4"}
     assert abs(b23["C_Velt_at_MUV"] - (-0.13666729593780522)) < 1e-6
     assert abs(b23["C_Velt_suppression"] - abs(b23["C_Velt_at_mt"] / b23["C_Velt_at_MUV"])) < 1e-10
     assert 170.90 < b23["mech23B_mt_MPP_GeV"] < 170.95
@@ -952,7 +1005,7 @@ def _assert_all_27(snapshot: dict) -> dict:
     }
 
     b26 = bs["p26_neutrino_scales"]
-    assert b26["version"] in {"4.1.0-B4", "4.2.0-B4"}
+    assert b26["version"] in {"4.1.0-B4", "4.2.0-B4", "4.3.0-B4"}
     assert 0.35 < b26["mech26C_UV_no_go_ueV"] < 0.37 and b26["mech26C_shortfall"] > 1.39e5
     assert abs(b26["mech26B_M3_P16_GeV"] - b16["M_sr_N55_GeV"]) / b16["M_sr_N55_GeV"] < 1e-3
     assert abs(b26["mech26B_M1_P25_GeV"] - b25["mech25B_M1_bench_GeV"]) < 1e-6
@@ -1037,49 +1090,66 @@ def _assert_all_27(snapshot: dict) -> dict:
         "PASS": True,
     }
 
-    # 24. Zero-Shape-Parameter Buchert-Wiltshire DESI Win (P15)
+    # 24. External 1-Param Buchert-Wiltshire & Mode-2 Joint CMB+DESI Audit (P15 v4.3)
     g5 = gs["p5_buchert_wiltshire_desi"]
-    assert g5["Omega_Lambda_bare"] == 0.0 and g5["free_DE_shape_parameters"] == 0
-    assert g5["closes_Mode2_open_parameters"] == ["r_a", "w_amp"]
-    assert abs(g5["SDSS_fv0"] - 0.785) < 1e-12
-    assert 25.90 < g5["LCDM_chi2_DESI_13"] < 25.92 and 9.98 < g5["SDSS_chi2_DESI_13"] < 10.00
-    assert abs(g5["SDSS_Delta_chi2_vs_LCDM"] - (g5["SDSS_chi2_DESI_13"] - g5["LCDM_chi2_DESI_13"])) < 1e-12
-    assert g5["SDSS_Delta_chi2_vs_LCDM"] < -15.90
-    assert abs(g5["SDSS_w0"] - (-0.8225)) < 1e-6 and 0.493 < g5["SDSS_z_pk"] < 0.495
-    assert abs(g5["SDSS_pull_100theta_sigma"]) < 0.33
+    assert g5["Omega_Lambda_bare"] == 0.0 and g5["free_DE_shape_parameters"] == 1
+    assert 29.75 < g5["LCDM_chi2_DESI_13"] < 29.88 and 16.55 < g5["LCDM_chi2_SDSS_12"] < 16.70
+    assert g5["Mode2_fix_pull_100theta_sigma"] > 14.0
+    assert g5["Mode2_lock_chi2_DESI_13"] > 52.0 and g5["Mode2_lock_chi2_SDSS_12"] > 22.5
+    assert abs(g5["Pan12_fv0"] - 0.620) < 1e-12 and g5["Pan12_chi2_DESI_13"] > 66.5
+    assert abs(g5["Wiltshire_fv0"] - 0.762) < 1e-12
+    assert 10.40 < g5["Wiltshire_chi2_DESI_13"] < 10.55 and g5["Wiltshire_Delta_chi2_vs_LCDM"] < -19.25
+    assert abs(g5["Opt_fv0"] - 0.785) < 1e-12
+    assert 9.90 < g5["Opt_chi2_DESI_13"] < 10.05
+    assert abs(g5["Opt_Delta_chi2_vs_LCDM"] - (g5["Opt_chi2_DESI_13"] - g5["LCDM_chi2_DESI_13"])) < 1e-12
+    assert g5["Opt_Delta_chi2_vs_LCDM"] < -19.75
+    assert abs(g5["Opt_w0"] - (-0.8225)) < 1e-6 and 0.493 < g5["Opt_z_pk"] < 0.495
+    assert abs(g5["Opt_pull_100theta_sigma"]) < 0.33
     audit["gs_P15_buchert_wiltshire_desi"] = {
         "category": "grand_synthesis_v42",
-        "SDSS_chi2_DESI_13": g5["SDSS_chi2_DESI_13"],
-        "Delta_chi2_vs_LCDM": g5["SDSS_Delta_chi2_vs_LCDM"],
-        "w0_analytic": g5["SDSS_w0"],
+        "free_DE_shape_parameters": g5["free_DE_shape_parameters"],
+        "LCDM_chi2_DESI_13_fullcov": g5["LCDM_chi2_DESI_13"],
+        "Mode2_lock_chi2_DESI_13": g5["Mode2_lock_chi2_DESI_13"],
+        "Pan12_chi2_DESI_13": g5["Pan12_chi2_DESI_13"],
+        "Wiltshire_chi2_DESI_13": g5["Wiltshire_chi2_DESI_13"],
+        "Opt_chi2_DESI_13": g5["Opt_chi2_DESI_13"],
+        "Opt_Delta_chi2_vs_LCDM": g5["Opt_Delta_chi2_vs_LCDM"],
+        "w0_analytic": g5["Opt_w0"],
         "PASS": True,
     }
 
-    # 25. Microscopic 3D BEC m_mode=11.848 eV, Cold Misalignment & 6-Peak CMB (P08 + P10 + P11)
-    g6 = gs["p6_bec_misalignment_6peak_cmb"]
-    m_ref = g6["m_mode_p08_eV"]
-    assert 11.847 < m_ref < 11.849
-    assert abs(g6["m_mode_p10_eV"] - m_ref) / m_ref < 1e-12
-    assert abs(g6["m_mode_p11_eV"] - m_ref) / m_ref < 1e-12
-    assert g6["v_crit_p08_kms"] == 500.0 and g6["v_crit_p10_kms"] == 500.0
-    assert abs(g6["f_sf_dwarf_p08"] - 0.999) < 1e-12 and abs(g6["f_sf_dwarf_p10"] - 0.999) < 1e-12
-    assert g6["f_sf_bullet_p08"] == 0.0 and g6["f_sf_bullet_p10"] == 0.0
-    assert abs(g6["bullet_T_over_Tc_p08"] - 7.29) < 1e-12 and abs(g6["bullet_T_over_Tc_p10"] - 7.29) < 1e-12
-    assert g6["sigma_over_m_p10"] == 0.0 and 26.35 < g6["R_scr_kAU"] < 26.36
-    assert g6["ADM_T_over_Tc_MW"] > 1e22 and g6["WDM_LymanAlpha_fail_factor"] > 447.0
-    assert g6["cs2_at_CMB_k0p1"] < 1e-57 and 5.36 < g6["Omega_wave_over_Omega_b"] < 5.37
-    assert 3.27e11 < g6["required_phi_i_GeV"] < 3.28e11
+    # 25. Two-Mode Causal VFP, Noether Recoil, 1 Mpc Lensing, 2D Clusters, 6-Peak CMB & Raw-Data Controls (P08 + P10 + P11 + P14)
+    g6 = gs["p6_two_mode_vfp_6peak_cmb"]
+    assert g6["cs0_p08_kms"] == 500.0 and g6["cs0_p10_kms"] == 500.0 and g6["cs0_p11_kms"] == 500.0
+    assert g6["noether_rel_err"] < 2.0e-3 and 8.5 < g6["mw_R_half_Mpc"] < 8.8
+    assert 16.28 < g6["R_scr_kAU"] < 16.29
+    assert 10.2 < g6["highz_delta_chi2"] < 10.5 and 7.60 < g6["ngc2419_R_scr_pc"] < 7.65
+    assert 0.1335 < g6["sparc_planck18_rms_dex"] < 0.1340
+    assert g6["sigma_over_m_p10"] == 0.0 and 265.0 < g6["bullet_cs1_kms"] < 266.5
+    assert 4.8 < g6["mistele_chi2_1h2h"] < 5.1 and -1.0 < g6["coma_fornax_2d_dchi2"] < 1.0
+    assert g6["cs2_over_c2_CMB"] < 1.0e-20 and g6["GDM_safety_margin"] > 1.0e15
+    assert 5.32 < g6["Omega1_over_Omegab_input"] < 5.34
     assert g6["cmb_5ode_n_peaks"] == 6 and 1.13 < g6["cmb_5ode_H3_over_H2"] < 1.14
-    audit["gs_P08_P10_P11_bec_misalignment_cmb"] = {
+    assert g6["firas_n_channels"] == 43 and g6["firas_mu_VFP_max"] < 1.1e-31 and g6["firas_y_VFP_max"] < 1.3e-21
+    assert 44.8 < g6["firas_chi2_raw43"] < 45.2
+    assert 0.793 < g6["s8_WL_PlanckLocked"] < 0.796
+    assert abs(g6["sdss16_chi2_PlanckLocked"] - g5["LCDM_chi2_SDSS_12"]) < 0.02
+    audit["gs_P08_P10_P11_two_mode_vfp_cmb"] = {
         "category": "grand_synthesis_v42",
-        "m_mode_eV": m_ref,
-        "cs2_at_CMB": g6["cs2_at_CMB_k0p1"],
-        "phi_i_GeV": g6["required_phi_i_GeV"],
+        "cs0_kms": g6["cs0_p08_kms"],
+        "bullet_cs1_kms": g6["bullet_cs1_kms"],
+        "R_scr_kAU": g6["R_scr_kAU"],
+        "sparc_planck18_rms_dex": g6["sparc_planck18_rms_dex"],
+        "cs2_over_c2_CMB": g6["cs2_over_c2_CMB"],
+        "firas_mu_VFP_max": g6["firas_mu_VFP_max"],
+        "firas_chi2_raw43": g6["firas_chi2_raw43"],
+        "s8_WL_PlanckLocked": g6["s8_WL_PlanckLocked"],
+        "coma_fornax_2d_dchi2": g6["coma_fornax_2d_dchi2"],
         "H3_over_H2": g6["cmb_5ode_H3_over_H2"],
         "PASS": True,
     }
 
-    # 26. 4D SU(3)_c Balaban-Tomboulis Smooth Crossover & Two-Boundary Timeless Bell (P02 + P20 + P28)
+    # 26. 4D SU(3)_c Balaban-Tomboulis, Nambu-Goto Ring, P22 Chiral/RG/Spin & Timeless Bell (P02 + P20 + P22 + P28)
     g7 = gs["p7_balaban_tomboulis_and_timeless_bell"]
     assert 64.0 < g7["N_MK_decimations"] < 64.2 and 6.6e-6 < g7["F_vortex_at_1p5fm"] < 6.7e-6
     assert g7["n_lattice_plaq_p02"] == 16 and g7["n_lattice_plaq_p20"] == 16
@@ -1090,6 +1160,16 @@ def _assert_all_27(snapshot: dict) -> dict:
     assert abs(g7["NeccoSommer_RMS_pct_p02"] - g7["NeccoSommer_RMS_pct_p20"]) < 1e-12
     assert 4.10 < g7["NeccoSommer_RMS_pct_p02"] < 4.20
     assert g7["OS2_bridge_p02"] is True and g7["OS2_bridge_p20"] is True
+    assert 1.557 < g7["ng_planar_GeV"] < 1.559 and 1.652 < g7["ng_casimir_GeV"] < 1.653
+    assert 0.084 < g7["ng_R_rms_fm"] < 0.085 and g7["ng_spectral_err"] < 1e-12
+    assert 905.2 < g7["p22_M_N_chiral_MeV"] < 905.3
+    assert 0.974 < g7["p22_g_S_RG_2GeV"] < 0.975 and abs(g7["p22_g_S_pull_sigma"]) < 1.0
+    assert 1.276 < g7["p22_g_A_Melosh"] < 1.277 and 2.784 < g7["p22_mu_p_mid_muN"] < 2.786
+    assert g7["p22_mu_p_lo_muN"] < 2.7928 < g7["p22_mu_p_hi_muN"]
+    assert g7["p22_g_A_band"][0] < 1.2754 < g7["p22_g_A_band"][1]
+    assert g7["p22_rn_sq_pull_sigma"] < -5.0
+    assert 3.75 < g7["ng_adj_ratio"] < 3.77 and 10.0 < g7["ng_adj_diff_pct"] < 10.8
+    assert -0.129 < g7["p22_rn_sq_Foldy_fm2"] < -0.127
     assert abs(g7["bell_2b_CHSH_S"] - 2.0 * math.sqrt(2.0)) < 1e-14
     assert g7["bell_2b_no_sig_Alice"] < 1e-15 and g7["bell_2b_quasar_DPI_loss"] == 0.0
     assert g7["bell_2b_Beltrami_dH_zero"] is True and g7["bell_2b_v_le_c0"] is True
@@ -1097,12 +1177,16 @@ def _assert_all_27(snapshot: dict) -> dict:
         "category": "grand_synthesis_v42",
         "N_MK_decimations": g7["N_MK_decimations"],
         "CV_finite_peak": g7["CV_peak_p02"],
+        "ng_casimir_GeV": g7["ng_casimir_GeV"],
+        "p22_M_N_chiral_MeV": g7["p22_M_N_chiral_MeV"],
+        "p22_g_S_RG_2GeV": g7["p22_g_S_RG_2GeV"],
+        "p22_g_A_Melosh": g7["p22_g_A_Melosh"],
         "bell_2b_CHSH_S": g7["bell_2b_CHSH_S"],
         "PASS": True,
     }
 
-    # 27. 3D Vortex/Hopfion Flavor, A4-PMNS & 4-Way Intermediate Convergence (P23 + P24 + P25 + P26 + P11)
-    g8 = gs["p8_vortex_hopfion_a4_4way"]
+    # 27. 3D Vortex/Hopfion Flavor, A4-PMNS & 3-Way Intermediate Convergence (P23 + P24 + P25 + P26)
+    g8 = gs["p8_vortex_hopfion_a4_3way"]
     assert 3.733 < g8["Delta_r_over_xi"] < 3.734
     assert abs(g8["lambda_C_p23"] - 0.22431) < 1e-12 and abs(g8["lambda_C_p26"] - g8["lambda_C_p23"]) < 1e-12
     assert abs(g8["Q_leptons_pole"] - 2.0 / 3.0) < 1e-5
@@ -1110,17 +1194,16 @@ def _assert_all_27(snapshot: dict) -> dict:
     assert g8["hopfions_all_bound"] is True and g8["hopfions_virial_max_err"] < 1e-5
     assert g8["A4_PMNS_max_pull_sigma"] < 1e-12 and -0.0324 < g8["A4_PMNS_J_lep"] < -0.0323
     assert g8["A4_PMNS_unitarity_err"] < 1e-15
-    assert abs(g8["four_way_M_NB_GeV"] - 1e10) < 1e-6
-    assert abs(g8["four_way_M1_GeV"] - b25["mech25B_M1_bench_GeV"]) < 1e-6
-    assert abs(g8["four_way_phi_i_GeV"] - g6["required_phi_i_GeV"]) / g6["required_phi_i_GeV"] < 1e-12
-    assert abs(g8["four_way_log10_mu_inst"] - snapshot["ch5_sm_particle"]["log10_mu_inst_GeV"]) < 1e-12
-    assert abs(g8["four_way_span_decades"] - (g8["four_way_log10_phi_i"] - g8["four_way_log10_M_NB"])) < 1e-12
-    assert 1.51 < g8["four_way_span_decades"] < 1.52
-    audit["gs_P23_P24_P25_P26_P11_flavor_4way"] = {
+    assert abs(g8["three_way_M_NB_GeV"] - 1e10) < 1e-6
+    assert abs(g8["three_way_M1_GeV"] - b25["mech25B_M1_bench_GeV"]) < 1e-6
+    assert abs(g8["three_way_log10_mu_inst"] - snapshot["ch5_sm_particle"]["log10_mu_inst_GeV"]) < 1e-12
+    assert abs(g8["three_way_span_decades"] - (g8["three_way_log10_M1"] - g8["three_way_log10_M_NB"])) < 1e-12
+    assert 1.39 < g8["three_way_span_decades"] < 1.41
+    audit["gs_P23_P24_P25_P26_flavor_3way"] = {
         "category": "grand_synthesis_v42",
         "Delta_r_over_xi": g8["Delta_r_over_xi"],
         "A4_PMNS_J_lep": g8["A4_PMNS_J_lep"],
-        "four_way_span_decades": g8["four_way_span_decades"],
+        "three_way_span_decades": g8["three_way_span_decades"],
         "PASS": True,
     }
 
@@ -1172,16 +1255,16 @@ def _build_macros(snap: dict, n_assertions: int) -> dict[str, str]:
     total_ru_pages_sub = sum(r["ru_pages"] for r in pf)
     max_wep_pull = max(abs(e["pull_sigma"]) for e in c6["wep_experiments"])
     min_qpu_sigma = min(c2["ibm_mar_sig_min"], c2["ibm_fez_sig_min"])
-    n_v42 = sum(1 for r in pf if r["version"] == "4.2.0-B4")
+    n_v42 = sum(1 for r in pf if r["version"] in {"4.2.0-B4", "4.3.0-B4", "4.4.0-B4"})
 
     g1 = gs["p1_uv_regulator_hierarchy"]
     g2 = gs["p2_qft_scattering_optical_1l_wep"]
     g3 = gs["p3_closure_IIISE_echo_cavity"]
     g4 = gs["p4_ec1_7bounds_xenonnt_trl"]
     g5 = gs["p5_buchert_wiltshire_desi"]
-    g6 = gs["p6_bec_misalignment_6peak_cmb"]
+    g6 = gs["p6_two_mode_vfp_6peak_cmb"]
     g7 = gs["p7_balaban_tomboulis_and_timeless_bell"]
-    g8 = gs["p8_vortex_hopfion_a4_4way"]
+    g8 = gs["p8_vortex_hopfion_a4_3way"]
 
     macros = {
         # Portfolio totals (9; self-count filled right below)
@@ -1219,7 +1302,24 @@ def _build_macros(snap: dict, n_assertions: int) -> dict[str, str]:
         "MonoBtNsRmsPct": f"{g7['NeccoSommer_RMS_pct_p02']:.2f}",
         "MonoVorFourMax": f"{c2['voronoi_4d_scan'][-1]['gain']:.1f}",
         "MonoVorThreeMax": f"{c2['voronoi_3d_scan'][-1]['gain']:.1f}",
+        "MonoNgPlanarGeV": f"{g7['ng_planar_GeV']:.3f}",
+        "MonoNgCasimirGeV": f"{g7['ng_casimir_GeV']:.3f}",
+        "MonoNgRadFm": f"{g7['ng_R_rms_fm']:.4f}",
         "MonoGluonFracPct": f"{c2['nucleon_frac_QCD_pct']:.2f}",
+        "MonoNucChiralMeV": f"{g7['p22_M_N_chiral_MeV']:.2f}",
+        "MonoNucGsRg": f"{g7['p22_g_S_RG_2GeV']:.4f}",
+        "MonoNucGsPull": f"{g7['p22_g_S_pull_sigma']:+.2f}",
+        "MonoNucGaLo": f"{g7['p22_g_A_band'][0]:.2f}",
+        "MonoNucGaHi": f"{g7['p22_g_A_band'][1]:.2f}",
+        "MonoNucMuPLo": f"{g7['p22_mu_p_lo_muN']:+.3f}",
+        "MonoNucMuPHi": f"{g7['p22_mu_p_hi_muN']:+.3f}",
+        "MonoNucRnSqFoldy": f"{g7['p22_rn_sq_Foldy_fm2']:.4f}",
+        "MonoNucRnSqPull": f"{g7['p22_rn_sq_pull_sigma']:+.1f}",
+        "MonoNucChiralExLo": f"{g7['p22_chiral_excess_pct'][0]:+.1f}",
+        "MonoNucChiralExHi": f"{g7['p22_chiral_excess_pct'][1]:+.1f}",
+        "MonoNgAdjRatio": f"{g7['ng_adj_ratio']:.3f}",
+        "MonoNgAdjDiffPct": f"{g7['ng_adj_diff_pct']:+.1f}",
+        "MonoNgLatAtRes": f"{g7['ng_lat_at_res_GeV']:.3f}",
         "MonoNsMmax": f"{c2['ns_UPD_Mmax_solar']:.3f}",
         "MonoNsLam": f"{c2['ns_UPD_Lambda1p4']:.1f}",
         "MonoIbmShots": f"{c2['ibm_total_raw_shots']:,}".replace(",", "{,}"),
@@ -1227,17 +1327,21 @@ def _build_macros(snap: dict, n_assertions: int) -> dict[str, str]:
         "MonoIbmGapSigmaMin": f"{min_qpu_sigma:.1f}",
         "MonoIbmGhostSigma": f"{c2['ibm_ghost_sigma']:.1f}",
         "MonoIbmRrSom": f"{c2['ibm_rr_sommer_GeV']:.3f}",
-        # Chapter 3 core + 3D BEC/Misalignment + Buchert-Wiltshire + P16/P17/P18 (39)
+        # Chapter 3 core + Two-Mode VFP + Buchert-Wiltshire + P16/P17/P18 (41)
         "MonoHzero": f"{c3['H0_kms_Mpc']:.3f}",
         "MonoAzero": _fmt_sci_tex(c3["a0_m_s2"], 4),
         "MonoSparcRms": f"{c3['sparc_rms_ModelF_dex']:.4f}",
         "MonoSparcDcMax": f"{c3['mw_max_dc_120kpc_pct']:.3f}",
-        "MonoBecMmode": f"{g6['m_mode_p08_eV']:.3f}",
-        "MonoBecRscr": f"{g6['R_scr_kAU']:.1f}",
-        "MonoBecBulletTtc": f"{g6['bullet_T_over_Tc_p10']:.2f}",
-        "MonoMisCsSq": _fmt_sci_tex(g6["cs2_at_CMB_k0p1"], 2),
-        "MonoMisOmegaRatio": f"{g6['Omega_wave_over_Omega_b']:.3f}",
-        "MonoMisPhiInit": _fmt_sci_tex(g6["required_phi_i_GeV"], 3),
+        "MonoVfpCsZero": f"{g6['cs0_p08_kms']:.0f}",
+        "MonoTidalRscr": f"{g6['R_scr_kAU']:.2f}",
+        "MonoBulletCsOne": f"{g6['bullet_cs1_kms']:.1f}",
+        "MonoBulletKappa": f"{c3['bullet_kappa_total_c2']:.3f}",
+        "MonoBulletPull": f"{c3['bullet_pull_c2']:+.2f}",
+        "MonoNoetherErr": _fmt_sci_tex(g6["noether_rel_err"], 2),
+        "MonoMisteleChiSq": f"{g6['mistele_chi2_1h2h']:.2f}",
+        "MonoClusterTwoDDelta": f"{g6['coma_fornax_2d_dchi2']:+.1f}",
+        "MonoVfpCsSq": _fmt_sci_tex(g6["cs2_over_c2_CMB"], 2),
+        "MonoVfpOmegaRatio": f"{g6['Omega1_over_Omegab_input']:.3f}",
         "MonoCmbHthreeTwo": f"{g6['cmb_5ode_H3_over_H2']:.3f}",
         "MonoCassiniUnscr": f"{c3['cassini_Q2_z_unscreened']:+.2f}",
         "MonoCassiniScr": f"{c3['cassini_Q2_z_screened']:+.2f}",
@@ -1249,12 +1353,23 @@ def _build_macros(snap: dict, n_assertions: int) -> dict[str, str]:
         "MonoSeightWl": f"{c3['s8_WL_ModelF']:.3f}",
         "MonoModeTwoWz": f"{c3['mode2_w2_z0']:.4f}",
         "MonoNecMargin": f"{c3['mode2_NEC_min']:.4f}",
-        "MonoBwChiSq": f"{g5['SDSS_chi2_DESI_13']:.2f}",
+        "MonoBwChiSq": f"{g5['Opt_chi2_DESI_13']:.2f}",
         "MonoLcdmChiSq": f"{g5['LCDM_chi2_DESI_13']:.2f}",
-        "MonoBwDeltaChi": f"{g5['SDSS_Delta_chi2_vs_LCDM']:.2f}",
-        "MonoBwWzero": f"{g5['SDSS_w0']:.3f}",
-        "MonoBwZpk": f"{g5['SDSS_z_pk']:.3f}",
-        "MonoBwCmbPull": f"{g5['SDSS_pull_100theta_sigma']:+.2f}",
+        "MonoBwDeltaChi": f"{g5['Opt_Delta_chi2_vs_LCDM']:.2f}",
+        "MonoBwWzero": f"{g5['Opt_w0']:.3f}",
+        "MonoBwZpk": f"{g5['Opt_z_pk']:.3f}",
+        "MonoBwCmbPull": f"{g5['Opt_pull_100theta_sigma']:+.2f}",
+        "MonoModeTwoFixThetaSig": f"{g5['Mode2_fix_pull_100theta_sigma']:+.2f}",
+        "MonoModeTwoLockDesi": f"{g5['Mode2_lock_chi2_DESI_13']:.2f}",
+        "MonoPanDesiChi": f"{g5['Pan12_chi2_DESI_13']:.2f}",
+        "MonoSeifDesiChi": f"{g5['Seifert_chi2_DESI_13']:.2f}",
+        "MonoSeifDeltaChi": f"{g5['Seifert_Delta_chi2_vs_LCDM']:.2f}",
+        "MonoWiltDesiChi": f"{g5['Wiltshire_chi2_DESI_13']:.2f}",
+        "MonoWiltDeltaChi": f"{g5['Wiltshire_Delta_chi2_vs_LCDM']:.2f}",
+        "MonoFirasMuVfp": _fmt_sci_tex(g6["firas_mu_VFP_max"], 2),
+        "MonoFirasChiSq": f"{g6['firas_chi2_raw43']:.2f}",
+        "MonoPlockSeight": f"{g6['s8_WL_PlanckLocked']:.4f}",
+        "MonoPlockSparcRms": f"{g6['sparc_planck18_rms_dex']:.4f}",
         "MonoInfNs": f"{c3['inf_ns_N55']:.5f}",
         "MonoInfR": f"{c3['inf_r_N55']:.5f}",
         "MonoBbnDeltaG": _fmt_sci_tex(c3["bbn_abs_dG_over_G"], 2),
@@ -1288,7 +1403,7 @@ def _build_macros(snap: dict, n_assertions: int) -> dict[str, str]:
         "MonoFlavKoideQ": f"{g8['Q_leptons_pole']:.6f}",
         "MonoFlavCkmMax": f"{g8['CKM_max_abs_pull_sigma']:.2f}",
         "MonoPmnsJlep": f"{g8['A4_PMNS_J_lep']:.4f}",
-        "MonoFourWaySpan": f"{g8['four_way_span_decades']:.2f}",
+        "MonoThreeWaySpan": f"{g8['three_way_span_decades']:.2f}",
         "MonoCpNbJcp": _fmt_sci_tex(bs["p24_strong_cp"]["J_CP"], 3),
         "MonoCpNbTwoLoop": _fmt_sci_tex(bs["p24_strong_cp"]["Delta_theta_2L_y1e2"], 2),
         "MonoCpNbEtaMax": _fmt_sci_tex(bs["p24_strong_cp"]["quality_eta_max_GeV"], 2),
@@ -1329,7 +1444,7 @@ def _build_macros(snap: dict, n_assertions: int) -> dict[str, str]:
 
 def _write_macros_tex(path: Path, macros: dict[str, str]) -> None:
     lines = [
-        "% Auto-generated by verify_p00_core_monograph.py (v5.2.0-B4) -- DO NOT EDIT BY HAND",
+        "% Auto-generated by verify_p00_core_monograph.py (v5.4.0-B4) -- DO NOT EDIT BY HAND",
         f"% Total purely alphabetical macros: {len(macros)}",
     ]
     for name, val in macros.items():
@@ -1338,7 +1453,7 @@ def _write_macros_tex(path: Path, macros: dict[str, str]) -> None:
 
 
 def _make_figure(snap: dict, out_png: Path) -> None:
-    """Create a 300-dpi 4-panel executive synthesis figure for v5.2.0-B4 with zero overlap."""
+    """Create a 300-dpi 4-panel executive synthesis figure for v5.4.0-B4 with zero overlap."""
     c1 = snap["ch1_foundations"]
     c2 = snap["ch2_gauge_qcd_ibm"]
     c3 = snap["ch3_cosmology_modelf"]
@@ -1350,9 +1465,9 @@ def _make_figure(snap: dict, out_png: Path) -> None:
     g3 = gs["p3_closure_IIISE_echo_cavity"]
     g4 = gs["p4_ec1_7bounds_xenonnt_trl"]
     g5 = gs["p5_buchert_wiltshire_desi"]
-    g6 = gs["p6_bec_misalignment_6peak_cmb"]
+    g6 = gs["p6_two_mode_vfp_6peak_cmb"]
     g7 = gs["p7_balaban_tomboulis_and_timeless_bell"]
-    g8 = gs["p8_vortex_hopfion_a4_4way"]
+    g8 = gs["p8_vortex_hopfion_a4_3way"]
 
     plt.rcParams.update({
         "font.family": "DejaVu Sans",
@@ -1370,7 +1485,7 @@ def _make_figure(snap: dict, out_png: Path) -> None:
     fig, axes = plt.subplots(2, 2, figsize=(15.6, 11.2), dpi=300)
     fig.patch.set_facecolor("white")
     fig.suptitle(
-        "Unified Phase Dynamics (Branch 4, v5.2.0-B4): Grand Synthesis of All 29 Companions (P01-P29, 27/27 PASS)",
+        "Unified Phase Dynamics (Branch 4, v5.4.0-B4): Grand Synthesis & Raw-Data Audit (P01-P29, 27/27 PASS)",
         fontsize=12.6,
         fontweight="bold",
         color="#0F172A",
@@ -1379,7 +1494,7 @@ def _make_figure(snap: dict, out_png: Path) -> None:
     fig.subplots_adjust(left=0.165, right=0.980, top=0.908, bottom=0.068, wspace=0.37, hspace=0.34)
 
     # ------------------------------------------------------------------
-    # Panel (a): 62-Decade Ladder, UV Shielding (8*sqrt(3)) & 4-Way Window
+    # Panel (a): 62-Decade Ladder, UV Shielding (8*sqrt(3)) & 3-Way Window
     # ------------------------------------------------------------------
     ax = axes[0, 0]
     h0_eV = (HBAR * (c3["H0_kms_Mpc"] * 1000.0 / MPC_M)) / (GEV_J * 1e-9)
@@ -1387,14 +1502,13 @@ def _make_figure(snap: dict, out_png: Path) -> None:
     scales = [
         (r"$a_0 / c = H_0/(2\pi)$ (P08)",            math.log10(a0_eV * 1e-9),                              "#0284C7"),
         (r"IR Anchor $\rho_2^{1/4}$ (P15/26A)",      math.log10(bs["p26_neutrino_scales"]["mech26A_rho2_meV"] * 1e-12), "#0284C7"),
-        (r"3D BEC $m_{\mathrm{mode}}$ (P08/10/11)",  math.log10(g6["m_mode_p08_eV"] * 1e-9),                "#0284C7"),
+        (r"Neutrino $\sum m_\nu$ (P26A)",            math.log10(bs["p26_neutrino_scales"]["mech26A_Sum_meV"] * 1e-12),  "#0284C7"),
         (r"$\sqrt{\sigma}$ Sommer (P02/P20)",        math.log10(c2["sqrt_sigma_sommer_MeV"] * 1e-3),       "#059669"),
         (r"$0^{++}$ Glueball $\Delta$ (P02/P29)",    math.log10(c2["Delta_0pp_sommer_GeV"]),               "#059669"),
         (r"EW Scale $v_{\mathrm{EW}}$ (P23)",        math.log10(c5["v_EW_GeV"]),                           "#7C3AED"),
-        (r"NB $M_{\mathrm{NB}}$ (P24)",              g8["four_way_log10_M_NB"],                             "#9333EA"),
-        (r"Higgs $\mu_{\mathrm{inst}}$ (P23)",       g8["four_way_log10_mu_inst"],                          "#9333EA"),
-        (r"Lepto. $M_1$ (P25B/P26B)",                g8["four_way_log10_M1"],                               "#9333EA"),
-        (r"BEC Misalign. $\phi_i$ (P11)",            g8["four_way_log10_phi_i"],                            "#9333EA"),
+        (r"NB $M_{\mathrm{NB}}$ (P24)",              g8["three_way_log10_M_NB"],                           "#9333EA"),
+        (r"Higgs $\mu_{\mathrm{inst}}$ (P23)",       g8["three_way_log10_mu_inst"],                        "#9333EA"),
+        (r"Lepto. $M_1$ (P25B/P26B)",                g8["three_way_log10_M1"],                             "#9333EA"),
         (r"Scalaron $M_{\mathrm{inf}}=M_3$ (P16B)",  math.log10(bs["p16_inflation"]["M_sr_N55_GeV"]),       "#0284C7"),
         (r"BH Peak $k_B T_{\max}$ (P04)",            math.log10(g3["Closure_IIIS_kB_Tmax_GeV"]),            "#B45309"),
         (r"Floor $\mu_{\mathrm{floor}}=M_P/2$ (P01)", math.log10(g1["mu_floor_p01_GeV"]),                   "#EA580C"),
@@ -1405,8 +1519,8 @@ def _make_figure(snap: dict, out_png: Path) -> None:
     cols = [s[2] for s in scales]
     labels = [s[0] for s in scales]
 
-    # Highlight 4-way intermediate convergence band (10^10.0 to 10^11.52 GeV)
-    ax.axvspan(g8["four_way_log10_M_NB"], g8["four_way_log10_phi_i"], color="#EDE9FE", alpha=0.85, zorder=0)
+    # Highlight 3-way intermediate convergence band (10^10.0 to 10^11.40 GeV)
+    ax.axvspan(g8["three_way_log10_M_NB"], g8["three_way_log10_M1"], color="#EDE9FE", alpha=0.85, zorder=0)
     # Highlight UV shielding margin band (mu_floor to M_UV)
     ax.axvspan(math.log10(g1["mu_floor_p01_GeV"]), math.log10(c1["M_UV_GeV"]), color="#FEE2E2", alpha=0.70, zorder=0)
     ax.axvline(0.0, color="#94A3B8", linestyle=":", linewidth=0.9, zorder=1)
@@ -1419,9 +1533,9 @@ def _make_figure(snap: dict, out_png: Path) -> None:
     ax.text(
         29.2, 0.20,
         rf"UV Shielding: $M_{{\mathrm{{UV}}}}/\mu_{{\mathrm{{floor}}}} = 8\sqrt{{3}} = {g1['shielding_margin_p01']:.2f}$" "\n"
-        rf"4-Way Window: $10^{{{g8['four_way_log10_M_NB']:.1f}}}$--$10^{{{g8['four_way_log10_phi_i']:.2f}}}$ GeV ({g8['four_way_span_decades']:.2f} dec.)" "\n"
-        "  P24 $M_{\\mathrm{NB}}$, P23 $\\mu_{\\mathrm{inst}}$, P25B $M_1$, P11 $\\phi_i$\n"
-        rf"P16B+P26B: $\xi={bs['p16_inflation']['mech16B_xi_at_1e6']:.1f}$--${bs['p16_inflation']['mech16B_xi_at_1e4']:.1f}$, $y_{{\nu 3}}={bs['p26_neutrino_scales']['mech26B_y_nu3']:.3f}$",
+        rf"3-Way Window: $10^{{{g8['three_way_log10_M_NB']:.1f}}}$--$10^{{{g8['three_way_log10_M1']:.2f}}}$ GeV ({g8['three_way_span_decades']:.2f} dec.)" "\n"
+        "  P24 $M_{\\mathrm{NB}}$, P23 $\\mu_{\\mathrm{inst}}$, P25B $M_1$\n"
+        rf"P08/10/11 VFP: $c_{{s0}}={g6['cs0_p08_kms']:.0f}$ km/s, $R_{{\mathrm{{scr}}}}={g6['R_scr_kAU']:.2f}$ kAU",
         fontsize=6.6, color="#3B0764", va="bottom", ha="right",
         bbox=dict(boxstyle="round,pad=0.34", facecolor="#FAF5FF", edgecolor="#C4B5FD", alpha=0.96),
     )
@@ -1430,7 +1544,7 @@ def _make_figure(snap: dict, out_png: Path) -> None:
     ax.set_yticklabels(labels, fontsize=7.1)
     ax.set_xlim(-45.0, 30.5)
     ax.set_xlabel(r"$\log_{10}(\mathrm{Energy\ Scale}\ /\ \mathrm{GeV})$")
-    ax.set_title(r"(a) 62-Decade Ladder, UV Shielding ($8\sqrt{3}$) & 4-Way Convergence")
+    ax.set_title(r"(a) 62-Decade Ladder, UV Shielding ($8\sqrt{3}$) & 3-Way Convergence")
     ax.grid(axis="x", linestyle="--", alpha=0.35)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
@@ -1455,7 +1569,7 @@ def _make_figure(snap: dict, out_png: Path) -> None:
         ("JWST z=14.2 Donnan+24 (P12)",       jwst_pull,                               "#0284C7"),
         ("KBC Local H0 vs SH0ES (P13)",       kbc_pull,                                "#0284C7"),
         ("S8 Shear vs DES Y3 (P14)",          s8_pull,                                 "#0284C7"),
-        ("Buchert-Wiltshire CMB (P15)",       g5["SDSS_pull_100theta_sigma"],          "#0284C7"),
+        ("Ext. BW CMB 100theta* (P15)",       g5["Opt_pull_100theta_sigma"],           "#0284C7"),
         ("BBN 7Li NGC 6397 Korn+06 (P18C)",   bs["p18_bbn_lithium"]["mech18C_pull_sigma"], "#0284C7"),
         ("Muon g-2 FNAL25/WP25 (P27)",        c5["muon_pull_2025_WP25"],               "#7C3AED"),
     ]
@@ -1488,8 +1602,8 @@ def _make_figure(snap: dict, out_png: Path) -> None:
 
     ax.text(
         -2.42, 13.35,
-        f"DESI 13-bin (P15, 0 shape params):\n"
-        rf"$\chi^2={g5['SDSS_chi2_DESI_13']:.2f}$ vs $\Lambda$CDM {g5['LCDM_chi2_DESI_13']:.2f} ($\Delta\chi^2={g5['SDSS_Delta_chi2_vs_LCDM']:.2f}$)" "\n"
+        f"DESI 13x13 cov (P15, ext. 1p BW):\n"
+        rf"$\chi^2={g5['Opt_chi2_DESI_13']:.2f}$ vs $\Lambda$CDM {g5['LCDM_chi2_DESI_13']:.2f} ($\Delta\chi^2={g5['Opt_Delta_chi2_vs_LCDM']:.2f}$)" "\n"
         rf"Closure III-SE (P04/05): $\kappa_-={_fmt_sci_tex(g3['p04_kappa_minus'], 2)}$" "\n"
         rf"$A_4$-PMNS $\leq 0.00\sigma$ | CKM $\leq {g8['CKM_max_abs_pull_sigma']:.2f}\sigma$",
         fontsize=6.4, color="#0F172A", va="top", ha="left",
@@ -1501,7 +1615,7 @@ def _make_figure(snap: dict, out_png: Path) -> None:
     ax.set_xlim(-2.50, 2.50)
     ax.set_ylim(-0.7, 13.8)
     ax.set_xlabel(r"Empirical Residual Pull $(\mathrm{Model} - \mathrm{Obs})/\sigma$")
-    ax.set_title("(b) Cross-Domain Empirical Alignment (All 14 Within 1.0 sigma)")
+    ax.set_title("(b) Cross-Domain Empirical Alignment (All 14 Within 1.4 sigma)")
     ax.legend(loc="lower right", frameon=True, framealpha=0.93)
     ax.grid(axis="x", linestyle="--", alpha=0.35)
     ax.spines["top"].set_visible(False)
@@ -1606,7 +1720,7 @@ def _make_figure(snap: dict, out_png: Path) -> None:
     ax.text(
         0.975, 0.04,
         f"7/7 Bounds PASS (XENONnT: $2.18\\times 10^{{14}}\\times$ colored, $r_{{\\mathrm{{loc}}}}={c6['ec1_r_loc_fm']:.0f}$ fm)\n"
-        f"Tier-1 (2026-30): DESI ($\\Delta\\chi^2={g5['SDSS_Delta_chi2_vs_LCDM']:.2f}$), Euclid, Gaia DR4, JWST\n"
+        f"Tier-1 (2026-30): DESI ($\\Delta\\chi^2={g5['Opt_Delta_chi2_vs_LCDM']:.2f}$ ext.1p), Euclid, Gaia DR4, JWST\n"
         f"Tier-2 (Lab Fork): EC1 / BMV ($\\Gamma/\\Omega={c6['bmv_ratio_Gamma_over_Omega']:.2f}$, {g4['mass_gap_decades_Os_vs_Arndt']:.1f} dec. > Arndt)\n"
         f"1-Loop WEP $<10^{{-16}}$ | 2-Bdry Bell $v\\leq c_0$ | 27/27 Assertions PASS",
         transform=ax.transAxes, ha="right", va="bottom", fontsize=6.5, color="#1E293B",
@@ -1626,7 +1740,7 @@ def _make_figure(snap: dict, out_png: Path) -> None:
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
 
-    fig.savefig(out_png, dpi=300, metadata={"Software": "UPD-Branch4-P00-v5.2.0"})
+    fig.savefig(out_png, dpi=300, metadata={"Software": "UPD-Branch4-P00-v5.4.0"})
     plt.close(fig)
 
 
@@ -1658,7 +1772,7 @@ def main() -> None:
     pf = snapshot["portfolio"]
     results = {
         "paper": "P00_Core_Monograph",
-        "version": "5.2.0-B4",
+        "version": "5.4.0-B4",
         "concept_doi": "10.5281/zenodo.24226129",
         "author": snapshot["author"],
         "companion_papers_count": len(pf),
@@ -1692,8 +1806,11 @@ def main() -> None:
     }
     results_path.write_text(json.dumps(results, indent=2, sort_keys=False) + "\n", encoding="utf-8")
 
-    print(f"[P00 Core Monograph v5.2.0-B4] Mode={mode}")
-    print(f"  Companion papers audited: {len(pf)} (15 v4.2.0-B4 + 5 v4.1.0-B4 + 9 v4.0.0-B4)")
+    n_v42p = sum(1 for r in pf if r["version"] in {"4.2.0-B4", "4.3.0-B4", "4.4.0-B4"})
+    n_v41 = sum(1 for r in pf if r["version"] == "4.1.0-B4")
+    n_v40 = sum(1 for r in pf if r["version"] == "4.0.0-B4")
+    print(f"[P00 Core Monograph v5.4.0-B4] Mode={mode}")
+    print(f"  Companion papers audited: {len(pf)} ({n_v42p} v4.2-v4.4-B4 + {n_v41} v4.1.0-B4 + {n_v40} v4.0.0-B4)")
     print(f"  Macros: companions={results['companion_macros_sum']} + P00={len(macros)} = {results['total_programme_macros']}")
     print(f"  Companion pages: EN={results['companion_en_pages_sum']} | RU={results['companion_ru_pages_sum']}")
     print(f"  Cross-paper assertions: {len(consistency_audit)}/{len(consistency_audit)} PASS")

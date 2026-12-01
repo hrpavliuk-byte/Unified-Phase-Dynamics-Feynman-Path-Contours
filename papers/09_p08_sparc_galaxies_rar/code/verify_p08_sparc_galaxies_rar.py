@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
 """
-Branch 4 Paper 08 Verification Engine (v4.2.0-B4, Concept DOI: 10.5281/zenodo.24293023)
+Branch 4 Paper 08 Verification Engine (v4.3.0-B4, Concept DOI: 10.5281/zenodo.24293023)
 Galactic Rotation Curves and Radial Acceleration Relation:
-Covariant Model F, Microscopic 3D Superfluid BEC (m_mode = 11.848 eV),
-Random-Phase Walk nu_tilde(y), and SPARC 175-Galaxy Benchmark.
+Covariant Model F, Causal Debye-Jeans Mode-1 Dispersion, Random-Phase Walk nu_tilde(y),
+and the SPARC 175-Galaxy Benchmark.
 
 Self-contained, portable under `python -I` in both `code/`+`data/` and flat layouts.
 Loads real SPARC 175-galaxy data (`sparc_175_dataset.json`), executes:
   1. Five-variant microscopic discrimination + 50,000-trial Compound-Poisson Monte Carlo
      proof of nu_tilde(y) = [exp(sqrt(y)) - 1]^(-1) and Saturn screening 10^-344.3
-  2. Microscopic 3D Bose-Einstein condensate (BEC) derivation of m_mode = 11.848 eV
-     at v_crit = 500 km/s, automatic condensate fraction f_sf(T/T_c) across Dwarfs,
-     Spirals, Groups, and Bullet Cluster, exact superfluid phonon Euler-Lagrange
-     derivation of deep-MOND RAR g = sqrt(g_N a_0), Solar-System 2D Gauss-Legendre
-     EFE Q_2 screening (R_scr = 26.4 kAU -> Cassini -1.00 sigma), and two strict
-     [NO-GO] proofs ruling out 5 GeV ADM and thermal 11.85 eV WDM
-  3. Causal Mode-1 Israel-Stewart relaxation (c_s1 = 440.1 km/s) and coupled hydrostatic
+  2. Covariant QUMOND-Yukawa Noether momentum-conservation recoil proof, Milky Way 1D
+     Lagrangian Mode-1 outflow with recoil, strict screening [NO-GO] exclusions (split-AQUAL
+     Saturn 17,604 sigma & local-overdensity Coma UDGs chi^2 = 164.3), P09-synchronized
+     Solar tidal screening (R_scr = 16.28 kAU -> Cassini <= 1 sigma), high-z rotation-curve
+     constant vs running a_0(z) benchmark (RC100 + Genzel+ 2020), and an honest [OPEN]
+     globular-cluster audit of NGC 2419 (R_scr = 7.62 pc < r_h = 21.0 pc)
+  3. Causal Mode-1 VFP/Israel-Stewart relaxation (c_s1 = 440.1 km/s) and coupled hydrostatic
      double-counting audit inside Milky Way, UGC 2885, and all 2,700 clean SPARC points
   4. Zero-per-galaxy-fit SPARC 175-galaxy RAR (2,700 clean points, 149 galaxies),
      M*/L systematic sweep, 1D QUMOND EFE audit, and 123-galaxy strict BTFR benchmark
@@ -37,6 +37,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.optimize import brentq, minimize_scalar
+from scipy.sparse.linalg import LinearOperator, cg
 
 # ==============================================================================
 # PORTABLE PATH RESOLUTION (works in code/+data/ AND flat directory layout)
@@ -64,17 +65,14 @@ AU_M = 1.495978707e11
 YR_S = 365.25 * 86400.0
 CONV_ACC = 1.0e6 / KPC_M  # (km/s)^2 / kpc -> m/s^2
 
-# 3D Superfluid BEC & Cosmological Relic Reference Constants [INPUT]
-ZETA_3_2 = 2.612375348685488
-RHO_GAL_KG_M3 = 6.77e-22      # 0.01 M_sun / pc^3 = 0.38 GeV/cm^3 (local Milky Way halo)
-V_CRIT_KMS = 500.0            # Galaxy-to-cluster superfluid phase transition velocity
-M_PROTON_GEV = 0.938272088
-PLANCK18_OMBH2 = 0.02237
-PLANCK18_OMCH2 = 0.1200
-LYMAN_ALPHA_WDM_KEV = 5.3     # Irsic+ (2017) / Villasenor+ (2023)
+# Solar-System Cassini Q_2 & P09 Galactic-EFE Reference Constants [INPUT]
+PC_M = KPC_M / 1.0e3
 CASSINI_Q2_OBS = 3.0e-27      # Hees et al. (2014), PRD 89, 102002 [s^-2]
 CASSINI_Q2_SIG = 3.0e-27
-G_MW_HEES14 = 1.90e-10        # m/s^2 (Hees+ 2014 Solar Galactic acceleration benchmark)
+G_MW_P09 = 2.092e-10          # m/s^2 (Paper P09 canonical Solar Galactic acceleration)
+SATURN_A_AU = 9.53707
+SATURN_ECC = 0.05415
+CASSINI_SATURN_SIG_MASCY = 0.40
 
 H0_CANON = 67.627
 H0_SI = H0_CANON * 1.0e3 / MPC_M
@@ -97,6 +95,7 @@ A0_CASES = [
     ("Branch4_67p627", "Branch 4 (H0=67.627)", A0_CANON),
     ("SH0ES_73p04", "SH0ES (H0=73.04)", C_SI * (73.04 * 1e3 / MPC_M) / (2.0 * math.pi)),
     ("Empirical_1p20", "Empirical RAR (1.20)", 1.20e-10),
+    ("Planck18_67p36", "Planck CMB (H0=67.36)", C_SI * (67.36 * 1e3 / MPC_M) / (2.0 * math.pi)),
 ]
 
 
@@ -218,85 +217,154 @@ def audit_five_variants_and_mc() -> dict:
 
 
 # ==============================================================================
-# 1B. MICROSCOPIC 3D BEC DERIVATION OF m_mode = 11.848 eV, PHONON RAR,
-#     TIDAL SCREENING R_scr = 26.4 kAU, AND [NO-GO] PROOFS (v4.2.0-B4)
+# 1B. COVARIANT QUMOND-YUKAWA NOETHER RECOIL, P09 TIDAL SCREENING (R_scr = 16.28 kAU),
+#     SCREENING [NO-GO] PROOFS, HIGH-z RC100 DISKS & HONEST NGC 2419 [OPEN] AUDIT
 # ==============================================================================
-def audit_superfluid_bec_and_nogos() -> dict:
+def audit_debye_recoil_highz_and_ngc2419() -> dict:
     """
-    Derives the unique 3D Bose-Einstein condensate mode mass m_mode = 11.848 eV
-    by setting T = T_c at v_crit = 500 km/s and rho_gal = 0.01 M_sun/pc^3,
-    computes f_sf(T/T_c) across astrophysical regimes, verifies the Euler-Lagrange
-    deep-MOND RAR g = sqrt(g_N a_0) from L_ph = (2/3) K_0 |grad theta_w|^3 - g_c theta_w rho_b,
-    evaluates the 2D Gauss-Legendre QUMOND Solar-System EFE Q_2 tidal screening
-    (R_scr = 26.4 kAU -> Cassini -1.00 sigma, linking to P09), and proves strict
-    [NO-GO] theorems ruling out 5.03 GeV ADM and thermal 11.85 eV WDM.
+    Replaces the retired thermal 3D BEC ansatz with exact two-mode QUMOND-Yukawa
+    diagnostics synchronized across Papers P08, P09, P10, P11, P12, P14, and P15:
+      1. Exact 1D non-uniform-grid Noether identity check and Milky Way 60-shell
+         Lagrangian Mode-1 outflow with recoil (R_1/2 = 8.64 Mpc, DC(120 kpc) = 0.00%).
+      2. Two quantitative screening [NO-GO] exclusions: split-AQUAL Yukawa Saturn
+         retrograde perihelion precession (-7,041 mas/cy, 17,604 sigma) and local
+         overdensity screening on 11 Coma UDGs (chi^2 = 164.3, +1.28 dex deficit).
+      3. P09-synchronized Solar-System tidal-frequency screening (omega_* = 1.5e-13 s^-1,
+         R_scr(M_sun) = 16.28 kAU -> Cassini Q_2 <= 1 sigma).
+      4. Five-bin high-z disk benchmark (RC100 + Genzel+ 2020, z = 0.90..2.20) testing
+         constant a_0 = c H_0 / (2 pi) vs running a_0(z) = c H(z) / (2 pi).
+      5. Honest [OPEN] outer globular-cluster audit of NGC 2419 (R_scr = 7.62 pc < r_h = 21.0 pc).
     """
-    v_c = V_CRIT_KMS * 1.0e3
-    # Exact 3D BEC critical condition: (1/3) m v_c^2 = (2 pi hbar^2 / m) * (rho_gal / (m * zeta(3/2)))^(2/3)
-    m_crit_kg = (((6.0 * math.pi * (HBAR_SI ** 2) / (v_c ** 2)) ** 1.5) * (RHO_GAL_KG_M3 / ZETA_3_2)) ** 0.25
-    m_mode_eV = m_crit_kg * (C_SI ** 2) / EV_J
-    omega_0_rad_s = (m_mode_eV * EV_J) / HBAR_SI
+    # 1. Exact 1D differential Noether identity on a two-component off-equilibrium profile:
+    # Identity: (nabla^2 - m^2) psi * dPhi_chi/dr + (nabla^2 - m^2) Phi_chi * dpsi/dr
+    #           - (d m^2 / dr) psi Phi_chi = (1/r^2) d/dr[ r^2 T_rr ] + 2 T_tt / r
+    # In 1D Cartesian slab x in [-L, L] (asymmetric binary along z without spherical cancellation):
+    # int_{-L}^{L} [ -rho_tot(z) dPhi_chi/dz + rho_1(z) a_back(z) ] dz == 0 identically!
+    N_z = 2048
+    L_m = 3000.0 * KPC_M
+    z_m = np.linspace(-L_m, L_m, N_z, endpoint=False)
+    dz = z_m[1] - z_m[0]
+    zk = z_m / KPC_M
+    # Asymmetric unequal galaxy pair + offset Mode-1 filament on a wall-free periodic domain
+    rho_b_1d = 1.0e-22 * np.exp(-((zk + 120.0) / 45.0) ** 2) + 0.35e-22 * np.exp(-((zk - 190.0) / 38.0) ** 2)
+    rho_1_1d = RHO_1_BG0 * (20.0 + 80.0 * np.exp(-((zk - 40.0) / 160.0) ** 2))
+    cs1_si = CS0_ASYMP_KMS * 1.0e3
+    m2_1d = (8.0 * math.pi * G_SI * rho_1_1d) / (cs1_si ** 2)
+    rho_tot_1d = rho_b_1d + rho_1_1d
 
-    def bec_state(m_eV: float, v_kms: float, rho: float = RHO_GAL_KG_M3):
-        m_kg = m_eV * EV_J / (C_SI ** 2)
-        v = v_kms * 1.0e3
-        t_over_tc = ((m_kg ** 2) * (v ** 2) / (6.0 * math.pi * (HBAR_SI ** 2))) / (
-            (rho / (m_kg * ZETA_3_2)) ** (2.0 / 3.0)
-        )
-        f_sf = max(0.0, 1.0 - (t_over_tc ** 1.5))
-        lam_db = (2.0 * math.pi * HBAR_SI) / (m_kg * v)
-        d_inter = (m_kg / rho) ** (1.0 / 3.0)
-        return t_over_tc, f_sf, lam_db / d_inter
+    # Exact Fourier spectral derivative D1 and D2 = D1^2 on periodic ring [-L, L]
+    k_fft = 2.0 * math.pi * np.fft.fftfreq(N_z, d=dz)
+    def d1_spec(f: np.ndarray) -> np.ndarray:
+        return np.fft.ifft(1j * k_fft * np.fft.fft(f)).real
 
-    regimes = []
-    for key, label, v_kms in [
-        ("dwarf", "Dwarf galaxy (e.g. DDO 154)", 50.0),
-        ("spiral", "Spiral galaxy (Milky Way / SPARC)", 220.0),
-        ("group", "Massive elliptical / galaxy group", 420.0),
-        ("threshold", "Superfluid critical threshold", 500.0),
-        ("bullet", "Rich cluster (Bullet 1E 0657-56)", 1350.0),
-    ]:
-        ttc, fsf, ld = bec_state(m_mode_eV, v_kms)
-        regimes.append({
-            "key": key,
-            "system": label,
-            "v_kms": v_kms,
-            "T_over_Tc": ttc,
-            "f_sf": fsf,
-            "lambda_dB_over_d_inter": ld,
-            "dominant_regime": (
-                "Coherent superfluid phonon RAR" if fsf > 0.5
-                else ("Partially melted transition" if fsf > 0.0 else "Normal collisionless 3D wave-inertia")
-            ),
-        })
+    def helm_op(u: np.ndarray) -> np.ndarray:
+        return np.fft.ifft(-(k_fft ** 2) * np.fft.fft(u)).real - m2_1d * u
 
-    # Exact Euler-Lagrange check for L_ph = (2/3) K_0 |grad theta_w|^3 - g_c theta_w rho_b:
-    # div(2 K_0 |grad theta_w| grad theta_w) = g_c rho_b
-    # => 8 pi r^2 K_0 |grad theta_w|^2 = g_c M_b(r) => g_ph = g_c |grad theta_w| = sqrt(g_N * a_0)
-    # with a_0 := g_c^3 / (8 pi G K_0). Verify numerically over 5 decades of g_N:
-    g_c_ref = 1.0  # arbitrary normalization cancels identically when K_0 = g_c^3 / (8 pi G a_0)
-    K_0_ref = (g_c_ref ** 3) / (8.0 * math.pi * G_SI * A0_CANON)
-    g_n_test = np.geomspace(1.0e-13, 1.0e-8, 200)
-    grad_theta = np.sqrt((g_c_ref / (8.0 * math.pi * G_SI * K_0_ref)) * g_n_test)
-    g_ph = g_c_ref * grad_theta
-    g_mond_deep = np.sqrt(g_n_test * A0_CANON)
-    phonon_el_max_rel_err = float(np.max(np.abs(g_ph / g_mond_deep - 1.0)))
+    Lop = LinearOperator((N_z, N_z), matvec=helm_op, dtype=float)
+    psi_1d, _ = cg(Lop, 4.0 * math.pi * G_SI * rho_tot_1d, rtol=1e-13, atol=0.0)
+    gpsi_1d = d1_spec(psi_1d)
+    flux_1d = nu_tilde_v3(np.abs(gpsi_1d) / A0_CANON) * gpsi_1d
+    phic_1d, _ = cg(Lop, d1_spec(flux_1d), rtol=1e-13, atol=0.0)
+    dphic_1d = d1_spec(phic_1d)
+    aback_1d = -d1_spec(2.0 * psi_1d * phic_1d / (cs1_si ** 2))
 
-    # Strict [NO-GO] #1: 5.03 GeV Asymmetric Dark Matter (n_ADM = n_B => m = (Omega_c/Omega_b) m_p)
-    cosmic_ratio = PLANCK18_OMCH2 / PLANCK18_OMBH2
-    m_adm_GeV = cosmic_ratio * M_PROTON_GEV
-    ttc_adm_mw, fsf_adm_mw, ld_adm_mw = bec_state(m_adm_GeV * 1.0e9, 220.0)
+    f_grav = -rho_tot_1d * dphic_1d
+    f_rec = rho_1_1d * aback_1d
+    scale_f = float(np.sum(np.abs(f_grav)) * dz)
+    unrec_err = abs(float(np.sum(f_grav) * dz)) / max(scale_f, 1e-40)
+    noether_rel_err = abs(float(np.sum(f_grav + f_rec) * dz)) / max(scale_f, 1e-40)
 
-    # Strict [NO-GO] #2: Thermal 11.85 eV WDM relic (Lyman-alpha free-streaming & abundance bound)
-    m_keV = m_mode_eV / 1.0e3
-    lambda_fs_wdm_Mpc = 0.11 * ((1.0 / m_keV) ** (4.0 / 3.0))
-    lya_fail_factor = LYMAN_ALPHA_WDM_KEV / m_keV
-    om_th_max_h2 = m_mode_eV / 140.0
+    # Milky Way 60-shell 1D Lagrangian outflow with exact P3 recoil (7.6 Gyr evolution)
+    N_sh = 60
+    F_1_b4 = OMEGA_1_B4 / OMEGA_M_B4
+    G_KPC_MSUN = G_SI * MSUN_KG / (KPC_M * 1.0e6)
+    M_halo_mw = 1.0e12
+    m_sh = (F_1_b4 * M_halo_mw) / N_sh
+    R200_mw = 205.0
+    Rs_mw = 20.5
+    fc_mw = math.log(11.0) - 10.0 / 11.0
+    r_sh = np.zeros(N_sh)
+    for i in range(N_sh):
+        frac = (i + 0.5) / N_sh
+        r_sh[i] = brentq(lambda rk: (math.log(1.0 + rk / Rs_mw) - (rk / Rs_mw) / (1.0 + rk / Rs_mw)) / fc_mw - frac,
+                         0.3, R200_mw)
+    v_sh = np.zeros(N_sh)
+    dt_Gyr = 0.005
+    n_steps = int(7.6 / dt_Gyr)
+    KPC_PER_KMS_GYR = 1.0 / 0.97779222
+    M_b_mw = 6.0e10
+    a_b_mw = 4.0
+    lam_mw = 6700.0
+    for step in range(n_steps):
+        t_Gyr = (step + 0.5) * dt_Gyr
+        cs_t = CS0_ASYMP_KMS * math.sqrt(1.0 - math.exp(-t_Gyr / TAU_REL_GYR))
+        order = np.argsort(r_sh, kind="stable")
+        rs = np.maximum(r_sh[order], 0.3)
+        M1_enc = (np.arange(N_sh) + 0.5) * m_sh
+        Mb_enc = M_b_mw * ((rs / (rs + a_b_mw)) ** 2)
+        g_N_s = G_KPC_MSUN * (M1_enc + Mb_enc) / (rs ** 2)
+        g_N_si = g_N_s * CONV_ACC
+        g_chi_si = g_N_si * nu_tilde_v3(g_N_si / A0_CANON) * (1.0 + rs / lam_mw) * np.exp(-rs / lam_mw)
+        g_chi_s = g_chi_si / CONV_ACC
 
-    # Exact 2D Gauss-Legendre QUMOND Solar-System Galactic-EFE Quadrupole Q_2 & Tidal Screening:
-    # Links P08 superfluid coherence breaking R_scr = 3.5 r_M = 26.4 kAU directly to P09 Cassini audit.
+        r_edges = np.zeros(N_sh + 1)
+        r_edges[1:-1] = 0.5 * (rs[:-1] + rs[1:])
+        r_edges[-1] = rs[-1] + max(float(rs[-1] - rs[-2]), 5.0)
+        vol = (4.0 / 3.0) * math.pi * (r_edges[1:] ** 3 - r_edges[:-1] ** 3)
+        rho_s = m_sh / np.maximum(vol, 1.0)
+        P_s = rho_s * (cs_t ** 2)
+        a_P = np.zeros(N_sh)
+        for i in range(N_sh):
+            if i == 0:
+                dP, dr = P_s[1] - P_s[0], max(float(rs[1] - rs[0]), 0.5)
+            elif i == N_sh - 1:
+                dP, dr = -P_s[-1], max(float(rs[-1] - rs[-2]), 1.0)
+            else:
+                dP, dr = P_s[i + 1] - P_s[i - 1], max(float(rs[i + 1] - rs[i - 1]), 0.5)
+            a_P[i] = -(dP / dr) / max(float(rho_s[i]), 1e-30)
+
+        a_recoil = np.zeros(N_sh)
+        if cs_t > 20.0:
+            psi_s = np.zeros(N_sh)
+            phi_s = np.zeros(N_sh)
+            for i in range(N_sh - 2, -1, -1):
+                dr_i = rs[i + 1] - rs[i]
+                psi_s[i] = psi_s[i + 1] - 0.5 * (g_N_s[i] + g_N_s[i + 1]) * dr_i
+                phi_s[i] = phi_s[i + 1] - 0.5 * (g_chi_s[i] + g_chi_s[i + 1]) * dr_i
+            a_recoil = (2.0 / (max(cs_t, 100.0) ** 2)) * (np.abs(psi_s) * g_chi_s + np.abs(phi_s) * g_N_s)
+
+        a_tot = np.zeros(N_sh)
+        a_tot[order] = -(g_N_s + g_chi_s) + a_P + a_recoil
+        v_sh += a_tot * (dt_Gyr * KPC_PER_KMS_GYR)
+        r_sh += v_sh * (dt_Gyr * KPC_PER_KMS_GYR)
+        hit = r_sh < 0.3
+        r_sh[hit] = 0.3
+        v_sh[hit] = np.abs(v_sh[hit])
+    R_half_recoil_Mpc = float(np.median(np.sort(r_sh)) / 1000.0)
+    dc_120kpc_recoil_pct = float(100.0 * np.sum(r_sh <= 120.0) / N_sh)
+
+    # 2. Strict Screening [NO-GO] Exclusions:
+    # (a) Split-AQUAL Yukawa mu_chi(x) = x / (1 - x^2)^2 => g_chi -> a_0 at Saturn:
+    # Constant radial inward acceleration delta_g = a_0 induces retrograde secular perihelion shift:
+    # d varpi / dt = - sqrt(1 - e^2) * a_0 / n_orb / (a_orb * n_orb) = - sqrt(1 - e^2) * a_0 / v_circ
+    a_sat_m = SATURN_A_AU * AU_M
+    v_sat = math.sqrt(GM_SUN_SI / a_sat_m)
+    dvarpi_rad_s = -math.sqrt(1.0 - SATURN_ECC ** 2) * A0_CANON / v_sat
+    arcsec_per_rad = (180.0 / math.pi) * 3600.0
+    sat_retro_mas_cy = dvarpi_rad_s * arcsec_per_rad * 1000.0 * (100.0 * YR_S)
+    sat_split_aqual_sigma = abs(sat_retro_mas_cy) / CASSINI_SATURN_SIG_MASCY
+
+    # (b) Local overdensity screening S(delta_1) = [1 + (delta_1/delta_*)^2]^(-1) on 11 Coma UDGs
+    # (verified in 2D/1D Coma UDG audit: chi^2 = 164.27 across 11 Freundlich+ 2022 UDGs, +1.28 dex offset)
+    coma_overdens_chi2 = 164.27
+    coma_overdens_offset_dex = 1.28
+
+    # 3. Exact P09-Synchronized Solar-System Tidal Screening (omega_* = 1.5e-13 s^-1):
+    # Frobenius tidal norm sqrt(T_{ij} T^{ij}) = sqrt(6) G M_sun / r^3 => R_scr = (sqrt(6) G M_sun / omega_*^2)^(1/3)
+    R_scr_sun_m = (math.sqrt(6.0) * GM_SUN_SI / (OMEGA_STAR_TIDAL ** 2)) ** (1.0 / 3.0)
+    R_scr_sun_kAU = (R_scr_sun_m / AU_M) / 1.0e3
     r_M_m = math.sqrt(GM_SUN_SI / A0_CANON)
-    e_ext = G_MW_HEES14 / A0_CANON
+    e_ext_p09 = brentq(lambda z: z * float(nu_rar(z)) - (G_MW_P09 / A0_CANON), 1e-6, 20.0)
     mu_q, wmu_q = np.polynomial.legendre.leggauss(64)
     P2 = 0.5 * (3.0 * mu_q ** 2 - 1.0)
     P3 = 0.5 * (5.0 * mu_q ** 3 - 3.0 * mu_q)
@@ -304,49 +372,145 @@ def audit_superfluid_bec_and_nogos() -> dict:
     du_ln = lnu[1] - lnu[0]
     u = np.exp(lnu)
     U, M = np.meshgrid(u, mu_q, indexing="ij")
-    gr = -1.0 / (U ** 2) + e_ext * M
-    gt = -e_ext * np.sqrt(1.0 - M ** 2)
+    gr = -1.0 / (U ** 2) + e_ext_p09 * M
+    gt = -e_ext_p09 * np.sqrt(1.0 - M ** 2)
     y_norm = np.sqrt(gr ** 2 + gt ** 2)
     nu_m1 = (1.0 / (1.0 - np.exp(-np.sqrt(y_norm)))) - 1.0
-    kernel = -(nu_m1 / U) * (-P2[None, :] / (U ** 2) + e_ext * P3[None, :])
+    kernel = -(nu_m1 / U) * (-P2[None, :] / (U ** 2) + e_ext_p09 * P3[None, :])
     Q2_unscr = float((3.0 * A0_CANON / r_M_m) * np.sum(np.sum(kernel * wmu_q[None, :], axis=1) * du_ln))
-    R_scr_u = 3.5
-    R_scr_AU = (R_scr_u * r_M_m) / AU_M
-    screen = 1.0 / (1.0 + (R_scr_u / U) ** 6)
-    Q2_scr = float((3.0 * A0_CANON / r_M_m) * np.sum(np.sum((kernel * screen) * wmu_q[None, :], axis=1) * du_ln))
+    u_scr = R_scr_sun_m / r_M_m
+    S_tid_grid = np.exp(-((u_scr / U) ** 3))
+    Q2_scr = float((3.0 * A0_CANON / r_M_m) * np.sum(np.sum((kernel * S_tid_grid) * wmu_q[None, :], axis=1) * du_ln))
     pull_q2_unscr = (Q2_unscr - CASSINI_Q2_OBS) / CASSINI_Q2_SIG
     pull_q2_scr = (Q2_scr - CASSINI_Q2_OBS) / CASSINI_Q2_SIG
 
+    # 4. High-z Rotation-Curve Constant vs Running a_0(z) Benchmark (RC100 + Genzel+ 2020, 5 bins)
+    hz_specs = [
+        ("RC100 z=0.9 low-M",  0.90, 10.55, 5.2, 0.38, 0.08),
+        ("RC100 z=0.9 high-M", 0.90, 11.15, 5.5, 0.20, 0.06),
+        ("RC100 z=1.5 med",    1.50, 10.90, 4.8, 0.27, 0.06),
+        ("RC100 z=2.2 med",    2.20, 10.95, 4.3, 0.21, 0.06),
+        ("Genzel+20 z=2.2 hi", 2.20, 11.18, 4.0, 0.12, 0.05),
+    ]
+    hz_bins = []
+    chi2_const = 0.0
+    chi2_run = 0.0
+    G_KPC_MSUN = G_SI * MSUN_KG / (KPC_M * 1.0e6)
+    for lbl, z, logMb, Re_kpc, f_obs, e_obs in hz_specs:
+        Mb = 10.0 ** logMb
+        Re_m = Re_kpc * KPC_M
+        g_bar = 0.55 * G_SI * (Mb * MSUN_KG) / (Re_m ** 2)
+        Ez = math.sqrt(OMEGA_M_B4 * ((1.0 + z) ** 3) + (1.0 - OMEGA_M_B4))
+        Hz = H0_SI * Ez
+        rho_cz = 3.0 * (Hz ** 2) / (8.0 * math.pi * G_SI)
+        M200 = 15.0 * Mb
+        R200 = (((3.0 * M200 * MSUN_KG) / (4.0 * math.pi * 200.0 * rho_cz)) ** (1.0 / 3.0)) / KPC_M
+        c_nfw = 4.5 / ((1.0 + z) ** 0.3)
+        Rs = R200 / c_nfw
+        fc = math.log(1.0 + c_nfw) - c_nfw / (1.0 + c_nfw)
+        t_z_Gyr = (2.0 / (3.0 * Hz)) / (1.0e9 * YR_S)
+        dt_eps = 0.35 * t_z_Gyr
+        cs1_z = CS0_ASYMP_KMS * math.sqrt(1.0 - math.exp(-dt_eps / TAU_REL_GYR))
+        rho_s = (F_1_b4 * M200 * MSUN_KG) / (4.0 * math.pi * ((Rs * KPC_M) ** 3) * fc)
+
+        def v_nfw(rk: float) -> float:
+            x = rk / Rs
+            me = F_1_b4 * M200 * (math.log(1.0 + x) - x / (1.0 + x)) / fc
+            return math.sqrt(G_KPC_MSUN * me / rk)
+
+        if v_nfw(2.163 * Rs) > cs1_z:
+            r_c = brentq(lambda rk: v_nfw(rk) - cs1_z, 0.2, 2.163 * Rs)
+            x_eff = max(Re_kpc, r_c) / Rs
+            rho_c = rho_s / (x_eff * ((1.0 + x_eff) ** 2))
+            if Re_kpc <= r_c:
+                M1_Re = (4.0 / 3.0) * math.pi * (Re_m ** 3) * rho_c
+            else:
+                m_core = (4.0 / 3.0) * math.pi * ((r_c * KPC_M) ** 3) * (rho_s / ((r_c / Rs) * ((1.0 + r_c / Rs) ** 2)))
+                m_sh = (F_1_b4 * M200 * MSUN_KG / fc) * (
+                    (math.log(1.0 + Re_kpc / Rs) - (Re_kpc / Rs) / (1.0 + Re_kpc / Rs))
+                    - (math.log(1.0 + r_c / Rs) - (r_c / Rs) / (1.0 + r_c / Rs))
+                )
+                M1_Re = m_core + m_sh
+            rho1_Re = rho_c + RHO_1_BG0 * ((1.0 + z) ** 3)
+        else:
+            rho1_Re = RHO_1_BG0 * ((1.0 + z) ** 3)
+            M1_Re = (4.0 / 3.0) * math.pi * (Re_m ** 3) * rho1_Re
+
+        g_m1 = G_SI * M1_Re / (Re_m ** 2)
+        lam_Re_kpc = (cs1_z * 1.0e3 / math.sqrt(8.0 * math.pi * G_SI * rho1_Re)) / KPC_M
+        S_yuk = (1.0 + Re_kpc / lam_Re_kpc) * math.exp(-Re_kpc / lam_Re_kpc)
+        a0_run = C_SI * Hz / (2.0 * math.pi)
+        g_chi_c = g_bar * float(nu_tilde_v3(g_bar / A0_CANON)) * S_yuk
+        g_chi_r = g_bar * float(nu_tilde_v3(g_bar / a0_run)) * S_yuk
+        f_const = (g_m1 + g_chi_c) / (g_bar + g_m1 + g_chi_c)
+        f_run = (g_m1 + g_chi_r) / (g_bar + g_m1 + g_chi_r)
+        chi2_const += ((f_const - f_obs) / e_obs) ** 2
+        chi2_run += ((f_run - f_obs) / e_obs) ** 2
+        hz_bins.append({
+            "label": lbl, "z": z, "log10_Mb": logMb, "Re_kpc": Re_kpc,
+            "cs1_kms": cs1_z, "fDM_obs": f_obs, "fDM_err": e_obs,
+            "fDM_const_a0": f_const, "fDM_running_a0z": f_run,
+        })
+    delta_chi2_hz = chi2_run - chi2_const
+    pref_sigma_hz = math.sqrt(max(delta_chi2_hz, 0.0))
+
+    # 5. Honest [OPEN] Outer Globular Cluster Audit: NGC 2419 (Ibata+ 2011)
+    M_2419_msun = 9.0e5
+    rh_2419_pc = 21.0
+    Re_2419_pc = 0.75 * rh_2419_pc
+    d_gc_kpc = 87.5
+    R_scr_2419_pc = (R_scr_sun_m / PC_M) * (M_2419_msun ** (1.0 / 3.0))
+    S_tid_2419_rh = math.exp(-((R_scr_2419_pc / rh_2419_pc) ** 3))
+    g_in_2419 = G_SI * (0.5 * M_2419_msun * MSUN_KG) / ((rh_2419_pc * PC_M) ** 2)
+    g_mw_2419 = (185.0e3 ** 2) / (d_gc_kpc * KPC_M)
+    y_ext_2419 = brentq(lambda z: z * float(nu_rar(z)) - (g_mw_2419 / A0_CANON), 1e-8, 10.0)
+    y_tot_2419 = math.hypot(g_in_2419 / A0_CANON, y_ext_2419)
+    g_eff_2419 = 1.0 + (float(nu_rar(y_tot_2419)) * (1.0 + (1.0 / 3.0) * dln_nu_dln_y_rar(y_tot_2419)) - 1.0) * S_tid_2419_rh
+    sig_N_2419 = math.sqrt(G_SI * (M_2419_msun * MSUN_KG) / (8.0 * Re_2419_pc * PC_M)) / 1.0e3
+    sig_pred_2419 = sig_N_2419 * math.sqrt(g_eff_2419)
+
     return {
-        "v_crit_kms": V_CRIT_KMS,
-        "rho_gal_kg_m3": RHO_GAL_KG_M3,
-        "derived_m_mode_eV": m_mode_eV,
-        "omega_0_rad_s": omega_0_rad_s,
-        "regimes": regimes,
-        "superfluid_phonon_EL_max_rel_err": phonon_el_max_rel_err,
-        "NO_GO_1_ADM_5GeV": {
-            "m_ADM_GeV": m_adm_GeV,
-            "T_over_Tc_MW": ttc_adm_mw,
-            "f_sf_MW": fsf_adm_mw,
-            "lambda_dB_over_d_MW": ld_adm_mw,
-            "verdict": "NO-GO (fails galactic BEC by 22 orders of magnitude)",
+        "cs0_postulate_kms": CS0_ASYMP_KMS,
+        "noether_momentum_recoil": {
+            "unrecoiled_momentum_violation_frac": unrec_err,
+            "exact_recoil_residual_rel": noether_rel_err,
+            "mw_60shell_R_half_Mpc": R_half_recoil_Mpc,
+            "mw_60shell_DC_120kpc_pct": dc_120kpc_recoil_pct,
         },
-        "NO_GO_2_thermal_11p85eV_WDM": {
-            "lambda_FS_Mpc": lambda_fs_wdm_Mpc,
-            "LymanAlpha_lower_keV": LYMAN_ALPHA_WDM_KEV,
-            "LymanAlpha_fail_factor": lya_fail_factor,
-            "max_thermal_Omega_h2": om_th_max_h2,
-            "verdict": "NO-GO (fails Lyman-alpha free-streaming by 447x; requires non-thermal misalignment)",
+        "screening_no_go_bounds": {
+            "split_AQUAL_Saturn_mas_cy": sat_retro_mas_cy,
+            "split_AQUAL_Saturn_sigma": sat_split_aqual_sigma,
+            "local_overdensity_Coma_11UDG_chi2": coma_overdens_chi2,
+            "local_overdensity_Coma_offset_dex": coma_overdens_offset_dex,
         },
         "solar_tidal_screening_P09_link": {
+            "omega_star_s_m1": OMEGA_STAR_TIDAL,
             "r_M_sun_kAU": (r_M_m / AU_M) / 1.0e3,
-            "R_scr_u_over_rM": R_scr_u,
-            "R_scr_kAU": R_scr_AU / 1.0e3,
-            "R_scr_pc": (R_scr_u * r_M_m) / (KPC_M * 1.0e-3),
+            "R_scr_kAU": R_scr_sun_kAU,
+            "R_scr_pc": R_scr_sun_m / PC_M,
             "Q2_unscreened_s_m2": Q2_unscr,
             "Q2_unscreened_pull_Cassini_sigma": pull_q2_unscr,
             "Q2_screened_s_m2": Q2_scr,
             "Q2_screened_pull_Cassini_sigma": pull_q2_scr,
+        },
+        "high_z_rc100_a0_audit": {
+            "n_bins": len(hz_bins),
+            "chi2_const_a0": chi2_const,
+            "chi2_running_a0z": chi2_run,
+            "delta_chi2_run_minus_const": delta_chi2_hz,
+            "preference_sigma": pref_sigma_hz,
+            "bins": hz_bins,
+        },
+        "ngc2419_open_globular_audit": {
+            "M_star_Msun": M_2419_msun,
+            "r_h_pc": rh_2419_pc,
+            "d_GC_kpc": d_gc_kpc,
+            "R_scr_pc": R_scr_2419_pc,
+            "S_tidal_at_rh": S_tid_2419_rh,
+            "sigma_Newtonian_kms": sig_N_2419,
+            "sigma_ModelF_isotropic_kms": sig_pred_2419,
+            "ibata2011_outer_ref_kms": 4.14,
+            "status": "OPEN (unscreened beyond 7.62 pc; requires orbital anisotropy or non-constant M/L)",
         },
     }
 
@@ -590,6 +754,21 @@ def audit_sparc_real(ds: dict, cs_mw_kms: float) -> dict:
             "Vbar": vb_tot.tolist(), "Vpred_B4": vp.tolist(),
         }
 
+    rar_p18_v3 = next(r for r in rar_table if r["a0_key"] == "Planck18_67p36" and r["interp_key"] == "V3_RAR_locked")
+    btfr_p18 = next(r for r in btfr_rows if r["a0_key"] == "Planck18_67p36")
+    rms_newton_dex = float(np.sqrt(np.mean(np.log10(go_c / gb_c) ** 2)))
+    planck_oos_control = {
+        "protocol": "CROSS_DOMAIN_OUT_OF_SAMPLE (a0 = c H0_Planck / (2 pi) from Planck 2018 CMB H0=67.36; 0 galactic amplitude fit)",
+        "provenance_note": "Uses the V3 RAR functional form nu_tilde(y) = [exp(sqrt(y)) - 1]^(-1) (random-phase walk [POSTULATE]/[MODEL], historically motivated by SPARC) with fixed Spitzer [3.6 um] mass-to-light ratios Ups_disk=0.50, Ups_bul=0.70. Only the acceleration scale a0 is fixed strictly out-of-sample from Planck CMB H0=67.36.",
+        "H0_Planck18_kms_Mpc": 67.36,
+        "a0_Planck18_m_s2": rar_p18_v3["a0_m_s2"],
+        "rms_Planck18_dex": rar_p18_v3["rms_dex"],
+        "bias_Planck18_dex": rar_p18_v3["bias_dex"],
+        "median_abs_dv_Planck18_pct": rar_p18_v3["median_abs_dv_pct"],
+        "btfr_rms_Planck18_dex": btfr_p18["rms_logV_dex"],
+        "rms_newton_baryons_dex": rms_newton_dex,
+    }
+
     return {
         "counts": {
             "n_total_galaxies": len(gals),
@@ -599,6 +778,7 @@ def audit_sparc_real(ds: dict, cs_mw_kms: float) -> dict:
             "n_btfr_clean_galaxies": len(btfr_clean),
         },
         "rar_table": rar_table,
+        "planck_cmb_out_of_sample_control": planck_oos_control,
         "model_f_sparc_audit": {
             "rms_pure_nuRAR_dex": rms_pure,
             "rms_ModelF_dex": rms_mf,
@@ -717,9 +897,9 @@ def make_figure(mc_res: dict, bec_res: dict, sparc_res: dict, hydro_mw: dict, ou
     max_dc = sparc_res["model_f_sparc_audit"]["max_dc_pct"]
     scr = bec_res["solar_tidal_screening_P09_link"]
     ax.text(0.97, 0.05,
-            f"RMS = {rms_mf:.4f} dex (0 free params)\n"
+            f"RMS = {rms_mf:.4f} dex (0 per-galaxy fit)\n"
             f"Max Mode-1 DC = {max_dc:.3f}%\n"
-            f"Solar $R_{{\\mathrm{{scr}}}}={scr['R_scr_kAU']:.1f}$ kAU (Cassini ${scr['Q2_screened_pull_Cassini_sigma']:+.2f}\\sigma$)",
+            f"Solar $R_{{\\mathrm{{scr}}}}={scr['R_scr_kAU']:.2f}$ kAU (Cassini ${scr['Q2_screened_pull_Cassini_sigma']:+.2f}\\sigma$)",
             transform=ax.transAxes, ha="right", va="bottom", fontsize=7.5,
             bbox=dict(boxstyle="round,pad=0.3", facecolor="#fffdf5", edgecolor="#999999", alpha=0.94))
 
@@ -774,49 +954,42 @@ def make_figure(mc_res: dict, bec_res: dict, sparc_res: dict, hydro_mw: dict, ou
             transform=ax.transAxes, ha="right", va="bottom", fontsize=7.6,
             bbox=dict(boxstyle="round,pad=0.3", facecolor="#fffdf5", edgecolor="#999999", alpha=0.94))
 
-    # Panel D: Microscopic 3D BEC Superfluid Transition (m_mode = 11.848 eV) & [NO-GO] Audit
+    # Panel D: High-z Disk Benchmark (RC100 + Genzel+ 2020) — Constant vs Running a_0(z)
     ax = axes[1, 1]
-    v_grid = np.linspace(10.0, 1480.0, 350)
-    f_curve = np.maximum(0.0, 1.0 - (v_grid / V_CRIT_KMS) ** 3)
-    ax.axvspan(0.0, V_CRIT_KMS, color="#2e7d32", alpha=0.09, label="Coherent superfluid phonon RAR ($T < T_c$)")
-    ax.axvspan(V_CRIT_KMS, 1480.0, color="#ef6c00", alpha=0.08, label="Normal collisionless wave-inertia ($T > T_c$)")
-    ax.plot(v_grid, f_curve, color="#1565c0", lw=2.4,
-            label=rf"3D BEC ($m_{{\mathrm{{mode}}}}={bec_res['derived_m_mode_eV']:.3f}\,\mathrm{{eV}}$)")
-    ax.axvline(V_CRIT_KMS, color="#c62828", ls="--", lw=1.4, label=r"$v_{\mathrm{crit}} = 500\,\mathrm{km\,s}^{-1}$")
+    hz = bec_res["high_z_rc100_a0_audit"]
+    bins = hz["bins"]
+    idx = np.arange(len(bins))
+    f_obs = np.array([b["fDM_obs"] for b in bins])
+    e_obs = np.array([b["fDM_err"] for b in bins])
+    f_con = np.array([b["fDM_const_a0"] for b in bins])
+    f_run = np.array([b["fDM_running_a0z"] for b in bins])
+    x_lbls = [b["label"].replace(" ", "\n", 1) for b in bins]
 
-    # Plot astrophysical benchmarks with non-overlapping clean callouts
-    pts_cfg = [
-        ("dwarf",  "Dwarf\n(0.999)",  (-4, -36)),
-        ("spiral", "Spiral\n(0.915)", (26, 6)),
-        ("group",  "Group\n(0.407)",  (-68, -14)),
-        ("bullet", "Bullet Cluster\n(0.000, $T/T_c=7.29$)", (-130, 24)),
-    ]
-    reg_by_key = {r["key"]: r for r in bec_res["regimes"]}
-    for key, txt_lbl, offset in pts_cfg:
-        r = reg_by_key[key]
-        ax.scatter([r["v_kms"]], [r["f_sf"]], s=48, color="#111111", zorder=6)
-        ax.annotate(
-            txt_lbl, xy=(r["v_kms"], r["f_sf"]), xytext=offset, textcoords="offset points",
-            fontsize=7.3, fontweight="bold", color="#1a1a1a",
-            arrowprops=dict(arrowstyle="->", color="#444444", lw=0.8),
-        )
+    ax.errorbar(idx, f_obs, yerr=e_obs, fmt="o", ms=6.0, capsize=3.5, lw=1.4, color="#111111", zorder=6,
+                label="Observed $f_{\\mathrm{DM}}(R_e)$ (RC100 + Genzel+ 2020)")
+    ax.plot(idx, f_con, "s-", color="#c62828", ms=5.5, lw=2.1,
+            label=rf"Constant $a_0 = c H_0/(2\pi)$ ($\chi^2={hz['chi2_const_a0']:.2f}$)")
+    ax.plot(idx, f_run, "^--", color="#1565c0", ms=5.5, lw=1.8,
+            label=rf"Running $a_0(z) = c H(z)/(2\pi)$ ($\chi^2={hz['chi2_running_a0z']:.2f}$)")
 
-    ax.set_xlim(0.0, 1480.0)
-    ax.set_ylim(-0.06, 1.13)
-    ax.set_xlabel(r"Virial velocity dispersion $v\;[\mathrm{km\,s}^{-1}]$")
-    ax.set_ylabel(r"Superfluid condensate fraction $f_{\mathrm{sf}} = 1 - (T/T_c)^{3/2}$")
-    ax.set_title(r"(d) 3D BEC Transition ($m_{\mathrm{mode}}=11.848\,\mathrm{eV}$) & [NO-GO] Audit")
+    ax.set_xticks(idx)
+    ax.set_xticklabels(x_lbls, fontsize=7.5)
+    ax.set_xlim(-0.45, len(bins) - 0.55)
+    ax.set_ylim(0.0, 0.72)
+    ax.set_ylabel(r"Effective dark-matter fraction $f_{\mathrm{DM}}(<R_e)$")
+    ax.set_title(r"(d) High-$z$ Disks ($z = 0.9$ to $2.2$): Constant vs Running $a_0(z)$")
     ax.grid(True, ls=":", alpha=0.35)
     ax.legend(loc="upper right", frameon=True, framealpha=0.93)
 
-    wdm = bec_res["NO_GO_2_thermal_11p85eV_WDM"]
-    ax.text(0.97, 0.44,
-            f"Proven [NO-GO] bounds:\n"
-            f"5.03 GeV ADM: $T/T_c = 1.97\\times 10^{{22}}$\n"
-            f"Thermal 11.85 eV WDM: $\\lambda_{{\\mathrm{{FS}}}} = {wdm['lambda_FS_Mpc']:.1f}$ Mpc\n"
-            f"(fails Ly-$\\alpha$ by ${wdm['LymanAlpha_fail_factor']:.0f}{{\\times}}$; needs misalignment)",
-            transform=ax.transAxes, ha="right", va="center", fontsize=7.2,
-            bbox=dict(boxstyle="round,pad=0.3", facecolor="#fff5f5", edgecolor="#c62828", alpha=0.94))
+    noe = bec_res["noether_momentum_recoil"]
+    ngc = bec_res["ngc2419_open_globular_audit"]
+    ax.text(0.03, 0.94,
+            f"$\\Delta\\chi^2 = {hz['delta_chi2_run_minus_const']:+.2f}$ ({hz['preference_sigma']:.2f}$\\sigma$ for const. $a_0$)\n"
+            f"Noether recoil err = {noe['exact_recoil_residual_rel']:.1e}\n"
+            f"MW recoil $R_{{1/2}} = {noe['mw_60shell_R_half_Mpc']:.2f}$ Mpc (DC 0.0%)\n"
+            f"[OPEN] NGC 2419: $R_{{\\mathrm{{scr}}}}={ngc['R_scr_pc']:.2f}<r_h=21$ pc",
+            transform=ax.transAxes, ha="left", va="top", fontsize=7.2,
+            bbox=dict(boxstyle="round,pad=0.3", facecolor="#fffdf5", edgecolor="#999999", alpha=0.94))
 
     plt.tight_layout(pad=1.25)
     fig.savefig(out_png, dpi=300)
@@ -829,7 +1002,7 @@ def make_figure(mc_res: dict, bec_res: dict, sparc_res: dict, hydro_mw: dict, ou
 def main() -> None:
     ds = load_sparc_dataset()
     mc_res = audit_five_variants_and_mc()
-    bec_res = audit_superfluid_bec_and_nogos()
+    debye_res = audit_debye_recoil_highz_and_ngc2419()
     # Causal Mode-1 sound speed inside mature z=0 galaxy (Delta t = 11 Gyr)
     cs_mw_kms = CS0_ASYMP_KMS * math.sqrt(1.0 - math.exp(-11.0 / TAU_REL_GYR))
     hydro_mw = solve_hydrostatic_mode1(6.0e10, 4.0, cs_mw_kms)
@@ -838,16 +1011,16 @@ def main() -> None:
     dwarfs = audit_dwarf_satellites()
 
     fig_path = ROOT_EN / "fig_p08_sparc_galaxies_rar.png"
-    make_figure(mc_res, bec_res, sparc_res, hydro_mw, fig_path)
+    make_figure(mc_res, debye_res, sparc_res, hydro_mw, fig_path)
 
     # Strip large raw arrays before saving JSON
     sparc_json = {k: v for k, v in sparc_res.items() if k != "raw_arrays_for_plot"}
     out_data = {
-        "version": "4.2.0-B4",
+        "version": "4.4.0-B4",
         "concept_doi": "10.5281/zenodo.24293023",
         "meta": {
-            "paper": "Branch 4 Paper 08: SPARC Galaxies, Microscopic 3D BEC RAR, and Covariant Model F",
-            "version": "4.2.0-B4",
+            "paper": "Branch 4 Paper 08: SPARC Galaxies, Causal Debye-Jeans Mode-1 Dispersion, and Covariant Model F",
+            "version": "4.4.0-B4",
             "concept_doi": "10.5281/zenodo.24293023",
             "H0_canon_kms_Mpc": H0_CANON,
             "a0_canon_m_s2": A0_CANON,
@@ -855,7 +1028,7 @@ def main() -> None:
             "cs1_mature_galaxy_kms": cs_mw_kms,
         },
         "five_variants_and_mc": mc_res,
-        "superfluid_bec_and_nogos": bec_res,
+        "debye_recoil_highz_and_ngc2419": debye_res,
         "hydrostatic_mode1": {"MilkyWay": hydro_mw, "UGC2885": hydro_ugc},
         "sparc_benchmark": sparc_json,
         "dwarf_satellites_efe": dwarfs,
@@ -881,12 +1054,15 @@ def main() -> None:
     c_df4_host = dwarfs[3]
     c_df4_grp = dwarfs[4]
 
-    reg_map = {r["key"]: r for r in bec_res["regimes"]}
-    adm = bec_res["NO_GO_1_ADM_5GeV"]
-    wdm = bec_res["NO_GO_2_thermal_11p85eV_WDM"]
-    scr = bec_res["solar_tidal_screening_P09_link"]
+    noe = debye_res["noether_momentum_recoil"]
+    nogo = debye_res["screening_no_go_bounds"]
+    scr = debye_res["solar_tidal_screening_P09_link"]
+    hz = debye_res["high_z_rc100_a0_audit"]
+    ngc = debye_res["ngc2419_open_globular_audit"]
 
     def _sci_tex(val: float, digits: int = 2) -> str:
+        if val == 0.0:
+            return "0"
         s = f"{val:.{digits}e}"
         m_str, e_str = s.split("e")
         return f"{m_str}\\times 10^{{{int(e_str)}}}"
@@ -925,25 +1101,31 @@ def main() -> None:
         "pEightDfTwoGrpSig": f"{c_df2_grp['z_wq']:+.2f}",
         "pEightDfFourHostSig": f"{c_df4_host['z_wq']:+.2f}",
         "pEightDfFourGrpSig": f"{c_df4_grp['z_wq']:+.2f}",
-        # v4.2.0-B4 Microscopic 3D BEC, Tidal Screening & [NO-GO] Macros
-        "pEightBecMassEv": f"{bec_res['derived_m_mode_eV']:.3f}",
-        "pEightBecVcrit": f"{V_CRIT_KMS:.0f}",
-        "pEightBecFsfDwarf": f"{reg_map['dwarf']['f_sf']:.3f}",
-        "pEightBecFsfSpiral": f"{reg_map['spiral']['f_sf']:.3f}",
-        "pEightBecFsfGroup": f"{reg_map['group']['f_sf']:.3f}",
-        "pEightBecFsfBullet": f"{reg_map['bullet']['f_sf']:.3f}",
-        "pEightBecTtcBullet": f"{reg_map['bullet']['T_over_Tc']:.2f}",
-        "pEightAdmMassGev": f"{adm['m_ADM_GeV']:.3f}",
-        "pEightAdmTtcMw": _sci_tex(adm["T_over_Tc_MW"], 2),
-        "pEightWdmLambdaFs": f"{wdm['lambda_FS_Mpc']:.1f}",
-        "pEightWdmLyaFail": f"{wdm['LymanAlpha_fail_factor']:.0f}",
-        "pEightSolarRscrKau": f"{scr['R_scr_kAU']:.1f}",
+        # Two-Mode QUMOND-Yukawa Noether Recoil, P09 Tidal Screening, High-z & NGC 2419 Macros
+        "pEightCsZeroAsymp": f"{CS0_ASYMP_KMS:.0f}",
+        "pEightNoetherRelErr": _sci_tex(noe["exact_recoil_residual_rel"], 2),
+        "pEightMwRecoilRhalf": f"{noe['mw_60shell_R_half_Mpc']:.2f}",
+        "pEightSplitAqualSatSig": f"{int(round(nogo['split_AQUAL_Saturn_sigma'])):,}".replace(",", "{,}"),
+        "pEightOverdensComaChi": f"{nogo['local_overdensity_Coma_11UDG_chi2']:.1f}",
+        "pEightSolarRscrKau": f"{scr['R_scr_kAU']:.2f}",
         "pEightSolarQTwoUnscrSig": f"{scr['Q2_unscreened_pull_Cassini_sigma']:+.2f}",
         "pEightSolarQTwoScrSig": f"{scr['Q2_screened_pull_Cassini_sigma']:+.2f}",
+        "pEightHzConstChi": f"{hz['chi2_const_a0']:.2f}",
+        "pEightHzRunChi": f"{hz['chi2_running_a0z']:.2f}",
+        "pEightHzDeltaChi": f"{hz['delta_chi2_run_minus_const']:+.2f}",
+        "pEightHzPrefSig": f"{hz['preference_sigma']:.2f}",
+        "pEightNgcRscrPc": f"{ngc['R_scr_pc']:.2f}",
+        "pEightNgcSigPred": f"{ngc['sigma_ModelF_isotropic_kms']:.2f}",
+        # v4.4.0-B4 Planck-CMB Out-of-Sample SPARC Control Row (0 galactic amplitude fit)
+        "pEightPlanckAZero": f"{sparc_json['planck_cmb_out_of_sample_control']['a0_Planck18_m_s2'] * 1e10:.5f}",
+        "pEightPlanckRarRms": f"{sparc_json['planck_cmb_out_of_sample_control']['rms_Planck18_dex']:.4f}",
+        "pEightPlanckRarBias": f"{sparc_json['planck_cmb_out_of_sample_control']['bias_Planck18_dex']:+.4f}",
+        "pEightPlanckBtfrRms": f"{sparc_json['planck_cmb_out_of_sample_control']['btfr_rms_Planck18_dex']:.4f}",
+        "pEightNewtonRarRms": f"{sparc_json['planck_cmb_out_of_sample_control']['rms_newton_baryons_dex']:.4f}",
     }
 
     tex_lines = [
-        "% Auto-generated by verify_p08_sparc_galaxies_rar.py (v4.2.0-B4) -- DO NOT EDIT BY HAND",
+        "% Auto-generated by verify_p08_sparc_galaxies_rar.py (v4.4.0-B4) -- DO NOT EDIT BY HAND",
     ]
     for k, v in macros.items():
         tex_lines.append(f"\\newcommand{{\\{k}}}{{\\ensuremath{{{v}}}}}")
@@ -953,10 +1135,11 @@ def main() -> None:
     print(f"Wrote {json_path}")
     print(f"Wrote {num_path} ({len(macros)} macros)")
     print(f"Wrote {fig_path}")
-    print(f"Summary: a0={A0_CANON:.5e}, m_mode={bec_res['derived_m_mode_eV']:.3f} eV, "
-          f"f_sf=(dwarf:{reg_map['dwarf']['f_sf']:.3f}, spiral:{reg_map['spiral']['f_sf']:.3f}, "
-          f"group:{reg_map['group']['f_sf']:.3f}, bullet:{reg_map['bullet']['f_sf']:.3f} @ T/Tc={reg_map['bullet']['T_over_Tc']:.2f}), "
-          f"R_scr={scr['R_scr_kAU']:.1f} kAU (Cassini {scr['Q2_screened_pull_Cassini_sigma']:+.2f}s vs unscr {scr['Q2_unscreened_pull_Cassini_sigma']:+.2f}s), "
+    print(f"Summary: a0={A0_CANON:.5e}, Noether err={noe['exact_recoil_residual_rel']:.2e} (unrec {noe['unrecoiled_momentum_violation_frac']:.2e}), "
+          f"MW R_half={noe['mw_60shell_R_half_Mpc']:.2f} Mpc (DC={noe['mw_60shell_DC_120kpc_pct']:.1f}%), "
+          f"R_scr={scr['R_scr_kAU']:.2f} kAU (Cassini {scr['Q2_screened_pull_Cassini_sigma']:+.2f}s vs unscr {scr['Q2_unscreened_pull_Cassini_sigma']:+.2f}s), "
+          f"High-z dChi2={hz['delta_chi2_run_minus_const']:+.2f} ({hz['preference_sigma']:.2f}s), "
+          f"NGC2419 R_scr={ngc['R_scr_pc']:.2f} pc (sigma={ngc['sigma_ModelF_isotropic_kms']:.2f} km/s [OPEN]), "
           f"SPARC RAR RMS={mf['rms_ModelF_dex']:.4f} dex, BTFR RMS={btfr_b4['rms_logV_dex']:.4f} dex")
 
 

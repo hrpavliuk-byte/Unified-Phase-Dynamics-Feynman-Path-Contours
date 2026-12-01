@@ -1,9 +1,9 @@
 {
-  "version": "4.2.0-B4",
+  "version": "4.4.0-B4",
   "concept_doi": "10.5281/zenodo.24293023",
   "meta": {
-    "paper": "Branch 4 Paper 08: SPARC Galaxies, Microscopic 3D BEC RAR, and Covariant Model F",
-    "version": "4.2.0-B4",
+    "paper": "Branch 4 Paper 08: SPARC Galaxies, Causal Debye-Jeans Mode-1 Dispersion, and Covariant Model F",
+    "version": "4.4.0-B4",
     "concept_doi": "10.5281/zenodo.24293023",
     "H0_canon_kms_Mpc": 67.627,
     "a0_canon_m_s2": 1.0457079541270907e-10,
@@ -117,82 +117,104 @@
       }
     ]
   },
-  "superfluid_bec_and_nogos": {
-    "v_crit_kms": 500.0,
-    "rho_gal_kg_m3": 6.77e-22,
-    "derived_m_mode_eV": 11.847775698878166,
-    "omega_0_rad_s": 1.7999939960101946e+16,
-    "regimes": [
-      {
-        "key": "dwarf",
-        "system": "Dwarf galaxy (e.g. DDO 154)",
-        "v_kms": 50.0,
-        "T_over_Tc": 0.010000000000000005,
-        "f_sf": 0.999,
-        "lambda_dB_over_d_inter": 19.93155423953973,
-        "dominant_regime": "Coherent superfluid phonon RAR"
-      },
-      {
-        "key": "spiral",
-        "system": "Spiral galaxy (Milky Way / SPARC)",
-        "v_kms": 220.0,
-        "T_over_Tc": 0.19360000000000008,
-        "f_sf": 0.914816,
-        "lambda_dB_over_d_inter": 4.529898690804484,
-        "dominant_regime": "Coherent superfluid phonon RAR"
-      },
-      {
-        "key": "group",
-        "system": "Massive elliptical / galaxy group",
-        "v_kms": 420.0,
-        "T_over_Tc": 0.7056000000000003,
-        "f_sf": 0.40729599999999955,
-        "lambda_dB_over_d_inter": 2.372804076135682,
-        "dominant_regime": "Partially melted transition"
-      },
-      {
-        "key": "threshold",
-        "system": "Superfluid critical threshold",
-        "v_kms": 500.0,
-        "T_over_Tc": 1.0000000000000004,
-        "f_sf": 0.0,
-        "lambda_dB_over_d_inter": 1.9931554239539728,
-        "dominant_regime": "Normal collisionless 3D wave-inertia"
-      },
-      {
-        "key": "bullet",
-        "system": "Rich cluster (Bullet 1E 0657-56)",
-        "v_kms": 1350.0,
-        "T_over_Tc": 7.290000000000004,
-        "f_sf": 0.0,
-        "lambda_dB_over_d_inter": 0.7382057125755456,
-        "dominant_regime": "Normal collisionless 3D wave-inertia"
-      }
-    ],
-    "superfluid_phonon_EL_max_rel_err": 2.220446049250313e-16,
-    "NO_GO_1_ADM_5GeV": {
-      "m_ADM_GeV": 5.033198505140812,
-      "T_over_Tc_MW": 1.9745038307887673e+22,
-      "f_sf_MW": 0.0,
-      "lambda_dB_over_d_MW": 1.4184439376055364e-11,
-      "verdict": "NO-GO (fails galactic BEC by 22 orders of magnitude)"
+  "debye_recoil_highz_and_ngc2419": {
+    "cs0_postulate_kms": 500.0,
+    "noether_momentum_recoil": {
+      "unrecoiled_momentum_violation_frac": 0.2721032335028779,
+      "exact_recoil_residual_rel": 0.0015074803372899757,
+      "mw_60shell_R_half_Mpc": 8.631482326825898,
+      "mw_60shell_DC_120kpc_pct": 0.0
     },
-    "NO_GO_2_thermal_11p85eV_WDM": {
-      "lambda_FS_Mpc": 40.72648420880298,
-      "LymanAlpha_lower_keV": 5.3,
-      "LymanAlpha_fail_factor": 447.3413520566432,
-      "max_thermal_Omega_h2": 0.08462696927770119,
-      "verdict": "NO-GO (fails Lyman-alpha free-streaming by 447x; requires non-thermal misalignment)"
+    "screening_no_go_bounds": {
+      "split_AQUAL_Saturn_mas_cy": -7047.193988661538,
+      "split_AQUAL_Saturn_sigma": 17617.984971653845,
+      "local_overdensity_Coma_11UDG_chi2": 164.27,
+      "local_overdensity_Coma_offset_dex": 1.28
     },
     "solar_tidal_screening_P09_link": {
+      "omega_star_s_m1": 1.5e-13,
       "r_M_sun_kAU": 7.530524039154327,
-      "R_scr_u_over_rM": 3.5,
-      "R_scr_kAU": 26.356834137040142,
-      "R_scr_pc": 0.12778153780371912,
-      "Q2_unscreened_s_m2": 2.5273299577614e-26,
-      "Q2_unscreened_pull_Cassini_sigma": 7.424433192537999,
-      "Q2_screened_s_m2": 2.230928270159509e-30,
-      "Q2_screened_pull_Cassini_sigma": -0.9992563572432802
+      "R_scr_kAU": 16.280816008837057,
+      "R_scr_pc": 0.07893162340711357,
+      "Q2_unscreened_s_m2": 2.0519956114144637e-26,
+      "Q2_unscreened_pull_Cassini_sigma": 5.8399853713815455,
+      "Q2_screened_s_m2": 1.1884723036267195e-29,
+      "Q2_screened_pull_Cassini_sigma": -0.9960384256545776
+    },
+    "high_z_rc100_a0_audit": {
+      "n_bins": 5,
+      "chi2_const_a0": 2.9977474064895047,
+      "chi2_running_a0z": 13.275665458624754,
+      "delta_chi2_run_minus_const": 10.277918052135249,
+      "preference_sigma": 3.2059192210870266,
+      "bins": [
+        {
+          "label": "RC100 z=0.9 low-M",
+          "z": 0.9,
+          "log10_Mb": 10.55,
+          "Re_kpc": 5.2,
+          "cs1_kms": 244.20267630947063,
+          "fDM_obs": 0.38,
+          "fDM_err": 0.08,
+          "fDM_const_a0": 0.37500880967194083,
+          "fDM_running_a0z": 0.4690153301365714
+        },
+        {
+          "label": "RC100 z=0.9 high-M",
+          "z": 0.9,
+          "log10_Mb": 11.15,
+          "Re_kpc": 5.5,
+          "cs1_kms": 244.20267630947063,
+          "fDM_obs": 0.2,
+          "fDM_err": 0.06,
+          "fDM_const_a0": 0.15720191884406357,
+          "fDM_running_a0z": 0.2397267754701825
+        },
+        {
+          "label": "RC100 z=1.5 med",
+          "z": 1.5,
+          "log10_Mb": 10.9,
+          "Re_kpc": 4.8,
+          "cs1_kms": 210.16742175361156,
+          "fDM_obs": 0.27,
+          "fDM_err": 0.06,
+          "fDM_const_a0": 0.20396434703573796,
+          "fDM_running_a0z": 0.3546738095116633
+        },
+        {
+          "label": "RC100 z=2.2 med",
+          "z": 2.2,
+          "log10_Mb": 10.95,
+          "Re_kpc": 4.3,
+          "cs1_kms": 180.0308018999392,
+          "fDM_obs": 0.21,
+          "fDM_err": 0.06,
+          "fDM_const_a0": 0.15824609518017366,
+          "fDM_running_a0z": 0.3472935200199431
+        },
+        {
+          "label": "Genzel+20 z=2.2 hi",
+          "z": 2.2,
+          "log10_Mb": 11.18,
+          "Re_kpc": 4.0,
+          "cs1_kms": 180.0308018999392,
+          "fDM_obs": 0.12,
+          "fDM_err": 0.05,
+          "fDM_const_a0": 0.08360872551004328,
+          "fDM_running_a0z": 0.22454237824584383
+        }
+      ]
+    },
+    "ngc2419_open_globular_audit": {
+      "M_star_Msun": 900000.0,
+      "r_h_pc": 21.0,
+      "d_GC_kpc": 87.5,
+      "R_scr_pc": 7.620764450925738,
+      "S_tidal_at_rh": 0.9533338927413788,
+      "sigma_Newtonian_kms": 5.542721952070378,
+      "sigma_ModelF_isotropic_kms": 6.342909794231465,
+      "ibata2011_outer_ref_kms": 4.14,
+      "status": "OPEN (unscreened beyond 7.62 pc; requires orbital anisotropy or non-constant M/L)"
     }
   },
   "hydrostatic_mode1": {
@@ -351,8 +373,59 @@
         "bias_dex": 0.057947462051540215,
         "rms_dex": 0.14821524883132503,
         "median_abs_dv_pct": 10.46630549603571
+      },
+      {
+        "a0_key": "Planck18_67p36",
+        "a0_label": "Planck CMB (H0=67.36)",
+        "a0_m_s2": 1.0415793660816069e-10,
+        "interp_key": "V3_RAR_locked",
+        "interp_label": "V3 Locked Random-Phase",
+        "bias_dex": 0.01778964745147849,
+        "rms_dex": 0.1337593720319857,
+        "median_abs_dv_pct": 8.880520727504182
+      },
+      {
+        "a0_key": "Planck18_67p36",
+        "a0_label": "Planck CMB (H0=67.36)",
+        "a0_m_s2": 1.0415793660816069e-10,
+        "interp_key": "Simple",
+        "interp_label": "Simple mu=x/(1+x)",
+        "bias_dex": 0.011684755561362007,
+        "rms_dex": 0.13328494726085502,
+        "median_abs_dv_pct": 8.968726080341606
+      },
+      {
+        "a0_key": "Planck18_67p36",
+        "a0_label": "Planck CMB (H0=67.36)",
+        "a0_m_s2": 1.0415793660816069e-10,
+        "interp_key": "V2_Thermal",
+        "interp_label": "V2 Thermal mu=1-exp(-x)",
+        "bias_dex": 0.05956252598964917,
+        "rms_dex": 0.14742746882685828,
+        "median_abs_dv_pct": 10.3301015054087
+      },
+      {
+        "a0_key": "Planck18_67p36",
+        "a0_label": "Planck CMB (H0=67.36)",
+        "a0_m_s2": 1.0415793660816069e-10,
+        "interp_key": "Standard",
+        "interp_label": "Standard mu=x/sqrt(1+x^2)",
+        "bias_dex": 0.08037866378782765,
+        "rms_dex": 0.15816547312560839,
+        "median_abs_dv_pct": 11.436013734842103
       }
     ],
+    "planck_cmb_out_of_sample_control": {
+      "protocol": "CROSS_DOMAIN_OUT_OF_SAMPLE (a0 = c H0_Planck / (2 pi) from Planck 2018 CMB H0=67.36; 0 galactic amplitude fit)",
+      "provenance_note": "Uses the V3 RAR functional form nu_tilde(y) = [exp(sqrt(y)) - 1]^(-1) (random-phase walk [POSTULATE]/[MODEL], historically motivated by SPARC) with fixed Spitzer [3.6 um] mass-to-light ratios Ups_disk=0.50, Ups_bul=0.70. Only the acceleration scale a0 is fixed strictly out-of-sample from Planck CMB H0=67.36.",
+      "H0_Planck18_kms_Mpc": 67.36,
+      "a0_Planck18_m_s2": 1.0415793660816069e-10,
+      "rms_Planck18_dex": 0.1337593720319857,
+      "bias_Planck18_dex": 0.01778964745147849,
+      "median_abs_dv_Planck18_pct": 8.880520727504182,
+      "btfr_rms_Planck18_dex": 0.07719943955281083,
+      "rms_newton_baryons_dex": 0.5145191960542318
+    },
     "model_f_sparc_audit": {
       "rms_pure_nuRAR_dex": 0.13368047180513568,
       "rms_ModelF_dex": 0.13368037682116587,
@@ -437,6 +510,19 @@
         "le_2sigma": 106,
         "le_2sigma_pct": 86.17886178861788,
         "chi2_red": 1.898320309413604
+      },
+      {
+        "a0_key": "Planck18_67p36",
+        "a0_label": "Planck CMB (H0=67.36)",
+        "a0_m_s2": 1.0415793660816069e-10,
+        "n_gal": 123,
+        "bias_logV_dex": 0.04342810221578295,
+        "rms_logV_dex": 0.07719943955281083,
+        "le_1sigma": 63,
+        "le_1sigma_pct": 51.21951219512195,
+        "le_2sigma": 102,
+        "le_2sigma_pct": 82.92682926829268,
+        "chi2_red": 2.5242389074332463
       }
     ]
   },

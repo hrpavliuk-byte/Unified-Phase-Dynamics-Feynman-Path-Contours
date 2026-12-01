@@ -3,13 +3,13 @@
 **Author:** H. Pavliuk (Hryhorii Pavliuk, ORCID: `0009-0000-0899-3463`), Independent Researcher  
 **Dedicated Permanent Concept DOI:** [`10.5281/zenodo.24339964`](https://doi.org/10.5281/zenodo.24339964)  
 **Core Monograph Concept DOI:** [`10.5281/zenodo.24226129`](https://doi.org/10.5281/zenodo.24226129)  
-**Edition:** Branch 4 Unified Programme (`v4.2.0-B4`)  
+**Edition:** Branch 4 Unified Programme (`v4.3.0-B4`)  
 **Repository:** [https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours](https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours)  
 **License:** CC-BY-4.0
 
 ---
 
-## Summary of Branch 4 (`v4.2.0-B4`) Results
+## Summary of Branch 4 (`v4.3.0-B4`) Results
 
 - **Core Unitary Master-Functional Baseline:** Strictly unitary UPD ($\Delta C = GM/(Rc^2) = 4.77 \times 10^{-38}$ for an $81.1\,\mathrm{nm}$ sphere) predicts **zero $10\,\mathrm{ms}$ spontaneous collapse** and **positive BMV gravitational entanglement**. EC1 + BMV serves as the long-term **Tier-2** discriminator against optional non-Markovian Channel III.
 - **Simultaneous Seven-Experiment Empirical Audit (Adding XENONnT):**
