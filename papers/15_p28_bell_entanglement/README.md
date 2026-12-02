@@ -2,7 +2,7 @@
 
 **Author:** H. Pavliuk (Hryhorii Pavliuk, ORCID: `0009-0000-0899-3463`), Independent Researcher  
 **Dedicated Permanent Concept DOI:** [`10.5281/zenodo.24553270`](https://doi.org/10.5281/zenodo.24553270)  
-**Core Monograph Concept DOI:** [`10.5281/zenodo.24226129`](https://doi.org/10.5281/zenodo.24226129)  
+**Core Monograph Concept DOI:** [`10.5281/zenodo.24747001`](https://doi.org/10.5281/zenodo.24747001)  
 **Edition:** Branch 4 Unified Programme (`v4.2.0-B4`)  
 **Repository:** [https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours](https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours)  
 **License:** CC-BY-4.0

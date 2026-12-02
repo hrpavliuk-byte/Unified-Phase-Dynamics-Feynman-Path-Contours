@@ -2,7 +2,7 @@
 
 - **Author:** H. Pavliuk (Hryhorii Pavliuk), ORCID `0009-0000-0899-3463`
 - **Paper Concept DOI:** [10.5281/zenodo.24338709](https://doi.org/10.5281/zenodo.24338709)
-- **Core Monograph Concept DOI:** [10.5281/zenodo.24226129](https://doi.org/10.5281/zenodo.24226129)
+- **Core Monograph Concept DOI:** [10.5281/zenodo.24747001](https://doi.org/10.5281/zenodo.24747001)
 - **Version:** `4.1.0-B4` (Unified Phase Dynamics Branch 4 Complete 28-Paper Programme)
 - **License:** CC-BY-4.0
 
@@ -12,7 +12,7 @@
 3. **Three-Mechanism Boundary-State Audit (`v4.1.0-B4`):**
    - **Mechanism 16A (Horizon Entropy & Dvali Species):** Dynamic `N_edge(H) ~ 1/R` fails algebraically (`alpha(R)*R^2 -> R`, `[DERIVED]` no-go); a frozen boundary tower requires `N_sp = 5.63e10` at the Dvali species scale `Lambda_sp = 1.03e13 GeV` (`0.70 H_inf`, `[POSTULATE]/[OPEN]`).
    - **Mechanism 16C (Fakeon UV Pole):** `(H_inf / M_UV)^4 = 9.03e-28` (exact ODE `9.79e-28`), guaranteeing UV stability while giving a no-go for `alpha` enhancement (`[DERIVED]`).
-   - **Mechanism 16B (Breakthrough — Critical Phase-Boundary `xi * R * chi^2`):** Near the Core Monograph Ch. 5 (`10.5281/zenodo.24226129`) electroweak metastability boundary `lambda_eff in [1e-6, 1e-4]`, the Einstein-frame potential matches Starobinsky identically (`n_s = 0.96498`, `r = 0.00350`, `A_s = 2.100e-9`) with moderate `xi = 47.3-473.4`, keeping the vacuum unitarity scale `Lambda_U_vac = M_Pl_red / xi = 5.14e15-5.14e16 GeV` strictly `351x-3,508x` above `H_inf = 1.47e13 GeV` — closing the `10^10.73` gap (`[DERIVED]/[POSTULATE]`).
+   - **Mechanism 16B (Breakthrough — Critical Phase-Boundary `xi * R * chi^2`):** Near the Core Monograph Ch. 5 (`10.5281/zenodo.24747001`) electroweak metastability boundary `lambda_eff in [1e-6, 1e-4]`, the Einstein-frame potential matches Starobinsky identically (`n_s = 0.96498`, `r = 0.00350`, `A_s = 2.100e-9`) with moderate `xi = 47.3-473.4`, keeping the vacuum unitarity scale `Lambda_U_vac = M_Pl_red / xi = 5.14e15-5.14e16 GeV` strictly `351x-3,508x` above `H_inf = 1.47e13 GeV` — closing the `10^10.73` gap (`[DERIVED]/[POSTULATE]`).
 
 ## Reproducibility
 ```bash

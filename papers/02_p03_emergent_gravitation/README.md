@@ -2,7 +2,7 @@
 
 **Author:** H. Pavliuk (Hryhorii Pavliuk), Independent Researcher ([ORCID 0009-0000-0899-3463](https://orcid.org/0009-0000-0899-3463))  
 **Permanent Paper Concept DOI:** [10.5281/zenodo.24348874](https://doi.org/10.5281/zenodo.24348874)  
-**Core Monograph Concept DOI:** [10.5281/zenodo.24226129](https://doi.org/10.5281/zenodo.24226129)  
+**Core Monograph Concept DOI:** [10.5281/zenodo.24747001](https://doi.org/10.5281/zenodo.24747001)  
 **Version:** 4.2.0-B4 (Branch 4 Unified Edition) | **License:** CC-BY-4.0
 
 ## Overview

@@ -1,3 +1,5 @@
+> **Archived First Edition Notice:** Record [`10.5281/zenodo.24226129`](https://doi.org/10.5281/zenodo.24226129) is the archived First Edition (Branch 4 synthesis). The active, open-access **Living Monograph (Second Edition)** is published under permanent Concept DOI [`10.5281/zenodo.24747001`](https://doi.org/10.5281/zenodo.24747001).
+
 # Core Monograph P00 (Branch 4, v5.4.0-B4 — Raw-Data Audit & Grand Synthesis Edition): Unified Phase Dynamics of Feynman Path Contours
 
 **Author:** H. Pavliuk (Hryhorii Pavliuk, ORCID: `0009-0000-0899-3463`), Independent Researcher  

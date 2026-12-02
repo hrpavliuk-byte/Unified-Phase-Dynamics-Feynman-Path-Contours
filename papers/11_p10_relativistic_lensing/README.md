@@ -2,7 +2,7 @@
 
 **Author:** H. Pavliuk (Hryhorii Pavliuk), ORCID `0009-0000-0899-3463`  
 **Paper Permanent Concept DOI:** [10.5281/zenodo.24293793](https://doi.org/10.5281/zenodo.24293793)  
-**Core Monograph Concept DOI:** [10.5281/zenodo.24226129](https://doi.org/10.5281/zenodo.24226129)  
+**Core Monograph Concept DOI:** [10.5281/zenodo.24747001](https://doi.org/10.5281/zenodo.24747001)  
 **Edition:** Version `4.3.0-B4` (Unified Phase Dynamics of Feynman Path Contours)
 
 ## Overview
