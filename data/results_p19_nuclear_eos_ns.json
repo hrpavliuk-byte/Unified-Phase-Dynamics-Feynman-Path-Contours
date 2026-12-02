@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "paper": "Unified Phase Dynamics Paper 19: Non-Perturbative Phase Nuclear EOS & Relativistic Neutron Stars",
+    "concept_doi": "10.5281/zenodo.24497202",
+    "epistemic_note": "UPD-Peak supranuclear EOS is explicitly tagged [MODEL]; microscopic finite-mu_B derivation from Psi[Sigma] is [OPEN]."
+  },
+  "upd_model_params": {
+    "eps_match_MeV_fm3": 280.0,
+    "p_match_MeV_fm3": 13.168874824928533,
+    "cs2_match": 0.13498057696507082,
+    "c_peak_sq": 0.6,
+    "x_peak": 4.0,
+    "w_peak": 1.4,
+    "delta_trans": 0.9,
+    "actual_max_cs2": 0.5762392687616623,
+    "actual_x_at_max_cs2": 4.173890214197594
+  },
+  "legacy_crust_audit": {
+    "floor_edge_MeV_fm3": 143.72733894004628,
+    "glue_eps_MeV_fm3": 100.37038112213352,
+    "no_crust": {
+      "M_max_solar": 2.5789816817957147,
+      "R_at_M_max_km": 13.955401348931757,
+      "eps_c_at_M_max_MeV_fm3": 659.7434226743333,
+      "R_1p4_km": 12.70549401292314,
+      "Lambda_1p4": 192.5482843631517,
+      "R_1p418_km": 12.74893845616641,
+      "R_1p44_km": 12.802037220130407,
+      "R_2p073_km": 13.903258432866467,
+      "Lambda_2p073": 36.332193580590314
+    },
+    "with_SLy_crust": {
+      "M_max_solar": 2.581908748820552,
+      "R_at_M_max_km": 14.512775840353346,
+      "eps_c_at_M_max_MeV_fm3": 659.7434226743333,
+      "R_1p4_km": 14.043031873203415,
+      "Lambda_1p4": 736.9159094662464,
+      "R_1p418_km": 14.069451881980957,
+      "R_1p44_km": 14.101743003820175,
+      "R_2p073_km": 14.766801622609956,
+      "Lambda_2p073": 95.29615779615385
+    }
+  },
+  "models": {
+    "UPD_Peak_SLy": {
+      "M_max_solar": 2.1814578955533825,
+      "R_at_M_max_km": 11.334121276012947,
+      "eps_c_at_M_max_MeV_fm3": 1208.7567193263058,
+      "R_1p4_km": 12.067775470765705,
+      "Lambda_1p4": 391.08822503158603,
+      "R_1p418_km": 12.070954496003855,
+      "R_1p44_km": 12.073582345945853,
+      "R_2p073_km": 11.821662817594916,
+      "Lambda_2p073": 22.827941749511922
+    },
+    "SLy_Read09": {
+      "M_max_solar": 2.048285559842638,
+      "R_at_M_max_km": 9.955448846556568,
+      "eps_c_at_M_max_MeV_fm3": 1621.8044052926932,
+      "R_1p4_km": 11.704958647458309,
+      "Lambda_1p4": 297.12709724166905,
+      "R_1p418_km": 11.693056531912077,
+      "R_1p44_km": 11.678509501800018,
+      "R_2p073_km": null,
+      "Lambda_2p073": null
+    },
+    "APR4_Read09": {
+      "M_max_solar": 2.18781404170247,
+      "R_at_M_max_km": 9.924364827314747,
+      "eps_c_at_M_max_MeV_fm3": 1544.2651831989583,
+      "R_1p4_km": 11.318074254278649,
+      "Lambda_1p4": 251.51571834086508,
+      "R_1p418_km": 11.314625355265983,
+      "R_1p44_km": 11.310410034250502,
+      "R_2p073_km": 10.695684046118744,
+      "Lambda_2p073": 9.325170856630905
+    },
+    "Conformal_SLy": {
+      "M_max_solar": 1.7705977446615004,
+      "R_at_M_max_km": 10.649879005179738,
+      "eps_c_at_M_max_MeV_fm3": 1400.1310554125089,
+      "R_1p4_km": 11.796341089698695,
+      "Lambda_1p4": 316.7380582734922,
+      "R_1p418_km": 11.783267535289626,
+      "R_1p44_km": 11.766378516437884,
+      "R_2p073_km": null,
+      "Lambda_2p073": null
+    }
+  },
+  "tensions_upd": {
+    "z_J0030_Riley19": -0.539684478348148,
+    "z_J0030_Miller19": -0.8928468434473077,
+    "z_J0437_Choudhury24": 0.7483731536882694,
+    "z_J0740_Riley21": -0.5799359004133515,
+    "z_J0740_Miller21": -1.2522247882700555,
+    "z_J0740_Dittmann24": -0.919938414122631,
+    "z_J0740_Salmi24": -0.7594740709148683,
+    "GW170817_in_90CI": true
+  }
+}

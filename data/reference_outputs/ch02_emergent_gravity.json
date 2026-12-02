@@ -1,0 +1,41 @@
+{
+  "stage": "Chapter 2 (Chapter 2: Emergent Gravitation, PPN Tests & 1-Loop Quantum WEP)",
+  "deflection_2pn_sympy": {
+    "n_isotropic_c1": 2,
+    "n_isotropic_c2": "7/4",
+    "alpha_1pn_coeff": 4,
+    "alpha_2pn_coeff_exact": "15*pi/4",
+    "sympy_residual": 0,
+    "u_sun": 2.122502570145357e-06,
+    "solar_1pn_arcsec": 1.7511903255599846,
+    "solar_2pn_uas": 10.947191699464959
+  },
+  "potential_and_ward_sympy": {
+    "v_lw2_r0_coeff_exact": "3/(4*sqrt(2))",
+    "v_lw2_r0_coeff_float": 0.5303300858899106,
+    "v_lw2_limit_residual": 0,
+    "ward_cancellation_residual": 0
+  },
+  "ppn_gr_inherited": {
+    "cassini_gamma_m1": 2.1e-05,
+    "cassini_gamma_err": 2.3e-05,
+    "cassini_pull_sigma": -0.9130434782608695,
+    "mercury_perihelion_arcsec_per_century": 42.98067576642614,
+    "messenger_total_precession_arcsec_century": 575.31,
+    "messenger_total_precession_err": 0.0015,
+    "messenger_beta_m1": -2.7e-05,
+    "messenger_beta_err": 3.9e-05,
+    "messenger_pull_sigma": 0.6923076923076923,
+    "gpb_geodetic_pred_mas_yr": -6606.1,
+    "gpb_geodetic_obs_mas_yr": -6601.8,
+    "gpb_geodetic_err_mas_yr": 18.3,
+    "gpb_geodetic_pull_sigma": -0.23497267759563834,
+    "gpb_framedrag_pred_mas_yr": -39.2,
+    "gpb_framedrag_obs_mas_yr": -37.2,
+    "gpb_framedrag_err_mas_yr": 7.2,
+    "gpb_framedrag_pull_sigma": -0.2777777777777778,
+    "vlbi_gamma_m1": -8e-05,
+    "vlbi_gamma_err": 0.00012,
+    "vlbi_pull_sigma": 0.6666666666666667
+  }
+}

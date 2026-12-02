@@ -1,120 +1,114 @@
 {
-  "title": "Unified Phase Dynamics of Feynman Path Contours: Deductive Derivation of Fundamental Physical Laws, Non-Perturbative Yang-Mills Mass Gap, Covariant Dark Sector, and Complete 30-Module Precision Benchmark (Complete Single-Volume Book Edition, v6.0.0-B4)",
   "upload_type": "publication",
   "publication_type": "book",
-  "version": "6.0.0-B4",
-  "publication_date": "2026-12-01",
-  "language": "eng",
-  "license": "cc-by-4.0",
-  "access_right": "open",
+  "title": "Unified Phase Dynamics of Feynman Path Contours: Foundations of Emergent Gravitation, Relativistic Quantum Clocks, Constructive Yang–Mills Spectral Analysis, Covariant Dark Sector, and Precision Observational Benchmarks (Second Edition)",
   "creators": [
     {
       "name": "Pavliuk, Hryhorii",
-      "orcid": "0009-0000-0899-3463",
-      "affiliation": "Independent Researcher"
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0000-0899-3463"
     }
   ],
+  "description": "<p>This monograph develops an independent theoretical-physics programme based on a single gauge-invariant path-contour holonomy master-functional over the group U(1)<sub>Y</sub> &times; SU(2)<sub>L</sub> &times; SU(3)<sub>c</sub> &times; Spin(3,1), anchored by one fundamental ultraviolet scale. It asks which laws follow deductively from this functional, which regimes require explicit effective closures or measured inputs, which candidate mechanisms are excluded, and which problems remain open.</p><p>The book is organized in five parts: (I) foundations and emergent gravitation; (II) non-perturbative SU(3) Yang&ndash;Mills dynamics and hadron structure; (III) astrophysics without particle dark matter and precision cosmology, including galaxy dynamics, cluster lensing, the CMB, primordial inflation, nucleosynthesis and dark-energy constraints; (IV) regular black holes and the quantum flavor sector; and (V) experimental tests, open problems and a 2026&ndash;2035 falsification matrix. Every principal statement carries an explicit epistemic label (axiom, derived, input, model, postulate, interpretation, no-go, open).</p><p>The deposit includes the complete monograph PDF, its reproducible LaTeX source archive, and the self-contained Python Formula Library, observational/hardware datasets, and NumPy/SciPy/SymPy simulation suites. This edition supersedes the first edition (doi:10.5281/zenodo.24226129).</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "publication_date": "2026-12-02",
+  "language": "eng",
+  "version": "Second Edition",
   "keywords": [
-    "Unified Phase Dynamics",
-    "Feynman path contours",
-    "Single-volume research monograph",
-    "Vacuum-depletion floor",
-    "Double quartic Lee-Wick fakeon",
-    "Unimodular gravity",
-    "DESI DR2",
-    "Buchert-Wiltshire backreaction",
-    "Yang-Mills spectral mass gap",
-    "Balaban-Tomboulis crossover",
-    "Voronoi-Delaunay SU(3) gauge theory",
-    "IBM Quantum 156-qubit hardware",
-    "Two-mode causal VFP cosmology",
-    "Closure III-SE regular black holes",
-    "Nelson-Barr Strong CP",
-    "A4-vortex PMNS",
-    "Experimentum Crucis 1",
-    "One-loop quantum WEP"
+    "Feynman path integral",
+    "holonomy",
+    "emergent gravity",
+    "Yang-Mills mass gap",
+    "reflection positivity",
+    "modified gravity",
+    "radial acceleration relation",
+    "cosmology",
+    "regular black holes",
+    "flavor physics",
+    "falsifiability",
+    "quantum gravity"
   ],
-  "description": "Complete Single-Volume Book Edition (v6.0.0-B4, 212 pages, Permanent Concept DOI 10.5281/zenodo.24226129) uniting the complete 30-module Branch 4 Grand Synthesis (P00-P29; 14 active flagship standalone publications + P06 Erratum companion + 14 consolidated technical modules) of Unified Phase Dynamics of Feynman Path Contours into one self-contained monograph (5 Parts, Prologue + 10 Chapters, 1,516 programmatic zero-drift macros in numbers_book_master.tex, 30 high-resolution 300-DPI figures, 350 cited references, and an explicit seven-level epistemic taxonomy [AXIOM]-[OPEN]). Grounded deterministically in the verified v5.4.0-B4 Branch 4 baseline (27/27 live cross-module assertions in verify_p00_core_monograph.py, 0 undefined references, 0 overfull boxes >6 pt, 0 missing characters). Covers: (Prologue) Executive Grand Synthesis and 27/27 zero-drift verification dashboard; (Part I, Ch. 1-3) Unified UV-Regulator Hierarchy Theorem (physical vacuum-depletion floor r0=2 l_P, mu_floor=6.104e18 GeV, exact OS2 positivity, fixing G and hbar, shielded below continuum fakeon G_LW^(2) M_UV=8.459e19 GeV by exact factor 8*sqrt(3)=13.856), 2-loop Goroff-Sagnotti=0, 1-loop quantum WEP <1e-16, constructive 4D/3D SU(3) Voronoi-Delaunay gauge dynamics (71.0x/111.4x isotropy, smooth Balaban-Tomboulis crossover C_V=6.02 at beta=5.49, ground-state radial Nambu-Goto ring 3.545/3.760 sqrt(sigma)), truncated 3- and 4-plaquette models benchmarked on 156-qubit IBM Heron r2 hardware (70 circuits, 286,720 raw shots; hardware plaquette benchmarks, not a continuum 4D SU(3) mass-gap verification), hadronic Y-junction nucleon model estimates (with open Foldy <r_E^2>_n tension -5.4 sigma), and SLy neutron stars; (Part II, Ch. 4-6) Two-Mode Causal VFP phase medium (Model F) on the viable Einstein-Aether window (QUMOND-Yukawa Mode 0: SPARC 0.1337 dex, Planck-CMB out-of-sample control 0.1338 dex, constant a0 favored by Delta chi2=+10.28, solar tidal screening R_scr=16.28 kAU (M/Msun)^(1/3), Cassini -1.00 sigma; collisionless Mode 1: sigma/m=0, Bullet kappa=0.443-0.498, cold limit c_{s,bg}^2(z_*)/c^2=9.02e-22, behaving as CDM at linear order with Omega1/Omegab=5.327 [INPUT], CAMB 0.42% TT / 0.58% EE, COBE/FIRAS mu_VFP<=1.05e-31), Planck-locked S8=0.7944, JWST cosmic dawn, KBC supervoid kinematics, unimodular Omega_Lambda_bare=0 with open homogeneous Mode-2 joint Planck theta* + DESI DR2 tension (+14.32 sigma; 52.94/13 vs flat LCDM 29.81/13) and external 1-parameter Buchert-Wiltshire-inspired effective w(z) benchmark (14.87/13 at Seifert+25 Pantheon+ SN-only f_v0=0.737; 10.48/13 at Wiltshire 2009 joint 0.762; 9.97/13 at 1-param BAO optimum 0.785), critical-boundary xi R chi^2 inflation (P16B), PBH/NANOGrav (P17), and BBN 7Li (P18); (Part III, Ch. 7) Closure III-SE C^infty triple-root regular black holes (kappa_-=2.66e-15 -> 0, WEC+NEC+DEC everywhere, suppressed Cauchy mass inflation, unitary Page curve, and QNM gravitational-wave echoes); (Part IV, Ch. 8) Elementary Higgs doublet, 3D vortex/Hopfion flavor (Koide Q=0.666661, CKM <=0.47 sigma), 4x4 boundary Nelson-Barr Strong CP closure, moving-wall leptogenesis, A4-vortex PMNS (<=0.00 sigma, sum m_nu=61.31 meV), and null UV muon g-2; (Part V, Ch. 9-10) Seven-bound Experimentum Crucis 1 synthesis (incl. XENONnT), legacy 81.1 nm erratum, Tier-1 vs Tier-2 experimental hierarchy (Meissner 192Os SNR=263.3:1), strictly local (v<=c0) Two-Boundary Bell correlations (S=2*sqrt(2), no-signaling 2.22e-16), complete 29-module portfolio ledger, and transparent open-frontiers audit.",
   "related_identifiers": [
     {
-      "identifier": "10.5281/zenodo.24315867",
-      "relation": "hasPart",
-      "scheme": "doi"
-    },
-    {
-      "identifier": "10.5281/zenodo.24348874",
-      "relation": "hasPart",
-      "scheme": "doi"
-    },
-    {
-      "identifier": "10.5281/zenodo.24312841",
-      "relation": "hasPart",
-      "scheme": "doi"
-    },
-    {
-      "identifier": "10.5281/zenodo.24339964",
-      "relation": "hasPart",
-      "scheme": "doi"
-    },
-    {
-      "identifier": "10.5281/zenodo.24408030",
-      "relation": "hasPart",
-      "scheme": "doi"
-    },
-    {
-      "identifier": "10.5281/zenodo.24293023",
-      "relation": "hasPart",
-      "scheme": "doi"
-    },
-    {
-      "identifier": "10.5281/zenodo.24496118",
-      "relation": "hasPart",
-      "scheme": "doi"
-    },
-    {
-      "identifier": "10.5281/zenodo.24293793",
-      "relation": "hasPart",
-      "scheme": "doi"
-    },
-    {
-      "identifier": "10.5281/zenodo.24301701",
-      "relation": "hasPart",
-      "scheme": "doi"
-    },
-    {
-      "identifier": "10.5281/zenodo.24338193",
-      "relation": "hasPart",
-      "scheme": "doi"
-    },
-    {
-      "identifier": "10.5281/zenodo.24338709",
-      "relation": "hasPart",
-      "scheme": "doi"
-    },
-    {
-      "identifier": "10.5281/zenodo.24500936",
-      "relation": "hasPart",
-      "scheme": "doi"
-    },
-    {
-      "identifier": "10.5281/zenodo.24445777",
-      "relation": "hasPart",
-      "scheme": "doi"
-    },
-    {
-      "identifier": "10.5281/zenodo.24553270",
-      "relation": "hasPart",
-      "scheme": "doi"
-    },
-    {
-      "identifier": "10.5281/zenodo.24561412",
-      "relation": "hasPart",
+      "identifier": "10.5281/zenodo.24226129",
+      "relation": "obsoletes",
       "scheme": "doi"
     },
     {
       "identifier": "https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours",
       "relation": "isSupplementedBy",
       "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.24348874",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24315867",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24500936",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24561412",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24293023",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24496118",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24293793",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24301701",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24338709",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24338193",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24312841",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24445777",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24339964",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24553270",
+      "relation": "references",
+      "scheme": "doi"
     }
   ]
 }

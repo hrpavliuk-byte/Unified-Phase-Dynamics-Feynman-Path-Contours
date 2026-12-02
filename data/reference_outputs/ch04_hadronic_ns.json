@@ -1,0 +1,31 @@
+{
+  "stage": "Chapter 4 (Chapter 4: Hadronic Nucleon Structure & Dense Neutron-Star Matter)",
+  "new_physics_claims": "NONE (all numerical predictions sourced strictly from existing verified Ptt and pNineteen macros)",
+  "analytical_checks": {
+    "c_CM_exact": 2.763953195770684,
+    "sqrt_sigma_res_MeV": 439.4811180003603,
+    "R_0Y_fm": 0.21798575956105978,
+    "M_N_chiral_MeV": 905.2287672247091,
+    "rn2_foldy_model_fm2": -0.12807359585836905,
+    "rn2_foldy_model_pull_sigma": -5.442543571985936,
+    "rn2_foldy_pdg_mu_fm2": -0.1265711775069287,
+    "rn2_foldy_pdg_mu_pull_sigma": -4.759626139513047
+  },
+  "table_precision_fixes_from_json": {
+    "SLy_R_at_Mmax_km": 9.96,
+    "APR4_R_at_Mmax_km": 9.92,
+    "APR4_R_2p073_km": 10.7,
+    "Conformal_R_at_Mmax_km": 10.65,
+    "Conformal_Lambda_1p4": 316.7,
+    "p0_jacobi_MeV": 321.4,
+    "Delta_M_np_RG_MeV": 1.456
+  },
+  "verified_literature_records": [
+    "FLAG2024: corrected from EPJC 84, 1030 (2024) to Phys. Rev. D 113, 014508 (2026), DOI 10.1103/nfzp-p5dn [arXiv:2411.04268]",
+    "Brodsky1994: corrected pages from 359-365 to 111-116, DOI 10.1016/0370-2693(94)90525-8",
+    "Takahashi2002: corrected author order to Takahashi, Matsufuru, Nemoto, Suganuma, DOI 10.1103/PhysRevD.65.114509",
+    "Fonseca2021: verified ApJL 915, L12 (2021), DOI 10.3847/2041-8213/ac03b8",
+    "Tolman1939: added alongside Oppenheimer1939 for TOV system, Phys. Rev. 55, 364-373 (1939), DOI 10.1103/PhysRev.55.364"
+  ],
+  "macro_consistency_checks_passed": 8
+}

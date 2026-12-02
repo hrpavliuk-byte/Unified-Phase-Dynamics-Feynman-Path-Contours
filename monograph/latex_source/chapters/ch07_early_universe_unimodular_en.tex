@@ -1,0 +1,428 @@
+\chapter[Early Universe and Unimodular Dark Energy]{The Early Universe and Unimodular Dark Energy: Inflation, Nanohertz Gravitational Waves, Nucleosynthesis, and the DESI~DR2 Audit}
+\label{ch:early_universe_unimodular}
+
+\begin{intuitionbox}{From the Ultraviolet Horizon to the Infrared Vacuum}
+Chapter~6 tested the late-time collective phase medium across the cosmic microwave background, weak gravitational lensing, cosmic-dawn galaxies, and local voids. Two fundamental boundaries remain before Part~III closes. At the \emph{ultraviolet} end of cosmic history, the master-functional $\mathbf{\Psi}[\Sigma]$ regulated by the double quartic fakeon propagator $G_{\mathrm{LW}}^{(2)}(k)$ must account for the primordial seeds of structure, nanohertz gravitational waves, and Big Bang Nucleosynthesis (BBN) without destroying the standard radiation-era thermal history. At the \emph{infrared} end, the unimodular volume-preserving symmetry $\mathrm{SDiff}(\mathcal{M})$ removes the $125$-order bare Standard Model zero-point energy density algebraically, yet confronts a stark empirical obstacle: homogeneous Mode-2 horizon relaxation fails the joint Planck~$100\theta_*$ and full-covariance DESI~DR2 baryon acoustic oscillation (BAO) test. This chapter documents both the successes and the sharp open boundaries across all four arenas, using live-verified observational datasets and exact numerical verification without overstating any model-dependent or external result.
+\end{intuitionbox}
+
+\section{Primordial Inflation: Conformal Curvature, One-Loop Deficit, and the Critical Plateau Class}
+\label{sec:ch7_inflation}
+
+A complete ultraviolet framework for gravity and matter must explain the observed nearly scale-invariant, adiabatic, Gaussian spectrum of primordial curvature perturbations~\cite{Planck2018Inf,BK18,ACTDR6,SPT3GD12025}. In Unified Phase Dynamics (UPD)~\cite{PavliukMonograph}, no ad~hoc fundamental inflaton field is added at the microscopic level. Instead, integrating out short-wavelength holonomy fluctuations of $\mathbf{\Psi}[\Sigma]$ regulated by $G_{\mathrm{LW}}^{(2)}(k) = [k^2(1 + s_{\min}^2 k^4)^2]^{-1}$ ($M_{\mathrm{UV}} = \pSixteenMuvGeV\,\mathrm{GeV}$, Anselmi fakeon prescription~\cite{AnselmiPiva2018}) induces higher-curvature Seeley--DeWitt operators~\cite{Starobinsky1980,BirrellDavies1982}, while the elementary scalar sector admits a conformal-boundary non-minimal coupling $\xi R\chi^2$~\cite{BezrukovShaposhnikov2008,Bezrukov2011,BezrukovShaposhnikov2014,Hamada2014}. Both pathways lead to the same Einstein-frame Starobinsky/Higgs plateau geometry, whose spectral predictions $(n_s, r)$ are properties of that well-known plateau class rather than unique signatures of UPD.
+
+\subsection{Einstein-Frame Plateau Dynamics and Analytic vs.\ Exact ODE Cross-Check}
+\label{sec:ch7_inf_ode}
+
+Truncating the Seeley--DeWitt heat-kernel expansion at quadratic curvature order yields the Jordan-frame effective action~\cite{Starobinsky1980,BirrellDavies1982} \tagDerived:
+\begin{equation}
+  S_{\mathrm{eff}}[g] = \int d^4x\,\sqrt{-g}\left[
+    \frac{M_{\mathrm{Pl,red}}^2}{2}\,R
+    + \frac{\alpha}{12}\,R^2
+    + \mathcal{O}\!\left(s_{\min}^2 R\,\Box^2 R\right)
+  \right],
+  \qquad
+  \alpha \equiv \left(\frac{M_{\mathrm{Pl,red}}}{M}\right)^2,
+  \label{eq:ch7_inf_seff}
+\end{equation}
+where $M_{\mathrm{Pl,red}} = M_P/\sqrt{8\pi} = \pSixteenMplRed\,\mathrm{GeV}$ and the Weyl-squared $C_{\mu\nu\rho\sigma}^2$ poles are projected as non-propagating fakeons~\cite{AnselmiPiva2018}. Introducing an auxiliary field $\chi$ linearly in $R$ and performing the Weyl transformation $\tilde{g}_{\mu\nu} = \Omega^2 g_{\mu\nu}$ with $\Omega^2 = 1 + \chi/(3M^2) = \exp(\sqrt{2/3}\,\phi/M_{\mathrm{Pl,red}})$ yields the canonical Einstein-frame potential \tagDerived:
+\begin{equation}
+  V(\phi) = \frac{3}{4}\,M^2 M_{\mathrm{Pl,red}}^2\left(1 - e^{-\sqrt{2/3}\,\phi/M_{\mathrm{Pl,red}}}\right)^2.
+  \label{eq:ch7_inf_vphi}
+\end{equation}
+
+Rather than relying solely on leading-order slow-roll approximations, we integrate the coupled dimensionless Einstein-frame Klein--Gordon and Friedmann equations ($\ddot{\phi} + 3H\dot{\phi} + V'(\phi) = 0$, $3H^2 = \frac{1}{2}\dot{\phi}^2 + V(\phi)$, $dN/dt = H$) using adaptive \texttt{RK45} ($\mathrm{rtol}=10^{-11}$, $\mathrm{atol}=10^{-13}$) down to the exact inflation termination event $\epsilon_H \equiv -\dot{H}/H^2 = \frac{1}{2}\dot{\phi}^2/H^2 = 1$, which occurs at $\phi_{\mathrm{end}} = \pSixteenPhiEnd\,M_{\mathrm{Pl,red}}$. Along this exact trajectory, the Hubble flow parameters $\epsilon_1 = \epsilon_H$ and $\epsilon_2 = d\ln\epsilon_H/dN$ determine $n_s = 1 - 2\epsilon_1 - \epsilon_2$, $r = 16\epsilon_1$, $\alpha_s = dn_s/dN$, and $A_s/(M/M_{\mathrm{Pl,red}})^2 = H^2/(8\pi^2\epsilon_1)$. Evaluating the quartic UV fakeon correction at the $N_* = 55$ Hubble scale $H_{\mathrm{inf}} = \pSixteenHInfGeV\,\mathrm{GeV}$ confirms
+\begin{equation}
+  \left(\frac{H_{\mathrm{inf}}}{M_{\mathrm{UV}}}\right)^4 = \pSixteenUvSupp \;\ll\; 1,
+  \label{eq:ch7_inf_uv}
+\end{equation}
+verifying that fakeon poles decouple by $27$ orders of magnitude during slow roll \tagDerived.
+
+\begin{derivationbox}{Why Exact RK45 Differs Slightly from Leading Analytic $1 - 2/N_*$ and $12/N_*^2$}
+At $N_* = 60$, the familiar leading-order plateau expressions give $n_s^{\mathrm{LO}} = 1 - 2/N_* = 0.96667$ and $r^{\mathrm{LO}} = 12/N_*^2 = 0.00333$, whereas exact RK45 integration yields $n_s = \pSixteenNsSixty$ (bluer by $+0.00070$) and $r = \pSixteenRSixty$ (smaller by $-0.00025$). This offset is not a reheating assumption; it arises directly from two exact geometric terms omitted in the leading $1/N_*$ truncation:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Subleading logarithmic term in $N(\phi)$:} Integrating $N_{\mathrm{SR}}(\phi) = \int_{\phi_{\mathrm{end}}^{\mathrm{SR}}}^{\phi} (V/V')\,d\phi'$ exactly yields
+  \[
+    N_{\mathrm{SR}}(\phi_*) = \frac{3}{4}\!\left[e^{\sqrt{2/3}\,\phi_*} - e^{\sqrt{2/3}\,\phi_{\mathrm{end}}^{\mathrm{SR}}} - \sqrt{\frac{2}{3}}\left(\phi_* - \phi_{\mathrm{end}}^{\mathrm{SR}}\right)\right].
+  \]
+  Because the negative linear-in-$\phi_*$ and end-point terms subtract $\approx 4.38$ e-folds at $N_* = 60$, the exponential argument must sit higher: $N_{\mathrm{eff}} \equiv \frac{3}{4}e^{\sqrt{2/3}\,\phi_*^{\mathrm{SR}}} = 64.38$ rather than $60$. Replacing $N_* \to N_{\mathrm{eff}}$ immediately predicts $1 - 2/N_{\mathrm{eff}} \simeq 0.9689$ (tempered to $0.96783$ in exact potential slow roll) and $12/N_{\mathrm{eff}}^2 \simeq 0.00290$ ($0.00296$ in exact slow roll).
+  \item \textbf{Exact kinetic end point ($\epsilon_H = 1$ vs.\ $\epsilon_V = 1$):} Potential slow roll terminates at $\epsilon_V(\phi_{\mathrm{end}}^{\mathrm{SR}}) = 1$ ($\phi_{\mathrm{end}}^{\mathrm{SR}} = 0.940\,M_{\mathrm{Pl,red}}$), whereas full Klein--Gordon dynamics continues briefly until kinetic energy equals half of potential energy ($\epsilon_H = 1$ at $\phi_{\mathrm{end}} = \pSixteenPhiEnd\,M_{\mathrm{Pl,red}}$), shifting $\phi_*$ slightly downward from $5.453$ to $5.424$ and landing cleanly on $n_s = \pSixteenNsSixty$, $r = \pSixteenRSixty$.
+\end{enumerate}
+\end{derivationbox}
+
+\subsection{Confrontation with Planck 2018, ACT DR6, SPT-3G D1, and Combined CMB+BAO Datasets}
+\label{sec:ch7_inf_data}
+
+Recent high-resolution ground-based CMB polarization surveys have reshaped the empirical landscape for the scalar spectral index $n_s$. Careful dataset separation is essential because combining primary CMB data with DESI BAO pulls $n_s$ noticeably bluer than CMB-only analyses~\cite{ACTDR6,SPT3GD12025}:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Planck~2018 primary CMB~\cite{Planck2018Inf}:} $n_s = 0.9649 \pm 0.0042$.
+  \item \textbf{ACT~DR6 alone~\cite{ACTDR6}:} $n_s = 0.9666 \pm 0.0077$ (consistent with Planck~2018 and Starobinsky/Higgs plateaus across all $N_* = 50\text{--}60$).
+  \item \textbf{P-ACT (Planck + ACT~DR6)~\cite{ACTDR6}:} $n_s = 0.9709 \pm 0.0038$.
+  \item \textbf{P-ACT-LB (Planck + ACT~DR6 + CMB lensing + DESI BAO)~\cite{ACTDR6}:} $n_s = 0.9743 \pm 0.0034$. This combined dataset is not ACT~DR6 alone; it creates a $-2.90\sigma$ tension at $N_* = 55$ that eases to $-2.04\sigma$ at $N_* = 60$.
+  \item \textbf{SPT-3G~D1 alone~\cite{SPT3GD12025}:} $n_s = 0.951 \pm 0.011$ (redder than Planck and ACT, sitting $+0.90\sigma$ to $+1.49\sigma$ below the plateau curve).
+  \item \textbf{CMB-SPA primary joint (SPT-3G~D1 + ACT~DR6 + Planck, primary CMB only without CMB lensing or BAO; Planck $\ell > 1000$ removed)~\cite{SPT3GD12025}:} $n_s = 0.9679 \pm 0.0033$ (\emph{Phys.\ Rev.\ D} \textbf{113}, 2026), agreeing with $N_* = 55\text{--}60$ within $-1.05\sigma$ to $-0.16\sigma$.
+\end{itemize}
+Table~\ref{tab:ch7_inf_obs} presents the full side-by-side comparison of exact RK45 observables, leading-order analytic approximations, and standardized pulls across all six datasets, together with the BICEP/Keck~BK18 $95\%$~CL bound $r_{0.05} < 0.036$~\cite{BK18}. Keeping $r \sim 0.003\text{--}0.004$ a factor of $8\text{--}12\times$ below BK18 is a generic property of the Higgs/Starobinsky plateau class~\cite{Starobinsky1980,BezrukovShaposhnikov2008} (\tagModel\ on a \tagPostulate\ boundary condition), squarely within the $r \sim 3\text{--}4\times 10^{-3}$ discovery target of LiteBIRD~\cite{LiteBIRD2023}.
+
+\begin{table}[!htbp]
+\centering
+\caption[Exact RK45 plateau observables vs.\ leading analytic approximations and six CMB/BAO $n_s$ datasets]{Exact Einstein-frame RK45 observables for the Higgs/Starobinsky plateau class (\tagModel\ on a \tagPostulate\ boundary condition) compared against leading-order analytic values ($1-2/N_*$, $12/N_*^2$), exact potential slow roll, BICEP/Keck~BK18~\cite{BK18}, and six $n_s$ datasets: Planck~2018~\cite{Planck2018Inf}, ACT~DR6 alone, P-ACT, P-ACT-LB~\cite{ACTDR6}, SPT-3G~D1 alone, and primary CMB-SPA ($0.9679 \pm 0.0033$, without lensing/BAO)~\cite{SPT3GD12025}.}
+\label{tab:ch7_inf_obs}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cccccccccccc@{}}
+\toprule
+$N_*$ & $n_s$ (ODE) & $n_s^{\mathrm{LO}}$ & $r$ (ODE) & $r^{\mathrm{LO}}$ & $\alpha_s$ & Planck18 & ACT alone & P-ACT & P-ACT-LB & SPT-3G D1 & CMB-SPA \\
+\midrule
+$50$ & $\pSixteenNsFifty$ & $0.96000$ & $\pSixteenRFifty$ & $0.00480$ & $-7.68\times 10^{-4}$ & $-0.94\sigma$ & $-0.73\sigma$ & $-2.62\sigma$ & $-3.93\sigma$ & $+0.90\sigma$ & $-2.11\sigma$ \\
+$55$ & $\pSixteenNsFiftyFive$ & $0.96364$ & $\pSixteenRFiftyFive$ & $0.00397$ & $\pSixteenAlpsFiftyFive$ & $\pSixteenPullPlanckFF\sigma$ & $-0.28\sigma$ & $-1.70\sigma$ & $\pSixteenPullActFF\sigma$ & $+1.22\sigma$ & $-1.05\sigma$ \\
+$57$ & $\pSixteenNsFiftySeven$ & $0.96491$ & $\pSixteenRFiftySeven$ & $0.00369$ & $-5.93\times 10^{-4}$ & $\pSixteenPullPlanckFS\sigma$ & $-0.12\sigma$ & $-1.38\sigma$ & $-2.54\sigma$ & $+1.33\sigma$ & $-0.68\sigma$ \\
+$60$ & $\pSixteenNsSixty$ & $0.96667$ & $\pSixteenRSixty$ & $0.00333$ & $\pSixteenAlpsSixty$ & $\pSixteenPullPlanckSixty\sigma$ & $+0.10\sigma$ & $-0.93\sigma$ & $\pSixteenPullActSixty\sigma$ & $+1.49\sigma$ & $-0.16\sigma$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{fig_ch7_inflation_v7.png}
+\caption[Primordial inflation multi-survey audit, unitarity window, and one-loop $R^2$ deficit]{Primordial inflation audit: (a)~identical Einstein-frame Starobinsky and critical $\xi R\chi^2$ plateau with UV fakeon pole decoupling $(H_{\mathrm{inf}}/M_{\mathrm{UV}})^4 = \pSixteenUvSupp$; (b)~exact RK45 trajectory and leading analytic $(1-2/N, 12/N^2)$ curve in the $(n_s, r)$ plane compared against Planck~2018, ACT~DR6 alone, CMB-SPA, P-ACT-LB, and BK18; (c)~critical-boundary $\xi R\chi^2$ vacuum and inflationary unitarity cutoffs across $\lambda_{\mathrm{eff}}$ compared with the Dvali species scale $\Lambda_{\mathrm{sp}}$; and (d)~the $10^{\pSixteenGapDex}$ one-loop $R^2$ amplitude shortfall (\tagOpen) contrasted with critical-boundary $\alpha_{\mathrm{eff}} = 3\xi^2/\lambda_{\mathrm{eff}}$ (\tagModel/\tagPostulate).}
+\label{fig:ch7_inflation}
+\end{figure}
+
+\subsection{The $10.73$-Order One-Loop Amplitude Shortfall and Three Boundary Mechanisms}
+\label{sec:ch7_inf_amplitude}
+
+Although the dimensionless plateau geometry fixes $(n_s, r, \alpha_s)$ independently of $\alpha$, matching the observed scalar fluctuation amplitude $A_s = 2.100\times 10^{-9}$~\cite{Planck2018Inf} (\tagInput) exposes a severe perturbative hierarchy in pure $R^2$ gravity. For the Standard Model spectrum ($N_s = 4$ real Higgs components, $N_{\mathrm{Weyl}} = 45$ Weyl fermions, $N_v = 12$ gauge bosons), the perturbative one-loop conformal trace-anomaly coefficient is \tagDerived:
+\begin{equation}
+  \alpha_{\mathrm{1L}} = \frac{N_s + 3N_{\mathrm{Weyl}} + 12N_v}{240\pi^2} = \frac{283}{240\pi^2} = \pSixteenAlphaOneL,
+  \label{eq:ch7_alpha1l}
+\end{equation}
+which produces $A_s(\alpha_{\mathrm{1L}}) = \pSixteenAsOneL \gg 1$ (catastrophic breakdown of perturbativity). Reproducing $A_s = 2.100\times 10^{-9}$ at $N_* = 55$ instead requires $M_{\mathrm{req}} = \pSixteenMReqGeV\,\mathrm{GeV}$ and $\alpha_{\mathrm{req}} = \pSixteenAlphaReq$ ($\pSixteenAlphaReqSixty$ at $N_* = 60$), leaving an exact shortfall of
+\begin{equation}
+  \frac{\alpha_{\mathrm{req}}(N_* = 55)}{\alpha_{\mathrm{1L}}} = \pSixteenGapFac = 10^{\pSixteenGapDex} \qquad \text{\tagOpen}.
+  \label{eq:ch7_inf_gap}
+\end{equation}
+Moreover, the local $R^2$ counterterm in curved-spacetime quantum field theory is regularization-dependent~\cite{BirrellDavies1982}. Generating a pure-geometric $\alpha \sim 10^{9}\text{--}10^{10}$ non-perturbatively from collective holonomy condensation of $\mathbf{\Psi}[\Sigma]$ therefore remains strictly \tagOpen.
+
+Evaluating three boundary mechanisms on the $N_* = 55$ slow-roll benchmark ($n_s^{\mathrm{SR}} = \pSixteenSrNs$, $r^{\mathrm{SR}} = \pSixteenSrR$, $H_{\mathrm{inf}}^{\mathrm{SR}} = \pSixteenSrHInfGeV\,\mathrm{GeV}$, $\alpha_{\mathrm{req}}^{\mathrm{SR}} = \pSixteenSrAlphaReq$, Table~\ref{tab:ch7_inf_mech}) clarifies what succeeds and what fails:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Mechanism~16A (Horizon Entropy \tagNoGo{} and Frozen Dvali Tower \tagPostulate/\tagOpen):} At $H_{\mathrm{inf}}^{\mathrm{SR}}$, the Gibbons--Hawking entropy is $S_{\mathrm{GH}} = 8\pi^2(M_{\mathrm{Pl,red}}/H_{\mathrm{inf}}^{\mathrm{SR}})^2 = \pSixteenSghEntropy$ ($N_\partial = 48\,S_{\mathrm{GH}} = \pSixteenNEdgeCells$ contour cells). Any dynamic scaling $\alpha_{\mathrm{eff}}(R) \propto N_\partial \propto H^{-2} \propto R^{-1}$ algebraically collapses $\alpha_{\mathrm{eff}}(R)R^2 \to \mathrm{const}\cdot R$, destroying the inflationary plateau (\tagNoGo). A static frozen tower of heavy states decoupled below $H_{\mathrm{inf}}$ would require $N_{\mathrm{sp}} = \pSixteenNspReq$, lowering the Dvali species scale~\cite{Dvali2010} to $\Lambda_{\mathrm{sp}} = M_{\mathrm{Pl,red}}/\sqrt{N_{\mathrm{sp}}} = \pSixteenLambdaSpGeV\,\mathrm{GeV}$ ($\Lambda_{\mathrm{sp}}/H_{\mathrm{inf}}^{\mathrm{SR}} = \pSixteenLambdaSpOverH < 1$), violating effective-field-theory control during inflation (\tagPostulate/\tagOpen).
+  \item \textbf{Mechanism~16C (Fakeon UV Pole \tagNoGo{} for $\alpha$):} The quartic pole ratio $(H_{\mathrm{inf}}^{\mathrm{SR}}/M_{\mathrm{UV}})^4 = \pSixteenSrUvPole$ (exact ODE $\pSixteenUvSupp$) guarantees plateau stability against Planck-scale corrections while ruling out any fakeon-pole enhancement of $\alpha$ (\tagNoGo).
+  \item \textbf{Mechanism~16B (Critical-Boundary Non-Minimal Coupling $\xi R\chi^2$ \tagModel/\tagPostulate):} Following the standard critical Higgs inflation mechanism of Bezrukov and Shaposhnikov~\cite{BezrukovShaposhnikov2008,Bezrukov2011,BezrukovShaposhnikov2014} and Hamada et al.~\cite{Hamada2014}, coupling either the Standard Model Higgs field or a UPD phase-modulus condensate $\chi$ non-minimally via $S_{\mathrm{16B}} = \int d^4x\sqrt{-g}\,[\frac{1}{2}(M_{\mathrm{Pl,red}}^2 + \xi\chi^2)R - \frac{1}{2}(\partial\chi)^2 - \frac{1}{4}\lambda_{\mathrm{eff}}\chi^4]$ maps onto the identical Einstein-frame plateau~\eqref{eq:ch7_inf_vphi} with effective stiffness $\alpha_{\mathrm{eff}} = 3\xi^2/\lambda_{\mathrm{eff}}$ \tagDerived. Matching $A_s = 2.100\times 10^{-9}$ fixes $\xi/\sqrt{\lambda_{\mathrm{eff}}} = \pSixteenXiOverSqrtLam$. Whereas tree-level $\lambda_{\mathrm{eff}} = 0.1293$ demands $\xi = \pSixteenXiSmTree$ (pushing the vacuum unitarity scale $\Lambda_{U,\mathrm{vac}} = M_{\mathrm{Pl,red}}/\xi$ down to $9.8\,H_{\mathrm{inf}}^{\mathrm{SR}}$~\cite{Bezrukov2011}), placing $\lambda_{\mathrm{eff}}(\mu_{\mathrm{inf}})$ inside the near-critical metastability window $\lambda_{\mathrm{eff}} \in [10^{-6}, 10^{-4}]$ (revisited in the electroweak renormalization-group audit of Chapter~9) lowers the required coupling to $\xi = \pSixteenXiLow\text{--}{\pSixteenXiHigh}$ (reaching $\xi = 1$ at $\lambda_{\mathrm{eff}} = \pSixteenLamXiOne$), elevating $\Lambda_{U,\mathrm{vac}} = \pSixteenLamUvacLow\text{--}{\pSixteenLamUvacHigh}\,\mathrm{GeV}$ to $\pSixteenLamUvacRatioLow\times\text{--}{\pSixteenLamUvacRatioHigh}\times$ above $H_{\mathrm{inf}}^{\mathrm{SR}}$ and $\Lambda_{U,\mathrm{inf}} = M_{\mathrm{Pl,red}}/\sqrt{\xi}$ to $\pSixteenLamUinfRatioLow\times\text{--}{\pSixteenLamUinfRatioHigh}\times$ above $H_{\mathrm{inf}}^{\mathrm{SR}}$ (Fig.~\ref{fig:ch7_inflation}(c,d)).
+\end{enumerate}
+
+\begin{statusbox}{Epistemic Status of Inflation in Unified Phase Dynamics}
+In Mechanism~16B, both $(n_s, r)$ and $r \ll \mathrm{BK18}$ belong to the standard Higgs/Starobinsky plateau class~\cite{Starobinsky1980,BezrukovShaposhnikov2008,BezrukovShaposhnikov2014,Hamada2014} (\tagModel), contingent on the near-critical boundary condition $\lambda_{\mathrm{eff}}(\mu_{\mathrm{inf}}) \in [10^{-6}, 10^{-4}]$ (\tagPostulate, sensitive to the top-quark mass $m_t$). Whether $\chi$ is strictly the Standard Model Higgs doublet or a separate UPD phase-modulus field, and whether a purely geometric non-perturbative enhancement of $\alpha_{R^2}$ exists without $\xi R\chi^2$, remain \tagOpen.
+\end{statusbox}
+
+\begin{table}[!htbp]
+\centering
+\caption[Audit of boundary mechanisms (16A, 16B, 16C) on the $N_* = 55$ slow-roll benchmark]{Audit of boundary mechanisms on the $N_* = 55$ slow-roll benchmark ($n_s = \pSixteenSrNs$, $r = \pSixteenSrR$, $H_{\mathrm{inf}}^{\mathrm{SR}} = \pSixteenSrHInfGeV\,\mathrm{GeV}$, $\alpha_{\mathrm{req}}^{\mathrm{SR}} = \pSixteenSrAlphaReq$).}
+\label{tab:ch7_inf_mech}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Mechanism & Key Relation & Computed Scale & Unitarity / Consistency & Status \\
+\midrule
+16A (dynamic $N_\partial$) & $\alpha(R) \propto S_{\mathrm{GH}} \propto 1/R$ & $S_{\mathrm{GH}} = \pSixteenSghEntropy$, $N_\partial = \pSixteenNEdgeCells$ & Collapses $\alpha(R)R^2 \to R$ & \tagNoGo\ \tagDerived \\
+16A (frozen tower) & $\Lambda_{\mathrm{sp}} = M_{\mathrm{Pl,red}}/\sqrt{N_{\mathrm{sp}}}$ & $N_{\mathrm{sp}} = \pSixteenNspReq$, $\Lambda_{\mathrm{sp}} = \pSixteenLambdaSpGeV\,\mathrm{GeV}$ & $\Lambda_{\mathrm{sp}}/H_{\mathrm{inf}}^{\mathrm{SR}} = \pSixteenLambdaSpOverH < 1$ & \tagPostulate/\tagOpen \\
+16B (SM tree $\lambda$) & $\xi/\sqrt{\lambda} = \pSixteenXiOverSqrtLam$ & $\xi = \pSixteenXiSmTree$ ($\lambda = 0.1293$) & $\Lambda_{U,\mathrm{vac}}/H_{\mathrm{inf}}^{\mathrm{SR}} = 9.8\times$ & Marginal \tagModel \\
+16B (critical $\lambda = 10^{-4}$) & $\alpha_{\mathrm{eff}} = 3\xi^2/\lambda_{\mathrm{eff}}$ & $\xi = \pSixteenXiHigh$, $\Lambda_{U,\mathrm{vac}} = \pSixteenLamUvacLow\,\mathrm{GeV}$ & $\Lambda_{U,\mathrm{vac}}/H = \pSixteenLamUvacRatioLow\times$; $\Lambda_{U,\mathrm{inf}}/H = \pSixteenLamUinfRatioLow\times$ & \tagModel/\tagPostulate \\
+16B (critical $\lambda = 10^{-6}$) & $\alpha_{\mathrm{eff}} = 3\xi^2/\lambda_{\mathrm{eff}}$ & $\xi = \pSixteenXiLow$, $\Lambda_{U,\mathrm{vac}} = \pSixteenLamUvacHigh\,\mathrm{GeV}$ & $\Lambda_{U,\mathrm{vac}}/H = \pSixteenLamUvacRatioHigh\times$; $\Lambda_{U,\mathrm{inf}}/H = \pSixteenLamUinfRatioHigh\times$ & \tagModel/\tagPostulate \\
+16C (fakeon UV pole) & $(H_{\mathrm{inf}}^{\mathrm{SR}}/M_{\mathrm{UV}})^4$ & $\pSixteenSrUvPole$ (ODE $\pSixteenUvSupp$) & Guarantees UV plateau stability & \tagNoGo\ for $\alpha$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Primordial Black Holes, Nanohertz Gravitational Waves, and Regular Remnants}
+\label{sec:ch7_pbh_nanograv}
+
+The detection of a nanohertz stochastic gravitational-wave background (SGWB) by the NANOGrav 15-year pulsar timing array~\cite{Agazie2023} and its companion new-physics search~\cite{Afzal2023} provides an immediate small-scale test of early-universe dynamics. Propagating the exact $N_* = 55$ plateau spectrum of Section~\ref{sec:ch7_inflation} ($n_s = \pSeventeenNs$, $r = \pSeventeenR$, $\alpha_s = \pSeventeenAlps$, $A_s = 2.100\times 10^{-9}$) down to $f_{\mathrm{PTA}} = 10\,\mathrm{nHz}$ ($k_{\mathrm{PTA}} = 2\pi f_{\mathrm{PTA}}/c = \pSeventeenKpta\,\mathrm{Mpc}^{-1}$, horizon mass $M_H = \pSeventeenMhor\,M_\odot$) yields \tagDerived:
+\begin{equation}
+  P_\zeta^{\mathrm{unmod}}(k_{\mathrm{PTA}}) = \pSeventeenPunmod,
+  \qquad
+  \Omega_{\mathrm{GW}}^{\mathrm{tens}} h^2 = \pSeventeenOmTens,
+  \qquad
+  \Omega_{\mathrm{GW}}^{\mathrm{SI,unmod}} h^2 = \pSeventeenOmSigwUnmod.
+  \label{eq:ch7_pbh_unmod}
+\end{equation}
+Under Press--Schechter collapse ($\delta_c = 0.45$, $\sigma^2 \simeq \frac{16}{81}P_\zeta$~\cite{Carr2021}), the collapse significance is $\nu = \pSeventeenNuUnmod$ ($\log_{10}\beta = \pSeventeenLogBeta$), giving strictly zero primordial black holes. Comparing against NANOGrav~15-year ($A_{\mathrm{GWB}} = \pSeventeenNgAgwb$ at $f_{\mathrm{yr}} = 31.69\,\mathrm{nHz} \implies \Omega_{\mathrm{GW}}h^2(f_{\mathrm{yr}}) = \pSeventeenNgOmFyr$, corresponding to $\pSeventeenNgOmSm$ at $10\,\mathrm{nHz}$ under fiducial $\gamma = 13/3$ supermassive black-hole binary scaling and $\pSeventeenNgOmTen$ for the empirical $10\,\mathrm{nHz}$ reference~\cite{Agazie2023}), unmodified inflationary perturbations fall short by $\pSeventeenTensShort\times$ (first-order tensors) and $\pSeventeenSigwShort\times$ (second-order scalar-induced gravitational waves, SIGW).
+
+\textbf{Astrophysical Attribution of the PTA Signal.} Because UPD's own unmodified primordial spectrum produces essentially zero signal at nanohertz frequencies, \emph{the NANOGrav 15-year background remains attributed to the standard astrophysical population of inspiraling supermassive black-hole binaries (SMBHBs)}~\cite{Agazie2023}. We nevertheless audit three exploratory cosmological benchmarks to establish exact quantitative no-go boundaries (Fig.~\ref{fig:ch7_pbh_nanograv} and Table~\ref{tab:ch7_pbh_sgwb}).
+
+\subsection{Exploratory Kohri--Terada SIGW Benchmark and Phase-Boundary Audits}
+\label{sec:ch7_sigw_boundaries}
+
+\paragraph{Exploratory Log-Normal SIGW Enhancement (\tagModel/\tagOpen).}
+Matching $\Omega_{\mathrm{GW}}h^2 = \pSeventeenNgOmTen$ at $10\,\mathrm{nHz}$ with a broad scale-invariant scalar spectrum requires $P_\zeta^{\mathrm{req}} = \pSeventeenPreq$ ($\pSeventeenEnhAs\times A_s$), already a fraction $\pSeventeenCeilRat$ of the Gaussian PBH overproduction ceiling $P_\zeta \approx 0.030$~\cite{Franciolini2023}. Evaluating the exact radiation-era Kohri--Terada transfer kernel $I_{\mathrm{RD}}^2(u,v)$~\cite{KohriTerada2018} via singularity-split two-dimensional Gauss--Legendre quadrature (splitting the $t$-integral cleanly at the integrable logarithmic resonance $t_{\mathrm{res}} = \sqrt{3}-1$ for six-digit convergence) on an exploratory \tagModel\ log-normal bump ($A_p = \pSeventeenModApeak$, $\Delta = 0.50$, $f_p = 15\,\mathrm{nHz}$) yields
+\begin{equation}
+  \Omega_{\mathrm{GW}}^{\mathrm{SI}} h^2(10\,\mathrm{nHz}) = 1.39\times 10^{-9},
+  \qquad
+  \Omega_{\mathrm{GW}}^{\mathrm{SI,peak}} h^2 \simeq 2.97\times 10^{-9},
+  \qquad
+  f_{\mathrm{PBH}} = \pSeventeenModFpbh,
+  \label{eq:ch7_kt_sigw}
+\end{equation}
+refining an earlier unconverged 44-node quadrature estimate ($2.28\times 10^{-9}$ / $6.21\times 10^{-9}$) that was inflated by node proximity to $t_{\mathrm{res}} = \sqrt{3}-1$. Because $f_{\mathrm{PBH}}$ depends exponentially on $P_\zeta$, raising $A_p$ by $40\%$ crosses $f_{\mathrm{PBH}} > 1$ (Fig.~\ref{fig:ch7_pbh_nanograv}(c)), and deriving any $10^6\times$ small-scale primordial feature from $\mathbf{\Psi}[\Sigma]$ remains \tagOpen.
+
+\paragraph{Mechanism~17A: Annihilating Domain-Wall Boundaries (Bare QCD Tension \tagNoGo).}
+A scaling domain-wall network ($\mathcal{A}_{\mathbb{Z}_3} = 1.20$, lattice efficiency $\tilde{\epsilon}_{\mathrm{GW}} = 0.70$~\cite{Hiramatsu2014}) annihilating at $T_{\mathrm{ann}} = 100\text{--}155\,\mathrm{MeV}$ peaks directly inside the NANOGrav band at $f_{\mathrm{peak}} = \pSeventeenDwFreqLow\text{--}{\pSeventeenDwFreqQcd}\,\mathrm{nHz}$ ($\pSeventeenDwFreqPure\,\mathrm{nHz}$ at $275\,\mathrm{MeV}$), with energy fraction $\alpha_{\mathrm{DW}} = \pSeventeenDwAlphaLow\text{--}{\pSeventeenDwAlphaQcd}$ safely $\pSeventeenDwBbnMargin\times$ below the BBN $\Delta N_{\mathrm{eff}} < 0.2$ ceiling ($\Omega_{\mathrm{GW}}h^2 < 1.1\times 10^{-6}$). However, inverting the quadrupole amplitude at $T_{\mathrm{ann}} = 155\,\mathrm{MeV}$ requires a PeV-scale surface tension $\sigma_{\mathrm{DW}}^{1/3} = \pSeventeenDwSigQcdGeV\,\mathrm{GeV}$ ($\pSeventeenDwSigLowGeV\,\mathrm{GeV}$ at $100\,\mathrm{MeV}$, $\pSeventeenDwSigPureGeV\,\mathrm{GeV}$ at $275\,\mathrm{MeV}$; bias scale $\Delta V^{1/4} = \pSeventeenDwBiasQcd\,\mathrm{MeV}$). Comparing against the bare QCD $\mathbb{Z}_3$ wall tension from Chapter~3~\cite{PavliukPaper2}, $\sigma_{\mathrm{QCD}} = (\pSeventeenDwQcdBare\,\mathrm{GeV})^3 = 0.108\,\mathrm{GeV}^3$, exposes a fatal tension deficit \tagDerived:
+\begin{equation}
+  \frac{\sigma_{\mathrm{DW}}(155\,\mathrm{MeV})}{\sigma_{\mathrm{QCD}}} = \pSeventeenDwQcdShort \qquad \text{\tagNoGo}.
+  \label{eq:ch7_dw_nogo}
+\end{equation}
+Bare QCD $\mathbb{Z}_3$ walls generate only $\Omega_{\mathrm{GW}}h^2 \sim 10^{-42}$ and are strictly excluded as a PTA source; any domain-wall explanation would require an un-derived PeV-scale discrete symmetry sector (\tagOpen).
+
+\paragraph{Mechanism~17B: Supercooled First-Order Phase-Transition Bubbles (\tagModel/\tagOpen).}
+Sound waves from a supercooled first-order transition at $T_* = 120\,\mathrm{MeV}$ ($g_* = 12.0$, $v_w = 0.95$, shock suppression $\Upsilon = 0.15$~\cite{Caprini2020}) bypass the PeV wall-tension barrier, reaching $\Omega_{\mathrm{sw}}h^2 = \pSeventeenPtOmLow$ at $(\alpha_{\mathrm{PT}}=0.3, \beta/H=15)$ and $\Omega_{\mathrm{sw}}h^2 = \pSeventeenPtOmMid\text{--}{\pSeventeenPtOmHi}$ ($\pSeventeenPtRatMid\times\text{--}{\pSeventeenPtRatHi}\times$ NANOGrav~15-yr at $f_{\mathrm{sw}} = \pSeventeenPtFreqMid\text{--}{\pSeventeenPtFreqHi}\,\mathrm{nHz}$) for $(\alpha_{\mathrm{PT}} = 0.5\text{--}1.0, \beta/H = 20\text{--}30)$ \tagModel. Crucially, non-perturbative lattice QCD establishes that physical three-flavor Standard Model QCD at vanishing baryon chemical potential is a smooth analytic crossover~\cite{Aoki2006}. Mechanism~17B therefore cannot come from ordinary quarks and would require an underived dark Mode-1 first-order barrier (\tagOpen).
+
+\begin{table}[!htbp]
+\centering
+\caption[Nanohertz SGWB mechanisms vs.\ NANOGrav 15-year SMBHB baseline]{Quantitative audit of unmodified baseline perturbations, exploratory SIGW enhancement, Mechanism~17A domain walls, and Mechanism~17B first-order bubbles against the NANOGrav 15-year signal~\cite{Agazie2023,Afzal2023}.}
+\label{tab:ch7_pbh_sgwb}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Channel / Benchmark & Peak / Eval.\ $f$ [nHz] & $\Omega_{\mathrm{GW}} h^2$ & Key Constraint / Shortfall & Status \\
+\midrule
+NANOGrav 15-yr SMBHB baseline~\cite{Agazie2023} & $10$ ($f_{\mathrm{yr}} = 31.7$) & $\pSeventeenNgOmSm$ ($\pSeventeenNgOmTen$ ref.) & Standard astrophysical interpretation & \tagInput \\
+Unmodified plateau (1st-order tensors) & $10$ & $\pSeventeenOmTens$ & $\pSeventeenTensShort\times$ below NANOGrav & \tagDerived \\
+Unmodified plateau (2nd-order SIGW) & $10$ & $\pSeventeenOmSigwUnmod$ & $\pSeventeenSigwShort\times$ below; $\log_{10}\beta = \pSeventeenLogBeta$ & \tagDerived \\
+Kohri--Terada log-normal ($A_p = \pSeventeenModApeak$) & $10$ (peak $\approx 18$) & $1.39\times 10^{-9}$ (peak $2.97\times 10^{-9}$) & $f_{\mathrm{PBH}} = \pSeventeenModFpbh$; near Gaussian ceiling~\cite{Franciolini2023} & \tagModel/\tagOpen \\
+17A Domain walls ($155\,\mathrm{MeV}$) & $\pSeventeenDwFreqQcd$ ($M_H = \pSeventeenDwMhorQcd\,M_\odot$) & $\alpha_{\mathrm{DW}} = \pSeventeenDwAlphaQcd$ ($\pSeventeenDwBbnMargin\times$ BBN) & Needs $\sigma_{\mathrm{DW}}^{1/3} = \pSeventeenDwSigQcdGeV\,\mathrm{GeV}$ ($\pSeventeenDwQcdShort\times$ QCD) & \tagNoGo\ (bare QCD) \\
+17B 1st-order PT ($120\,\mathrm{MeV}$, $\alpha=0.5\text{--}1.0$) & $\pSeventeenPtFreqMid\text{--}{\pSeventeenPtFreqHi}$ & $\pSeventeenPtOmMid\text{--}{\pSeventeenPtOmHi}$ ($\pSeventeenPtRatMid\text{--}{\pSeventeenPtRatHi}\times$) & SM QCD is a crossover~\cite{Aoki2006}; needs dark barrier & \tagModel/\tagOpen \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{fig_ch7_pbh_nanograv_v7.png}
+\caption[PBH, NANOGrav 15-year phase-boundary audit, and regular Hayward core]{Four-panel PBH and nanohertz SGWB audit: (a)~stochastic GW spectra contrasting the NANOGrav~15-year SMBHB signal with unmodified plateau tensors/SIGW, converged Kohri--Terada SIGW (\tagModel), 17A PeV-tension domain walls (\tagOpen), and 17B supercooled bubbles (\tagModel/\tagOpen); (b)~17A required wall tension versus bare QCD $\mathbb{Z}_3$ walls ($4.88\times 10^{16}\times$ shortfall); (c)~exploratory SIGW amplitude versus Press--Schechter PBH overproduction ceiling; and (d)~regular Hayward fakeon-core Hawking quenching ($T_{H,\max} = \pSeventeenTmaxTp\,T_P$) to the zero-$T_H$ remnant $M_{\mathrm{rem}} = \frac{3}{16}\,M_P$ with Kretschmann ceiling $K_{\max} = 24/\ell_0^4$.}
+\label{fig:ch7_pbh_nanograv}
+\end{figure}
+
+\subsection{Regular Fakeon-Saturated de~Sitter Cores and Extremal Planck Remnants}
+\label{sec:ch7_pbh_remnant}
+
+Regardless of PBH formation channels, the fakeon minimal contour area $s_{\min} = \ell_P^2/48$ ($N_G = 48$) defines the fundamental UV core length $\ell_0 = \sqrt{s_{\min}} = \ell_P/\sqrt{48} = \pSeventeenLzero\,\mathrm{m}$ \tagDerived. As an initial regular-interior benchmark, replacing the singular Schwarzschild lapse with the Hayward metric~\cite{Hayward2006} governed by $\ell_0$ (\tagPostulate), $f(r) = 1 - 2mr^2/(r^3 + 2m\ell_0^2)$ ($m = G_N M/c^2$), yields a regular de~Sitter core $f(r) \simeq 1 - r^2/\ell_0^2$ as $r \to 0$ with three exact invariants \tagDerived:
+\begin{align}
+  K_{\max} &= K(0) = \frac{24}{\ell_0^4} = \pSeventeenKmax\,\mathrm{m}^{-4},
+  \qquad
+  r_{\mathrm{ext}} = \sqrt{3}\,\ell_0 = \frac{\ell_P}{4} = \pSeventeenRext\,\mathrm{m},
+  \nonumber\\
+  M_{\mathrm{rem}} &= \frac{3\sqrt{3}}{4}\frac{\ell_0}{\ell_P}M_P = \frac{3}{16}\,M_P = \pSeventeenMremMp\,M_P,
+  \label{eq:ch7_hayward_rem}
+\end{align}
+corresponding to $M_{\mathrm{rem}} = \pSeventeenMremKg\,\mathrm{kg} = \pSeventeenMremGeV\,\mathrm{GeV}$. The Hawking temperature $T_H(M) = \frac{\hbar c}{4\pi k_B}f'(r_+)$ peaks at $T_{H,\max} = \pSeventeenTmaxTp\,T_P$ and vanishes identically at $M = M_{\mathrm{rem}}$, quenching singular Hawking bursts (Fig.~\ref{fig:ch7_pbh_nanograv}(d)).
+
+Two important physical caveats attach to this baseline Hayward geometry and motivate Chapter~8 directly: first, the Hayward effective fluid violates the Dominant Energy Condition (DEC) at radii $r > 2^{1/3} R_* \approx 1.26\,R_*$; second, for macroscopic black holes ($M \gg M_{\mathrm{rem}}$), Hayward retains a non-degenerate inner Cauchy horizon with $\kappa_- \sim c^2/\ell_0$, exposing the interior to exponential Poisson--Israel mass inflation. Both pathologies are eliminated constructively in Chapter~8 through the $C^\infty$ triple-root Closure~III-SE geometry ($\kappa_- \equiv 0$, strict WEC+NEC+DEC everywhere).
+
+\section{Big Bang Nucleosynthesis and the Cosmological $^7\mathrm{Li}$ Audit}
+\label{sec:ch7_bbn}
+
+Big Bang Nucleosynthesis ($T \simeq 1\,\mathrm{MeV}$ to $0.01\,\mathrm{MeV}$) tightly constrains any modification of the cosmological gravitational coupling $G_{\mathrm{cosmo}}/G_N$, relativistic degrees of freedom $N_{\mathrm{eff}}$, or early dark-energy fraction~\cite{Pitrou2018,Fields2020,PDG2024}. In Covariant Model~F~\cite{Jacobson2008}, enforcing gravitational-wave speed $c_T \equiv c$ ($c_{13} = 0$) leaves the Friedmann-to-Newtonian coupling ratio \tagDerived:
+\begin{equation}
+  \frac{G_{\mathrm{cosmo}}}{G_N} = \frac{1 - \frac{1}{2}c_{14}}{1 + \frac{3}{2}c_2}.
+  \label{eq:ch7_bbn_gratio}
+\end{equation}
+
+\subsection{Reconciliation with Chapter~6's Broad Window and Calibrated BBN Network}
+\label{sec:ch7_bbn_reconcile}
+
+Chapter~6 (§6.1.2) established two distinct parameter regimes inside the $c_{13} = 0$ Einstein--Aether parameter space:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Canonical Broad-Window Point ($c_2 = 10^{-3}$, $c_{14} = 10^{-10}$):} Satisfies GW170817, binary and solitary millisecond pulsars ($|\alpha_1| = 4\times 10^{-10}$, $|\alpha_2| = 5\times 10^{-11}$), and Chapter~6's moving-galaxy drag criterion ($\bar{\eta}_{\mathrm{ae}} = 0.27\%$). Substituting into Eq.~\eqref{eq:ch7_bbn_gratio} yields
+  \begin{equation}
+    \left.\frac{\Delta G}{G}\right|_{\mathrm{BBN}}^{\mathrm{broad}} = -1.50\times 10^{-3} \qquad \bigl(67\times\text{ below the }10\%\text{ BBN bound}\bigr).
+    \label{eq:ch7_bbn_broad}
+  \end{equation}
+  \item \textbf{Luminal Spin-0 Curve Point ($c_{14} = \pEighteenCFourteen$, $c_2 = c_{14}/(1 - 2c_{14})$):} Gives $|\Delta G/G|_{\mathrm{BBN}} = \pEighteenDeltaG$ ($\pEighteenMarginG\times$ below the $10\%$ bound; $\pEighteenDeltaGOff$ under a $3\%$ off-curve shift), \emph{but is excluded by the Chapter~6 moving-galaxy drag criterion} ($\bar{\eta}_{\mathrm{ae}} \approx 26.7 \gg 5\%$, \tagModel). We therefore treat the broad-window point~\eqref{eq:ch7_bbn_broad} as canonical and retain the luminal point solely as a diagnostic cross-check.
+\end{enumerate}
+At $T = 1\,\mathrm{MeV}$ ($z_{\mathrm{BBN}} = \pEighteenZBbn$ after $e^+e^-$ entropy reheating), Mode-2 horizon relaxation is suppressed to $\Omega_2/\Omega_r = \pEighteenModeTwoRat < 10^{-20}$ (Debye susceptibility $\pEighteenDebyeSupp$), and no sterile light species are added ($N_{\mathrm{eff}} = \pEighteenNeff$ exact Standard Model value) \tagDerived.
+
+To measure the exact light-element response to Eq.~\eqref{eq:ch7_bbn_broad} without solver artifacts, we integrate a standalone first-principles BBN code from $T = 3.0\,\mathrm{MeV}$ to $0.008\,\mathrm{MeV}$ with exact Fermi--Dirac $e^+e^-$ thermodynamics, Pauli-blocked weak $n \leftrightarrow p$ interconversion normalized to PDG~2024 $\tau_n = 878.4\,\mathrm{s}$~\cite{PDG2024}, and an 8-species, 12-reaction nuclear network using published thermal reactivities~\cite{SKM1993,Serpico2004,Mossa2020} evolved with smooth $C^2$ spline tables and tight \texttt{Radau} tolerances ($\mathrm{rtol} = 10^{-12}$, $\mathrm{atol} = 10^{-18}$; baryon conservation $1.1\times 10^{-16}$).
+
+\paragraph{Calibration Against PRIMAT and Analytical $N_{\mathrm{eff}}$-Scaling Cross-Check.}
+At Planck~2018 baryon-to-photon ratio $\eta_{10} = \pEighteenEtaTen$, our standalone Born-rate GR network produces $Y_p = \pEighteenNetYp$, $\mathrm{D/H} = \pEighteenNetDh$, $^3\mathrm{He/H} = \pEighteenNetHeThree$, and $^7\mathrm{Li/H} = \pEighteenNetLiSeven$ ($^7\mathrm{Be} = \pEighteenNetBeSeven$). Calibrated directly against the full radiative, finite-temperature QED, finite-nucleon-mass, incomplete-neutrino-decoupling \textsc{PRIMAT} code (Pitrou et al.~2018~\cite{Pitrou2018}), the standalone Born network carries systematic baseline offsets of $\Delta Y_p^{\mathrm{cal}} = -0.00477$, $+5.59\%$ in $\mathrm{D/H}$, $-0.05\%$ in $^3\mathrm{He/H}$, and $-10.66\%$ in $^7\mathrm{Li/H}$. We therefore extract \emph{only differential shifts} ($\Delta Y_p$, $\Delta(\mathrm{D/H})$) from the in-house network and use \textsc{PRIMAT} for the absolute empirical scorecard (Table~\ref{tab:ch7_bbn_score}).
+
+Because a negative shift $\Delta G/G < 0$ slows expansion at weak freeze-out, lowers the frozen neutron-to-proton ratio, and \emph{decreases} $Y_p$, the exact differential response must match the standard $N_{\mathrm{eff}}$-equivalent scaling $\Delta N_{\mathrm{eff}} \approx (g_*/1.75)\,(\Delta G/G) \approx 6.14\,\Delta G/G$ and $\Delta Y_p \approx 0.0135\,\Delta N_{\mathrm{eff}} \approx +0.083\,(\Delta G/G)$:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Canonical broad-window point ($\Delta G/G = -1.50\times 10^{-3}$):} The tight-tolerance network gives $\Delta Y_p = -1.31\times 10^{-4}$ (vs.\ analytical $N_{\mathrm{eff}}$-scaling $-1.24\times 10^{-4}$, matching both sign and magnitude to $5.8\%$, and $26\times$ smaller than the observational $^4\mathrm{He}$ uncertainty $\pm 0.0034$) and $\Delta(\mathrm{D/H}) = -3.83\times 10^{-8}$ ($0.16\%$, $8\times$ smaller than the Cooke et al.\ uncertainty).
+  \item \textbf{Drag-excluded luminal point ($\Delta G/G = -2.00\times 10^{-7}$):} The tight-tolerance network yields $\Delta Y_p = -1.75\times 10^{-8}$ (vs.\ $N_{\mathrm{eff}}$-scaling $-1.66\times 10^{-8}$, slope $\partial Y_p/\partial\ln G = +0.0877$ linear to four significant digits) and $\Delta(\mathrm{D/H}) = -5.11\times 10^{-12}$. This corrects an earlier loose-tolerance ($\mathrm{rtol}=10^{-7}$) artifact of $+4.9\times 10^{-8}$ whose sign and $3\times$ excess reflected ODE truncation noise.
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\caption[Authoritative PRIMAT BBN scorecard for canonical broad-window Model~F and unified $^7\mathrm{Li}$ pulls]{Authoritative \textsc{PRIMAT}~\cite{Pitrou2018} BBN scorecard at $\eta_{10} = \pEighteenEtaTen$, $N_{\mathrm{eff}} = \pEighteenNeff$ (canonical broad-window Model~F shift $|\Delta Y_p| = 1.31\times 10^{-4}$, $|\Delta(\mathrm{D/H})| = 3.83\times 10^{-8}$; Born-network calibration offsets listed explicitly). All standardized pulls use unified quadrature uncertainties $\sigma_{\mathrm{quad}} = \sqrt{\sigma_{\mathrm{PRIMAT}}^2 + \sigma_{\mathrm{obs}}^2}$.}
+\label{tab:ch7_bbn_score}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Isotope / Metric & Born Offset vs.\ PRIMAT & PRIMAT ($\pm \sigma_{\mathrm{th}}$) & Observed Benchmark (\tagInput) & Quadrature Pull & Status \\
+\midrule
+$Y_p$ ($^4\mathrm{He}$) & $-0.00477$ & $\pEighteenPrimatYp \pm 0.00017$ & $0.2453 \pm 0.0034$~\cite{Aver2021} & $\pEighteenPrimatYpPull\sigma$ & Consistent \tagDerived \\
+$\mathrm{D/H}$ & $+5.59\%$ & $\pEighteenPrimatDh \pm 0.036\times 10^{-5}$ & $(2.527 \pm 0.030)\times 10^{-5}$~\cite{Cooke2018} & $\pEighteenPrimatDhPull\sigma$ ($\pEighteenPrimatDhPdgPull\sigma$ PDG~\cite{PDG2024}) & Consistent \tagDerived \\
+$^3\mathrm{He/H}$ & $-0.05\%$ & $\pEighteenPrimatHeThree \pm 0.026\times 10^{-5}$ & $(1.1 \pm 0.2)\times 10^{-5}$~\cite{Bania2002} & $\pEighteenPrimatHePull\sigma$ & Consistent \tagDerived \\
+$^7\mathrm{Li/H}$ (raw Spite) & $-10.66\%$ & $\pEighteenPrimatLi \pm 0.247\times 10^{-10}$ & $(1.58 \pm 0.31)\times 10^{-10}$~\cite{Sbordone2010,Fields2020} & $\pEighteenPrimatLiPull\sigma$ ($\pEighteenPrimatLiRat\times$) & Tension \tagOpen \\
+$A(\mathrm{Li})$ (Korn+ 06) & --- & $2.750 \pm 0.019$ & $2.54 \pm 0.10$ (NGC~6397~\cite{Korn2006}) & $+2.06\sigma$ ($+2.32\sigma$ linear) & Reduces gap \tagOpen \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{fig_ch7_bbn_lithium_v7.png}
+\caption[Calibrated BBN network response, unified Tsallis audit, broad-window vs.\ luminal $\Delta G/G$, and PRIMAT scorecard]{Four-panel BBN and $^7\mathrm{Li}$ audit: (a)~calibrated tight-tolerance ($\mathrm{rtol}=10^{-12}$) 8-species $|\Delta Y_p|$ response versus analytical $N_{\mathrm{eff}}$-equivalent scaling at both the canonical broad-window point and drag-excluded luminal point; (b)~Mechanism~18B normalized Tsallis Gamow boundary scan plotted in Hou et al.'s~(2017) sign convention $q_{\mathrm{Hou}} = 2 - q_{\mathrm{ours}}$ across their high-energy cutoff band $q_{\mathrm{Hou}} \in [1.069, 1.082]$ alongside the published Korn et al.~(2006) NGC~6397 band ($A(\mathrm{Li}) = 2.54 \pm 0.10$); (c)~Model~F $|\Delta G/G|_{\mathrm{BBN}}$ showing the canonical broad-window point ($67\times$ below the $10\%$ bound) versus the drag-excluded luminal curve; and (d)~authoritative \textsc{PRIMAT} unified quadrature pull scorecard.}
+\label{fig:ch7_bbn_lithium}
+\end{figure}
+
+\subsection{Three-Mechanism Boundary Audit of the Cosmological $^7\mathrm{Li}$ Discrepancy}
+\label{sec:ch7_lithium}
+
+With Model~F reproducing standard BBN well inside observational errors on $Y_p$, $\mathrm{D/H}$, and $^3\mathrm{He/H}$, it also inherits the standard $\pEighteenPrimatLiRat\times$ raw excess of \textsc{PRIMAT} $^7\mathrm{Li/H} = (\pEighteenPrimatLi \pm 0.247)\times 10^{-10}$ over the metal-poor halo Spite plateau $(1.58 \pm 0.31)\times 10^{-10}$~\cite{Sbordone2010,Fields2020}, corresponding to a unified quadrature pull of $\pEighteenPrimatLiPull\sigma$ ($\sigma_{\mathrm{quad}} = 0.396\times 10^{-10}$). Auditing three boundary mechanisms establishes clear exclusions alongside an open astrophysical pathway (Table~\ref{tab:ch7_li_mech}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Mechanism~18A (Near-Threshold Nuclear Resonances --- Experimental \tagNoGo):} Because $\sim 95\%$ of primordial $^7\mathrm{Li}$ comes from post-BBN electron capture of $^7\mathrm{Be}$, destroying $^7\mathrm{Be}$ via a near-threshold $^9\mathrm{B}^*$ resonance in $^7\mathrm{Be}(d,p)2\alpha$ would require a $\pEighteenResBoostReq\times$ cross-section boost~\cite{Pitrou2018}. Direct nuclear measurements exclude this pathway cleanly: Angulo et al.~(2005)~\cite{Angulo2005} found the $^7\mathrm{Be}(d,p)2\alpha$ cross section at Big Bang energies to be roughly $10\times$ smaller than earlier extrapolations, O'Malley et al.~(2011)~\cite{OMalley2011} found no strong $^9\mathrm{B}^*$ resonance near $16.7\,\mathrm{MeV}$, and Rijal et al.~(2019)~\cite{Rijal2019} bounded the $^7\mathrm{Li}$ reduction from $d + {^7\mathrm{Be}}$ to at most $\sim 5\text{--}8\%$ (and $<1\%$ in subsequent evaluations). Independently, in the distinct neutron-induced $^7\mathrm{Be} + n$ destruction channels, Trojan Horse measurements by Hayakawa et al.~(2021)~\cite{Hayakawa2021} yield at most a $\sim 10\%$ reduction in final $^7\mathrm{Li}$. Nuclear-physics uncertainties therefore cannot account for the factor-of-$3.6$ discrepancy (\tagNoGo).
+  \item \textbf{Mechanism~18B (Tsallis Non-Extensive Gamow Boundary $q \neq 1$ --- Thermalization \tagNoGo):} Sign conventions require explicit care when comparing with Hou et al.~(2017)~\cite{Hou2017}. Our normalized distribution $f_q(x) = [1 + (q_{\mathrm{ours}}-1)x]^{-1/(q_{\mathrm{ours}}-1)}$ is mapped to Hou et al.'s Eq.~(2), $f_q \propto [1 - (q_{\mathrm{Hou}}-1)E/(k_B T)]^{1/(q_{\mathrm{Hou}}-1)}$, by $q_{\mathrm{ours}} = 2 - q_{\mathrm{Hou}}$: $q_{\mathrm{Hou}} > 1$ ($q_{\mathrm{ours}} < 1$) introduces a high-energy cutoff at $E_{\max} = k_B T/(q_{\mathrm{Hou}}-1)$, whereas $q_{\mathrm{Hou}} < 1$ ($q_{\mathrm{ours}} > 1$) adds a power-law super-thermal tail. Outside Hou et al.'s band, a super-thermal tail ($q_{\mathrm{ours}} = 1.07 \Leftrightarrow q_{\mathrm{Hou}} = 0.93$) worsens $^7\mathrm{Li/H}$ to $\pEighteenTsQsupLi$ ($+25.89\sigma$ quadrature; $\mathrm{D/H}$ degrades to $\pEighteenTsQsupDhPull\sigma$), while a mild cutoff ($q_{\mathrm{ours}} = 0.97 \Leftrightarrow q_{\mathrm{Hou}} = 1.03$) reduces $^7\mathrm{Li/H}$ by $\pEighteenTsQsubDropPct\%$ to $\pEighteenTsQsubLi$ ($+6.40\sigma$). Evaluating Hou et al.'s \emph{actual} solution band $q_{\mathrm{Hou}} \in [1.069, 1.082]$ ($q_{\mathrm{ours}} \in [0.918, 0.931]$) with the same \textsc{PRIMAT} rate sensitivities cuts the $^3\mathrm{He}(\alpha,\gamma){^7\mathrm{Be}}$ flux by $53\text{--}59\%$, lowering $^7\mathrm{Li/H}$ by $50.8\text{--}56.9\%$ to $(2.76\text{--}2.43)\times 10^{-10}$ ($+2.99\sigma$ down to $+2.13\sigma$ in our single-temperature sensitivity proxy, consistent with Hou et al.'s $1\text{--}2\sigma$ full-network agreement) while shifting $\mathrm{D/H}$ to $(2.536\text{--}2.551)\times 10^{-5}$ ($+0.20\sigma$ to $+0.51\sigma$, fully consistent with Cooke et al.; Fig.~\ref{fig:ch7_bbn_lithium}(b)). The genuine \tagNoGo\ exclusion of Mechanism~18B therefore rests squarely on plasma microphysics rather than rate insufficiency: in the $T \sim 70\,\mathrm{keV}$ BBN plasma, Coulomb thermalization outpaces cosmic expansion by $\Gamma_{\mathrm{coll}}/H \sim 10^{15}$, erasing any $q_{\mathrm{Hou}} \neq 1$ high-energy cutoff back to Maxwell--Boltzmann equilibrium in $\sim 10^{-15}\,H^{-1}$ (\tagNoGo).
+  \item \textbf{Mechanism~18C (Stellar Atomic Diffusion and Convective-Boundary Depletion --- Reduces Gap, \tagOpen):} Bridging \textsc{PRIMAT} ($A(\mathrm{Li}) = 2.750 \pm 0.019$) to the raw Spite plateau ($A(\mathrm{Li}) = 2.199$) requires a surface depletion of $\pEighteenStReqDex\,\mathrm{dex}$. VLT spectroscopy of turnoff-to-giant stars in the metal-poor globular cluster NGC~6397 by Korn et al.~(2006)~\cite{Korn2006} detected atomic diffusion tempered by turbulent mixing and inferred a diffusion-corrected initial stellar abundance of $A(\mathrm{Li}) = 2.54 \pm 0.10$, corresponding to $^7\mathrm{Li/H} = 3.47^{+0.90}_{-0.71}\times 10^{-10}$ (\tagInput). Confronting \textsc{PRIMAT} directly against Korn et al.'s published abundance reduces the discrepancy from $+10.20\sigma$ down to $+2.06\sigma$ in $A(\mathrm{Li})$ ($+2.32\sigma$ using the linear upper uncertainty), while Deal and Martins~(2021)~\cite{DealMartins2021} examine how stellar transport combined with rotational mixing or constant variations further narrows the gap. Stellar convective-boundary depletion therefore substantially \emph{reduces} the discrepancy without completely eliminating it or requiring ad~hoc primordial modifications to Model~F, leaving the cosmological $^7\mathrm{Li}$ problem authentically \tagOpen.
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\caption[Three-mechanism $^7\mathrm{Li}$ boundary audit under unified quadrature uncertainties]{Three-mechanism $^7\mathrm{Li}$ boundary audit on top of canonical broad-window Model~F's GR-equivalent \textsc{PRIMAT} baseline ($^7\mathrm{Li/H} = \pEighteenPrimatLi \pm 0.247\times 10^{-10}$, $+10.20\sigma$ quadrature vs.\ raw Spite plateau).}
+\label{tab:ch7_li_mech}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Mechanism & Boundary Physics & Computed Output & Experimental / Physical Test & Status \\
+\midrule
+18A ($^9\mathrm{B}^*$ / $^7\mathrm{Be}+n$) & Nuclear threshold channels & Needs $\pEighteenResBoostReq\times$ on $^7\mathrm{Be}(d,p)2\alpha$ & Angulo+ 05, O'Malley+ 11, Rijal+ 19 ($\le 5\text{--}8\%$); Hayakawa+ 21 $^7\mathrm{Be}+n$ ($\sim 10\%$) & \tagNoGo \\
+18B ($q_{\mathrm{Hou}} = 0.93$, $q_{\mathrm{ours}} = 1.07$) & Super-thermal tail (outside Hou) & $^7\mathrm{Li/H} = \pEighteenTsQsupLi$ ($+25.89\sigma$ quad.) & Worsens $^7\mathrm{Li}$ and degrades $\mathrm{D/H}$ ($\pEighteenTsQsupDhPull\sigma$) & \tagNoGo \\
+18B ($q_{\mathrm{Hou}} = 1.03$, $q_{\mathrm{ours}} = 0.97$) & Mild cutoff (outside Hou band) & $^7\mathrm{Li/H} = \pEighteenTsQsubLi$ ($+6.40\sigma$ quad.) & Drop $-\pEighteenTsQsubDropPct\%$; erased by $\Gamma_{\mathrm{coll}}/H \sim 10^{15}$ & \tagNoGo \\
+18B (Hou band $q_{\mathrm{Hou}} = 1.069\text{--}1.082$) & High-$E$ cutoff ($q_{\mathrm{ours}} = 0.931\text{--}0.918$) & $^7\mathrm{Li/H} = (2.76\text{--}2.43)\times 10^{-10}$ ($+2.99\sigma\text{--}{+}2.13\sigma$) & $\mathrm{D/H}$ $+0.20\sigma\text{--}{+}0.51\sigma$, but erased by $\Gamma_{\mathrm{coll}}/H \sim 10^{15}$ & \tagNoGo\ (therm.) \\
+18C (Stellar diffusion) & Halo envelope diffusion & Required $\pEighteenStReqDex\,\mathrm{dex}$ vs.\ Korn+ 06~\cite{Korn2006} & Published $A(\mathrm{Li}) = 2.54 \pm 0.10$ ($3.47^{+0.90}_{-0.71}\times 10^{-10}$): $+2.06\sigma$ in $A(\mathrm{Li})$ & Reduces gap \tagOpen \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Unimodular Vacuum Decoupling and the Full-Covariance DESI~DR2 Audit}
+\label{sec:ch7_unimodular_desi}
+
+The cosmological constant problem splits cleanly into two logically separate questions~\cite{Weinberg1989,Ellis2011,PadillaSaltas2015}: (i)~why ultraviolet quantum zero-point energies of Standard Model fields do not gravitate with a Planckian density $\rho_{\mathrm{vac}}^{\mathrm{SM}} \sim M_{\mathrm{UV}}^4$; and (ii)~what physical mechanism fixes the observed late-time dark-energy density $\rho_{\mathrm{DE}} = \pFifteenRhoDeObs\,\mathrm{J\,m}^{-3}$ ($\rho_2^{1/4} = \pFifteenRhoTwoMev\,\mathrm{meV}$) and its redshift evolution $w(z)$ confronted against precision baryon acoustic oscillations~\cite{DESIDR2,eBOSSDR16} and Type~Ia supernovae~\cite{Brout2022,DES2024,Rubin2025}.
+
+\subsection{Exact Unimodular $\mathrm{SDiff}(\mathcal{M})$ UV Decoupling and the $\Lambda_{\mathrm{int}}$ Open Boundary}
+\label{sec:ch7_unimodular}
+
+Under the double quartic fakeon regulator $G_{\mathrm{LW}}^{(2)}(k)$ ($N_G = \pFifteenNG$, $s_{\min} = \pFifteenSmin\,\mathrm{m}^2$, $M_{\mathrm{UV}} = \pFifteenMuvGeV\,\mathrm{GeV}$, Mellin integral $I_0 = 1/2$), the Standard Model exhibits a net fermionic degree-of-freedom excess $A_0^{\mathrm{SM}} = N_B - N_F = 28 - 90 = \pFifteenAzeroSM$ ($24$ transverse gauge polarizations $+ 4$ real Higgs components minus $90$ Weyl spinor states). Even though $G_{\mathrm{LW}}^{(2)}$ renders the zero-point integral ultraviolet-finite, its bare energy density remains enormous \tagDerived:
+\begin{equation}
+  \rho_{\mathrm{vac}}^{\mathrm{SM}} = \frac{|A_0^{\mathrm{SM}}|\,I_0}{64\pi^2}\frac{\hbar c}{s_{\min}^2} = \pFifteenRhoVacSM\,\mathrm{J\,m}^{-3},
+  \qquad
+  \log_{10}\!\left(\frac{\rho_{\mathrm{vac}}^{\mathrm{SM}}}{\rho_{\mathrm{DE}}^{\mathrm{obs}}}\right) = \pFifteenLogBareObs.
+  \label{eq:ch7_bare_vac}
+\end{equation}
+In Unified Phase Dynamics, however, the master-functional measure preserves fixed spacetime four-volume $\sqrt{-g} = \omega_0$ under transverse volume-preserving diffeomorphisms $\mathrm{SDiff}(\mathcal{M})$ (\tagPostulate). Metric variation $\delta g^{\mu\nu}$ is therefore strictly trace-free ($g_{\mu\nu}\delta g^{\mu\nu} \equiv 0$), producing the trace-free unimodular Einstein equations~\cite{Weinberg1989,Ellis2011,PadillaSaltas2015} \tagDerived:
+\begin{equation}
+  R_{\mu\nu} - \frac{1}{4}g_{\mu\nu}R = \frac{8\pi G_N}{c^4}\!\left(T_{\mu\nu} - \frac{1}{4}g_{\mu\nu}T\right).
+  \label{eq:ch7_unimodular_eq}
+\end{equation}
+Because any Lorentz-invariant vacuum stress tensor $T_{\mu\nu}^{\mathrm{vac}} = -\rho_{\mathrm{vac}}\,g_{\mu\nu}$ is pure trace, its trace-free projection vanishes identically:
+\begin{equation}
+  T_{\mu\nu}^{\mathrm{vac}} - \frac{1}{4}g_{\mu\nu}T^{\mathrm{vac}} \equiv 0
+  \quad\Longrightarrow\quad
+  \text{decoupling factor} \equiv \pFifteenDecoupleFac,
+  \qquad
+  \Omega_\Lambda^{\mathrm{bare}} \equiv \pFifteenBareOmL.
+  \label{eq:ch7_vac_decouple}
+\end{equation}
+All $\pFifteenLogBareObs$ orders of bare Standard Model zero-point energy, together with radiative shifts across electroweak and QCD phase transitions, decouple algebraically from spacetime curvature across all loop orders.
+
+\begin{statusbox}{The Standard Unimodular Caveat: Integration Constant $\Lambda_{\mathrm{int}}$ Remains Open}
+As emphasized by Weinberg~\cite{Weinberg1989}, Ellis et al.~\cite{Ellis2011}, and Padilla and Saltas~\cite{PadillaSaltas2015}, applying the contracted Bianchi identity $\nabla^\mu G_{\mu\nu} = 0$ and covariant matter conservation $\nabla^\mu T_{\mu\nu} = 0$ to Eq.~\eqref{eq:ch7_unimodular_eq} restores the full Einstein equations with an arbitrary classical integration constant $\Lambda_{\mathrm{int}}$:
+\[
+  R_{\mu\nu} - \frac{1}{2}g_{\mu\nu}R + \Lambda_{\mathrm{int}}\,g_{\mu\nu} = \frac{8\pi G_N}{c^4}T_{\mu\nu}.
+\]
+Unimodular $\mathrm{SDiff}(\mathcal{M})$ invariance therefore eliminates ultraviolet radiative instability (the technical fine-tuning of loop counterterms), but replaces it with a global infrared boundary condition. Deriving $\Lambda_{\mathrm{int}} = 0$ and the observed late-time dark-energy scale $\rho_2^{1/4} = \pFifteenRhoTwoMev\,\mathrm{meV}$ directly from $\mathbf{\Psi}[\Sigma]$ remains strictly \tagOpen.
+\end{statusbox}
+
+\subsection{Homogeneous Mode-2 Horizon Relaxation: Causal Properties and DESI~DR2 Failure}
+\label{sec:ch7_mode2_fail}
+
+With $\Omega_\Lambda^{\mathrm{bare}} \equiv 0$, UPD's phenomenological Mode-2 sector models late-time vacuum-horizon relaxation through a causal Debye--Maxwell susceptibility $\mathrm{Re}\,\chi(H)/\zeta_0 = [1 + (H/H_{a_0})^2]^{-1}$ ($p = 2$, $\tau_{\mathrm{rel}} = \pFifteenTauRelGyr\,\mathrm{Gyr}$, $r_a = \pFifteenRa$, $w_{\mathrm{amp}} = \pFifteenWamp$, \tagModel). Direct numerical contour quadrature verifies the exact Kramers--Kronig dispersion relation to maximum residual $\pFifteenKkErr$, while the $p = 2$ decay suppresses Mode-2 susceptibility at recombination ($z = 1100$) to $\pFifteenCmbSupp$ (Fig.~\ref{fig:ch7_unimodular_desi}(d)). Integrating the exact Mode-2 conservation ODE on the canonical background ($\Omega_m = \pFifteenOmM$, $\Omega_2 = \pFifteenOmTwo$, $H_0 = \pFifteenHzero\,\mathrm{km\,s}^{-1}\,\mathrm{Mpc}^{-1}$) confirms strict Null Energy Condition positivity across all redshifts ($\min(1 + w_2) = \pFifteenMinNec > 0$, with $w_2(0) = \pFifteenWZero$, $w_2(1) = \pFifteenWOne$, $w_2(2) = \pFifteenWTwo$, deceleration $q_0 = \pFifteenQZero$, acceleration onset $z_{\mathrm{acc}} = \pFifteenZAcc$, and luminosity-distance shifts of $\pFifteenDlOnePct\%$ at $z=1$ and $\pFifteenDlTwoPct\%$ at $z=2$; Fig.~\ref{fig:ch7_unimodular_desi}(a)) \tagDerived.
+
+However, confronting homogeneous Mode-2 rigorously against the Planck~2018 acoustic scale ($100\theta_* = 1.04110 \pm 0.00031$~\cite{Planck2018}) and the official full-covariance $13\times 13$ DESI~DR2 BAO dataset~\cite{DESIDR2} exposes an unmistakable empirical failure \tagDerived\ \tagOpen:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{At fixed Planck~$H_0 = 67.36\,\mathrm{km\,s}^{-1}\,\mathrm{Mpc}^{-1}$:} Although DESI~DR2 $\chi^2_{13}$ drops to $\pFifteenModeTwoFixDesiChi$, Mode-2's non-phantom $w_2(z) > -1$ shortens the comoving distance to last scattering, shifting the CMB acoustic angle to $100\theta_* = \pFifteenModeTwoFixTheta$---a catastrophic $\pFifteenModeTwoFixThetaSig\sigma$ conflict with Planck~2018.
+  \item \textbf{Under exact Planck~$100\theta_*$ locking:} Restoring $100\theta_* = \pFifteenLcdmTheta$ ($\pFifteenLcdmThetaSig\sigma$) forces $H_0$ down to $\pFifteenModeTwoLockHZero\,\mathrm{km\,s}^{-1}\,\mathrm{Mpc}^{-1}$ ($\Omega_m = 0.3286$), which drives the full-covariance $13\times 13$ DESI~DR2 fit to $\chi^2_{13} = \pFifteenModeTwoLockDesiChi$ ($\Delta\chi^2 = +23.13$ worse than fixed Planck~$\Lambda$CDM at $\pFifteenLcdmDesiChi$, and $+42.64$ worse than $\theta_*$-locked 1-parameter $\Lambda$CDM).
+\end{itemize}
+Because DESI~DR2 BAO prefers slightly \emph{shorter} $D_M/r_d$ and $D_H/r_d$ at $z \approx 0.5\text{--}1.0$ relative to Planck-fixed $\Lambda$CDM, any strictly non-phantom homogeneous dark-energy law ($w(z) > -1$ everywhere) locked to Planck~$100\theta_*$ moves in the wrong direction. Constructing an intrinsic $\mathbf{\Psi}[\Sigma]$ late-time dark-energy law that reconciles Planck~$100\theta_*$ with DESI~DR2 remains a major \tagOpen\ problem.
+
+\subsection{External Exploratory Aside: Buchert--Wiltshire Effective $w(z)$ vs.\ 1-Parameter $\Lambda$CDM}
+\label{sec:ch7_bw_aside}
+
+\begin{statusbox}{External Exploratory Aside (Not Derived from $\mathbf{\Psi}[\Sigma]$, Not a UPD Result)}
+To test whether cosmic-web void-wall geometry could alter the DESI~DR2 confrontation when $\Omega_\Lambda^{\mathrm{bare}} \equiv 0$, we evaluate an \emph{external} 1-parameter Buchert--Wiltshire-inspired effective FLRW equation-of-state ansatz~\cite{Buchert2000,Wiltshire2009,Seifert2025},
+\[
+  \Omega_{\mathrm{DE}}^{\mathrm{BW}}(z) \propto f_v(z)^2\bigl[1 - f_v(z)\bigr],
+  \qquad
+  f_v(z) = \frac{f_{v0}}{f_{v0} + (1 - f_{v0})(1+z)^{3/2}},
+  \qquad
+  w_0^{\mathrm{BW}} = -1 + \frac{3f_{v0} - 2}{2}.
+\]
+Three strict caveats govern this aside: (i)~this ansatz is \textbf{external} to $\mathbf{\Psi}[\Sigma]$ and is not derived from UPD; (ii)~it is a simplified FLRW $w(z)$ proxy, \emph{not} the full non-FLRW dressed timescape cosmology with bi-metric clock lapse~\cite{Wiltshire2009}; and (iii)~whether cosmological backreaction can generate order-unity late-time acceleration remains vigorously debated in the general-relativity literature, with Green and Wald~\cite{GreenWald2014} proving that small-scale inhomogeneities yield strictly traceless effective stress-energy bounded by radiation pressure and Kaiser~\cite{Kaiser2017} arguing against Newtonian backreaction, contrasted against Buchert's averaging programme~\cite{Buchert2000} and the Pantheon+ timescape analysis of Seifert et al.~\cite{Seifert2025}.
+\end{statusbox}
+
+To guarantee a statistically consistent model comparison without double counting overlapping sky volumes, we enforce two strict controls:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{No DESI + SDSS BAO Double Counting:} Because DESI~DR2~\cite{DESIDR2} and SDSS/eBOSS~DR16~\cite{eBOSSDR16} overlap substantially in cosmological volume, we \emph{never} sum their BAO $\chi^2$ values. DESI~DR2 ($13\times 13$ full covariance, $N = 13$) serves as our primary BAO dataset, while the four SDSS~DR16 redshift-space-distortion growth measurements $f\sigma_8(z)$ ($z = 0.38, 0.51, 0.698, 1.48$) and the Gaia globular-cluster cosmic age $t_U = 13.57^{+0.16}_{-0.14}\,(\text{stat.}) \pm 0.23\,(\text{sys.})\,\mathrm{Gyr}$ of Valcin et al.~(2025)~\cite{Valcin2025} ($\sigma_+ = 0.280\,\mathrm{Gyr}$, $\sigma_- = 0.269\,\mathrm{Gyr}$) are reported separately.
+  \item \textbf{Apples-to-Apples 1-Parameter $\Lambda$CDM and $w$CDM Baselines (AIC/BIC):} Comparing a 1-parameter $f_{v0}$ fit only against fixed-$\Omega_m$ Planck~$\Lambda$CDM ($\chi^2_{13} = \pFifteenLcdmDesiChi$) is misleading because DESI~DR2 also favors slightly lower $\Omega_m$ within flat $\Lambda$CDM itself~\cite{DESIDR2}. We therefore fit \textbf{$\theta_*$-locked 1-parameter $\Lambda$CDM} (varying $\omega_c = \Omega_c h^2$ freely while solving $H_0(\omega_c)$ from Planck~$100\theta_*$ with self-consistent $r_*(\omega_c), r_d(\omega_c)$, $k = 1$) and \textbf{$\theta_*$-locked 1-parameter $w$CDM} (varying constant $w$ at fixed $\omega_c, r_d$, $k = 1$) on the exact same $13\times 13$ DESI~DR2 likelihood, computing $\mathrm{AIC} = \chi^2_{13} + 2k$ and $\mathrm{BIC} = \chi^2_{13} + k\ln 13$ (Table~\ref{tab:ch7_desi_fair} and Fig.~\ref{fig:ch7_unimodular_desi}(b,c)).
+\end{enumerate}
+
+The comparison delivers a clear verdict. Allowing just one $\Lambda$CDM parameter ($\omega_c = 0.1165$, giving $H_0 = 68.66\,\mathrm{km\,s}^{-1}\,\mathrm{Mpc}^{-1}$, $\Omega_m = 0.2960$, $r_d = 148.00\,\mathrm{Mpc}$) drops DESI~DR2 from $\pFifteenLcdmDesiChi$ all the way to $\chi^2_{13} = 10.31$ ($\mathrm{AIC} = 12.31$, $\mathrm{BIC} = 12.87$). Against this 1-parameter $\Lambda$CDM baseline:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item The optical SDSS~DR7 void fraction of Pan et al.~(2012)~\cite{Pan2012} ($f_{v0} = \pFifteenPanFvZero$, independent of DESI) fails catastrophically ($\chi^2_{13} = \pFifteenPanDesiChi$, $\Delta\mathrm{BIC} = +54.33$).
+  \item Wiltshire's canonical value ($f_{v0} = \pFifteenCanFvZero$, independent of DESI) gives $\chi^2_{13} = \pFifteenCanDesiChi$ ($\Delta\mathrm{BIC} = +16.04$).
+  \item Transplanting the Pantheon+ SN-only fit of Seifert et al.~(2025)~\cite{Seifert2025} ($f_{v0} = \pFifteenSeifFvZero$, independent of DESI) achieves $\chi^2_{13} = \pFifteenSeifDesiChi$ ($\Delta\chi^2 = \pFifteenSeifDchi$ vs.\ fixed Planck $\Lambda$CDM, but $\Delta\mathrm{BIC} = +2.00$ worse than 1-parameter $\Lambda$CDM).
+  \item Wiltshire's~(2009) pre-DESI joint tracker~\cite{Wiltshire2009} ($f_{v0} = \pFifteenWiltFvZero$, independent of DESI) gives $\chi^2_{13} = \pFifteenWiltDesiChi$ ($\Delta\mathrm{BIC} = -2.39$ vs.\ 1-parameter $\Lambda$CDM, though the functional form itself was selected post-DESI).
+  \item Fitting $f_{v0} = \pFifteenOptFvZero$ directly to DESI~DR2 ($k = 1$, \emph{a fit, not an independent test}) reaches $\chi^2_{13} = \pFifteenOptDesiChi$ ($\mathrm{AIC} = 11.97$, $\mathrm{BIC} = 12.53$), improving over $\theta_*$-locked 1-parameter $\Lambda$CDM by only $\Delta\chi^2 = \Delta\mathrm{AIC} = \Delta\mathrm{BIC} = -0.34$---statistically indistinguishable.
+\end{itemize}
+All models remain consistent with the separate 4-point SDSS~DR16 $f\sigma_8$ growth dataset ($\chi^2_4 = 3.50\text{--}5.17$) and with the Valcin et al.~(2025) globular-cluster age ($+0.21\sigma$ to $+0.96\sigma$).
+
+\begin{table}[!htbp]
+\centering
+\caption[Full-covariance DESI~DR2 $13\times 13$ model comparison (AIC/BIC) with separate $f\sigma_8$ and Valcin+ 2025 age]{Full-covariance DESI~DR2 ($13\times 13$, $N=13$) comparison under Planck~$100\theta_*$ locking~\cite{Planck2018,DESIDR2}, reporting exact AIC/BIC, DESI-independence status, separate 4-point SDSS~DR16 $f\sigma_8$~\cite{eBOSSDR16} (never summed with DESI BAO), and globular-cluster age pulls~\cite{Valcin2025}.}
+\label{tab:ch7_desi_fair}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Model (Planck $100\theta_*$-locked) & $k$ & DESI Indep.? & $H_0$ & $\Omega_m$ & $\chi^2_{13}$ (DESI) & AIC & BIC & SDSS $f\sigma_8$ ($\chi^2_4$) & Age [Gyr] (Pull) \\
+\midrule
+Fixed Planck~2018 $\Lambda$CDM & $0$ & Yes & $67.36$ & $0.3152$ & $\pFifteenLcdmDesiChi$ & $29.81$ & $29.81$ & $4.41$ & $13.80$ ($+0.81\sigma$) \\
+\textbf{1-param $\Lambda$CDM ($\omega_c = 0.1165$)} & $1$ & Fit & $68.66$ & $0.2960$ & $\mathbf{10.31}$ & $\mathbf{12.31}$ & $\mathbf{12.87}$ & $5.14$ & $13.78$ ($+0.74\sigma$) \\
+1-param $w$CDM ($w = -1.090$) & $1$ & Fit & $70.07$ & $0.2913$ & $19.41$ & $21.41$ & $21.98$ & $4.08$ & $13.74$ ($+0.62\sigma$) \\
+UPD Mode-2 ($\theta_*$-locked, \tagOpen) & $0$ & Yes & $\pFifteenModeTwoLockHZero$ & $0.3286$ & $\pFifteenModeTwoLockDesiChi$ & $52.94$ & $52.94$ & $4.74$ & $13.84$ ($+0.96\sigma$) \\
+\midrule
+Ext.\ BW Pan+ 12 ($f_{v0} = \pFifteenPanFvZero$)~\cite{Pan2012} & $0^*$ & Yes & $\pFifteenPanHZero$ & $0.2581$ & $\pFifteenPanDesiChi$ & $67.20$ & $67.20$ & $3.50$ & $13.63$ ($+0.21\sigma$) \\
+Ext.\ BW Wiltshire can.\ ($\pFifteenCanFvZero$) & $0^*$ & Yes & $\pFifteenCanHZero$ & $0.2838$ & $\pFifteenCanDesiChi$ & $28.92$ & $28.92$ & $3.54$ & $13.68$ ($+0.38\sigma$) \\
+Ext.\ BW Seifert+ 25 ($\pFifteenSeifFvZero$)~\cite{Seifert2025} & $0^*$ & Yes (SNe) & $\pFifteenSeifHZero$ & $0.3003$ & $\pFifteenSeifDesiChi$ & $14.87$ & $14.87$ & $3.66$ & $13.71$ ($+0.49\sigma$) \\
+Ext.\ BW Wiltshire 09 ($\pFifteenWiltFvZero$)~\cite{Wiltshire2009} & $0^*$ & Yes & $\pFifteenWiltHZero$ & $0.3111$ & $\pFifteenWiltDesiChi$ & $10.48$ & $10.48$ & $3.78$ & $\pFifteenWiltAgeGyr$ ($\pFifteenWiltAgePull\sigma$) \\
+Ext.\ BW DESI fit ($\pFifteenOptFvZero$) & $1$ & \textbf{No (fit)} & $\pFifteenOptHZero$ & $0.3216$ & $\pFifteenOptDesiChi$ & $11.97$ & $12.53$ & $\pFifteenOptFsEightChi$ & $\pFifteenOptAgeGyr$ ($\pFifteenOptAgePull\sigma$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{fig_ch7_unimodular_desi_v7.png}
+\caption[Unimodular decoupling, Mode-2 DESI~DR2 failure, and 1-parameter $\Lambda$CDM comparison]{Four-panel dark-energy and DESI~DR2 audit: (a)~NEC-positive Mode-2 equation of state $w_2(z)$ ($\min(1+w_2) = \pFifteenMinNec > 0$) versus flat $\Lambda$CDM and CPL; (b)~external 1-parameter Buchert--Wiltshire $f_{v0}$ scan against fixed Planck $\Lambda$CDM, $\theta_*$-locked 1-parameter $\Lambda$CDM ($\chi^2_{13} = 10.31$), and separate SDSS~DR16 $f\sigma_8$; (c)~DESI~DR2 $13\times 13$ $\chi^2_{13}$ and BIC bar chart showing $\Delta\mathrm{BIC} = -0.34$ between the DESI-fitted external ansatz and 1-parameter $\Lambda$CDM; and (d)~causal Debye--Maxwell $p = 2$ susceptibility kernel and exact unimodular vacuum decoupling.}
+\label{fig:ch7_unimodular_desi}
+\end{figure}
+
+\section{Chapter Synthesis: Epistemic Balance Sheet of Part~III}
+\label{sec:ch7_synthesis}
+
+Chapter~\ref{ch:early_universe_unimodular} completes Part~III with an accounting of established derivations, no-go exclusions, and genuine open problems across cosmic history:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Primordial Inflation (\tagModel/\tagPostulate/\tagOpen):} Exact RK45 plateau trajectories ($N_* = 55\text{--}60$: $n_s = \pSixteenNsFiftyFive\text{--}{\pSixteenNsSixty}$, $r = \pSixteenRFiftyFive\text{--}{\pSixteenRSixty}$) agree with Planck~2018, ACT~DR6 alone, SPT-3G~D1, and CMB-SPA while showing $-2.90\sigma$ to $-2.04\sigma$ tension against combined P-ACT-LB ($0.9743\pm 0.0034$). Pure one-loop $R^2$ falls $10^{\pSixteenGapDex}$ short of $A_s$ (\tagOpen), 16A/16C fail as amplitude mechanisms (\tagNoGo), and 16B reproduces the standard Higgs/Starobinsky plateau class~\cite{BezrukovShaposhnikov2008,BezrukovShaposhnikov2014,Hamada2014} contingent on near-critical $\lambda_{\mathrm{eff}} \in [10^{-6}, 10^{-4}]$ (\tagPostulate).
+  \item \textbf{PBHs and Nanohertz GWs (\tagDerived/\tagNoGo/\tagOpen):} Unmodified plateau perturbations yield zero PBHs and negligible nanohertz GWs, leaving the NANOGrav~15-year signal attributed to astrophysical SMBHBs~\cite{Agazie2023}. Bare QCD $\mathbb{Z}_3$ walls fall $\pSeventeenDwQcdShort\times$ short of NANOGrav (\tagNoGo), and first-order bubbles require an un-derived dark sector beyond the smooth QCD crossover~\cite{Aoki2006} (\tagOpen). Fakeon UV saturation yields Hayward remnants of exact mass $M_{\mathrm{rem}} = \frac{3}{16}\,M_P$, motivating Chapter~8's DEC-preserving, Cauchy-stable upgrade.
+  \item \textbf{Big Bang Nucleosynthesis and $^7\mathrm{Li}$ (\tagDerived/\tagNoGo/\tagOpen):} At Chapter~6's canonical broad-window point ($|\Delta G/G|_{\mathrm{BBN}} = 1.50\times 10^{-3}$, $67\times$ below the $10\%$ bound; the luminal point is excluded by Chapter~6's drag criterion), the calibrated tight-tolerance BBN network gives $\Delta Y_p = -1.31\times 10^{-4}$ (matching $N_{\mathrm{eff}}$ scaling and $26\times$ below observational error), validating \textsc{PRIMAT} agreement on $Y_p$, $\mathrm{D/H}$, and $^3\mathrm{He/H}$. Nuclear resonances (18A) are ruled out experimentally, and Tsallis cutoffs (18B, even inside Hou et al.'s $q_{\mathrm{Hou}} \in [1.069, 1.082]$ band where $^7\mathrm{Li}$ drops $51\text{--}57\%$ with $\mathrm{D/H}$ consistent) are erased by Coulomb thermalization ($\Gamma_{\mathrm{coll}}/H \sim 10^{15}$, \tagNoGo), while Korn et al.'s published NGC~6397 stellar diffusion ($A(\mathrm{Li}) = 2.54\pm 0.10$) reduces the raw $+10.20\sigma$ $^7\mathrm{Li}$ discrepancy to $+2.06\sigma$ (\tagOpen).
+  \item \textbf{Unimodular Vacuum Decoupling and DESI~DR2 (\tagDerived/\tagOpen):} Exact $\mathrm{SDiff}(\mathcal{M})$ projection sets $\Omega_\Lambda^{\mathrm{bare}} \equiv 0$, removing $\pFifteenLogBareObs$ orders of bare SM zero-point energy across all loops, while leaving $\Lambda_{\mathrm{int}} = 0$ and $\rho_2^{1/4} = \pFifteenRhoTwoMev\,\mathrm{meV}$ strictly \tagOpen. Homogeneous Mode-2 fails joint Planck~$100\theta_*$ + DESI~DR2 ($\pFifteenModeTwoFixThetaSig\sigma$ / $\chi^2_{13} = \pFifteenModeTwoLockDesiChi$, \tagOpen), and the external Buchert--Wiltshire effective $w(z)$ aside offers no statistically significant improvement ($\Delta\mathrm{BIC} = -0.34$) over $\theta_*$-locked 1-parameter $\Lambda$CDM ($\chi^2_{13} = 10.31$, $\mathrm{BIC} = 12.87$).
+\end{itemize}
+Having completed Part~III's cosmological tests from inflation to DESI~DR2, Part~IV turns inward to strong-field black-hole horizons (Chapter~8) and the Standard Model flavor and electroweak hierarchy sector (Chapter~9).

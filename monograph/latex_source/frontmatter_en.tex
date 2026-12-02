@@ -1,0 +1,114 @@
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{0.4cm}
+{\color{updNavy}\rule{\textwidth}{2.4pt}}\\[0.35em]
+{\color{updGold}\rule{\textwidth}{0.9pt}}\\[1.8em]
+
+{\small\scshape\color{updSlate} Foundational Research Monograph \quad$\cdot$\quad Complete Second Edition}\\[1.6em]
+
+{\Huge\bfseries\color{updNavy} Unified Phase Dynamics of\\[0.24em] Feynman Path Contours}\\[0.9em]
+
+{\Large\bfseries\color{updSlate} Foundations of Emergent Gravitation, Relativistic Quantum Clocks,\\[0.24em]
+Constructive Yang--Mills Spectral Analysis, Covariant Dark Sector,\\[0.24em]
+and Precision Observational Benchmarks}\\[1.6em]
+
+{\color{updGold}\rule{0.58\textwidth}{1.0pt}}\\[1.4em]
+
+{\Large\bfseries Hryhorii Pavliuk \textnormal{(H.~Pavliuk)}}\\[0.45em]
+{\normalsize Independent Researcher}\\[0.35em]
+{\small ORCID: \href{https://orcid.org/0009-0000-0899-3463}{\texttt{0009-0000-0899-3463}}}\\[2.0em]
+
+\begin{tcolorbox}[
+  colback=updBoxBg,
+  colframe=updNavy,
+  boxrule=0.8pt,
+  arc=3pt,
+  width=0.94\textwidth,
+  left=12pt,right=12pt,top=10pt,bottom=10pt
+]
+\centering\small
+\textbf{\color{updNavy} Complete Five-Part Monograph --- 11 Chapters \& 2 Appendices}\\[0.35em]
+\emph{Part~I: Foundations \& Emergent Gravitation $\cdot$ Part~II: Yang--Mills \& Hadron Structure\\
+Part~III: Astrophysics \& Cosmology $\cdot$ Part~IV: Black Holes \& Quantum Flavor\\
+Part~V: Experimental Tests, Open Problems \& 2026--2035 Falsification Matrix}\\[0.55em]
+\textbf{Supersedes First Edition:} \href{https://doi.org/10.5281/zenodo.24226129}{\texttt{10.5281/zenodo.24226129}}\\[0.2em]
+\textbf{Official Code Archive:} \href{https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours}{\texttt{github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours}}
+\end{tcolorbox}
+
+\vfill
+
+{\normalsize\color{updSlate} Open Access \quad$\cdot$\quad Creative Commons Attribution 4.0 International (\texttt{CC-BY-4.0})}\\[0.35em]
+{\normalsize\bfseries December 2026}\\[0.8em]
+{\color{updGold}\rule{\textwidth}{0.9pt}}\\[0.35em]
+{\color{updNavy}\rule{\textwidth}{2.4pt}}
+\end{center}
+\end{titlepage}
+
+\newpage
+\thispagestyle{plain}
+\vspace*{1.6cm}
+\noindent{\large\bfseries\color{updNavy} Bibliographic Note and Reproducibility}\\[0.5em]
+{\color{updGold}\rule{\textwidth}{0.8pt}}\\[1.0em]
+
+\noindent\textbf{Preferred Citation:}\\
+H.~Pavliuk, \emph{Unified Phase Dynamics of Feynman Path Contours: Foundations of Emergent Gravitation, Relativistic Quantum Clocks, Constructive Yang--Mills Spectral Analysis, Covariant Dark Sector, and Precision Observational Benchmarks}, Complete Second Edition, Zenodo / OpenAIRE (2026). Supersedes First Edition Concept DOI: \href{https://doi.org/10.5281/zenodo.24226129}{\texttt{10.5281/zenodo.24226129}}.
+
+\vspace{0.9em}
+\noindent\textbf{Scope and Deductive Framework:}\\
+This monograph develops an independent theoretical physics programme grounded in a single gauge-invariant path-contour holonomy master-functional $\mathbf{\Psi}[\Sigma]$ over $\mathcal{G} = U(1)_Y \times SU(2)_L \times SU(3)_c \times \mathrm{Spin}(3,1)$. Axioms, mathematical derivations, empirical inputs, effective closures, excluded mechanisms, and open problems are explicitly distinguished throughout the text.
+
+\vspace{0.9em}
+\noindent\textbf{Computational Reproducibility and Appendices:}\\
+All numerical calculations, tables, and figures across Chapters~1--11 are reproducible from standalone deterministic Python (NumPy/SciPy) computation suites archived in the accompanying public repository. Mathematical supplements and chapter-by-chapter provenance mappings to the companion publications appear in Appendices~\ref{app:math_supplements} and~\ref{app:reproducibility_errata}.
+
+\vspace{0.9em}
+\noindent\textbf{License:}\\
+Distributed under the Creative Commons Attribution 4.0 International License (\href{https://creativecommons.org/licenses/by/4.0/}{\texttt{CC-BY-4.0}}).
+
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+\markboth{Preface}{Preface}
+
+Modern theoretical physics rests on two empirically extraordinary pillars---quantum field theory and General Relativity---whose mathematical structures conflict whenever geometry, gauge fields, and short-distance dynamics are pushed simultaneously to their limits. Canonical quantization of gravity eliminates external background time via the Wheeler--DeWitt constraint, whereas perturbative quantization of the Einstein--Hilbert action encounters non-renormalizable ultraviolet divergences at two loops while smooth analytic momentum cutoffs violate Osterwalder--Schrader reflection positivity. In the strong-interaction sector, confinement and the four-dimensional $SU(3)$ spectral mass gap lie beyond perturbation theory. On galactic and cosmological scales, rotation curves follow a tight radial acceleration relation anchored near $a_0 \sim c H_0 / (2\pi)$, whereas merging galaxy clusters and cosmic microwave background acoustic peaks require a cold, collisionless gravitational component that neither emits nor scatters electromagnetic radiation.
+
+This monograph develops a unified deductive framework---\emph{Unified Phase Dynamics of Feynman Path Contours} (UPD)---formulated from a gauge-invariant holonomy master-functional $\mathbf{\Psi}[\Sigma]$ over $\mathcal{G} = U(1)_Y \times SU(2)_L \times SU(3)_c \times \mathrm{Spin}(3,1)$ with a fundamental ultraviolet scale $r_0 = 2\ell_P$. Rather than introducing non-baryonic dark-matter particles, ad-hoc inflaton potentials, or per-galaxy free parameters, the monograph investigates systematically which physical laws follow deductively from $\mathbf{\Psi}[\Sigma]$, which regimes require explicit effective closures or measured inputs, which candidate mechanisms are mathematically or empirically excluded, and which problems remain open.
+
+\section*{Organization of the Monograph}
+The text is arranged in five parts followed by two technical appendices:
+\begin{description}[leftmargin=1.4em,itemsep=3pt,style=nextline]
+  \item[\textbf{Part~I: Foundations and Emergent Gravitation (Chapters~1--2)}] Introduces the holonomy master-functional $\mathbf{\Psi}[\Sigma]$, relational internal time from Baierlein--Sharp--Wheeler reparametrization invariance, the reflection-positivity audit of ultraviolet regulators, purely virtual fakeon unitarity, induced General Relativity via the teleparallel equivalent, and classical plus one-loop weak and strong equivalence-principle bounds.
+  \item[\textbf{Part~II: Non-Perturbative Strong Interactions and Quantum Hadron Structure (Chapters~3--4)}] Formulates four-dimensional $SU(3)_c$ gauge dynamics on foliated Voronoi--Delaunay complexes, establishes reflection positivity and Nambu--Goto wave-ring glueball bounds alongside finite-volume Monte Carlo and 156-qubit truncated-lattice hardware benchmarks, and extends confining three-quark Y-junction dynamics to nucleon structure and dense neutron-star equations of state.
+  \item[\textbf{Part~III: Dark-Matter-Free Astrophysics and Precision Cosmology (Chapters~5--7)}] Constructs the covariant Two-Mode Vacuum Phase Fluid (Model~F) as the infrared effective closure of $\mathbf{\Psi}[\Sigma_3]$ and confronts it against SPARC rotation curves, Gaia~DR3 wide binaries, single-metric cluster lensing (Bullet Cluster and El~Gordo), Planck~2018 CMB acoustic peaks, FIRAS spectral bounds, cosmic shear ($S_8$), JWST high-redshift galaxies, local supervoid outflow, primordial inflation, Big Bang nucleosynthesis, and unimodular dark-energy constraints against DESI~DR2.
+  \item[\textbf{Part~IV: Compact Objects and Quantum Flavor Structure (Chapters~8--9)}] Derives the $C^\infty$ triple-root regular black-hole geometry (Closure~III-SE) satisfying WEC, NEC, and DEC with vanishing inner surface gravity ($\kappa_- = 0$), analyzes Hawking evaporation, quasinormal modes, and echo reflectivity bounds, and audits Standard Model charge quantization, flavor textures, axion-free Strong CP closure, leptogenesis, neutrino mass bounds, and muon $g-2$.
+  \item[\textbf{Part~V: Experimental Tests, Open Problems, and Falsification Matrix (Chapters~10--11) and Appendices~A--B}] Evaluates macroscopic optomechanical decoherence tests (Experimentum Crucis~1) and strictly local two-boundary Bell correlations, presents a systematic analysis of eight principal theoretical and empirical objections alongside the complete five-part epistemic balance sheet and 2026--2035 falsification matrix, and collects mathematical supplements and computational provenance in Appendices~\ref{app:math_supplements} and~\ref{app:reproducibility_errata}.
+\end{description}
+
+\section*{Epistemic Classification}
+To distinguish mathematical theorems from empirical inputs, effective closures, excluded hypotheses, and unresolved problems throughout Chapters~1--11, principal statements carry inline status labels defined as follows:
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Label} & \textbf{Definition} \\
+\midrule
+\tagAxiom & Foundational axiom or structural definition of $\mathbf{\Psi}[\Sigma]$ \\
+\tagDerived & Mathematically derived theorem or exact consequence of stated premises \\
+\tagInput & Measured empirical quantity or external constant supplied as input \\
+\tagModel & Effective continuum, phenomenological, or truncated closure pending ab initio proof \\
+\tagPostulate & Explicit theoretical postulate introduced to close a dynamical sector \\
+\tagInterp\tagConsist & Physical interpretation or non-discriminating consistency check with GR/SR \\
+\tagNoGo & Mathematically or empirically excluded mechanism \\
+\tagOpen & Unresolved observational tension, missing ab initio proof, or open problem \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Every quantitative tension, excluded mechanism, and open frontier encountered in Parts~I--V is analyzed inside its respective chapter and consolidated in Chapter~\ref{ch:objections_falsification} (Sections~\ref{sec:ch11_eight_objections}--\ref{sec:ch11_falsification_matrix}, Tables~\ref{tab:ch11_epistemic_ledger}--\ref{tab:ch11_falsification_matrix}).
+
+\clearpage
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage

@@ -1,0 +1,178 @@
+{
+  "edition": "Second Edition",
+  "author": "H. Pavliuk (ORCID 0009-0000-0899-3463)",
+  "license": "CC-BY-4.0",
+  "constants": {
+    "S_MIN_m2": 5.4423e-72,
+    "R0_FLOOR_m": 3.2325e-35,
+    "MU_FLOOR_GeV": 6.1045e+18,
+    "M_UV_GeV": 8.4586e+19,
+    "SHIELD_MARGIN": 13.856406460551018,
+    "H0_CANON_km_s_Mpc": 67.627,
+    "A0_CANON_m_s2": 1.0457e-10
+  },
+  "equations": [
+    {
+      "id": "EQ-01",
+      "location": "Ch. 1",
+      "title": "Master Functional and Quartic Schwinger UV Regulator",
+      "latex": "\\mathbf{\\Psi}[\\Sigma] = \\sum_{\\Sigma}\\exp\\!\\left(\\frac{i}{\\hbar}\\!\\int_\\Sigma (p_\\mu + B_\\mu)\\,dx^\\mu\\right),\\quad \\mathcal{E}(\\Box)=\\exp(-s_{\\min}^2\\Box^2)",
+      "dimensions": "Dimensionless functional; [s_min]=L^2",
+      "epistemic_tag": "[AXIOM]",
+      "python_symbol": "schwinger_regulator"
+    },
+    {
+      "id": "EQ-02",
+      "location": "Ch. 1 & App. A",
+      "title": "Gaussian-Quartic Regulator Moments",
+      "latex": "I_n \\equiv \\int_0^\\infty u^n e^{-u^2}\\,du = \\frac{1}{2}\\Gamma\\!\\left(\\frac{n+1}{2}\\right),\\quad \\int_0^\\infty \\frac{dx}{(1+x^2)^2}=\\frac{\\pi}{4}",
+      "dimensions": "Dimensionless",
+      "epistemic_tag": "[DERIVED]",
+      "python_symbol": "gaussian_quartic_moment"
+    },
+    {
+      "id": "EQ-03",
+      "location": "Ch. 1\u20132",
+      "title": "Induced Newton Constant and Shielding Margin",
+      "latex": "G = \\frac{N_G c^3 s_{\\min}}{\\hbar A_1},\\quad N_G = 48,\\quad A_1 = 4+45-48 = +1,\\quad \\frac{M_{\\mathrm{UV}}}{\\mu_{\\mathrm{floor}}} = 8\\sqrt{3}",
+      "dimensions": "[G]=L^3 M^-1 T^-2; [s_min]=L^2",
+      "epistemic_tag": "[DERIVED]",
+      "python_symbol": "induced_newton_G, shielding_margin"
+    },
+    {
+      "id": "EQ-04",
+      "location": "Ch. 1\u20132",
+      "title": "Relational Weak-Field Clock Rate",
+      "latex": "\\frac{d\\tau}{dt} = \\left(1 + \\frac{\\Phi}{c^2}\\right)\\sqrt{1 - \\frac{v^2}{c^2}}",
+      "dimensions": "Dimensionless ratio",
+      "epistemic_tag": "[CONSISTENCY]",
+      "python_symbol": "clock_rate"
+    },
+    {
+      "id": "EQ-05",
+      "location": "Ch. 2",
+      "title": "Double-Quartic Regularized Gravitational Potential",
+      "latex": "V_{\\mathrm{LW}}^{(2)}(r) = -\\frac{G m_1 m_2}{r}\\!\\left[1 - e^{-x}\\!\\left(\\cos x + \\frac{x}{4}(\\cos x + \\sin x)\\right)\\right],\\quad x=\\frac{M_{\\mathrm{UV}} c\\, r}{\\sqrt{2}\\hbar}",
+      "dimensions": "[V]=M L^2 T^-2 (J)",
+      "epistemic_tag": "[DERIVED]",
+      "python_symbol": "regularized_newton_potential"
+    },
+    {
+      "id": "EQ-06",
+      "location": "Ch. 3",
+      "title": "SU(3) Flux-Loop Ground State and Strong-Coupling Expansion",
+      "latex": "m_{0^{++}} \\approx 2\\sqrt{\\pi}\\sqrt{\\sigma},\\qquad \\langle P\\rangle_{\\mathrm{SC}}(\\beta) = \\frac{\\beta}{18} + \\frac{\\beta^2}{216}",
+      "dimensions": "[m]=GeV; <P> dimensionless",
+      "epistemic_tag": "[MODEL] / [INPUT]",
+      "python_symbol": "glueball_flux_loop_mass, strong_coupling_plaquette_2nd"
+    },
+    {
+      "id": "EQ-07",
+      "location": "Ch. 4",
+      "title": "Jacobi Three-Body Coefficient and Foldy Neutron Radius",
+      "latex": "c_{\\mathrm{CM}} = \\sqrt{\\frac{24}{\\pi}},\\qquad \\langle r_E^2\\rangle_n^{\\mathrm{Foldy}} = \\frac{3}{2}\\mu_n\\!\\left(\\frac{\\hbar c}{m_n}\\right)^2",
+      "dimensions": "[r_E^2]=fm^2",
+      "epistemic_tag": "[DERIVED] / [OPEN]",
+      "python_symbol": "jacobi_y_junction_cm_coeff, foldy_neutron_radius_sq"
+    },
+    {
+      "id": "EQ-08",
+      "location": "Ch. 5",
+      "title": "Horizon Traversal Temperature and MOND Acceleration Scale",
+      "latex": "T_{\\mathrm{loop}} = \\frac{\\hbar H_0}{4\\pi^2 k_B},\\qquad T_U(a_0) = T_{\\mathrm{loop}} \\;\\Longrightarrow\\; a_0 = \\frac{c H_0}{2\\pi}",
+      "dimensions": "[T]=K; [a_0]=L T^-2",
+      "epistemic_tag": "[POSTULATE] / [DERIVED]",
+      "python_symbol": "horizon_loop_temperature, unruh_temperature, a0_critical"
+    },
+    {
+      "id": "EQ-09",
+      "location": "Ch. 5",
+      "title": "Covariant Model F Interpolating Function and Phantom QUMOND Potential",
+      "latex": "\\nu(y) = \\frac{1}{1-e^{-\\sqrt{y}}},\\quad \\mathcal{Q}(s)=\\frac{4\\pi^4}{15}+4u^3\\ln(1-e^{-u})-12u^2\\mathrm{Li}_2(e^{-u})-24u\\mathrm{Li}_3(e^{-u})-24\\mathrm{Li}_4(e^{-u})",
+      "dimensions": "Dimensionless (u=s^{1/4}=sqrt(y))",
+      "epistemic_tag": "[POSTULATE] / [DERIVED]",
+      "python_symbol": "rar_nu, rar_nu_tilde, qumond_phantom_Q"
+    },
+    {
+      "id": "EQ-10",
+      "location": "Ch. 5",
+      "title": "Asymptotic BTFR and Linear-y Thermal No-Go",
+      "latex": "V_f^4 = G M_b a_0,\\qquad \\frac{g_{\\mathrm{tot}}}{a_0} = y\\!\\left(1+\\frac{1}{e^y-1}\\right) \\xrightarrow{y\\to 0^+} 1\\ \\text{[NO-GO]}",
+      "dimensions": "[V_f]=L T^-1",
+      "epistemic_tag": "[DERIVED] / [NO-GO]",
+      "python_symbol": "btfr_velocity, linear_y_nogo_ratio"
+    },
+    {
+      "id": "EQ-11",
+      "location": "Ch. 5",
+      "title": "Galactic External-Field Solar Screening Radius",
+      "latex": "R_{\\mathrm{scr}}(M) \\approx 16.28\\,\\mathrm{kAU}\\left(\\frac{M}{M_\\odot}\\right)^{1/3}",
+      "dimensions": "[R_scr]=kAU",
+      "epistemic_tag": "[MODEL]",
+      "python_symbol": "solar_screening_radius_kau"
+    },
+    {
+      "id": "EQ-12",
+      "location": "Ch. 7",
+      "title": "Critical-Boundary Inflation Potential and Slow-Roll Observables",
+      "latex": "U(\\phi) = M_{\\mathrm{infl}}^4\\!\\left(1 - e^{-\\sqrt{2/3}\\,\\phi/M_{\\mathrm{Pl,red}}}\\right)^2,\\quad n_s \\simeq 1-\\frac{2}{N},\\quad r \\simeq \\frac{12}{N^2}",
+      "dimensions": "Dimensionless (n_s, r)",
+      "epistemic_tag": "[DERIVED]",
+      "python_symbol": "starobinsky_potential, starobinsky_slow_roll_approx"
+    },
+    {
+      "id": "EQ-13",
+      "location": "Ch. 7",
+      "title": "Tsallis Non-Extensive Convention Map and Mode-2 Relaxation No-Go",
+      "latex": "q_{\\mathrm{UPD}} = 2 - q_{\\mathrm{Hou}},\\qquad \\Pi(H) = -\\frac{3\\zeta_0 H}{1 + (H/H_{a0})^2}\\ \\text{[NO-GO]}",
+      "dimensions": "Dimensionless; [Pi]=M L^-1 T^-2",
+      "epistemic_tag": "[NO-GO]",
+      "python_symbol": "tsallis_q_upd_from_hou, mode2_relaxation_pressure"
+    },
+    {
+      "id": "EQ-14",
+      "location": "Ch. 8",
+      "title": "Regular Black Hole de Sitter Core Density, Kretschmann Scalar & WKB QNM",
+      "latex": "\\rho_0 = \\frac{3 c^2}{8\\pi G r_0^2},\\quad K_0 = \\frac{24}{r_0^4},\\quad \\omega^2 = V_0 - i\\!\\left(n+\\tfrac{1}{2}\\right)\\!\\sqrt{-2V_0''}\\,[1+\\Lambda_2+\\Lambda_3]",
+      "dimensions": "[rho_0]=kg m^-3; [K_0]=m^-4",
+      "epistemic_tag": "[MODEL] / [DERIVED]",
+      "python_symbol": "desitter_core_density, desitter_core_kretschmann, wkb_first_order_omega_sq"
+    },
+    {
+      "id": "EQ-15",
+      "location": "Ch. 9 & App. A",
+      "title": "Six-Anomaly Standard Model Hypercharge Quantization",
+      "latex": "2Y_Q+Y_u+Y_d=0,\\quad 3Y_Q+Y_L=0,\\quad 6Y_Q+3Y_u+3Y_d+2Y_L+Y_e+Y_\\nu=0,\\quad \\sum_{\\mathrm{gen}} Y^3=0",
+      "dimensions": "Dimensionless hypercharges",
+      "epistemic_tag": "[DERIVED]",
+      "python_symbol": "sm_anomaly_residuals"
+    },
+    {
+      "id": "EQ-16",
+      "location": "Ch. 9 & App. A",
+      "title": "Exact 3D Slater Vortex Overlap and UV g-2 Suppression Scale",
+      "latex": "S(s) = \\left(1 + s + \\frac{s^2}{3}\\right)e^{-s},\\qquad \\delta a_\\mu^{\\mathrm{UV}} \\sim \\left(\\frac{m_\\mu}{M_{\\mathrm{UV}}}\\right)^4",
+      "dimensions": "Dimensionless",
+      "epistemic_tag": "[DERIVED]",
+      "python_symbol": "slater_3d_overlap, muon_g2_uv_shift_estimate"
+    },
+    {
+      "id": "EQ-17",
+      "location": "Ch. 10",
+      "title": "Exact 3D Uniform-Sphere Penrose-Diosi Self-Energy Reference",
+      "latex": "\\Delta E_G(M,R,d) = \\frac{G M^2}{R}\\,f(\\xi),\\quad \\xi=\\frac{d}{2R},\\quad f(\\xi)=\\begin{cases}2\\xi^2-\\tfrac{3}{2}\\xi^3+\\tfrac{1}{5}\\xi^5 & (\\xi\\le 1)\\\\ \\tfrac{6}{5}-\\tfrac{1}{2\\xi} & (\\xi>1)\\end{cases}",
+      "dimensions": "[Delta E_G]=J",
+      "epistemic_tag": "[INPUT]",
+      "python_symbol": "ec1_3d_self_energy_joules"
+    },
+    {
+      "id": "EQ-18",
+      "location": "Ch. 10",
+      "title": "Two-Boundary Singlet Correlator, CHSH Bound and Hall Saturation",
+      "latex": "E(a,b)=-\\cos(a-b),\\quad S_{\\max}=2\\sqrt{2},\\quad M_{\\mathrm{Hall}}=\\frac{2\\sqrt{2}-2}{3},\\quad V_{\\mathrm{TV}}=\\frac{M_{\\mathrm{Hall}}}{2}",
+      "dimensions": "Dimensionless",
+      "epistemic_tag": "[DERIVED]",
+      "python_symbol": "chsh_correlator, chsh_parameter, hall_measurement_dependence_bound"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "stage": "Chapter 1 (Preface + Chapter 1)",
+  "covariant_commutator": {
+    "symbolic_residual": 0,
+    "status": "EXACT_ZERO"
+  },
+  "bsw_and_wdw": {
+    "lapse_elim_residual": 0,
+    "reparam_invariance_residual": 0,
+    "wdw_primary_constraint_residual": 0,
+    "canonical_hamiltonian_residual": 0,
+    "status": "EXACT_ZERO"
+  },
+  "page_wootters": {
+    "clock_dim": 16,
+    "system_dim": 2,
+    "pw_constraint_residual": 2.80320908437834e-15,
+    "pw_schrodinger_max_err": 0.0
+  },
+  "internal_time_clocks": {
+    "cs133_compton_hz": 2.993486271846635e+25,
+    "e_compton_hz": 1.2355899645644836e+20,
+    "e_ml_tick_s": 2.023324947351115e-21,
+    "cs133_ml_tick_s": 8.351466393923995e-27,
+    "cs_to_e_mass_ratio": 242271.81813521512,
+    "mass_cancellation_exact": true,
+    "cern_gamma": 29.327,
+    "cern_muon_pred_us": 64.4308647197,
+    "cern_muon_plus_obs_us": 64.419,
+    "cern_muon_plus_err_us": 0.058,
+    "cern_muon_plus_pull_sigma": 0.20456413275862304,
+    "gps_us_day_mean_radius": 38.50603874721581,
+    "gps_us_day_wgs84_geoid": 38.57523535731752,
+    "iss_leo_ms_per_yr": -8.975527055251593
+  },
+  "lw2_and_unimodular": {
+    "pf_symbolic_residual": 0,
+    "I1_exact": "pi/4",
+    "I0_exact": "1/2",
+    "NG_exact": 48,
+    "shielding_margin_exact": "8*sqrt(3)",
+    "shielding_margin_float": 13.856406460551018,
+    "unimodular_vac_residual": 0
+  },
+  "theta_star_budget": {
+    "planck_100theta_obs": 1.04109,
+    "planck_100theta_err": 0.00031,
+    "camb_canon_100theta": 1.040551391018461,
+    "camb_canon_pull_sigma": -1.7374483275455603,
+    "quad_canon_100theta": 1.0394860496803144,
+    "quad_raw_pull_sigma": -5.174033289308491,
+    "quad_minus_camb_engine_offset_sigma": -3.4365849617629296,
+    "plik215_canon_chi2": 213.03023438841956,
+    "plik215_planck_locked_chi2": 203.02559086832525,
+    "plik215_delta_chi2": 10.004643520094305
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "paper": "P22_Hadronic_Nucleon_Mass",
+  "version": "Second Edition",
+  "concept_doi": "10.5281/zenodo.24373381",
+  "steiner_y_junction": {
+    "n_samples": 50000,
+    "c_Y_steiner": 2.6270312515833254,
+    "c_CM_star": 2.7621054779086505,
+    "c_CM_exact": 2.763953195770684,
+    "c_Delta_half": 2.3916356223800004,
+    "frac_interior_120deg": 0.78228,
+    "equilateral_steiner_angles_deg": [
+      120.00029411930588,
+      119.9999421919569,
+      119.99976368873723
+    ],
+    "equilateral_angle_mean_deg": 120.0,
+    "mc_inv_r12": 0.8019793716099024,
+    "exact_inv_r12": 0.7978845608028654
+  },
+  "nucleon_y_junction": {
+    "sommer_476MeV": {
+      "sqrt_sigma_MeV": 475.59999999999997,
+      "eta_self_calibrated": 0.4495185139522363,
+      "b_N_core_fm": 0.5013181002874254,
+      "r_vmd_fm": 0.6234687904240864,
+      "delta_r_pi2_fm2": 0.08076102801367349,
+      "r_p_charge_fm": 0.8489959942911038,
+      "r_p_rel_err_pct": 0.980790281427754,
+      "qcd_pieces": {
+        "T_kin_MeV": 1087.937055884594,
+        "V_Y_MeV": 727.1185509064235,
+        "V_C_MeV": -444.7702365074511,
+        "E_self_MeV": -418.7012992308007,
+        "V_hyp_MeV": -92.49841595110881,
+        "E_QCD_total_MeV": 859.0856551016569,
+        "omega_q_MeV": 362.6456852948647
+      },
+      "M_higgs_p_MeV": 78.65795,
+      "M_higgs_n_MeV": 80.94205,
+      "M_higgs_iso_MeV": 79.8,
+      "bare_valence_uud_MeV": 8.99,
+      "em_proton": {
+        "E_pair_coul_MeV": 0.0,
+        "E_hyp_em_MeV": -0.599994269596005,
+        "E_self_vmd_MeV": 1.1284771679390266,
+        "E_EM_total_MeV": 0.5284828983430216
+      },
+      "em_neutron": {
+        "E_pair_coul_MeV": -0.7639364306641245,
+        "E_hyp_em_MeV": -0.4499957021970038,
+        "E_self_vmd_MeV": 0.752318111959351,
+        "E_EM_total_MeV": -0.4616140209017773
+      },
+      "delta_E_EM_np_MeV": -0.9900969192447989,
+      "delta_M_q_np_MeV": 2.2841,
+      "M_p_MeV": 938.2720879999999,
+      "M_n_MeV": 939.5660910807551,
+      "M_Delta_MeV": 1114.489743650841,
+      "Delta_M_np_MeV": 1.2940030807551466,
+      "frac_QCD_proton": 0.9156039768089712,
+      "frac_Higgs_proton": 0.08383277197093814,
+      "frac_Higgs_iso": 0.08499134897668757,
+      "frac_EM_proton": 0.0005632512200906712,
+      "frac_bare_valence_uud": 0.009581442435491059,
+      "omega_p_rad_s": 1.4254862414249325e+24,
+      "glueball_to_proton_ratio": 1.7968754741229462
+    },
+    "legacy_440MeV": {
+      "sqrt_sigma_MeV": 440.0,
+      "eta_self_calibrated": 0.39355887328911665,
+      "b_N_core_fm": 0.5086575319210658,
+      "r_vmd_fm": 0.6234687904240864,
+      "delta_r_pi2_fm2": 0.08076102801367349,
+      "r_p_charge_fm": 0.8533503649888344,
+      "r_p_rel_err_pct": 1.498705321300557,
+      "qcd_pieces": {
+        "T_kin_MeV": 1072.2391862133982,
+        "V_Y_MeV": 637.1716233750997,
+        "V_C_MeV": -439.03630066914184,
+        "E_self_MeV": -320.13375704331486,
+        "V_hyp_MeV": -91.16375410597854,
+        "E_QCD_total_MeV": 859.0769977700626,
+        "omega_q_MeV": 357.41306207113274
+      },
+      "M_higgs_p_MeV": 78.65795,
+      "M_higgs_n_MeV": 80.94205,
+      "M_higgs_iso_MeV": 79.8,
+      "bare_valence_uud_MeV": 8.99,
+      "em_proton": {
+        "E_pair_coul_MeV": 0.0,
+        "E_hyp_em_MeV": -0.5913369380007282,
+        "E_self_vmd_MeV": 1.1284771679390266,
+        "E_EM_total_MeV": 0.5371402299382985
+      },
+      "em_neutron": {
+        "E_pair_coul_MeV": -0.7529135737251327,
+        "E_hyp_em_MeV": -0.44350270350054616,
+        "E_self_vmd_MeV": 0.752318111959351,
+        "E_EM_total_MeV": -0.4440981652663277
+      },
+      "delta_E_EM_np_MeV": -0.9812383952046262,
+      "delta_M_q_np_MeV": 2.2841,
+      "M_p_MeV": 938.2720880000008,
+      "M_n_MeV": 939.5749496047962,
+      "M_Delta_MeV": 1111.6696801370008,
+      "Delta_M_np_MeV": 1.3028616047953392,
+      "frac_QCD_proton": 0.9155947499208372,
+      "frac_Higgs_proton": 0.08383277197093807,
+      "frac_Higgs_iso": 0.08499094803992692,
+      "frac_EM_proton": 0.00057247810822472,
+      "frac_bare_valence_uud": 0.009581442435491049,
+      "omega_p_rad_s": 1.425486241424934e+24,
+      "glueball_to_proton_ratio": 1.6623742821995282
+    }
+  },
+  "v42_zero_param_extensions": {
+    "chiral_bagfree_y_junction": {
+      "m_V_bar_MeV": 778.96,
+      "sqrt_sigma_res_MeV": 439.4811180003603,
+      "diff_vs_legacy_440_pct": -0.11792772719083834,
+      "M_N_chiral_MeV": 905.2287672247091,
+      "M_N_chiral_rho_MeV": 900.9290003063418,
+      "M_N_chiral_440_MeV": 906.2975433191318,
+      "R_0Y_fm": 0.2179860851505633,
+      "d_qq_equilateral_fm": 0.3775629748238112,
+      "M_N_resonator_32_MeV": 954.0272650191922,
+      "M_N_chiral_plus_sigma_piN_MeV": 950.2287672247091,
+      "M0_ref_lattice_sigma45_MeV": 893.272088,
+      "M0_ref_RoySteiner_sigma59p1_MeV": 879.172088,
+      "chiral_excess_vs_lattice_pct": 1.338526008517697,
+      "chiral_excess_vs_RoySteiner_pct": 2.9637746216425733,
+      "model_choices": "Regge intercept alpha_0 = 1/2 in m_V^2 = pi sigma; quadrature (squared-mass) addition for the baryon"
+    },
+    "qcd_rg_isovector_bridge": {
+      "Lambda_MSbar_Nf3_GeV": 0.332,
+      "mu_0_GeV": 2.0,
+      "mu_Y_GeV": 0.9052287672247091,
+      "alpha_s_2GeV": 0.29391642579731847,
+      "alpha_s_muY": 0.5140126037848967,
+      "R_m_3loop": 1.3783318583294142,
+      "gamma_vir_IR": 0.7071067811865475,
+      "g_S_RG_2GeV": 0.9746278037501844,
+      "g_S_RG_1loop_2GeV": 0.8469631008149519,
+      "FLAG_g_S_2GeV": 1.085,
+      "FLAG_g_S_err": 0.114,
+      "pull_vs_FLAG_sigma": -0.9681771600861011,
+      "Delta_M_q_RG_MeV": 2.4463157874129626,
+      "BMW_Delta_M_q_MeV": 2.52,
+      "BMW_Delta_M_q_err": 0.3,
+      "pull_vs_BMW_strong_sigma": -0.24561404195679132,
+      "Delta_M_np_RG_MeV": 1.4562188681681638
+    },
+    "electroweak_spin_observables": {
+      "p0_jacobi_MeV": 321.3863707075763,
+      "melosh_sigma_z": 0.7659833548374153,
+      "g_A_Melosh": 1.2766389247290255,
+      "g_A_exp": 1.2754,
+      "g_A_rel_err_pct": 0.09714009165951275,
+      "g_A_band_bN_pm10pct": [
+        1.232656321712705,
+        1.314887653184339
+      ],
+      "g_A_band_mq_280_350": [
+        1.2304135941890366,
+        1.321608322664761
+      ],
+      "g_A_at_R0Y_chiral_core": 0.9163141471260894,
+      "g_A_status": "MODEL band; approximate Melosh factor, size-dependent",
+      "cloudy_core_mp3": {
+        "P_Npi": 0.7122727631580477,
+        "P_Deltapi": 0.41617183834883487,
+        "Z2_core": 0.46982665148626673,
+        "Z2_dmu_pi": 0.7387395217608281,
+        "mu_p_muN": 2.6199102709247124,
+        "mu_n_muN": -1.9357508264343892,
+        "mu_p_over_mu_n": -1.353433631615971
+      },
+      "cloudy_core_chiral": {
+        "P_Npi": 0.7122727631580477,
+        "P_Deltapi": 0.41617183834883487,
+        "Z2_core": 0.46982665148626673,
+        "Z2_dmu_pi": 0.7387395217608281,
+        "mu_p_muN": 2.68857813782016,
+        "mu_n_muN": -1.9794450062307758,
+        "mu_p_over_mu_n": -1.3582484632597613
+      },
+      "cloudy_vmd_mp3": {
+        "P_Npi": 0.2734739191363796,
+        "P_Deltapi": 0.1376271661865017,
+        "Z2_core": 0.7086664523195267,
+        "Z2_dmu_pi": 0.5167065773168371,
+        "mu_p_muN": 2.8809767014042906,
+        "mu_n_muN": -2.074357920436565,
+        "mu_p_over_mu_n": -1.3888522674997024
+      },
+      "mu_p_bracket_mid_muN": 2.784777419612225,
+      "mu_p_exp_muN": 2.7928473446,
+      "mu_p_mid_rel_err_pct": -0.2889497345201638,
+      "mu_n_exp_muN": -1.91304273,
+      "rn_sq_Foldy_pred_fm2": -0.12807359572750998,
+      "rn_sq_Foldy_exp_mun_fm2": -0.1265711773776047,
+      "rn_sq_static_pion_core_fm2": -0.07055186253575788,
+      "rn_sq_exp_fm2": -0.1161,
+      "rn_sq_exp_err_fm2": 0.0022,
+      "rn_sq_Foldy_pull_sigma": -5.442543512504539,
+      "rn_sq_Foldy_rel_pct": -10.31317461456502,
+      "rn_sq_status": "TENSION (pure Foldy term)"
+    }
+  },
+  "damour_donoghue_wep": {
+    "bodies": {
+      "Ti48": {
+        "Z": 22,
+        "A": 48,
+        "Q_e": 0.0022751173602808595,
+        "Q_mhat": 0.08258455045043678,
+        "Q_QCD": 0.9151403321892824
+      },
+      "Pt195": {
+        "Z": 78,
+        "A": 195,
+        "Q_e": 0.004277748212091456,
+        "Q_mhat": 0.08524832476278332,
+        "Q_QCD": 0.9104739270251252
+      },
+      "Be9": {
+        "Z": 4,
+        "A": 9,
+        "Q_e": 0.000718014297394091,
+        "Q_mhat": 0.07535635160280062,
+        "Q_QCD": 0.9239256340998053
+      },
+      "Rb85": {
+        "Z": 37,
+        "A": 85,
+        "Q_e": 0.0029612714873724698,
+        "Q_mhat": 0.08397836508538406,
+        "Q_QCD": 0.9130603634272435
+      },
+      "Rb87": {
+        "Z": 37,
+        "A": 87,
+        "Q_e": 0.002869272490222777,
+        "Q_mhat": 0.0839452181678979,
+        "Q_QCD": 0.9131855093418794
+      },
+      "Earth": {
+        "Z": 14,
+        "A": 28,
+        "Q_e": 0.0019182309744108952,
+        "Q_mhat": 0.08084491403286591,
+        "Q_QCD": 0.9172368549927232
+      }
+    },
+    "dQ_QCD_Ti_Pt": 0.0046664051641571724,
+    "dQ_mhat_Ti_Pt": 0.002663774312346545,
+    "eta_WEP_UPD_exact": 0.0,
+    "MICROSCOPE_pull": 0.5555555555555555,
+    "EotWash_pull": -0.16666666666666666,
+    "StanfordRb_pull": -0.3076923076923077
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "version": "Master-Functional v5 (Cartan-Worldline)",
+  "checks": {
+    "check1_cartan_connection": {
+      "status": "PASS",
+      "top_left_Riemann_deSitter_residual": 0,
+      "top_right_torsion_residual": 0,
+      "bottom_left_torsion_cov_residual": 0,
+      "bottom_right_residual": 0,
+      "local_SO31_boost_covariance_residual": 0,
+      "poincare_sigma0_exact_limit": true,
+      "nonabelian_bianchi_residual": 0
+    },
+    "check2_macdowell_mansouri_unimodular": {
+      "status": "PASS",
+      "mm_expansion_residual": 0,
+      "palatini_eh_ratio_eh_sum_over_R": "16",
+      "volume_constant_coeff": 96,
+      "unimodular_sdiff_kills_volume_variation": true
+    },
+    "check3_gauge_invariance_contours": {
+      "status": "PASS",
+      "closed_loop_trace_residual": 0,
+      "naive_open_trace_violation_witness": -1,
+      "matter_anchored_open_contour_residual": 0,
+      "closed_null_horizon_contour_residual": 0
+    },
+    "check4_schwinger_worldline_measure": {
+      "status": "PASS",
+      "rho_LW2_formula": "1 - cos(tau) - (1/2)*tau*sin(tau)",
+      "laplace_to_G_LW2_residual": 0,
+      "uv_taylor_series": "-tau**6/360 + tau**4/24",
+      "uv_taylor_residual": 0,
+      "I1_momentum_and_tau_space": "pi/4",
+      "I0_half_momentum_and_tau_space": "1/4",
+      "N_G_derived": 48,
+      "shielding_ratio_MUV_over_mu_floor": "8*sqrt(3)",
+      "shielding_ratio_float": 13.856406460551018,
+      "first_sign_flip_tau_star": 6.283185307179586,
+      "rho_before_tau_star": 0.3136400922100767,
+      "rho_after_tau_star": -0.3136317644308096
+    },
+    "check5_sigma3_bsw_wdw": {
+      "status": "PASS",
+      "wdw_constraint_residual": 0,
+      "canonical_hamiltonian_residual": 0
+    },
+    "check6_ir_phase_vector_U_mu": {
+      "status": "PASS",
+      "unit_timelike_norm_residual": 0,
+      "frobenius_zero_vorticity_residual": 0
+    }
+  },
+  "ALL_CHECKS_PASSED": true
+}

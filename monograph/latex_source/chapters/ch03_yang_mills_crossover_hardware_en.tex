@@ -1,0 +1,345 @@
+\chapter[Non-Perturbative $SU(3)$ Yang--Mills, Crossover Window, and Quantum Hardware]{Non-Perturbative $SU(3)_c$ Yang--Mills Dynamics, Voronoi--Delaunay Complexes, the Open Crossover Window, and Truncated Quantum Hardware Benchmarks}
+\label{ch:yang_mills_hardware}
+
+\section{Why Pure Glue Has Mass---and Where the Hardest Gap Still Lies}
+\label{sec:ch3_opening}
+
+Step away from gravitation by taking the flat-spacetime decoupling limit $G \to 0$, and the non-Abelian color sector $SU(3)_c$ of the master-functional $\mathbf{\Psi}[\Sigma]$ stands completely on its own~\cite{PavliukMonograph,PavliukPaper2}. Its classical Lagrangian contains massless spin-1 gluons and zero dimensionful parameters. Yet the physical world observed inside every proton, neutron, and lattice simulation looks nothing like a gas of massless color waves: isolated color charges never propagate to infinity, chromoelectric flux collapses into narrow confining strings of tension $\sigma$, and the lightest physical color-singlet excitation---the scalar $J^{PC} = 0^{++}$ glueball---acquires a strictly positive mass gap $\Delta > 0$ near $1.6$--$1.7\,\mathrm{GeV}$.
+
+\begin{intuitionbox}{The Two Faces of Non-Perturbative Confinement}
+At very short distances ($r \ll 0.1\,\mathrm{fm}$), asymptotic freedom drives the $SU(3)_c$ coupling small and perturbation theory works cleanly. At large distances ($r \gtrsim 0.5\,\mathrm{fm}$), strong coupling confines quarks automatically and produces a spectral gap. The deep mathematical difficulty of four-dimensional Yang--Mills theory sits squarely in the \emph{middle}: bridging weak-coupling ultraviolet control smoothly across the intermediate crossover window ($\beta = 6/g_0^2 \in [5.4, 6.2]$) into strong-coupling infrared confinement without losing reflection positivity or encountering a hidden phase transition.
+\end{intuitionbox}
+
+This chapter lays out the complete non-perturbative $SU(3)_c$ architecture of Unified Phase Dynamics with total epistemic candor---separating rigorously established finite-cutoff theorems from approximate renormalization models, finite-volume Monte Carlo audits, phenomenological glueball spectra, truncated quantum hardware benchmarks, and the single pure-mathematics continuum lemma that remains explicitly open. Section~\ref{sec:ch3_measure_os2} establishes gravity decoupling, audits continuum fakeon versus local heat-kernel reflection positivity (OS2), and states the conditional spectral-gap proposition. Section~\ref{sec:ch3_floor_crossover} contrasts approximate finite-step blocking from the physical ultraviolet coherence floor $a_{\min} = r_0 = 2\ell_P$ with a quantitative map of the \textbf{open crossover window}---incorporating conditional strong-coupling estimates, heuristic Balaban Peierls thresholds, and a fresh independent four-dimensional $SU(3)$ Monte Carlo rerun on $4^4$ and $6^4$ lattices. Section~\ref{sec:ch3_vortices_glueballs} develops $\mathbb{Z}_3$ center-vortex condensation, adjoint screening, the circular flux-loop and radial Nambu--Goto ground-state models, finite-core L\"uscher regularization, multi-state Casimir Salpeter spectroscopy, and the two-loop renormalization-group scale bridge. Section~\ref{sec:ch3_voronoi} constructs four-dimensional foliated and three-dimensional Hamiltonian Voronoi--Delaunay gauge complexes, quantifying their two-order-of-magnitude rotational isotropy restoration alongside exact reflection positivity. Finally, Section~\ref{sec:ch3_ibm_hardware} audits live executions on 156-qubit IBM Heron~r2 superconducting processors strictly as hardware benchmarks of truncated few-plaquette Kogut--Susskind models rather than continuum four-dimensional $SU(3)$ mass-gap verifications.
+
+\section{Gravity Decoupling, Loop-Space Measure, and Reflection Positivity}
+\label{sec:ch3_measure_os2}
+
+\subsection{Autonomous $G \to 0$ Decoupling of Pure $SU(3)_c$ Glue}
+
+Recall from Chapter~2 that the one-loop induced Einstein--Hilbert supertrace evaluates to $A_1 = N_s(1 - 6\xi) + N_{\mathrm{Weyl}} - 4 N_v$. In the pure color-gauge limit with zero matter multiplets ($N_s = 0$, $N_{\mathrm{Weyl}} = 0$, $N_v = 8$ gluons), this coefficient is strictly negative, $\mathcal{A}_1 = -4 N_v = -32 < 0$ \tagDerived. Pure $SU(3)_c$ glue therefore cannot induce attractive gravitation by itself; setting $G \to 0$ on flat Euclidean $\mathbb{R}^4$ ($g_{\mu\nu}^E = \delta_{\mu\nu}$) isolates an autonomous non-Abelian gauge theory whose gauge-invariant observables are traced Wilson loop holonomies,
+\begin{equation}
+  W_R[\gamma] \;\equiv\; \frac{1}{d_R}\,\mathrm{Tr}_R\!\left[\mathcal{P}\exp\!\left(i g_0 \oint_\gamma A_\mu^a(x)\,T_R^a\,dx^\mu\right)\right],
+  \label{eq:ch3_wilson_loop}
+\end{equation}
+in irreducible representations $R = (p, q)$ of dimension $d_{(p,q)} = \frac{1}{2}(p+1)(q+1)(p+q+2)$ and quadratic Casimir $C_2(p,q) = \frac{1}{3}(p^2 + q^2 + p q + 3p + 3q)$.
+
+\subsection{Continuum Regulator Audit: $G_{\mathrm{LW}}^{(2)}$ vs.\ Entire $\mathcal{E}_2$}
+
+In continuum loop-space perturbation theory, the choice of ultraviolet form factor $F(k_E)$ governs both Wick rotation and Osterwalder--Schrader reflection positivity (OS2)~\cite{OsterwalderSchrader1973}. Consider the Euclidean Schwinger two-point function at spatial momentum $\omega = |\mathbf{k}| s_{\min}^{1/2} = 1$,
+\begin{equation}
+  S(\tau; \omega) \;=\; \frac{1}{\pi}\int_0^\infty dk_4\,\cos(k_4 \tau)\,\frac{F(k_4^2 + \omega^2)}{k_4^2 + \omega^2}.
+  \label{eq:ch3_schwinger_def}
+\end{equation}
+Under an entire quartic exponential form factor $\mathcal{E}_2(k_E) = \exp(-s_{\min}^2 k_E^4)$, complex-plane rays $k = R e^{i\theta}$ explode along the wedge $\theta \in (22.5^\circ, 67.5^\circ)$---reaching $\max_\theta |\mathcal{E}_2(3 e^{i\theta})| = e^{+81} = \PtwoMaxAbsEtwo$ already at $R = 3$---while Eq.~\eqref{eq:ch3_schwinger_def} dips negative ($\min S_{\mathcal{E}_2}(\tau; 1) = \PtwoSEtwomin$) and yields a negative $10\times 10$ Hankel reflection eigenvalue ratio $\lambda_{\min}/\lambda_{\max} = \PtwoEtwoHankel$ (Fig.~\ref{fig:ch3_p02}(a)) \tagDerived.
+
+Replacing $\mathcal{E}_2$ with the postulated rational double-quartic Lee--Wick / Anselmi fakeon propagator~\cite{LeeWick1969,AnselmiPiva2018UV} $G_{\mathrm{LW}}^{(2)}(k) = [k^2(1 + s_{\min}^2 k^4)^2]^{-1}$ ($s_{\min} = \PtwoSminBfour\,\mathrm{m}^2$, $M_{\mathrm{UV}} = \PtwoMuvBfour\,\mathrm{GeV}$) eliminates complex-plane growth wedges completely ($\max_\theta |F_{\mathrm{LW}}^{(2)}(3e^{i\theta})| = \PtwoMaxAbsLWtwo$) \tagPostulate\tagDerived. Using exact partial fractions at $s_{\min} = 1$, $z = k_4^2 + \omega^2$,
+\begin{equation}
+  \frac{1}{z(1 + z^2)^2} \;=\; \frac{1}{z} - \frac{1}{2(z - i)} - \frac{1}{2(z + i)} + \frac{i}{4(z - i)^2} - \frac{i}{4(z + i)^2},
+  \label{eq:ch3_pf_lw2}
+\end{equation}
+contour integration over the upper half-plane poles $k_4 = i\omega$ and $k_4 = i p_\pm$ ($p_+ = \sqrt{\omega^2 + i}$, $\operatorname{Re} p_+ > 0$) yields the closed-form Schwinger function verified against adaptive quadrature to relative error $\PtwoPFRelErr$:
+\begin{equation}
+  S_{\mathrm{LW}}^{(2)}(\tau; \omega) \;=\; \frac{e^{-\omega\tau}}{2\omega}
+  - \operatorname{Re}\!\left[\frac{e^{-p_+\tau}}{2 p_+} + \frac{i}{4}\left(\frac{1}{2 p_+^3} + \frac{\tau}{2 p_+^2}\right)e^{-p_+\tau}\right].
+  \label{eq:ch3_slw2_exact}
+\end{equation}
+Pointwise, $S_{\mathrm{LW}}^{(2)}(\tau; 1)$ stays strictly positive across $\tau \in [0, 12]\sqrt{s_{\min}}$ ($\min S_{\mathrm{LW}}^{(2)} = \PtwoSLWmin > 0$), while its infrared Hankel reflection residual shrinks to $\PtwoLWtwoHankelIR$ and vanishes in the pure-glue decoupling limit $s_{\min} \to 0$.
+
+\subsection{Exact Lattice Heat-Kernel OS2 and Conditional Spectral Gap}
+
+To obtain a non-perturbative measure completely free of Gribov ambiguities and finite-cutoff Hankel residuals, we pass to a discrete gauge complex of spacing $a > 0$ carrying Haar-distributed $SU(3)$ link holonomies $U_\ell$ and the Menotti--Onofri heat-kernel plaquette weight at bare coupling $\beta = 6/g_0^2$ \tagDerived:
+\begin{equation}
+  K_\beta(U_{\partial p}) \;=\; \sum_{(p,q)} w_{(p,q)}(\beta)\,\chi_{(p,q)}(U_{\partial p}),
+  \qquad
+  w_{(p,q)}(\beta) \;=\; d_{(p,q)}\,\exp\!\left(-\frac{C_2(p,q)}{2\beta}\right) \;>\; 0.
+  \label{eq:ch3_heat_kernel}
+\end{equation}
+Every character weight is strictly positive across all representations (verified explicitly across all 16 low-lying representations $0 \le p, q \le 3$ at $\beta = 6.0$; Table~\ref{tab:ch3_uv_os2}). By the Osterwalder--Seiler theorem~\cite{OsterwalderSeiler1978}, every finite-spacing measure $d\mu_{\Lambda,a}(U) = Z_{\Lambda,a}^{-1}\prod_p K_\beta(U_{\partial p})\prod_\ell dU_{\mathrm{Haar}}(\ell)$ obeys exact reflection positivity $\langle (\Theta F)\,F \rangle_{\Lambda,a} \ge 0$, defining a self-adjoint contraction transfer operator $\hat{T} = e^{-a\hat{H}}$ ($0 \le \hat{T} \le \mathbf{I}$). Compactness of the projective gauge-orbit space $\overline{\mathcal{A}/\mathcal{G}}$~\cite{Ashtekar1995} guarantees tightness of normalized measures and weak-subsequential limit points.
+
+\begin{theorembox}{Conditional Spectral Gap from Reflection Positivity and Area Law}
+If a reflection-positive Euclidean $SU(3)$ measure satisfies a strictly positive fundamental Wilson area law $\langle W_{\mathbf{3}}(R \times T)\rangle \le C(R)e^{-\sigma_{\mathrm{phys}} R T}$ ($\sigma_{\mathrm{phys}} > 0$) and exponential decay of the connected scalar glueball correlator $G_c(t) = \int_0^\infty e^{-E t}\,d\mu_{\mathcal{O}}(E) \le A e^{-\Delta t}$, then the spectral measure $d\mu_{\mathcal{O}}(E)$ vanishes identically on $(0, \Delta)$, giving a physical Hamiltonian mass gap $\mathrm{spec}(\hat{H}) \cap (0, \Delta) = \emptyset$~\cite{Glimm1987} \tagDerived.
+\end{theorembox}
+
+\begin{table}[!htbp]
+\centering
+\caption[Ultraviolet regulator and reflection-positivity comparison]{Quantitative audit of continuum ultraviolet regulators versus the local lattice heat-kernel measure.}
+\label{tab:ch3_uv_os2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Regulator / Measure & Complex Bound $\max|F|(R=3)$ & $\min S(\tau; 1)$ on $[0, 12]$ & Hankel $\lambda_{\min}/\lambda_{\max}$ & Epistemic Status \\
+\midrule
+Entire quartic $\mathcal{E}_2(k) = e^{-s_{\min}^2 k^4}$ & $\PtwoMaxAbsEtwo$ (wedge blow-up) & $\PtwoSEtwomin$ (negative dip) & $\PtwoEtwoHankel$ (UV failure) & \tagDerived\ (rejected) \\
+Fakeon $G_{\mathrm{LW}}^{(2)}(k)$ ($M_{\mathrm{UV}} = \PtwoMuvBfour\,\mathrm{GeV}$) & $\PtwoMaxAbsLWtwo$ (bounded) & $\PtwoSLWmin > 0$ & $\PtwoLWtwoHankelIR$ ($\to 0$ as $s_{\min}\to 0$) & \tagPostulate/\tagDerived \\
+Lattice heat kernel $K_\beta(U_{\partial p})$ ($\beta = 6.0$) & Local $a > 0$ & Strictly positive & $\ge 0$ (exact OS2, all $a > 0$) & \tagDerived \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Physical UV Floor, Approximate Blocking, and the Open Crossover Window}
+\label{sec:ch3_floor_crossover}
+
+\subsection{Finite Blocking from the Physical Coherence Floor $a_{\min} = r_0 = 2\ell_P$}
+
+In a physical universe endowed with the postulated vacuum coherence length $a_{\min} = r_0 = 2\ell_P$, the ultraviolet cutoff sits at $\mu_{\mathrm{UV}} = M_{\mathrm{Pl}}/2 = \PtwoMuUVrZero\,\mathrm{GeV}$ \tagPostulate. Evaluating pure $SU(3)_c$ two-loop running ($N_c = 3$, $n_f = 0$, $b_0 = 11$, $b_1 = 102$, $\Lambda_{\mathrm{YM}} = 0.250\,\mathrm{GeV}$) at $\mu_{\mathrm{UV}}$ places the bare theory deep inside asymptotic freedom \tagDerived:
+\begin{equation}
+  \alpha_s(r_0) = \PtwoAlphaSrZero,
+  \qquad
+  \beta(r_0) = \frac{6}{4\pi\alpha_s(r_0)} = \PtwoBetaWrZero,
+  \qquad
+  c_{\mathrm{fund}}(r_0) = \exp\!\left(-\frac{4}{\beta(r_0)}\right) = \PtwoCFundrZero > 0.
+  \label{eq:ch3_floor_params}
+\end{equation}
+Integrating the two-loop running ODE downward from $\alpha_s(r_0)$ to $\alpha_s(\mu_{\mathrm{conf}}) = 1$ requires $N_{\mathrm{MK}} = \PtwoNMKSteps$ dyadic blocking steps to reach $\mu_{\mathrm{conf}} = \PtwoMuConfGeV\,\mathrm{GeV}$, where 't~Hooft--Tomboulis twisted vortex condensation~\cite{tHooft1979,Tomboulis1983,TomboulisYaffe1985} suppresses the twisted magnetic vortex free energy to $F_{\mathrm{vortex}}(1.5\,\mathrm{fm}) = \PtwoFVortex \ll 1$ (Fig.~\ref{fig:ch3_p02}(b)). The epistemic status of this flow is as follows: real-space Tomboulis--Migdal--Kadanoff blocking is an \textbf{approximate} renormalization scheme \epbadge{updTagModel}{APPROX}, not a rigorous infinite-volume continuum proof as $r_0 \to 0$.
+
+Similarly, bridging the strong-coupling plaquette expansion $\langle P\rangle_{\mathrm{SC}}(\beta) = \frac{\beta}{18} + \frac{\beta^2}{216}$~\cite{Creutz1983} smoothly onto perturbative weak coupling $\langle P\rangle_{\mathrm{WC}}(\beta) = 1 - \frac{2}{\beta} - \frac{1.22}{\beta^2} - \frac{2.96}{\beta^3}$ via a $C^\infty$ crossover parametrization matches 16 published 4D $SU(3)$ lattice plaquettes across $\beta \in [1, 10]$~\cite{Boyd1996,NeccoSommer2002} to RMS $\PtwoBridgePlaqRMS$, displays a smooth finite specific-heat peak $C_V = \PtwoBridgeCVPeak$ at $\beta_c = \PtwoBridgeBetaC$, reproduces eight Necco--Sommer string tensions across $\beta \in [5.7, 6.92]$ via tadpole-improved two-loop scaling ($\beta_{\mathrm{eff}} = \beta\langle P\rangle$) to $\PtwoBridgeSigRMS\%$ RMS, and keeps the heat-kernel transfer weight strictly positive everywhere ($\min c_{\mathrm{fund}} = \PtwoBridgeCFundMin > 0$; Fig.~\ref{fig:ch3_p02}(c)) \tagModel\tagConsist.
+
+\subsection{The Crossover Window: What Is Open---and Independent $4^4/6^4$ Monte Carlo Audit}
+\label{sec:ch3_crossover_open}
+
+Why, despite decades of constructive field theory, does a pure-mathematics proof of the continuum $a \to 0$ mass gap on $\mathbb{R}^4$ remain unsolved? Computing the exact boundaries of the known analytic expansions exposes the gap in stark numerical relief (Table~\ref{tab:ch3_crossover_map}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Infrared strong-coupling boundary (\epbadge{updTagPost}{ESTIMATE}, conditional on $K_{\mathrm{surf}} = 6$):} In the Koteck\'y--Preiss polymer cluster expansion~\cite{KoteckyPreiss1986}, choosing surface-entropy constant $K_{\mathrm{surf}} = 6$ and plaquette weight $3 u^n$ yields a conditional convergence radius $u_{\mathrm{crit}} = \StThreeUKP$, corresponding to bare Wilson coupling $\beta_{\mathrm{KP}} = \StThreeBetaKP$ and strong-coupling string tension $\sigma a^2 = -\ln u_{\mathrm{crit}} = \StThreeSigmaKP$. Under the far stricter, assumption-free lattice-animal combinatorial bound $u < 1/(24 e^2) = \StThreeUAnimal$, the guaranteed strong-coupling domain terminates even lower. In either case, convergent strong-coupling expansions do \emph{not} reach the crossover region $\beta \in [5.4, 6.2]$.
+  \item \textbf{Ultraviolet weak-coupling Peierls boundary (heuristic \epbadge{updTagModel}{APPROX}):} Conversely, in Ba\l{}aban's multiscale ultraviolet renormalization group~\cite{Balaban1989}, a heuristic single-plaquette Peierls small-field threshold with $p_{\max} = 0.85$ (as well as $L^2$ super-cell scaling extrapolations) demands $\beta_{\mathrm{P}} = 6(1 + \ln 23)/p_{\max}^2 = \StThreeBetaPeierls$---a factor of $\StThreePeierlsDeficit\times$ above $\beta = 5.6$.
+  \item \textbf{The open continuum lemma $\mathcal{L}_{\mathrm{cross}}$ \tagOpen:} Between $\beta \lesssim \StThreeBetaKP$ and $\beta \gtrsim \StThreeBetaPeierls$, no known analytic expansion simultaneously controls all scales uniformly as $a \to 0$. Establishing a uniform-in-$a$ crossover lemma $\mathcal{L}_{\mathrm{cross}}$ ruling out non-analytic bulk transitions and preserving $\sigma_{\mathrm{phys}} > 0$ into the $\beta \to \infty$ scaling limit remains explicitly \textbf{open} \tagOpen.
+\end{enumerate}
+
+To audit the crossover window $\beta \in [5.2, 6.2]$ directly at finite volume without relying on any unverified archival run, we executed an \textbf{independent} vectorized 4D $SU(3)$ Wilson-action Monte Carlo simulation using exact Cabibbo--Marinari~\cite{CabibboMarinari1982} three-subgroup updates with Kennedy--Pendleton~\cite{KennedyPendleton1985} heat-bath sampling (independent per-point deterministic RNG seeds derived from base seed \texttt{20261202}, exact Gram--Schmidt reunitarization keeping $|U^\dagger U - \mathbf{1}| < 10^{-13}$ and $|\det U - 1| < 10^{-13}$) on periodic $4^4$ ($1{,}536$ plaquettes; $60$ thermalization + $500$ measurement sweeps per $\beta$) and $6^4$ ($7{,}776$ plaquettes; $50$ thermalization + $400$ measurement sweeps per $\beta$) lattices, with $20$-block binned jackknife uncertainties and Madras--Sokal integrated autocorrelation times $\tau_{\mathrm{int}}$ \tagConsist:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Strong-coupling and weak-coupling reference checks:} At $\beta = 2.0$ on $4^4$ ($60$ hot-start thermalization + $500$ measurements, $\tau_{\mathrm{int}} = \StThreeMcPlaqTwoTau$), the rerun measures $\langle P\rangle = \StThreeMcPlaqTwo \pm \StThreeMcPlaqTwoErr$, consistent with the second-order strong-coupling expansion $\langle P\rangle_{\mathrm{SC}}^{(2)}(\beta) = \frac{\beta}{18} + \frac{\beta^2}{216} = 0.1296$ (Creutz textbook reference~\cite{Creutz1983}, up to $\mathcal{O}(\beta^3)$ corrections). At $\beta = 6.0$, the rerun measures $\langle P\rangle(4^4) = \StThreeMcPlaqSixFour \pm \StThreeMcPlaqSixFourErr$ and $\langle P\rangle(6^4) = \StThreeMcPlaqSix \pm \StThreeMcPlaqSixErr$, sitting slightly above Necco and Sommer's effectively infinite-volume benchmark $0.5937$~\cite{NeccoSommer2002} with the expected small-lattice finite-volume offset decreasing from $4^4$ to $6^4$.
+  \item \textbf{Finite-size scaling of specific heat and Binder cumulant:} Across $\beta \in [5.2, 6.2]$, the binned-jackknife plaquette specific heat $C_V(\beta, L) = 6 L^4 \beta^2 (\langle P^2\rangle - \langle P\rangle^2)$ peaks at $C_V^{\max}(4^4) = \StThreeCvMaxFour \pm \StThreeCvMaxFourErr$ ($\beta = \StThreeCvMaxFourBeta$, $\tau_{\mathrm{int}} = \StThreeCvMaxFourTau$, elevated by proximity to the $N_\tau = 4$ finite-temperature $\mathbb{Z}_3$ deconfinement transition at $\beta_c(N_\tau = 4) \approx 5.69$~\cite{Boyd1996}; note that $\tau_{\mathrm{int}} \approx 51$ across $500$ measurements corresponds to only $\sim 5$ effective independent samples, so the nominal jackknife uncertainty on this $4^4$ peak underestimates its true statistical error) and $C_V^{\max}(6^4) = \StThreeCvMaxSix \pm \StThreeCvMaxSixErr$ ($\beta = \StThreeCvMaxSixBeta$, $\tau_{\mathrm{int}} = \StThreeCvMaxSixTau$). Taking finite-sample autocorrelation into account (with single-run peak ratio $\StThreeCvRatio$ at $\beta = 5.6$ and $0.7$--$1.0$ at $\beta = 5.4$--$5.5$), the peak ratio $C_V^{\max}(6^4)/C_V^{\max}(4^4)$ is $\mathcal{O}(1)$ ($\approx 0.6$--$1$ depending on statistics)---far below the $L^4$ scaling $(6/4)^4 = \StThreeFirstOrderRatio$ required by a first-order bulk phase transition---while the Challa--Landau--Binder energy cumulant~\cite{ChallaLandauBinder1986} on $6^4$ stays near the Gaussian unimodal limit $2/3$ throughout ($\min B_4(6^4) = \StThreeMinBinderSix \pm \StThreeMinBinderSixErr$ at $\beta = \StThreeMinBinderSixBeta$).
+\end{itemize}
+
+\begin{statusbox}{Scope Limit of Finite-Volume Crossover Evidence}
+The independent $4^4/6^4$ Monte Carlo rerun confirms smooth finite-volume crossover behavior across $\beta \in [5.2, 6.2]$ with no bulk first-order transition, fully consistent with four decades of lattice QCD literature~\cite{Boyd1996,NeccoSommer2002} \tagConsist. Crucially, analyticity and bounded specific heat in a fixed coupling window at finite lattice spacing $a > 0$ do \emph{not} control the $\beta \to \infty$ ($a \to 0$) limit and do not prove continuum mass-gap survival; $\mathcal{L}_{\mathrm{cross}}$ remains \tagOpen.
+\end{statusbox}
+
+\begin{table}[!htbp]
+\centering
+\caption[Quantitative map of the 4D $SU(3)$ crossover window and independent $4^4/6^4$ MC diagnostics]{Quantitative map of the 4D $SU(3)$ crossover window separating convergent strong-coupling expansions, independent finite-volume $4^4/6^4$ heat-bath Monte Carlo diagnostics (base seed \texttt{20261202}, $\ge 400$ measurements/$\beta$, $20$-block jackknife + $\tau_{\mathrm{int}}$), and heuristic ultraviolet thresholds.}
+\label{tab:ch3_crossover_map}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Regime / Diagnostic & Value / Metric & Meaning & Epistemic Tag \\
+\midrule
+Strong-coupling KP radius ($K_{\mathrm{surf}} = 6$) & $\beta_{\mathrm{KP}} = \StThreeBetaKP$, $u_{\mathrm{crit}} = \StThreeUKP$, $\sigma a^2 = \StThreeSigmaKP$ & Conditional on $K_{\mathrm{surf}} = 6$; animal bound $u < \StThreeUAnimal$ & \epbadge{updTagPost}{ESTIMATE} \\
+Independent MC $\beta = 2.0$ ($4^4$) & $\langle P\rangle = \StThreeMcPlaqTwo \pm \StThreeMcPlaqTwoErr$ ($\tau_{\mathrm{int}} = \StThreeMcPlaqTwoTau$) & Consistent with 2nd-order strong-coupling $\frac{\beta}{18}+\frac{\beta^2}{216}=0.1296$~\cite{Creutz1983} & \tagConsist \\
+Independent MC $\beta = 6.0$ ($4^4$ / $6^4$) & $\StThreeMcPlaqSixFour \pm \StThreeMcPlaqSixFourErr$ / $\StThreeMcPlaqSix \pm \StThreeMcPlaqSixErr$ & Expected finite-volume offset above inf.-vol.\ Necco--Sommer $0.5937$~\cite{NeccoSommer2002} & \tagConsist \\
+Independent MC $C_V^{\max}(4^4)$ vs.\ $C_V^{\max}(6^4)$ & $\StThreeCvMaxFour$ ($\tau_{\mathrm{int}}=\StThreeCvMaxFourTau$) vs.\ $\StThreeCvMaxSix \pm \StThreeCvMaxSixErr$ ($\beta=\StThreeCvMaxSixBeta$) & Ratio $\mathcal{O}(1)$ ($\approx 0.6$--$1$, far below $\StThreeFirstOrderRatio$); $\min B_4 = \StThreeMinBinderSix \pm \StThreeMinBinderSixErr$~\cite{ChallaLandauBinder1986} & \tagConsist\ (finite $L$) \\
+Migdal--Kadanoff $r_0$ blocking & $N_{\mathrm{MK}} = \PtwoNMKSteps$ steps, $F_{\mathrm{vortex}}(1.5\,\mathrm{fm}) = \PtwoFVortex$ & Real-space blocking approximation from $\mu_{\mathrm{UV}} = \PtwoMuUVrZero\,\mathrm{GeV}$ & \epbadge{updTagModel}{APPROX} \\
+Balaban 1-plaquette Peierls ($p_{\max} = 0.85$) & $\beta_{\mathrm{P}} = \StThreeBetaPeierls$ ($\StThreePeierlsDeficit\times$ above $\beta = 5.6$) & Heuristic single-plaquette \& $L^2$ super-cell threshold & \epbadge{updTagModel}{APPROX} (heuristic) \\
+Uniform-in-$a$ continuum crossover $\mathcal{L}_{\mathrm{cross}}$ & Gap across $\beta \in [\StThreeBetaKP, \StThreeBetaPeierls]$ as $a \to 0$ & Does not follow from finite-$a$ bounded $C_V$ & \tagOpen \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Center-Vortex Condensation, Glueball Models, and RG Scale Bridge}
+\label{sec:ch3_vortices_glueballs}
+
+\subsection{$\mathbb{Z}_3$ Center-Vortex Area Law and Exact Adjoint Screening}
+
+In four Euclidean dimensions, magnetic center vortices are closed two-dimensional worldsheets carrying flux in the center subgroup $Z(SU(3)) = \mathbb{Z}_3 = \{\mathbf{I}_3, e^{+2\pi i/3}\mathbf{I}_3, e^{-2\pi i/3}\mathbf{I}_3\}$~\cite{tHooft1979}. Whenever a vortex links a Wilson loop $\partial\Sigma$ of minimal area $A = |\Sigma|$ in representation $R = (p, q)$ of triality $k_R = (p - q) \bmod 3$, the loop trace acquires a factor $z_R \in \{e^{+2\pi i k_R/3}, e^{-2\pi i k_R/3}\}$.
+
+\begin{derivationbox}{Poisson Center-Vortex Summation for Quarks vs.\ Gluons}
+Modeling uncorrelated vortex piercings across area $A$ as a Poisson process of planar areal density $\rho_v$ with equal probabilities $1/2$ for the two non-trivial orientations $\pm 2\pi/3$, a fundamental quark loop ($R = \mathbf{3}$, $k_{\mathbf{3}} = 1$) experiences single-piercing average $\langle z_{\mathbf{3}}\rangle = \frac{1}{2}(e^{2\pi i/3} + e^{-2\pi i/3}) = -\frac{1}{2}$. Summing over all piercing numbers $n \ge 0$ gives the exact exponential area law \tagModel\tagDerived:
+\begin{equation}
+  \langle W_{\mathbf{3}}(\partial\Sigma)\rangle_{\mathrm{vortex}}
+  \;=\; \sum_{n=0}^{\infty}\frac{(\rho_v A)^n}{n!}\,e^{-\rho_v A}\left(-\frac{1}{2}\right)^n
+  \;=\; \exp\!\left(-\frac{3}{2}\rho_v A\right)
+  \quad\Longrightarrow\quad
+  \sigma \;=\; \frac{3}{2}\rho_v, \quad \rho_v \;=\; \frac{2}{3}\sigma.
+  \label{eq:ch3_vortex_area}
+\end{equation}
+For an adjoint gluon loop ($R = \mathbf{8}$, $(p, q) = (1, 1)$), triality vanishes ($k_{\mathbf{8}} = 0 \implies \langle z_{\mathbf{8}}\rangle = +1$), so the exact same summation yields asymptotic adjoint screening \tagDerived:
+\begin{equation}
+  \langle W_{\mathbf{8}}(\partial\Sigma)\rangle_{\mathrm{vortex}}
+  \;=\; \exp\!\big[-\rho_v A(1 - 1)\big] \;\equiv\; 1
+  \quad\Longrightarrow\quad
+  \sigma_{\mathbf{8}}^{\mathrm{vortex}} \;\equiv\; 0,
+  \label{eq:ch3_adjoint_screen}
+\end{equation}
+matching physical string breaking of static octet sources by vacuum gluon pair creation. Taking the quenched lattice fundamental string tension as \tagInput\ fixes $\rho_v = \PtwoRhoVSomFm\,\mathrm{fm}^{-2}$ under the Sommer convention ($\sqrt{\sigma} = 475.6\,\mathrm{MeV}$) and $\rho_v = \PtwoRhoVLegFm\,\mathrm{fm}^{-2}$ under the legacy $440\,\mathrm{MeV}$ convention.
+\end{derivationbox}
+
+\subsection{Circular Flux-Loop Model, Radial Nambu--Goto Ring, and Thick-Tube Audit}
+
+In pure $SU(3)_c$ Yang--Mills theory, the lightest color-singlet excitation ($J^{PC} = 0^{++}$) can be modeled phenomenologically as a closed circular chromoelectric flux tube of radius $R$ balancing string energy $2\pi\sigma R$ against localization energy $\hbar c/(2R)$ \tagModel:
+\begin{equation}
+  E(R) \;=\; \frac{\hbar c}{2 R} + 2\pi\sigma R,
+  \qquad
+  R_* \;=\; \frac{1}{2\sqrt{\pi}}\frac{\hbar c}{\sqrt{\sigma}},
+  \qquad
+  \frac{\Delta_{0^{++}}^{\mathrm{model}}}{\sqrt{\sigma}} \;=\; 2\sqrt{\pi} \;=\; \PtwoTwoSqrtPi.
+  \label{eq:ch3_flux_model}
+\end{equation}
+Note explicitly that Eq.~\eqref{eq:ch3_flux_model} is a \textbf{phenomenological flux-loop model} \tagModel\ (matching $\StThreeFluxCoeff\sqrt{\sigma}$), \emph{not} a rigorous Rayleigh--Ritz upper-bound theorem on the full four-dimensional Yang--Mills Hamiltonian. Quantizing the squared-mass operator $M^2 = P_R^2 c^2 + (2\pi\sigma_{\mathrm{loop}} R)^2$ in the radial S-wave ($\psi'(0) = 0$) reproduces the exact harmonic-oscillator ground state $\psi_0(R) = (4\alpha/\pi)^{1/4} e^{-\frac{1}{2}\alpha R^2}$ ($\alpha = 2\pi\sigma_{\mathrm{loop}}/(\hbar c)^2$, spectral error $\PtwoNGRelErr$) with mass $\sqrt{2\pi\sigma_{\mathrm{loop}}}$ \tagModel:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Folded fundamental double strand ($\sigma_{\mathrm{loop}} = 2\sigma$):} gives $2\sqrt{\pi} = \PtwoTwoSqrtPi$ ($+4.1\%$ above Athenodorou--Teper~\cite{AT2020} $3.405 \pm 0.021$; pull $\PtwoChenPull\sigma$ vs.\ Chen et~al.~\cite{Chen2006} $\PtwoChenLat \pm 0.097$; pull $\PtwoMPPull\sigma$ vs.\ Morningstar--Peardon~\cite{MP1999}). Under the Sommer convention ($\sqrt{\sigma} = 475.6\,\mathrm{MeV}$), this evaluates to $\Delta_{0^{++}} = \PtwoDeltaSomGeV\,\mathrm{GeV}$ (versus $\PtwoDeltaLegGeV\,\mathrm{GeV}$ at legacy $440\,\mathrm{MeV}$), showing that the familiar $1.56$ vs.\ $1.69\,\mathrm{GeV}$ shift is purely a scale-setting convention.
+  \item \textbf{Ground-state scope limit:} Switching to a color-octet Casimir ring ($\sigma_{\mathrm{loop}} = \frac{9}{4}\sigma$) yields $\PtwoNGAdjRatio$ ($\PtwoNGAdjDiffPct\%$ above AT2020; anchored to $\bar{m}_V = 778.96\,\mathrm{MeV}$, the folded and octet rings read $\PtwoNGPlanarGeV$ and $\PtwoNGCasimirGeV\,\mathrm{GeV}$ against AT2020's $\PtwoNGLatAtRes\,\mathrm{GeV}$ at the same scale, with RMS radius $R_0 = \PtwoNGRadAdjFm\,\mathrm{fm}$). Moreover, the ring's own first radial excitation sits at $\PtwoNGRadialRatio\sqrt{\sigma}$ ($\PtwoNGRadialDiffPct\%$ above lattice $0^{++*}$), confirming that the circular ring describes at most the scalar ground state.
+  \item \textbf{Finite-core L\"uscher regularization:} Adding the unregularized $D = 4$ L\"uscher Casimir term $-\pi\hbar c/(12 R)$ pulls Eq.~\eqref{eq:ch3_flux_model} down to $\PtwoCoreZero\sqrt{\sigma}$ at $r_{\mathrm{core}} = 0$; smearing the short-distance singularity over a physical tube core $r_{\mathrm{core}} = 0.35\,\mathrm{fm}$ via $-\pi/(12\sqrt{r^2 + r_{\mathrm{core}}^2})$ lifts the ground state smoothly to $\PtwoCoreThreeFive\sqrt{\sigma}$ ($\PtwoCoreThreeFiveDiff\%$ vs.\ AT2020, Fig.~\ref{fig:ch3_p02}(d)) \tagModel.
+\end{itemize}
+
+\subsection{Two-Gluon Casimir Salpeter Spectroscopy and Two-Loop RG Bridge}
+
+To model excited pure-gauge channels ($2^{++}, 0^{-+}, 0^{++*}$) without introducing free color parameters, we solve the radial relativistic two-gluon Salpeter equation in the color-singlet channel ($8 \otimes 8 \to 1$, $\sqrt{\sigma} = \hbar = c = 1$)~\cite{Cornwall1983,Mathieu2008} \tagModel:
+\begin{equation}
+  \left[2\sqrt{-\frac{d^2}{dr^2} + \frac{L(L+1)}{r^2} + m_g^2} + \sigma_{\mathrm{adj}}\,r - \frac{C_{\mathrm{sing}}\,\alpha_s}{\sqrt{r^2 + r_s^2}} + V_{SS}(r)\right]u_{nL}(r) \;=\; M_{J^{PC}}\,u_{nL}(r),
+  \label{eq:ch3_salpeter}
+\end{equation}
+with exact $SU(3)$ group factors $\sigma_{\mathrm{adj}}/\sigma = C_2(\mathbf{8})/C_2(\mathbf{3}) = 9/4$ and $C_{\mathrm{sing}} = 3$. At constituent inputs ($m_g = 1.05\sqrt{\sigma}$, $\alpha_s = 0.22$, $r_s = 0.30\,\sigma^{-1/2}$), Eq.~\eqref{eq:ch3_salpeter} reproduces the exact continuum level ordering $0^{++} < 2^{++} < 0^{-+} < 0^{++*}$ and tensor ratio $M_{2^{++}}/M_{0^{++}} = \PtwoRatioTwoMod$ (AT2020: $\PtwoRatioTwoLat$), while cleanly exposing a $\PtwoSalpZeroMPErr\%$ overestimate in the pseudoscalar $0^{-+}$ channel---diagnosing missing topological $F_{\mu\nu}\tilde{F}^{\mu\nu}$ instanton attraction \tagOpen\ (Table~\ref{tab:ch3_salpeter}).
+
+Independently, integrating the universal two-loop Callan--Symanzik $\beta$-function ($n_f = 0$) up to the fundamental Casimir strong-coupling threshold $C_F \alpha_s^{(2\text{-loop})}(\mu_{\mathrm{conf}}) = 1$ ($g^2 = 3\pi$) yields a zero-free-parameter dimensional-transmutation bridge \tagDerived:
+\begin{equation}
+  \frac{\mu_{\mathrm{conf}}}{\Lambda_{\overline{\mathrm{MS}}}} \;=\; \PtwoRGTwoLoop
+  \qquad\text{versus continuum lattice~\cite{Ishikawa2017}}\qquad
+  \frac{\sqrt{\sigma}}{\Lambda_{\overline{\mathrm{MS}}}} \;=\; \PtwoRGLat \pm \PtwoRGLatErr
+  \qquad (\text{pull} = \PtwoRGPull\sigma),
+  \label{eq:ch3_rg_bridge}
+\end{equation}
+requiring perturbative bare coupling $g_0^2(M_{\mathrm{UV}}) = \PtwoGsqMuvTwo$ at the fakeon scale $M_{\mathrm{UV}} = \PtwoMuvBfour\,\mathrm{GeV}$.
+
+\begin{table}[!htbp]
+\centering
+\caption[Two-gluon Casimir Salpeter glueball spectrum versus continuum lattice QCD]{Two-gluon Casimir-scaling Salpeter spectrum compared with continuum pure-$SU(3)$ lattice QCD (Athenodorou \& Teper~\cite{AT2020}). The pseudoscalar $0^{-+}$ offset is explicitly flagged as an open topological $F\tilde{F}$ attraction gap.}
+\label{tab:ch3_salpeter}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+State $J^{PC}$ & Channel $(L, S)$ & Salpeter $M/\sqrt{\sigma}$ & AT2020 Lattice $M/\sqrt{\sigma}$ & Rel.\ Diff. & Epistemic Tag \\
+\midrule
+$0^{++}$ & $1S\ (L=0, S=0)$ & $\PtwoSalpZeroPP$ & $3.405 \pm 0.021$ & $-5.2\%$ & \tagModel \\
+$2^{++}$ & $1S\ (L=0, S=2)$ & $\PtwoSalpTwoPP$ & $4.894 \pm 0.020$ & $+4.3\%$ & \tagModel \\
+$0^{-+}$ & $1P\ (L=1, S=1)$ & $\PtwoSalpZeroMP$ & $5.276 \pm 0.045$ & $\PtwoSalpZeroMPErr\%$ & \tagOpen\ ($F\tilde{F}$ gap) \\
+$0^{++*}$ & $2S\ (L=0, S=0)$ & $\PtwoSalpZeroPPStar$ & $5.855 \pm 0.041$ & $+7.9\%$ & \tagModel \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig_p02_yang_mills_r4.png}
+  \caption[Pure 4D $SU(3)_c$ Yang--Mills regulator, blocking, crossover bridge, and spectroscopy overview]{Four-panel audit of pure 4D $SU(3)_c$ Yang--Mills dynamics: (a)~Euclidean Schwinger propagator $S_{\mathrm{LW}}^{(2)}(\tau; 1) > 0$ versus the negative interior dip of $\mathcal{E}_2$; (b)~approximate finite blocking from the physical floor $a_{\min} = r_0 = 2\ell_P$ ($\alpha_s(r_0) = \PtwoAlphaSrZero$, $\beta(r_0) = \PtwoBetaWrZero$, $N_{\mathrm{MK}} = \PtwoNMKSteps$ steps, $F_{\mathrm{vortex}}(1.5\,\mathrm{fm}) = \PtwoFVortex$); (c)~phenomenological Balaban--Tomboulis plaquette bridge (RMS $\PtwoBridgePlaqRMS$, smooth $C_V = \PtwoBridgeCVPeak$ at $\beta_c = \PtwoBridgeBetaC$, Necco--Sommer RMS $\PtwoBridgeSigRMS\%$, $\min c_{\mathrm{fund}} = \PtwoBridgeCFundMin > 0$); (d)~Casimir Salpeter 4-state spectrum versus AT2020 ($\PtwoSalpZeroMPErr\%$ $0^{-+}$ \tagOpen\ gap), flux-loop model $2\sqrt{\pi} = \PtwoTwoSqrtPi$ ($\PtwoDeltaSomGeV\,\mathrm{GeV}$ Sommer), thick flux tube ($\PtwoCoreThreeFive$), and two-loop RG bridge ($\PtwoRGTwoLoop$ vs.\ $\PtwoRGLat \pm \PtwoRGLatErr$, $\PtwoRGPull\sigma$).}
+  \label{fig:ch3_p02}
+\end{figure}
+
+\section{Foliated 4D and Hamiltonian 3D Voronoi--Delaunay Gauge Complexes}
+\label{sec:ch3_voronoi}
+
+Standard hypercubic lattices $a\mathbb{Z}^4$ preserve exact reflection positivity but explicitly break Euclidean rotational symmetry $SO(4)$ down to the discrete hypercubic group $W(B_4)$, introducing deterministic $\frac{1}{16}(pa)^2$ dispersion artifacts (and $\frac{1}{18}(pa)^2$ octahedral artifacts on cubic spatial slices $a\mathbb{Z}^3$). Random Poisson--Voronoi--Delaunay cellular complexes~\cite{Meijering1953,Christ1982,PavliukPaper20} eliminate those deterministic lattice-axis tensors while retaining strict reflection positivity.
+
+\subsection{Foliated $T^3 \times S^1$ Complex, Strict Weyl OS2, and $SO(4)$ Isotropy}
+
+Constructing a periodic three-dimensional Poisson--Delaunay triangulation of $N_V = \PtwNVert$ vertices on $T^3$ ($\PtwNEdges$ edges, $\PtwNTris$ triangles, exact Euler characteristic $\chi(T^3) = \PtwEuler$, mean coordination $\langle z_{3D}\rangle = \PtwZPois$ matching Meijering's $\PtoZMeij$~\cite{Meijering1953}, regularized to $\PtwZLloyd$ under two Lloyd iterations, and 3D isotropy tensor $A_4 = \PtwAFourPois$, $\PtwAFourErrPct\%$ from exact $SO(3) = 0.6000$) and replicating it across $N_\tau = \PtwNTau$ Euclidean time slices defines the foliated gauge action with strictly positive circumcentric Hodge-$\star_2$ weights $w_\Delta, w_{e,\tau} > 0$ \tagAxiom\tagDerived:
+\begin{equation}
+  S_{\mathrm{fol}}[U] \;=\; \frac{\beta}{3}\sum_{t=0}^{N_\tau - 1}\left[\sum_{\Delta \in \Delta_2} w_\Delta\,\mathrm{Re}\,\mathrm{Tr}\!\big(\mathbf{1}_3 - U_{\partial\Delta}(t)\big) + \sum_{e \in \Delta_1} w_{e,\tau}\,\mathrm{Re}\,\mathrm{Tr}\!\big(\mathbf{1}_3 - U_{e,\tau}(t)\big)\right].
+  \label{eq:ch3_foliated_action}
+\end{equation}
+Because Eq.~\eqref{eq:ch3_foliated_action} couples only adjacent time slices with positive weights $\kappa_e = \beta w_{e,\tau} > 0$, exact maximal-torus Weyl integration (Haar norm $\PtwWeylNorm$) confirms $c_R(\kappa) > 0$ for all irreps and exact Hankel OS2 positivity ($|\lambda_{\min}/\lambda_{\max}| \le 10^{-15}$ versus $\mathcal{E}_2$'s $\PtwETwoHankel$) \tagDerived. Directly benchmarking the 4D discrete Laplacian symbol across $\PtwVorEdges$ isotropic 4D Voronoi edges reduces the hypercubic $\frac{1}{16}(pa)^2$ anisotropy ($\PtwCubePtTwo \to \PtwVorPtTwo$ at $pa = 0.2$; $\PtwCubeOne \to \PtwVorOne$ at $pa = 1.0$) by suppression factors of $\PtwGainPtTwo\times$ ($pa = 0.2$), $\PtwGainPtFive\times$ ($pa = 0.5$), $\PtwGainPtEight\times$ ($pa = 0.8$), and $\PtwGainOne\times$ ($pa = 1.0$, Fig.~\ref{fig:ch3_p20}(a)) \tagDerived.
+
+Synchronized with Section~\ref{sec:ch3_floor_crossover}, the foliated complex carries strong-coupling gap $a_\tau m_{\mathrm{gap}} = \PtwSCGap$ at $\beta = 0.6$, requires $N_V \approx \PtwNVReq$ spatial vertices per slice for a continuum-window Voronoi box ($L \ge 2.5\,\mathrm{fm}$, $a_s \le 0.15\,\mathrm{fm}$, $\Lambda_{\overline{\mathrm{MS}}}/\Lambda_L = 28.81$~\cite{Dashen1981}), exhibits Parisi--Lepage correlator attenuation $S/N = \PtwPLSignal$ at $\tau = 0.5\,\mathrm{fm}$~\cite{Parisi1984}, and aligns identically on glueball ratios ($M_{2^{++}}/M_{0^{++}} = \PtwRatTwoMod$ vs.\ $\PtwRatTwoLat$; $M_{0^{-+}}/M_{0^{++}} = \PtwRatZeroMPMod$ vs.\ $\PtwRatZeroMPLat$ \tagOpen; $M_{0^{++*}}/M_{0^{++}} = \PtwRatStarMod$ vs.\ $\PtwRatStarLat$) and the two-loop RG bridge ($\PtwRGTwoLoop$ vs.\ $\PtwRGLat$, $\PtwRGPull\sigma$; Fig.~\ref{fig:ch3_p20}) \tagDerived\tagModel.
+
+\subsection{Hamiltonian 3D Voronoi Slices, $SO(3)$ Isotropy, and Dual Vortex Percolation}
+
+Taking continuous Euclidean time $a_\tau \to 0$ on a periodic $N_V = \PtoNVert$ three-dimensional Poisson--Delaunay slice ($\PtoNEdges$ edges, $\PtoNTris$ triangles, $\chi(T^3) = \PtoEuler$, $\langle z_{3D}\rangle = \PtoZMean$ vs.\ Meijering $\PtoZMeij$, dual Voronoi cell invariants $V_{\mathrm{cell}} = \PtoVCell$, $E_{\mathrm{cell}} = \PtoECell$, constant dual vertex degree $z^* = 4$) yields the Discrete Exterior Calculus Kogut--Susskind Hamiltonian~\cite{KogutSusskind1975} \tagAxiom\tagDerived:
+\begin{equation}
+  \hat{H}_{\mathrm{YM}}^{(3D)}(a) \;=\; \frac{g_0^2(a)}{2}\sum_{e \in \Delta_1} \frac{\mathrm{length}(e)}{\mathrm{Area}(e^*)}\,\hat{E}_e^a \hat{E}_e^a
+  + \frac{1}{g_0^2(a)}\sum_{\sigma_2 \in \Delta_2} \frac{\mathrm{length}(\sigma_2^*)}{\mathrm{Area}(\sigma_2)}\,\mathrm{Re}\,\mathrm{Tr}\!\big(\mathbf{1}_3 - U_{\partial\sigma_2}\big),
+  \label{eq:ch3_ks_3d}
+\end{equation}
+which obeys exact discrete Gauss-law invariance $[\hat{H}_{\mathrm{YM}}^{(3D)}, \hat{G}_v^a] \equiv 0$ and defines a ghost-free OS2-positive contraction semigroup $e^{-\tau \hat{H}_{\mathrm{YM}}^{(3D)}}$ at every $a > 0$ \tagDerived. Its fourth-moment tensor $A_4 = \PtoAFourVor$ ($\PtoAFourErrPct\%$ vs.\ $0.6000$) and $\PtoVorEdges$-edge 3D Fourier benchmark suppress the cubic $\frac{1}{18}(pa)^2$ artifact ($\PtoCubePtTwo$ at $pa = 0.2$ to $\PtoCubeOne$ at $pa = 1.0$, vs.\ Voronoi $\PtoVorOne$) by $\PtoGainPtTwo\times$ ($pa = 0.2$), $\PtoGainPtFive\times$ ($pa = 0.5$), $\PtoGainPtEight\times$ ($pa = 0.8$), and $\PtoGainOne\times$ ($pa = 1.0$, Fig.~\ref{fig:ch3_p21}(a)) \tagDerived.
+
+On the dual $z^* = 4$ Voronoi edge graph (bond percolation threshold $p_c^{\mathrm{bond}} = \PtoPcBond$), closed one-dimensional $\mathbb{Z}_3$ center-vortex loops~\cite{Kovacs2000} carry branching entropy $\ln(z^* - 1) = \ln 3$, crossing the Peierls percolation threshold at $g_{\mathrm{crit}}^2 = (\ln 3)^{-1} = \PtoGsqCrit$ \tagModel:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Vortex-melting deconfinement ratio:} Balancing vortex step energy against entropy gives $T_c/\sqrt{\sigma} = (\sqrt{2}\ln 3)^{-1} = \PtoTcRatio$ ($\PtoTcLegMeV\,\mathrm{MeV}$ at $440\,\mathrm{MeV}$; $\PtoTcSomMeV\,\mathrm{MeV}$ at Sommer $475.6\,\mathrm{MeV}$, vs.\ lattice $0.629$--$0.640$), topological susceptibility $\chi_{\mathrm{top}}^{1/4} = \PtoChiTopLeg\,\mathrm{MeV}$ (lattice $191 \pm 5\,\mathrm{MeV}$), and SVZ gluon condensate $\PtoSvzLeg\,\mathrm{GeV}^4$ \tagModel.
+  \item \textbf{Intermediate Casimir scaling \& heuristic vortex scale:} Exact Casimir scaling yields $\sigma_{\mathrm{adj}}/\sigma = \PtoSigAdj$ ($9/4$) before asymptotic $\mathbb{Z}_3$ screening; defining the heuristic minimal vortex-cross-section scale $d_{\min} = 2\sqrt{S_{\min}/\pi} = \sqrt{6/(\pi\sigma)}$ ($S_{\min} = \rho_v^{-1} = \frac{3}{2}\sigma^{-1}$) gives the dimensional model scale $c_{\mathrm{geom}} = \sqrt{6/\pi} = \PtoCGeom$ ($\PtoDeltaLowSom\,\mathrm{MeV}$ at Sommer $475.6\,\mathrm{MeV}$) \tagModel\ (explicitly a geometric scale estimate, not a rigorous Hamiltonian lower bound). Full 3D-to-4D continuum Lorentz restoration remains \tagOpen\ (Fig.~\ref{fig:ch3_p21}).
+\end{itemize}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig_p20_voronoi_4d_gauge.png}
+  \caption[Four-dimensional foliated Voronoi--Delaunay $SU(3)_c$ gauge dynamics]{Four-panel audit of foliated 4D Voronoi--Delaunay $SU(3)_c$ gauge dynamics on $T^3 \times S^1$: (a)~$\PtwVorEdges$-edge 4D $SO(4)$ anisotropy benchmark showing $\PtwGainPtTwo\times$ to $\PtwGainOne\times$ suppression versus hypercubic $a\mathbb{Z}^4$; (b)~exact Weyl character positivity (Haar norm $\PtwWeylNorm$, Hankel $\le 10^{-15}$ vs.\ $\mathcal{E}_2$ $\PtwETwoHankel$) alongside approximate $r_0$-floor blocking ($\beta(r_0) = \PtwBetaWrZero$, $\PtwNMKSteps$ steps, $F_{\mathrm{vortex}} = \PtwFVortex$); (c)~phenomenological crossover bridge ($\PtwBridgePlaqRMS$ RMS, $C_V = \PtwBridgeCVPeak$ at $\beta_c = \PtwBridgeBetaC$, $\min c_{\mathrm{fund}} = \PtwBridgeCFundMin > 0$); (d)~Necco--Sommer scaling ($\PtwBridgeSigRMS\%$ RMS) across the Voronoi $SO(4)$ window ($N_V \approx \PtwNVReq$, RG bridge $\PtwRGTwoLoop$, $\PtwRGPull\sigma$).}
+  \label{fig:ch3_p20}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig_p21_voronoi_3d_mass_gap.png}
+  \caption[Three-dimensional Hamiltonian Voronoi--Delaunay $SU(3)$ gauge dynamics]{Four-panel audit of Hamiltonian 3D Voronoi--Delaunay $SU(3)$ gauge dynamics: (a)~$\PtoVorEdges$-edge 3D $SO(3)$ anisotropy benchmark showing $\PtoGainPtTwo\times$ to $\PtoGainOne\times$ suppression versus cubic $a\mathbb{Z}^3$; (b)~Peierls $\mathbb{Z}_3$ center-vortex percolation on dual $z^* = 4$ edges ($g_{\mathrm{crit}}^2 = \PtoGsqCrit$, $T_c/\sqrt{\sigma} = \PtoTcRatio$); (c)~intermediate Casimir scaling ($\sigma_{\mathrm{adj}} = \PtoSigAdj\sigma$) versus asymptotic triality screening; (d)~synchronized scalar glueball model scale ($2\sqrt{\pi} = \PtoTwoSqrtPi$, $\PtoDeltaSomGeV\,\mathrm{GeV}$ Sommer, thick-tube $\PtoCoreThreeFive$, heuristic vortex scale $\PtoCGeom$, RG bridge $\PtoRGTwoLoop$).}
+  \label{fig:ch3_p21}
+\end{figure}
+
+\FloatBarrier
+
+\section{Truncated Gauge Benchmarks on 156-Qubit IBM Heron r2 Hardware}
+\label{sec:ch3_ibm_hardware}
+
+\begin{statusbox}{Strict Epistemic Framing of NISQ Quantum Hardware Benchmarks}
+Every superconducting quantum-processor experiment reported in this section is a \textbf{hardware benchmark of truncated 3- and 4-plaquette and few-qubit Kogut--Susskind models} (together with analytical phase, amplitude, and swap-test circuit encodings), \emph{not} a continuum four-dimensional $SU(3)$ mass-gap verification \tagModel\tagInput. Full fault-tolerant non-Abelian 4D $SU(3)$ quantum simulation with dynamical Trotter evolution toward $a \to 0$ remains \tagOpen~\cite{Banuls2020,Klco2020,Farrell2024}.
+\end{statusbox}
+
+\subsection{Primary Unmitigated Campaign on \texttt{ibm\_marrakesh} and \texttt{ibm\_fez}}
+
+Two live unmitigated hardware campaigns on IBM Quantum's 156-qubit Heron~r2 processors---\texttt{ibm\_marrakesh} (\texttt{dc42sadhdvas73boss30}, $33$ circuits, $\PqhMarShots$ shots) and \texttt{ibm\_fez} (\texttt{dc4d5nds2omc738f731g}, $37$ circuits, $\PqhFezShots$ shots)---totaled $\PqhTotalCircuits$ circuits and $\PqhTotalShots$ raw shots with zero readout mitigation and zero post-selection \tagInput. Mapping the electric-flux sector onto $N_p \in \{3, 4\}$ plaquette qubits with $SU(3)$ Casimir $C_F = 4/3$ ($\varepsilon_E = \frac{1}{2}g^2 C_F$, $\kappa_B = (2 g^2)^{-1}$, $\kappa_{\mathrm{adj}} = (4 g^2)^{-1}$) defines the truncated Kogut--Susskind qubit Hamiltonian \tagModel:
+\begin{equation}
+  \hat{H}_{N_p}(g^2) \;=\; \varepsilon_E \sum_{i=0}^{N_p - 1}\frac{\mathbf{I} - Z_i}{2}
+  - \kappa_B \sum_{i=0}^{N_p - 1} X_i
+  - \kappa_{\mathrm{adj}} \sum_{\langle i, j\rangle}\!\left(X_i X_j + \frac{1}{2} Z_i Z_j\right).
+  \label{eq:ch3_ks_qubit}
+\end{equation}
+Auditing all archived raw bitstrings against independent $8\times 8$ and $16\times 16$ exact diagonalization (ED) establishes five consistent hardware benchmarks (Table~\ref{tab:ch3_ibm_audit} and Fig.~\ref{fig:ch3_p29}) \tagDerived\tagInput:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{3-plaquette open chain (\texttt{ibm\_marrakesh}, $g^2 \in [1.00, 2.50]$):} Independent $8\times 8$ ED reproduces archived targets within $\le \PqhMarEdMaxDiff$; raw QPU gaps stay strictly positive at $\PqhMarSigMin\sigma$--$\PqhMarSigMax\sigma$ above zero ($\Delta_{\mathrm{QPU}} = \PqhMarDeltaRef \pm \PqhMarDeltaRefErr$ at $g^2 = 1.60$) with monotonic Wilson-loop decay $\sigma_{\mathrm{lat,QPU}} \in [\PqhMarSigLatMin, \PqhMarSigLatMax]$.
+  \item \textbf{4-plaquette periodic ring (\texttt{ibm\_fez}, $g^2 \in [1.00, 2.00]$):} Independent $16\times 16$ ED matches within $\le \PqhFezEdMaxDiff$; raw 4-qubit gaps stay positive at $\PqhFezSigMin\sigma$--$\PqhFezSigMax\sigma$ with monotonic 4-length decay $\sigma_{\mathrm{lat,QPU}} \in [\PqhFezSigLatMin, \PqhFezSigLatMax]$.
+  \item \textbf{Euclidean transfer-matrix decay:} Raw-count reconstruction $C_{\mathrm{QPU}}(\tau) = \sqrt{n_{01}/n_{00}}$ on \texttt{ibm\_marrakesh} ($g^2 = 1.60$) extracts $\Delta_{\mathrm{QPU}} = \PqhEuclidMarQpu$ versus exact $\PqhEuclidMarExact$ ($\PqhEuclidMarErrPct\%$ error), while \texttt{ibm\_fez} analytical encodings yield $\PqhFezZeroPPQpu\,\mathrm{GeV}$ ($0^{++}$) and $\PqhFezTwoPPQpu\,\mathrm{GeV}$ ($2^{++}$).
+  \item \textbf{$\mathbb{Z}_3$ triality interferometry and flux-loop minimum:} Ramsey circuits on \texttt{ibm\_fez} recover trivial $k = 0$ ($\PqhZthreeTriv$), confined quarks $k = 1, 2$ ($\PqhZthreeQuarkOne$, $\PqhZthreeQuarkTwo$; Poisson factor $1 - \bar{z}_{\mathbf{3}} = \PqhZthreeAreaFac$ vs.\ exact $3/2$), and 3-quark singlet restoration ($\PqhZthreeBaryon$). Amplitude-encoded sampling of the phenomenological curve $E(R)$ at $R_*$ yields $\PqhRrMinQpu \pm \PqhRrMinErr\,\mathrm{GeV}$ ($\PqhRrMinPull\sigma$ vs.\ $1.560\,\mathrm{GeV}$ at legacy $440\,\mathrm{MeV}$), rescaling under the Sommer convention to $\PqhRrSomGeV\,\mathrm{GeV}$.
+  \item \textbf{OS2 swap-test positivity vs.\ ghost control:} Physical 3-qubit Fredkin swap tests stay strictly positive across both QPUs (Voronoi critical reflection eigenvalue measured at $\PqhOsMarVor$ on \texttt{ibm\_marrakesh} and $\PqhOsFezVor$ on \texttt{ibm\_fez}), sharply separated from the indefinite-metric Ostrogradsky ghost control circuit ($\PqhOsGhostQpu \pm \PqhOsGhostErr$, $-44.2\sigma < 0$), paralleling the continuum fakeon positivity $\min S_{\mathrm{LW}}^{(2)} = \PqhSLWmin > 0$.
+\end{enumerate}
+
+\subsection{Additional Truncated Thermal-TFD and Boundary Campaigns on \texttt{ibm\_marrakesh}}
+
+Two supplementary hardware runs on 156-qubit \texttt{ibm\_marrakesh} ($4{,}096$ shots per circuit) probed reduced thermofield-double (TFD) Fisher-zero and Loschmidt-echo observables inside the same truncated Kogut--Susskind framework (likewise strictly subject to the truncated-model caveat above) \tagInput\tagModel:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{TFD Fisher-zero \& adjoint Loschmidt campaign (\texttt{dc6bg2inj2vs73dmir8g}, $\StThreeIbmOneCirc$ circuits $\times$ $\StThreeIbmOneShots$ shots):} Located the truncated complex-time TFD zero minimum at $\tau_I = \StThreeIbmOneTauZero$ with visibility-mitigated RMS error $\StThreeIbmOneRmsA$ against exact diagonalization, and tracked reduced fundamental-adjoint Loschmidt trajectories with overall RMS error $\StThreeIbmOneRmsB$.
+  \item \textbf{Boundary-state coupling \& multiplet campaign (\texttt{dc6bj1lhdvas73bs7l70}, $\StThreeIbmTwoCirc$ circuits $\times$ $\StThreeIbmOneShots$ shots):} Audited thermal TFD limits (RMS $\StThreeIbmTwoRmsOne$), deep-IR to crossover coupling regimes (RMS $\StThreeIbmTwoRmsTwo$), and color-multiplet Loschmidt echoes (RMS $\StThreeIbmTwoRmsThree$) against exact statevectors.
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\caption[Summary of truncated 156-qubit IBM Heron r2 quantum hardware campaigns]{Audit summary of live 156-qubit IBM Heron~r2 quantum hardware campaigns on truncated Kogut--Susskind and analytical encoding circuits (strictly hardware benchmarks of reduced models, not continuum 4D $SU(3)$ verifications).}
+\label{tab:ch3_ibm_audit}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Processor & Job ID & Circuits $\times$ Shots & Headline Audited Metric & Scope Tag \\
+\midrule
+\texttt{ibm\_marrakesh} & \texttt{dc42sadhdvas73boss30} & $33 \times 4{,}096$ ($\PqhMarShots$) & 3p KS gap $\PqhMarSigMin\sigma$--$\PqhMarSigMax\sigma$; Eucl.\ $\PqhEuclidMarErrPct\%$; Ghost $\PqhOsGhostQpu$ & \tagInput/\tagModel \\
+\texttt{ibm\_fez} & \texttt{dc4d5nds2omc738f731g} & $37 \times 4{,}096$ ($\PqhFezShots$) & 4p KS gap $\PqhFezSigMin\sigma$--$\PqhFezSigMax\sigma$; $1-\bar{z}_{\mathbf{3}}=\PqhZthreeAreaFac$; OS2 $\PqhOsFezVor$ & \tagInput/\tagModel \\
+\texttt{ibm\_marrakesh} & \texttt{dc6bg2inj2vs73dmir8g} & $\StThreeIbmOneCirc \times \StThreeIbmOneShots$ & Truncated TFD zero $\tau_I=\StThreeIbmOneTauZero$ (RMS $\StThreeIbmOneRmsA$); Loschmidt RMS $\StThreeIbmOneRmsB$ & \tagInput/\tagModel \\
+\texttt{ibm\_marrakesh} & \texttt{dc6bj1lhdvas73bs7l70} & $\StThreeIbmTwoCirc \times \StThreeIbmOneShots$ & Thermal / coupling / multiplet RMS: $\StThreeIbmTwoRmsOne$ / $\StThreeIbmTwoRmsTwo$ / $\StThreeIbmTwoRmsThree$ & \tagInput/\tagModel \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig_p29_ibm_quantum_hardware.png}
+  \caption[Live 156-qubit IBM Heron r2 truncated gauge hardware benchmarks]{Four-panel audit of the primary $\PqhTotalShots$-shot unmitigated IBM Heron~r2 campaign (\texttt{ibm\_marrakesh} and \texttt{ibm\_fez}) on truncated 3- and 4-plaquette Kogut--Susskind models: (a)~positive truncated spectral gaps ($\PqhFezSigMin\sigma$--$\PqhMarSigMax\sigma > 0$); (b)~Wilson-loop exponential decay slopes; (c)~Euclidean transfer-matrix decay ($\PqhEuclidMarErrPct\%$ error on \texttt{ibm\_marrakesh}) and encoded flux-loop curve ($\PqhRrMinQpu \pm \PqhRrMinErr\,\mathrm{GeV}$, $+0.17\sigma$, Sommer $\PqhRrSomGeV\,\mathrm{GeV}$); (d)~OS2 swap-test overlaps versus Ostrogradsky ghost control ($\PqhOsGhostQpu$, $-44.2\sigma$) and $\mathbb{Z}_3$ triality interferometry.}
+  \label{fig:ch3_p29}
+\end{figure}
+
+\FloatBarrier
+
+\section{Chapter Epistemic Synthesis}
+\label{sec:ch3_synthesis}
+
+\begin{statusbox}{Chapter 3 Summary --- Finite-Spacing Theorems, Models, Benchmarks, and Open Frontiers}
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{Established theorems \& numerical identities \tagDerived:} Pure $SU(3)_c$ decouples cleanly as $G \to 0$ ($\mathcal{A}_1 = -32$); the local heat-kernel measure and foliated/3D Voronoi--Delaunay complexes obey exact OS2 reflection positivity for every $a > 0$ (Haar norm $\PtwWeylNorm$, Hankel $\le 10^{-15}$); isotropic Voronoi ensembles suppress hypercubic/cubic dispersion anisotropy by $\PtwGainOne\times$ (4D $SO(4)$) and $\PtoGainOne\times$ (3D $SO(3)$); and the two-loop $C_F\alpha_s = 1$ RG bridge gives $\mu_{\mathrm{conf}}/\Lambda_{\overline{\mathrm{MS}}} = \PtwoRGTwoLoop$ ($\PtwoRGPull\sigma$ vs.\ lattice).
+  \item \textbf{Models, approximations \& finite-volume consistency \tagModel\tagConsist:} Center-vortex summation ($\sigma = \frac{3}{2}\rho_v$, $\sigma_{\mathbf{8}}^{\mathrm{vortex}} \equiv 0$), the circular flux-loop ground-state model ($2\sqrt{\pi} = \PtwoTwoSqrtPi$, $\PtwoDeltaSomGeV\,\mathrm{GeV}$ Sommer), thick-tube core ($\PtwoCoreThreeFive$), Casimir Salpeter states ($0^{++}, 2^{++}, 0^{++*}$), Migdal--Kadanoff blocking ($N_{\mathrm{MK}} = \PtwoNMKSteps$, \epbadge{updTagModel}{APPROX}), and the independent $4^4/6^4$ Wilson MC rerun ($C_V$ ratio $\mathcal{O}(1)$, $\approx 0.6$--$1$ depending on statistics vs.\ 1st-order $\StThreeFirstOrderRatio$) are consistent phenomenological, approximate, and finite-volume checks. All IBM Heron~r2 runs probe truncated few-plaquette models.
+  \item \textbf{Explicitly open frontiers \tagOpen:} The uniform-in-$a$ continuum crossover lemma $\mathcal{L}_{\mathrm{cross}}$ bridging $\beta \lesssim \StThreeBetaKP$ to $\beta \gtrsim \StThreeBetaPeierls$ as $a \to 0$, full 3D-to-4D continuum Lorentz restoration, the $\PtwoSalpZeroMPErr\%$ topological $0^{-+}$ instanton attraction gap, and fault-tolerant 4D non-Abelian $SU(3)$ quantum simulation all remain explicitly open.
+\end{itemize}
+\end{statusbox}
+
+With the pure non-Abelian $SU(3)_c$ gauge sector, its Voronoi--Delaunay geometry, and its open continuum crossover boundaries mapped out, Chapter~4 introduces dynamical quarks---showing how three-quark Y-junction flux tubes build the mass and electromagnetic structure of the nucleon and extend into ultra-dense neutron-star matter.
