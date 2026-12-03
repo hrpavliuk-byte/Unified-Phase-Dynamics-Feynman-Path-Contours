@@ -1,0 +1,473 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.1cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+
+\emergencystretch=2.5em
+\input{numbers_emergent_gravitation.tex}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+
+\definecolor{updNavy}{RGB}{20,52,92}
+\definecolor{updSlate}{RGB}{65,78,94}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{updSlate}H. Pavliuk --- Universal Emergent Gravitation}
+\fancyhead[R]{\small\color{updSlate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\tagAxiom}{\textsc{[AXIOM]}}
+\newcommand{\tagDerived}{\textsc{[DERIVED]}}
+\newcommand{\tagInput}{\textsc{[INPUT]}}
+\newcommand{\tagModel}{\textsc{[MODEL]}}
+\newcommand{\tagPostulate}{\textsc{[POSTULATE]}}
+\newcommand{\tagOpen}{\textsc{[OPEN]}}
+\newcommand{\tagConsist}{\textsc{[CONSISTENCY]}}
+
+\title{\vspace{-0.9cm}\textbf{\Large Universal Emergent Gravitation:\\
+Fakeon Two-Loop Finiteness, $2\to 2$ Quantum Scattering \& Unitarity,\\
+Tetrad/TEGR Bridge, Unimodular Decoupling, and Geometric WEP/SEP}}
+
+\author{\textbf{H. Pavliuk} (Hryhorii Pavliuk)\thanks{ORCID: \href{https://orcid.org/0009-0000-0899-3463}{0009-0000-0899-3463}. Independent Researcher. Permanent Paper Concept DOI: \href{https://doi.org/10.5281/zenodo.24348874}{10.5281/zenodo.24348874}. Core Monograph Concept DOI: \href{https://doi.org/10.5281/zenodo.24226129}{10.5281/zenodo.24226129}. Open Repository: \url{https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours}.}}
+
+\date{\vspace{-0.3em}December 3, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}\small
+\noindent
+We formulate the unified derivation of \emph{Universal Emergent Gravitation} from the path-contour master-functional $\mathbf{\Psi}[\Sigma]$ of \emph{Unified Phase Dynamics} (UPD, Core Monograph Concept DOI~\href{https://doi.org/10.5281/zenodo.24226129}{10.5281/zenodo.24226129}).
+
+Six core results are established with explicit epistemic tags (\tagAxiom, \tagDerived, \tagInput, \tagModel, \tagPostulate, \tagConsist, \tagOpen):
+(1)~under the \textbf{Unified UV-Regulator Hierarchy} (primary non-perturbative 3D vacuum-depletion floor at $r_0=2\ell_P$, $\mu_{\mathrm{floor}}=M_{\mathrm{Pl}}/2=\EgMuFloorGeV\,\mathrm{GeV}$, preserving strict OS2 positivity without ghosts; effective perturbative Anselmi fakeon propagator $G_{\mathrm{LW}}^{(2)}(k)=[k^2(1+s_{\min}^2 k^4)^2]^{-1}$ below $\mu_{\mathrm{floor}}$), one-loop Seeley--DeWitt induction yields exact Mellin moments $I_1=\pi/4=\EgIOneExact$ and finite $I_0=\EgIZeroExact$, integer $N_G=\EgNGExact$ ($A_1=+1$), $s_{\min}=\EgSminVal\,\mathrm{m}^2$, $M_{\mathrm{UV}}=\EgMuvGeV\,\mathrm{GeV}$ (exact shielding margin $M_{\mathrm{UV}}/\mu_{\mathrm{floor}}=8\sqrt{3}=\EgShieldMargin$, microcausality $\tau_{\mathrm{acausal}}=\EgTauAcausalTp\,t_P$), and two-loop Goroff--Sagnotti finiteness $I_{\mathrm{GS}}^{(2)}=\EgIGSLW$---strictly $\EgIGSTighterPct\%$ tighter than $\mathcal{E}_2$ ($\EgIGSETwo$);
+(2)~explicit $2\to 2$ quantum gravitational scattering amplitudes for \textbf{M\o ller ($e^-e^-\to e^-e^-$)} and \textbf{photon--photon ($\gamma\gamma\to\gamma\gamma$)} exchange with $G_{\mathrm{LW}}^{(2)}$ recover exact GR Newtonian potential ($V_{\mathrm{LW}}^{(2)}(r)$ verified to $\EgPotQuadErr$, finite core $V(0)=-\EgPotZeroCoeff\,Gm_1m_2 M_{\mathrm{UV}}$) and 1PN/2PN deflection at $q\ll M_{\mathrm{UV}}$ (LHC $14\,\mathrm{TeV}$ deviation $\EgMollerLHCDev$; Solar limb $\EgMollerSolDev$) while taming trans-Planckian $\gamma\gamma$ growth ($\theta=\pi/2$ peak at $\sqrt{s}/M_{\mathrm{UV}}=\EgGamGamPeakS$, ratio $\EgGamGamRatioTwo$ at $\sqrt{s}=2M_{\mathrm{UV}}$, $s^{-7}$ UV falloff);
+(3)~explicit \textbf{optical-theorem unitarity checks} across $s_{\mathrm{th}}=2M_{\mathrm{UV}}^2$ contrast naive Feynman real-pole ghost cuts ($\operatorname{Im}=\EgOptGhostIm<0$ at $s=4M_{\mathrm{UV}}^2$) and unprojected complex-conjugate cuts ($\EgOptNaiveLWIm$) against the Anselmi fakeon average $\frac{1}{2}(\mathcal{M}_++\mathcal{M}_-)$, which yields exact zero unphysical discontinuity ($\le \EgOptFakeonRes$, $S^\dagger S=\mathbf{1}$);
+(4)~the \textbf{tetrad / teleparallel $\mathrm{Spin}(3,1)$ spin-connection bridge} (exact symbolic TEGR identity $eR+e\mathbb{T}-2\partial_\mu(eT^\mu)\equiv 0$) is compared systematically against Partanen--Tulkki \emph{Unified Gravity} (2025);
+(5)~Dyson's bound ($P\lesssim\EgDysonPBound$), single-metric covariant action $S[g_{\mu\nu},\Theta]$ ($\lambda$-free phase foliation yielding $\Psi=\Phi$, $\gamma=1$, and $c_T\equiv c$ identically), universal energy--phase equivalence ($1\,\mathrm{J}$ photons $\EgPhotonMEff\,\mathrm{kg}$, $^{28}\mathrm{Si}$ $300\,\mathrm{K}$ $\EgSiThermalFrac$, $^4\mathrm{He}$ $\EgHeBindingMeV\,\mathrm{MeV}$ / $\EgHeDefectPct\%$), exact WKB phase, weight, and refraction benchmark across $1\,\mathrm{kg}$ vs.\ neutron ($\EgMassRatio$, free-fall err.\ $\EgWkbFFErr\,\mathrm{m}$, Kepler err.\ $\EgKeplerRelErr$), anisotropic 50/50 wave-refraction split ($g_{00}$ temporal delay vs.\ radial $g_{rr}$ stretching, 1PN $\EgSolarDeflOne''$ + 2PN $\EgSolarDeflTwoUas\,\mu\mathrm{as}$, $\beta=1$ Mercury advance $\EgMercPrecGR''/\text{cy}$ vs.\ areal-exponential $\beta=2$ $\EgMercPrecExpAreal''/\text{cy}$), Feynman-path gravitomagnetism (GP-B $\EgGpbLtOne$ vs.\ $\EgGpbLtZero\,\mathrm{mas/yr}$, LAGEOS $\EgLageosExclZero\sigma$, GINGER $\EgGingerRatio$), and single-metric GW170817 ($\Delta t\equiv 0$ vs.\ disformal $\EgDisformalDays\,\mathrm{days}$); and
+(6)~unimodular $\mathrm{SDiff}(\mathcal{M})$ decoupling ($\Omega_\Lambda^{\mathrm{bare}}\equiv 0$; Mode-2 $w_2(0)=\EgModeTwoWZero$, $\min(1+w_2)=\EgModeTwoMinNEC>0$) plus single-frame $\mathrm{Spin}(3,1)$ WEP/SEP and external-field synthesis (Nordtvedt $\eta_N=4\beta-\gamma-3=0$ at $\beta=\gamma=1$, pulsar preferred-frame $|\alpha_1|\le\EgAlphaOneBound$ cleared by $\EgAlphaOneMargin\times$, high-acceleration Solar screening $\log_{10}\tilde{\nu}=\EgSunScreenLogTen$ at $g_\odot/a_0=\EgSunAccelOverAzero$ respecting Cassini $Q_2$ at $g_{\mathrm{MW}}/a_0=\EgMwExtOverAzero$ vs.\ galactic EFE), spin/torsion bounds ($\eta_{\mathrm{spin}}=\EgEtaSpinPol$, axial torsion $\EgEtaTorsionPol$, $\EgTorsionOrders$ orders below MICROSCOPE; atom interferometry $\Delta\phi=\EgAtomDPhi\,\mathrm{rad}$; 5/5 PASS within $\pm\EgMaxPullSigma\sigma$: MICROSCOPE $\EgMicroPull\sigma$, LLR $\EgLLRPred$, PSR~J0337+1715 $\EgPulsarPred$).
+\end{abstract}
+
+\clearpage
+\tableofcontents
+\vspace{0.7em}\hrule\vspace{0.7em}
+
+% ==============================================================================
+\section{One-Loop Induced Einstein--Hilbert Action, UV Hierarchy, and Two-Loop Finiteness}
+\label{sec:induced_eh}
+
+In Unified Phase Dynamics~\cite{PavliukMonograph}, the path-contour master-functional $\mathbf{\Psi}[\Sigma]$ over $\mathcal{G}=U(1)_Y\times SU(2)_L\times SU(3)_c\times\mathrm{Spin}(3,1)$ carries no bare Einstein--Hilbert coupling $G^{-1}$ \tagAxiom. Integrating closed quantum loops $\mathcal{F}_\Sigma^{\mathrm{closed}}$ over a background coframe tetrad $e^a{}_\mu$ induces the gravitational effective action via the Schwinger--Seeley--DeWitt heat-kernel expansion~\cite{Sakharov1968,Visser2002} \tagDerived:
+\begin{equation}
+  \Gamma_{\mathrm{eff}}[g] \;=\; \frac{\hbar}{32\pi^2}\int d^4x\,\sqrt{-g}\int_0^\infty \frac{ds}{s^3}\,\widetilde{W}(s/s_{\min})\Bigl[a_0 + a_1 s\,R + a_2 s^2\,\mathcal{R}^2 + \dots\Bigr],
+  \label{eq:heat_kernel}
+\end{equation}
+with Standard Model spin-weighted supertraces ($N_s=4$ minimal Higgs components at $\xi=0$, $N_{\mathrm{Weyl}}=45$, $N_v=12$): $A_1 = N_s(1-6\xi)+N_{\mathrm{Weyl}}-4N_v = +1$ and $A_0 = N_s - 2N_{\mathrm{Weyl}} + 2N_v = -62$.
+
+Within Unified Phase Dynamics~\cite{PavliukMonograph}, the framework adopts a two-tier \textbf{Unified UV-Regulator Hierarchy} \tagPostulate\tagDerived:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Primary non-perturbative UV regulator (fundamental ontology):} the physical 3D vacuum-depletion floor $\varepsilon_{\mathrm{vac}}=\varepsilon_0-\rho_{\mathrm{eff}}\ge 0$ at $r_0=2\ell_P$ ($\mu_{\mathrm{floor}}=M_{\mathrm{Pl}}/2=\EgMuFloorGeV\,\mathrm{GeV}$), preserving strict Osterwalder--Schrader OS2 positivity without ghosts (and statistical Lorentz invariance on 4D Voronoi--Delaunay complexes~\cite{PavliukVoronoi4D}).
+  \item \textbf{Effective perturbative continuum propagator ($E<\mu_{\mathrm{floor}}$):} the rational double quartic Lee--Wick / Anselmi fakeon propagator~\cite{LeeWick1969,AnselmiPiva2018} $G_{\mathrm{LW}}^{(2)}(k)=[k^2(1+s_{\min}^2 k^4)^2]^{-1}$, yielding exact Mellin integrals
+  \begin{equation}
+    I_1 \;=\; \int_0^\infty \frac{dx}{(1+x^2)^2} \;=\; \frac{\pi}{4} \;=\; \EgIOneExact,
+    \qquad
+    I_0 \;=\; \int_0^\infty \frac{x\,dx}{(1+x^2)^2} \;=\; \frac{1}{2} \;=\; \EgIZeroExact,
+    \label{eq:mellin}
+  \end{equation}
+  the exact integer loop multiplicity $N_G = 12\pi A_1/I_1 = \EgNGExact$, $s_{\min} = \ell_P^2/48 = \EgSminVal\,\mathrm{m}^2$, and pole scale $M_{\mathrm{UV}} = \sqrt{48}\,M_{\mathrm{Pl}} = \EgMuvGeV\,\mathrm{GeV}$.
+\end{itemize}
+
+\noindent\emph{Physical meaning of the fakeon:} the heavy poles of $G_{\mathrm{LW}}^{(2)}(k)$ at $M_{\mathrm{UV}} = \sqrt{48}\,M_{\mathrm{Pl}}$ are not new physical particles and never enter the asymptotic Fock space ($S^\dagger S = \mathbf{1}$). Within Unified Phase Dynamics, the fakeon is the effective continuum imprint of the finite phase-operation capacity of spacetime---the maximal rate and density of independent elementary phase transitions ($\Delta\theta \sim \pi$) supportable by a vacuum cell of minimal loop area $s_{\min} = \ell_P^2/48$ ($N_G = \EgNGExact$ elementary contour-phase channels per Planck area). The form factor $F_{\mathrm{LW}}^{(2)}(q^2) = [1 + (q/M_{\mathrm{UV}})^4]^{-2}$ acts as the natural resolution bandwidth of the refractive vacuum medium, while the Anselmi prescription guarantees that this throughput ceiling remains a purely virtual structural constraint of spacetime rather than a radiating ghost degree of freedom.
+
+Crucially, the exact shielding margin $M_{\mathrm{UV}}/\mu_{\mathrm{floor}} = 8\sqrt{3} = \EgShieldMargin$ ensures that the fakeon poles and associated micro-acausal precursors ($\tau_{\mathrm{acausal}}=\EgTauAcausalTp\,t_P$) lie strictly above the vacuum-saturation floor and remain dynamically shielded for all $E\le\mu_{\mathrm{floor}}$. In the continuum perturbation expansion, the $k^{-10}$ UV falloff renders the two-loop pure-gravity Goroff--Sagnotti cubic-Weyl amplitude~\cite{Goroff1986} ($D=6$) strictly UV-finite (Fig.~\ref{fig:emergent_grav}(a)):
+\begin{equation}
+  I_{\mathrm{GS}}^{(2)}\!\left[G_{\mathrm{LW}}^{(2)}\right] \;=\; \EgIGSLW
+  \quad\text{vs.}\quad
+  I_{\mathrm{GS}}^{(2)}[\mathcal{E}_2] \;=\; \EgIGSETwo
+  \qquad (\EgIGSTighterPct\%\text{ tighter}).
+  \label{eq:igs_comp}
+\end{equation}
+
+% ==============================================================================
+\section{Explicit $2\to 2$ Quantum Gravitational Scattering and Optical-Theorem Unitarity}
+\label{sec:scattering_unitarity}
+
+\subsection{Gravitational M\o ller Scattering ($e^-e^-\to e^-e^-$) and Regularized Potential}
+Replacing the GR de~Donder graviton propagator $i\mathcal{P}_{\mu\nu,\rho\sigma}/q^2$ by $i\mathcal{P}_{\mu\nu,\rho\sigma}\,G_{\mathrm{LW}}^{(2)}(q)$ with form factor $F_{\mathrm{LW}}^{(2)}(q^2) = [1 + (q^2/M_{\mathrm{UV}}^2)^2]^{-2}$ modulates tree-level $t$-channel gravitational M\o ller scattering ($e^-e^-\to e^-e^-$) cleanly as $\mathcal{M}_{\mathrm{LW}}^{(2)}(t) = \mathcal{M}_{\mathrm{GR}}(t)\,F_{\mathrm{LW}}^{(2)}(t)$ \tagDerived. At low momentum transfer $q = \sqrt{-t} \ll M_{\mathrm{UV}}$, the fractional deviation from GR begins only at quartic order:
+\begin{equation}
+  \frac{\Delta\mathcal{M}(q)}{\mathcal{M}_{\mathrm{GR}}(q)} \;=\; \frac{1}{\left(1 + (q/M_{\mathrm{UV}})^4\right)^2} - 1 \;=\; -2\left(\frac{q}{M_{\mathrm{UV}}}\right)^4 + \mathcal{O}\!\left(\frac{q^8}{M_{\mathrm{UV}}^8}\right).
+  \label{eq:moller_dev}
+\end{equation}
+At LHC kinematics ($q = 14\,\mathrm{TeV}$), $|\Delta\mathcal{M}/\mathcal{M}_{\mathrm{GR}}| = \EgMollerLHCDev$; at Solar-limb deflection momenta ($q \sim \hbar/R_\odot$), $|\Delta\mathcal{M}/\mathcal{M}_{\mathrm{GR}}| = \EgMollerSolDev$, guaranteeing exact GR Newtonian and 1PN/2PN recovery. Taking the exact 3D Fourier transform of the $t$-channel exchange $\tilde{V}_{\mathrm{LW}}^{(2)}(\mathbf{q}) = -4\pi G m_1 m_2 / [\mathbf{q}^2(1+\mathbf{q}^4/M_{\mathrm{UV}}^4)^2]$ via upper-half-plane residues at $q = M_{\mathrm{UV}} e^{i\pi/4}, M_{\mathrm{UV}} e^{3i\pi/4}$ gives the closed-form static gravitational potential (Fig.~\ref{fig:emergent_grav}(b), inset) \tagDerived:
+\begin{equation}
+  V_{\mathrm{LW}}^{(2)}(r) \;=\; -\frac{G m_1 m_2}{r}\left[1 - e^{-x}\left(\cos x + \frac{x}{4}(\cos x + \sin x)\right)\right],
+  \qquad x \;=\; \frac{M_{\mathrm{UV}} r}{\sqrt{2}}.
+  \label{eq:v_lw2_r}
+\end{equation}
+Direct numerical Fourier quadrature verifies Eq.~\eqref{eq:v_lw2_r} to maximum residual $\EgPotQuadErr$. Unlike GR's divergent $1/r$ singularity, $V_{\mathrm{LW}}^{(2)}(r)$ is strictly finite at $r\to 0$, approaching $V_{\mathrm{LW}}^{(2)}(0) = -\frac{3}{4\sqrt{2}}\,G m_1 m_2 M_{\mathrm{UV}} = -\EgPotZeroCoeff\,G m_1 m_2 M_{\mathrm{UV}}$, while exponentially recovering $-Gm_1 m_2/r$ for $r \gg M_{\mathrm{UV}}^{-1}$.
+
+\subsection{Photon--Photon Gravitational Scattering ($\gamma\gamma\to\gamma\gamma$)}
+For graviton-mediated light-by-light scattering $\gamma\gamma\to\gamma\gamma$~\cite{BerendsGastmans1975,Holstein2006}, substituting $G_{\mathrm{LW}}^{(2)}$ into the exact tree-level MHV helicity amplitudes yields \tagDerived:
+\begin{align}
+  \mathcal{M}_{\mathrm{LW}}^{(2)}(++,++) &= -\frac{\kappa^2}{4}\,s^2\!\left[\frac{F_{\mathrm{LW}}^{(2)}(t)}{t} + \frac{F_{\mathrm{LW}}^{(2)}(u)}{u}\right], \nonumber\\
+  \mathcal{M}_{\mathrm{LW}}^{(2)}(+-,+-) &= -\frac{\kappa^2}{4}\,u^2\!\left[\frac{F_{\mathrm{LW}}^{(2)}(s)}{s} + \frac{F_{\mathrm{LW}}^{(2)}(t)}{t}\right],
+  \label{eq:gamgam_mhv}
+\end{align}
+with $(+-,-+)$ obtained by $t\leftrightarrow u$ and $\kappa^2 = 32\pi G$. For $s\ll M_{\mathrm{UV}}^2$, the unpolarized CM cross section reproduces exact GR, $\left.\frac{d\sigma}{d\Omega}\right|_{\mathrm{GR}} = \frac{8 G^2 s}{\sin^4\theta}[1 + \sin^{16}(\theta/2) + \cos^{16}(\theta/2)]$ ($\frac{129}{16}G^2 s$ at $\theta=\pi/2$). At trans-Planckian energies ($\theta=\pi/2$), GR's divergent $\propto s$ growth is smoothly tamed: $(d\sigma/d\Omega)_{\mathrm{LW}}^{(2)}$ peaks at $\sqrt{s}/M_{\mathrm{UV}} = \EgGamGamPeakS$, drops to a fraction $\EgGamGamRatioTwo$ of GR already at $\sqrt{s} = 2 M_{\mathrm{UV}}$, and falls off as $s^{-7}$ in the UV (Fig.~\ref{fig:emergent_grav}(b)).
+
+\subsection{Explicit Optical-Theorem Unitarity Check Across $s \sim M_{\mathrm{UV}}^2$}
+Perturbative $S$-matrix unitarity ($S^\dagger S = \mathbf{1}$) demands the optical theorem $2\operatorname{Im}\mathcal{M}_{ii}(s) = \sum_{f\in\mathcal{H}_{\mathrm{phys}}}\int d\Pi_f\,|\mathcal{M}_{i\to f}|^2 \ge 0$ across and above the heavy-pole threshold. For the complex-conjugate pair $(m_+^2, m_-^2) = (+i M_{\mathrm{UV}}^2, -i M_{\mathrm{UV}}^2)$ in Eq.~\eqref{eq:mellin}--\eqref{eq:igs_comp}, the loop discriminant $\Delta(s) = s^2 - 4M_{\mathrm{UV}}^4$ produces a real pinch threshold at $s_{\mathrm{th}} = (m_+ + m_-)^2 = 2 M_{\mathrm{UV}}^2$~\cite{Cutkosky1969,AnselmiPiva2018}. Auditing $s/M_{\mathrm{UV}}^2 \in [0.2, 6.0]$ numerically (Fig.~\ref{fig:emergent_grav}(c)) yields a decisive three-way contrast \tagDerived:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Naive Feynman $+i\epsilon$ on real-pole ghost} ($k^{-2} - (k^2 - M_{\mathrm{UV}}^2)^{-1}$): opens a negative-norm $(0, M_{\mathrm{UV}})$ ghost cut driving the total forward imaginary part negative ($\operatorname{Im}\mathcal{M}_{\mathrm{tot}} = \EgOptGhostIm < 0$ at $s=4M_{\mathrm{UV}}^2$), directly violating optical-theorem positivity.
+  \item \textbf{Naive Feynman $+i\epsilon$ analytic continuation of $G_{\mathrm{LW}}^{(2)}$:} tracking the Euclidean bubble $B_0(s; +i M_{\mathrm{UV}}^2, -i M_{\mathrm{UV}}^2)$ continuously into $s+i\epsilon$ develops an unphysical Lee--Wick pair discontinuity $\operatorname{Im} B_+(s+i\epsilon) = \frac{\sqrt{s^2-4M_{\mathrm{UV}}^4}}{16\pi s}\,\theta(s - 2 M_{\mathrm{UV}}^2)$ ($\EgOptNaiveLWIm$ at $s=4M_{\mathrm{UV}}^2$), violating physical-Fock-space unitarity.
+  \item \textbf{Anselmi fakeon average $\mathcal{M}_{\mathrm{fakeon}} = \frac{1}{2}(\mathcal{M}_+ + \mathcal{M}_-)$:} averaging the upper ($s+i\epsilon$) and lower ($s-i\epsilon$) continuations cancels all unphysical heavy-pole discontinuities identically ($\max|\operatorname{Im}\mathcal{M}_{\mathrm{fakeon}}| \le \EgOptFakeonRes$ across $[0.2,6.0]\,M_{\mathrm{UV}}^2$), leaving strictly the physical massless cut $1/(16\pi)$ so $S^\dagger S = \mathbf{1}$ holds identically across $s_{\mathrm{th}} = 2 M_{\mathrm{UV}}^2$---confirming physically that the vacuum's finite phase-operation bandwidth regulates short-distance propagation without radiating an on-shell particle.
+\end{enumerate}
+
+% ==============================================================================
+\section{Tetrad / Teleparallel Bridge and Comparison vs.\ Partanen--Tulkki (2025)}
+\label{sec:tegr_pt2025}
+
+In UPD, the induced Einstein--Hilbert action~\eqref{eq:heat_kernel} on the $\mathrm{Spin}(3,1)$ coframe $e^a{}_\mu$ ($g_{\mu\nu}=\eta_{ab}e^a{}_\mu e^b{}_\nu$, $e=\det(e^a{}_\mu)$) admits an exact teleparallel (Weitzenb\"ock, $\omega^a{}_{b\mu}\equiv 0$, $T^a{}_{\mu\nu}=\partial_\mu e^a{}_\nu - \partial_\nu e^a{}_\mu$) rewriting \tagDerived:
+\begin{equation}
+  e\,R(\mathring{\omega}) \;+\; e\,\mathbb{T} \;-\; 2\,\partial_\mu\!\left(e\,T^\mu\right) \;\equiv\; 0,
+  \qquad
+  \mathbb{T} \;=\; \frac{1}{4} T^{\rho\mu\nu} T_{\rho\mu\nu} + \frac{1}{2} T^{\rho\mu\nu} T_{\nu\mu\rho} - T_\rho T^\rho,
+  \label{eq:tegr_identity}
+\end{equation}
+verified symbolically to exact zero residual on arbitrary curved 4D tetrads. Table~\ref{tab:upd_vs_pt2025} presents a neutral structural comparison between UPD and the recent flat-space $U(1)^4$ \emph{Unified Gravity} proposal of Partanen and Tulkki (2025)~\cite{PartanenTulkki2025}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Rigorous structural comparison between UPD and Partanen--Tulkki \emph{Unified Gravity} (2025, \emph{Rep.\ Prog.\ Phys.} \textbf{88}, 057802)~\cite{PartanenTulkki2025}.}
+\label{tab:upd_vs_pt2025}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{3.0cm}p{6.6cm}p{6.6cm}@{}}
+\toprule
+Structural Criterion & UPD (this work) & Partanen--Tulkki \emph{Unified Gravity} (2025) \\
+\midrule
+Symmetry group & Non-compact $\mathcal{G} = U(1)_Y\times SU(2)_L\times SU(3)_c\times\mathrm{Spin}(3,1)$ + nonlinear $\mathrm{SDiff}(\mathcal{M})$ & Four compact 1D unitary symmetries $U(1)^4$ on eight-spinor space-time dimension field \\
+Weinberg--Witten \& nonlinear GR & Evades Weinberg--Witten~\cite{WeinbergWitten1980} via dynamical coframe $e^a{}_\mu$, $\mathrm{SDiff}(\mathcal{M})$, and exact symbolic TEGR~\eqref{eq:tegr_identity} & Fixed flat-Minkowski $U(1)^4$ gauge faces Weinberg--Witten no-go tension; requires geometric transition conditions for nonlinear TEGR/GR \\
+Loop finiteness / renormalizability & Strict UV finiteness at 1 loop ($I_1=\pi/4$, $I_0=1/2$) and 2-loop Goroff--Sagnotti ($I_{\mathrm{GS}}^{(2)}=\EgIGSLW$, zero $1/\varepsilon$ pole) & Perturbative 1-loop renormalizability claimed via BRST; 2-loop Goroff--Sagnotti and higher loops unestablished \\
+Ghost-free unitarity & Non-analytic Anselmi fakeon projection ($\operatorname{Im}\mathcal{M}_{\mathrm{fakeon}}\le\EgOptFakeonRes$, $S^\dagger S=\mathbf{1}$) + primary OS2-positive floor $r_0=2\ell_P$ & Tree/1-loop BRST on flat background; nonlinear higher-order gravitational cuts and optical theorem unverified \\
+Cosmological constant & Exact unimodular $\mathrm{SDiff}(\mathcal{M})$ bare decoupling ($\Omega_\Lambda^{\mathrm{bare}}\equiv 0$) + NEC-positive Mode-2 ($w_2(0)=\EgModeTwoWZero$) & Standard flat-space vacuum energy remains unaddressed (no $\mathrm{SDiff}(\mathcal{M})$ decoupling) \\
+Regular BHs \& cosmology & Non-singular de~Sitter BH core ($r_0=2\ell_P$), unitary Page curve, CMB peaks, and galactic RAR without WIMPs & Focused on weak-field flat-space QFT and TEGR equivalence; no regular BH interior or dark-matter-free cosmology \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\section[Dyson Bound, Single-Metric Action, Refraction, and GW170817]{Dyson Bound, Single-Metric Action, Wave-Refraction Split, and Gravitomagnetism}
+\label{sec:dyson_wkb}
+
+\subsection[Single-Metric Action, $\Psi=\Phi$, and $c_T\equiv c$]{Single-Metric Covariant Effective Action $S[g_{\mu\nu},\Theta]$, $\Psi=\Phi$ ($\gamma=1$), and $c_T\equiv c$}
+In the timeless master-functional ($\hat{\mathcal{H}}\mathbf{\Psi}=0$), coarse-graining yields a macroscopic phase scalar $\Theta(x)\equiv\operatorname{Im}\ln\mathbf{\Psi}[\Sigma_x]$ with algebraically normalized unit timelike foliation $u_\mu \equiv \partial_\mu\Theta / \sqrt{-g^{\alpha\beta}\partial_\alpha\Theta\,\partial_\beta\Theta}$ ($g^{\mu\nu}u_\mu u_\nu = -1$) and geometric 4-acceleration $a_\mu \equiv u^\nu\nabla_\nu u_\mu$ \tagDerived. All physical fields, photons, and gravitational waves couple minimally to the \emph{single} metric $g_{\mu\nu}$ (retiring separate disformal metrics), governed by the $\lambda$-free Khronon-class effective action~\cite{BlanchetMarsat2011,BlanchetSkordis2024} \tagPostulate:
+\begin{equation}
+  S[g_{\mu\nu}, \Theta] \;=\; \frac{c^3}{16\pi G}\int d^4x\,\sqrt{-g}\left[R + \frac{2a_0^2}{c^4}\,\mathcal{J}(Y)\right] + S_{\mathrm{matter}}[g_{\mu\nu}, \psi],
+  \qquad
+  Y \;\equiv\; \frac{c^4 a_\mu a^\mu}{a_0^2},
+  \label{eq:single_metric_action}
+\end{equation}
+with acceleration scale $a_0 = c H_0/(2\pi) = \EgAzeroSI\,\mathrm{m\,s^{-2}}$ and $\mathcal{J}(0)=0$, $\mathcal{J}'(Y)\to 0$ for $Y\gg 1$. Three structural consequences follow directly \tagDerived:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \emph{Why no mimetic constraint $\lambda$ is imposed:} Enforcing $u_\mu=\partial_\mu\Theta$ and $u^2=-1$ via $-\lambda(g^{\mu\nu}\partial_\mu\Theta\partial_\nu\Theta+1)$ forces the geodesic identity $a_\mu = u^\nu\nabla_\mu u_\nu = \frac{1}{2}\partial_\mu(u^2)\equiv 0$, annihilating $Y\equiv 0$. Under algebraic normalization with $\Theta=ct$ and $N\equiv\sqrt{-g_{00}}=1+\Phi/c^2$, symbolic evaluation confirms $u_0=-N$, $a_i = \partial_i N/N = \partial_i\Phi/c^2 + \mathcal{O}(\Phi^2/c^4)$ (zero residual), giving $Y = |\nabla\Phi|^2/a_0^2 \neq 0$.
+  \item \emph{Quadratic weak-field derivation of $\Psi=\Phi$ ($\gamma=1$) and modified Poisson law:} For $ds^2 = -(1 + 2\Phi/c^2)c^2 dt^2 + (1 - 2\Psi/c^2)\delta_{ij}dx^i dx^j$, Eq.~\eqref{eq:single_metric_action} reduces to $\mathcal{L}_{\mathrm{wf}}[\Phi,\Psi] = \frac{1}{8\pi G}[(\nabla\Psi)^2 - 2\nabla\Phi\cdot\nabla\Psi + a_0^2\mathcal{J}(|\nabla\Phi|^2/a_0^2)] - \rho_{\mathrm{eff}}\Phi$ ($\rho_{\mathrm{eff}}=T_{00}/c^2$). Because $\mathcal{J}(|\nabla\Phi|^2/a_0^2)$ is $\Psi$-independent at linear order $\mathcal{O}(\Phi/c^2)$, varying $\Psi$ gives $\nabla^2(\Psi-\Phi)=0 \implies \Psi=\Phi$ ($\gamma=1$), and varying $\Phi$ yields the AQUAL equation $\nabla\cdot[\mu(|\nabla\Phi|/a_0)\nabla\Phi] = 4\pi G\rho_{\mathrm{eff}}$ with $\mu(\sqrt{Y})\equiv 1-\mathcal{J}'(Y)$~\cite{BekensteinMilgrom1984,Milgrom2010}.
+  \item \emph{Exact tensor speed $c_T\equiv c$:} Around $g_{ij}=a^2(\delta_{ij}+h_{ij}^{TT})$ ($\partial_i h_{ij}^{TT}=h_{ii}^{TT}=0$), $\sqrt{-g^{00}}=1$ is invariant, so $\delta u_\mu[h^{TT}]\equiv 0$ and $\delta a_\mu[h^{TT}]\equiv 0$; thus $\mathcal{J}(Y)$ drops out of the quadratic tensor action identically, enforcing $c_T\equiv c$. (Microscopic derivation of $\mathcal{J}(Y)$ from null contours and unified cosmological dust remain \tagOpen.)
+\end{enumerate}
+
+\subsection{Dyson Bound, Energy--Phase Universality, WKB Weight, and GW170817}
+Independently of perturbative UV finiteness, Dyson~\cite{Dyson2013} bounded single-graviton absorption by an Earth-mass $1\,\mathrm{Hz}$ detector at $P \lesssim r_{s,\oplus}/\lambda_{1\,\mathrm{Hz}} = \EgDysonPBound$ \tagDerived. In UPD, gravitation couples universally to all localized phase energy $E=\hbar\omega$: a $1\,\mathrm{J}$ photon cavity carries $M_{\mathrm{eff}}=\EgPhotonMEff\,\mathrm{kg}$, heating $1\,\mathrm{kg}$ of $^{28}\mathrm{Si}$ by $300\,\mathrm{K}$ shifts mass fractionally by $\EgSiThermalFrac$, and the $^4\mathrm{He}$ nuclear binding defect ($B=\EgHeBindingMeV\,\mathrm{MeV}$, $\EgHeDefectPct\%$) shifts inertial and gravitational mass identically.
+
+Along slow worldlines ($v\ll c$) in $g_{00}=-(1+2\Phi/c^2)$, proper time $d\tau\approx(1+\Phi/c^2 - v^2/(2c^2))dt$ determines the local clock rate $\nu(\mathbf{r})=\nu_0(1+\Phi(\mathbf{r})/c^2)$ directly from $g_{00}$ and defines the dimensionless WKB action phase $\theta_{\mathrm{WKB}}(t)\equiv S_{\mathrm{pp}}/\hbar = -\frac{m}{\hbar}\int(c^2+\Phi-v^2/2)\,dt$ ($\Phi = -\frac{\hbar}{m}(\partial_t\theta_{\mathrm{grav}})_{\mathrm{rest}}$) \tagDerived. The corresponding dispersion relation $\omega(\mathbf{r},\mathbf{k}) = \frac{mc^2}{\hbar}(1+\Phi/c^2)+\frac{\hbar k^2}{2m}$ obeys Hamilton's ray equations $\dot{\mathbf{r}}=\partial_{\mathbf{k}}\omega = \hbar\mathbf{k}/m$ and $\dot{\mathbf{p}}=-\hbar\nabla\omega = -m\nabla\Phi$, canceling $m$ and $\hbar$ identically in $\ddot{\mathbf{x}}=-\nabla\Phi$ (RK45 free fall verified to $\le\EgWkbFFErr\,\mathrm{m}$ and Keplerian radius to $\EgKeplerRelErr$). In a uniform field $\Phi(z)=gz$ ($g=9.80665\,\mathrm{m\,s^{-2}}$), the additive constituent phase gradient $\partial\Omega/\partial z = \sum_j \partial\omega_j/\partial z = Mg/\hbar$ explains both static weight ($F_{\mathrm{support}}=\hbar\,\partial\Omega/\partial z = Mg$) and co-moving free-fall weightlessness (where kinematic Doppler tilt cancels the gravitational gradient identically, $(\partial\Omega'/\partial z')_{\mathrm{co\text{-}moving}}\equiv 0$), verified across $\EgMassRatio$ orders of magnitude in mass in Table~\ref{tab:wkb_1kg_neutron}. Locked $\gamma=1$ also yields solar limb deflection $\EgSolarDeflOne''$ (vs.\ Newtonian $\EgSolarDeflZero''$; Cassini~\cite{Bertotti2003} $\EgCassiniSigOne\sigma$ vs.\ $\EgCassiniSigZero\sigma$ exclusion of $\gamma=0$), Shapiro delay $\EgShapiroUs\,\mu\mathrm{s}$, and single-metric GW170817 arrival equality ($\Delta t = 0\,\mathrm{s}$~\cite{Abbott2017} vs.\ disformal $\EgDisformalDays\,\mathrm{days}$~\cite{Boran2018}).
+
+\begin{table}[!htbp]
+\centering
+\caption{WKB Compton-gradient equivalence benchmark across $\EgMassRatio$ orders of magnitude ($g = 9.80665\,\mathrm{m\,s^{-2}}$).}
+\label{tab:wkb_1kg_neutron}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Physical Quantity & Macroscopic Sphere ($M = 1\,\mathrm{kg}$) & Single Neutron ($m_n$) & Ratio ($1\,\mathrm{kg}/n$) \\
+\midrule
+Rest Compton frequency $\Omega_0 = M c^2 / \hbar$ [$\mathrm{rad\,s^{-1}}$] & $\EgOmegaOneKg$ & $\EgOmegaNeutron$ & $\EgMassRatio$ \\
+Vertical phase gradient $\partial\Omega/\partial z = M g / \hbar$ [$\mathrm{rad\,s^{-1}\,m^{-1}}$] & $\EgGradOneKg$ & $\EgGradNeutron$ & $\EgMassRatio$ \\
+Emergent free-fall acceleration $A = (\hbar/M)|dK_z/dt|$ [$\mathrm{m\,s^{-2}}$] & $9.80665$ & $9.80665$ & $1 : 1$ (exact) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection[50/50 Wave-Refraction Split and $\beta=1$ Closure]{Anisotropic 50/50 Wave-Refraction Split ($g_{00}$ vs.\ Radial $g_{rr}$) and $\beta=1$ Closure}
+Every formula in Sections~\ref{sec:dyson_wkb}--\ref{sec:wep_sep} follows one stationary-phase variational principle of $\mathbf{\Psi}[\Sigma] = \int\mathcal{D}[\gamma]\,\exp(\frac{i}{\hbar}S[\gamma])$: classical worldlines minimize $S[\gamma] = -mc\int\sqrt{-g_{\mu\nu}dx^\mu dx^\nu}$ for massive quanta ($m>0$), while null wavefronts satisfy Fermat's stationary coordinate-time condition $\delta\!\int dt = 0$ on $ds^2 = 0$ \tagDerived\tagConsist. Expanding step by step in Schwarzschild areal coordinates ($r_s \equiv 2GM/c^2$, $u \equiv GM/(c^2 r)$):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \emph{Null cone to anisotropic refractive indices:} Setting $ds^2 = -(1 - 2u)c^2 dt^2 + (1 + 2\gamma u)dr^2 + r^2 d\Omega^2 = 0$ and solving directly for $c\,dt = \sqrt{[(1 + 2\gamma u)dr^2 + r^2 d\Omega^2]/(1 - 2u)}$ yields distinct tangential ($dr = 0$) and radial ($d\Omega = 0$) refractive indices:
+  \begin{equation}
+    n_\perp(r) \;=\; \left(1 - 2u\right)^{-1/2} \;=\; 1 + u + \mathcal{O}(u^2),
+    \qquad
+    n_\parallel(r) \;=\; \left(\frac{1 + 2\gamma u}{1 - 2u}\right)^{1/2} \;=\; 1 + (1 + \gamma)u + \mathcal{O}(u^2).
+    \label{eq:n_aniso}
+  \end{equation}
+  \item \emph{Ray geometry and linear expansion:} Parameterizing an unperturbed straight ray at impact parameter $b$ by $x = b\tan\psi$, $r = \sqrt{b^2+x^2}$ gives $dr/dx = x/r = \sin\psi$ and $r\,d\phi/dx = b/r = \cos\psi$, so $n_{\mathrm{eff}}(r,\psi) = \frac{c\,dt}{dx} = [(1 + 2\gamma u\sin^2\psi)/(1 - 2u)]^{1/2} = 1 + u + \gamma u\sin^2\psi + \mathcal{O}(u^2)$.
+  \item \emph{Explicit antiderivatives and 50/50 Fermat variation:} Integrating over $[-L,L]$ ($L \gg b$) gives exact closed forms for the temporal ($g_{00}$) and radial ($g_{rr}$) transit integrals:
+  \begin{align}
+    T_1(b) &= \int_{-L}^{L}\frac{dx}{\sqrt{b^2+x^2}} = 2\operatorname{arsinh}\frac{L}{b} \simeq 2\ln\frac{2L}{b},
+    \qquad
+    -\frac{\partial T_1}{\partial b} = \frac{2}{b}, \nonumber\\
+    T_2(b) &= \int_{-L}^{L}\frac{x^2\,dx}{(b^2+x^2)^{3/2}} = 2\operatorname{arsinh}\frac{L}{b} - \frac{2L}{\sqrt{b^2+L^2}} \simeq 2\ln\frac{2L}{b} - 2,
+    \qquad
+    -\frac{\partial T_2}{\partial b} = \frac{2}{b},
+    \label{eq:antideriv_50_50}
+  \end{align}
+  verified symbolically to exact zero residual. Multiplying by $GM/c^2$ yields the exact 50/50 deflection split:
+  \begin{equation}
+    \alpha \;=\; -\frac{\partial}{\partial b}\Bigl[\frac{GM}{c^2}\bigl(T_1(b) + \gamma\,T_2(b)\bigr)\Bigr]
+    \;=\; \underbrace{\frac{2GM}{c^2 b}}_{g_{00}\text{ (time delay)}} \;+\; \underbrace{\gamma\,\frac{2GM}{c^2 b}}_{\text{radial }g_{rr}\text{ refraction}} \;=\; (1+\gamma)\frac{2GM}{c^2 b}.
+    \label{eq:alpha_50_50}
+  \end{equation}
+  \item \emph{Kinematic $v^2/c^2$ coupling for massive particles:} Differentiating the weak-field particle Lagrangian $L = -mc^2[1 + 2\Phi/c^2 - (1 - 2\gamma\Phi/c^2)v^2/c^2]^{1/2}$ at $\mathbf{v}\cdot\nabla\Phi = 0$ gives $\nabla L = -\gamma_v m\nabla\Phi\,(1 + \gamma v^2/c^2)$ with $\gamma_v \equiv (1-v^2/c^2)^{-1/2}$, while $\frac{d}{dt}(\partial L/\partial\mathbf{v}) = \gamma_v m\,\mathbf{a}_\perp + \mathcal{O}(\Phi^2)$; canceling $\gamma_v m$ leaves $\mathbf{a}_\perp = -\nabla\Phi\,(1 + \gamma v^2/c^2)$ (zero residual). Slow planets ($v\ll c$) sample predominantly $g_{00}$, whereas null rays ($v=c$) couple equally to temporal and radial metric perturbations. At 2PN order, null-geodesic integration yields $\alpha = 4(GM/bc^2) + \frac{15\pi}{4}(GM/bc^2)^2$ ($\EgSolarDeflOne''$ plus $\EgSolarDeflTwoUas\,\mu\mathrm{as}$ at the Solar limb~\cite{EpsteinShapiro1980}).
+  \item \emph{Areal-to-isotropic mapping for $\beta$:} Substituting $r_{\mathrm{areal}} = r_{\mathrm{iso}}(1 + \frac{GM}{2c^2 r_{\mathrm{iso}}})^2 \implies u = \epsilon_{\mathrm{iso}}(1 - \epsilon_{\mathrm{iso}} + \mathcal{O}(\epsilon_{\mathrm{iso}}^2))$ ($\epsilon_{\mathrm{iso}} \equiv GM/(c^2 r_{\mathrm{iso}})$) into exact Schwarzschild ($-g_{00} = 1 - 2u = 1 - 2\epsilon_{\mathrm{iso}} + 2\epsilon_{\mathrm{iso}}^2 - \dots$) yields $\beta = 1$ ($\EgMercPrecGR''/\text{cy}$, matching MESSENGER~\cite{Park2017}), whereas a naive areal exponential ($-g_{00} = e^{-2u} = 1 - 2u + 2u^2 - \dots = 1 - 2\epsilon_{\mathrm{iso}} + 4\epsilon_{\mathrm{iso}}^2 - \dots$) yields $\beta = 2$ symbolically and suppresses the perihelion shift by $(2+2\gamma-\beta)/3 = 2/3$ to $\EgMercPrecExpAreal''/\text{cy}$, decisively falsified by planetary ranging.
+\end{enumerate}
+
+\subsection[Feynman-Path Gravitomagnetism (Lense--Thirring Phase)]{Feynman-Path Gravitomagnetism (Lense--Thirring Aharonov--Bohm / Sagnac Phase)}
+In the path-contour functional $\mathbf{\Psi}[\Sigma]$, Earth's rotation ($\mathbf{J}_\oplus = I_\oplus\boldsymbol{\Omega}_\oplus$) breaks time-reversal symmetry between co-rotating ($\gamma_+$) and counter-rotating ($\gamma_-$) amplitudes via four explicit steps \tagDerived\tagConsist:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \emph{Linearized Lorentz boost and flat-space cancellation:} Applying $x'^0 = x^0 - (\mathbf{v}_s\cdot\mathbf{x})/c$, $\mathbf{x}' = \mathbf{x} - (\mathbf{v}_s/c)x^0$ to a static source element $g'_{\mu\nu} = \eta_{\mu\nu} + h'_{\mu\nu}$ ($h'_{00} = 2GM/(c^2 r)$, $h'_{ii} = 2\gamma GM/(c^2 r)$) to $\mathcal{O}(v_s/c)$ gives
+  \begin{align}
+    g_{0i} &\;=\; \frac{\partial x'^\alpha}{\partial x^0}\frac{\partial x'^\beta}{\partial x^i}g'_{\alpha\beta}
+    \;=\; \left(-\frac{v_{s,i}}{c}\right)(-1 + h'_{00}) + \left(-\frac{v_{s,i}}{c}\right)(1 + h'_{ii}) \nonumber\\
+    &\;=\; -\frac{v_{s,i}}{c}\bigl(\underbrace{h'_{00}}_{g_{00}\text{ boost}} + \underbrace{h'_{ii}}_{\text{radial }g_{rr}\text{ boost}}\bigr)
+    \;=\; -2(1+\gamma)\frac{GM\,v_{s,i}}{c^3 r},
+    \label{eq:gm_boost_50_50}
+  \end{align}
+  where the flat-metric $\pm v_{s,i}/c$ terms cancel identically and temporal and spatial perturbations combine 50/50 (zero SymPy residual).
+  \item \emph{Rotating-body dipole integral:} Integrating $|\mathbf{r}-\mathbf{r}'|^{-1} = r^{-1} + (\mathbf{r}\cdot\mathbf{r}')/r^3 + \dots$ over $\mathbf{v}_s = \boldsymbol{\Omega}\times\mathbf{r}'$ with $\int\rho(\mathbf{r}\cdot\mathbf{r}')(\boldsymbol{\Omega}\times\mathbf{r}')\,d^3r' = \frac{1}{2}(\mathbf{J}\times\mathbf{r})$ yields $g_{0i} = -(1+\gamma)\frac{G}{c^3}\frac{(\mathbf{J}\times\mathbf{r})_i}{r^3}$.
+  \item \emph{Odd-under-reversal path phase:} Expanding $L = -mc\sqrt{-g_{\mu\nu}\dot{x}^\mu\dot{x}^\nu}$ in $2g_{0i}(c\,dt)\,dx^i$ isolates the directional phase $\Delta S_{\mathrm{GM}}[\gamma] = m\int_\gamma \mathbf{A}_{\mathrm{eff}}\cdot d\mathbf{l}$ with gravitomagnetic potential $\mathbf{A}_{\mathrm{eff}}(\mathbf{r}) = c\,g_{0i}\hat{\mathbf{e}}_i = -\frac{(1+\gamma)G}{c^2}\frac{\mathbf{J}\times\mathbf{r}}{r^3}$.
+  \item \emph{Stokes holonomy and benchmarks:} On any closed contour $\gamma = \gamma_+ - \gamma_- = \partial\Sigma$, Stokes' theorem converts the loop phase into a flux of $\mathbf{B}_g = \nabla\times\mathbf{A}_{\mathrm{eff}} = \frac{(1+\gamma)G}{c^2 r^3}[\mathbf{J} - 3(\mathbf{J}\cdot\hat{\mathbf{r}})\hat{\mathbf{r}}]$ (zero SymPy curl residual), driving $\mathrm{Spin}(3,1)$ gyroscope precession $\boldsymbol{\Omega}_{\mathrm{LT}} = -\frac{1}{2}\mathbf{B}_g$:
+  \begin{equation}
+    \Delta\varphi_{\mathrm{LT}} \;=\; \frac{m}{\hbar}\oint_{\partial\Sigma}\mathbf{A}_{\mathrm{eff}}\cdot d\mathbf{l} \;=\; \frac{m}{\hbar}\iint_{\Sigma}\mathbf{B}_g\cdot d\mathbf{S},
+    \qquad
+    \boldsymbol{\Omega}_{\mathrm{LT}}(\mathbf{r}) \;=\; \frac{1+\gamma}{2}\frac{G}{c^2 r^3}\Bigl[3(\mathbf{J}\cdot\hat{\mathbf{r}})\hat{\mathbf{r}} - \mathbf{J}\Bigr].
+    \label{eq:gm_stokes}
+  \end{equation}
+\end{enumerate}
+Evaluating Eq.~\eqref{eq:gm_stokes} along the Gravity Probe~B polar orbit (projected onto IM~Pegasi, $\delta=16.841^\circ$) gives $\EgGpbLtOne\,\mathrm{mas/yr}$ at $\gamma=1$ (pull $\EgGpbLtPullOne\sigma$ vs.\ Everitt \emph{et al.}~\cite{Everitt2011} $37.2\pm 7.2\,\mathrm{mas/yr}$), whereas omitting spatial curvature ($\gamma=0$) cuts the prediction in half to $\EgGpbLtZero\,\mathrm{mas/yr}$ ($\EgGpbLtPullZero\sigma$). Similarly, LAGEOS laser ranging ($\mu_{\mathrm{LT}}=0.99\pm 0.05$~\cite{Ciufolini2004}) excludes $\gamma=0$ at $\EgLageosExclZero\sigma$, while at Earth's surface the dimensionless Sagnac target $\Omega_{\mathrm{LT},\mathrm{eq}}/\Omega_\oplus = G I_\oplus/(c^2 R_{\mathrm{eq}}^3) = \EgGingerRatio$ defines the sensitivity goal of underground multi-ring-laser interferometers such as GINGER~\cite{Bosi2011}.
+
+% ==============================================================================
+\section{Unimodular $\mathrm{SDiff}(\mathcal{M})$ Decoupling and Geometric WEP/SEP Audit}
+\label{sec:wep_sep}
+
+Varying the induced action under volume-preserving diffeomorphisms $\mathrm{SDiff}(\mathcal{M})$ ($\delta\sqrt{-g}=0$)~\cite{Weinberg1989,Ellis2011} produces the trace-free Einstein equations $R_{\mu\nu}-\frac{1}{4}g_{\mu\nu}R = \frac{8\pi G}{c^4}(T_{\mu\nu}-\frac{1}{4}g_{\mu\nu}T)$, decoupling bare vacuum energy identically ($\Omega_\Lambda^{\mathrm{bare}}\equiv 0$), while NEC-positive Mode-2 horizon tracking yields $w_2(0)=\EgModeTwoWZero$ and $\min(1+w_2)=\EgModeTwoMinNEC>0$~\cite{PavliukMonograph} \tagAxiom\tagModel.
+
+All Standard Model fields solder to the unique $\mathrm{Spin}(3,1)$ coframe $e^a{}_\mu$ with zero dilaton ($d_e\equiv 0$), guaranteeing exact monopole WEP ($\eta\equiv 0$) across all Damour--Donoghue nuclear composition charges~\cite{DamourDonoghue2010} \tagDerived. Higher-order geometric spin couplings for $100\%$ spin-polarized $^{48}\mathrm{Ti}$ in LEO are deeply suppressed: the MPD spin--curvature dipole yields $\eta_{\mathrm{spin}}=\EgEtaSpinPol$, and exact Einstein--Cartan axial torsion~\cite{Hehl1976} yields $\eta_{\mathrm{torsion}}=\EgEtaTorsionPol$, lying $\EgTorsionOrders$ orders of magnitude below MICROSCOPE. In atom interferometry~\cite{Asenbaum2020}, $\Delta\phi=k_{\mathrm{eff}}gT^2=\EgAtomDPhi\,\mathrm{rad}$ is strictly mass-independent; along the Covariant Model~F curve ($c_{14}=10^{-7}$~\cite{FosterJacobson2006}), LLR predicts $\eta_N=\EgLLRPred$ and PSR~J0337+1715 predicts $|\Delta_{\mathrm{SEP}}|=\EgPulsarPred$. All five WEP+SEP benchmarks pass within $\pm\EgMaxPullSigma\sigma$ (MICROSCOPE pull $\EgMicroPull\sigma$, Table~\ref{tab:wep_sep} and Fig.~\ref{fig:emergent_grav}(d)).
+
+\subsection[External Gravitational Fields: SEP, Pulsar Bounds, and EFE]{Influence of External Gravitational Fields: Nordtvedt SEP, Preferred-Frame Bounds, and Galactic EFE}
+When a self-gravitating system sits in an ambient external gravitational field $\mathbf{g}_{\mathrm{ext}} = -\nabla\Phi_{\mathrm{ext}}$, the single-metric effective action~\eqref{eq:single_metric_action} modifies the total gravitational response across three distinct physical regimes:
+\begin{equation}
+  \nabla\cdot\!\left[\mu\!\left(\frac{|\nabla\Phi_{\mathrm{int}} + \mathbf{g}_{\mathrm{ext}}|}{a_0}\right)\bigl(\nabla\Phi_{\mathrm{int}} + \mathbf{g}_{\mathrm{ext}}\bigr)\right] \;=\; 4\pi G\,\rho_{\mathrm{int}},
+  \qquad
+  \frac{m_G}{m_I} \;=\; 1 - \eta_N\,\frac{|E_G|}{m c^2},
+  \label{eq:efe_nordtvedt}
+\end{equation}
+with Nordtvedt parameter $\eta_N = 4\beta - \gamma - 3 - \alpha_1 + \frac{2}{3}\alpha_2$~\cite{Will2014}.
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \emph{High-acceleration SEP cancellation:} For a bound body of internal gravitational binding energy $E_G < 0$ (uniform-sphere fractions $\frac{3}{5}GM/(Rc^2) = \EgEarthBindFrac$ for Earth and $\EgMoonBindFrac$ for the Moon, versus $\sim 0.15$ for the PSR~J0337+1715 neutron star), the virial identity $2\langle T\rangle + E_G = 0$ balances nonlinear self-coupling cross terms ($+4\beta$), external spatial curvature ($-\gamma$), and temporal/virial scaling ($-3$) \tagDerived. At the induced GR limit ($\beta=\gamma=1$, $\alpha_{1,2}=0$), $\eta_N\equiv 0$ identically (whereas the naive areal-exponential $\beta=2$ ansatz fails immediately with $\eta_N = 4$).
+  \item \emph{Preferred-frame pulsar-timing bounds:} On the Covariant Model~F curve ($c_{14}=10^{-7}$), the residual preferred-frame coupling gives $|\alpha_1| = 4c_{14} = \EgLLRPred$ and $\alpha_2 = 0$, leaving $\eta_N = -\alpha_1 = \EgLLRPred$ in LLR and clearing the small-eccentricity binary-pulsar limit $|\alpha_1| \lesssim \EgAlphaOneBound$~\cite{ShaoWex2012} by a factor of $\EgAlphaOneMargin\times$, while $\alpha_2 = 0$ satisfies the isolated-pulsar limit $|\alpha_2| \lesssim 2.0\times 10^{-9}$~\cite{Shao2013} identically \tagModel.
+  \item \emph{Galactic external field and Cassini Solar-System quadrupole:} At $1\,\mathrm{AU}$, high Solar acceleration ($y \equiv g_\odot / a_0 = \EgSunAccelOverAzero$) suppresses the random-phase susceptibility exponentially via $\log_{10}\tilde{\nu}(y) = \log_{10}[(e^{\sqrt{y}}-1)^{-1}] \simeq -\sqrt{y}/\ln 10 = \EgSunScreenLogTen$. In the outer Solar System embedded in the Milky Way field ($g_{\mathrm{MW}}/a_0 = \EgMwExtOverAzero$), an unscreened algebraic interpolation function $\nu_{\mathrm{RAR}}$ produces a $+5.5\sigma$ tension against the Cassini Saturn quadrupole bound $Q_2 = (3\pm 3)\times 10^{-27}\,\mathrm{s}^{-2}$~\cite{Hees2014}, underscoring why high-acceleration exponential screening is mandatory, whereas deep-regime satellite galaxies ($y \lesssim 1$, such as NGC~1052-DF2/DF4 and Crater~II) enter nonlinear $|\nabla\Phi_{\mathrm{int}}+\mathbf{g}_{\mathrm{ext}}|/a_0$ dependence and exhibit the External Field Effect \tagModel.
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\caption{Five-experiment WEP and SEP precision audit. All five benchmarks pass within $\pm\EgMaxPullSigma\sigma$.}
+\label{tab:wep_sep}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Experiment & Observable & Measured Value & UPD + Model~F Pred. & Pull ($\sigma$) & Status \\
+\midrule
+MICROSCOPE (Ti--Pt, 2022)~\cite{MICROSCOPE2022} & WEP $\eta$ & $(-1.5\pm 2.7)\times 10^{-15}$ & $0$ (exact) & $\EgMicroPull\sigma$ & PASS \\
+E\"ot-Wash (Be--Ti, 2008)~\cite{EotWash2008} & WEP $\eta$ & $(+3.0\pm 18.0)\times 10^{-14}$ & $0$ (exact) & $-0.17\sigma$ & PASS \\
+Stanford Atom Interf.\ ($^{85/87}\mathrm{Rb}$, 2020)~\cite{Asenbaum2020} & Quantum WEP $\eta$ & $(+1.6\pm 5.2)\times 10^{-12}$ & $0$ (exact) & $-0.31\sigma$ & PASS \\
+Lunar Laser Ranging (2018)~\cite{LLR2018} & SEP $\eta_N$ & $(-2.0\pm 11.0)\times 10^{-5}$ & $\EgLLRPred$ & $+0.19\sigma$ & PASS \\
+PSR~J0337+1715 Triple Pulsar (2020)~\cite{Voisin2020} & Strong-field $|\Delta_{\mathrm{SEP}}|$ & $(+5.0\pm 18.0)\times 10^{-7}$ & $\EgPulsarPred$ & $+0.26\sigma$ & PASS \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_emergent_gravitation.png}
+  \caption{Summary of main quantitative benchmarks: (a)~two-loop Goroff--Sagnotti $I_{\mathrm{GS}}^{(2)}$ ($\EgIGSTighterPct\%$ tighter than $\mathcal{E}_2$, shielding margin $M_{\mathrm{UV}}/\mu_{\mathrm{floor}}=\EgShieldMargin$); (b)~$2\to 2$ gravitational scattering ($\gamma\gamma\to\gamma\gamma$ peak at $\sqrt{s}/M_{\mathrm{UV}}=\EgGamGamPeakS$, $s^{-7}$ UV falloff; inset: finite M\o ller potential $V_{\mathrm{LW}}^{(2)}(r)/V_{\mathrm{GR}}(r)$); (c)~optical-theorem unitarity audit across $s_{\mathrm{th}}=2M_{\mathrm{UV}}^2$ contrasting naive ghost ($\EgOptGhostIm$) and naive LW cuts ($\EgOptNaiveLWIm$) against Anselmi fakeon projection ($\le\EgOptFakeonRes$, $S^\dagger S=\mathbf{1}$); (d)~five-experiment WEP+SEP audit (5/5 PASS within $\pm\EgMaxPullSigma\sigma$).}
+  \label{fig:emergent_grav}
+\end{figure}
+
+% ==============================================================================
+\section{Epistemic Provenance Ledger and Reproducibility}
+\label{sec:repro}
+
+Table~\ref{tab:epistemic_ledger} records the epistemic status of each result. All symbolic derivations, numerical evaluations, and Fig.~\ref{fig:emergent_grav} can be reproduced independently using the accompanying Python script (\path{code/verify_emergent_gravitation.py}) available in the public repository.
+
+\begin{table}[!htbp]
+\centering
+\caption{Epistemic provenance ledger for Universal Emergent Gravitation.}
+\label{tab:epistemic_ledger}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Component & Epistemic Tag & Headline Verification & Section \\
+\midrule
+UV hierarchy, induced EH \& 2-loop GS & \tagPostulate\tagDerived & $N_G=\EgNGExact$, $M_{\mathrm{UV}}/\mu_{\mathrm{floor}}=\EgShieldMargin$, $I_{\mathrm{GS}}^{(2)}=\EgIGSLW$ & Sec.~\ref{sec:induced_eh} \\
+$2\to 2$ M\o ller \& $\gamma\gamma$ scattering & \tagDerived & LHC dev $\EgMollerLHCDev$, $V_{\mathrm{LW}}^{(2)}$ err $\EgPotQuadErr$, $\gamma\gamma$ ratio $\EgGamGamRatioTwo$ & Sec.~\ref{sec:scattering_unitarity} \\
+Optical-theorem unitarity ($s_{\mathrm{th}}=2M_{\mathrm{UV}}^2$) & \tagDerived\tagOpen & Fakeon res.\ $\le\EgOptFakeonRes$ vs.\ ghost $\EgOptGhostIm$; all-orders \tagOpen & Sec.~\ref{sec:scattering_unitarity} \\
+Tetrad/TEGR bridge vs.\ PT (2025) & \tagDerived & Symbolic TEGR res.\ $\equiv 0$; Table~\ref{tab:upd_vs_pt2025} 6-axis audit & Sec.~\ref{sec:tegr_pt2025} \\
+Single-metric action, WKB $1\,\mathrm{kg}/n$ \& 50/50 split & \tagPostulate\tagDerived\tagOpen & $\Psi=\Phi$, $c_T\equiv c$, $26.8$-dec.\ free fall, 2PN $\EgSolarDeflTwoUas\,\mu\mathrm{as}$, GP-B $\EgGpbLtOne$, $\mathcal{J}(Y)$ \tagOpen & Sec.~\ref{sec:dyson_wkb} \\
+$\mathrm{SDiff}(\mathcal{M})$, WEP/SEP \& external fields & \tagAxiom\tagModel & $\Omega_\Lambda^{\mathrm{bare}}\equiv 0$, $|\alpha_1|$ margin $\EgAlphaOneMargin\times$, $\log_{10}\tilde{\nu}_{\mathrm{1AU}}=\EgSunScreenLogTen$, 5/5 PASS & Sec.~\ref{sec:wep_sep} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\FloatBarrier
+\clearpage
+
+\begin{thebibliography}{99}
+
+\bibitem{PavliukMonograph}
+H.~Pavliuk, \emph{Unified Phase Dynamics of Feynman Path Contours: Deductive Derivation of Fundamental Physical Laws and Resolution of the Dark Matter Problem}, Core Monograph, Zenodo (CC-BY-4.0), Concept DOI: \href{https://doi.org/10.5281/zenodo.24226129}{10.5281/zenodo.24226129}.
+
+\bibitem{PavliukVoronoi4D}
+H.~Pavliuk, \emph{On the Mass Spectrum of Four-Dimensional $SU(3)$ Gauge Theory on Voronoi--Delaunay Complexes}, Zenodo (CC-BY-4.0), Concept DOI: \href{https://doi.org/10.5281/zenodo.24500936}{10.5281/zenodo.24500936}.
+
+\bibitem{PartanenTulkki2025}
+M.~Partanen and J.~Tulkki, ``Gravity generated by four one-dimensional unitary gauge symmetries and the Standard Model,'' \emph{Rep.\ Prog.\ Phys.} \textbf{88}, 057802 (2025).
+
+\bibitem{WeinbergWitten1980}
+S.~Weinberg and E.~Witten, ``Limits on massless particles,'' \emph{Phys.\ Lett.\ B} \textbf{96}, 59--62 (1980).
+
+\bibitem{BerendsGastmans1975}
+F.~A.~Berends and R.~Gastmans, ``Quantum electrodynamical corrections to graviton--matter vertices,'' \emph{Ann.\ Phys.} \textbf{98}, 225--236 (1976); ``On the high-energy behavior in quantum gravity,'' \emph{Nucl.\ Phys.\ B} \textbf{88}, 99--108 (1975).
+
+\bibitem{Holstein2006}
+B.~R.~Holstein, ``Graviton physics,'' \emph{Am.\ J.\ Phys.} \textbf{74}, 1002--1011 (2006).
+
+\bibitem{Sakharov1968}
+A.~D.~Sakharov, ``Vacuum quantum fluctuations in curved space and the theory of gravitation,'' \emph{Sov.\ Phys.\ Dokl.} \textbf{12}, 1040--1041 (1968).
+
+\bibitem{Visser2002}
+M.~Visser, ``Sakharov's induced gravity: A modern perspective,'' \emph{Mod.\ Phys.\ Lett.\ A} \textbf{17}, 977--991 (2002).
+
+\bibitem{LeeWick1969}
+T.~D.~Lee and G.~C.~Wick, ``Negative metric and the unitarity of the $S$-matrix,'' \emph{Nucl.\ Phys.\ B} \textbf{9}, 209--243 (1969).
+
+\bibitem{Cutkosky1969}
+R.~E.~Cutkosky, P.~V.~Landshoff, D.~I.~Olive, and J.~C.~Polkinghorne, ``A non-analytic $S$-matrix,'' \emph{Nucl.\ Phys.\ B} \textbf{12}, 281--300 (1969).
+
+\bibitem{AnselmiPiva2018}
+D.~Anselmi and M.~Piva, ``Quantum gravity, fakeons and microcausality,'' \emph{JHEP} \textbf{11}, 021 (2018).
+
+\bibitem{Goroff1986}
+M.~H.~Goroff and A.~Sagnotti, ``The ultraviolet behavior of Einstein gravity,'' \emph{Nucl.\ Phys.\ B} \textbf{266}, 709--736 (1986).
+
+\bibitem{Dyson2013}
+F.~Dyson, ``Is a graviton detectable?,'' \emph{Int.\ J.\ Mod.\ Phys.\ A} \textbf{28}, 1330041 (2013).
+
+\bibitem{Bertotti2003}
+B.~Bertotti, L.~Iess, and P.~Tortora, ``A test of general relativity using radio links with the Cassini spacecraft,'' \emph{Nature} \textbf{425}, 374--376 (2003).
+
+\bibitem{Abbott2017}
+B.~P.~Abbott \emph{et al.} (LIGO/Virgo), ``Gravitational waves and gamma-rays from a binary neutron star merger: GW170817 and GRB 170817A,'' \emph{Astrophys.\ J.\ Lett.} \textbf{848}, L13 (2017).
+
+\bibitem{Boran2018}
+S.~Boran, S.~Desai, E.~O.~Kahya, and R.~P.~Woodard, ``GW170817 falsifies dark matter emulators,'' \emph{Phys.\ Rev.\ D} \textbf{97}, 041501 (2018).
+
+\bibitem{Weinberg1989}
+S.~Weinberg, ``The cosmological constant problem,'' \emph{Rev.\ Mod.\ Phys.} \textbf{61}, 1--23 (1989).
+
+\bibitem{Ellis2011}
+G.~F.~R.~Ellis, H.~van~Elst, J.~Murugan, and J.-P.~Uzan, ``On the trace-free Einstein equations as a viable alternative to general relativity,'' \emph{Class.\ Quantum Grav.} \textbf{28}, 225007 (2011).
+
+\bibitem{DamourDonoghue2010}
+T.~Damour and J.~F.~Donoghue, ``Equivalence Principle violations and couplings of a light dilaton,'' \emph{Phys.\ Rev.\ D} \textbf{82}, 084033 (2010).
+
+\bibitem{Hehl1976}
+F.~W.~Hehl, P.~von~der~Heyde, G.~D.~Kerlick, and J.~M.~Nester, ``General relativity with spin and torsion: Foundations and prospects,'' \emph{Rev.\ Mod.\ Phys.} \textbf{48}, 393--416 (1976).
+
+\bibitem{FosterJacobson2006}
+B.~Z.~Foster and T.~Jacobson, ``Post-Newtonian parameters and constraints on Einstein--aether theory,'' \emph{Phys.\ Rev.\ D} \textbf{73}, 064015 (2006).
+
+\bibitem{EpsteinShapiro1980}
+R.~Epstein and I.~I.~Shapiro, ``Post-post-Newtonian deflection of light by the Sun,'' \emph{Phys.\ Rev.\ D} \textbf{22}, 2947--2949 (1980).
+
+\bibitem{Park2017}
+R.~S.~Park, W.~M.~Folkner, A.~S.~Konopliv, J.~G.~Williams, D.~E.~Smith, and M.~T.~Zuber, ``Precession of Mercury's perihelion from ranging to the MESSENGER spacecraft,'' \emph{Astron.\ J.} \textbf{153}, 121 (2017).
+
+\bibitem{Everitt2011}
+C.~W.~F.~Everitt \emph{et al.}, ``Gravity Probe B: Final results of a space experiment to test General Relativity,'' \emph{Phys.\ Rev.\ Lett.} \textbf{106}, 221101 (2011).
+
+\bibitem{Ciufolini2004}
+I.~Ciufolini and E.~C.~Pavlis, ``A confirmation of the general relativistic prediction of the Lense--Thirring effect,'' \emph{Nature} \textbf{431}, 958--960 (2004).
+
+\bibitem{Bosi2011}
+F.~Bosi \emph{et al.}, ``Measuring gravitomagnetic effects by a multi-ring-laser gyroscope,'' \emph{Phys.\ Rev.\ D} \textbf{84}, 122002 (2011).
+
+\bibitem{Will2014}
+C.~M.~Will, ``The confrontation between General Relativity and experiment,'' \emph{Living Rev.\ Relativ.} \textbf{17}, 4 (2014).
+
+\bibitem{Hees2014}
+A.~Hees, W.~M.~Folkner, R.~A.~Jacobson, and R.~S.~Park, ``Constraints on modified Newtonian dynamics theories from radio tracking data of the Cassini spacecraft,'' \emph{Phys.\ Rev.\ D} \textbf{89}, 102002 (2014).
+
+\bibitem{BlanchetMarsat2011}
+L.~Blanchet and S.~Marsat, ``Modified gravity approach based on a preferred time foliation,'' \emph{Phys.\ Rev.\ D} \textbf{84}, 044056 (2011).
+
+\bibitem{BlanchetSkordis2024}
+L.~Blanchet and C.~Skordis, ``Relativistic Khronon theory in agreement with modified Newtonian dynamics and large-scale cosmology,'' \emph{JCAP} \textbf{11}, 040 (2024).
+
+\bibitem{BekensteinMilgrom1984}
+J.~Bekenstein and M.~Milgrom, ``Does the missing mass problem signal the breakdown of Newtonian gravity?,'' \emph{Astrophys.\ J.} \textbf{286}, 7--14 (1984).
+
+\bibitem{Milgrom2010}
+M.~Milgrom, ``Quasi-linear formulation of MOND,'' \emph{Mon.\ Not.\ R.\ Astron.\ Soc.} \textbf{403}, 886--895 (2010).
+
+\bibitem{ShaoWex2012}
+L.~Shao and N.~Wex, ``New tests of local Lorentz invariance of gravity with small-eccentricity binary pulsars,'' \emph{Class.\ Quantum Grav.} \textbf{29}, 215018 (2012).
+
+\bibitem{Shao2013}
+L.~Shao, R.~N.~Caballero, M.~Kramer, N.~Wex, D.~J.~Champion, and A.~Jessner, ``A new limit on local Lorentz invariance violation of gravity from solitary pulsars,'' \emph{Class.\ Quantum Grav.} \textbf{30}, 165019 (2013).
+
+\bibitem{MICROSCOPE2022}
+P.~Touboul \emph{et al.} (MICROSCOPE Collaboration), ``MICROSCOPE Mission: Final results of the test of the Equivalence Principle,'' \emph{Phys.\ Rev.\ Lett.} \textbf{129}, 121102 (2022).
+
+\bibitem{EotWash2008}
+S.~Schlamminger \emph{et al.}, ``Test of the Equivalence Principle using a rotating torsion balance,'' \emph{Phys.\ Rev.\ Lett.} \textbf{100}, 041101 (2008).
+
+\bibitem{Asenbaum2020}
+P.~Asenbaum \emph{et al.}, ``Atom-interferometric test of the Equivalence Principle at the $10^{-12}$ level,'' \emph{Phys.\ Rev.\ Lett.} \textbf{125}, 191101 (2020).
+
+\bibitem{LLR2018}
+F.~Hofmann and J.~M\"uller, ``Relativistic tests with lunar laser ranging,'' \emph{Class.\ Quantum Grav.} \textbf{35}, 035015 (2018).
+
+\bibitem{Voisin2020}
+G.~Voisin \emph{et al.}, ``An improved test of the strong equivalence principle with the pulsar in a triple star system,'' \emph{Astron.\ Astrophys.} \textbf{638}, A24 (2020).
+
+\end{thebibliography}
+
+\end{document}
