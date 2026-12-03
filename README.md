@@ -42,3 +42,7 @@ To include the full ~10-minute 4D $SU(3)$ lattice heat-bath Monte Carlo sweep in
 | 12 | Neutrino Mass Spectrum, SM Anomalies & A4-Vortex Mixing | [`10.5281/zenodo.24445777`](https://doi.org/10.5281/zenodo.24445777) |
 | 13 | Experimentum Crucis 1: Cryogenic Optomechanical Bounds | [`10.5281/zenodo.24339964`](https://doi.org/10.5281/zenodo.24339964) |
 | 14 | Local Two-Boundary Timeless Bell Correlations | [`10.5281/zenodo.24553270`](https://doi.org/10.5281/zenodo.24553270) |
+| 15 | Quantum Galileo and Equivalence Principles (Single-Frame Spin(3,1) Soldering) | [`10.5281/zenodo.24408030`](https://doi.org/10.5281/zenodo.24408030) |
+| 16 | **Covariant Model F Across All Scales: SPARC, DESI DR2 Unimodular Diffusion, 3D-PM, CMB Lensing & nuHDM Benchmark** | [`10.5281/zenodo.24788213`](https://doi.org/10.5281/zenodo.24788213) |
+| 17 | 4D SU(3) Balaban Crossover Window & Live 156-Qubit IBM Heron r2 ([Portal](https://hrpavliuk-byte.github.io/SU3-Balaban-Crossover-Window-IBM-Quantum/)) | [`10.5281/zenodo.24665738`](https://doi.org/10.5281/zenodo.24665738) |
+| 18 | Unified 3D Vacuum-Capacity Wave Gravitation Monograph — VCWG v1.0 ([Portal](https://hrpavliuk-byte.github.io/Unified-3D-Vacuum-Capacity-Wave-Gravitation-VCWG/)) | [`10.5281/zenodo.24663245`](https://doi.org/10.5281/zenodo.24663245) |
