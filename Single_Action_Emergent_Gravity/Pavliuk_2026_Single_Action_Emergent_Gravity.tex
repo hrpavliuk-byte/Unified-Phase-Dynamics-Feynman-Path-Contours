@@ -1,0 +1,292 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.1cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+
+\emergencystretch=2.5em
+\input{numbers_flagship_prd.tex}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+
+\definecolor{updNavy}{RGB}{20,52,92}
+\definecolor{updSlate}{RGB}{65,78,94}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{updSlate}H. Pavliuk --- Single-Action Emergent Gravity}
+\fancyhead[R]{\small\color{updSlate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\tagAxiom}{\textsc{[AXIOM]}}
+\newcommand{\tagDerived}{\textsc{[DERIVED]}}
+\newcommand{\tagModel}{\textsc{[MODEL]}}
+\newcommand{\tagPostulate}{\textsc{[POSTULATE]}}
+\newcommand{\tagOpen}{\textsc{[OPEN]}}
+
+\title{\vspace{-0.9cm}\textbf{\Large Single-Action Emergent Gravity:\\
+Discrete 4D Voronoi--Delaunay Bandwidth, Anselmi Fakeon Unitarity,\\
+Planck--Debye Legendre Duality, and Ghost-Free FLRW Perturbations}}
+
+\author{\textbf{H. Pavliuk} (Hryhorii Pavliuk)\thanks{ORCID: \href{https://orcid.org/0009-0000-0899-3463}{0009-0000-0899-3463}. Independent Researcher. Permanent Paper Concept DOI: \href{https://doi.org/10.5281/zenodo.24799502}{10.5281/zenodo.24799502}. Core Monograph (Second Edition) Concept DOI: \href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}. Open Repository: \url{https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours}.}}
+
+\date{\vspace{-0.3em}December 3, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}\small
+\noindent
+We formulate a single-action framework for \emph{Universal Emergent Gravitation} within \emph{Unified Phase Dynamics} (UPD, Concept DOI~\href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}), consolidating the ultraviolet (UV) fakeon sector, the teleparallel tetrad bridge, intermediate-scale post-Newtonian and gravitomagnetic gravity, infrared (IR) galactic kinematics, and linear cosmological perturbations into one local covariant action $S_{\mathrm{UPD}}[e^a{}_\mu,\Theta,v_\mu,\psi]$. Using exact 4D metric linearization around Minkowski space, we establish that the single local curvature polynomial $C_{\mu\nu\rho\sigma}\mathcal{F}_{\mathrm{UV}}(\Box)C^{\mu\nu\rho\sigma}-\frac{1}{3}R\mathcal{F}_{\mathrm{UV}}(\Box)R$ with $\mathcal{F}_{\mathrm{UV}}(\Box)=s_{\min}^2\Box+\frac{1}{2}s_{\min}^4\Box^3$ multiplies both spin-2 gravitons and the full static scalar $(\Phi,\Psi)$ sector by $(1+s_{\min}^2 k^4)^2$, forcing $\Psi\equiv\Phi$ ($\gamma\equiv 1$), exact tensor speed $c_T\equiv c$, and two-loop Goroff--Sagnotti finiteness ($I_{\mathrm{GS}}^{(2)}=\FlIGSLW$) while preserving $S^\dagger S=\mathbf{1}$ via the Anselmi fakeon projection ($\le\FlOptFakeonRes$). In $\mathbb{R}^4$ Poisson--Voronoi--Delaunay ensembles, discrete $SO(4)$ isotropy holds within $\FlVorAnisoTwo\%$ at $k\ell_{\mathrm{rms}}=2.0$ (versus $\FlCubAnisoTwo\%$ on a hypercubic lattice), and Symanzik real-ghost elimination fixes $N_G=\FlNG$ phase-operation channels per Planck area. In the IR sector, covariant Legendre duality maps a 3D Planck--Debye integral $\mathcal{Q}_{D,\mathrm{ren}}(Z)$ with zero extra dynamical degrees of freedom onto the exact radial acceleration relation without free parameters ($\FlRarRmsD\,\mathrm{dex}$ across $\FlSparcGal$ SPARC galaxies / $\FlSparcPts$ data points) while passing Cassini $Q_2$ exponentially. On FLRW backgrounds, a shift-symmetric $\cosh$-dust completion eliminates the quadratic-dust sound-speed obstruction ($\FlQuadCsSq\to \le\FlCoshCsSqMax$), yields ghost-free subluminal evolution across $z\in[0,10^9]$, and matches Planck~2018 CMB $TT$/$EE$ ($\FlCambRmsTT\%$/$\FlCambRmsEE\%$) and linear $P(k)$ ($\FlCambRmsPk\%$). Explicit epistemic boundaries and seven quantitative falsification triggers are tabulated.
+\end{abstract}
+
+\clearpage
+\tableofcontents
+\vspace{0.6em}\hrule\vspace{0.6em}
+
+% ==============================================================================
+\section{Page-1 Fundamental Action and Scale Separation}
+\label{sec:page1_action}
+
+Within Unified Phase Dynamics~\cite{PavliukMonograph}, macroscopic spacetime geometry emerges from the dimensionless phase $\Theta(x)\equiv\operatorname{Im}\ln\mathbf{\Psi}[\Sigma_x]$ of the gauge-invariant path-contour functional over $\mathcal{G}=U(1)_Y\times SU(2)_L\times SU(3)_c\times\mathrm{Spin}(3,1)$ \tagAxiom. Defining the algebraically normalized unit timelike foliation $u_\mu\equiv\partial_\mu\Theta/\sqrt{-g^{\alpha\beta}\partial_\alpha\Theta\partial_\beta\Theta}$ ($g^{\mu\nu}u_\mu u_\nu=-1$), its geometric 4-acceleration $a_\mu\equiv u^\nu\nabla_\nu u_\mu$, its dimensionless invariant $Y\equiv c^4 a_\mu a^\mu/a_0^2$, the shift invariant $Q\equiv c^{-1}\sqrt{-g^{\mu\nu}\partial_\mu\Theta\partial_\nu\Theta}=1+\delta$, and an algebraic (non-dynamical) spacelike auxiliary vector $v_\mu$ ($u^\mu v_\mu=0$, $Z\equiv c^4 v_\mu v^\mu/a_0^2$), all ultraviolet, intermediate, galactic, and cosmological regimes are governed by one local single-metric action (signature $(-,+,+,+)$):
+\begin{multline}
+  S_{\mathrm{UPD}}[e^a{}_\mu,\Theta,v_\mu,\psi]
+  \;=\; \frac{c^3}{16\pi G}\int d^4x\,e\,\Biggl[
+    R + C_{\mu\nu\rho\sigma}\mathcal{F}_{\mathrm{UV}}(\Box)C^{\mu\nu\rho\sigma}
+    - \frac{1}{3}R\,\mathcal{F}_{\mathrm{UV}}(\Box)R \\
+    + \frac{2a_0^2}{c^4}\Bigl(Y - 2\frac{c^4 a^\mu v_\mu}{a_0^2} + \mathcal{Q}_{D,\mathrm{ren}}(Z)\Bigr)
+    + 2\mathcal{K}_{\mathrm{dust}}(Q)
+  \Biggr] + S_{\mathrm{matter}}[g_{\mu\nu},\psi],
+  \label{eq:master_action}
+\end{multline}
+where $g_{\mu\nu}=\eta_{ab}e^a{}_\mu e^b{}_\nu$, $e=\det(e^a{}_\mu)$, $a_0=cH_0/(2\pi)=\FlAzeroUPD\,\mathrm{m\,s^{-2}}$, and the single local UV polynomial operator is
+\begin{equation}
+  \mathcal{F}_{\mathrm{UV}}(\Box) \;=\; s_{\min}^2 \Box + \frac{1}{2}s_{\min}^4 \Box^3,
+  \qquad
+  s_{\min} \;=\; \frac{\ell_P^2}{\FlNG} \;=\; \FlSminVal\,\mathrm{m}^2.
+  \label{eq:uv_poly}
+\end{equation}
+
+\begin{theorem}[Unified Linearized Spin-2 and Static Spin-0 Structure]
+\label{thm:page1_linear}
+Around Minkowski spacetime $g_{\mu\nu}=\eta_{\mu\nu}+\varepsilon h_{\mu\nu}$ in signature $(-,+,+,+)$, direct 4D evaluation of $\mathcal{L}_{\mathrm{EH}}^{(2)}$ and $C\mathcal{F}_{\mathrm{UV}}(\Box)C-\frac{1}{3}R\mathcal{F}_{\mathrm{UV}}(\Box)R$ yields exact symbolic zero residuals \tagDerived:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item For transverse-traceless tensor modes ($h_{11}=-h_{22}=h_+$, $h_{12}=h_\times$, $k^2=-\omega^2+k_z^2$), $\mathcal{L}_{\mathrm{TT}}^{(2)} = \mathcal{L}_{\mathrm{EH,TT}}^{(2)}\,(1 + s_{\min}^2 k^4)^2$, yielding the propagator $G_{\mathrm{LW}}^{(2)}(k)=[k^2(1+s_{\min}^2 k^4)^2]^{-1}$ while vanishing identically on the null light cone ($k^2=0\implies c_T\equiv c$).
+  \item For arbitrary independent static scalar potentials ($h_{00}=-2\Phi$, $h_{ij}=-2\Psi\delta_{ij}$, $\omega=0$), the entire quadratic Lagrangian factors as $\mathcal{L}_{\mathrm{stat}}^{(2)}[\Phi,\Psi] = -\Psi k^2(2\Phi-\Psi)(1+s_{\min}^2 k^4)^2$. Varying $\Psi$ forces $\Psi\equiv\Phi$ ($\gamma\equiv 1$) at all momenta, while varying $\Phi$ yields the regular UV-finite static potential $V_{\mathrm{LW}}^{(2)}(r)$ without any extra scalar ghost degree of freedom.
+  \item On curved diagonal 4D tetrads $e^a{}_\mu=\mathrm{diag}(A(r),B(r),r,r\sin\theta)$ with Weitzenb\"ock connection, the Einstein--Hilbert core satisfies $R(e)+T(e)-B_T(e)\equiv 0$ identically.
+\end{enumerate}
+\end{theorem}
+
+The three physical sectors of Eq.~\eqref{eq:master_action} separate cleanly across energy and acceleration scales without mutual contamination (Table~\ref{tab:scale_separation}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Quantitative cross-contamination audit across five physical regimes governed by Eq.~\eqref{eq:master_action}.}
+\label{tab:scale_separation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Physical Regime & UV Fakeon Sector & Intermediate TEGR / GR & IR Khronon / $\mathcal{Q}_D$ Sector \\
+\midrule
+UV pole ($q=M_{\mathrm{UV}}=\FlMuvGeV\,\mathrm{GeV}$) & $\mathcal{O}(1)$ (`0.75` suppression) & UV-regulated & $\sim 10^{-108}$ (curvature ratio) \\
+LHC $2\to 2$ ($q=14\,\mathrm{TeV}$) & $\FlMollerLHC$ amplitude shift & Pure GR / TEGR & $\sim 10^{-120}$ (negligible) \\
+Saturn / Cassini ($r=9.54\,\mathrm{AU}$) & $\sim 10^{-191}$ & Pure GR ($\Psi\equiv\Phi$, $\gamma=1$) & $\sim 10^{-334}$ ($e^{-\sqrt{x_{\mathrm{Sat}}}}$) \\
+GW170817 tensors ($100\,\mathrm{Hz}$) & $0$ on-shell ($10^{-165}$ off-shell) & Exact $c_T\equiv c$ & $\equiv 0$ ($\delta u_\mu[h^{TT}]\equiv 0$) \\
+Galactic outskirts ($g_N=0.05\,a_0$) & $\sim 10^{-224}$ & Transitions to MOND & $\mathcal{O}(1)$ ($\nu_D=4.991$, SPARC) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\section[4D Voronoi--Delaunay Bandwidth and Unitarity]{Discrete 4D Voronoi--Delaunay Bandwidth, Two-Loop Finiteness, and Fakeon Unitarity}
+\label{sec:uv_voronoi}
+
+A common objection to higher-derivative propagators is that they either break Euclidean positivity or invoke continuum poles ad~hoc. Within UPD, the heavy poles of $G_{\mathrm{LW}}^{(2)}(k)$ at $M_{\mathrm{UV}}=\sqrt{\FlNG}\,M_{\mathrm{Pl}}=\FlMuvGeV\,\mathrm{GeV}$ are \emph{not} new particles entering asymptotic Fock states; they represent the continuum signature of the \textbf{finite phase-operation capacity of spacetime} across cells of minimal area $s_{\min}=\ell_P^2/\FlNG$.
+
+To ground this geometry, we evaluate exact 4D Delaunay triangulations in $\mathbb{R}^4$ across five independent random Poisson ensembles ($450$ vertices per realization with bulk interior selection, Fig.~\ref{fig:flagship}(a)) \tagDerived. The measured bulk coordination number $\langle z_4\rangle=\FlVorZFour\pm 6.39$ reproduces Meijering's exact 4D Poisson--Delaunay theorem $340/9=\FlVorZExact$, with empirical Symanzik moment $\kappa_2=\frac{1}{24}\langle\ell^4\rangle/\langle\ell^2\rangle^2=\FlVorKappaTwo$. Evaluating the discrete Laplacian $\widehat{\Delta}_{\mathrm{VD}}(\vec{k})=\frac{8}{\langle z_4\rangle\langle\ell^2\rangle}\sum_{(i,j)}[1-\cos(\vec{k}\cdot\vec{\ell}_{ij})]$ along axial $(1,0,0,0)$ and body-diagonal $(\frac{1}{2},\frac{1}{2},\frac{1}{2},\frac{1}{2})$ rays demonstrates statistical $SO(4)$ isotropy of $\FlVorAnisoHalf\%$ at $k\ell_{\mathrm{rms}}=0.5$ and $\FlVorAnisoTwo\%$ at $k\ell_{\mathrm{rms}}=2.0$, suppressing the permanent hypercubic Lorentz violation ($\FlCubAnisoTwo\%$ at $k\ell_{\mathrm{rms}}=2.0$) by over $50\times$.
+
+\begin{proposition}[Symanzik Ghost Elimination and Emitter--Absorber Cell Positivity]
+\label{prop:symanzik_cell}
+The exact 4D $S^3$ angular average satisfies $\langle e^{i\vec{k}\cdot\vec{\ell}}\rangle_{S^3}=2J_1(k\ell)/(k\ell)$ (verified symbolically to order $z^6$ with zero residual). While hard 4D ball windows $W_{B^4}(z)=8J_2(z)/z^2$---even after Gamma volume averaging---exhibit mild sign oscillations ($\min W_{\mathrm{Vor}}=-0.051$), dressing both emitter and absorber finite-bandwidth cells yields $G_{\mathrm{cell}}(k)=|F_{\mathrm{cell}}(k^2)|^2/k^2>0$ identically \tagDerived. Eliminating the $\mathcal{O}(a_L^2)$ real Stelle ghost forces the quadratic coefficient in $F_{\mathrm{cell}}(k^2)=(1+c_1 k^2+s_{\min}^2 k^4)^{-1}$ to vanish ($c_1=0$), uniquely matching $G_{\mathrm{LW}}^{(2)}(k)=[k^2(1+s_{\min}^2 k^4)^2]^{-1}$. (Direct non-perturbative derivation of the $[2/4]$ Pad\'e coefficient dynamically from fluctuating gauge links without choosing the minimal rational form remains \tagOpen.)
+\end{proposition}
+
+Because the induced Einstein--Hilbert Mellin integral $I_1=\int_0^\infty (1+x^2)^{-2}dx=\pi/4$ and Standard Model supertrace $A_1=N_s+N_{\mathrm{Weyl}}-4N_v=+1$ fix $N_G=12\pi A_1/I_1=\FlNG$ channels per $\ell_P^2$~\cite{Sakharov1968,Visser2002}, the fakeon mass $M_{\mathrm{UV}}=\FlMuvGeV\,\mathrm{GeV}$ sits a shielding margin $M_{\mathrm{UV}}/\mu_{\mathrm{floor}}=8\sqrt{3}=\FlShieldMargin$ strictly above the primary 3D vacuum-depletion floor $\mu_{\mathrm{floor}}=M_{\mathrm{Pl}}/2=\FlMuFloorGeV\,\mathrm{GeV}$ \tagDerived. In perturbative loop integrals, the $k^{-10}$ falloff renders the two-loop pure-gravity Goroff--Sagnotti~\cite{Goroff1986} integral UV-finite at $I_{\mathrm{GS}}^{(2)}=\FlIGSLW$ ($\FlIGSTightPct\%$ tighter than $\mathcal{E}_2$). Across the pinch threshold $s_{\mathrm{th}}=2M_{\mathrm{UV}}^2$ (Fig.~\ref{fig:flagship}(d)), a naive real-pole ghost yields negative optical-theorem discontinuity ($\FlOptGhostIm<0$ at $s=4M_{\mathrm{UV}}^2$) and a naive $+i\epsilon$ continuation of $G_{\mathrm{LW}}^{(2)}$ leaves an unphysical cut ($\FlOptLWIm$), whereas the Anselmi fakeon projection $\frac{1}{2}(\mathcal{M}_++\mathcal{M}_-)$~\cite{AnselmiPiva2018} cancels all heavy-pole cuts to $\le\FlOptFakeonRes$, enforcing $S^\dagger S=\mathbf{1}$ \tagDerived.
+
+% ==============================================================================
+\section[Planck--Debye Legendre Duality and SPARC Audit]{UV--IR Dimensional Obstruction, Planck--Debye Legendre Duality, and Real SPARC Audit}
+\label{sec:ir_legendre}
+
+A naive IR quantum loop energy density $\sim \hbar a_0^4/c^7$ is smaller than the gravitational Khronon scale $\sim c^3 a_0^2/(16\pi G c^4)$ by $16\pi(\ell_P/L_H)^2/(2\pi)^2 = 1.78\times 10^{-122}$, proving that any viable IR modification must arise through UV--IR mixing $\propto s_{\min}^{-1}L_H^{-2}$ rather than naive $\mathcal{O}(\hbar)$ loops \tagDerived. For a Rindler acceleration horizon ($\omega_R=a/c$) embedded in a cosmological Gibbons--Hawking bath ($k_B T_{\mathrm{GH}}=\hbar H_0/(2\pi)$), the dimensionless thermal ratio evaluates to
+\begin{equation}
+  \frac{\hbar\omega_R}{k_B T_{\mathrm{GH}}} \;=\; \frac{2\pi a}{c H_0} \;\equiv\; \frac{a}{a_0} \;=\; \sqrt{Y},
+  \qquad a_0 \;\equiv\; \frac{c H_0}{2\pi} \;=\; \FlAzeroUPD\,\mathrm{m\,s^{-2}},
+  \label{eq:rindler_gh}
+\end{equation}
+with exact $2\pi$ cancellation and zero adjustable parameters \tagDerived. In direct Bose--Einstein coherence, $\mu_A(\sqrt{Y})=1-e^{-\sqrt{Y}}$ integrates cleanly to $\mathcal{J}_A(Y)=-2(1+\sqrt{Y})e^{-\sqrt{Y}}$, yielding a positive de~Sitter shift $\Omega_\Lambda^{\mathrm{IR}(A)}=\FlOmLamIRA$ and $\FlRarRmsA\,\mathrm{dex}$ on SPARC.
+
+To attain the exact 3D Planck--Debye radial acceleration relation~\cite{McGaugh2016} inside the \emph{same} single-metric action~\eqref{eq:master_action} without introducing new propagating fields, we incorporate the algebraic Legendre dual of the 3D Planck radiation integral ($s=Z^{1/4}$):
+\begin{equation}
+  \mathcal{Q}_{D,\mathrm{ren}}(Z) \;\equiv\; Z + 4\int_0^{Z^{1/4}}\frac{s^3\,ds}{e^s - 1} - \frac{4\pi^4}{15},
+  \qquad
+  \frac{d\mathcal{Q}_{D,\mathrm{ren}}}{dZ} \;=\; \frac{1}{1 - e^{-Z^{1/4}}} \;\equiv\; \nu_D(\sqrt{Z}),
+  \label{eq:q_d_planck}
+\end{equation}
+verified symbolically to zero derivative residual \tagDerived. Varying $v_\mu$ in Eq.~\eqref{eq:master_action} fixes $a_\mu = \mathcal{Q}_{D,\mathrm{ren}}'(Z)v_\mu$ with a strictly positive-definite radial Hessian across $x\in[10^{-5},10^3]$ ($\min\mathrm{Hess}=\FlMinHessD>0$), guaranteeing global uniqueness without branching. Eliminating $v_\mu$ yields $\mathcal{J}_{D,\mathrm{ren}}(Y)=Y-2\sqrt{YZ(Y)}+\mathcal{Q}_{D,\mathrm{ren}}(Z(Y))$ with exact symbolic series and asymptotic limits:
+\begin{equation}
+  \mathcal{J}_{D,\mathrm{ren}}(Y) \;=\;
+  \begin{cases}
+    -\dfrac{4\pi^4}{15} + Y - \dfrac{2}{3}Y^{3/2} + \dfrac{1}{2}Y^2 - \dfrac{13}{30}Y^{5/2} + \mathcal{O}(Y^3), & Y\to 0,\\[8pt]
+    -4\bigl(x^{3/2}+3x+6x^{1/2}+6\bigr)e^{-\sqrt{x}} \;\to\; 0, & x=\sqrt{Y}\to\infty,
+  \end{cases}
+  \label{eq:jd_asymptotics}
+\end{equation}
+and a benign IR vacuum shift $\Omega_\Lambda^{\mathrm{IR}(D)}=\pi^2/45=\FlOmLamIRD$. In the weak static limit ($\Psi=\Phi$), the $(\nabla\Phi)^2$ terms cancel identically between $R$ and $Y$, leaving $\nabla\cdot\mathbf{v}=4\pi G\rho_{\mathrm{eff}}$ and $\nabla\Phi=\nu_D(|\mathbf{v}|/a_0)\mathbf{v}$ \tagDerived. Both $\mathcal{J}_D$ and $\mathcal{J}_A$ share the universal deep-field core $Y-\frac{2}{3}Y^{3/2}$ and separate first at $\mathcal{O}(Y^2)$ ($+\frac{1}{2}Y^2$ vs.\ $+\frac{1}{4}Y^2$), explaining why Model~D matches the empirical transition at $g\sim a_0$. (Fixing the overall normalization prefactor $s_{\min}^{-1}L_H^{-2}$ by continuity at $\mu(\infty)=1$ rather than ab-initio null-contour resummation remains \tagPostulate/\tagOpen.)
+
+Table~\ref{tab:sparc_models} audits zero-parameter microscopic models directly on the real SPARC dataset~\cite{Lelli2016} ($\FlSparcGal$ quality-selected galaxies, $\FlSparcPts$ points at canonical $\Upsilon_{\mathrm{disk}}=0.5$, $\Upsilon_{\mathrm{bul}}=0.7$ and fixed $a_0=\FlAzeroUPD\,\mathrm{m\,s^{-2}}$, Fig.~\ref{fig:flagship}(b)) alongside Saturn's Cassini quadrupole bound $|Q_2|<3.0\times 10^{-27}\,\mathrm{s}^{-2}$~\cite{Hees2014}. Simple interpolation fails Cassini by $>10^4\times$, whereas Model~D achieves $\FlRarRmsD\,\mathrm{dex}$ ($\FlRarMedVD\%$ median velocity error) while passing Cassini exponentially and predicting a testable Milky-Way-screened velocity boost $V/V_{\mathrm{Kep}}=\FlGaiaMW$ in $10\,\mathrm{kAU}$ Gaia wide binaries.
+
+\begin{table}[!htbp]
+\centering
+\caption{Zero-free-parameter audit on $\FlSparcGal$ real SPARC galaxies ($\FlSparcPts$ points) and Saturn Cassini $Q_2$.}
+\label{tab:sparc_models}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model ($a_0=cH_0/(2\pi)$ fixed) & SPARC RMS [$\text{dex}$] & Median $|V_{\mathrm{pred}}-V_{\mathrm{obs}}|/V_{\mathrm{obs}}$ & Saturn $Q_2$ Proxy [$\mathrm{s}^{-2}$] & Cassini Audit \\
+\midrule
+Simple $\mu(x)=x/(1+x)$ & $\FlRarRmsSimp$ & $9.00\%$ & $\FlSimpQTwo$ & \textbf{Excluded} ($>3.6\times 10^4\times$ bound) \\
+Model~A ($\mathcal{J}_A$, $\mu=1-e^{-x}$) & $\FlRarRmsA$ & $10.29\%$ & $0$ ($e^{-x_{\mathrm{Sat}}}$) & \textbf{PASS} \\
+Model~D ($\mathcal{Q}_D$ Legendre RAR) & $\mathbf{\FlRarRmsD}$ & $\mathbf{\FlRarMedVD\%}$ & $0$ ($e^{-\sqrt{x_{\mathrm{Sat}}}}$) & \textbf{PASS} (Gaia $V/V_K=\FlGaiaMW$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\section[WKB Refraction, Gravitomagnetism, and PPN Screening]{Intermediate-Scale WKB Refraction, Gravitomagnetism, and Preferred-Frame PPN Screening}
+\label{sec:intermediate_ppn}
+
+In the intermediate weak-field regime of Eq.~\eqref{eq:master_action} ($|\Phi|/c^2\ll 1$, $\mu\to 1$), massive quanta obey the WKB dispersion $\omega(\mathbf{r},\mathbf{k})=\frac{mc^2}{\hbar}(1+\Phi/c^2)+\frac{\hbar k^2}{2m}$, giving $\ddot{\mathbf{x}}=-\nabla\Phi$ identically and unifying static support weight ($F_{\mathrm{support}}=\hbar\,\partial\Omega/\partial z=Mg$) with free-fall weightlessness across $\FlMassRatio$ orders of magnitude between a $1\,\mathrm{kg}$ sphere and a single neutron \tagDerived. Null rays obey Fermat's stationary-time condition $\delta\int dt=0$ in the anisotropic wave-refraction metric $g_{00}=-(1+2\Phi/c^2)$, $g_{rr}=(1+r_s/r)^{-1}$, where $50\%$ of light bending arises from temporal delay and $50\%$ from radial metric stretching, giving $\FlDeflOne''$ (1PN) plus $\FlDeflTwoPN\,\mu\mathrm{as}$ (closest-approach 2PN~\cite{EpsteinShapiro1980,Park2017}) and $\beta=1$ Mercury perihelion advance $\FlMercOne''/\mathrm{cy}$ (versus $\FlMercExp''/\mathrm{cy}$ for an unexpanded areal exponential) \tagDerived.
+
+Applying a Lorentz boost at velocity $\mathbf{v}_s=\boldsymbol{\Omega}_\oplus\times\mathbf{r}$ to Earth's weak field generates $\mathbf{A}_{\mathrm{eff}}=\frac{1+\gamma}{2c^2}\Phi\mathbf{v}_s$ and gravitomagnetic curl $\mathbf{B}_g=\nabla\times\mathbf{A}_{\mathrm{eff}}$, reproducing Gravity Probe~B ($\FlGpbOne\,\mathrm{mas\,yr^{-1}}$, $\FlGpbPullOne\sigma$ vs.\ Everitt \emph{et~al.}~\cite{Everitt2011}), LAGEOS~\cite{Ciufolini2004} ($\FlLagExcl\sigma$ exclusion of $\gamma=0$), and the terrestrial GINGER Sagnac target $GI_\oplus/(c^2 R_{\mathrm{eq}}^3)=\FlGinger$~\cite{Bosi2011} \tagDerived. Critically, because $c_{13}\equiv 0$ ($c_T\equiv c$) and $c_{14}^{\mathrm{eff}}(Y)=2\mathcal{J}_{D,\mathrm{ren}}'(Y)=2e^{-Z(Y)^{1/4}}$ decays super-exponentially at high acceleration, Eq.~\eqref{eq:master_action} directly enforces preferred-frame PPN bounds $|\alpha_1^{\mathrm{UPD}}|=4c_{14}^{\mathrm{eff}}\le 10^{\FlAlphaSatLog}$ at Saturn and $\le 10^{\FlAlphaPsrLog}$ on the binary pulsar PSR~J1738+0333 orbit, clearing Shao--Wex pulsar bounds ($|\alpha_1|\le 10^{-5}$, $|\alpha_2|\le 2\times 10^{-9}$)~\cite{ShaoWex2012,Shao2013} by hundreds of orders of magnitude alongside exact Nordtvedt self-gravity cancellation ($\eta_N=4\beta-\gamma-3-\alpha_1+\frac{2}{3}\alpha_2\equiv 0$) \tagDerived.
+
+% ==============================================================================
+\section[FLRW Stability and CAMB Spectra]{Ghost-Free FLRW Perturbations, Quadratic-Dust Exclusion, and CAMB Boltzmann Spectra}
+\label{sec:flrw_camb}
+
+Evaluating covariant Khronon cosmology requires explicit second-order perturbation stability on FLRW backgrounds ($Q=1+\delta$) \tagDerived\tagModel. In signature $(-,+,+,+)$, a pure quadratic dust term $\frac{1}{2}\mu_K^2\delta^2$ faces a decisive \textbf{No-Go obstruction}: choosing a galactically safe Yukawa length $\lambda_K=\mu_K^{-1}=1\,\mathrm{Mpc}$ drives $\delta(z_*)=51.7$ and relativistic sound speed $c_s^2(z_*)/c^2=\FlQuadCsSq$ at recombination ($z_*=1089.9$), erasing CMB acoustic peaks, whereas enforcing the Planck GDM bound $c_s^2(z_*)/c^2\le 3.21\times 10^{-6}$~\cite{Thomas2016} forces $\lambda_K\le \FlQuadLamKpc\,\mathrm{kpc}$, truncating galactic rotation curves.
+
+This conflict is resolved within Eq.~\eqref{eq:master_action} by the shift-symmetric hyperbolic-cosine dust sector
+\begin{equation}
+  \mathcal{K}_{\mathrm{dust}}(Q) \;=\; \mu_K^2 \delta_0^2\Bigl[\cosh\!\Bigl(\frac{Q-1}{\delta_0}\Bigr) - 1\Bigr],
+  \qquad \mu_K = 1\,\mathrm{Mpc}^{-1},\quad \delta_0 = 10^{-6}.
+  \label{eq:cosh_dust}
+\end{equation}
+Expanding $\Theta = ct + c\,\pi(t,\mathbf{x})$ symbolically in SymPy establishes exact Noether energy conservation $\dot{\rho}_\Theta + 3H(\rho_\Theta+p_\Theta/c^2)\equiv 0$ (zero residual) and positive kinetic/gradient coefficients throughout cosmic history ($z\in[0,10^9]$, Fig.~\ref{fig:flagship}(c) inset) \tagDerived:
+\begin{align}
+  K(\delta) &\;=\; \mathcal{K}_{\mathrm{dust}}''(Q) \;=\; \mu_K^2\cosh\!\Bigl(\frac{\delta}{\delta_0}\Bigr) \;\ge\; \mu_K^2 \;>\; 0, \nonumber\\
+  \frac{c_s^2}{c^2} &\;=\; \frac{\mathcal{K}_{\mathrm{dust}}'}{Q\,\mathcal{K}_{\mathrm{dust}}''} \;=\; \frac{\delta_0}{1+\delta}\tanh\!\Bigl(\frac{\delta}{\delta_0}\Bigr) \;\in\; \bigl(0,\delta_0\bigr] \;\le\; \FlCoshCsSqMax.
+  \label{eq:flrw_stability}
+\end{align}
+Across $z\in[0,10^9]$, the background energy density matches cold dust within $|\rho_\Theta/(\rho_{\Theta,0}(1+z)^3)-1|\le\FlCoshRhoDevMax$, the Jeans suppression at the 6th CMB peak is $\FlJeansShiftSix$, and the galactic Yukawa correction at $30\,\mathrm{kpc}$ is only $\FlYukawaThirty$ ($0.045\%$). Computing full relativistic Boltzmann spectra via CAMB~\cite{Lewis2000} ($\Omega_b=0.049$, $\Omega_{\Theta,0}=0.261$, $H_0=67.627$, $n_s=\FlPredNs$, $A_s=2.101\times 10^{-9}$, $r=\FlPredR$, Fig.~\ref{fig:flagship}(c)) yields RMS agreement with Planck~2018~\cite{Planck2018} over $\ell\in[30,2000]$ of $\FlCambRmsTT\%$ in $D_\ell^{TT}$, $\FlCambRmsEE\%$ in $D_\ell^{EE}$, and $\FlCambRmsPk\%$ in linear $P(k)$ ($\sigma_8=\FlCambSigmaEight$, $S_8=\FlCambSEight$), with $H_3/H_1=\FlUpdPeakThree$ (observed $0.436$, versus pure baryon control $\FlBaryonPeakThree$). While perturbation stability and spectra follow deductively from Eq.~\eqref{eq:cosh_dust}, the specific numerical values $(\mu_K,\delta_0)$ carry explicit status \tagModel.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fig_flagship_prd.png}
+  \caption{Unified flagship verification benchmarks: (a)~4D Poisson--Voronoi--Delaunay $SO(4)$ isotropy ($\langle z_4\rangle=\FlVorZFour$) vs.\ 4D hypercubic lattice breaking; (b)~zero-parameter Model~D Planck--Debye RAR ($\FlRarRmsD\,\mathrm{dex}$) across $\FlSparcGal$ SPARC galaxies ($\FlSparcPts$ points); (c)~CAMB $D_\ell^{TT}$ spectrum ($\FlCambRmsTT\%$ RMS vs.\ Planck~2018) with inset $c_s^2(z)/c^2$ stability across $z\in[0,10^9]$; (d)~Anselmi fakeon optical-theorem unitarity ($\le\FlOptFakeonRes$) across $s_{\mathrm{th}}=2M_{\mathrm{UV}}^2$.}
+  \label{fig:flagship}
+\end{figure}
+
+% ==============================================================================
+\section[Quantitative Falsification Criteria]{Quantitative Falsification Criteria (Kill Switches)}
+\label{sec:falsification}
+
+A physical framework earns predictive status only by exposing sharp empirical thresholds at which it can be decisively refuted without post-hoc retuning. Table~\ref{tab:kill_switches} defines seven quantitative kill switches spanning laboratory optomechanics, Solar System ephemerides, wide binaries, pulsar timing, and cosmology.
+
+\begin{table}[!htbp]
+\centering
+\caption{Quantitative falsification triggers (kill switches) for the sectors of Eq.~\eqref{eq:master_action}.}
+\label{tab:kill_switches}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Observable / Experiment & Action Prediction & Falsification (Kill) Threshold & Refuted Sector \\
+\midrule
+Saturn quadrupole $Q_2$ (Cassini) & $0$ ($e^{-\sqrt{x_{\mathrm{Sat}}}}\sim 10^{-343}$) & Non-zero $|Q_2| > 6.0\times 10^{-27}\,\mathrm{s}^{-2}$ & High-$Y$ screening of $\mathcal{Q}_D$ \\
+Preferred-frame $\alpha_1, \alpha_2$ (pulsars) & $|\alpha_1|\le 10^{\FlAlphaPsrLog}$, $c_T\equiv c$ & $|\alpha_1| > 10^{-5}$ or $|\alpha_2| > 2\times 10^{-9}$ & Exponential foliation alignment \\
+Gaia DR4/DR5 wide binaries ($10\,\mathrm{kAU}$) & $V/V_{\mathrm{Kep}} = \FlGaiaMW$ (MW EFE) & $V/V_{\mathrm{Kep}} = 1.000 \pm 0.015$ ($>5\sigma$ Newtonian) & IR $\mathcal{Q}_D(Z)$ at $g\sim a_0$ \\
+GINGER underground Sagnac & $\gamma=1$ ($GI_\oplus/c^2 R_{\mathrm{eq}}^3 = \FlGinger$) & Deviation $>1\%$ from $\gamma=1$ frame drag & $\mathrm{Spin}(3,1)$ coframe holonomy \\
+Cosmological dark-fluid $c_s^2(z)$ (Euclid) & $0 < c_s^2/c^2 \le \FlCoshCsSqMax$ & Required $c_s^2(z_*)/c^2 > 3.21\times 10^{-6}$ & Shift-symmetric $\cosh$-dust \\
+Primordial $B$-modes (LiteBIRD / CMB-S4) & $n_s=\FlPredNs$, $r=\FlPredR$ & Detection $r > 0.01$ or exclusion $r < 0.002$ ($3\sigma$) & Conformal holonomy inflation \\
+Cryogenic nanosphere (\emph{EC1}, $10\,\mathrm{mK}$) & $\tau_{\mathrm{crit}}\approx \FlEcOneTauMs\,\mathrm{ms}$ ($\tau_{\mathrm{env}}>\FlEcOneEnvS\,\mathrm{s}$) & Unbroken interference at $\tau > 100\,\mathrm{ms}$ & Phase-horizon decoherence \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\section{Epistemic Provenance Ledger, Open Problems, and Reproducibility}
+\label{sec:epistemic}
+
+Every result in this work is classified explicitly in Table~\ref{tab:epistemic_ledger}, separating deductive theorems from model-level inputs and genuine open mathematical derivations. All symbolic proofs, 4D Delaunay ensembles, SPARC evaluations, CAMB spectra, and Fig.~\ref{fig:flagship} can be reproduced independently using the accompanying isolated Python script (\path{code/verify_flagship_prd.py}) in the repository.
+
+\begin{table}[!htbp]
+\centering
+\caption{Epistemic provenance ledger and explicit open derivations.}
+\label{tab:epistemic_ledger}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Claim / Component & Status & Exact Derivation or Honest Boundary \\
+\midrule
+Page-1 action linearization & \tagDerived & Exact 4D SymPy $(1+s_{\min}^2 k^4)^2$ across spin-2 \& static $(\Phi,\Psi)$; $\Psi\equiv\Phi$, $c_T\equiv c$, $R+T-B_T\equiv 0$. \\
+4D Voronoi--Delaunay $SO(4)$ isotropy & \tagDerived & Real $\mathbb{R}^4$ Delaunay: $\langle z_4\rangle=\FlVorZFour$, $\FlVorAnisoTwo\%$ vs.\ $\FlCubAnisoTwo\%$ cubic; Symanzik $c_1=0\implies N_G=\FlNG$. \\
+2-loop finiteness \& Anselmi unitarity & \tagDerived & $I_{\mathrm{GS}}^{(2)}=\FlIGSLW$; Anselmi heavy cut $\le\FlOptFakeonRes$ across $s_{\mathrm{th}}=2M_{\mathrm{UV}}^2$ ($S^\dagger S=\mathbf{1}$). \\
+Rindler--GH $a_0$ \& Planck--Debye $\mathcal{Q}_D$ & \tagDerived/\tagOpen & $\hbar\omega_R/k_B T_{\mathrm{GH}}=\sqrt{Y}$ and exact $\mathcal{Q}_D\leftrightarrow\mathcal{J}_D$ ($\FlRarRmsD\,\mathrm{dex}$ SPARC); UV--IR prefactor \tagPostulate/\tagOpen. \\
+FLRW $\cosh$-dust stability & \tagDerived/\tagModel & $K>0$, $0<c_s^2\le\FlCoshCsSqMax$ for $z\in[0,10^9]$ \tagDerived; scales $(\mu_K,\delta_0)$ fixed as \tagModel. \\
+Dynamic derivation of $[2/4]$ cell & \tagOpen & Ab-initio gauge-link averaging proof fixing $F_{\mathrm{cell}}(k^2)=(1+s_{\min}^2 k^4)^{-1}$ without Pad\'e ansatz. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{PavliukMonograph} H.~Pavliuk, \emph{Unified Phase Dynamics of Feynman Path Contours (Second Edition)}, Concept DOI \href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001} (2026).
+\bibitem{Sakharov1968} A.~D.~Sakharov, \emph{Sov.\ Phys.\ Dokl.}\ \textbf{12}, 1040 (1968).
+\bibitem{Visser2002} M.~Visser, \emph{Mod.\ Phys.\ Lett.\ A}\ \textbf{17}, 977 (2002).
+\bibitem{Goroff1986} M.~H.~Goroff and A.~Sagnotti, \emph{Nucl.\ Phys.\ B}\ \textbf{266}, 709 (1986).
+\bibitem{AnselmiPiva2018} D.~Anselmi and M.~Piva, \emph{JHEP}\ \textbf{11}, 021 (2018).
+\bibitem{McGaugh2016} S.~S.~McGaugh, F.~Lelli, and J.~M.~Schombert, \emph{Phys.\ Rev.\ Lett.}\ \textbf{117}, 201101 (2016).
+\bibitem{Lelli2016} F.~Lelli, S.~S.~McGaugh, and J.~M.~Schombert, \emph{Astron.\ J.}\ \textbf{152}, 157 (2016).
+\bibitem{Hees2014} A.~Hees \emph{et~al.}, \emph{Phys.\ Rev.\ D}\ \textbf{89}, 102002 (2014).
+\bibitem{EpsteinShapiro1980} R.~Epstein and I.~I.~Shapiro, \emph{Phys.\ Rev.\ D}\ \textbf{22}, 2933 (1980).
+\bibitem{Park2017} R.~S.~Park \emph{et~al.}, \emph{Astron.\ J.}\ \textbf{153}, 121 (2017).
+\bibitem{Everitt2011} C.~W.~F.~Everitt \emph{et~al.}, \emph{Phys.\ Rev.\ Lett.}\ \textbf{106}, 221101 (2011).
+\bibitem{Ciufolini2004} I.~Ciufolini and E.~C.~Pavlis, \emph{Nature}\ \textbf{431}, 958 (2004).
+\bibitem{Bosi2011} F.~Bosi \emph{et~al.}, \emph{Phys.\ Rev.\ D}\ \textbf{84}, 122002 (2011).
+\bibitem{ShaoWex2012} L.~Shao and N.~Wex, \emph{Class.\ Quantum Grav.}\ \textbf{29}, 215018 (2012).
+\bibitem{Shao2013} L.~Shao \emph{et~al.}, \emph{Class.\ Quantum Grav.}\ \textbf{30}, 165019 (2013).
+\bibitem{Thomas2016} D.~B.~Thomas, M.~Kopp, and C.~Skordis, \emph{Astrophys.\ J.}\ \textbf{830}, 155 (2016).
+\bibitem{Lewis2000} A.~Lewis, A.~Challinor, and A.~Lasenby, \emph{Astrophys.\ J.}\ \textbf{538}, 473 (2000).
+\bibitem{Planck2018} Planck Collaboration, \emph{Astron.\ Astrophys.}\ \textbf{641}, A6 (2020).
+\end{thebibliography}
+
+\end{document}
