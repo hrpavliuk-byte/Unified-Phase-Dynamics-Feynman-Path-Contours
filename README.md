@@ -1,13 +1,12 @@
 # Unified Phase Dynamics of Feynman Path Contours — Second Edition
 
 [![Core Monograph Concept DOI](https://img.shields.io/badge/Core%20Monograph%20DOI-10.5281%2Fzenodo.24747001-blue)](https://doi.org/10.5281/zenodo.24747001)
-[![First Edition Archive](https://img.shields.io/badge/First%20Edition%20Archive-10.5281%2Fzenodo.24226129-lightgrey)](https://doi.org/10.5281/zenodo.24226129)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0000--0899--3463-green)](https://orcid.org/0009-0000-0899-3463)
 [![GitHub Release](https://img.shields.io/badge/Release-v7.0.0--Second--Edition-1b7a46)](https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/releases/tag/v7.0.0-Second-Edition)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 **Author:** H. Pavliuk (Hryhorii Pavliuk, Independent Researcher)
-**Second Edition Permanent Concept DOI:** [`10.5281/zenodo.24747001`](https://doi.org/10.5281/zenodo.24747001) *(supersedes archived First Edition [`10.5281/zenodo.24226129`](https://doi.org/10.5281/zenodo.24226129))*
+**Second Edition Permanent Concept DOI:** [`10.5281/zenodo.24747001`](https://doi.org/10.5281/zenodo.24747001)
 **Compiled Monograph PDF:** [`monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours_Second_Edition.pdf`](monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours_Second_Edition.pdf) (192 pages, 5 parts, 11 chapters, 2 appendices, 364 references)
 
 ## Repository Layout (All Sources Unpacked)
