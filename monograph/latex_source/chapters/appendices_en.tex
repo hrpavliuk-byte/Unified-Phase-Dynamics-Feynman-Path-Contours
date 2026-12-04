@@ -3,6 +3,7 @@
 
 This appendix collects three self-contained mathematical supplements referenced across Parts~I--V so that every key algebraic identity can be checked directly from the text.
 
+% ==============================================================================
 \section{Fakeon Contour Prescription and Exact Regulator Moments}
 \label{app:sec_fakeon}
 
@@ -16,6 +17,7 @@ I_0 = \frac{\sqrt{\pi}}{2},\quad I_1 = \frac{1}{2},\quad
 \end{equation}
 Projecting the higher-derivative massive spin-2 pole onto the purely virtual fakeon contour (average of retarded and advanced prescriptions, $\mathrm{PV}$ principal value in loop cuts) removes the negative-norm Ostrogradsky residue from the physical asymptotic Fock space while canceling the two-loop Goroff--Sagnotti $R^3$ counterterm residue ($\mathrm{Res}_{\epsilon\to 0}\,\mathcal{A}_{\mathrm{GS}}^{(2)} \equiv 0$) and enforcing optical-theorem unitarity with the $8\sqrt{3}$ shielding margin derived in Chapter~2.
 
+% ==============================================================================
 \section{Six-Anomaly Standard Model Charge Quantization Algebra}
 \label{app:sec_anomalies}
 
@@ -28,6 +30,7 @@ For one chiral generation of left-handed Weyl fermions transforming under $SU(3)
 \end{align}
 Substituting Eqs.~\eqref{eq:app_a1}--\eqref{eq:app_a2} into Eq.~\eqref{eq:app_a3} forces $Y_e + Y_\nu = 6Y_Q$. Setting $Y_\nu = 0$ (15 Weyl fermions) reduces Eq.~\eqref{eq:app_a4} to a quadratic identity whose unique solution (up to overall normalization and $u_R^c \leftrightarrow d_R^c$ relabeling) is the exact Standard Model hypercharge assignment $(Y_Q, Y_u, Y_d, Y_L, Y_e) = (\tfrac{1}{6}, -\tfrac{2}{3}, \tfrac{1}{3}, -\tfrac{1}{2}, 1)$. With 16 Weyl fermions ($Y_\nu \neq 0$ allowed), Eqs.~\eqref{eq:app_a1}--\eqref{eq:app_a4} admit the one-parameter family $Y' = Y_{\mathrm{SM}} + \alpha(B - L)$ with $Y_\nu = -\alpha$; requiring a Majorana mass term $M_R \overline{\nu_R^c}\nu_R$ (Chapter~9~\cite{PavliukPaper26}) enforces $2Y_\nu = 0 \Rightarrow \alpha = 0$, uniquely collapsing the 16-Weyl family back to exact electric charge quantization $Q = T_3 + Y$.
 
+% ==============================================================================
 \section{3D Slater Overlap, High-Order Jet WKB3+Pad\'e, and Closure~III-SE Shooting}
 \label{app:sec_slater_iii}
 
@@ -48,6 +51,7 @@ Three numerical engines recur across Parts~IV and~V:
   \item \textbf{Closure~III-SE Triple-Root Shooting ODE (Chapter~8):} the regular static metric $f(r) = 1 - 2m(r)/r$ enforces a degenerate inner horizon $f(r_-) = f'(r_-) = f''(r_-) = 0$ ($\kappa_- = 0$) by matching an analytic de~Sitter core ($r \le r_0 = 2\ell_P$) to a smooth $C^\infty$ mass profile $m(r)$ whose radial pressure $p_r = -\rho$ and tangential pressure $p_\perp = -\rho - \frac{r}{2}\rho'$ obey $\rho \ge 0$ and $|p_\perp| \le \rho$ (exact WEC, NEC, and DEC) everywhere outside the core~\cite{PavliukPaper4}.
 \end{enumerate}
 
+% ==============================================================================
 \chapter[Computational Reproducibility and Companion Literature]{Computational Reproducibility and Companion Literature}
 \label{app:reproducibility_errata}
 
@@ -67,18 +71,18 @@ Ch. & Scope & Numerical Computation Suite (NumPy/SciPy) & Companion Concept DOI(
 \midrule
 1--2 & Master Functional, Fakeon QG \& WEP/SEP & Foundations, fakeon contour \& WEP/SEP suite & \href{https://doi.org/10.5281/zenodo.24348874}{10.5281/zenodo.24348874}~\cite{PavliukPaper3} \\
 3--4 & 4D $SU(3)$ YM Mass Gap, Voronoi, Hadrons \& IBM & Loop-space $SU(3)$, Voronoi, chiral/RG \& hardware suite & \href{https://doi.org/10.5281/zenodo.24315867}{24315867}~\cite{PavliukPaper2}, \href{https://doi.org/10.5281/zenodo.24500936}{24500936}~\cite{PavliukPaper20}, \href{https://doi.org/10.5281/zenodo.24561412}{24561412}~\cite{PavliukPaper29} \\
-5 & SPARC 175, Gaia DR3 Wide Binaries \& Lensing & Two-Mode VFP, SPARC 175, EFE \& 2D lensing suite & \href{https://doi.org/10.5281/zenodo.24293023}{24293023}~\cite{PavliukPaper8}, \href{https://doi.org/10.5281/zenodo.24496118}{24496118}~\cite{PavliukPaper9}, \href{https://doi.org/10.5281/zenodo.24293793}{24293793}~\cite{PavliukPaper10} \\
-6 & CMB Acoustic Peaks, FIRAS, JWST, $H_0$ \& $S_8$ & Causal VFP 5-ODE CMB, FIRAS 43ch, JWST \& $S_8$ suite & \href{https://doi.org/10.5281/zenodo.24301701}{10.5281/zenodo.24301701}~\cite{PavliukPaper11} \\
+5 & SPARC 175, Gaia DR3 Wide Binaries \& Lensing & IR $\mathcal{Q}_D$ / $\cosh$-dust, SPARC 175, EFE \& 2D lensing suite & \href{https://doi.org/10.5281/zenodo.24293023}{24293023}~\cite{PavliukPaper8}, \href{https://doi.org/10.5281/zenodo.24496118}{24496118}~\cite{PavliukPaper9}, \href{https://doi.org/10.5281/zenodo.24293793}{24293793}~\cite{PavliukPaper10} \\
+6 & CMB Acoustic Peaks, FIRAS, JWST, $H_0$ \& $S_8$ & Entropic $\cosh$-dust 5-ODE CMB, FIRAS 43ch, JWST \& $S_8$ suite & \href{https://doi.org/10.5281/zenodo.24301701}{10.5281/zenodo.24301701}~\cite{PavliukPaper11} \\
 7 & Inflation, PBH/NANOGrav, BBN/$^7\mathrm{Li}$ \& DESI & $\xi R\chi^2$ inflation, 44-node SIGW, Radau BBN \& DESI suite & \href{https://doi.org/10.5281/zenodo.24338709}{24338709}~\cite{PavliukPaper16}, \href{https://doi.org/10.5281/zenodo.24338193}{24338193}~\cite{PavliukPaper15} \\
 8 & Regular Black Holes, Closure~III-SE, Page \& QNM & Closure~III-SE shooting, Page curve \& WKB3+Pad\'e suite & \href{https://doi.org/10.5281/zenodo.24312841}{10.5281/zenodo.24312841}~\cite{PavliukPaper4} \\
 9 & SM Charge, Flavor, Strong CP, Baryo, $\nu$ \& $g-2$ & 6-anomaly, 3D vortex SVD, NB, Radau lepto \& WP25 suite & \href{https://doi.org/10.5281/zenodo.24445777}{10.5281/zenodo.24445777}~\cite{PavliukPaper26} \\
 10 & Experimentum Crucis~1 \& Two-Boundary Bell & 7-bound EC1, 21ch Meissner, MC, two-boundary \& BMV suite & \href{https://doi.org/10.5281/zenodo.24339964}{24339964}~\cite{PavliukPaper6}, \href{https://doi.org/10.5281/zenodo.24553270}{24553270}~\cite{PavliukPaper28} \\
-11 & Objections, Open Problems \& Falsification Matrix & Cross-chapter synthesis of Chapters~1--10 & Supersedes \href{https://doi.org/10.5281/zenodo.24226129}{10.5281/zenodo.24226129}~\cite{PavliukMonograph} \\
+11 & Objections, Open Boundaries \& Falsification Matrix & Cross-chapter synthesis of Chapters~1--10 & \href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}~\cite{PavliukMonograph} \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-\section{Relation to the First Edition}
+\section{Scope of the Consolidated Monograph}
 \label{app:sec_first_ed}
 
-This second edition supersedes the first edition (\href{https://doi.org/10.5281/zenodo.24226129}{10.5281/zenodo.24226129}~\cite{PavliukMonograph}) and incorporates five major scientific extensions: (i)~the single-metric covariant Two-Mode Vacuum Phase Fluid (Model~F) spanning SPARC galaxies, Gaia~DR3 wide binaries, Bullet Cluster lensing, Planck~2018 CMB spectra, and $S_8$ cosmic shear; (ii)~4D foliated Voronoi--Delaunay $SU(3)$ gauge dynamics and truncated 156-qubit hardware benchmarks; (iii)~confrontation with DESI~DR2 BAO, ACT~DR6, SPT-3G~D1, Fermilab Runs~1--6 / WP25 muon $g-2$, and NuFIT~6.0 neutrino data; (iv)~the smooth $C^\infty$ triple-root regular black-hole geometry (Closure~III-SE, $\kappa_- = 0$) satisfying WEC, NEC, and DEC; and (v)~replacement of the preliminary $81.1\,\mathrm{nm}$ $^{28}\mathrm{Si}$ estimate in Experimentum Crucis~1 with the mass-corrected superconducting Meissner $^{192}\mathrm{Os}$ benchmark and local two-boundary Bell analysis.
+This consolidated monograph (Permanent Concept DOI \href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}~\cite{PavliukMonograph}) unifies five major scientific developments across its eleven chapters: (i)~the single-metric covariant IR $\mathcal{Q}_D$ phase medium and entropic $\cosh$-dust spanning SPARC galaxies, Gaia~DR3 wide binaries, Bullet Cluster lensing, Planck~2018 CMB spectra, and $S_8$ cosmic shear; (ii)~4D foliated Voronoi--Delaunay $SU(3)$ gauge dynamics and truncated 156-qubit hardware benchmarks; (iii)~confrontation with DESI~DR2 BAO, ACT~DR6, SPT-3G~D1, Fermilab Runs~1--6 / WP25 muon $g-2$, and NuFIT~6.0 neutrino data; (iv)~the smooth $C^\infty$ triple-root regular black-hole geometry (Closure~III-SE, $\kappa_- = 0$) satisfying WEC, NEC, and DEC; and (v)~replacement of the preliminary $81.1\,\mathrm{nm}$ $^{28}\mathrm{Si}$ estimate in Experimentum Crucis~1 with the mass-corrected superconducting Meissner $^{192}\mathrm{Os}$ benchmark and local two-boundary Bell analysis.

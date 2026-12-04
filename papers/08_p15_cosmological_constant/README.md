@@ -1,14 +1,14 @@
-# Branch 4 Paper P15: Cosmological Constant Problem — Exact Unimodular SDiff(M) Vacuum Decoupling, Mode-2 CMB/DESI Audit, and External Buchert–Wiltshire Void–Wall Backreaction
+# Cosmological Constant Problem: Exact Unimodular SDiff(M) Vacuum Decoupling, Mode-2 CMB/DESI Audit, and External Buchert–Wiltshire Void–Wall Backreaction
 
 - **Author:** H. Pavliuk (Hryhorii Pavliuk), ORCID `0009-0000-0899-3463`
 - **Paper Concept DOI:** [10.5281/zenodo.24338193](https://doi.org/10.5281/zenodo.24338193)
 - **Core Monograph Concept DOI:** [10.5281/zenodo.24747001](https://doi.org/10.5281/zenodo.24747001)
-- **Version:** `4.3.0-B4` (Unified Phase Dynamics Branch 4 Complete 28-Paper Programme)
+- **Version:** `5.0.0` (Unified Phase Dynamics of Feynman Path Contours)
 - **License:** CC-BY-4.0
 
-## Summary of Key Computed Results (`v4.3.0-B4`)
-1. **Unimodular `SDiff(M)` Vacuum Decoupling (`[AXIOM]` / `[DERIVED]`):** Under the Branch 4 double quartic Lee–Wick / Anselmi fakeon propagator (`N_G = 48`, `s_min = 5.44e-72 m^2`, `M_UV = 8.459e19 GeV`), the Standard Model bare zero-point density (`A_0 = -62`, `5.24e115 J/m^3`, 124.99 orders above observed `rho_DE = 5.33e-10 J/m^3`, `rho_2^(1/4) = 2.25 meV` anchoring Papers P00 and P26) decouples algebraically via trace-free Einstein projection with decoupling factor `= 0` and bare `Omega_Lambda === 0`.
-2. **Official Full-Covariance DESI DR2 (`13x13`) & SDSS/BOSS/eBOSS DR16 (`12` pts) Audit (`v4.3.0-B4`):** With `H_0` solved strictly from Planck 2018 `100*theta_* = 1.04119` (`+0.29 sigma`, zero DESI/SDSS fitting of `H_0`) against flat LCDM (`DESI chi2_13 = 29.81`, diag `24.56`; `SDSS chi2_12 = 16.62`):
+## Summary of Key Computed Results (`5.0.0`)
+1. **Unimodular `SDiff(M)` Vacuum Decoupling (`[AXIOM]` / `[DERIVED]`):** Under the Unified Phase Dynamics double quartic Lee–Wick / Anselmi fakeon propagator (`N_G = 48`, `s_min = 5.44e-72 m^2`, `M_UV = 8.459e19 GeV`), the Standard Model bare zero-point density (`A_0 = -62`, `5.24e115 J/m^3`, 124.99 orders above observed `rho_DE = 5.33e-10 J/m^3`, `rho_2^(1/4) = 2.25 meV`) decouples algebraically via trace-free Einstein projection with decoupling factor `= 0` and bare `Omega_Lambda === 0`.
+2. **Official Full-Covariance DESI DR2 (`13x13`) & SDSS/BOSS/eBOSS DR16 (`12` pts) Audit (`5.0.0`):** With `H_0` solved strictly from Planck 2018 `100*theta_* = 1.04119` (`+0.29 sigma`, zero DESI/SDSS fitting of `H_0`) against flat LCDM (`DESI chi2_13 = 29.81`, diag `24.56`; `SDSS chi2_12 = 16.62`):
    - **Homogeneous Mode-2 Tension (`[MODEL]` / `[OPEN]`):** Fixing `H0 = 67.36` gives `DESI chi2_13 = 16.77` only by breaking Planck `100*theta_* = 1.04554` (`+14.32 sigma`); locking `H0 = 65.97` to Planck `100*theta_*` degrades DESI DR2 to `chi2_13 = 52.94` and SDSS DR16 to `chi2_12 = 23.07`.
    - **External 1-Parameter Buchert–Wiltshire-Inspired Effective FLRW `w(z)` Ansatz (`[MODEL]` / `[INPUT]`, external to `Psi[Sigma]`, NOT full non-FLRW dressed timescape):** Full 11-point scan across `f_v0 in [0.600, 0.800]` (noting explicitly that transplanting `f_v0` from non-FLRW dressed timescape fits into this FLRW `w(z)` ansatz is a phenomenological assumption):
      - **Pan et al. (2012) SDSS DR7 VoidFinder `f_v0 = 0.620` (62%):** `H0 = 74.44`, `w_0 = -1.070`, fails DESI DR2 (`chi2_13 = 67.20`) and SDSS DR16 (`39.72`).
@@ -21,6 +21,8 @@
 ## Reproducibility
 Run the self-contained verification engine (works both in `code/`+`data/` and flat layouts):
 ```bash
-python -I code/verify_p15_cosmological_constant.py
+python -I code/verify_cosmological_constant.py
 ```
-This regenerates `data/results_p15_cosmological_constant.json`, `numbers_p15_cosmological_constant.tex` (83 macros), and `fig_p15_cosmological_constant.png` (300 dpi).
+This regenerates the numerical results archive under `data/` and `fig_cosmological_constant.png` (300 dpi).
+
+Cryptographic checksums for all package files are recorded in `MANIFEST_SHA256.txt`.

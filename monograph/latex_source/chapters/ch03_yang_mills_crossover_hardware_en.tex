@@ -1,3 +1,10 @@
+% ==============================================================================
+% CHAPTER 3 (ENGLISH LIVING EDITION — STAGE 3)
+% Non-Perturbative 4D/3D SU(3) Yang-Mills Theory, Voronoi-Delaunay Complexes,
+% the Open Crossover Window (D-265 Retagged + Independent 4^4/6^4 MC Rerun),
+% and Truncated 156-Qubit IBM Heron r2 Quantum Hardware Benchmarks (D-262).
+% ZERO version/branch/module clutter; 100% programmatic macros; 34/34 cited.
+% ==============================================================================
 \chapter[Non-Perturbative $SU(3)$ Yang--Mills, Crossover Window, and Quantum Hardware]{Non-Perturbative $SU(3)_c$ Yang--Mills Dynamics, Voronoi--Delaunay Complexes, the Open Crossover Window, and Truncated Quantum Hardware Benchmarks}
 \label{ch:yang_mills_hardware}
 
@@ -12,6 +19,7 @@ At very short distances ($r \ll 0.1\,\mathrm{fm}$), asymptotic freedom drives th
 
 This chapter lays out the complete non-perturbative $SU(3)_c$ architecture of Unified Phase Dynamics with total epistemic candor---separating rigorously established finite-cutoff theorems from approximate renormalization models, finite-volume Monte Carlo audits, phenomenological glueball spectra, truncated quantum hardware benchmarks, and the single pure-mathematics continuum lemma that remains explicitly open. Section~\ref{sec:ch3_measure_os2} establishes gravity decoupling, audits continuum fakeon versus local heat-kernel reflection positivity (OS2), and states the conditional spectral-gap proposition. Section~\ref{sec:ch3_floor_crossover} contrasts approximate finite-step blocking from the physical ultraviolet coherence floor $a_{\min} = r_0 = 2\ell_P$ with a quantitative map of the \textbf{open crossover window}---incorporating conditional strong-coupling estimates, heuristic Balaban Peierls thresholds, and a fresh independent four-dimensional $SU(3)$ Monte Carlo rerun on $4^4$ and $6^4$ lattices. Section~\ref{sec:ch3_vortices_glueballs} develops $\mathbb{Z}_3$ center-vortex condensation, adjoint screening, the circular flux-loop and radial Nambu--Goto ground-state models, finite-core L\"uscher regularization, multi-state Casimir Salpeter spectroscopy, and the two-loop renormalization-group scale bridge. Section~\ref{sec:ch3_voronoi} constructs four-dimensional foliated and three-dimensional Hamiltonian Voronoi--Delaunay gauge complexes, quantifying their two-order-of-magnitude rotational isotropy restoration alongside exact reflection positivity. Finally, Section~\ref{sec:ch3_ibm_hardware} audits live executions on 156-qubit IBM Heron~r2 superconducting processors strictly as hardware benchmarks of truncated few-plaquette Kogut--Susskind models rather than continuum four-dimensional $SU(3)$ mass-gap verifications.
 
+% ==============================================================================
 \section{Gravity Decoupling, Loop-Space Measure, and Reflection Positivity}
 \label{sec:ch3_measure_os2}
 
@@ -77,6 +85,7 @@ Lattice heat kernel $K_\beta(U_{\partial p})$ ($\beta = 6.0$) & Local $a > 0$ & 
 \end{tabular}}
 \end{table}
 
+% ==============================================================================
 \section{Physical UV Floor, Approximate Blocking, and the Open Crossover Window}
 \label{sec:ch3_floor_crossover}
 
@@ -135,6 +144,7 @@ Uniform-in-$a$ continuum crossover $\mathcal{L}_{\mathrm{cross}}$ & Gap across $
 \end{tabular}}
 \end{table}
 
+% ==============================================================================
 \section{Center-Vortex Condensation, Glueball Models, and RG Scale Bridge}
 \label{sec:ch3_vortices_glueballs}
 
@@ -224,6 +234,7 @@ $0^{++*}$ & $2S\ (L=0, S=0)$ & $\PtwoSalpZeroPPStar$ & $5.855 \pm 0.041$ & $+7.9
   \label{fig:ch3_p02}
 \end{figure}
 
+% ==============================================================================
 \section{Foliated 4D and Hamiltonian 3D Voronoi--Delaunay Gauge Complexes}
 \label{sec:ch3_voronoi}
 
@@ -272,6 +283,7 @@ On the dual $z^* = 4$ Voronoi edge graph (bond percolation threshold $p_c^{\math
 
 \FloatBarrier
 
+% ==============================================================================
 \section{Truncated Gauge Benchmarks on 156-Qubit IBM Heron r2 Hardware}
 \label{sec:ch3_ibm_hardware}
 
@@ -331,14 +343,15 @@ Processor & Job ID & Circuits $\times$ Shots & Headline Audited Metric & Scope T
 
 \FloatBarrier
 
+% ==============================================================================
 \section{Chapter Epistemic Synthesis}
 \label{sec:ch3_synthesis}
 
-\begin{statusbox}{Chapter 3 Summary --- Finite-Spacing Theorems, Models, Benchmarks, and Open Frontiers}
+\begin{statusbox}{Chapter 3 Summary --- Finite-Spacing Theorems, Models, Benchmarks, and Open Boundaries}
 \begin{itemize}[leftmargin=1.5em,itemsep=3pt]
   \item \textbf{Established theorems \& numerical identities \tagDerived:} Pure $SU(3)_c$ decouples cleanly as $G \to 0$ ($\mathcal{A}_1 = -32$); the local heat-kernel measure and foliated/3D Voronoi--Delaunay complexes obey exact OS2 reflection positivity for every $a > 0$ (Haar norm $\PtwWeylNorm$, Hankel $\le 10^{-15}$); isotropic Voronoi ensembles suppress hypercubic/cubic dispersion anisotropy by $\PtwGainOne\times$ (4D $SO(4)$) and $\PtoGainOne\times$ (3D $SO(3)$); and the two-loop $C_F\alpha_s = 1$ RG bridge gives $\mu_{\mathrm{conf}}/\Lambda_{\overline{\mathrm{MS}}} = \PtwoRGTwoLoop$ ($\PtwoRGPull\sigma$ vs.\ lattice).
   \item \textbf{Models, approximations \& finite-volume consistency \tagModel\tagConsist:} Center-vortex summation ($\sigma = \frac{3}{2}\rho_v$, $\sigma_{\mathbf{8}}^{\mathrm{vortex}} \equiv 0$), the circular flux-loop ground-state model ($2\sqrt{\pi} = \PtwoTwoSqrtPi$, $\PtwoDeltaSomGeV\,\mathrm{GeV}$ Sommer), thick-tube core ($\PtwoCoreThreeFive$), Casimir Salpeter states ($0^{++}, 2^{++}, 0^{++*}$), Migdal--Kadanoff blocking ($N_{\mathrm{MK}} = \PtwoNMKSteps$, \epbadge{updTagModel}{APPROX}), and the independent $4^4/6^4$ Wilson MC rerun ($C_V$ ratio $\mathcal{O}(1)$, $\approx 0.6$--$1$ depending on statistics vs.\ 1st-order $\StThreeFirstOrderRatio$) are consistent phenomenological, approximate, and finite-volume checks. All IBM Heron~r2 runs probe truncated few-plaquette models.
-  \item \textbf{Explicitly open frontiers \tagOpen:} The uniform-in-$a$ continuum crossover lemma $\mathcal{L}_{\mathrm{cross}}$ bridging $\beta \lesssim \StThreeBetaKP$ to $\beta \gtrsim \StThreeBetaPeierls$ as $a \to 0$, full 3D-to-4D continuum Lorentz restoration, the $\PtwoSalpZeroMPErr\%$ topological $0^{-+}$ instanton attraction gap, and fault-tolerant 4D non-Abelian $SU(3)$ quantum simulation all remain explicitly open.
+  \item \textbf{Explicitly open boundaries \tagOpen:} The uniform-in-$a$ continuum crossover lemma $\mathcal{L}_{\mathrm{cross}}$ bridging $\beta \lesssim \StThreeBetaKP$ to $\beta \gtrsim \StThreeBetaPeierls$ as $a \to 0$, full 3D-to-4D continuum Lorentz restoration, the $\PtwoSalpZeroMPErr\%$ topological $0^{-+}$ instanton attraction gap, and fault-tolerant 4D non-Abelian $SU(3)$ quantum simulation all remain explicitly open.
 \end{itemize}
 \end{statusbox}
 

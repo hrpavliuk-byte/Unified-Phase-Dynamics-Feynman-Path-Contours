@@ -1,20 +1,23 @@
 \documentclass[11pt,a4paper,oneside]{book}
 \input{common/living_preamble_en}
 \input{numbers/numbers_book_master}
-\input{numbers/numbers_ext_1}
-\input{numbers/numbers_ext_2}
-\input{numbers/numbers_ext_3}
+\input{numbers/numbers_stage1_ext}
+\input{numbers/numbers_stage2_ext}
+\input{numbers/numbers_stage3_ext}
 
 \graphicspath{{figures/}}
 
+% Keep section headings together with the text that follows them
 \usepackage{needspace}
 \let\updOrigSection\section
 \renewcommand{\section}{\Needspace{10\baselineskip}\updOrigSection}
 \let\updOrigSubsection\subsection
 \renewcommand{\subsection}{\Needspace{6\baselineskip}\updOrigSubsection}
+% Running-header height (fancyhdr); the body position is preserved
 \setlength{\headheight}{22pt}
 \addtolength{\topmargin}{-7pt}
 
+% Strict academic callout banners (overriding preamble locally inside Stage 11)
 \renewtcolorbox{intuitionbox}[1]{
   breakable, enhanced,
   colback=updIntuitBg, colframe=updGold,
@@ -46,6 +49,7 @@
   before skip=10pt, after skip=10pt
 }
 
+% Book-grade Part divider styling matching updNavy + updGold motif
 \titleformat{\part}[display]
   {\centering\normalfont\bfseries\color{updNavy}}
   {\Large\scshape\color{updGold}\partname~\thepart\\[0.6em]{\color{updGold}\rule{0.35\textwidth}{1.2pt}}}
@@ -76,7 +80,7 @@
 \input{chapters/ch08_regular_black_holes_qnm_en}
 \input{chapters/ch09_standard_model_flavor_en}
 
-\part{Experimental Tests, Open Problems, and the 2026--2035 Falsification Matrix}
+\part{Experimental Tests, Open Boundaries, and the 2026--2035 Falsification Matrix}
 \input{chapters/ch10_ec1_bell_en}
 \input{chapters/ch11_objections_falsification_en}
 
@@ -90,5 +94,6 @@
 \input{chapters/appendices_en}
 
 \backmatter
+\input{chapters/epilogue_v230_en}
 \input{master_bib_en}
 \end{document}

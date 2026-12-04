@@ -1,0 +1,330 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.0cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\newcommand{\sectionbreak}{\clearpage}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+
+\emergencystretch=2.5em
+\input{numbers_regular_black_holes.tex}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+
+\definecolor{updNavy}{RGB}{20,52,92}
+\definecolor{updSlate}{RGB}{65,78,94}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{updSlate}H. Pavliuk --- Regular Black Holes, Closure III-SE \& Unitary Page Curve}
+\fancyhead[R]{\small\color{updSlate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\tagAxiom}{\textsc{[AXIOM]}}
+\newcommand{\tagDerived}{\textsc{[DERIVED]}}
+\newcommand{\tagInput}{\textsc{[INPUT]}}
+\newcommand{\tagModel}{\textsc{[MODEL]}}
+\newcommand{\tagPostulate}{\textsc{[POSTULATE]}}
+\newcommand{\tagOpen}{\textsc{[OPEN]}}
+
+\title{\vspace*{2.5cm}\textbf{\Large Regular Black Holes, Closure III-SE Cauchy-Horizon Stability,\\
+and Unitary Page Curve from Double Quartic UV Saturation}}
+
+\author{\textbf{H. Pavliuk} (Hryhorii Pavliuk)\thanks{ORCID: \href{https://orcid.org/0009-0000-0899-3463}{0009-0000-0899-3463}. Independent Researcher. Permanent Paper Concept DOI: \href{https://doi.org/10.5281/zenodo.24312841}{10.5281/zenodo.24312841}. Core Monograph Concept DOI: \href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}. Open Repository: \url{https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours}.}}
+
+\date{\vspace{-0.3em}December 3, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\clearpage
+
+\begin{abstract}\small
+\noindent
+We present a unified analysis of nonsingular static regular black holes, constructive metric-level resolution of Cauchy-horizon mass inflation, vacuum-depletion floor scaling, and unitary Page-curve evaporation within \emph{Unified Phase Dynamics of Feynman Path Contours} (UPD, Concept DOI~\href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}). Synchronized with the double quartic Lee--Wick / Anselmi fakeon propagator $G_{\mathrm{LW}}^{(2)}(k)=[k^2(1+s_{\min}^2 k^4)^2]^{-1}$ ($N_G=\BhNGExact$, $s_{\min}=\ell_P^2/48=\BhSminVal\,\mathrm{m}^2$, $\ell_0=\sqrt{s_{\min}}=\BhLZeroVal\,\mathrm{m}$, $M_{\mathrm{UV}}=\BhMuvGeV\,\mathrm{GeV}$) and the Planckian vacuum-depletion benchmark $r_0=2\ell_P=\BhRZeroBench\,\mathrm{m}$, every quantitative claim is verified deterministically.
+
+Five principal results are established with transparent epistemic provenance (\tagAxiom, \tagDerived, \tagInput, \tagModel, \tagPostulate, \tagOpen):
+(1)~exact analytical Hayward derivatives (finite-difference residual $\BhFdDfErr$) verify the de~Sitter curvature ceiling $K(0)=24/\ell_c^4$ ($\BhKZeroLZero\,\mathrm{m}^{-4}=\BhKZeroLZeroLP\,\ell_P^{-4}$, $\rho_{\mathrm{eff}}(0)=\BhRhoCoreLZero\,\mathrm{kg\,m}^{-3}$ at $\ell_0$; $\BhKZeroRZero\,\mathrm{m}^{-4}=\BhKZeroRZeroLP\,\ell_P^{-4}$, $\rho_{\mathrm{eff}}(0)=\BhRhoCoreRZero\,\mathrm{kg\,m}^{-3}$ at $r_0=2\ell_P$), while exposing that standard Hayward violates the Dominant Energy Condition (DEC) beyond $R > \BhHayDecFail\,R_*$;
+(2)~exact cubic horizon root-finding locates $\mu_{\mathrm{crit}}=3\sqrt{3}/2=\BhMuCrit$, yielding the exact rational remnant mass $M_{\mathrm{crit}}(\ell_0)=\frac{3}{16}M_P=\BhMCritLZeroMP\,M_P=\BhMCritLZeroKg\,\mathrm{kg}$ at $r_{\mathrm{ext}}=\BhRExtLZeroLP\,\ell_P$ (for $r_0$: $\BhMCritRZeroMP\,M_P$, $r_{\mathrm{ext}}=\BhRExtRZeroLP\,\ell_P$) and finite Hawking peak at $\mu=\BhMuTMax$ ($T_{H,\max}=\BhTMaxLZeroTP\,T_P$ at $\ell_0$; $\BhTMaxRZeroK\,\mathrm{K}=\BhTMaxRZeroTP\,T_P$ at $r_0$);
+(3)~\textbf{Closure~III-SE Constructive Resolution of Cauchy-Horizon Mass Inflation (\tagDerived):} constructing an exact $C^\infty$ triple-root inner-horizon family ($f(R_-)=f'(R_-)=f''(R_-)=0$) yields $\kappa_- = \BhCseKappaMinus < 10^{-14}$ at $M/r_0=\BhCseMOverRZero$ ($|f(R_-)|=\BhCseFAtRm$, $|f''(R_-)|=\BhCseFppAtRm$), satisfies WEC+NEC+DEC strictly everywhere ($s(R)\in[\BhCseSMin,\BhCseSMax]$) with non-negative free vacuum $\varepsilon_{\mathrm{vac}}/\varepsilon_0\ge 0$, uniform curvature $K_{\max}/K(0)=\BhCseKMaxRatio$, preserved Schwarzschild exterior ($T_H/T_{\mathrm{Schw}}=\BhCseTHRatio$, $R_+/(2M)=\BhCseRpOverTwoM$), and eliminates exponential Poisson--Israel blowup completely at the metric level (from $\BhMiUnbounded\,\varepsilon_0$ at $v=25$ down to exponential amplification factor $\BhMiSatRatio$ and bounded Price tail $\BhMiCseRho\,\varepsilon_0$);
+(4)~\textbf{Vacuum-Depletion Floor Boundary Scaling (\tagDerived):} setting $r_0=2\ell_P$ fixes $\varepsilon_0=\frac{3}{32\pi}\varepsilon_P=\BhVacEpsOverEpsP\,\varepsilon_P=\BhVacEpsVal\,\mathrm{J\,m}^{-3}$ and yields a Closure~III-S critical threshold $m_{\mathrm{crit}}=\BhVacMCritIIIS$ with peak Hawking energy $k_B T_{\max}=\BhVacTMaxGeV\,\mathrm{GeV}$, matching the GUT/Seesaw scale; and
+(5)~astrophysical benchmarks ($10\,M_\odot$: $r_g=\BhTenRgKm\,\mathrm{km}$, $T_H=\BhTenTH\,\mathrm{K}$, $S/k_B=\BhTenSBH$, $t_{\mathrm{evap}}=\BhTenTevapYr\,\mathrm{yr}$) follow the unitary Page envelope turning over at $\BhTauPageIdeal$ ($\beta=1$) or $\BhTauPageGrey$ ($\beta=\BhBetaPage$), with RK45 micro-BH evaporation stalling smoothly toward $M=\BhMicroMFinal\,M_P$. Synchronized with \emph{Single-Action Emergent Gravity} v2.3.0 (Concept DOI~\href{https://doi.org/10.5281/zenodo.24799502}{10.5281/zenodo.24799502}), Sec.~\ref{sec:closure3kerr} extends Closure~III-SE to spinning degenerate regular Kerr black holes (Closure~III-Kerr at $a_*=0.68$: $r_-=0.562\,M$, $\kappa_-=1.13\times 10^{-15}$, $K(0,\theta)=0$, NEC violation confined to $r<0.23\,M$) and establishes curved-space fakeon stability ($49.3\times$ below ghost collision at $r_0=2\ell_P$).
+\end{abstract}
+
+\clearpage
+{\let\sectionbreak\relax\tableofcontents}
+\vspace{0.7em}\hrule\vspace{0.7em}
+
+% ==============================================================================
+\section{Double Quartic UV Saturation and Effective Hayward Benchmark}
+\label{sec:geometry}
+
+In \emph{Unified Phase Dynamics}~\cite{PavliukMonograph,PavliukPaper3}, closed quantum path contours are regulated by the double quartic Lee--Wick / Anselmi fakeon propagator $G_{\mathrm{LW}}^{(2)}(k)=[k^2(1+s_{\min}^2 k^4)^2]^{-1}$ \tagPostulate. Matching the one-loop Seeley--DeWitt induced Einstein--Hilbert action ($I_1=\pi/4$, minimal SM $A_1=+1$) fixes the exact integer multiplicity $N_G=\BhNGExact$ and minimal area scale $s_{\min}=\ell_P^2/48=\BhSminVal\,\mathrm{m}^2$, defining the fundamental UV curvature-saturation length \tagDerived:
+\begin{equation}
+  \ell_0 \;\equiv\; \sqrt{s_{\min}} \;=\; \frac{\ell_P}{\sqrt{48}} \;=\; \frac{\ell_P}{4\sqrt{3}} \;=\; \BhLZeroVal\,\mathrm{m},
+  \qquad
+  M_{\mathrm{UV}} \;=\; \frac{\hbar c}{\ell_0} \;=\; \BhMuvGeV\,\mathrm{GeV}.
+  \label{eq:l0_scale}
+\end{equation}
+As a baseline nonsingular interior benchmark prior to our DEC-preserving Closure~III-SE construction (Sec.~\ref{sec:closure3se}), we first evaluate the static spherically symmetric Hayward-class metric~\cite{Hayward2006,Bardeen1968} with core scale $\ell_c \in \{\ell_0, r_0\}$, comparing both $\ell_0=\sqrt{s_{\min}}$ and the canonical Planckian vacuum-floor scale $r_0 = 2\ell_P = \BhRZeroBench\,\mathrm{m}$ \tagModel:
+\begin{equation}
+  ds^2 \;=\; -f(r)\,c^2 dt^2 + f(r)^{-1} dr^2 + r^2\left(d\theta^2 + \sin^2\theta\,d\phi^2\right),
+  \qquad
+  f(r) \;=\; 1 - \frac{r_g r^2}{r^3 + r_g \ell_c^2},
+  \qquad
+  r_g \;\equiv\; \frac{2GM}{c^2}.
+  \label{eq:hayward_metric}
+\end{equation}
+
+Differentiating Eq.~\eqref{eq:hayward_metric} yields exact analytical derivatives verified against central finite differences to maximum relative error $\BhFdDfErr$ \tagDerived:
+\begin{equation}
+  f'(r) \;=\; \frac{r_g r\,(r^3 - 2 r_g \ell_c^2)}{(r^3 + r_g \ell_c^2)^2},
+  \qquad
+  f''(r) \;=\; -\frac{2 r_g\,(r^6 - 7 r_g \ell_c^2 r^3 + r_g^2 \ell_c^4)}{(r^3 + r_g \ell_c^2)^3}.
+  \label{eq:df_d2f}
+\end{equation}
+For any static spherically symmetric metric with $g_{tt}g_{rr}=-1$, the exact Kretschmann scalar $K \equiv R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}$ and Ricci scalar $R$ read \tagDerived:
+\begin{equation}
+  K(r) \;=\; \bigl(f''(r)\bigr)^2 + 4\left(\frac{f'(r)}{r}\right)^2 + 4\left(\frac{1 - f(r)}{r^2}\right)^2,
+  \qquad
+  R(r) \;=\; -f''(r) - \frac{4 f'(r)}{r} + \frac{2(1 - f(r))}{r^2}.
+  \label{eq:kretschmann}
+\end{equation}
+Near the center ($r\to 0$), $f(r) = 1 - r^2/\ell_c^2 + \mathcal{O}(r^5)$ establishes an exact de~Sitter core ($\Lambda_{\mathrm{eff}}=3/\ell_c^2$) with strictly finite curvature ceiling \tagDerived:
+\begin{equation}
+  K(0) \;=\; \frac{24}{\ell_c^4},
+  \qquad
+  \lim_{r\to\infty} K(r) \;=\; \frac{12 r_g^2}{r^6} \quad (\text{exact Schwarzschild}).
+  \label{eq:K_limits}
+\end{equation}
+Specifically, $K_{\ell_0}(0) = \BhKZeroLZeroLP\,\ell_P^{-4} = \BhKZeroLZero\,\mathrm{m}^{-4}$ ($\rho_{\mathrm{eff}}(0) = \BhRhoCoreLZero\,\mathrm{kg\,m}^{-3}$) at $\ell_0$, while $K_{r_0}(0) = \BhKZeroRZeroLP\,\ell_P^{-4} = \BhKZeroRZero\,\mathrm{m}^{-4}$ ($\rho_{\mathrm{eff}}(0) = \BhRhoCoreRZero\,\mathrm{kg\,m}^{-3}$) at $r_0=2\ell_P$.
+
+However, inspecting the anisotropic-fluid stress-energy tensor ($p_r = -\rho_{\mathrm{eff}}c^2$, $p_\perp = -\rho_{\mathrm{eff}}c^2 - \frac{r}{2}\rho_{\mathrm{eff}}'c^2$) exposes an important causal limitation of the Hayward profile. Defining the logarithmic density slope $s(r) \equiv -r\,\rho_{\mathrm{eff}}'(r)/\rho_{\mathrm{eff}}(r)$, covariant energy conservation proves the exact Energy-Condition Selection Theorem \tagDerived:
+\begin{equation}
+  \text{WEC \& NEC everywhere} \iff s(r) \ge 0,
+  \qquad
+  \text{DEC } (|p_\perp| \le \rho_{\mathrm{eff}}c^2) \text{ everywhere} \iff 0 \le s(r) \le 4.
+  \label{eq:ec_theorem}
+\end{equation}
+Because Hayward's density decays as $\rho_{\mathrm{Hay}}(r) \propto [1+(r/R_*)^3]^{-2}$ with $s_{\mathrm{Hay}}(r) = 6(r/R_*)^3/[1+(r/R_*)^3] \to 6 > 4$, Hayward satisfies WEC/NEC everywhere but \textbf{violates DEC for all $r > 2^{1/3} R_* = \BhHayDecFail\,R_*$} (Fig.~\ref{fig:p04}(b)). Finite ADM mass requires $\lim_{r\to\infty} s(r) > 3$, forcing any globally DEC-consistent regular black hole into the narrow asymptotic band $3 < \sup s(r) \le 4$.
+
+% ==============================================================================
+\section{Horizon Structure, Critical Remnant Mass, and Hawking Turnover}
+\label{sec:horizons}
+
+In dimensionless variables $x \equiv r/\ell_c$ and $\mu \equiv r_g/\ell_c$, the Hayward horizon condition $f(r)=0$ yields $g(x) \equiv x^3 - \mu x^2 + \mu = 0$ \tagDerived. Real horizons exist iff $\mu \ge \mu_{\mathrm{crit}}$, fixing the exact critical extremal threshold and rational remnant mass at $\ell_0=\ell_P/(4\sqrt{3})$:
+\begin{align}
+  \mu_{\mathrm{crit}} &= \frac{3\sqrt{3}}{2} = \BhMuCrit,
+  \qquad
+  x_{\mathrm{ext}} = \sqrt{3},
+  \qquad
+  M_{\mathrm{crit}}(\ell_c) = \frac{3\sqrt{3}}{4}\,\frac{\ell_c}{\ell_P}\,M_P, \label{eq:m_crit}\\
+  M_{\mathrm{crit}}(\ell_0) &= \frac{3}{16}\,M_P = \BhMCritLZeroMP\,M_P = \BhMCritLZeroKg\,\mathrm{kg}, \qquad r_{\mathrm{ext}}(\ell_0) = \BhRExtLZeroLP\,\ell_P, \label{eq:mcrit_l0}\\
+  M_{\mathrm{crit}}(r_0) &= \frac{3\sqrt{3}}{2}\,M_P = \BhMCritRZeroMP\,M_P, \qquad r_{\mathrm{ext}}(r_0) = \BhRExtRZeroLP\,\ell_P. \label{eq:mcrit_r0}
+\end{align}
+The Hayward outer Hawking temperature $T_H(\mu)=\frac{\hbar c}{4\pi k_B\ell_c}f'(x_+)$ peaks at $\mu=\BhMuTMax$ ($T_{H,\max}=\BhTMaxLZeroTP\,T_P$ at $\ell_0$; $\BhTMaxRZeroK\,\mathrm{K}=\BhTMaxRZeroTP\,T_P$ at $r_0=2\ell_P$) and vanishes smoothly as $M\to M_{\mathrm{crit}}$.
+
+For $\mu \gg 1$, however, Hayward retains a non-degenerate inner Cauchy horizon ($x_- = 1 + (2\mu)^{-1} + \dots$; at $\mu=10$: $x_+=\BhDemoXPlus$, $x_-=\BhDemoXMinus$, $\kappa_-/\kappa_+=\BhDemoKappaRatio$) with Planckian inner surface gravity $\kappa_- \to c^2/\ell_c$ and mass-inflation e-folding times $\tau_{\mathrm{MI}}(\ell_0)=\BhTauMILZero\,\mathrm{s}$ and $\tau_{\mathrm{MI}}(r_0)=\BhTauMIRZero\,\mathrm{s}$~\cite{CarballoRubio2018,Bonanno2021}. Resolving both DEC violation and exponential Cauchy-horizon mass inflation requires upgrading to the vacuum-floor Closure~III-SE construction below.
+
+% ==============================================================================
+\section{Constructive Resolution of Cauchy-Horizon Mass Inflation: Closure III-SE (\tagDerived)}
+\label{sec:closure3se}
+
+\subsection{Exact $C^\infty$ Triple-Root Inner-Horizon Family ($\kappa_- \equiv 0$)}
+
+Let $g(R) \equiv R\bigl(1-f(R)\bigr)$, $h(R) \equiv g'(R) = \frac{8\pi G}{c^4}R^2\rho_{\mathrm{eff}}(R)$, and define the logarithmic slope $p(\ln R) \equiv R h'(R)/h(R) = 2 - s(R)$. By Eq.~\eqref{eq:ec_theorem}, \textbf{WEC, NEC, and DEC hold strictly everywhere iff $h(R)\ge 0$ and $p(t) \in [-2, +2]$} ($s(R) \in [0, 4]$), with regular de~Sitter core $p(-\infty)=+2$ and saturated $1/R^4$ exterior field tail $p(+\infty)=-2$ guaranteeing finite ADM mass $M = g(+\infty)/2$ \tagDerived.
+
+To eliminate exponential Cauchy-horizon mass inflation \emph{at the metric level itself}~\cite{CarballoRubio2022} while preserving a strictly positive de~Sitter core ($f(R)>0$ for $0\le R < R_-$) and an exterior event horizon ($f(R)<0$ for $R_- < R < R_+$), the inner horizon $R=R_-$ must be an \textbf{odd-order degenerate triple root}:
+\begin{equation}
+  f(R_-) = 0, \qquad f'(R_-) = 0 \;\Longrightarrow\; \kappa_- \equiv 0, \qquad f''(R_-) = 0, \qquad f(R) \sim c_3 (R - R_-)^3,
+  \label{eq:triple_root}
+\end{equation}
+which translates identically into the algebraic boundary conditions $g(R_-)=R_-$, $h(R_-)=1$, $p(\ln R_-)=0$, and $p'(\ln R_-)>0$. In units $R_-=1$ ($t \equiv \ln R$), we construct the smooth $C^\infty$ Closure~III-SE slope profile \tagDerived:
+\begin{equation}
+  p(t) \;=\; -2\tanh\!\left(\frac{t - t_{\mathrm{out}}}{w_{\mathrm{out}}}\right) - B(t_{\mathrm{in}})\,\exp\!\left(-\frac{(t + t_{\mathrm{in}})^2}{2\sigma_{\mathrm{in}}^2}\right),
+  \qquad
+  B(t_{\mathrm{in}}) \;=\; 2\tanh\!\left(\frac{t_{\mathrm{out}}}{w_{\mathrm{out}}}\right)\exp\!\left(\frac{t_{\mathrm{in}}^2}{2\sigma_{\mathrm{in}}^2}\right),
+  \label{eq:closure3se_profile}
+\end{equation}
+shooting the single internal parameter $t_{\mathrm{in}}^*$ via Brent root-finding so that $g(1)=1$ identically while $p(0)=0$ holds by construction ($w_{\mathrm{out}}=1.0$, $\sigma_{\mathrm{in}}=0.25$). Integrating $t_{\mathrm{out}}\in\{1.5, 2.0, 2.5, 3.0\}$ proves global regularity across macroscopic mass ratios up to $M/r_0 = \BhCseMOverRZero$ (Fig.~\ref{fig:p04}(a,b) and Table~\ref{tab:closure3se}):
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Exact vanishing inner surface gravity:} $\kappa_- = \BhCseKappaMinus < 10^{-14}$, with $|f(R_-)|=\BhCseFAtRm$ and $|f''(R_-)|=\BhCseFppAtRm$ confirming the exact triple root~\eqref{eq:triple_root}.
+  \item \textbf{Strict WEC + NEC + DEC everywhere:} $s(R) \in [\BhCseSMin, \BhCseSMax] \subseteq [0,4]$ and non-negative free vacuum energy $\varepsilon_{\mathrm{vac}}(R)/\varepsilon_0 = 1 - \rho_{\mathrm{eff}}(R)/\varepsilon_0 \in [0, 1]$ at every radius.
+  \item \textbf{Uniformly bounded curvature and Schwarzschild exterior:} $K_{\max}/K(0) = \BhCseKMaxRatio$ (zero interior curvature spike), outer horizon $R_+/(2M) = \BhCseRpOverTwoM$, and Hawking temperature $T_H/T_{\mathrm{Schw}} = \BhCseTHRatio$.
+\end{itemize}
+
+\subsection{Elimination of Poisson--Israel Exponential Mass Inflation}
+
+Comparing dynamical perturbation evolution along advanced Eddington time $v \in [0, 25]\,r_0/c$ from an initial infalling seed $\rho_{\mathrm{in},0} = 10^{-6}\,\varepsilon_0$ demonstrates complete resolution of Cauchy-horizon instability (Fig.~\ref{fig:p04}(c)) \tagDerived:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Unbounded linear Poisson--Israel ($\kappa_- = 0.9415\,c^2/r_0$):} exponential blueshift $\rho_{\mathrm{pert}}(v) = \rho_{\mathrm{in},0} e^{2\kappa_- v}$ explodes to $\BhMiUnbounded\,\varepsilon_0$ by $v = 25$.
+  \item \textbf{Vacuum-ceiling saturated ($\kappa_->0$, $\rho_{\mathrm{tot}}\le\varepsilon_0$):} logistic saturation $d\rho/dv = 2\kappa_-\rho(1-\rho/\varepsilon_0)$ caps local energy density strictly at $\rho_{\mathrm{sat}}/\varepsilon_0 = \BhMiSatRatio$, preventing curvature divergence even for non-degenerate inner horizons.
+  \item \textbf{Closure~III-SE ($\kappa_- \equiv 0$):} the exponential amplification factor drops from $2.78\times 10^{20}$ identically to $\mathbf{\BhMiSatRatio}$, leaving only a bounded inverse-power Price tail converging to $\rho_{\mathrm{pert}}(25)/\varepsilon_0 = \BhMiCseRho \ll 1$.
+\end{enumerate}
+Thus Cauchy-horizon exponential mass inflation is completely resolved constructively at the metric level without violating WEC, NEC, or DEC. Deriving the exact Closure~III-SE profile~\eqref{eq:closure3se_profile} directly from non-perturbative saddle points of $\mathbf{\Psi}[\Sigma]$ remains \tagOpen.
+
+\subsection{Vacuum-Depletion Floor Boundary Scaling at $r_0 = 2\ell_P$ (\tagDerived)}
+
+Identifying the de~Sitter core scale $r_0 \equiv \sqrt{3c^4/(8\pi G \varepsilon_0)}$ with the canonical Planckian vacuum-depletion floor $r_0 = 2\ell_P = \BhRZeroBench\,\mathrm{m}$ uniquely links the continuum triple $(\varepsilon_0, r_0, c)$ to fundamental constants ($G = \frac{3c^4}{8\pi\varepsilon_0 r_0^2}$, $\hbar = \frac{2\pi}{3}\varepsilon_0 r_0^4/c \Rightarrow r_0/\ell_P = 2$ identically) and locks the baseline vacuum energy density ceiling to \tagDerived:
+\begin{equation}
+  \varepsilon_0 \;=\; \frac{3}{32\pi}\,\varepsilon_P \;=\; \BhVacEpsOverEpsP\,\varepsilon_P \;=\; \BhVacEpsVal\,\mathrm{J\,m}^{-3},
+  \qquad
+  \varepsilon_P \;\equiv\; \frac{c^7}{\hbar G^2}.
+  \label{eq:eps0_floor}
+\end{equation}
+Solving the DEC-preserving saturated 3D vacuum-field profile (Closure~III-S: $\rho_{\mathrm{eff}}(R) = \varepsilon_0/[1+(R/R_*)^2]^2$, $R_* = (\frac{8}{3\pi}r_M r_0^2)^{1/3}$, $r_M\equiv GM/c^2$) gives the critical extremal threshold $m_{\mathrm{crit}} = r_M/r_0 = \BhVacMCritIIIS$ ($6.060\,M_P$ at $r_0=2\ell_P$) and an exact continuous maximum Hawking thermal energy of
+\begin{equation}
+  k_B T_{\max}\bigl|_{r_0 = 2\ell_P} \;=\; \BhVacTMaxGeV\,\mathrm{GeV},
+  \label{eq:tmax_gut}
+\end{equation}
+matching the grand-unification / Weinberg seesaw scale ($\sim 4.9\times 10^{16}\,\mathrm{GeV}$; refining the discrete-grid estimate $4.865\times 10^{16}\,\mathrm{GeV}$ by $0.14\%$).
+
+\subsection{Spinning Degenerate Regular Kerr Black Holes (Closure~III-Kerr) and Curved-Space Fakeon Stability (\tagDerived)}
+\label{sec:closure3kerr}
+
+Synchronized with the companion \emph{Single-Action Emergent Gravity} v2.3.0 formulation~\cite{PavliukSingleAction}, the static triple-root Closure~III-SE mechanism generalizes directly to rotating astrophysical black holes while certifying UV fakeon stability deep inside the Planckian core:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Spinning degenerate Closure~III-Kerr geometry ($a_* = 0.68$):} Promoting the mass function in Boyer--Lindquist coordinates to an entire $C^\infty$ pole-free profile scaling as $m(r) \sim c_4 r^4$ as $r\to 0$ achieves an exact triple-root inner Cauchy horizon ($\Delta(r_-)=\Delta'(r_-)=\Delta''(r_-)=0$) at representative LIGO/Virgo remnant spin $a_* = 0.68$:
+  \begin{equation}
+    r_- \;=\; 0.562\,M,
+    \qquad
+    \kappa_- \;=\; 1.13\times 10^{-15},
+    \qquad
+    \left|\Delta''(r_-)\right| \;=\; 2.02\times 10^{-15},
+    \label{eq:closure3kerr}
+  \end{equation}
+  eliminating exponential Poisson--Israel mass inflation in the rotating interior~\cite{PavliukSingleAction}. Outside the event horizon, the profile matches exact vacuum Kerr GR identically ($|m(r_+)-1| = 0.00$) with exterior WEC and NEC strictly satisfied for all $r \ge r_+$. At the center, the $c_4 r^4$ falloff guarantees single-valued vanishing core curvature $K(0,\theta) = 0$ along all polar angles, while the unavoidable rotating-core NEC violation required by the Torres--Fayos theorem~\cite{TorresFayos2017} remains strictly confined inside the deep quantum core $r < 0.23\,M$.
+  \item \textbf{Curved-space fakeon stability at the Planck core:} Under the ten-derivative UV operator $\mathcal{F}_{\mathrm{UV}}(\Box) = s_{\min}^2\Box + \frac{1}{2}s_{\min}^4\Box^3$ generating $G_{\mathrm{LW}}^{(2)}(k)$, the high channel budget $N_G = \BhNGExact$ ($M_{\mathrm{UV}} = \sqrt{48}\,M_P$) ensures that even at the maximum curvature of the Planckian de~Sitter core ($r_0 = 2\ell_P$, $R_{\mathrm{core}}/M_{\mathrm{UV}}^2 = 1/16$), the curved-space pole shift stays $49.3\times$ ($73.9\times$ for the Lichnerowicz operator) below the ghost-collision threshold, keeping all four Anselmi fakeon poles strictly complex-conjugate and ghost-free throughout the black-hole interior~\cite{PavliukSingleAction}.
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\caption{Constructive Closure~III-SE verification at $M/r_0 = \BhCseMOverRZero$ ($t_{\mathrm{out}}=3.0$) versus standard Hayward benchmarks.}
+\label{tab:closure3se}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Criterion / Observable & Epistemic Tag & Hayward Benchmark ($\ell_0$ / $r_0=2\ell_P$) & Closure III-SE ($M/r_0=\BhCseMOverRZero$) \\
+\midrule
+Core Kretschmann ceiling $K(0)=24/\ell_c^4$ & \tagDerived & $\BhKZeroLZeroLP\,\ell_P^{-4}$ / $\BhKZeroRZeroLP\,\ell_P^{-4}$ & Exact $24/r_0^4$; $K_{\max}/K(0)=\BhCseKMaxRatio$ \\
+Energy conditions (WEC + NEC + DEC) & \tagDerived & WEC/NEC pass; \textbf{DEC fails} $R>\BhHayDecFail R_*$ & \textbf{ALL PASS:} $s\in[\BhCseSMin,\BhCseSMax]$ \\
+Inner Cauchy surface gravity $\kappa_-$ & \tagDerived & $\kappa_-/\kappa_+=\BhDemoKappaRatio$ ($\mu=10$); $\tau_{\mathrm{MI}}=\BhTauMIRZero\,\mathrm{s}$ & $\kappa_- = \BhCseKappaMinus < 10^{-14}$ ($\kappa_-\equiv 0$) \\
+Triple-root residuals $|f(R_-)|$, $|f''(R_-)|$ & \tagDerived & Simple root ($f'(R_-)\neq 0$) & $\BhCseFAtRm$, $\BhCseFppAtRm$ \\
+Exterior Hawking temperature $T_H/T_{\mathrm{Schw}}$ & \tagDerived & $\to 1$ ($T_{\max}=\BhTMaxRZeroTP\,T_P$) & $\BhCseTHRatio$ ($R_+/(2M)=\BhCseRpOverTwoM$) \\
+Poisson--Israel mass inflation at $v=25$ & \tagDerived & Unbounded $\BhMiUnbounded\,\varepsilon_0$ (linear) & \textbf{Exp.\ factor $\BhMiSatRatio$} ($\rho=\BhMiCseRho\,\varepsilon_0$) \\
+Vacuum floor $\varepsilon_0$ \& $k_B T_{\max}$ ($r_0=2\ell_P$) & \tagDerived & $\rho_{\mathrm{eff}}(0)=\BhRhoCoreRZero\,\mathrm{kg\,m}^{-3}$ & $\BhVacEpsOverEpsP\,\varepsilon_P$; $k_B T_{\max}=\BhVacTMaxGeV\,\mathrm{GeV}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\section{Astrophysical Benchmarks, Evaporation, and Unitary Page Curve}
+\label{sec:page_curve}
+
+Table~\ref{tab:bh_summary} summarizes the core invariants and critical remnant bounds across both UV scales. For a canonical $10\,M_\odot$ stellar-mass black hole, $r_g = \BhTenRgKm\,\mathrm{km}$, $T_H = \BhTenTH\,\mathrm{K}$, Bekenstein--Hawking entropy $S_{\mathrm{BH}}/k_B = \pi r_g^2/\ell_P^2 = \BhTenSBH$ (matching discrete area quantization $a_{\mathrm{cell}} = 4\ln 2\,\ell_P^2$~\cite{Bekenstein1995} \tagPostulate), and pure blackbody evaporation lifetime $t_{\mathrm{evap}} = \BhTenTevapYr\,\mathrm{yr}$.
+
+\begin{table}[!htbp]
+\centering
+\caption{UV core invariants, critical remnant bounds, and Page-curve benchmarks.}
+\label{tab:bh_summary}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Quantity & Epistemic Tag & Fundamental $\ell_0 = \sqrt{s_{\min}}$ & Benchmark $r_0 = 2\ell_P$ \\
+\midrule
+Core length scale $\ell_c$ & \tagDerived/\tagModel & $\BhLZeroVal\,\mathrm{m}$ ($\ell_P/\sqrt{48}$) & $\BhRZeroBench\,\mathrm{m}$ ($2\ell_P$) \\
+Core Kretschmann ceiling $K(0)=24/\ell_c^4$ & \tagDerived & $\BhKZeroLZero\,\mathrm{m}^{-4}$ ($\BhKZeroLZeroLP\,\ell_P^{-4}$) & $\BhKZeroRZero\,\mathrm{m}^{-4}$ ($\BhKZeroRZeroLP\,\ell_P^{-4}$) \\
+Core effective density $\rho_{\mathrm{eff}}(0)$ & \tagDerived & $\BhRhoCoreLZero\,\mathrm{kg\,m}^{-3}$ & $\BhRhoCoreRZero\,\mathrm{kg\,m}^{-3}$ ($\varepsilon_0=\BhVacEpsVal\,\mathrm{J\,m}^{-3}$) \\
+Critical extremal mass $M_{\mathrm{crit}}$ (Hayward) & \tagDerived & $\BhMCritLZeroMP\,M_P$ ($\BhMCritLZeroKg\,\mathrm{kg}$) & $\BhMCritRZeroMP\,M_P$ (III-S: $m_{\mathrm{crit}}=\BhVacMCritIIIS$) \\
+Extremal horizon radius $r_{\mathrm{ext}}$ (Hayward) & \tagDerived & $\BhRExtLZeroLP\,\ell_P$ (exact $1/4\,\ell_P$) & $\BhRExtRZeroLP\,\ell_P$ \\
+Peak Hawking temperature $T_{H,\max}$ ($\mu=\BhMuTMax$) & \tagDerived & $\BhTMaxLZeroTP\,T_P$ & $\BhTMaxRZeroTP\,T_P$ ($\BhTMaxRZeroK\,\mathrm{K}$) \\
+Hayward Cauchy e-folding $\tau_{\mathrm{MI}}=\ell_c/c$ & \tagDerived & $\BhTauMILZero\,\mathrm{s}$ (eliminated in III-SE) & $\BhTauMIRZero\,\mathrm{s}$ (eliminated in III-SE) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Under unitary quantum evolution, the fine-grained von~Neumann entropy of Hawking radiation is bounded by the Page envelope~\cite{Page1993,Page2013} \tagModel:
+\begin{equation}
+  S_{\mathrm{rad}}(t) \;=\; \min\!\Bigl\{\beta\bigl(S_0 - S_{\mathrm{BH}}(t)\bigr),\; S_{\mathrm{BH}}(t)\Bigr\},
+  \label{eq:page_env}
+\end{equation}
+turning over at $t_{\mathrm{Page}}/t_{\mathrm{evap}} = 1 - 2^{-3/2} = \BhTauPageIdeal$ for ideal reversible emission ($\beta=1$) and $t_{\mathrm{Page}}/t_{\mathrm{evap}} = \BhTauPageGrey$ for Page~(2013) non-rotating greybody emission ($\beta = \BhBetaPage$ \tagInput). Direct RK45 integration of the Hayward evaporation ODE for a micro-black hole ($M_0 = 20\,M_P$, $r_0 = 2\ell_P$) demonstrates smooth Hawking slowdown stalling toward $M = \BhMicroMFinal\,M_P \approx M_{\mathrm{crit}}$ at $t = 3\,t_{\mathrm{Schw}}$ (Fig.~\ref{fig:p04}(d)). A first-principles microscopic derivation of $S_{\mathrm{BH}}$ and quantum-extremal-island information transfer directly from holonomy overlaps of $\mathbf{\Psi}[\Sigma]$ remains \tagOpen.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_regular_black_holes.png}
+  \caption{Verification suite for nonsingular regular black holes: (a)~Closure~III-SE exact $C^\infty$ triple-root metric $f(R)$ ($\kappa_-\equiv 0$) and free vacuum floor $\varepsilon_{\mathrm{vac}}/\varepsilon_0\in[0,1]$; (b)~exact WEC+NEC+DEC proof ($s(R)\in[\BhCseSMin,\BhCseSMax]$) and uniform Kretschmann bound $K/K(0)\le\BhCseKMaxRatio$ contrasted against Hayward DEC failure ($s\to 6$); (c)~dynamical Cauchy mass-inflation resolution (unbounded $\BhMiUnbounded\,\varepsilon_0$ vs.\ Closure~III-SE exponential factor $\BhMiSatRatio$); (d)~unitary Page curve ($\beta=1$, $\beta=\BhBetaPage$, RK45 stall toward $\BhMicroMFinal\,M_P$) and vacuum-floor GUT/Seesaw peak $k_B T_{\max}=\BhVacTMaxGeV\,\mathrm{GeV}$.}
+  \label{fig:p04}
+\end{figure}
+
+% ==============================================================================
+\section{Computational Reproducibility}
+\label{sec:repro}
+
+Executing \texttt{python -I}~\path{code/verify_regular_black_holes.py} reproduces all numerical results, tables, and Fig.~\ref{fig:p04} identically in both structured (\path{code/}+\path{data/}) and flat layouts.
+
+\FloatBarrier
+\clearpage
+
+\begin{thebibliography}{99}
+
+\bibitem{PavliukMonograph}
+H.~Pavliuk, \emph{Unified Phase Dynamics of Feynman Path Contours: Deductive Derivation of Fundamental Physical Laws and Resolution of the Dark Matter Problem}, Core Monograph, Zenodo (CC-BY-4.0), Concept DOI: \href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}.
+
+\bibitem{PavliukSingleAction}
+H.~Pavliuk, \emph{Single-Action Emergent Gravity: All-Loop Fakeon Unitarity, Spinning Regular Kerr Black Holes, Covariant Raychaudhuri 3D Screening, $dS_4$ Horizon Bounds, and $SO(10)$ / Voronoi Standard Model Closures}, Version~2.3.0, Zenodo (CC-BY-4.0), Concept DOI: \href{https://doi.org/10.5281/zenodo.24799502}{10.5281/zenodo.24799502} (2026).
+
+\bibitem{PavliukPaper3}
+H.~Pavliuk, \emph{Universal Emergent Gravitation: Fakeon Two-Loop Finiteness, Unimodular Decoupling, and Geometric WEP/SEP}, Zenodo (CC-BY-4.0), Concept DOI: \href{https://doi.org/10.5281/zenodo.24348874}{10.5281/zenodo.24348874}.
+
+\bibitem{Hayward2006}
+S.~A.~Hayward, ``Formation and evaporation of nonsingular black holes,'' \emph{Phys.\ Rev.\ Lett.} \textbf{96}, 031103 (2006).
+
+\bibitem{Bardeen1968}
+J.~M.~Bardeen, ``Non-singular general-relativistic gravitational collapse,'' \emph{Proc.\ Int.\ Conf.\ GR5}, Tbilisi, p.~174 (1968).
+
+\bibitem{Bekenstein1995}
+J.~D.~Bekenstein and V.~F.~Mukhanov, ``Spectroscopy of the quantum black hole,'' \emph{Phys.\ Lett.\ B} \textbf{360}, 7--12 (1995).
+
+\bibitem{CarballoRubio2018}
+R.~Carballo-Rubio, F.~Di~Filippo, S.~Liberati, C.~Pacilio, and M.~Visser, ``On the viability of regular black holes,'' \emph{JHEP} \textbf{07}, 023 (2018).
+
+\bibitem{CarballoRubio2022}
+R.~Carballo-Rubio, F.~Di~Filippo, S.~Liberati, C.~Pacilio, and M.~Visser, ``Regular black holes without mass inflation instability,'' \emph{JHEP} \textbf{09}, 118 (2022).
+
+\bibitem{Bonanno2021}
+A.~Bonanno, A.~Khosravi, and F.~Saueressig, ``Regular black holes with stable cores,'' \emph{Phys.\ Rev.\ D} \textbf{103}, 124027 (2021).
+
+\bibitem{Page1993}
+D.~N.~Page, ``Information in black hole radiation,'' \emph{Phys.\ Rev.\ Lett.} \textbf{71}, 3743--3746 (1993).
+
+\bibitem{Page2013}
+D.~N.~Page, ``Time dependence of Hawking radiation entropy,'' \emph{JCAP} \textbf{09}, 028 (2013).
+
+\bibitem{TorresFayos2017}
+R.~Torres and F.~Fayos, ``On regular rotating black holes,'' \emph{Gen.\ Relativ.\ Gravit.} \textbf{49}, 2 (2017).
+
+\end{thebibliography}
+
+\end{document}

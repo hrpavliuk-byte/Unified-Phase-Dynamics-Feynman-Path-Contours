@@ -3,7 +3,7 @@
 **Author:** H. Pavliuk (Hryhorii Pavliuk), Independent Researcher ([ORCID 0009-0000-0899-3463](https://orcid.org/0009-0000-0899-3463))  
 **Version:** 5.0.0 (2026-12-03)  
 **Permanent Paper Concept DOI:** [10.5281/zenodo.24348874](https://doi.org/10.5281/zenodo.24348874)  
-**Core Monograph Concept DOI:** [10.5281/zenodo.24747001](https://doi.org/10.5281/zenodo.24747001)  
+**Core Monograph (Second Edition) Concept DOI:** [10.5281/zenodo.24747001](https://doi.org/10.5281/zenodo.24747001)  
 **License:** CC-BY-4.0
 
 ## Overview
@@ -25,4 +25,4 @@ python -I code/verify_emergent_gravitation.py   # structured repo layout
 python -I verify_emergent_gravitation.py        # flat Zenodo upload layout
 ```
 
-Generates `results_emergent_gravitation.json`, `numbers_emergent_gravitation.tex` (65 macros), and `fig_emergent_gravitation.png` (300 dpi) identically in both structured and flat layouts. Cryptographic checksums for all package files are recorded in `MANIFEST_SHA256.txt`.
+Reproduces all numerical benchmarks, tables, and the publication figure in `data/results_emergent_gravitation.json` and `fig_emergent_gravitation.png` (300 dpi) identically in both structured and flat layouts. Cryptographic checksums for all package files are recorded in `MANIFEST_SHA256.txt`.
