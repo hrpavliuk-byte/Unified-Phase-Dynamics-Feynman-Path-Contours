@@ -1,0 +1,66 @@
+{
+  "boundary": "Boundary_2_Voronoi_ReTau_CP_Sign_and_SO10_Quark_Lepton_Locking",
+  "pillar_B2A_voronoi_corner_cp": {
+    "CP_conserving_center_tau1_0": {
+      "J_CP_at_tau1_0": 0.0,
+      "strictly_zero": true
+    },
+    "Voronoi_corners_Re_tau_pm_half_zeta0": {
+      "J_CP_at_plus_half": 0.0004938895086994809,
+      "J_CP_at_minus_half": -0.0004938895086994809,
+      "mass_spectrum_T_equivalence_err": 0.0,
+      "CP_odd_sum_err": 0.0,
+      "spontaneous_CP_broken_at_corners": true,
+      "analytic_origin": "Relative T-phase between M_H=6 Higgs modes k0 and k0+3 is exp(i pi M_H / 4) = -i (purely imaginary!)"
+    },
+    "magnetic_Wilson_line_AB": {
+      "J_CP_at_plus_half_x_0p12": 0.0072360739419820635,
+      "J_CP_at_minus_half_x_m0p12": -0.0072360739419820635,
+      "CP_odd_sum_err": 0.0
+    },
+    "verdict": "[DERIVED] On the |M|=3 (M_H=6) magnetized Voronoi cell at zeta=0 with strictly REAL Higgs weights: (1) Re(tau)=0 is CP-conserving (J_CP = 0.00e+00); (2) RIGHT AT the hexagonal Voronoi corners Re(tau) = +/-1/2, the relative modular T-phase exp(i pi M_H/4) = -i spontaneously breaks CP with identical mass spectra (err=0.00e+00) and strictly opposite J_CP(+1/2) = +4.939e-04, J_CP(-1/2) = -4.939e-04 (CP-odd sum err=0.00e+00)!"
+  },
+  "pillar_B2B_modular_potential": {
+    "CP_conserving_center_unstable_corners_global_min": true,
+    "V_casimir_center_over_corner": 1.0058383400411721,
+    "max_Z2_CP_rel_diff_Casimir": 1.3579985816611112e-15,
+    "max_Z2_CP_rel_diff_CW_fermion": 0.0,
+    "strict_twin_degeneracy_proved": true,
+    "pre_inflationary_domain_dilution": {
+      "M_GUT_over_H_inf": 254.61267362757013,
+      "log10_domain_wall_dilution_N57": -74.26435640545606,
+      "domain_wall_free": true
+    },
+    "verdict": "[DERIVED + NO-GO] The 1-loop modular Casimir potential dynamically destabilizes CP-conserving Re(tau)=0 (local MAXIMUM) and rolls spontaneously into the exact degenerate twin hexagonal corners Re(tau) = +/-1/2 (global MINIMA)! Because V(-tau*, -zeta*) === V(tau, zeta) to 1.36e-15, NO CP-even potential prefers +1/2 over -1/2 [NO-GO]; instead, pre-inflationary breaking (M_GUT/H_inf = 255) stretches ONE corner across our Hubble patch (diluting CP domain walls by 10^-74.3), where observed J_CP^CKM = +3.08e-5 > 0 fixes our domain!"
+  },
+  "pillar_B2C_quark_lepton_locking": {
+    "shared_modulus_M3_cell": {
+      "n_valid": 4000,
+      "pct_J_PMNS_neg_given_J_CKM_pos": 49.65,
+      "z_score_vs_50pct": -0.44271887242357355
+    },
+    "SO10_10C_126C_general_F": {
+      "min_chi2_11obs": 6.83634000037628e-11,
+      "realistic_CKM_PMNS_conditioned": {
+        "n": 40,
+        "pct_sin_neg": 50.0,
+        "pct_cos_pos": 85.0,
+        "mean_sin": 0.007439300695770673,
+        "mean_cos": 0.4988814142179862,
+        "z_score_sin_neg_vs_50pct": 0.0
+      }
+    },
+    "SO10_10C_126C_spontaneous_vev": {
+      "min_chi2_11obs": 0.34539747423742617,
+      "realistic_CKM_PMNS_conditioned": {
+        "n": 26,
+        "pct_sin_neg": 46.15384615384615,
+        "pct_cos_pos": 65.38461538461539,
+        "mean_sin": -0.04009167878349946,
+        "mean_cos": 0.3378967397317026,
+        "z_score_sin_neg_vs_50pct": -0.39223227027636776
+      }
+    },
+    "verdict": "[DERIVED + HONEST AUDIT] Locking our inflated Hubble patch to observed quark J_CP^CKM = +3.08e-5 > 0: (1) Shared-modulus |M|=3 Voronoi corner (n=4000): P(sin delta_PMNS < 0) = 49.6% (z = -0.4 sigma); (2) General SO(10) 10_C+126_C physical solutions (n=40, min chi2=0.00): P(sin delta_PMNS < 0 | J_CKM > 0) = 50.0% (z = +0.0 sigma, P(cos > 0) = 85.0%); (3) Spontaneous-VEV CP SO(10) (real H, F; n=26, min chi2=0.35): P(sin delta_PMNS < 0 | J_CKM > 0) = 46.2% (z = -0.4 sigma)!"
+  }
+}

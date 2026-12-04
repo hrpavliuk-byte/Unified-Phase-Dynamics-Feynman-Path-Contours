@@ -1,0 +1,74 @@
+{
+  "program": "Unified Phase Dynamics \u2014 Single-Action Emergent Gravity: Complete 7-Problem Series Synthesis",
+  "problems_verified": 7,
+  "source_files_found": [],
+  "fully_closed_problems": [
+    "Problem 4 (All-Loop Fakeon QG)",
+    "Problem 5 (Spinning Degenerate Kerr BH & Echoes)"
+  ],
+  "closed_with_sharp_nogo_and_empirical_forks": [
+    "Problem 1 & 1B (UV couplings & Psi[Sigma] holonomy)",
+    "Problem 2 & 2B (Yukawa O(1) & DUNE/LEGEND CP)",
+    "Problem 3 (xi_Theta, M_R MPC & ACT DR6)",
+    "Problem 6 (Covariant 3+1D ADM, JWST & Bullet)",
+    "Problem 7 (Lambda/DESI DR2 & KBC H0)"
+  ],
+  "irreducible_fundamental_open_boundaries": [
+    "1. Microscopic Killing weights of u(1)+su(2)+su(3) in Psi[Sigma] at mu_floor to 0.12% QCD accuracy.",
+    "2. Sign of Voronoi complex-structure modulus Re(tau) = +/-1/2 (determining sign(sin delta_PMNS)).",
+    "3. Bare curvature coupling xi_Theta = 0.0651 (or initial phi_0 < M_Pl,red) for cosh-dust relic abundance.",
+    "4. Asymptotic future de Sitter horizon constant H_inf = H_0 sqrt(Omega_Lambda) (value of Lambda).",
+    "5. Empirical cosmological fork: JWST TRGB (~70 km/s/Mpc, compatible with Hubble-screened Eq. 1) vs SH0ES (~73 km/s/Mpc, requiring void-unscreened EFE Q_D)."
+  ],
+  "ledger": [
+    {
+      "problem": "1 & 1B: Non-Abelian UV Couplings, f_g & Direct Holonomy Psi[Sigma]",
+      "status": "[DERIVED + NO-GO + OPEN]",
+      "closed_results": "Exact 4D graviton-gauge self-energy c_tot === 0; universal FRG f_g > 0 (UPD/Litim = 33 pi/16 = 6.48x); self-screened f_g* = 0.00945 hits alpha_em^-1(0)=137.036; Schur's Lemma proves 4 independent Killing weights on u(1)+su(2)+su(3)+so(3,1); exact 4D Dashen-Gross tadpole shifts (0, +3.49, +5.88).",
+      "no_go_boundaries": "2-loop SU(3) NGFP [NO-GO]; Sakharov a_2 [NO-GO]; single-group Bennett-Nielsen [NO-GO] (4.4x-6.8x); all 5 single-stiffness Psi[Sigma] canonical representations fail 0.12% QCD precision by 53x-370x [NO-GO].",
+      "remaining_open": "Microscopic origin of distinct Killing weights on u(1)+su(2)+su(3) at mu_floor (0.12% QCD target)."
+    },
+    {
+      "problem": "2 & 2B: Microphysical Yukawas, O(1) Entries, sign(sin delta_PMNS) & DUNE/LEGEND",
+      "status": "[DERIVED + NO-GO + OPEN]",
+      "closed_results": "Exact |M|=3 Jacobi theta zero modes (err 1.55e-15) + horizontal Wilson line magnetic CP breaking; real 4D Delaunay heavy exponential kernel e^-Mr hits 82% of PDG O(1) c_ij in [0.51, 1.83]; non-thermal scalaron decay theta -> N_1 N_1 hits exact eta_B = 6.12e-10 at BR = 1.54e-3; testable DUNE/Hyper-K cos(delta_PMNS) > 0 bias (60-67%, 2.39x) & LEGEND-1000 m_bb = 2.59 [1.37, 3.78] meV.",
+      "no_go_boundaries": "Single 4-simplex [NO-GO]; single-Higgs |M|=3 CKM [NO-GO]; light algebraic 1/r^2 kernel [NO-GO]; thermal leptogenesis at M_1=mu_12 [NO-GO] (10^-1023); sign(epsilon_1) does NOT lock sign(sin delta_PMNS) [NO-GO] (48-51%).",
+      "remaining_open": "Exact microscopic sign of Voronoi complex structure Re(tau) = +/-1/2 (fixing sign of sin delta_PMNS)."
+    },
+    {
+      "problem": "3: Origin of xi_Theta ~ 0.0651, M_R ~ mu_12, Threshold Higgs MPC & ACT DR6",
+      "status": "[DERIVED + NO-GO + MODEL]",
+      "closed_results": "Singlet Phi_R threshold Delta lambda_H = 0.0148 restores exact Higgs MPC lambda_H(mu_floor)=0 at exact PDG (172.69, 125.25) GeV (closing 4.17% gap); brief phase kination (w=1) lifts n_s = 0.96615 -> 0.9705-0.9717 (r = 0.0023-0.0025, -1.1 sigma ACT DR6), separated from cubic R^3 (n_s=0.9766, r=0.00485) by CMB-S4 at 5.1 sigma.",
+      "no_go_boundaries": "Shift symmetry forbids radiative xi_Theta (beta_xi(0) === 0 [NO-GO]); conformal xi_Theta=1/6 over-damps by 10^-18 [NO-GO]; Eq.(1) R Box R inflationary correction is 1.2e-27 [NO-GO].",
+      "remaining_open": "First-principles derivation of bare curvature coupling xi_Theta = 0.0651 (or initial phi_0 < M_Pl,red)."
+    },
+    {
+      "problem": "4: All-Loop (L >= 2) Finiteness, Radiative Pole Stability, 2-Loop Cuts & Curved Space",
+      "status": "[DERIVED (CLOSED)]",
+      "closed_results": "Exact power counting omega(G) = 10 - 6L proves ALL L >= 2 loops UV-finite (verified numerically at 1-, 2-, 3-loop); radiative pole splitting |epsilon_4| < 16*sqrt(3)/9 = 3.079 yields 4 simple ghost-free fakeons; 2-loop multi-threshold fakeon unitarity residual 0.00; BH Planck core R_core/M_UV^2 = 1/16 stays 49.3x-73.9x ghost-safe.",
+      "no_go_boundaries": "None (fully closed perturbatively to all orders L >= 2 and on regular BH backgrounds).",
+      "remaining_open": "Non-perturbative resurgence / Borel summability of the all-loop fakeon series (non-perturbative QFT boundary)."
+    },
+    {
+      "problem": "5: Spinning Degenerate Regular Kerr BH (kappa_- = 0) & Microphysical |R_core(omega, a_*)|",
+      "status": "[DERIVED (CLOSED)]",
+      "closed_results": "Entire C^infty pole-free Closure III-Kerr (a_*=0.68): exact triple-root inner horizon kappa_- = 1.13e-15 (eliminating mass inflation), K(0,theta)=0, exact vacuum GR exterior (ext WEC pass = True); non-local F_UV(Box) transition reproduces Boltzmann reflectivity |R_core| = exp(-pi|omega-m Omega_H|/kappa_+) (err 2.5e-6), superradiantly stable up to a_*=0.998; echo SNR: LIGO O4=4.2, ET=36.3, LISA=181.5.",
+      "no_go_boundaries": "Constant spin-independent |R_core| > 0.648 fails superradiant stability [NO-GO]; axis NEC must violate locally inside r < 0.88 M (Torres-Fayos).",
+      "remaining_open": "Full 3+1D dynamical Kerr gravitational collapse into Closure III-Kerr interior."
+    },
+    {
+      "problem": "6: Covariant (3+1)D Dynamics \u2014 ADM Hyperbolicity, JWST Collapse, Bullet Merger & BBH",
+      "status": "[DERIVED + NO-GO]",
+      "closed_results": "Exact 4D SymPy ADM identity a_i === d_i ln(alpha) (residual 0 to all nonlinear orders), strong hyperbolicity (0 < c_s^2/c^2 <= 10^-6, c_T === c); parameter-free local-H_loc turnaround decoupling preserves S_8=0.834 while lifting JWST collapse to z=10.5 (3s, GN-z11) and z=15.5 (4.5s, >JADES-z14); 3D QUMOND Bullet merger yields Delta_(kappa-X)=175 kpc, Delta_(kappa-gal)=34 kpc, (v/c)^2=3.0e-4; BBH inspiral agrees with GR to >34 orders.",
+      "no_go_boundaries": "Unscreened dynamic a_0(z)=cH(z)/(2pi) collapses catastrophically at z=460 [NO-GO]; unscreened const a_0 collapses too early at z=30.5 [NO-GO].",
+      "remaining_open": "Full 3D adaptive-mesh cosmological simulation implementing local-H_loc screening on both halos and voids."
+    },
+    {
+      "problem": "7: Unified Lambda vs. DESI DR2 (|nu_RVM|<=0.010) & Nonlinear KBC Void Hubble Tension",
+      "status": "[DERIVED + NO-GO + OPEN]",
+      "closed_results": "DESI DR2 (13 BAO) + Planck theta_* enforces |nu_RVM| <= 0.0094 (95% CL), locking Lambda = 3 H_inf^2/c^2 = 12 pi^2 Omega_L (a_0/c^2)^2 = 1.10e-52 m^-2 to constant asymptotic dS_4 horizon (nu_RVM===0, w===-1); Hubble/H_loc-screened 3-sigma KBC void gives H_0^loc = 68.42 km/s/Mpc (matching JWST TRGB/JAGB at 0.78 sigma), while EFE-screened Q_D (g_ext=0.055 a_0) grows an ordinary 1.31-sigma Planck seed into a KBC void hitting exact SH0ES 73.04 km/s/Mpc.",
+      "no_go_boundaries": "Instantaneous H(z)^2 tracking [NO-GO] (3086 sigma); Model-D nu=pi^2/45 running [NO-GO] (175 sigma); Zero-EFE unscreened Q_D void suffers Peano spontaneous runaway [NO-GO]; Hubble/H_loc-screened Eq.(1) needs an impossible 26.9-sigma Planck void to hit SH0ES 73.04 [NO-GO].",
+      "remaining_open": "Exact numerical value of asymptotic horizon constant H_inf (Omega_Lambda), and empirical fork between JWST TRGB (~70) vs SH0ES (~73)."
+    }
+  ]
+}
