@@ -6,8 +6,8 @@
 [![GitHub Release](https://img.shields.io/badge/Release-v7.0.0--Second--Edition-1b7a46)](https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/releases/tag/v7.0.0-Second-Edition)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
-**Author:** H. Pavliuk (Hryhorii Pavliuk, Independent Researcher)  
-**Second Edition Permanent Concept DOI:** [`10.5281/zenodo.24747001`](https://doi.org/10.5281/zenodo.24747001) *(supersedes archived First Edition [`10.5281/zenodo.24226129`](https://doi.org/10.5281/zenodo.24226129))*  
+**Author:** H. Pavliuk (Hryhorii Pavliuk, Independent Researcher)
+**Second Edition Permanent Concept DOI:** [`10.5281/zenodo.24747001`](https://doi.org/10.5281/zenodo.24747001) *(supersedes archived First Edition [`10.5281/zenodo.24226129`](https://doi.org/10.5281/zenodo.24226129))*
 **Compiled Monograph PDF:** [`monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours_Second_Edition.pdf`](monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours_Second_Edition.pdf) (192 pages, 5 parts, 11 chapters, 2 appendices, 364 references)
 
 ## Repository Layout (All Sources Unpacked)
@@ -46,4 +46,4 @@ To include the full ~10-minute 4D $SU(3)$ lattice heat-bath Monte Carlo sweep in
 | 16 | **Covariant Model F Across All Scales: SPARC, DESI DR2 Unimodular Diffusion, 3D-PM, CMB Lensing & nuHDM Benchmark** | [`10.5281/zenodo.24788213`](https://doi.org/10.5281/zenodo.24788213) |
 | 17 | 4D SU(3) Balaban Crossover Window & Live 156-Qubit IBM Heron r2 ([Portal](https://hrpavliuk-byte.github.io/SU3-Balaban-Crossover-Window-IBM-Quantum/)) | [`10.5281/zenodo.24665738`](https://doi.org/10.5281/zenodo.24665738) |
 | 18 | Unified 3D Vacuum-Capacity Wave Gravitation Monograph — VCWG v1.0 ([Portal](https://hrpavliuk-byte.github.io/Unified-3D-Vacuum-Capacity-Wave-Gravitation-VCWG/)) | [`10.5281/zenodo.24663245`](https://doi.org/10.5281/zenodo.24663245) |
-| 19 | **Single-Action Emergent Gravity: 4D Voronoi-Delaunay Symanzik Closure, Anselmi Fakeon Unitarity, Entropic cosh-Dust, Strong-Field Regular Black Holes, and Pre-Registered Falsification Criteria (v2.0.0)** | [`10.5281/zenodo.24799502`](https://doi.org/10.5281/zenodo.24799502) |
+| 19 | **Single-Action Emergent Gravity: All-Loop Fakeon Unitarity, Spinning Regular Kerr Black Holes, Covariant Raychaudhuri 3D Screening, dS4 Horizon Bounds, and SO(10) / Voronoi Standard Model Closures (v2.3.0 — Complete Boundary-Closure Edition)** | [`10.5281/zenodo.24799502`](https://doi.org/10.5281/zenodo.24799502) |
