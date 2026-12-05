@@ -1,98 +1,377 @@
+% ==============================================================================
+% CHAPTER 11 --- STRONGEST OBJECTIONS, OPEN BOUNDARIES, AND FALSIFICATION MATRIX
+% Comprehensive English Treatise Edition
+% ==============================================================================
 \chapter[Strongest Objections, Open Boundaries, and the 2026--2035 Falsification Matrix]{Strongest Objections, Open Boundaries, and the 2026--2035 Falsification Matrix}
 \label{ch:objections_falsification}
 
-\begin{intuitionbox}{Systematic Analysis of Open Limitations and Falsification Criteria}
-This concluding chapter evaluates the principal theoretical and observational vulnerabilities of Unified Phase Dynamics (UPD) across three complementary syntheses. First, Section~\ref{sec:ch11_eight_objections} formulates eight major scientific objections confronting the framework without weakening any empirical constraint. Second, Section~\ref{sec:ch11_epistemic_ledger} compiles a unified cross-chapter balance separating established derivations and \tagNoGo\ exclusions from conditional models and \tagOpen\ boundaries across Chapters~1--10. Third, Section~\ref{sec:ch11_falsification_matrix} translates each sector into a quantitative 2026--2035 falsification matrix specifying the experimental and observational measurements capable of ruling out individual layers of the theory.
-\end{intuitionbox}
+Any theoretical framework claiming quantitative reach from the Planck scale to the cosmological horizon must be judged not only by the phenomena it organizes, but above all by the rigor with which it confronts its sharpest vulnerabilities. Across Chapters~\ref{ch:foundations_time} through~\ref{ch:ec1_bell}, Unified Phase Dynamics (UPD) has been developed deductively from the gauge-invariant path-contour master functional $\mathbf{\Psi}[\Sigma]$ over $\mathcal{G} = U(1)_Y \times SU(2)_L \times SU(3)_c \times \mathrm{Spin}(3,1)$, traversing ultraviolet quantum gravity, non-perturbative four-dimensional $SU(3)_c$ confinement, dark-matter-free galactic and cosmological dynamics, regular black-hole geometries, Standard Model flavor structure, and macroscopic cryogenic optomechanics. Along this path, numerous candidate mechanisms failed exact analytical or empirical tests and were explicitly retired, while several microphysical and cosmological boundaries remained open at the close of the ten-chapter development.
+
+This chapter pauses before the single-action consolidation of Chapter~\ref{ch:single_action_consolidation} to carry out an adversarial audit of the entire program. Section~\ref{sec:ch11_eight_objections} formulates the eight strongest theoretical and observational objections against UPD in their sharpest technical form, answering each with the exact analytical and numerical bounds established in Chapters~\ref{ch:foundations_time}--\ref{ch:ec1_bell} while candidly separating solved problems from genuine residual limitations (and indicating which open boundaries are subsequently closed in Chapter~\ref{ch:single_action_consolidation}). Section~\ref{sec:ch11_epistemic_ledger} compiles a unified five-part provenance synthesis and parameter-counting audit distinguishing mathematical derivations and proven exclusions from conditional effective models and open theoretical questions. Section~\ref{sec:ch11_falsification_matrix} translates every active sector into a concrete 2026--2035 falsification matrix with explicit quantitative kill-thresholds across twelve major observational and experimental facilities. Finally, Section~\ref{sec:ch11_closing} formalizes the modular falsification architecture of the theory through an explicit experimental decision matrix, specifying precisely which components fall and which survive under every decisive experimental outcome.
 
 % ==============================================================================
 \section{Eight Strongest Objections Against Unified Phase Dynamics}
 \label{sec:ch11_eight_objections}
 
-A rigorous evaluation of UPD must confront eight substantive vulnerabilities head-on:
+A serious critique of a unified physical theory does not attack caricatures; it targets the exact mathematical steps where perturbative control ends, where effective parameters enter without microscopic derivation, or where modern datasets compress available parameter space. Eight substantive objections define the core scientific pressure points of UPD. Each subsection below states the strongest adversarial form of the objection, presents the exact analytical and numerical response from the preceding chapters, and records the honest residual boundary.
 
-\begin{enumerate}[leftmargin=1.6em,itemsep=4pt]
-  \item \textbf{Perturbative vs.\ Non-Perturbative UV Gravity and the Inflationary $R^2$ Scale Gap.}
-  Although the fakeon Schwinger contour prescription eliminates the two-loop Goroff--Sagnotti divergence while preserving perturbative unitarity and optical-theorem bounds (Chapters~1--2~\cite{PavliukPaper3}), full non-perturbative UV completeness and a dynamical derivation of the 4D Voronoi lattice spacing $r_0 = 2\ell_P$ from $\mathbf{\Psi}[\Sigma]$ remain \tagOpen. Furthermore, bare Planck-scale vacuum $R^2$ curvature misses the observed Planck primordial scalar amplitude $A_s$ by $10^{10.73}$ \tagNoGo\ (Chapter~7~\cite{PavliukPaper16}), requiring a conditional non-minimal coupling $\xi R\chi^2$ near critical quartic coupling $\lambda_H(\mu_{\mathrm{inf}})$ (\tagPostulate).
+% ------------------------------------------------------------------------------
+\subsection{Ultraviolet Quantum Gravity Beyond Perturbation Theory and the Inflationary $R^2$ Scale Gap}
+\label{sec:ch11_obj1}
 
-  \item \textbf{Continuum Limit of Four-Dimensional $SU(3)$ Yang--Mills Beyond the Physical Floor.}
-  In Chapters~3--4~\cite{PavliukPaper2,PavliukPaper20,PavliukPaper29}, the loop-space measure on 4D foliated Voronoi--Delaunay complexes establishes positive reflection positivity, Nambu--Goto wave-ring mass bounds matching lattice QCD ($0^{++}$ near $1.687\,\mathrm{GeV}$), and Balaban--Tomboulis UV--IR matching down to the physical floor $r_0 = 2\ell_P$. However, taking the purely mathematical continuum limit $r_0 \equiv 0$, $a \to 0$ analytically across the intermediate crossover $\beta \in [5.4, 6.2]$ without an explicit physical ultraviolet cutoff, as well as large-volume $N_V \gtrsim 10^4$ 4D Voronoi Monte Carlo simulations, remain \tagOpen.
+\paragraph{Strongest Formulation of the Objection.}
+Two interconnected criticisms confront the ultraviolet gravitational sector of Part~I and the inflationary cosmology of Part~III. First, perturbative Einstein--Hilbert gravity is non-renormalizable at two loops because of the on-shell Goroff--Sagnotti curvature-cubed counterterm $R_{\mu\nu}{}^{\rho\sigma} R_{\rho\sigma}{}^{\lambda\tau} R_{\lambda\tau}{}^{\mu\nu}$~\cite{Goroff1986}. Improving ultraviolet convergence via higher-derivative kinetic operators immediately triggers a classic dilemma: local fourth-derivative propagators introduce real negative-norm Ostrogradsky ghosts, whereas smooth entire-function regulators such as $\exp(-s_{\min}^2 k^4/\hbar^2)$ violate Euclidean Osterwalder--Schrader reflection positivity (OS2) on reflection-symmetric test functions, as proved in Chapter~\ref{ch:foundations_time}. Even if the purely virtual fakeon prescription~\cite{AnselmiPiva2018,AnselmiPiva2018UV} resolves perturbative unitarity at two loops, two deep questions persist: whether perturbative ultraviolet finiteness and ghost-free pole stability survive to arbitrary loop order $L \ge 2$ on strongly curved backgrounds, and whether the fundamental four-dimensional Voronoi coherence spacing $r_0 = 2\ell_P$ is dynamically derived from $\mathbf{\Psi}[\Sigma]$ rather than postulated as a kinematic ultraviolet floor.
 
-  \item \textbf{Dark-Matter-Free Cosmological Closure: IR $\mathcal{Q}_D$ / Entropic $\cosh$-Dust Parameter Origin and Drag Windows.}
-  Chapters~5--6~\cite{PavliukPaper8,PavliukPaper9,PavliukPaper10,PavliukPaper11} show that the covariant IR $\mathcal{Q}_D$ phase medium coupled to collisionless entropic $\cosh$-dust reproduces SPARC rotation curves, Gaia wide-binary screening, merging-cluster lensing, CMB acoustic peaks, and FIRAS spectral bounds without non-baryonic particles. Yet the effective action coefficients $(c_1,\dots,c_4)$, sound speed $c_{s0}$, and cosmic fraction $\Omega_1/\Omega_b$ enter as phenomenological inputs/postulates rather than first-principles derivations from $\mathbf{\Psi}[\Sigma]$ (\tagOpen). Moving-galaxy drag already excludes $c_2 < 5.3\times 10^{-5}$ (ruling out the luminal curve), and ultra-diffuse galaxy dynamics plus 2D cluster lensing cores remain sharp empirical pressure points.
+Second, in the primordial inflation sector (Chapter~\ref{ch:early_universe_unimodular}), the perturbative one-loop conformal trace-anomaly $R^2$ coefficient generated by the Standard Model field content ($N_s = 4$, $N_{\mathrm{Weyl}} = 45$, $N_v = 12$) is fixed algebraically at
+\begin{equation}
+  \alpha_{\mathrm{1L}} \;=\; \frac{N_s + 3 N_{\mathrm{Weyl}} + 12 N_v}{240\pi^2}
+  \;=\; \frac{283}{240\pi^2} \;=\; \pSixteenAlphaOneL,
+  \qquad
+  \frac{\alpha_{\mathrm{req}}(N_* = 55)}{\alpha_{\mathrm{1L}}}
+  \;=\; \pSixteenGapFac \;=\; 10^{\pSixteenGapDex}.
+  \label{eq:ch11_r2_gap}
+\end{equation}
+Evaluating the primordial scalar amplitude at $\alpha_{\mathrm{1L}}$ produces $A_s(\alpha_{\mathrm{1L}}) = \pSixteenAsOneL \gg 1$, failing the observed Planck amplitude $A_s = 2.100 \times 10^{-9}$~\cite{Planck2018Inf} by nearly eleven orders of magnitude. Bridging Eq.~\eqref{eq:ch11_r2_gap} via a non-minimal scalar coupling $\xi R\chi^2$ near Higgs criticality then reproduces the standard Starobinsky/Higgs plateau class~\cite{Starobinsky1980,BezrukovShaposhnikov2008,BezrukovShaposhnikov2014} rather than an exclusive, parameter-free prediction unique to UPD.
 
-  \item \textbf{Failure of Homogeneous Mode-2 Dark Energy and the Unimodular Integration Constant.}
-  Chapter~7~\cite{PavliukPaper15} establishes an explicit \tagNoGo\ against homogeneous Mode-2 vacuum-phase relaxation, which fails joint Planck+DESI~DR2 BAO data at $4.1\sigma$~\cite{Planck2018,DESIDR2}. Meanwhile, external Buchert--Wiltshire void--wall backreaction is statistically indistinguishable from $\theta_*$-locked 1-parameter $\Lambda$CDM ($\Delta\mathrm{BIC} = -0.34$), and while exact unimodular $\mathrm{SDiff}(\mathcal{M})$ symmetry decouples radiative vacuum loops from curvature, the tiny observed value of the global integration constant $\Lambda_{\mathrm{int}}$ remains \tagOpen.
+\paragraph{Analytical and Numerical Resolution.}
+On the perturbative ultraviolet front, Chapters~\ref{ch:foundations_time} and~\ref{ch:emergent_gravity_wep} demonstrate that projecting the complex-conjugate heavy poles $k^2 = \pm i M_{\mathrm{UV}}^2$ ($M_{\mathrm{UV}} = \sqrt{\FlNG}\,M_{\mathrm{Pl}} = \EgMuvGeV\,\mathrm{GeV}$) of the double quartic propagator $G_{\mathrm{LW}}^{(2)}(k) = [k^2(1 + s_{\min}^2 k^4)^2]^{-1}$ onto the Anselmi fakeon contour eliminates the two-loop Goroff--Sagnotti divergence completely ($I_{\mathrm{GS}}^{(2)} = \EgIGSLW$, which is $\EgIGSTighterPct\%$ tighter than the Gaussian-quartic benchmark), enforces optical-theorem unitarity across the pinch threshold $s_{\mathrm{th}} = 2M_{\mathrm{UV}}^2$ to residual $\EgOptFakeonRes$, preserves the shielding ratio $M_{\mathrm{UV}}/\mu_{\mathrm{floor}} = 8\sqrt{3} = \EgShieldMargin$, and suppresses LHC $14\,\mathrm{TeV}$ $2\to 2$ scattering shifts to $\EgMollerLHCDev$. Moreover, Chapter~\ref{ch:single_action_consolidation} closes the perturbative all-loop and curved-background vulnerability directly: embedding $G_{\mathrm{LW}}^{(2)}(k)$ in the local ten-derivative curvature polynomial $C\mathcal{F}_{\mathrm{UV}}(\Box)C - \frac{1}{3}R\mathcal{F}_{\mathrm{UV}}(\Box)R$ establishes exact super-renormalizability for every loop order $L \ge 2$,
+\begin{equation}
+  \omega(G) \;=\; 4L - 10I + 10V \;=\; 10 - 6L \;<\; 0
+  \qquad (L \ge 2),
+  \label{eq:ch11_omega}
+\end{equation}
+guarantees ghost-free radiative pole splitting across $|\epsilon_4| < 16\sqrt{3}/9 = \VTwoTwoEpsFourCrit$, annihilates two-loop heavy-pole cuts to exact zero, and keeps all fakeon poles $\VTwoTwoCoreMarginR\times$ inside the stability ceiling even at the peak curvature of a Planckian regular black-hole core.
 
-  \item \textbf{Black-Hole Collapse Saddle Points and Degenerate Inner-Horizon Stability.}
-  Closure~III-SE (Chapter~8~\cite{PavliukPaper4}) eliminates classical singularities and exponential Poisson--Israel mass inflation via a smooth triple-root degenerate Cauchy horizon ($\kappa_- = 0$) satisfying WEC, NEC, and DEC everywhere. Nonetheless, deriving Closure~III-SE dynamically as a $3+1$ gravitational collapse saddle point of $\mathbf{\Psi}[\Sigma]$, establishing full nonlinear $1+1$D PDE stability against polynomial perturbations at $\kappa_- = 0$, and computing non-perturbative near-horizon echo reflectivity $\mathcal{R}$ beyond the tiny perturbative fakeon suppression ($10^{-164}$) remain \tagOpen.
+On the inflationary $R^2$ scale gap, Chapter~\ref{ch:early_universe_unimodular} proves two sharp exclusions: dynamic horizon-entropy scaling ($\alpha(R) \propto S_{\mathrm{GH}} \propto R^{-1}$) algebraically reduces $\alpha(R)R^2 \to \mathrm{const}\cdot R$ and destroys slow roll, while UV fakeon poles decouple by $(H_{\mathrm{inf}}/M_{\mathrm{UV}})^4 = \pSixteenUvSupp$. The viable realization is critical-boundary non-minimal coupling $\xi R\chi^2$~\cite{BezrukovShaposhnikov2014,Hamada2014} with effective stiffness $\alpha_{\mathrm{eff}} = 3\xi^2/\lambda_{\mathrm{eff}}$, where placing $\lambda_{\mathrm{eff}}(\mu_{\mathrm{inf}}) \in [10^{-6}, 10^{-4}]$ lowers the required coupling to $\xi = \pSixteenXiLow\text{--}\pSixteenXiHigh$ and raises the vacuum unitarity cutoff $\Lambda_{U,\mathrm{vac}} = M_{\mathrm{Pl,red}}/\xi$ to $\pSixteenLamUvacRatioLow\times\text{--}\pSixteenLamUvacRatioHigh\times$ above $H_{\mathrm{inf}}$. As shown in Chapter~\ref{ch:single_action_consolidation}, the tree-level portal threshold $\Delta\lambda_H = \VTwoTwoThrDeltaLam$ of the seesaw $B-L$ singlet $\Phi_R$ restores exact Multiple-Point Criticality $\lambda_H(\mu_{\mathrm{floor}}) = 0$ at central PDG~2024 masses $(m_t, m_H) = (172.69, 125.25)\,\mathrm{GeV}$~\cite{PDG2024,EliasMiro2012}, grounding the critical-boundary plateau directly in the neutrino-mass sector rather than an arbitrary tuning of $m_t$.
 
-  \item \textbf{Electroweak Hierarchy Residual and Standard Model Boundary Postulates.}
-  Chapter~9~\cite{PavliukPaper26} demonstrates exact 6-anomaly charge quantization (uniquely closed for 16 Weyl fermions by a Majorana mass $M_R$) and accounts for quark/lepton textures, Strong CP, baryogenesis, and muon $g-2$. Still, two-loop quadratic Higgs corrections leave an uncancelled $2.68\times 10^{17}\,\mathrm{GeV}$ hierarchy residual (\tagOpen); quark Yukawa textures represent a $10\to 10$ naturalness parameterization (\tagModel); and the axion-free $4\times 4$ Nelson--Barr closure and Seesaw leptogenesis introduce heavy boundary states $B$ ($M_{\mathrm{NB}} = 10^{10}\,\mathrm{GeV}$) and $N_i$ ($M_1 = 2.5\times 10^{11}\,\mathrm{GeV}$) as \tagPostulate\ inputs whose microscopic origin in $\mathbf{\Psi}[\Sigma]$ is \tagOpen.
+\paragraph{Honest Residual Limitation.}
+Two foundational issues remain candidly open. First, while perturbative quantum gravity is finite for every $L \ge 2$ and exact Symanzik $[2/4]$ matching connects $G_{\mathrm{LW}}^{(2)}(k)$ to four-dimensional Poisson--Voronoi--Delaunay complexes (Chapter~\ref{ch:single_action_consolidation}), a non-perturbative resummation of the gravitational loop expansion and a first-principles dynamical derivation of the microscopic cell spacing $r_0 = 2\ell_P$ from $\mathbf{\Psi}[\Sigma]$ remain unproved. Second, whether a purely geometric non-perturbative holonomy condensate can generate $\alpha_{R^2} \sim 10^{9}\text{--}10^{10}$ without invoking $\xi R\chi^2$ remains open.
 
-  \item \textbf{Measurement-Independence Relaxation in Local Two-Boundary Bell Correlations.}
-  As disclosed in Section~\ref{sec:ch10_two_boundary}~\cite{PavliukPaper28}, the strictly local ($v \le c_0$), no-signaling two-boundary measure $\rho_{\mathrm{2B}}(\lambda|a,b)$ achieves exact Tsirelson correlations $S = 2\sqrt{2}$ specifically by relaxing Bell's Measurement Independence assumption ($M_{\mathrm{Hall}} = 0.276$~\cite{Hall2010,WhartonArgaman2020}). Showing that stationary variations of $\mathbf{\Psi}[\Sigma]$ dynamically select $\rho_{\mathrm{2B}}$ without fine-tuning remains \tagOpen.
+% ------------------------------------------------------------------------------
+\subsection{The Pure-Mathematics Continuum Limit of Four-Dimensional $SU(3)$ Yang--Mills}
+\label{sec:ch11_obj2}
 
-  \item \textbf{The $7.6$--$8.4$ Decade Laboratory TRL Gap for Experimentum Crucis~1.}
-  Testing the optional Channel~III collapse extension via superconducting Meissner $^{192}\mathrm{Os}$ interferometry ($6.26\times 10^{12}\,\mathrm{amu}$~\cite{PavliukPaper6}) requires extending matter-wave spatial superpositions by $7.6$ orders of magnitude above current $\sim 1.7\times 10^5\,\mathrm{amu}$ interferometry ($8.4$ decades above Fein \emph{et~al.}~\cite{Fein2019}). Consequently, near-term falsification must rely on Tier-1 cosmological, astrometric, and precision particle physics probes rather than immediate table-top collapse tests.
-\end{enumerate}
+\paragraph{Strongest Formulation of the Objection.}
+In Part~II (Chapter~\ref{ch:yang_mills_hardware}), pure $SU(3)_c$ gauge theory decouples autonomously from gravitation in the flat-space limit $G \to 0$ (since $A_1 = -4N_v = -32 < 0$). From the standpoint of constructive mathematical physics, a sharp boundary separates two statements: (i)~the existence of a reflection-positive lattice gauge measure and a strictly positive mass gap on a four-dimensional complex possessing a fixed physical ultraviolet coherence floor $a_{\min} = r_0 = 2\ell_P$; and (ii)~the pure-mathematics continuum limit $a \to 0$ ($r_0 \equiv 0$) on Euclidean $\mathbb{R}^4$ with an analytic proof that no deconfining bulk transition intervenes across the intermediate coupling crossover. Standard Koteck\'y--Preiss polymer cluster expansions~\cite{KoteckyPreiss1986} guarantee a strict mass gap only in the strong-coupling domain $\beta = 6/g_0^2 \lesssim \StThreeBetaKP$, whereas Ba\l{}aban's multiscale block-spin renormalization~\cite{Balaban1989} establishes small-field ultraviolet stability only for $\beta \gtrsim \StThreeBetaPeierls$:
+\begin{equation}
+  \beta_{\mathrm{KP}} = \StThreeBetaKP
+  \;\ll\; \underbrace{\beta \in [5.4,\, 6.2]}_{\text{open crossover window}}
+  \;\ll\; \beta_{\mathrm{Peierls}} = \StThreeBetaPeierls.
+  \label{eq:ch11_ym_crossover}
+\end{equation}
+Neither finite-volume $4^4$ and $6^4$ hypercubic Monte Carlo audits nor truncated few-plaquette Kogut--Susskind circuits on a 156-qubit superconducting quantum processor constitute an analytic continuum theorem bridging Eq.~\eqref{eq:ch11_ym_crossover}.
+
+\paragraph{Analytical and Numerical Resolution.}
+Chapter~\ref{ch:yang_mills_hardware} states this mathematical boundary explicitly rather than overclaiming an analytic continuum proof at $r_0 \equiv 0$. Within the physical ultraviolet architecture bounded below by $a_{\min} = r_0 = 2\ell_P$ ($\mu_{\mathrm{floor}} = \PtwoMuUVrZero\,\mathrm{GeV}$, $\alpha_s(r_0) = \PtwoAlphaSrZero$, $\beta_W(r_0) = \PtwoBetaWrZero$), the foliated four-dimensional Voronoi--Delaunay construction satisfies exact Osterwalder--Schrader reflection positivity (OS2) across every temporal reflection plane~\cite{OsterwalderSeiler1978}, suppresses permanent hypercubic $W(B_4)$ rotational anisotropy by $\PtwGainOne\times$ at $pa = 1$ ($\PtoGainOne\times$ in 3D), and maps a continuous $64.1$-step Migdal--Kadanoff/Tomboulis blocking trajectory down to the confining scale $\mu_{\mathrm{conf}} = \PtwoMuConfGeV\,\mathrm{GeV}$ with strictly positive vortex free energy ($F_{\mathrm{vort}} = \PtwoFVortex > 0$~\cite{Tomboulis1983,Kovacs2000}). Independent four-dimensional $SU(3)$ Monte Carlo simulations across $\beta \in [5.0, 6.4]$ confirm smooth crossover behavior rather than a first-order bulk transition:
+\begin{equation}
+  \frac{C_V^{\max}(6^4)}{C_V^{\max}(4^4)} \;=\; \StThreeCvRatio \pm \StThreeCvRatioErr
+  \;\ll\; \left(\frac{6}{4}\right)^4 \;=\; \StThreeFirstOrderRatio,
+  \qquad
+  \min B_4(6^4) \;=\; \StThreeMinBinderSix \pm \StThreeMinBinderSixErr,
+  \label{eq:ch11_ym_binder}
+\end{equation}
+consistent with the continuous-crossover Challa--Landau--Binder value $B_4 \to 2/3$~\cite{ChallaLandauBinder1986}. In the infrared confining phase, the Nambu--Goto wave-ring and $\mathbb{Z}_3$ center-vortex condensate predict the lightest scalar glueball mass $\Delta_{0^{++}} = \PtwoDeltaSomGeV\,\mathrm{GeV}$ (Sommer $r_0 = 0.472\,\mathrm{fm}$ convention; $\PtwoDeltaLegGeV\,\mathrm{GeV}$ under the $440\,\mathrm{MeV}$ convention), agreeing with continuum-extrapolated lattice QCD~\cite{MP1999,Chen2006,AT2020} at $\PtwoChenPull\sigma$. Extending this flux-tube confinement to three-quark Y-junctions in Chapter~\ref{ch:hadronic} accounts for $\PttFracQcdPct\%$ of the proton mass and produces a crust-matched neutron-star equation of state ($M_{\max} = \pNineteenMMaxUpd\,M_\odot$, $\Lambda_{1.4} = \pNineteenLamOneFourUpd$) compatible with NICER and GW170817~\cite{Abbott2018,Miller2021,Choudhury2024}.
+
+\paragraph{Honest Residual Limitation.}
+Three concrete problems remain open in Part~II: (i)~a purely analytical constructive proof that the reflection-positive $SU(3)_c$ transfer matrix sustains a uniform spectral gap $\Delta(\beta) > 0$ across $\beta \in [5.4, 6.2]$ in the strict mathematical limit $r_0 \equiv 0$, $a \to 0$; (ii)~large-volume four-dimensional Voronoi--Delaunay Monte Carlo simulations reaching $N_V \gtrsim \PtwNVReq$ vertices per time slice to verify asymptotic scaling directly on random complexes; and (iii)~a full meson-cloud form-factor calculation resolving the $-5.4\sigma$ pure-Foldy neutron charge-radius tension documented in Chapter~\ref{ch:hadronic}, alongside a microscopic derivation of the supranuclear sound-speed peak inside dense neutron-star cores.
+
+% ------------------------------------------------------------------------------
+\subsection{Dark-Matter-Free Cosmology: Effective Couplings, Drag Bounds, and Ultra-Diffuse Galaxies}
+\label{sec:ch11_obj3}
+
+\paragraph{Strongest Formulation of the Objection.}
+Eliminating non-baryonic dark matter particles in favor of the covariant infrared $\mathcal{Q}_D$ phase medium coupled to collisionless entropic $\cosh$-dust (Chapters~\ref{ch:model_f_galaxies_clusters} and~\ref{ch:precision_cosmology}) confronts three acute objections. First, within the ten-chapter development, the Einstein--Aether vector couplings $(c_1,\dots,c_4)$, the asymptotic dispersion speed $c_{s0} = \pEightCsZeroAsymp\,\mathrm{km\,s^{-1}}$, and the cosmic density ratio $\Omega_1/\Omega_b = \pElevenRatioOmInput$ (compared with Planck $\omega_c/\omega_b = \pElevenPlanckRatioOm$~\cite{Planck2018}) enter as phenomenological inputs rather than ab~initio predictions of $\mathbf{\Psi}[\Sigma]$; indeed, Chapter~\ref{ch:precision_cosmology} emphasizes candidly that matching the Planck acoustic peaks once $\Omega_1/\Omega_b$ is supplied is a linear-order consistency reduction to $\Lambda$CDM rather than an independent derivation of peak heights. Second, moving-galaxy drag bounds rule out the luminal spin-0 Einstein--Aether curve ($c_2 < 5.3 \times 10^{-5}$), restricting viable vector realizations to a broad-window corner where the cosmological-to-Newtonian coupling ratio shifts slightly during Big Bang Nucleosynthesis:
+\begin{equation}
+  c_2 \;\ge\; 5.3 \times 10^{-5},
+  \qquad
+  \frac{G_{\mathrm{cosmo}}}{G_N} \;=\; \frac{1 - \frac{1}{2}c_{14}}{1 + \frac{3}{2}c_2}
+  \;\Longrightarrow\;
+  \left.\frac{\Delta G}{G}\right|_{\mathrm{BBN}}^{\mathrm{broad}} \;=\; -1.50 \times 10^{-3}.
+  \label{eq:ch11_drag_bbn}
+\end{equation}
+Third, astrophysical observations of dark-matter-deficient ultra-diffuse galaxies such as NGC~1052-DF2 and DF4~\cite{Danieli2019,Montes2020,Shen2023}, Coma cluster dwarfs~\cite{Freundlich2022}, Gaia wide binaries~\cite{Banik2024,Chae2025,Saglia2025}, and two-dimensional merging-cluster weak-lensing maps~\cite{Clowe2006,Bradac2006,Kim2021} impose simultaneous kinematic and lensing constraints on any modified-gravity acceleration law.
+
+\paragraph{Analytical and Numerical Resolution.}
+Chapters~\ref{ch:model_f_galaxies_clusters},~\ref{ch:precision_cosmology}, and~\ref{ch:single_action_consolidation} resolve the majority of these structural vulnerabilities quantitatively. On galactic scales, the zero-free-parameter Planck--Debye Legendre response $\mathcal{Q}_{D,\mathrm{ren}}(Z)$ anchored strictly to $a_0 = c H_0 / (2\pi) = \FlAzeroUPD\,\mathrm{m\,s^{-2}}$ achieves a Radial Acceleration Relation scatter of $\pEightRarRmsBFour\,\mathrm{dex}$ ($\pEightRarMedDv\%$ median velocity error) across the SPARC sample~\cite{Lelli2016,McGaugh2016} while exponentially clearing the Saturn Cassini quadrupole limit $|Q_2| < 3.0 \times 10^{-27}\,\mathrm{s}^{-2}$~\cite{Hees2014} by more than $300$ orders of magnitude. On cosmological scales, the entropic $\cosh$-dust sector obeys an exact Legendre duality with a strictly convex Gross--Pitaevskii/Bialynicki--Birula Bose condensate (Chapter~\ref{ch:single_action_consolidation}), maintaining strictly positive kinetic energy, subluminal sound speed $c_s^2/c^2 \le \FlCoshCsSqMax$ across $z \in [0, 10^9]$ (satisfying both the Planck generalized dark-matter bound~\cite{Thomas2016} and COBE/FIRAS spectral distortion bounds $\mu \sim \pElevenFirasMuVfpMax$~\cite{Fixsen1996}), and reproducing Planck~2018 $D_\ell^{TT}$ to $\FlCambRmsTT\%$ RMS and $D_\ell^{EE}$ to $\FlCambRmsEE\%$ RMS in full CAMB integrations~\cite{Lewis2000}.
+
+Even more decisively, Chapter~\ref{ch:single_action_consolidation} eliminates the auxiliary Einstein--Aether vector couplings $(c_1,\dots,c_4)$ altogether by embedding the entire infrared sector inside the single local khronon action $S_{\mathrm{UPD}}[e^a{}_\mu,\Theta,v_\mu,\psi]$, where $c_T \equiv c$ identically, preferred-frame PPN parameters vanish super-exponentially ($|\alpha_1| \le 10^{\FlAlphaPsrLog}$ on millisecond pulsars~\cite{ShaoWex2012,Shao2013}), the prefactor $\mathcal{A}_{\mathrm{req}} = a_0^2/(8\pi G) \equiv \frac{1}{24\pi^2}\mathcal{L}_{a_1}(dS_4)$ is derived from the exact $S^4/dS_4$ heat kernel, the relic ratio $\Omega_1/\Omega_b = 5.364$ closes dynamically via two CMB-S4-distinguishable complex-condensate branches, and the zero-new-field covariant Raychaudhuri invariant $\mathcal{I}_{\mathrm{cov}} = Y + (2c\vartheta_+/(3a_0))^2$ unifies Solar-System, SPARC galactic, 3D Bullet Cluster lensing, JWST early-galaxy collapse, and 3D Particle-Mesh $S_8$ clustering.
+
+\paragraph{Honest Residual Limitation.}
+Three sharp observational pressure points remain active tests rather than closed dossiers: (i)~the Gaia~DR3 wide-binary dispute between Chae~\cite{Chae2024b,Chae2025} and Banik \emph{et~al.}~\cite{Banik2024} forces a clean experimental branch test in Gaia~DR4 separating pure unscreened $\mathcal{Q}_D$ ($R_{\mathrm{MOND}} \propto M_{\mathrm{tot}}^{1/2}$) from Weyl-tidal screening ($R_{\mathrm{scr}} \propto M_{\mathrm{tot}}^{1/3}$); (ii)~velocity dispersions in NGC~1052-DF2 and DF4 remain sensitive to tidal stripping history~\cite{Montes2020} and group-level external fields ($\pEightDfTwoGrpSig\sigma\text{--}\pEightDfFourGrpSig\sigma$); and (iii)~high-resolution two-dimensional cluster weak-lensing profiles from Euclid~\cite{Euclid2025} and Rubin~LSST~\cite{Ivezic2019} will test the collisionless $\cosh$-dust plus $\mathcal{Q}_D$ mass geometry rigorously against cold dark matter halo predictions.
+
+% ------------------------------------------------------------------------------
+\subsection{Failure of Homogeneous Mode-2 Dark Energy and the Unimodular Integration Constant}
+\label{sec:ch11_obj4}
+
+\paragraph{Strongest Formulation of the Objection.}
+Chapter~\ref{ch:early_universe_unimodular} documents an unmistakable empirical breakdown of the original late-time dark-energy ansatz of UPD. When unimodular volume-preserving diffeomorphism symmetry $\mathrm{SDiff}(\mathcal{M})$ projects out bare radiative vacuum loops ($\Omega_\Lambda^{\mathrm{bare}} \equiv 0$), substituting homogeneous Mode-2 vacuum-phase relaxation ($w_2(0) = \pFifteenWZero$, $w_2(1) = \pFifteenWOne$, strictly obeying the Null Energy Condition $\min(1+w_2) = \pFifteenMinNec > 0$) fails the joint Planck~$100\theta_*$~\cite{Planck2018} and full-covariance $13 \times 13$ DESI~DR2 BAO likelihood~\cite{DESIDR2}: at fixed $H_0 = 67.36\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ it displaces $100\theta_*$ by $\pFifteenModeTwoFixThetaSig\sigma$, whereas locking $100\theta_*$ inflates the DESI~DR2 chi-squared to $\chi^2_{13} = \pFifteenModeTwoLockDesiChi$ ($>4.1\sigma$ rejection relative to flat $\Lambda$CDM). Turning to an external Buchert--Wiltshire void--wall backreaction ansatz~\cite{Buchert2000,Wiltshire2009,Seifert2025} is neither derived from $\mathbf{\Psi}[\Sigma]$ nor statistically preferred over $\theta_*$-locked one-parameter $\Lambda$CDM ($\Delta\mathrm{BIC} = -0.34$), while confronting the Green--Wald~\cite{GreenWald2014} and Kaiser~\cite{Kaiser2017} limits on inhomogeneous backreaction. Finally, unimodular gravity itself faces Weinberg's classical integration-constant objection~\cite{Weinberg1989,Ellis2011,PadillaSaltas2015}: while trace-free metric variation removes all $\pFifteenLogBareObs$ orders of Standard Model zero-point energy, the contracted Bianchi identity restores an arbitrary classical integration constant $\Lambda_{\mathrm{int}}$,
+\begin{equation}
+  R_{\mu\nu} - \frac{1}{4} g_{\mu\nu} R \;=\; \frac{8\pi G_N}{c^4}\!\left(T_{\mu\nu} - \frac{1}{4} g_{\mu\nu} T\right)
+  \;\Longrightarrow\;
+  R_{\mu\nu} - \frac{1}{2} g_{\mu\nu} R + \Lambda_{\mathrm{int}} g_{\mu\nu} \;=\; \frac{8\pi G_N}{c^4} T_{\mu\nu},
+  \label{eq:ch11_unimodular}
+\end{equation}
+leaving the tiny observed value of $\Lambda_{\mathrm{int}}$ unexplained by local field equations.
+
+\paragraph{Analytical and Numerical Resolution.}
+UPD treats the DESI~DR2 rejection of homogeneous Mode-2 as a binding observational filter rather than a negotiable tension. In Chapter~\ref{ch:single_action_consolidation}, fitting running-vacuum laws $\rho_\Lambda(H) = \rho_{\Lambda,0} + \frac{3\nu_{\mathrm{RVM}}}{8\pi G}(H^2 - H_0^2)$ directly to all 13 DESI~DR2 BAO distance ratios plus Planck $\theta_*$ excludes both instantaneous Hubble tracking ($\nu_{\mathrm{RVM}} = \Omega_\Lambda$ at $\VTwoTwoDesiSigInst\sigma$) and bare IR $\mathcal{Q}_D$ offset tracking ($\nu_{\mathrm{RVM}} = \pi^2/45$ at $\VTwoTwoDesiSigPi\sigma$), enforcing the tight $95\%$~CL bound
+\begin{equation}
+  |\nu_{\mathrm{RVM}}| \;\le\; \VTwoTwoDesiMaxAbsNu,
+  \qquad
+  1 + w(z) \;\ge\; 0.
+  \label{eq:ch11_desi_rvm}
+\end{equation}
+Consequently, the holographic vacuum energy cannot track instantaneous $H(z)^2$; it must anchor to the constant asymptotic future de~Sitter event horizon $H_\infty = H_0\sqrt{\Omega_\Lambda} = \VTwoTwoHInfKm\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ ($\nu_{\mathrm{RVM}} \equiv 0$, $w \equiv -1$, $\chi^2 = \VTwoTwoDesiRigidChi/12\,\mathrm{dof}$), with at most mild NEC-obeying phase thawing ($w_0 = \FFourThawWZero$, $w_a = \FFourThawWa$). On the cosmological constant scale itself, Chapter~\ref{ch:single_action_consolidation} proves symbolically that both UV curvature polynomials vanish identically on exact Euclidean $S^4$, yielding $I_E(S^4;\Lambda) \equiv -S_{dS} = -\VTwoThreeSdS$; combining flat-space Wheeler--DeWitt UV subtraction ($10^{\VTwoTwoVacLogRatio} \to 1$), Hartle--Hawking $e^{+S_{dS}}$ weighting~\cite{HartleHawking1983}, and exact coupled-UPD nonlinear spherical collapse ($a_0 \propto \sqrt{\Lambda}$) caps $\Lambda$ at $\VTwoThreeWeinUpdOne\times$ ($1\sigma$) and $\VTwoThreeWeinUpdTwo\times$ ($2\sigma$) above $\Lambda_{\mathrm{obs}}$~\cite{Weinberg1987}, compressing the 123-decade problem to $1\text{--}2$ decades.
+
+\paragraph{Honest Residual Limitation.}
+Two boundaries remain unalterably open. First, the exact numerical value of the asymptotic future de~Sitter horizon rate $H_\infty = H_0\sqrt{\Omega_\Lambda}$ cannot be derived from any local bulk field equation and stands as cosmology's single irreducible global infrared boundary constant (Chapter~\ref{ch:single_action_consolidation}). Second, because every ghost-free single-field phase action enforces $1 + w(z) \ge 0$, confirmation of supernova-independent phantom crossing $w(z) < -1$ at $>5\sigma$ by DESI~DR3 + Euclid will decisively refute the NEC dark-energy sector of UPD.
+
+% ------------------------------------------------------------------------------
+\subsection{Gravitational Collapse Saddle Points and Degenerate Inner-Horizon Stability}
+\label{sec:ch11_obj5}
+
+\paragraph{Strongest Formulation of the Objection.}
+Chapter~\ref{ch:regular_black_holes_qnm} resolves the central Schwarzschild curvature singularity and the Dominant Energy Condition violation of the standard Hayward metric~\cite{Hayward2006} ($s_{\mathrm{Hay}} \to 6 > 4$ for $R > \BhHayDecFail R_*$) by constructing the smooth $C^\infty$ triple-root Closure~III-SE geometry ($\kappa_- = \BhCseKappaMinus$, $s(R) \in [\BhCseSMin, \BhCseSMax]$ everywhere). Three serious strong-field objections remain at the end of Chapter~\ref{ch:regular_black_holes_qnm}: (i)~Closure~III-SE is constructed as a static metric profile rather than obtained by integrating dynamical $3+1$ gravitational collapse directly from the field equations of $\mathbf{\Psi}[\Sigma]$; (ii)~although enforcing a triple root eliminates \emph{exponential} Poisson--Israel mass inflation~\cite{PoissonIsrael1990},
+\begin{equation}
+  \rho_{\mathrm{pert}}(v) \;\propto\; e^{2\kappa_- v}
+  \;\xrightarrow{\;\kappa_- \equiv 0\;}\; \mathcal{O}\!\left(v^{-p}\right),
+  \label{eq:ch11_mass_infl}
+\end{equation}
+degenerate $\kappa_- = 0$ Cauchy horizons can still develop nonlinear polynomial instabilities under late-time gravitational backreaction~\cite{CarballoRubio2022}; and (iii)~perturbative graviton scattering off the double quartic UV form factor yields a reflection amplitude
+\begin{equation}
+  \mathcal{R}_{\mathrm{pert}} \;\sim\; \left(\frac{\hbar\omega_{\mathrm{src}}}{M_{\mathrm{UV}} c^2}\right)^4
+  \;=\; \QnmUVReflSupp,
+  \label{eq:ch11_rpert}
+\end{equation}
+leaving observable gravitational-wave echoes entirely dependent on a non-perturbative near-horizon reflection mechanism.
+
+\paragraph{Analytical and Numerical Resolution.}
+Chapter~\ref{ch:single_action_consolidation} closes the spinning astrophysical regime and derives a microphysical non-perturbative reflectivity law. First, static Closure~III-SE generalizes to an entire pole-free $C^\infty$ rotating Kerr geometry (Closure~III-Kerr) at merger remnant spin $a_* = 0.68$, satisfying the exact triple-root condition $\Delta(r_-) = \Delta'(r_-) = \Delta''(r_-) = 0$ ($\kappa_- = \VTwoTwoKerrKapMinus$, $|\Delta''(r_-)| = \VTwoTwoKerrDppMinus$), single-valued vanishing core curvature $K(0,\theta) = 0$ along every polar angle, GR-indistinguishable outer horizon and prompt ringdown ($|m(r_+)-1| = 0.00$), and confinement of the mandatory Torres--Fayos symmetry-axis NEC violation~\cite{TorresFayos2017} strictly inside $r < \VTwoTwoKerrWecMaxR\,M$. Second, treating the smooth non-local $\mathcal{F}_{\mathrm{UV}}(\Box)$ refractive transition across the horizon-redshift scale $1/(2\kappa_+)$ as an asymmetric Eckart barrier reproduces exact Boltzmann reflectivity $|R_{\mathrm{core}}(\omega,a_*)| = \exp(-\pi|\omega - m\Omega_H|/\kappa_+)$~\cite{Oshita2020} to accuracy $\VTwoTwoEckartErr$. Spin amplifies the fundamental $\ell = m = 2$ QNM reflectivity by $\VTwoTwoRcoreBoost\times$ to $|R_{\mathrm{core}}(0.68)| = \VTwoTwoRcoreSixEight$ while preserving Teukolsky superradiant stability all the way to $a_* = 0.998$ ($\max |R_{\mathrm{Boltz}}|\cdot |R_{\mathrm{BH}}| = \VTwoTwoSrProdMax < 1$). This simultaneously accounts for LIGO--Virgo O1--O3 null echo searches~\cite{Uchikata2019,Tsang2020,Abbott2021} ($\mathrm{SNR} = \VTwoTwoEchoSnrOOne$) and yields crisp falsifiable predictions for Einstein Telescope ($\mathrm{SNR} = \VTwoTwoEchoSnrET$) and LISA ($\mathrm{SNR} = \VTwoTwoEchoSnrLISA$).
+
+\paragraph{Honest Residual Limitation.}
+Three challenging non-perturbative strong-field problems remain genuinely open: (i)~solving dynamical $3+1$ gravitational collapse directly from the ten-derivative field equations of $\mathbf{\Psi}[\Sigma]$ to determine whether Closure~III-Kerr arises dynamically as an attractor saddle point; (ii)~carrying out full nonlinear $(1+1)$D coupled PDE evolutions at $\kappa_- = 0$ to bound late-time polynomial backreaction; and (iii)~deriving the microscopic replica-wormhole or holonomy-overlap entanglement island contribution to the unitary Page curve~\cite{Page1993,Almheiri2019,Penington2020} from $\mathbf{\Psi}[\Sigma]$.
+
+% ------------------------------------------------------------------------------
+\subsection{The Electroweak Hierarchy Residual and Standard Model Boundary Postulates}
+\label{sec:ch11_obj6}
+
+\paragraph{Strongest Formulation of the Objection.}
+Chapter~\ref{ch:standard_model_flavor} establishes exact consistency of the perturbative Standard Model under $G_{\mathrm{LW}}^{(2)}(k)$---including six-anomaly electric charge quantization~\cite{Minahan1990}, induced-gravity necessity of the Higgs doublet ($A_1^{\mathrm{SM}} = +1$), pure-glue Vafa--Witten parity superselection~\cite{VafaWitten1984}, and parameter-free alignment with the Fermilab~2025 / WP25 muon $(g-2)$ world average ($\pTwentySevenPullTwoFive\sigma$~\cite{FNAL2025,WP25}). Nevertheless, four sharp particle-physics vulnerabilities stand out at the end of Chapter~\ref{ch:standard_model_flavor}: (i)~although $G_{\mathrm{LW}}^{(2)}(k)$ renders quadratic Higgs integrals ultraviolet-finite and two-loop running suppresses the one-loop Veltman coefficient~\cite{Veltman1981} by $\pTwentyThreeCVeltSupp\times$, finite two-loop thresholds leave an uncancelled hierarchy residual,
+\begin{equation}
+  \sqrt{\bigl|\delta m_H^{2,(2\mathrm{L})}\bigr|} \;\simeq\; \pTwentyThreeTwoLoopRes\,\mathrm{GeV},
+  \qquad
+  \frac{v^2}{M_{\mathrm{UV}}^2} \;=\; \pTwentyThreeVsqOverMUVsq;
+  \label{eq:ch11_higgs_res}
+\end{equation}
+(ii)~the quark 3D Slater Yukawa texture fits $10$ parameters to $10$ observables (a naturalness parameterization rather than an overconstrained prediction), and the $A_4$-vortex PMNS fit uses $3$ parameters for $3$ mixing angles (predicting only $J_{\mathrm{lep}} = \pTwentySixJlep$); (iii)~both the axion-free $4 \times 4$ Nelson--Barr Strong CP closure~\cite{Nelson1984,Barr1984,DineDraper2015} ($\det M_{4\times 4} = M_{\mathrm{NB}}\det m_d \in \mathbb{R}$, heavy vector-like quark $B$ at $M_{\mathrm{NB}} = 10^{10}\,\mathrm{GeV}$) and thermal leptogenesis~\cite{FukugitaYanagida1986,Buchmuller2005} ($N_1$ at $M_1 = \pTwentyFiveMOneBench\,\mathrm{GeV}$) introduce heavy states as boundary postulates; and (iv)~once homogeneous Mode-2 dark energy is retired, minimal Type-I seesaw neutrinos ($\sum m_\nu^{\mathrm{NO,min}} = \pTwentySixSumNO\,\mathrm{eV}$) must survive the tightened flat-$\Lambda$CDM DESI~DR2 upper limit $\sum m_\nu < 0.064\,\mathrm{eV}$ ($95\%$~CL)~\cite{DESIDR2}.
+
+\paragraph{Analytical and Numerical Resolution.}
+Chapter~\ref{ch:single_action_consolidation} closes three of these four microphysical boundaries cleanly. First, embedding $G_{\mathrm{SM}}$ inside minimal $D$-broken $SO(10) \to SU(4)_c \times SU(2)_L \times SU(2)_R$~\cite{PatiSalam1974} ($\Phi_{10_\mathbb{C}} + \Delta_R(\mathbf{126}_\mathbb{C})$) collapses all three independent Schur Killing weights into one universal gauge coupling $\alpha_{\mathrm{GUT}}^{-1} = \VTwoThreePsTenCAlphaGut$ at $M_{\mathrm{GUT}} = 10^{\VTwoThreePsTenCLogMgut}\,\mathrm{GeV}$ ($0.00\%$ matching residual, Hyper-Kamiokande proton lifetime $\tau_p = 10^{\VTwoThreePsTenCLogTaup}\,\mathrm{yr}$~\cite{HyperK2018}), while $\mathbf{126}_\mathbb{C}$ simultaneously sets the seesaw scale $M_{\mathrm{PS}} = 10^{\VTwoThreePsTenCLogMint}\,\mathrm{GeV}$ and keeps UV induced gravity attractive ($A_1 = +\VTwoThreePsTenCAOne > 0$). Second, exact Atiyah--Singer $|M|=3$ Jacobi-$\vartheta$ zero modes on magnetized four-dimensional Voronoi cells (orthonormality $\VTwoTwoMThreeOrthoErr$) paired with heavy exponential Delaunay kernels $e^{-Mr}$ derive natural $\mathcal{O}(1)$ Yukawa prefactors ($82\%$ inside the empirical PDG band $[\VTwoYukCMin,\VTwoYukCMax]$), while the one-loop modular Casimir potential spontaneously breaks CP at the hexagonal Voronoi corners $\operatorname{Re}\tau = \pm\frac{1}{2}$ ($J_{\mathrm{CP}} = \pm\VTwoThreeVorCornerJcp$, pre-inflationary domain walls diluted by $10^{\VTwoThreeWallDilLog}$). Third, non-thermal conformal scalaron decay $\theta \to N_1 N_1$ bypasses the $10^{-1023}$ thermal Boltzmann suppression at $\mu_{12} = \VTwoMuOneTwo\,\mathrm{GeV}$ to reproduce exact $\eta_B = 6.12 \times 10^{-10}$, while physical $SO(10)$ fits yield a sharp, falsifiable DUNE/Hyper-K bias $\cos\delta_{\mathrm{PMNS}} > 0$ ($\VTwoThreeSoTenGenCosPos\%$, $+\VTwoThreeSoTenGenCosZ\sigma$) and a Normal-Ordering null forecast $m_{\beta\beta} = \VTwoTwoMbbMed\,[\VTwoTwoMbbLow, \VTwoTwoMbbHi]\,\mathrm{meV}$ for LEGEND-1000~\cite{LEGEND2021}.
+
+\paragraph{Honest Residual Limitation.}
+Two foundational Standard Model issues remain genuinely open: (i)~the finite electroweak hierarchy $v/M_{\mathrm{UV}} \sim 10^{-17}$ (Eq.~\eqref{eq:ch11_higgs_res}) is not eliminated dynamically across all loop orders even after the $\Phi_R$ threshold restores exact Higgs Multiple-Point Criticality at $\mu_{\mathrm{floor}}$; and (ii)~if DESI~DR3 plus Euclid pushes the cosmological neutrino-mass limit strictly below $\pTwentySixSumNO\,\mathrm{eV}$ at $>3\sigma$, minimal Normal-Ordering seesaw neutrinos in flat $\Lambda$CDM will be falsified, while a microscopic derivation of the sequestered Nelson--Barr quark $B$ from $\mathbf{\Psi}[\Sigma]$ remains open should spontaneous Voronoi CP alone prove insufficient to maintain $|\bar{\theta}| < 10^{-10}$.
+
+% ------------------------------------------------------------------------------
+\subsection{Measurement-Independence Relaxation in Local Two-Boundary Bell Correlations}
+\label{sec:ch11_obj7}
+
+\paragraph{Strongest Formulation of the Objection.}
+Bell's theorem~\cite{Bell1964,CHSH1969} proves that any hidden-variable model obeying locality ($v \le c$), definite outcomes, and Measurement Independence ($P(\lambda|a,b) = P(\lambda)$) is bounded by the CHSH ceiling $|S| \le 2$, whereas loophole-free Bell tests~\cite{Hensen2015,Rosenfeld2017,Storz2023} approach Tsirelson's bound $2\sqrt{2}$~\cite{Tsirelson1980}. As disclosed in Section~\ref{sec:ch10_two_boundary}, the strictly local ($v \le c_0$), no-signaling two-boundary measure $\rho_{\mathrm{2B}}(\lambda|a,b)$ reproduces the exact singlet correlation $E(a,b) = -\cos 2(a-b)$ and $S_{\mathrm{2B}} = \bellTwoBS$ precisely by relaxing Measurement Independence, with Hall's $L_1$ setting-dependence metric~\cite{Hall2010,WhartonArgaman2020}
+\begin{equation}
+  M_{\mathrm{Hall}} \;\equiv\; \sup_{a,b,a',b'} \int_0^{2\pi} \bigl|\rho_{\mathrm{2B}}(\lambda|a,b) - \rho_{\mathrm{2B}}(\lambda|a',b')\bigr|\,d\lambda \;=\; 0.276 \;>\; 0,
+  \qquad
+  I_{\mathrm{2B}} \;=\; \bellTwoBIbits\,\mathrm{bits/pair}.
+  \label{eq:ch11_mhall}
+\end{equation}
+Critics of two-boundary and retrocausal interpretations rightly raise the fine-tuning objection: introducing analyzer-setting dependence into $\rho(\lambda|a,b)$ is physically compelling only if a covariant action principle selects that exact boundary weight automatically from past and future boundary data without conspiring to hide superluminal signaling.
+
+\paragraph{Analytical and Numerical Resolution.}
+Chapter~\ref{ch:ec1_bell} addresses this objection with complete transparency. First, UPD explicitly affirms that Eq.~\eqref{eq:ch10_rho2b} does \emph{not} circumvent Bell's theorem under Bell's full axioms; instead, it exhibits a minimal, strictly subluminal ($v \le c_0$) representation that saturates Hall's exact information lower bound $I_{\mathrm{2B}} = \bellTwoBIbits\,\mathrm{bits/pair}$, maintains no-signaling marginals to machine precision ($\le \bellTwoBNoSigA$), and avoids the Shannon Data-Processing Inequality barrier ($\epsilon_{\max} = \bellDPIEpsMax$ per scattering across $N_{\mathrm{scat}} = 10^{10}$ plasma encounters) that rules out noisy past-only hidden-variable transport along cosmic quasar baselines~\cite{Rauch2018}. Second, the operational quantum mechanics of UPD (Lindblad no-signaling to $\bellNoSigErr$, exact Tsirelson and GHZ--Mermin~\cite{GHZ1989,Mermin1990} correlations, and complete immunity of all microscopic Bell experiments with $\Gamma_{\mathrm{DP}} < 10^{-30}\,\mathrm{s}^{-1}$) stands entirely independently of whether one adopts the two-boundary interpretive representation $\rho_{\mathrm{2B}}(\lambda|a,b)$.
+
+\paragraph{Honest Residual Limitation.}
+Showing that stationary variations of the path-contour master functional $\mathbf{\Psi}[\Sigma]$ subject to fixed initial and final spacetime boundary conditions dynamically generate $\rho_{\mathrm{2B}}(\lambda|a,b)$---and generalize cleanly to multipartite GHZ states and multi-round sequential protocols without fine-tuning---remains strictly open.
+
+% ------------------------------------------------------------------------------
+\subsection{The $7.6$--$8.4$ Decade Laboratory Readiness Gap for Macroscopic Optomechanics}
+\label{sec:ch11_obj8}
+
+\paragraph{Strongest Formulation of the Objection.}
+In Chapter~\ref{ch:ec1_bell}, exact unit conversion retired an early $10^3\times$ arithmetic mass-scaling erratum for an $\ecLegRnm\,\mathrm{nm}$ $^{28}\mathrm{Si}$ sphere (whose true mass is $\ecLegMamu\,\mathrm{amu}$ and collapse time $\ecLegTauSphere\,\mathrm{s}$, not $10\,\mathrm{ms}$). Under the exact uniform-sphere gravitational self-energy law (proved in Appendix~\ref{app:math_supplements}),
+\begin{equation}
+  \Gamma_{\mathrm{DP}}(M, R, d) \;=\; \frac{G_N M^2}{\hbar R}\,f\!\left(\frac{d}{2R}\right)
+  \;\propto\; \rho^2 R^{\ecSlopeDP},
+  \qquad
+  \Gamma_{\mathrm{env}} \;\propto\; R^{\ecSlopeEnv},
+  \label{eq:ch11_dp_scaling}
+\end{equation}
+achieving $\tau_{\mathrm{DP}} = 10.0\,\mathrm{ms}$ cleanly above the 21-channel cryogenic XHV noise floor requires superconducting Meissner levitation of a high-density $^{192}\mathrm{Os}$ sphere of radius $R = \ecOsR\,\mathrm{nm}$ and mass $M = \ecOsMamu\,\mathrm{amu}$ at $T = 10\,\mathrm{mK}$ and $P = 10^{-16}\,\mathrm{mbar}$ ($\mathrm{SNR} = \ecOsSNR:1$). That mass lies $\ecTrlGapDecades$ orders of magnitude above current $\sim \ecTrlArndtAmu\,\mathrm{amu}$ spatial matter-wave interferometry ($8.4$ decades above the $25\,\mathrm{kDa}$ benchmark of Fein \emph{et~al.}~\cite{Fein2019}, with motional ground-state cooling~\cite{Delic2020} currently reaching $10^8\text{--}10^9\,\mathrm{amu}$ without micron-scale spatial splitting). Critics rightly ask how UPD can claim near-term experimental falsifiability if its flagship collapse benchmark lies decades beyond existing laboratory technology.
+
+\paragraph{Analytical and Numerical Resolution.}
+UPD resolves this critique through an explicit two-tier experimental hierarchy. Macroscopic $^{192}\mathrm{Os}$ spatial interferometry and dual-arm Quantum Gravity-Induced Entanglement of Masses (QGEM) tests~\cite{Bose2017,Marletto2017} are classified candidly as \textbf{Tier-2 long-horizon laboratory experiments (2030+)} designed solely to adjudicate between the strictly unitary core of $\mathbf{\Psi}[\Sigma]$ (which predicts $V = \ecMCVUnit$, QGEM entangling phase $\Delta\phi_{\mathrm{QGEM}} = G_N M^2 t/(\hbar D) = \pi$ at $t_{\mathrm{QGEM},\pi} = \bellBMVTimeS\,\mathrm{s}$, concurrence $C_{\max} = \bellBMVUnitCMax$, and $S_{\mathrm{Hor},\max} = \bellBMVUnitSMax > 2$) and the optional colored non-Markovian Channel~III collapse extension (which clears all seven underground, geothermal, cantilever, mechanical-cat, and LISA Pathfinder bounds~\cite{Donadi2021,Aprile2022,Vinante2020,Bild2023,Armano2018} while predicting $V = \ecMCVChIII$ and $C \equiv 0$). Immediate empirical falsification of UPD's core gravitational, cosmological, and unification structure rests entirely on \textbf{Tier-1 astrophysical, cosmological, and precision particle programs running throughout 2026--2035} (Section~\ref{sec:ch11_falsification_matrix}).
+
+\paragraph{Honest Residual Limitation.}
+Closing the $\ecTrlGapDecades$-decade mass gap to coherent spatial superposition of $479\,\mathrm{nm}$ superconducting $^{192}\mathrm{Os}$ spheres at $10^{-16}\,\mathrm{mbar}$ and $10\,\mathrm{mK}$---including magnetic flux-noise isolation, patch-potential mitigation, and coherent magnetomechanical splitting~\cite{RomeroIsart2012}---remains a multi-decade laboratory challenge extending into the 2030s and beyond.
 
 % ==============================================================================
-\section{Unified Cross-Chapter Epistemic Ledger (Chapters~1--10)}
+\section{Unified Five-Part Provenance Synthesis and Parameter Audit}
 \label{sec:ch11_epistemic_ledger}
 
-Table~\ref{tab:ch11_epistemic_ledger} consolidates the epistemic boundary across all five parts of this monograph, pairing each verified closure or proven \tagNoGo\ barrier with the exact \tagPostulate\ and \tagOpen\ boundary that remains.
+Before presenting the single-action boundary closures of Chapter~\ref{ch:single_action_consolidation}, a rigorous treatise must separate established deductive results from conditional effective models and open problems without hiding behind ambiguous terminology. Across Chapters~\ref{ch:foundations_time} through~\ref{ch:ec1_bell}, every quantitative claim falls into one of five transparent logical strata:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \emph{Deductive mathematical derivations:} identities, inequalities, renormalization trajectories, and exact numerical solutions following rigorously from stated axioms or covariant field equations without adjustable freedom.
+  \item \emph{Proven mathematical and empirical exclusions:} candidate mechanisms or parameter regimes ruled out unconditionally by symbolic identities, energy conditions, reflection positivity, unitarity bounds, or direct observational datasets.
+  \item \emph{Measured empirical inputs:} fundamental physical constants and observational anchors drawn from primary catalogs (CODATA, PDG~2024, Planck~2018, NuFIT~6.0, SPARC, DESI~DR2).
+  \item \emph{Conditional effective models and boundary postulates:} phenomenologically viable continuum realizations (such as critical-boundary $\xi R\chi^2$ inflation, Closure~III-SE metrics, $4 \times 4$ Nelson--Barr states, or optional Channel~III collapse) that satisfy all existing measurements while awaiting microscopic derivation from $\mathbf{\Psi}[\Sigma]$.
+  \item \emph{Open theoretical boundaries:} genuine mathematical or physical questions unresolved within the ten-chapter development.
+\end{enumerate}
+
+\begin{scopecomment}{Parameter-Counting Audit: UPD Core vs.\ Standard Model + $\Lambda$CDM}
+A fair comparison of explanatory economy contrasts the free-parameter count of UPD against the six-parameter $\Lambda$CDM cosmological model coupled to the nineteen-parameter Standard Model (twenty-six with massive Majorana neutrinos). Within the ten-chapter development of Parts~I--V, the ultraviolet gravitational sector introduces zero continuous free parameters once $G_N$, $\hbar$, $c$, and the Standard Model field content fix $A_1^{\mathrm{SM}} = +1$, $N_G = 48$, and $s_{\min} = \ell_P^2/48$. In the infrared galactic sector, the Planck--Debye response $\mathcal{Q}_{D,\mathrm{ren}}(Z)$ matches $2{,}700$ SPARC rotation-curve points with \emph{zero} galaxy-by-galaxy dark-halo parameters (eliminating two halo parameters per galaxy relative to NFW fits). Conversely, Chapters~\ref{ch:model_f_galaxies_clusters}--\ref{ch:ec1_bell} still carry explicit phenomenological inputs: the cosmic ratio $\Omega_1/\Omega_b$ and dispersion scale $c_{s0}$ in cosmology, the unimodular integration constant $\Lambda_{\mathrm{int}}$, the non-minimal inflationary coupling $\xi$, the Standard Model Yukawa/boundary constants, and---only if optional Channel~III is turned on---the three collapse parameters $(r_{\mathrm{loc}}, \Omega_c, T_n)$. Chapter~\ref{ch:single_action_consolidation} subsequently eliminates the auxiliary vector couplings, derives $a_0^2/(8\pi G)$ from the $dS_4$ heat kernel, collapses the three gauge Killing weights into a single $SO(10)$ coupling, and closes $\Omega_1/\Omega_b = 5.364$ dynamically, isolating $H_\infty = H_0\sqrt{\Omega_\Lambda}$ as cosmology's single irreducible global infrared constant.
+\end{scopecomment}
+
+Table~\ref{tab:ch11_epistemic_ledger} consolidates the complete cross-chapter provenance balance across all five parts prior to Chapter~\ref{ch:single_action_consolidation}. Reading the ledger vertically reveals a clear structural gradient across the treatise:
+\begin{itemize}[leftmargin=1.8em,itemsep=3pt]
+  \item \emph{Parts~I and~II (Ultraviolet Gravity and Non-Perturbative Strong Interactions):} Almost all finite-cutoff mathematical identities---relational time, fakeon unitarity, TEGR equivalence, one-loop WEP safety, four-dimensional Voronoi reflection positivity, smooth crossover diagnostics, and three-quark nucleon mass budgets---stand as deductive theorems or verified numerical computations. The residual gaps sit specifically at the non-perturbative continuum limit ($r_0 \equiv 0$, $a \to 0$) and large-volume random-lattice Monte Carlo ($N_V \gtrsim \PtwNVReq$).
+  \item \emph{Part~III (Dark-Matter-Free Astrophysics and Cosmology):} Galactic rotation curves (SPARC), wide-binary screening, merging-cluster lensing, CMB acoustic-peak reduction, and unimodular UV vacuum decoupling are verified quantitatively, while sharp empirical exclusions eliminate bare one-loop $R^2$ inflation, bare QCD domain walls, luminal drag curves, and homogeneous Mode-2 dark energy. The principal open questions prior to Chapter~\ref{ch:single_action_consolidation} are the first-principles origin of the infrared constants $(a_0^2/(8\pi G), \Omega_1/\Omega_b)$, covariant 3D halo--void screening, and the global cosmological constant scale $\Lambda_{\mathrm{int}}$.
+  \item \emph{Parts~IV and~V (Compact Objects, Standard Model Flavor, and Optomechanics):} Metric-level regular black-hole geometry (Closure~III-SE), six-anomaly charge quantization, induced-gravity Higgs necessity ($A_1 = +1$), Fermilab~2025/WP25 muon $(g-2)$ alignment, seven-bound Channel~III safety, and local two-boundary Bell algebra are established rigorously, whereas dynamical collapse, non-perturbative echo reflectivity, microscopic flavor/unification origins, the two-loop Higgs hierarchy residual ($\pTwentyThreeTwoLoopRes\,\mathrm{GeV}$), and the $\ecTrlGapDecades$-decade optomechanical readiness gap define the sharpest boundaries.
+\end{itemize}
 
 \begin{table}[!htbp]
 \centering
-\caption[Cross-chapter epistemic audit across Parts~I--V]{Cross-chapter epistemic audit across Parts~I--V, contrasting demonstrated closures and \tagNoGo\ results against \tagPostulate\ and \tagOpen\ boundaries.}
+\caption[Cross-chapter provenance synthesis across Parts~I--V (Chapters~1--10)]{Cross-chapter provenance synthesis across Parts~I--V (Chapters~\ref{ch:foundations_time}--\ref{ch:ec1_bell}), contrasting established derivations and proven exclusions against conditional effective models and open theoretical boundaries prior to the single-action consolidation of Chapter~\ref{ch:single_action_consolidation}.}
 \label{tab:ch11_epistemic_ledger}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}clp{6.8cm}p{5.8cm}@{}}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}c c >{\raggedright\arraybackslash}p{6.6cm} >{\raggedright\arraybackslash}X@{}}
 \toprule
-Part & Ch. & Demonstrated Closures \& Proven \tagNoGo\ Barriers & Remaining \tagPostulate\ / \tagOpen\ Boundaries \\
+Part & Ch. & Established Derivations and Proven Exclusions & Conditional Models and Open Boundaries \\
 \midrule
-I & 1--2 & Physical floor $r_0=2\ell_P$ ($M_{\mathrm{UV}} = 8.46\times 10^{19}\,\mathrm{GeV}$); fakeon two-loop finiteness, $8\sqrt{3}$ optical shielding, TEGR bridge, one-loop WEP $<10^{-16}$~\cite{PavliukPaper3}. & Non-perturbative UV gravity completion; dynamical derivation of random 4D Voronoi spacing from $\mathbf{\Psi}[\Sigma]$. \\
-II & 3--4 & 4D foliated Voronoi $SU(3)$ reflection positivity, Balaban--Tomboulis matching, $0^{++}$ glueball ($\sim 1.69\,\mathrm{GeV}$), 3-loop hadron spin/chiral audit, 156-qubit hardware loop audit~\cite{PavliukPaper2,PavliukPaper20,PavliukPaper29}. & Pure mathematical $r_0 \equiv 0$, $a \to 0$ continuum limit across $\beta \in [5.4, 6.2]$; $N_V \gtrsim 10^4$ 4D Voronoi MC; dense-matter peak EOS. \\
-III & 5--7 & IR $\mathcal{Q}_D$ / $\cosh$-dust: SPARC 175, Gaia wide-binary screening $R_{\mathrm{scr}}$, Bullet/El~Gordo lensing, CMB 6-peak + FIRAS, $S_8$ shear, BBN broad window~\cite{PavliukPaper8,PavliukPaper9,PavliukPaper10,PavliukPaper11,PavliukPaper15,PavliukPaper16}. \tagNoGo: bare $R^2$ inflation, QCD walls, unrelaxed $c_{s0}$, homogeneous Mode~2 ($4.1\sigma$), raw $^7\mathrm{Li}$ Tsallis. & Ab initio derivation of $(c_1\dots c_4, \Omega_1/\Omega_b)$ from $\mathbf{\Psi}[\Sigma]$; unimodular $\Lambda_{\mathrm{int}}$; void--wall backreaction $f_{v0}$; near-critical $\lambda_H(\mu_{\mathrm{inf}})$; first-order barrier for $120\,\mathrm{MeV}$ PT. \\
-IV & 8--9 & $C^\infty$ triple-root Closure~III-SE ($\kappa_-=0$, WEC/NEC/DEC), unitary Page curve, perturbative echo suppression ($10^{-164}$); 6-anomaly charge quantization, Koide/CKM/$A_4$-PMNS, $4\times 4$ Nelson--Barr, leptogenesis, WP25 muon $g-2$~\cite{PavliukPaper4,PavliukPaper26}. \tagNoGo: exp-throat NEC, bare TBM, bare UV seesaw. & Dynamical $3+1$ collapse into Closure~III-SE and nonlinear $\kappa_-=0$ PDE stability; non-perturbative reflectivity $\mathcal{R}$; two-loop Higgs residual ($2.68\times 10^{17}\,\mathrm{GeV}$); microscopic origin of $B$, $N_i$, and $\mathcal{O}(1)$ Yukawa coeffs. \\
-V & 10 & 7/7 Channel~III safety bounds (incl.\ XENONnT), $^{28}\mathrm{Si}\to{}^{192}\mathrm{Os}$ mass-scaling correction, $^{192}\mathrm{Os}$ $263:1$ cryo-XHV SNR, $R^5$ vs.\ $R^2$ fingerprint, Lindblad no-signaling, MI-relaxed local $\rho_{\mathrm{2B}}$, Beltrami $dH/d\lambda \equiv 0$, BMV fork~\cite{PavliukPaper6,PavliukPaper28}. \tagNoGo: Markovian XENONnT/HPGe, quasar DPI. & Tier-2 $7.6$--$8.4$ decade TRL gap to $^{192}\mathrm{Os}$ interferometry; dynamical selection of $\rho_{\mathrm{2B}}$ from $\mathbf{\Psi}[\Sigma]$ without fine-tuning; microscopic $r_0$ bounce dynamics. \\
+I & \ref{ch:foundations_time}--\ref{ch:emergent_gravity_wep} &
+  Relational Page--Wootters/BSW internal time; ultraviolet scale $r_0 = 2\ell_P$ ($M_{\mathrm{UV}} = \EgMuvGeV\,\mathrm{GeV}$, $8\sqrt{3}$ shielding margin); double quartic fakeon two-loop Goroff--Sagnotti finiteness and optical-theorem unitarity ($\EgOptFakeonRes$); exact TEGR coframe bridge; classical and one-loop WEP/SEP audit ($< 10^{-16}$, max pull $\EgMaxPullSigma\sigma$). \emph{Excluded:} smooth exponential regulators violating OS2 reflection positivity. &
+  Full non-perturbative UV gravity summation beyond perturbation theory; dynamical first-principles derivation of the 4D random Voronoi lattice spacing $r_0 = 2\ell_P$ from $\mathbf{\Psi}[\Sigma]$. (All-loop $L \ge 2$ finiteness and curved fakeon stability are closed in Chapter~\ref{ch:single_action_consolidation}.) \\
+\addlinespace[4pt]
+II & \ref{ch:yang_mills_hardware}--\ref{ch:hadronic} &
+  Autonomous $G \to 0$ decoupling of pure $SU(3)_c$; 4D foliated Voronoi reflection positivity and $\PtwGainOne\times$ rotational isotropy restoration; smooth crossover confirmation on $4^4/6^4$ MC ($\min B_4 = \StThreeMinBinderSix$); Nambu--Goto / center-vortex $0^{++}$ glueball ($\PtwoDeltaSomGeV\,\mathrm{GeV}$); 3-quark Y-junction proton mass budget ($\PttFracQcdPct\%$ QCD); crust-matched neutron-star EOS ($M_{\max} = \pNineteenMMaxUpd\,M_\odot$, $\Lambda_{1.4} = \pNineteenLamOneFourUpd$); truncated 156-qubit hardware benchmarks. &
+  Pure-mathematics $r_0 \equiv 0$, $a \to 0$ analytic continuum mass-gap proof across the crossover window $\beta \in [5.4, 6.2]$; large-volume $N_V \gtrsim \PtwNVReq$ 4D Voronoi Monte Carlo; meson-cloud resolution of the $-5.4\sigma$ pure-Foldy neutron charge radius; microscopic derivation of the supranuclear sound-speed peak. \\
+\addlinespace[4pt]
+III & \ref{ch:model_f_galaxies_clusters}--\ref{ch:early_universe_unimodular} &
+  Zero-free-parameter SPARC RAR ($\pEightRarRmsBFour\,\mathrm{dex}$) and Cassini exponential clearing; Gaia wide-binary tidal screening scale $R_{\mathrm{scr}}$; Bullet Cluster and El~Gordo single-metric lensing; entropic $\cosh$-dust CMB 6-peak reduction ($\FlCambRmsTT\%$ RMS) and FIRAS safety ($\pElevenFirasMuVfpMax$); $S_8$ shear suppression ($\pFourteenSEightWL$); broad-window BBN calibration ($\Delta Y_p = -1.31 \times 10^{-4}$); exact unimodular $\mathrm{SDiff}(\mathcal{M})$ UV vacuum decoupling. \emph{Excluded:} bare one-loop $R^2$ inflation ($10^{\pSixteenGapDex}$ gap), bare QCD domain walls ($\pSeventeenDwQcdShort\times$), luminal spin-0 drag curve, homogeneous Mode-2 dark energy ($>4.1\sigma$ vs.\ Planck+DESI~DR2), nuclear-resonance and thermalized Tsallis $^7\mathrm{Li}$ fixes. &
+  First-principles origin of $(c_1\dots c_4, \Omega_1/\Omega_b)$ and $a_0^2/(8\pi G)$ (closed in Chapter~\ref{ch:single_action_consolidation}); unimodular integration constant $\Lambda_{\mathrm{int}}$ / asymptotic $H_\infty$; near-critical $\lambda_H(\mu_{\mathrm{inf}})$ boundary for $\xi R\chi^2$ inflation; cosmological $^7\mathrm{Li}$ stellar diffusion residual ($+2.06\sigma$); Hubble-tension void statistics; first-order dark barrier if PTA signals are non-astrophysical. \\
+\addlinespace[4pt]
+IV & \ref{ch:regular_black_holes_qnm}--\ref{ch:standard_model_flavor} &
+  $C^\infty$ triple-root Closure~III-SE ($\kappa_- = \BhCseKappaMinus$, strict WEC/NEC/DEC everywhere), unitary Page-curve benchmarks, jet WKB3+Pad\'e QNM validation ($\QnmPadeZeroErrPct\%$ vs.\ Leaver), perturbative UV reflection bound ($\QnmUVReflSupp$); 6-anomaly charge quantization (16-Weyl uniquely fixed by Majorana $M_R$); $A_1^{\mathrm{SM}} = +1$ Higgs necessity; pure-glue Vafa--Witten parity; $4 \times 4$ Nelson--Barr SVD ($\arg\det M = 0$); Radau leptogenesis; parameter-free Fermilab~2025/WP25 muon $g-2$ ($\pTwentySevenPullTwoFive\sigma$). \emph{Excluded:} exponential-throat wormholes (NEC $\QnmExpNecThroat$), Hayward DEC ($R > \BhHayDecFail R_*$), light-quark Koide, bare UV seesaw ($\pTwentySixUVShortfallExact\times$), pure $A_4$ TBM ($\pTwentySixTBMThOneThreePull\sigma$). &
+  Dynamical $3+1$ collapse into Closure~III-SE and nonlinear $\kappa_- = 0$ PDE stability; microscopic Page-curve replica-wormhole derivation; irreducible two-loop electroweak Higgs hierarchy residual ($\pTwentyThreeTwoLoopRes\,\mathrm{GeV}$); microscopic origin of $\mathcal{O}(1)$ Yukawa prefactors, boundary states $(B, N_i)$, and non-perturbative echo reflectivity (Kerr echoes, $SO(10)$ unification, Voronoi CP, and non-thermal leptogenesis are closed in Chapter~\ref{ch:single_action_consolidation}). \\
+\addlinespace[4pt]
+V & \ref{ch:ec1_bell} &
+  7/7 empirical safety audit for colored non-Markovian Channel~III (including Gran Sasso HPGe and XENONnT); retirement of $81.1\,\mathrm{nm}$ $^{28}\mathrm{Si}$ erratum; 21-channel cryo-XHV Meissner $^{192}\mathrm{Os}$ benchmark ($\mathrm{SNR} = \ecOsSNR:1$, $R^{\ecSlopeDP}$ vs.\ $R^{\ecSlopeEnv}$ radius scaling, $\ecMCSigma\sigma$ Monte Carlo); exact Lindblad no-signaling ($\le \bellNoSigErr$); local ($v \le c_0$) MI-relaxed two-boundary Bell measure ($S = \bellTwoBS$, $M_{\mathrm{Hall}} = 0.276$); 3D Beltrami helicity conservation; binary QGEM entanglement contrast. \emph{Excluded:} Markovian DP collapse (XENONnT $\ecXenonMarkovEx\times$, HPGe $\ecDonadiMarkovEx\times$) and noisy past-only quasar hidden-variable transport (Shannon DPI $\epsilon_{\max} = \bellDPIEpsMax$). &
+  Tier-2 $\ecTrlGapDecades$--$8.4$ decade mass readiness gap to macroscopic $^{192}\mathrm{Os}$ spatial interferometry; dynamical selection of $\rho_{\mathrm{2B}}(\lambda|a,b)$ from stationary variations of $\mathbf{\Psi}[\Sigma]$ without fine-tuning; microscopic $r_0$ cosmological bounce dynamics. \\
 \bottomrule
-\end{tabular}}
+\end{tabularx}}
 \end{table}
 
 % ==============================================================================
 \section{Quantitative 2026--2035 Falsification Matrix}
 \label{sec:ch11_falsification_matrix}
 
-Table~\ref{tab:ch11_falsification_matrix} and Fig.~\ref{fig:ch11_roadmap} specify the concrete experimental falsification criteria over the coming decade, specifying both the observational prediction of each UPD sector and the exact measurement outcome that falsifies it.
+A theoretical synthesis earns empirical authority only when its predictions are registered as explicit numerical kill-thresholds prior to decisive measurements. Between 2026 and 2035, twelve major observational, astrometric, particle-physics, gravitational-wave, and laboratory facilities will directly confront every active layer of UPD---encompassing both the ten-chapter core predictions and the single-action boundary closures established in Chapter~\ref{ch:single_action_consolidation}.
+
+\subsection{Tier-1 Astrometric, Cosmological, and Precision Particle Probes (2026--2035)}
+\label{sec:ch11_tier1_probes}
+
+The immediate empirical crucible of UPD lies in Tier-1 astrophysical, cosmological, and underground/accelerator programs already collecting data or entering operations:
+\begin{enumerate}[leftmargin=1.8em,itemsep=4pt]
+  \item \textbf{Gaia DR4 Wide-Binary Astrometry (2026--2028):}
+  Gaia~DR4 will dramatically reduce radial-velocity and proper-motion systematics on wide stellar binaries out to projected separations $s \sim 30\,\mathrm{kAU}$, achieving $\sigma_{\tilde{\gamma}} \approx 0.015$ on the normalized velocity ratio $\tilde{\gamma} = V/V_{\mathrm{Kep}}$~\cite{Banik2024,Chae2025,Saglia2025}. Because $\Lambda$CDM encloses only $2.55 \times 10^{-5}\,M_{\mathrm{tot}}$ of dark matter inside $20\,\mathrm{kAU}$, it predicts exact Newtonian kinematics $\tilde{\gamma} \equiv 1.000$. By contrast, UPD predicts two cleanly separable infrared branches (Chapter~\ref{ch:single_action_consolidation}): unscreened $\mathcal{Q}_D$ yields $\tilde{\gamma} = \VTwoGaiaPureTen$ at $10\,\mathrm{kAU}$ ($M_{\mathrm{tot}} = 1.5\,M_\odot$, $\VTwoGaiaSnrPure\sigma$ separation) with acceleration mass scaling $R_{\mathrm{MOND}} \propto M_{\mathrm{tot}}^{1/2}$ ($R(2\,M_\odot)/R(0.5\,M_\odot) = \VTwoGaiaRatioHalf$), whereas Weyl-tidal screening yields $\tilde{\gamma} = \VTwoGaiaTidalTen$ at $10\,\mathrm{kAU}$ rising to $\tilde{\gamma} = \VTwoGaiaTidalTwoFive$ at $25\,\mathrm{kAU}$ ($\VTwoGaiaSnrTidal\sigma$) and $\tilde{\gamma} = \VTwoGaiaTidalThirty$ at $30\,\mathrm{kAU}$ with tidal mass scaling $R_{\mathrm{scr}} \propto M_{\mathrm{tot}}^{1/3}$ ($R(2\,M_\odot)/R(0.5\,M_\odot) = \VTwoGaiaRatioThird$). Measuring clean Newtonian kinematics $\tilde{\gamma} = 1.000 \pm 0.015$ out to $30\,\mathrm{kAU}$ ($>4.5\sigma$ null) falsifies \emph{both} wide-binary branches simultaneously.
+
+  \item \textbf{DESI DR2/DR3, Euclid, Rubin LSST, and JWST TRGB Cosmology (2025--2032):}
+  Four interlocking cosmological tests probe the dark-matter-free and dark-energy sectors simultaneously:
+  (a)~\emph{Dark energy:} because homogeneous Mode-2 is retired and every ghost-free single-field phase action obeys the Null Energy Condition, the single-action framework predicts either the exact asymptotic de~Sitter attractor ($w \equiv -1$, $|\nu_{\mathrm{RVM}}| \le \VTwoTwoDesiMaxAbsNu$) or mild NEC-obeying phase thawing ($w(z) \ge -1$, $w_0 \approx \FFourThawWZero$). Confirming supernova-independent phantom crossing $w(z = 1) < -1.1$ at $>5\sigma$ with DESI~DR3 + Euclid~\cite{DESIDR2,Euclid2025} decisively falsifies the NEC dark sector.
+  (b)~\emph{Weak lensing and cluster cores:} Euclid ($\sigma_{S_8} = 0.005$) and Rubin~LSST~\cite{Ivezic2019} distinguish one-halo Jeans-suppressed weak lensing ($S_8^{\mathrm{WL}} = \VTwoEuclidSWL$, $P(k=1)/P_{\mathrm{GR}} = 0.844$) from Planck $\Lambda$CDM ($0.832$) at $\VTwoEuclidSnr\sigma$ while testing two-dimensional merging-cluster convergence profiles; finding $S_8 > 0.835$ at $>4\sigma$ or systematic failure of two-dimensional $\mathcal{Q}_D + \cosh$-dust cluster mass reconstructions refutes the infrared medium.
+  (c)~\emph{The $S_8$--$H_0$ exclusion fork:} as proven via direct $32^3$ Particle-Mesh simulations in Chapter~\ref{ch:single_action_consolidation}, covariant zero-new-field Raychaudhuri screening $\mathcal{I}_{\mathrm{cov}}$ predicts $S_8 = \VTwoThreeLawOneSEight$, early JWST collapse $z_{\mathrm{coll}}(3\sigma) = \VTwoThreeLawOneJwst$~\cite{Carniani2024}, and local expansion $H_0^{\mathrm{loc}} = \VTwoThreeLawOneKbcHZero\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ matching JWST CCHP TRGB/JAGB~\cite{Freedman2025} within $<1\sigma$; confirming SH0ES $H_0^{\mathrm{loc}} = 73.04\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$~\cite{Riess2022} alongside $S_8 \le 0.85$ strictly rules out all scale-independent screening laws (which blow up $S_8 \ge \VTwoThreeLateFiveSEight$).
+  (d)~\emph{Neutrino mass sum:} Normal-Ordering Type-I seesaw neutrinos enforce $\sum m_\nu \ge \pTwentySixSumNO\,\mathrm{eV}$ (median $\FOneSumMnuMed\,\mathrm{eV}$ at $\mu_{12}$); a confirmed cosmological upper bound $\sum m_\nu < 0.055\,\mathrm{eV}$ at $>3\sigma$ under flat $\Lambda$CDM falsifies the minimal seesaw branch.
+
+  \item \textbf{LiteBIRD and CMB-S4 Primordial Polarization (2029--2035):}
+  LiteBIRD ($\sigma_r = 0.0010$~\cite{LiteBIRD2023}) and CMB-S4 ($\sigma_r = 0.0005$) deliver three crisp discriminators: (a)~testing the Starobinsky/critical-Higgs tensor floor $r \approx 0.0031\text{--}0.0037$ ($N_* = 55\text{--}60$, ruled out by a null limit $r < 0.0015$ at $95\%$~CL or $r > 0.0074$); (b)~separating brief post-inflationary phase kination ($w = 1$, $r = \VTwoTwoKinBbnR\text{--}\VTwoTwoKinR$, addressing the ACT~DR6 high-$n_s$ pull~\cite{ACTDR6}) from cubic $R^3$ curvature ($r = \VTwoTwoCubR$) at $\VTwoTwoCmbSFourSep\sigma$; and (c)~separating the two complex-condensate origins of $\Omega_1/\Omega_b = 5.364$ (Chapter~\ref{ch:single_action_consolidation}), namely Branch~A ($O(2)$ RG attraction from $\xi(\mu_{\mathrm{floor}}) \equiv 0$, predicting $\beta_{\mathrm{iso}} = \VTwoThreeRgBetaIso$) versus Branch~B (post-inflationary $f_\Theta \sim M_{\mathrm{PS}}$ symmetry breaking, predicting $\beta_{\mathrm{iso}} \equiv 0$), while $\beta_{\mathrm{iso}} > 0.01$ excludes both.
+
+  \item \textbf{Hyper-Kamiokande, DUNE, LEGEND-1000, and n2EDM/SNS (2026--2035):}
+  Four precision particle experiments directly test the Standard Model boundary closures:
+  (a)~\emph{Proton decay:} minimal $D$-broken $SO(10) \to \mathrm{Pati\text{--}Salam}$ with $\Phi_{10_\mathbb{C}} + \Delta_R(\mathbf{126}_\mathbb{C})$ (Chapter~\ref{ch:single_action_consolidation}) predicts $\tau_p(p \to e^+\pi^0) = 10^{\VTwoThreePsTenCLogTaup}\,\mathrm{yr}$ squarely inside Hyper-Kamiokande's 10-year discovery reach ($1.3 \times 10^{35}\,\mathrm{yr}$~\cite{HyperK2018}); a null search above $1.3 \times 10^{35}\,\mathrm{yr}$ eliminates the complex $\Phi_{10_\mathbb{C}}$ chain (pushing unification to real $\Phi_{10_\mathbb{R}}$ at $10^{\VTwoThreePsTenRLogTaup}\,\mathrm{yr}$).
+  (b)~\emph{Leptonic CP phase:} DUNE~\cite{DUNE2020} and Hyper-K test both the $A_4$-vortex benchmark ($J_{\mathrm{lep}} = \pTwentySixJlep$, $\delta_{\mathrm{CP}} \approx -74^\circ$) and the overarching $SO(10)$ geometric preference for $\cos\delta_{\mathrm{PMNS}} > 0$ ($\VTwoThreeSoTenGenCosPos\%$, $+\VTwoThreeSoTenGenCosZ\sigma$ in General $SO(10)$; $\VTwoTwoCosPosPct\%$ in the $q_L = (1,0,0)$ seesaw texture), while confirming Inverted Ordering refutes the Normal-Ordering seesaw anchor.
+  (c)~\emph{Neutrinoless double-beta decay:} LEGEND-1000~\cite{LEGEND2021} reaches $m_{\beta\beta} \sim 10\text{--}18\,\mathrm{meV}$, whereas UPD's Normal-Ordering seesaw predicts $m_{\beta\beta} = \VTwoTwoMbbMed\,[\VTwoTwoMbbLow, \VTwoTwoMbbHi]\,\mathrm{meV}$; any confirmed detection at $m_{\beta\beta} > 10\text{--}20\,\mathrm{meV}$ immediately falsifies the minimal Normal-Ordering seesaw sector.
+  (d)~\emph{Neutron electric dipole moment:} n2EDM~\cite{Ayres2021} and SNS push $|d_n|$ sensitivity below $10^{-27}\text{--}10^{-28}\,e\,\mathrm{cm}$~\cite{Abel2020}; a null bound below $10^{-28}\,e\,\mathrm{cm}$ excludes the $|y_{\mathrm{NB}}| \ge 3 \times 10^{-3}$ radiative window of the $4 \times 4$ Nelson--Barr realization (Chapter~\ref{ch:standard_model_flavor}).
+
+  \item \textbf{Einstein Telescope, LISA, and Terrestrial GINGER Sagnac (2028--2035):}
+  Exact tensor propagation speed $c_T \equiv c$ and $\Psi \equiv \Phi$ ($\gamma_{\mathrm{PPN}} \equiv 1$) yield a terrestrial Lense--Thirring benchmark $|\boldsymbol{\Omega}_{\mathrm{LT}}^{\mathrm{GR}}| = \FlGingerOmegaLT\,\mathrm{rad\,s^{-1}}$ for GINGER at Gran Sasso~\cite{Bosi2011} (falsified by a $>1\%$ Phase~1 or $>0.3\%$ Phase~2 deviation). In strong-field gravity, Einstein Telescope~\cite{Maggiore2020} and LISA~\cite{LISA2017} test exact $c_T \equiv c$ ($|c_T/c - 1| > 10^{-15}$ kills the tensor sector) and directly probe the Closure~III-Kerr Boltzmann core reflectivity $|R_{\mathrm{core}}(a_* = 0.68)| = \VTwoTwoRcoreSixEight$ (predicted echo $\mathrm{SNR} = \VTwoTwoEchoSnrET$ for ET and $\VTwoTwoEchoSnrLISA$ for LISA; a $>5\sigma$ null echo limit constraining $|R_{\mathrm{core}}| < 0.02$ refutes the reflective Planck-core hypothesis while leaving perturbative GR ringdown intact).
+\end{enumerate}
+
+\subsection{Tier-2 Macroscopic Quantum Optomechanics and the QGEM Fork (2030+)}
+\label{sec:ch11_tier2_probes}
+
+On the 2030+ laboratory horizon, cryogenic superconducting Meissner levitation of $^{192}\mathrm{Os}$ spheres ($R = \ecOsR\,\mathrm{nm}$, $M = \ecOsMamu\,\mathrm{amu}$, $T = 10\,\mathrm{mK}$, $P = 10^{-16}\,\mathrm{mbar}$) delivers a clean binary verdict on the quantum--gravity interface (Chapter~\ref{ch:ec1_bell}). Under the strictly unitary core of $\mathbf{\Psi}[\Sigma]$, matter-wave visibility at $t_{\mathrm{hold}} = \ecMCHoldMs\,\mathrm{ms}$ remains $V = \ecMCVUnit$, bipartite CHSH stays at $S = \bellSUnitHold$, and a dual-arm QGEM interferometer~\cite{Bose2017,Marletto2017} at minimum separation $D = \bellBMVDistUm\,\mu\mathrm{m}$ ($t_{\mathrm{QGEM},\pi} = \bellBMVTimeS\,\mathrm{s}$) generates macroscopic gravitational entanglement with Wootters concurrence $C_{\max} = \bellBMVUnitCMax$ and Horodecki CHSH $S_{\mathrm{Hor},\max} = \bellBMVUnitSMax > 2$. Under the optional colored non-Markovian Channel~III collapse extension ($\tau_{\mathrm{DP}} = \VTwoEcOsTauMs\,\mathrm{ms}$, $\mathrm{SNR} = \ecOsSNR:1$), visibility collapses to $V = \ecMCVChIII$ ($\ecMCSigma\sigma$ contrast), bipartite CHSH crosses below $2$ at $t_{\mathrm{Bell}} = \bellTBellPureMs\,\mathrm{ms}$ (reaching $S = \bellSChIIIHold$ at $15\,\mathrm{ms}$), and QGEM entanglement is extinguished ($C \equiv 0$, $S_{\mathrm{Hor}} \le \bellBMVChIIISMax$). Sustaining $S > 2$ past $\bellTBellPureMs\,\mathrm{ms}$ or observing positive QGEM entanglement ($C > 0$) cleanly falsifies Channel~III while confirming the unitary core; conversely, observing $R^5$-scaled dephasing matching $\Gamma_{\mathrm{DP}} \propto \rho^2 R^{\ecSlopeDP}$ against the $R^{\ecSlopeEnv}$ environmental floor falsifies strict unitarity at $10^{12}\,\mathrm{amu}$.
 
 \begin{table}[!htbp]
 \centering
-\caption[Quantitative 2026--2035 falsification matrix spanning Tier-1 astrophysical, cosmological, and precision particle programs and Tier-2 macroscopic quantum optomechanics]{Quantitative 2026--2035 falsification matrix spanning Tier-1 astrophysical, cosmological, and precision particle programs and Tier-2 macroscopic quantum optomechanics.}
+\caption[Quantitative 2026--2035 falsification matrix across Tier-1 and Tier-2 facilities]{Quantitative 2026--2035 falsification matrix spanning Tier-1 astrophysical, cosmological, gravitational-wave, and precision particle programs alongside Tier-2 macroscopic cryogenic $^{192}\mathrm{Os}$ and QGEM interferometry.}
 \label{tab:ch11_falsification_matrix}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}llllp{4.8cm}@{}}
+{\scriptsize
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.5cm} c >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X @{}}
 \toprule
-Facility & Window & Sector Tested & UPD Benchmark Prediction & Explicit Falsification Criterion \\
+Facility & Window & Sector Tested & UPD Benchmark Prediction & Explicit Falsification (Kill) Criterion \\
 \midrule
-DESI DR2/DR3~\cite{DESIDR2} & 2025--2029 & Dark energy / $\sum m_\nu$ & Mode~2 already \tagNoGo\ ($4.1\sigma$); $\Lambda$CDM-like or mild backreaction; $\sum m_\nu \ge 0.059\,\mathrm{eV}$ (NO) & Sustained $w_0 w_a$ mismatch beyond backreaction window or $\sum m_\nu < 0.055\,\mathrm{eV}$ ($>3\sigma$) \\
-Gaia DR4~\cite{PavliukPaper9} & 2026--2028 & Galactic EFE & Tidal screening scale $R_{\mathrm{scr}}$ transitions wide-binary boost cleanly & Clean Newtonian kinematics ($\tilde{v} = 1.00 \pm 0.02$) or unscreened MOND boost across $R_{\mathrm{scr}}$ \\
-Euclid + Rubin LSST~\cite{Euclid2025,Ivezic2019} & 2026--2032 & $\mathcal{Q}_D$ / $\cosh$-Dust LSS & $S_8 \approx 0.78$--$0.80$; 2D cluster lensing profiles with $c_2 \ge 5.3\times 10^{-5}$ & Systematic failure of 2D lensing mass reconstructions or $S_8 > 0.835$ at $>4\sigma$ \\
-n2EDM / SNS~\cite{Abel2020,Ayres2021} & 2026--2031 & $4\times 4$ Nelson--Barr & $|d_n| \sim 3\times 10^{-27}\,e\,\mathrm{cm}$ at $|y_{\mathrm{NB}}| \sim 10^{-2}$ (lower if $|y_{\mathrm{NB}}| \le 10^{-3}$) & Non-detection below $10^{-28}\,e\,\mathrm{cm}$ rules out $|y_{\mathrm{NB}}| \ge 3\times 10^{-3}$ window \\
-DUNE + Hyper-K~\cite{DUNE2020,HyperK2018} & 2028--2034 & $A_4$-vortex PMNS & Normal Ordering; Dirac CP invariant $J_{\mathrm{lep}} = -0.0323$ ($\delta_{\mathrm{CP}} \approx -74^\circ$) & Confirmed Inverted Ordering or $|J_{\mathrm{lep}} + 0.0323| > 0.015$ at $>4\sigma$ \\
-LEGEND-1000~\cite{LEGEND2021} & 2029--2035 & Majorana neutrinos & Normal Ordering $|m_{\beta\beta}| \approx 1\text{--}5\,\mathrm{meV}$ (below $15\,\mathrm{meV}$ reach) & Detection at $|m_{\beta\beta}| > 20\,\mathrm{meV}$ falsifies Normal-Ordering anchor \\
-LiteBIRD~\cite{LiteBIRD2023} & 2031--2035 & $\xi R\chi^2$ Inflation & Tensor-to-scalar ratio $r \approx 3.4\text{--}3.7\times 10^{-3}$ & Null bound $r < 1.5\times 10^{-3}$ (95\% CL) falsifies $\xi R\chi^2$ Starobinsky plateau \\
-ET / LISA~\cite{Maggiore2020,LISA2017} & 2032--2035 & Core Gravity / BHs & Exact $c_T \equiv c$; GR ringdown with perturbative echo $|\mathcal{R}| \ll 10^{-80}$ & $|c_T/c - 1| > 10^{-15}$ or large non-GR ringdown shift outside $r_0$ scale \\
-Cryo-Meissner $^{192}\mathrm{Os}$~\cite{PavliukPaper6,PavliukPaper28} & 2030+ (T2) & Optional Ch.\ III / BMV & Ch.\ III: $V(15\,\mathrm{ms}) = \ecMCVChIII$, $S = \bellSChIIIHold$, BMV $C=0$; Unitary UPD: $V = \ecMCVUnit$, $S_{\mathrm{Hor}} = \bellBMVUnitSMax$ & Sustaining $S > 2$ past $\bellTBellPureMs\,\mathrm{ms}$ or observing BMV $C > 0$ rules out Channel~III (leaving unitary core intact) \\
+DESI DR2/DR3~\cite{DESIDR2} & 2025--2029 & Dark energy \& $\sum m_\nu$ &
+  Asymptotic $dS_4$ ($w \equiv -1$, $|\nu_{\mathrm{RVM}}| \le \VTwoTwoDesiMaxAbsNu$) or NEC thawing ($w \ge -1$); Normal Ordering $\sum m_\nu \ge \pTwentySixSumNO\,\mathrm{eV}$ (median $\FOneSumMnuMed\,\mathrm{eV}$). &
+  SN-free phantom crossing $w(z=1) < -1.1$ ($>5\sigma$) kills NEC dark sector; $\sum m_\nu < 0.055\,\mathrm{eV}$ ($>3\sigma$) kills minimal NO seesaw. \\
+\addlinespace[2.5pt]
+Gaia DR4~\cite{Banik2024,Chae2025} & 2026--2028 & Galactic EFE \& wide binaries &
+  Pure $\mathcal{Q}_D$: $\tilde{\gamma} = \VTwoGaiaPureTen$ ($10\,\mathrm{kAU}$, $M^{1/2}$); Weyl-tidal screened: $\tilde{\gamma} = \VTwoGaiaTidalTwoFive$ ($25\,\mathrm{kAU}$, $M^{1/3}$). &
+  Clean Newtonian kinematics ($\tilde{\gamma} = 1.000 \pm 0.015$) out to $30\,\mathrm{kAU}$ ($>4.5\sigma$) falsifies both wide-binary branches. \\
+\addlinespace[2.5pt]
+Euclid + Rubin LSST~\cite{Euclid2025,Ivezic2019} & 2026--2032 & $\mathcal{Q}_D$ / $\cosh$-dust LSS &
+  1-halo Jeans $S_8^{\mathrm{WL}} = \VTwoEuclidSWL$ ($\VTwoEuclidSnr\sigma$ vs.\ $0.832$); 3D covariant $\mathcal{I}_{\mathrm{cov}}$ $S_8 = \VTwoThreeLawOneSEight$; 2D cluster lensing profiles. &
+  Systematic failure of 2D cluster lensing reconstructions, $c_s^2(z_*)/c^2 > 3.21\times 10^{-6}$, or $S_8 > 0.835$ ($>4\sigma$). \\
+\addlinespace[2.5pt]
+JWST TRGB vs.\ SH0ES~\cite{Freedman2025,Riess2022} & 2026--2030 & Covariant 3D void screening &
+  Covariant $\mathcal{I}_{\mathrm{cov}}$ unifies $S_8 = \VTwoThreeLawOneSEight$, JWST $z_{\mathrm{coll}}(3\sigma) = \VTwoThreeLawOneJwst$, and TRGB $H_0^{\mathrm{loc}} = \VTwoThreeLawOneKbcHZero\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$. &
+  Simultaneous $S_8 \le 0.85$ and SH0ES $73.04$ rules out all scale-independent screens ($S_8 \ge \VTwoThreeLateFiveSEight$), forcing a $k < 0.02\,h\,\mathrm{Mpc}^{-1}$ operator. \\
+\addlinespace[2.5pt]
+GINGER Sagnac~\cite{Bosi2011} & 2026--2030 & $\mathrm{Spin}(3,1)$ coframe &
+  Exact $\Psi \equiv \Phi$ ($\gamma_{\mathrm{PPN}} \equiv 1$): terrestrial Lense--Thirring rate $|\boldsymbol{\Omega}_{\mathrm{LT}}^{\mathrm{GR}}| = \FlGingerOmegaLT\,\mathrm{rad\,s^{-1}}$. &
+  Measured Lense--Thirring shift $>1\%$ (Phase~1) or $>0.3\%$ (Phase~2) refutes $\Psi \equiv \Phi$ coframe metric. \\
+\addlinespace[2.5pt]
+n2EDM / SNS~\cite{Abel2020,Ayres2021} & 2026--2031 & $4 \times 4$ Nelson--Barr CP &
+  $|d_n| \sim 3 \times 10^{-27}\,e\,\mathrm{cm}$ at $|y_{\mathrm{NB}}| \sim 10^{-2}$ (lower if $|y_{\mathrm{NB}}| \le 10^{-3}$). &
+  Null bound $|d_n| < 10^{-28}\,e\,\mathrm{cm}$ rules out the $|y_{\mathrm{NB}}| \ge 3 \times 10^{-3}$ Nelson--Barr radiative window. \\
+\addlinespace[2.5pt]
+Hyper-Kamiokande~\cite{HyperK2018} & 2027--2037 & $D$-broken $SO(10) \to \mathrm{PS}$ &
+  Minimal $\Phi_{10_\mathbb{C}} + \mathbf{126}_\mathbb{C}$ chain: $\tau_p(p \to e^+\pi^0) = 10^{\VTwoThreePsTenCLogTaup}\,\mathrm{yr}$ ($M_{\mathrm{GUT}} = 10^{\VTwoThreePsTenCLogMgut}\,\mathrm{GeV}$). &
+  Null search $\tau_p > 1.3 \times 10^{35}\,\mathrm{yr}$ falsifies minimal $\Phi_{10_\mathbb{C}}$ unification (pushing to $\Phi_{10_\mathbb{R}}$ at $10^{\VTwoThreePsTenRLogTaup}\,\mathrm{yr}$). \\
+\addlinespace[2.5pt]
+DUNE + Hyper-K~\cite{DUNE2020,HyperK2018} & 2028--2035 & $SO(10)$ \& $A_4$-vortex PMNS &
+  Normal Ordering; $SO(10)$ bias $\cos\delta_{\mathrm{PMNS}} > 0$ ($\VTwoThreeSoTenGenCosPos\%$, $+\VTwoThreeSoTenGenCosZ\sigma$); $A_4$-vortex $J_{\mathrm{lep}} = \pTwentySixJlep$. &
+  Confirmed Inverted Ordering or high-significance $\delta_{\mathrm{PMNS}} \approx 180^\circ$ ($\cos\delta \approx -1$) falsifies the $SO(10)$ / $q_L$ texture. \\
+\addlinespace[2.5pt]
+LEGEND-1000~\cite{LEGEND2021} & 2029--2035 & Majorana $0\nu\beta\beta$ neutrinos &
+  Normal Ordering minimal seesaw $m_{\beta\beta} = \VTwoTwoMbbMed\,[\VTwoTwoMbbLow, \VTwoTwoMbbHi]\,\mathrm{meV}$ (strictly below $10\text{--}18\,\mathrm{meV}$ reach). &
+  Confirmed $0\nu\beta\beta$ discovery at $m_{\beta\beta} > 10\text{--}20\,\mathrm{meV}$ ($>5\sigma$) immediately falsifies minimal NO seesaw. \\
+\addlinespace[2.5pt]
+LiteBIRD + CMB-S4~\cite{LiteBIRD2023} & 2029--2035 & Inflation \& $\Omega_1/\Omega_b$ origin &
+  Plateau $r \approx 0.0031\text{--}0.0037$; kination ($r = \VTwoTwoKinBbnR\text{--}\VTwoTwoKinR$) vs.\ $R^3$ ($\VTwoTwoCubR$) at $\VTwoTwoCmbSFourSep\sigma$; Branch~A $\beta_{\mathrm{iso}} = \VTwoThreeRgBetaIso$ vs.\ Branch~B $\beta_{\mathrm{iso}} \equiv 0$. &
+  Null $r < 0.0015$ ($95\%$~CL) or $r > 0.0074$ falsifies plateau; $\beta_{\mathrm{iso}} > 0.01$ kills both condensate branches. \\
+\addlinespace[2.5pt]
+ET / LISA~\cite{Maggiore2020,LISA2017} & 2032--2035 & Kerr core \& GW speed &
+  Exact $c_T \equiv c$; Closure~III-Kerr Boltzmann $|R_{\mathrm{core}}(0.68)| = \VTwoTwoRcoreSixEight$; echo $\mathrm{SNR} = \VTwoTwoEchoSnrET$ (ET), $\VTwoTwoEchoSnrLISA$ (LISA). &
+  $|c_T/c - 1| > 10^{-15}$ falsifies core action; $>5\sigma$ null echo bound $|R_{\mathrm{core}}| < 0.02$ refutes reflective Planck core. \\
+\addlinespace[2.5pt]
+Cryo-Meissner $^{192}\mathrm{Os}$ / QGEM~\cite{Bose2017,Marletto2017} & 2030+ (T2) & Optional Ch.\ III vs.\ Unitary &
+  Ch.~III: $V(15\,\mathrm{ms}) = \ecMCVChIII$, $S = \bellSChIIIHold$, QGEM $C \equiv 0$; Unitary core: $V = \ecMCVUnit$, QGEM $C_{\max} = \bellBMVUnitCMax$, $S_{\mathrm{Hor}} = \bellBMVUnitSMax$. &
+  Sustaining $S > 2$ past $\bellTBellPureMs\,\mathrm{ms}$ or observing QGEM $C > 0$ rules out Channel~III (confirming unitary core). \\
 \bottomrule
-\end{tabular}}
+\end{tabularx}}
 \end{table}
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=0.98\textwidth]{fig_ch11_falsification_roadmap_v7.png}
-  \caption[Synthesis of Part~V]{Synthesis of Part~V: (a)~2026--2035 observational and experimental falsification windows separating Tier-1 astrophysical/precision probes from Tier-2 macroscopic $^{192}\mathrm{Os}$ interferometry; (b)~cross-chapter epistemic balance of \tagDerived\ closures, proven \tagNoGo\ barriers, conditional \tagModel/\tagPostulate\ layers, and unresolved \tagOpen\ boundaries across Parts~I--V.}
+  \caption[Synthesis of Part~V: 2026--2035 falsification windows and cross-chapter provenance balance]{Synthesis of Part~V: (a)~2026--2035 observational and experimental falsification windows separating Tier-1 astrophysical, cosmological, and precision particle probes from Tier-2 macroscopic superconducting Meissner $^{192}\mathrm{Os}$ interferometry; (b)~cross-chapter provenance balance contrasting established mathematical derivations and proven exclusions against conditional effective models and unresolved theoretical boundaries across Parts~I--V.}
   \label{fig:ch11_roadmap}
 \end{figure}
 
@@ -100,10 +379,70 @@ Cryo-Meissner $^{192}\mathrm{Os}$~\cite{PavliukPaper6,PavliukPaper28} & 2030+ (T
 \section{Closing Architectural Perspective: Modularity Under Falsification}
 \label{sec:ch11_closing}
 
-A healthy scientific program specifies in advance what falls and what survives when data speak. In Unified Phase Dynamics, the layers are cleanly nested rather than monolithically entangled:
-\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{If Tier-2 $^{192}\mathrm{Os}$ interferometry or BMV observes positive gravitational entanglement ($C > 0$):} the optional Channel~III noise extension is cleanly ruled out, while the core strictly unitary fakeon master functional $\mathbf{\Psi}[\Sigma]$ passes unharmed.
-  \item \textbf{If DUNE/Hyper-K or n2EDM rules out the specific $A_4$-vortex or $4\times 4$ Nelson--Barr benchmarks:} those conditional Standard Model boundary realizations are refuted, while the gauge-gravity core and 6-anomaly charge quantization remain unaffected.
-  \item \textbf{If Gaia~DR4, Euclid, Rubin~LSST, or LiteBIRD refutes the IR $\mathcal{Q}_D$ / entropic $\cosh$-dust dark-matter-free window or the $r \sim 3.5\times 10^{-3}$ tensor floor:} the corresponding cosmological sector of UPD is directly falsified and must be abandoned or fundamentally reconstructed.
-\end{itemize}
-By drawing these falsification boundaries explicitly---and anchoring every numerical claim in deterministic verification code---this monograph invites empirical testing rather than sheltering behind adjustable ambiguity.
+A mature physical framework specifies in advance not merely how it can be corroborated, but how its logical structure partitions under empirical refutation. Monolithic theories that fuse every phenomenological extension to their foundational axioms are fragile: either they collapse completely upon the first anomaly, or they shelter behind adjustable epicycles. By contrast, the architecture of Unified Phase Dynamics is explicitly nested in four modular strata, summarized in the following falsification principle and decision matrix.
+
+\begin{proposition}[Logical Partition of UPD Under Falsification]
+\label{prop:ch11_modularity}
+Let $\mathcal{L}_{\mathrm{core}}$ denote the ultraviolet single-metric $\mathrm{Spin}(3,1)$ coframe and fakeon sector ($c_T \equiv c$, $\Psi \equiv \Phi$, $N_G = \FlNG$), $\mathcal{L}_{\mathrm{IR}}$ the cosmological infrared $\mathcal{Q}_D$ / entropic $\cosh$-dust and NEC dark-energy sector, $\mathcal{L}_{\mathrm{SM}}$ the conditional Standard Model unification and flavor boundary realizations, and $\mathcal{L}_{\mathrm{III}}$ the optional colored non-Markovian Channel~III collapse extension. Under the derivation graph of Chapters~\ref{ch:foundations_time}--\ref{ch:single_action_consolidation}, the logical dependency chain is strictly hierarchical:
+\begin{equation}
+  \mathcal{L}_{\mathrm{core}} \;\subset\; \bigl(\mathcal{L}_{\mathrm{core}} \cup \mathcal{L}_{\mathrm{IR}}\bigr),
+  \qquad
+  \mathcal{L}_{\mathrm{core}} \;\subset\; \bigl(\mathcal{L}_{\mathrm{core}} \cup \mathcal{L}_{\mathrm{SM}}\bigr),
+  \qquad
+  \mathcal{L}_{\mathrm{core}} \;\subset\; \bigl(\mathcal{L}_{\mathrm{core}} \cup \mathcal{L}_{\mathrm{III}}\bigr),
+  \label{eq:ch11_dep_graph}
+\end{equation}
+with no backward logical implication from $\mathcal{L}_{\mathrm{III}}$ to $\mathcal{L}_{\mathrm{core}}$, $\mathcal{L}_{\mathrm{IR}}$, or $\mathcal{L}_{\mathrm{SM}}$, and no backward implication from specific flavor/Strong-CP realizations in $\mathcal{L}_{\mathrm{SM}}$ to $\mathcal{L}_{\mathrm{core}}$ or six-anomaly charge quantization.
+\end{proposition}
+
+\begin{proof}
+In Chapter~\ref{ch:ec1_bell}, setting the optional Channel~III coupling to zero ($\Gamma_{\mathrm{DP}} \to 0$) leaves every equation of Chapters~\ref{ch:foundations_time}--\ref{ch:standard_model_flavor} and~\ref{ch:single_action_consolidation} identically invariant, confirming that refuting $\mathcal{L}_{\mathrm{III}}$ via QGEM entanglement ($C > 0$) leaves the strictly unitary theory intact. Likewise, six-anomaly charge quantization (Appendix~\ref{app:sec_anomalies}), induced-gravity supertrace positivity $A_1^{\mathrm{SM}} = +1$, and fakeon two-loop/all-loop ultraviolet finiteness depend solely on the gauge group $\mathcal{G}$ and field multiplet counting, never on the specific $A_4$-vortex, $4 \times 4$ Nelson--Barr, or $\Phi_{10_\mathbb{C}}$ parameter choices. Conversely, because every higher layer uses the single metric $g_{\mu\nu} = \eta_{ab} e^a{}_\mu e^b{}_\nu$ and constant Newton coupling $G$ governed by $\mathcal{L}_{\mathrm{core}}$, any empirical violation of $c_T \equiv c$ or $\Psi \equiv \Phi$ refutes the entire action.
+\end{proof}
+
+\begin{keyresult}{Modularity Principle Under Empirical Falsification}
+Empirical refutation of an outer phenomenological layer of Unified Phase Dynamics does not propagate inward to invalidate an inner deductive core, whereas refutation of an inner invariant immediately falsifies every layer constructed upon it:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Outer Layer (Optional Non-Markovian Channel~III Collapse):} If Tier-2 superconducting Meissner $^{192}\mathrm{Os}$ interferometry sustains bipartite Bell violations ($S > 2$) past $\bellTBellPureMs\,\mathrm{ms}$, fails to exhibit the $R^{\ecSlopeDP}$ gravitational scaling fingerprint, or detects positive QGEM gravitational entanglement ($C > 0$)~\cite{Bose2017,Marletto2017}, the optional Channel~III dissipative extension is cleanly eliminated while the strictly unitary fakeon master functional $\mathbf{\Psi}[\Sigma]$ passes completely unharmed.
+  \item \textbf{Standard Model Boundary Layer (Unification, Flavor, and Strong CP):} If Hyper-Kamiokande rules out $\tau_p = 10^{\VTwoThreePsTenCLogTaup}\,\mathrm{yr}$, if DUNE/Hyper-K establishes Inverted Ordering or $\delta_{\mathrm{PMNS}} \approx 180^\circ$, if LEGEND-1000 detects $m_{\beta\beta} > 10\,\mathrm{meV}$, or if n2EDM eliminates $|d_n|$ down to $10^{-28}\,e\,\mathrm{cm}$, the corresponding boundary realizations ($\Phi_{10_\mathbb{C}}$ Pati--Salam, minimal Normal-Ordering seesaw, $A_4$-vortex/general $SO(10)$ Yukawa texture, or the $|y_{\mathrm{NB}}| \ge 3\times 10^{-3}$ Nelson--Barr window) are individually refuted, while six-anomaly charge quantization, induced-gravity $A_1 = +1$, and the ultraviolet fakeon gravity core remain unaffected.
+  \item \textbf{Cosmological and Galactic Infrared Layer ($\mathcal{Q}_D$, Entropic $\cosh$-Dust, and NEC Dark Energy):} If Gaia~DR4 measures exact Newtonian wide-binary kinematics ($\tilde{\gamma} = 1.000 \pm 0.015$) out to $30\,\mathrm{kAU}$, if Euclid and Rubin~LSST falsify the two-dimensional $\mathcal{Q}_D + \cosh$-dust cluster lensing profiles or one-halo $S_8^{\mathrm{WL}}$ signature, if DESI~DR3 confirms supernova-independent phantom crossing $w(z) < -1$ at $>5\sigma$, or if LiteBIRD and CMB-S4 exclude both the $r \sim 3.5 \times 10^{-3}$ plateau and the dual $\beta_{\mathrm{iso}}$ condensate branches, then the dark-matter-free cosmological sector of UPD is directly falsified and must be abandoned or fundamentally reconstructed.
+  \item \textbf{Innermost Covariant Core ($c_T \equiv c$, $\Psi \equiv \Phi$, and Fakeon Unitarity):} If Einstein Telescope or LISA detects $|c_T/c - 1| > 10^{-15}$, if GINGER measures a $>0.3\%$ violation of $\gamma_{\mathrm{PPN}} \equiv 1$ in terrestrial frame-dragging, or if high-energy scattering reveals a low-scale violation of Lorentz invariance or equivalence, the foundational single-metric $\mathrm{Spin}(3,1)$ coframe action of UPD is falsified at its root.
+\end{enumerate}
+\end{keyresult}
+
+\begin{table}[!htbp]
+\centering
+\caption[Decision matrix mapping 2026--2035 experimental outcomes to modular structural verdicts]{Decision matrix mapping decisive 2026--2035 observational and laboratory outcomes to the exact UPD sectors corroborated, selected, or falsified.}
+\label{tab:ch11_decision_matrix}
+{\scriptsize
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+Experimental Fork & Outcome A (Corroboration / Selection) & Outcome B (Refutation / Required Revision) \\
+\midrule
+Gaia DR4 wide binaries ($10\text{--}30\,\mathrm{kAU}$) &
+  Boost $\tilde{\gamma} \approx \VTwoGaiaPureTen$ ($M^{1/2}$) selects pure $\mathcal{Q}_D$; delayed boost $\tilde{\gamma} \approx \VTwoGaiaTidalTwoFive$ at $25\,\mathrm{kAU}$ ($M^{1/3}$) selects Weyl-tidal screening. &
+  Flat Newtonian $\tilde{\gamma} = 1.000 \pm 0.015$ to $30\,\mathrm{kAU}$ ($>4.5\sigma$) falsifies both IR wide-binary branches. \\
+\addlinespace[2.5pt]
+JWST TRGB vs.\ SH0ES + Euclid $S_8$ &
+  TRGB $H_0 \approx 68\text{--}70$ + $S_8 \approx 0.78\text{--}0.84$ corroborates covariant Raychaudhuri $\mathcal{I}_{\mathrm{cov}}$ with zero extra fields. &
+  SH0ES $73.04$ + $S_8 \le 0.85$ rules out all scale-independent screens ($S_8 \ge \VTwoThreeLateFiveSEight$), requiring $k < 0.02\,h\,\mathrm{Mpc}^{-1}$ operator. \\
+\addlinespace[2.5pt]
+CMB-S4 isocurvature $\beta_{\mathrm{iso}}$ \& tensor $r$ &
+  $r \approx 0.0033$ + $\beta_{\mathrm{iso}} = \VTwoThreeRgBetaIso$ selects Branch~A ($O(2)$ RG); $\beta_{\mathrm{iso}} \equiv 0$ selects Branch~B ($f_\Theta \sim M_{\mathrm{PS}}$); $r = \VTwoTwoKinR$ vs.\ $\VTwoTwoCubR$ resolves ACT~DR6. &
+  $r < 0.0015$ kills conformal plateau; $\beta_{\mathrm{iso}} > 0.01$ refutes both complex-condensate closures of $\Omega_1/\Omega_b$. \\
+\addlinespace[2.5pt]
+Hyper-K $p \to e^+\pi^0$, DUNE $\delta_{\mathrm{PMNS}}$, LEGEND-1000 &
+  $\tau_p \sim 10^{\VTwoThreePsTenCLogTaup}\,\mathrm{yr}$, Normal Ordering, $\cos\delta_{\mathrm{PMNS}} > 0$, and LEGEND null ($<10\,\mathrm{meV}$) corroborate $D$-broken $SO(10) \to \mathrm{PS}$. &
+  Inverted Ordering, $\delta_{\mathrm{PMNS}} \approx 180^\circ$, or LEGEND $m_{\beta\beta} > 10\,\mathrm{meV}$ falsifies minimal $SO(10)$ / $\mu_{12}$ seesaw (core gravity intact). \\
+\addlinespace[2.5pt]
+ET / LISA black-hole ringdown echoes &
+  Boltzmann echoes at $|R_{\mathrm{core}}(0.68)| \approx \VTwoTwoRcoreSixEight$ ($\mathrm{SNR} = \VTwoTwoEchoSnrET$ / $\VTwoTwoEchoSnrLISA$) corroborate Closure~III-Kerr Planck core. &
+  Null limit $|R_{\mathrm{core}}| < 0.02$ refutes reflective horizon echoes (perturbative UV suppression $\QnmUVReflSupp$ remains intact). \\
+\addlinespace[2.5pt]
+Cryo-Meissner $^{192}\mathrm{Os}$ / QGEM (2030+) &
+  $R^5$ collapse at $\tau_{\mathrm{DP}} = 10\,\mathrm{ms}$ and QGEM $C \equiv 0$ corroborate optional non-Markovian Channel~III. &
+  Positive QGEM entanglement ($C > 0$) or $S > 2$ past $\bellTBellPureMs\,\mathrm{ms}$ refutes Channel~III and confirms strictly unitary $\mathbf{\Psi}[\Sigma]$. \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+With the eight strongest objections formulated without attenuation, the five-part provenance synthesis and parameter audit compiled, and the 2026--2035 kill-thresholds registered explicitly, we turn in Chapter~\ref{ch:single_action_consolidation} to the culminating step of this treatise: unifying the ultraviolet, strong-field, cosmological, and Standard Model sectors into a single local covariant action $S_{\mathrm{UPD}}[e^a{}_\mu,\Theta,v_\mu,\psi]$ with constant Newton coupling $G$, closing four of the five remaining microphysical and dynamical boundaries through explicit mathematical theorems, and isolating the asymptotic de~Sitter horizon rate $H_\infty = H_0\sqrt{\Omega_\Lambda}$ as cosmology's single irreducible global infrared boundary constant.

@@ -548,7 +548,7 @@ def make_figure(res: dict) -> Path:
     R_vals = np.array([p["R_core_Boltzmann"] for p in sc])
 
     ax.plot(a_vals, R_vals, lw=2.5, color="#1f4e79", label=r"Derived Boltzmann/Eckart $|R_{\mathrm{core}}(\omega_{220}, a_*)|$")
-    ax.axhspan(0.648, 1.0, color="#c0392b", alpha=0.14, label=r"Constant $|R_{\mathrm{core}}| > 0.65$ Kerr ergoregion instability [NO-GO]")
+    ax.axhspan(0.648, 1.0, color="#c0392b", alpha=0.14, label=r"Constant $|R_{\mathrm{core}}| > 0.65$ (Kerr ergoregion instability)")
     b0 = a5C["benchmarks"]["Schwarzschild_a0"]
     b68 = a5C["benchmarks"]["LIGO_GW250114_a0p68"]
     b90 = a5C["benchmarks"]["HighSpin_a0p90"]

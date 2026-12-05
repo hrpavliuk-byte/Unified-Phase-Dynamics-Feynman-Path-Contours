@@ -677,19 +677,19 @@ def make_figure(res: dict) -> Path:
     # Shade single-simplex Poisson disorder ceiling (1 / median_hier)
     ceil_gauss = 1.0 / a1["real_4D_poisson_delaunay"]["single_simplex_hierarchy_m3_over_m1"]["gaussian_split_vertices_median"]
     ceil_exp = 1.0 / a1["real_4D_poisson_delaunay"]["single_simplex_hierarchy_m3_over_m1"]["exponential_split_vertices_median"]
-    ax.axhspan(ceil_gauss, 1.0, color="#7f8c8d", alpha=0.16, label=rf"Single 4-simplex disorder ceiling (med. $m_1/m_3 \geq {ceil_gauss:.3f}$ [NO-GO])")
+    ax.axhspan(ceil_gauss, 1.0, color="#7f8c8d", alpha=0.16, label=rf"Single 4-simplex disorder ceiling (med. $m_1/m_3 \geq {ceil_gauss:.3f}$, excluded)")
     ax.set_yscale("log")
     ax.set_xlim(-0.3, 6.5)
     ax.set_ylim(1e-6, 2.5)
     ax.set_xlabel(r"4D Delaunay geodesic hop distance $q$")
     ax.set_ylabel(r"Normalized Yukawa amplitude $Y_f / Y_t$")
-    ax.set_title(r"(a) Single 4-Simplex [NO-GO] vs. Multi-Hop Geodesic Scaling ($\epsilon = 1/\sqrt{48}$)")
+    ax.set_title(r"(a) Single 4-Simplex Exclusion vs. Multi-Hop Geodesic Scaling ($\epsilon = 1/\sqrt{48}$)")
     ax.grid(True, alpha=0.25, which="both")
     ax.legend(loc="lower left", fontsize=7.3, framealpha=0.95)
     ax.text(
         0.97, 0.95,
         f"Real 4D Delaunay ({a1['real_4D_poisson_delaunay']['n_bulk_4simplices']} bulk simplices):\n"
-        f"  Regular $S_5$: $m_2/m_1 = 1.000$ [NO-GO]\n"
+        f"  Regular $S_5$: $m_2/m_1 = 1.000$ (excluded)\n"
         f"  Poisson CV = {a1['real_4D_poisson_delaunay']['edge_cv_std_over_mean']:.3f}\n"
         f"  Single-simplex $m_3/m_1$ med: {1.0/ceil_gauss:.1f} (Gauss), {1.0/ceil_exp:.1f} (Exp)",
         transform=ax.transAxes, ha="right", va="top", fontsize=7.2,
@@ -723,7 +723,7 @@ def make_figure(res: dict) -> Path:
     ax.text(
         0.97, 0.96,
         f"2D $T^2$ orthonormality err: {res['audit_2_atiyah_singer_M3']['orthonormality_max_err']:.1e}\n"
-        f"Single Higgs mode $k$: CKM $\\equiv 0$ [NO-GO]\n"
+        f"Single Higgs mode $k$: CKM $\\equiv 0$ (excluded)\n"
         f"Imag $\\tau$, $\\zeta=iy$: $J_{{\\mathrm{{CP}}}}=2\\times 10^{{-19}}$; $\\zeta=x$: $-6.6\\times 10^{{-4}}$\n"
         f"8-obs RMS $\\log_{{10}}$ err: {fit['rms_log10_err_8_observables']:.2f} dex ($|J| = {fit['observables']['abs_J_CP']:.2e}$)",
         transform=ax.transAxes, ha="right", va="top", fontsize=7.1,

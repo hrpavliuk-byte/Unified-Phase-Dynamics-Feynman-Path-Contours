@@ -3,8 +3,8 @@
     "title": "Non-Perturbative Yang-Mills Spectral Mass Gap, Confinement Area Law, and OS2 Reflection Positivity on 156-Qubit IBM Quantum Hardware (ibm_marrakesh & ibm_fez)",
     "upload_type": "publication",
     "publication_type": "article",
-    "version": "4.0.0-B4",
-    "publication_date": "2026-11-29",
+    "version": "5.0.0",
+    "publication_date": "2026-12-03",
     "language": "eng",
     "license": "cc-by-4.0",
     "access_right": "open",
@@ -27,7 +27,7 @@
       "Osterwalder-Schrader reflection positivity",
       "Double quartic Lee-Wick fakeon"
     ],
-    "description": "Branch 4 edition (v4.0.0-B4) of Paper P29 (Concept DOI 10.5281/zenodo.24561412). Complete independent exact-diagonalization audit of two live 156-qubit IBM Heron r2 quantum hardware campaigns totaling 70 circuits and 286,720 unmitigated raw shots: ibm_marrakesh (Job ID dc42sadhdvas73boss30, 33 circuits, 135,168 shots; 3-plaquette open chain gaps 49.3--59.9 sigma > 0, Wilson area law, 0.95% Euclidean decay reconstruction at g^2=1.60, OS2 swap-test positivity vs -0.5684 +/- 0.0129 Ostrogradsky ghost control) and ibm_fez (Job ID dc4d5nds2omc738f731g, 37 circuits, 151,552 shots; 4-plaquette closed periodic ring gaps 43.1--53.0 sigma > 0, four-length area law, Z_3 center-vortex triality confinement and baryon singlet restoration, Rayleigh-Ritz vortex-loop minimum 1.5637 +/- 0.0234 GeV rescaling to 1.6902 GeV under the Branch 4 Sommer scale sqrt(sigma)=475.6 MeV, and OS2 Voronoi eigenvalue verification). Explicitly bridges to the Branch 4 double quartic Lee-Wick / Anselmi fakeon propagator G_LW^(2) and 4D Voronoi-Delaunay SO(4) isotropy (2.9x--71.0x) with full epistemic provenance ([INPUT], [DERIVED], [MODEL], [OPEN]).",
+    "description": "(5.0.0) of. Complete independent exact-diagonalization audit of two live 156-qubit IBM Heron r2 quantum hardware campaigns totaling 70 circuits and 286,720 unmitigated raw shots: ibm_marrakesh (Job ID dc42sadhdvas73boss30, 33 circuits, 135,168 shots; 3-plaquette open chain gaps 49.3--59.9 sigma > 0, Wilson area law, 0.95% Euclidean decay reconstruction at g^2=1.60, OS2 swap-test positivity vs -0.5684 +/- 0.0129 Ostrogradsky ghost control) and ibm_fez (Job ID dc4d5nds2omc738f731g, 37 circuits, 151,552 shots; 4-plaquette closed periodic ring gaps 43.1--53.0 sigma > 0, four-length area law, Z_3 center-vortex triality confinement and baryon singlet restoration, Rayleigh-Ritz vortex-loop minimum 1.5637 +/- 0.0234 GeV rescaling to 1.6902 GeV under the Unified Phase Dynamics Sommer scale sqrt(sigma)=475.6 MeV, and OS2 Voronoi eigenvalue verification). Explicitly bridges to the Unified Phase Dynamics double quartic Lee-Wick / Anselmi fakeon propagator G_LW^(2) and 4D Voronoi-Delaunay SO(4) isotropy (2.9x--71.0x) with full epistemic provenance.",
     "related_identifiers": [
       {
         "identifier": "10.5281/zenodo.24747001",

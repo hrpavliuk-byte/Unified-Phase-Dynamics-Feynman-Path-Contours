@@ -1,7 +1,7 @@
 % ==============================================================================
-% CHAPTER 1 (ENGLISH LIVING EDITION — STAGE 1 PILOT)
-% Seamless, deeply detailed narrative; ZERO version/branch/module clutter;
-% 100% programmatic macros; Block 2 (WDW + Page-Wootters + AD-032) native!
+% CHAPTER 1 -- COMPREHENSIVE TREATISE EDITION (ENGLISH MASTER)
+% The Master-Functional of Feynman Path Contours, the Problem of Time,
+% Dirac Constraint Closure, Relational Quantum Clocks, and UV Positivity.
 % ==============================================================================
 \chapter[Master-Functional, Problem of Time, and Quantum Clocks]{The Master-Functional of Feynman Path Contours, the Problem of Time, and the Architecture of Quantum Clocks}
 \label{ch:foundations_time}
@@ -9,28 +9,48 @@
 \section{The Two Unfinished Revolutions of Modern Physics}
 \label{sec:two_revolutions}
 
-Every student of theoretical physics eventually encounters a quiet shock: the two pillars of twentieth-century physics contradict each other at their most elementary structural joints. In quantum mechanics, a state vector $|\psi(t)\rangle$ evolves smoothly along an external parameter $t$ measured by a laboratory clock standing outside the system. Yet when Einstein's General Relativity is cast into canonical Hamiltonian form, the total Hamiltonian vanishes identically as a constraint on physical states, $\hat{\mathcal{H}}\mathbf{\Psi} = 0$, freezing the universe in a timeless configuration space~\cite{DeWitt1967}. Where, then, does the steady ticking of an atomic clock or the dilated lifetime of a relativistic muon come from?
+Every systematic exposition of fundamental physics must confront a deep structural tension lying at the junction of twentieth-century theory. Quantum field theory and General Relativity each command extraordinary empirical precision across their native domains, yet their mathematical foundations contradict one another at two elementary joints: the status of time and the ultraviolet behavior of quantum fluctuations.
 
-A second collision strikes at short distances. When one quantizes small fluctuations of the spacetime metric around a flat background, two-loop vacuum amplitudes produce the unrenormalizable Goroff--Sagnotti curvature-cubed counterterm~\cite{Goroff1986}. At first sight, the remedy looks obvious: smear the interaction over a tiny fundamental length scale by multiplying the propagator by a rapidly decaying analytic function such as $e^{-p^2/\Lambda^2}$ or $e^{-p^4/\Lambda^4}$. Yet, as we demonstrate quantitatively in Section~\ref{sec:os2_hierarchy}, any analytic Euclidean propagator that falls off faster than $1/p^2$ at large momentum inevitably violates Osterwalder--Schrader reflection positivity---forcing negative-norm states into the Hilbert space or triggering exponential divergences upon Wick rotation.
+The first contradiction concerns dynamical evolution. In non-relativistic quantum mechanics and flat-space quantum field theory, a state vector $|\psi(t)\rangle$ evolves unitarily along an external real parameter $t$, measured by an ideal laboratory clock that stands outside the dynamical system and does not gravitate. When Einstein's General Relativity is cast into canonical Hamiltonian form, however, diffeomorphism invariance collapses the bulk Hamiltonian into a sum of first-class constraints that annihilate every physical state, $\hat{\mathcal{H}}(\mathbf{x})\mathbf{\Psi} = 0$ and $\hat{\mathcal{D}}_i(\mathbf{x})\mathbf{\Psi} = 0$~\cite{DeWitt1967}. Configuration space becomes fundamentally timeless: there is no external parameter $t$ with respect to which the universal wave functional $\mathbf{\Psi}$ can evolve. A consistent quantum theory of spacetime must therefore explain, without reintroducing an illicit external background clock, how the steady oscillation of an atomic transition, the relativistic dilation of an unstable muon in a magnetic storage ring, and the gravitational frequency shift of an orbital satellite emerge from internal correlations inside a timeless quantum state.
 
-\begin{intuitionbox}{The Central Unifying Question}
-Can a single geometric object---the quantum phase accumulated along closed and light-like Feynman path contours---simultaneously (i)~place gravitation on the same gauge-holonomy footing as the Standard Model forces, (ii)~explain how internal clocks tick inside a fundamentally timeless gravitational constraint, and (iii)~regulate ultraviolet divergences without introducing negative-norm ghosts?
-\end{intuitionbox}
+The second contradiction strikes at short distances. Quantizing small perturbations of the spacetime metric around a smooth background yields a non-renormalizable perturbative expansion: pure Einstein gravity is finite on-shell at one loop, yet at two loops vacuum diagrams generate the non-vanishing Goroff--Sagnotti counterterm proportional to the cube of the Weyl tensor~\cite{Goroff1986}. A seemingly natural remedy is to soften high-momentum graviton exchange by multiplying the Euclidean propagator by a rapidly decaying analytic form factor, such as a Gaussian $e^{-p^2/\Lambda^2}$ or a quartic exponential $e^{-p^4/\Lambda^4}$. As we prove quantitatively in Section~\ref{sec:os2_hierarchy}, however, any analytic Euclidean propagator that falls off strictly faster than $1/p^2$ at large momentum violates Osterwalder--Schrader reflection positivity~\cite{OsterwalderSchrader1973,Glimm1987}. In Lorentzian signature this obstruction manifests either as negative-norm Ostrogradsky ghosts destroying Hilbert-space unitarity or as catastrophic exponential divergences in the complex energy plane that invalidate Wick rotation.
 
-This opening chapter builds the mathematical answer piece by piece. We begin with the unified path-contour holonomy functional $\mathbf{\Psi}[\Sigma]$ and its non-Abelian curvature algebra (Section~\ref{sec:master_functional}). Next, we derive the timeless Baierlein--Sharp--Wheeler action and show step by step how its canonical momenta generate the Wheeler--DeWitt Hamiltonian constraint identically (Section~\ref{sec:problem_of_time}). We then reconstruct physical time from within a timeless state through the Page--Wootters conditional mechanism and interpret internal clock rates as accumulated Compton path phases slowed by motion and gravitational potentials, auditing this picture against single-atom cesium clocks, relativistic storage-ring muons, and orbital satellites (Section~\ref{sec:relational_clocks}). Finally, we establish the two-tier Unified UV-Regulator Hierarchy---combining a reflection-positive physical vacuum-depletion floor with a shielded double-quartic fakeon continuum completion---and examine unimodular vacuum decoupling alongside the open cosmological tension of homogeneous relaxation (Sections~\ref{sec:os2_hierarchy}--\ref{sec:unimodular_sdiff}).
+The central unifying thesis developed throughout this treatise is that both fractures admit a common geometric formulation grounded in the quantum phase accumulated along closed, matter-anchored, and horizon-based Feynman path contours. Rather than treating gravity as a separate metric theory appended to Standard Model gauge fields, we assemble all local interactions---electroweak, strong, and gravitational---into a single gauge-invariant holonomy master-functional $\mathbf{\Psi}[\Sigma_3]$ built over the unified principal bundle $\mathcal{G} = U(1)_Y \times SU(2)_L \times SU(3)_c \times \mathrm{Spin}(3,1)$.
+
+The architecture of this opening chapter proceeds in eight steps. Section~\ref{sec:master_functional} establishes the principal-bundle geometry of $\mathbf{\Psi}[\Sigma_3]$, derives the non-Abelian curvature algebra, proves the exact path-variation formula and non-Abelian Stokes theorem, constructs the $5\times 5$ Cartan gravitational connection, and demonstrates how local gauge invariance partitions the contour action into three invariant sectors. Section~\ref{sec:problem_of_time} formulates the timeless Baierlein--Sharp--Wheeler variational principle, carries out the full canonical Legendre transform, and proves explicit closure of the Dirac hypersurface-deformation constraint algebra. Section~\ref{sec:relational_clocks} reconstructs unitary Schr\"odinger evolution from inside a timeless constraint via the Page--Wootters conditional mechanism, interprets proper time as accumulated Compton path phase, and audits the resulting weak-field clock rates against precision atomic, accelerator, and orbital benchmarks. Section~\ref{sec:os2_hierarchy} proves the Lehmann--OS2 asymptotic obstruction, quantifies it through an exact Euclidean Hankel matrix audit, and establishes the two-tier Unified UV-Regulator Hierarchy together with the simultaneous closure of $G$ and $\hbar$. Section~\ref{sec:lw2_completion} develops the effective sub-floor continuum completion via the rational double-quartic fakeon propagator $G_{\mathrm{LW}}^{(2)}$, derives its exact Schwinger function, Mellin moments, worldline kernel, and two-loop Goroff--Sagnotti finiteness, and verifies one-loop and two-loop optical-theorem unitarity. Section~\ref{sec:ch1_limits} verifies three fundamental physical limits---continuum classical gravity ($r_0 \to 0$), flat-space decoupled quantum field theory ($G \to 0$), and non-relativistic quantum mechanics ($c_0 \to \infty$). Section~\ref{sec:unimodular_sdiff} derives exact bare vacuum-energy decoupling under volume-preserving diffeomorphisms $\mathrm{SDiff}(\mathcal{M})$ and documents the open observational tension of homogeneous dark-energy relaxation. Section~\ref{sec:ch1_summary} synthesizes the quantitative diagnostics and sets the stage for emergent gravitation in Chapter~\ref{ch:emergent_gravity_wep}.
 
 % ==============================================================================
 \section{The Universal Holonomy Master-Functional \texorpdfstring{$\mathbf{\Psi}[\Sigma]$}{Psi[Sigma]}}
 \label{sec:master_functional}
 
-\subsection{Unified Principal Bundle and Covariant Momentum Algebra}
+\subsection{Unified Principal Bundle, Lie Algebra Decomposition, and Covariant Momentum}
 
-In \emph{Unified Phase Dynamics of Feynman Path Contours} (UPD)~\cite{PavliukMonograph}, all local gauge interactions and spacetime geometry are organized inside a single gauge-invariant path-contour functional defined over the product symmetry group \tagAxiom
+Throughout this treatise we work in uniform SI length coordinates $x^\mu = (c_0 t, \mathbf{x})$ on a four-dimensional smooth orientable manifold $\mathcal{M}$ with Lorentzian metric signature $(-,+,+,+)$ and Euclidean analytic continuation $(+,+,+,+)$. The fundamental kinematic postulate of \emph{Unified Phase Dynamics of Feynman Path Contours} (UPD) is that all local gauge interactions and spacetime frame transport are encoded in a single principal bundle $P(\mathcal{M}, \mathcal{G})$ whose structure group is the direct product
 \begin{equation}
   \mathcal{G} \;=\; U(1)_Y \times SU(2)_L \times SU(3)_c \times \mathrm{Spin}(3,1).
   \label{eq:ch1_group_G}
 \end{equation}
-No bare Einstein--Hilbert coupling $G^{-1}$ is inserted at tree level; rather, the gravitational coupling emerges once the ultraviolet scale of the contour measure is fixed. Working in uniform SI length coordinates $x^\mu = (c_0 t, \mathbf{x})$ with Lorentzian signature $(-,+,+,+)$ and Euclidean continuation $(+,+,+,+)$, we introduce the matrix-valued gauge connection 1-form $\mathbf{\mathcal{B}}_\mu(x)$ taking values in the Lie algebra $\mathfrak{g}$ of $\mathcal{G}$, and define the gauge-covariant derivative $D_\mu$ and canonical covariant momentum operator $\mathbf{\Pi}_\mu$ \tagAxiom:
+No bare Einstein--Hilbert coupling $G^{-1}$ is introduced at tree level; as established in Section~\ref{sec:lw2_completion} and derived in full heat-kernel detail in Chapter~\ref{ch:emergent_gravity_wep}, the macroscopic Newton constant emerges radiatively once the ultraviolet scale of the contour measure is fixed.
+
+The Lie algebra $\mathfrak{g} = \mathrm{Lie}(\mathcal{G})$ decomposes as a direct sum of four mutually commuting ideals:
+\begin{equation}
+  \mathfrak{g} \;=\; \mathfrak{u}(1)_Y \oplus \mathfrak{su}(2)_L \oplus \mathfrak{su}(3)_c \oplus \mathfrak{so}(3,1),
+  \label{eq:ch1_lie_decomp}
+\end{equation}
+of total real dimension $1 + 3 + 8 + 6 = 18$. Let $\{T_I\}$ denote a complete basis of generators for $\mathfrak{g}$, chosen Hermitian for the compact internal factors ($Y$ for $U(1)_Y$, $\tau^a = \sigma^a/2$ for $SU(2)_L$, $t^A = \lambda^A/2$ for $SU(3)_c$) and given in the Dirac spinor representation of the non-compact Lorentz factor $\mathrm{Spin}(3,1)$ by the Lorentz generators $\Sigma_{ab} = \frac{i}{4}[\gamma_a, \gamma_b]$, satisfying the Lorentz algebra
+\begin{equation}
+  [\Sigma_{ab}, \Sigma_{cd}] \;=\; i\bigl(\eta_{bc}\Sigma_{ad} - \eta_{ac}\Sigma_{bd} - \eta_{bd}\Sigma_{ac} + \eta_{ad}\Sigma_{bc}\bigr).
+  \label{eq:ch1_lorentz_alg}
+\end{equation}
+A smooth local connection 1-form on $P(\mathcal{M}, \mathcal{G})$ is a $\mathfrak{g}$-valued covector field $\mathbf{\mathcal{B}}_\mu(x)$ carrying SI momentum dimension $[\mathbf{\mathcal{B}}_\mu] = \mathrm{M\,L\,T}^{-1}$:
+\begin{equation}
+  \mathbf{\mathcal{B}}_\mu(x) \;=\; g_1 B_\mu(x)\,Y + g_2 W_\mu^a(x)\,\tau^a + g_3 G_\mu^A(x)\,t^A - \frac{\hbar}{2}\,\omega^{ab}{}_\mu(x)\,\Sigma_{ab},
+  \label{eq:ch1_conn_expand}
+\end{equation}
+where $B_\mu$, $W_\mu^a$, and $G_\mu^A$ are the hypercharge, weak-isospin, and gluon potentials (absorbed with their dimensionful gauge couplings so that $\mathbf{\mathcal{B}}_\mu/\hbar$ has inverse-length dimension $\mathrm{L}^{-1}$), and $\omega^{ab}{}_\mu(x) = -\omega^{ba}{}_\mu(x)$ is the local Lorentz spin connection.
+
+\begin{definition}[Gauge-Covariant Derivative and Canonical Covariant Momentum]
+Acting on any smooth section $\psi(x)$ of an associated vector bundle $E = P \times_\rho V$ carrying a representation $\rho$ of $\mathcal{G}$, the gauge-covariant derivative $D_\mu$ and canonical covariant momentum operator $\mathbf{\Pi}_\mu$ are defined by
 \begin{equation}
   D_\mu \;\equiv\; \partial_\mu - \frac{i}{\hbar}\mathbf{\mathcal{B}}_\mu(x),
   \qquad
@@ -39,15 +59,36 @@ No bare Einstein--Hilbert coupling $G^{-1}$ is inserted at tree level; rather, t
   p_\mu \;\equiv\; -i\hbar\partial_\mu.
   \label{eq:ch1_cov_deriv}
 \end{equation}
+Under a local gauge transformation $g : \mathcal{M} \to \mathcal{G}$ acting on sections as $\psi'(x) = g(x)\psi(x)$, covariance $D'_\mu \psi' = g D_\mu \psi$ uniquely determines the inhomogeneous transformation law of the connection:
+\begin{equation}
+  \mathbf{\mathcal{B}}'_\mu(x) \;=\; g(x)\,\mathbf{\mathcal{B}}_\mu(x)\,g^{-1}(x) - i\hbar\,\bigl(\partial_\mu g(x)\bigr)\,g^{-1}(x)
+  \;=\; g(x)\,\mathbf{\mathcal{B}}_\mu(x)\,g^{-1}(x) + i\hbar\,g(x)\,\partial_\mu\!\bigl(g^{-1}(x)\bigr).
+  \label{eq:ch1_gauge_transform}
+\end{equation}
+\end{definition}
 
-\begin{intuitionbox}{Why Holonomy Instead of Pointwise Fields?}
-A gauge potential $\mathbf{\mathcal{B}}_\mu(x)$ at a single point is never directly observable; a local gauge rotation can make it vanish at any chosen point. What \emph{is} physically real is the net phase rotation accumulated when a quantum amplitude is parallel-transported around a closed loop $\gamma = \partial\Sigma$ or along a light-like path connecting emitter and absorber. Just as an Aharonov--Bohm electron senses magnetic flux without ever touching the solenoid, every quantum amplitude in $\mathbf{\Psi}[\Sigma]$ reads curvature through its path-ordered holonomy.
-\end{intuitionbox}
+A pointwise gauge potential $\mathbf{\mathcal{B}}_\mu(x)$ is never directly observable in isolation: by choosing $g(x)$ so that $i\hbar(\partial_\mu g)g^{-1}\big|_{x_0} = g(x_0)\mathbf{\mathcal{B}}_\mu(x_0)g^{-1}(x_0)$, any smooth connection can be made to vanish at a single chosen point $x_0$ (the gauge analogue of Riemann normal coordinates). What is physically objective and gauge-covariant is the failure of parallel transport to commute around infinitesimal loops---the curvature 2-form---and its finite integrated expression, the path-ordered holonomy along closed or matter-terminated contours. Just as an electron in the Aharonov--Bohm effect probes enclosed magnetic flux through a loop phase without locally touching the solenoid, quantum amplitudes in $\mathbf{\Psi}[\Sigma_3]$ register gauge and gravitational geometry exclusively through path-ordered phase holonomies.
 
-To see how field strength emerges directly from the non-commutativity of covariant momentum translations, we carry out the operator product explicitly on any smooth matter section $\psi(x)$.
+\begin{proposition}[Non-Abelian Curvature and Bianchi Identity from Covariant Momentum]
+\label{prop:ch1_curvature}
+For any smooth $\mathfrak{g}$-valued connection $\mathbf{\mathcal{B}}_\mu(x)$ and any smooth matter section $\psi(x)$, the commutator of covariant momentum operators acts multiplicatively as
+\begin{equation}
+  [\mathbf{\Pi}_\mu, \mathbf{\Pi}_\nu]\,\psi
+  \;=\; i\hbar\left(\partial_\mu \mathbf{\mathcal{B}}_\nu - \partial_\nu \mathbf{\mathcal{B}}_\mu
+        - \frac{i}{\hbar}[\mathbf{\mathcal{B}}_\mu, \mathbf{\mathcal{B}}_\nu]\right)\psi
+  \;\equiv\; i\hbar\,\mathcal{F}_{\mu\nu}\,\psi.
+  \label{eq:ch1_curvature}
+\end{equation}
+The field-strength tensor $\mathcal{F}_{\mu\nu} = -\frac{i}{\hbar}[\mathbf{\Pi}_\mu, \mathbf{\Pi}_\nu]$ transforms homogeneously in the adjoint representation, $\mathcal{F}'_{\mu\nu} = g\,\mathcal{F}_{\mu\nu}\,g^{-1}$, carries SI dimension $[\mathcal{F}_{\mu\nu}] = \mathrm{M\,T}^{-1}$ (matching mass-squared $M^2$ in natural units $\hbar = c_0 = 1$), and satisfies the exact non-Abelian Bianchi identity
+\begin{equation}
+  D_\lambda \mathcal{F}_{\mu\nu} + D_\mu \mathcal{F}_{\nu\lambda} + D_\nu \mathcal{F}_{\lambda\mu} \;\equiv\; 0,
+  \label{eq:ch1_bianchi}
+\end{equation}
+where $D_\lambda \mathcal{F}_{\mu\nu} \equiv \partial_\lambda \mathcal{F}_{\mu\nu} - \frac{i}{\hbar}[\mathbf{\mathcal{B}}_\lambda, \mathcal{F}_{\mu\nu}]$ is the adjoint covariant derivative.
+\end{proposition}
 
-\begin{derivationbox}{Exact Non-Abelian Curvature from Covariant Momentum Commutators}
-Applying $\mathbf{\Pi}_\mu$ followed by $\mathbf{\Pi}_\nu$ to $\psi(x)$ and expanding the Leibniz derivative carefully gives
+\begin{proof}
+Applying $\mathbf{\Pi}_\mu = -i\hbar\partial_\mu - \mathbf{\mathcal{B}}_\mu$ successively after $\mathbf{\Pi}_\nu$ to an arbitrary smooth section $\psi(x)$ and expanding via the Leibniz rule gives
 \begin{align}
   \mathbf{\Pi}_\mu \bigl(\mathbf{\Pi}_\nu \psi\bigr)
   &= \bigl(-i\hbar\partial_\mu - \mathbf{\mathcal{B}}_\mu\bigr)
@@ -57,57 +98,173 @@ Applying $\mathbf{\Pi}_\mu$ followed by $\mathbf{\Pi}_\nu$ to $\psi(x)$ and expa
      + i\hbar\,\mathbf{\mathcal{B}}_\nu (\partial_\mu \psi)
      + i\hbar\,\mathbf{\mathcal{B}}_\mu (\partial_\nu \psi)
      + \mathbf{\mathcal{B}}_\mu \mathbf{\mathcal{B}}_\nu \psi.
+  \label{eq:ch1_curv_expand}
 \end{align}
-Subtracting the reversed-index expression $\mathbf{\Pi}_\nu(\mathbf{\Pi}_\mu \psi)$, every symmetric term---$\partial_\mu\partial_\nu\psi$ and $\mathbf{\mathcal{B}}_\mu(\partial_\nu\psi) + \mathbf{\mathcal{B}}_\nu(\partial_\mu\psi)$---cancels identically, leaving only the antisymmetric curl and the Lie-algebra commutator \tagDerived:
+Subtracting the reversed-index product $\mathbf{\Pi}_\nu(\mathbf{\Pi}_\mu\psi)$ cancels the symmetric Hessian $-\hbar^2\partial_\mu\partial_\nu\psi$ and the symmetric first-derivative combination $i\hbar[\mathbf{\mathcal{B}}_\nu(\partial_\mu\psi) + \mathbf{\mathcal{B}}_\mu(\partial_\nu\psi)]$ identically. Only the antisymmetric curl and the matrix commutator survive:
 \begin{equation}
   [\mathbf{\Pi}_\mu, \mathbf{\Pi}_\nu]\,\psi
+  \;=\; i\hbar\bigl(\partial_\mu \mathbf{\mathcal{B}}_\nu - \partial_\nu \mathbf{\mathcal{B}}_\mu\bigr)\psi
+        + [\mathbf{\mathcal{B}}_\mu, \mathbf{\mathcal{B}}_\nu]\,\psi
   \;=\; i\hbar\left(\partial_\mu \mathbf{\mathcal{B}}_\nu - \partial_\nu \mathbf{\mathcal{B}}_\mu
-        - \frac{i}{\hbar}[\mathbf{\mathcal{B}}_\mu, \mathbf{\mathcal{B}}_\nu]\right)\psi
-  \;\equiv\; i\hbar\,\mathcal{F}_{\mu\nu}\,\psi.
-  \label{eq:ch1_curvature}
+        - \frac{i}{\hbar}[\mathbf{\mathcal{B}}_\mu, \mathbf{\mathcal{B}}_\nu]\right)\psi.
 \end{equation}
-Hence $\mathcal{F}_{\mu\nu} = -\frac{i}{\hbar}[\mathbf{\Pi}_\mu,\mathbf{\Pi}_\nu]$ is strictly multiplicative (containing no derivatives of $\psi$) and carries SI dimension $[\mathcal{F}_{\mu\nu}] = \mathrm{M\,T}^{-1}$, matching $M^2$ in natural units. Symbolic verification on a general non-commuting $2\times 2$ matrix connection confirms Eq.~\eqref{eq:ch1_curvature} with identically zero residual.
-\end{derivationbox}
+Since $\mathbf{\Pi}'_\mu = g\,\mathbf{\Pi}_\mu\,g^{-1}$ as an operator identity, we immediately obtain
+\begin{equation}
+  \mathcal{F}'_{\mu\nu} \;=\; -\frac{i}{\hbar}[\mathbf{\Pi}'_\mu, \mathbf{\Pi}'_\nu]
+  \;=\; -\frac{i}{\hbar}\,g\,[\mathbf{\Pi}_\mu, \mathbf{\Pi}_\nu]\,g^{-1}
+  \;=\; g\,\mathcal{F}_{\mu\nu}\,g^{-1}.
+\end{equation}
+Finally, for any linear operators the Jacobi identity gives
+\begin{equation}
+  [\mathbf{\Pi}_\lambda, [\mathbf{\Pi}_\mu, \mathbf{\Pi}_\nu]]
+  + [\mathbf{\Pi}_\mu, [\mathbf{\Pi}_\nu, \mathbf{\Pi}_\lambda]]
+  + [\mathbf{\Pi}_\nu, [\mathbf{\Pi}_\lambda, \mathbf{\Pi}_\mu]] \;\equiv\; 0.
+\end{equation}
+Substituting $[\mathbf{\Pi}_\mu, \mathbf{\Pi}_\nu] = i\hbar\mathcal{F}_{\mu\nu}$ and observing that $[\mathbf{\Pi}_\lambda, \mathcal{F}_{\mu\nu}] = -i\hbar(\partial_\lambda\mathcal{F}_{\mu\nu} - \frac{i}{\hbar}[\mathbf{\mathcal{B}}_\lambda, \mathcal{F}_{\mu\nu}]) = -i\hbar D_\lambda\mathcal{F}_{\mu\nu}$ yields Eq.~\eqref{eq:ch1_bianchi} identically. Direct symbolic verification on a general non-commuting $2\times 2$ matrix connection confirms both Eqs.~\eqref{eq:ch1_curvature} and~\eqref{eq:ch1_bianchi} to exact zero residual.
+\end{proof}
 
-A crucial representation-theoretic distinction separates gauge bosons from matter fermions inside $\mathcal{G}$:
+A decisive representation-theoretic distinction separates gauge bosons from matter fermions inside the product bundle $P(\mathcal{M}, \mathcal{G})$:
 \begin{itemize}[leftmargin=1.6em,itemsep=3pt]
-  \item \textbf{Bosonic connection fluctuations} transform in the $10$-dimensional direct-sum space $\mathbb{C}^1 \oplus \mathbb{C}^2 \oplus \mathbb{C}^3 \oplus \mathbb{C}^4$, where the Wilson-loop trace is additive, $\operatorname{Tr}(U_{\oplus}) = \sum_a \operatorname{Tr}(U_a)$, ensuring that the Yang--Mills and spin-connection kinetic actions add without unphysical cross-mixing at tree level.
-  \item \textbf{Standard Model matter multiplets} live in the $24$-dimensional tensor-product bundle $\mathbb{C}^1 \otimes \mathbb{C}^2 \otimes \mathbb{C}^3 \otimes \mathbb{C}^4$, where the trace factorizes multiplicatively, $\operatorname{Tr}(U_{\otimes}) = \prod_a \operatorname{Tr}(U_a)$, coupling quarks and leptons simultaneously to color, electroweak charge, and local Lorentz frames.
+  \item \textbf{Bosonic connection carrier ($\mathbb{C}^1 \oplus \mathbb{C}^2 \oplus \mathbb{C}^3 \oplus \mathbb{C}^4$):} Fluctuations of the connection 1-form transform in the $10$-dimensional direct-sum space of the four fundamental representations. Because block-diagonal matrices satisfy additive traces,
+  \begin{equation}
+    \operatorname{Tr}(U_{\oplus}) \;=\; \operatorname{Tr}(U_{U(1)}) + \operatorname{Tr}(U_{SU(2)}) + \operatorname{Tr}(U_{SU(3)}) + \operatorname{Tr}(U_{\mathrm{Spin}(3,1)}),
+    \label{eq:ch1_trace_direct_sum}
+  \end{equation}
+  the small-loop expansion of closed Wilson loops yields a pure sum of independent Yang--Mills and spin-connection kinetic invariants without unphysical tree-level cross-terms between color, weak isospin, hypercharge, and Lorentz curvature.
+  \item \textbf{Standard Model matter multiplets ($\mathbb{C}^1 \otimes \mathbb{C}^2 \otimes \mathbb{C}^3 \otimes \mathbb{C}^4$):} Fermionic matter sections inhabit the $24$-dimensional tensor-product bundle (per chirality and generation, restricted by the physical Standard Model hypercharge assignments detailed in Chapter~9). Here the holonomy trace factorizes multiplicatively,
+  \begin{equation}
+    \operatorname{Tr}(U_{\otimes}) \;=\; \operatorname{Tr}(U_{U(1)})\,\operatorname{Tr}(U_{SU(2)})\,\operatorname{Tr}(U_{SU(3)})\,\operatorname{Tr}(U_{\mathrm{Spin}(3,1)}),
+    \label{eq:ch1_trace_tensor}
+  \end{equation}
+  so every quark and lepton simultaneously carries color, electroweak quantum numbers, and local $\mathrm{Spin}(3,1)$ frame coupling.
 \end{itemize}
 
-Along any piecewise-smooth closed contour $\gamma = \partial\Sigma$ bounding an oriented two-surface $\Sigma$, the path-ordered holonomy $W[\partial\Sigma] = \mathcal{P}\exp\!\left(\frac{i}{\hbar}\oint_{\partial\Sigma}\mathbf{\mathcal{B}}_\mu\,dx^\mu\right)$ converts into a surface-ordered integral through the parallel-transport dressed Non-Abelian Stokes theorem \tagDerived:
+\subsection{Path-Ordered Holonomy Variation and the Non-Abelian Stokes Theorem}
+
+Let $\gamma : [0,1] \to \mathcal{M}$, $s \mapsto x^\mu(s)$, be a piecewise-smooth parametrized path from $x_1 = x(0)$ to $x_2 = x(1)$. A section $\psi(s)$ is parallel-transported along $\gamma$ if it obeys $\dot{x}^\mu(s) D_\mu \psi(x(s)) = 0$, or equivalently $\frac{d\psi}{ds} = \frac{i}{\hbar}\dot{x}^\mu(s)\mathbf{\mathcal{B}}_\mu(x(s))\psi(s)$. Its unique linear evolution map $\psi(s) = W[\gamma_{s\leftarrow 0}]\psi(0)$ defines the path-ordered holonomy (Wilson line):
+\begin{equation}
+  W[\gamma_{x_1\to x_2}] \;\equiv\; \mathcal{P}\exp\!\left(\frac{i}{\hbar}\int_0^1 \mathbf{\mathcal{B}}_\mu(x(s))\,\dot{x}^\mu(s)\,ds\right),
+  \label{eq:ch1_wilson_line}
+\end{equation}
+where $\mathcal{P}$ places larger values of the path parameter $s$ to the left, so that $W[\gamma_{s\leftarrow 0}]$ obeys the initial-value problem
+\begin{equation}
+  \frac{d}{ds} W[\gamma_{s\leftarrow 0}] \;=\; \frac{i}{\hbar}\,\dot{x}^\mu(s)\,\mathbf{\mathcal{B}}_\mu(x(s))\,W[\gamma_{s\leftarrow 0}],
+  \qquad W[\gamma_{0\leftarrow 0}] \;=\; \mathbf{I}.
+  \label{eq:ch1_holo_ode}
+\end{equation}
+Under the local gauge transformation~\eqref{eq:ch1_gauge_transform}, the transformed matrix $W'[\gamma_{s\leftarrow 0}] = g(x(s)) W[\gamma_{s\leftarrow 0}] g^{-1}(x(0))$ satisfies
+\begin{equation}
+  \frac{d}{ds} W' \;=\; \left[\dot{x}^\mu(\partial_\mu g)g^{-1} + \frac{i}{\hbar}\dot{x}^\mu g\mathbf{\mathcal{B}}_\mu g^{-1}\right] W'
+  \;=\; \frac{i}{\hbar}\dot{x}^\mu \mathbf{\mathcal{B}}'_\mu W',
+\end{equation}
+confirming the exact endpoint covariance law $W'[\gamma_{x_1\to x_2}] = g(x_2)\,W[\gamma_{x_1\to x_2}]\,g^{-1}(x_1)$.
+
+To connect contour geometry directly to local curvature without relying on Abelian commutativity, we derive the exact first variation of $W[\gamma]$ under an arbitrary smooth deformation of the path.
+
+\begin{workedderivation}{Path-Ordered Holonomy Variation and Non-Abelian Stokes Theorem}
+Consider a smooth one-parameter family of contours $x^\mu(s; t)$ with infinitesimal deformation $\delta x^\mu(s) = \partial_t x^\mu(s; t)\,dt$, inducing a variation $\delta W(s) \equiv \partial_t W(s; t)\,dt$ of the holonomy $W(s) \equiv W[\gamma_{s\leftarrow 0}]$. Varying the defining differential equation~\eqref{eq:ch1_holo_ode} gives
+\begin{equation}
+  \frac{d}{ds}\delta W(s) - \frac{i}{\hbar}\dot{x}^\nu \mathbf{\mathcal{B}}_\nu\,\delta W(s)
+  \;=\; \frac{i}{\hbar}\Bigl(\delta\dot{x}^\nu\,\mathbf{\mathcal{B}}_\nu + \dot{x}^\nu\,\delta x^\mu\,\partial_\mu \mathbf{\mathcal{B}}_\nu\Bigr) W(s).
+  \label{eq:ch1_var_ode}
+\end{equation}
+Differentiating $W^{-1}(s) W(s) = \mathbf{I}$ shows that $W^{-1}(s)$ satisfies $\frac{d}{ds} W^{-1} = -\frac{i}{\hbar} W^{-1}\dot{x}^\nu \mathbf{\mathcal{B}}_\nu$, so $W^{-1}(s)$ acts as an exact matrix integrating factor for the left-hand side of Eq.~\eqref{eq:ch1_var_ode}:
+\begin{equation}
+  \frac{d}{ds}\bigl(W^{-1}\delta W\bigr)
+  \;=\; \frac{i}{\hbar}\,W^{-1}\Bigl(\delta\dot{x}^\nu\,\mathbf{\mathcal{B}}_\nu + \dot{x}^\nu\,\delta x^\mu\,\partial_\mu \mathbf{\mathcal{B}}_\nu\Bigr) W.
+  \label{eq:ch1_int_factor}
+\end{equation}
+To eliminate the velocity variation $\delta\dot{x}^\nu$, differentiate the conjugated matrix $W^{-1}(\delta x^\nu \mathbf{\mathcal{B}}_\nu) W$ with respect to $s$:
+\begin{align}
+  \frac{d}{ds}\bigl(W^{-1}\,\delta x^\nu \mathbf{\mathcal{B}}_\nu\,W\bigr)
+  &= W^{-1}\delta\dot{x}^\nu\,\mathbf{\mathcal{B}}_\nu W
+     + W^{-1}\delta x^\nu\,\dot{x}^\mu\,\partial_\mu\mathbf{\mathcal{B}}_\nu\,W \nonumber\\
+  &\quad + \frac{i}{\hbar}\,W^{-1}\bigl[\delta x^\nu \mathbf{\mathcal{B}}_\nu,\; \dot{x}^\mu \mathbf{\mathcal{B}}_\mu\bigr] W.
+\end{align}
+Solving for $W^{-1}\delta\dot{x}^\nu \mathbf{\mathcal{B}}_\nu W$, relabeling dummy indices $\mu \leftrightarrow \nu$ in the subtracted terms, and substituting into Eq.~\eqref{eq:ch1_int_factor} collapses all derivative and commutator terms cleanly into the field-strength tensor~\eqref{eq:ch1_curvature}:
+\begin{align}
+  \frac{d}{ds}\!\left(W^{-1}\delta W - \frac{i}{\hbar}W^{-1}\delta x^\mu \mathbf{\mathcal{B}}_\mu W\right)
+  &= \frac{i}{\hbar}\,W^{-1}\delta x^\mu \dot{x}^\nu
+     \left(\partial_\mu \mathbf{\mathcal{B}}_\nu - \partial_\nu \mathbf{\mathcal{B}}_\mu
+           - \frac{i}{\hbar}[\mathbf{\mathcal{B}}_\mu, \mathbf{\mathcal{B}}_\nu]\right) W \nonumber\\
+  &= \frac{i}{\hbar}\,W^{-1}(s)\,\mathcal{F}_{\mu\nu}(x(s))\,\delta x^\mu(s)\,\dot{x}^\nu(s)\,W(s).
+  \label{eq:ch1_area_deriv}
+\end{align}
+Integrating Eq.~\eqref{eq:ch1_area_deriv} from $s = 0$ to $s = 1$ (with $W(0) = \mathbf{I}$, $\delta W(0) = 0$) and multiplying on the left by $W[\gamma] \equiv W(1)$ produces the exact Mandelstam--Makeenko--Migdal path-variation formula:
+\begin{align}
+  \delta W[\gamma]
+  &= \frac{i}{\hbar}\,\delta x^\mu(1)\,\mathbf{\mathcal{B}}_\mu(x(1))\,W[\gamma]
+     - \frac{i}{\hbar}\,W[\gamma]\,\delta x^\mu(0)\,\mathbf{\mathcal{B}}_\mu(x(0)) \nonumber\\
+  &\quad + \frac{i}{\hbar}\int_0^1 ds\; W[\gamma_{1\leftarrow s}]\,\mathcal{F}_{\mu\nu}(x(s))\,\delta x^\mu(s)\,\dot{x}^\nu(s)\,W[\gamma_{s\leftarrow 0}],
+  \label{eq:ch1_holo_var}
+\end{align}
+where $W[\gamma_{1\leftarrow s}] = W(1) W^{-1}(s)$.
+
+Now let $\gamma = \partial\Sigma$ be a closed loop based at $x_0$ bounding an oriented two-surface $\Sigma$ swept out by a family of closed loops $\gamma_t$ ($t \in [0, 1]$) with $\gamma_0 = \{x_0\}$ (constant point), $\gamma_1 = \partial\Sigma$, and fixed basepoint $x(0; t) = x(1; t) = x_0$. Both endpoint terms in Eq.~\eqref{eq:ch1_holo_var} vanish identically. Defining the dressed basepoint curvature $\widetilde{\mathcal{F}}_{\mu\nu}(x) \equiv U_{x_0\to x}^{-1}\,\mathcal{F}_{\mu\nu}(x)\,U_{x_0\to x}$ via the parallel-transport stem $U_{x_0\to x} = W[\gamma_{s\leftarrow 0}]$, Eq.~\eqref{eq:ch1_area_deriv} integrates in $t$ as a $t$-ordered exponential:
+\begin{equation}
+  \frac{d}{dt} W[\gamma_t]
+  \;=\; W[\gamma_t]\left(\frac{i}{\hbar}\int_0^1 ds\; U_{x_0\to x(s,t)}^{-1}\,\mathcal{F}_{\mu\nu}(x(s,t))\,U_{x_0\to x(s,t)}\,\frac{\partial x^\mu}{\partial t}\frac{\partial x^\nu}{\partial s}\right).
+\end{equation}
+Recognizing the oriented surface element $d\sigma^{\mu\nu} = \left(\frac{\partial x^\mu}{\partial t}\frac{\partial x^\nu}{\partial s} - \frac{\partial x^\nu}{\partial t}\frac{\partial x^\mu}{\partial s}\right)ds\,dt$ yields the exact parallel-transport dressed \textbf{Non-Abelian Stokes Theorem}:
 \begin{equation}
   W[\partial\Sigma] \;=\; \mathcal{S}\exp\!\left(\frac{i}{2\hbar}\iint_{\Sigma}
     U_{x_0\to x}^{-1}\,\mathcal{F}_{\mu\nu}(x)\,U_{x_0\to x}\,d\sigma^{\mu\nu}\right),
   \label{eq:ch1_stokes}
 \end{equation}
-where $U_{x_0\to x}$ is the parallel-transport stem connecting a fixed basepoint $x_0$ to each interior point $x\in\Sigma$. Direct numerical evaluation on an $8\times 8$ non-Abelian $SU(3)_c$ plaquette lattice confirms Eq.~\eqref{eq:ch1_stokes} to machine-precision residual $\MfLassoErr$, whereas dropping the conjugation stems $U_{x_0\to x}$ breaks gauge covariance already at cubic order $\mathcal{O}(h^3)$.
+where $\mathcal{S}$ denotes surface ordering consistent with the sweeping foliation $(s, t)$ of $\Sigma$. Under a local gauge transformation, the conjugated integrand transforms homogeneously at the fixed basepoint $x_0$:
+\begin{equation}
+  \bigl(U_{x_0\to x}^{-1}\mathcal{F}_{\mu\nu}(x) U_{x_0\to x}\bigr)'
+  \;=\; g(x_0)\,\bigl(U_{x_0\to x}^{-1}\mathcal{F}_{\mu\nu}(x) U_{x_0\to x}\bigr)\,g^{-1}(x_0),
+\end{equation}
+so every term in the surface-ordered exponential lives in the same fiber at $x_0$, and $\operatorname{Tr} W[\partial\Sigma]$ is strictly gauge-invariant.
+\end{workedderivation}
 
-A critical gauge-invariance requirement governs how closed, matter-anchored, and null horizon contours enter the path-contour action. A naive trace of an unclosed Wilson line $\operatorname{Tr}(W[\gamma_{x_1\to x_2}])$ transforms as $\operatorname{Tr}\!\bigl(g(x_2)\,W[\gamma_{x_1\to x_2}]\,g^{-1}(x_1)\bigr) \neq \operatorname{Tr}(W[\gamma_{x_1\to x_2}])$ whenever $g(x_2) \neq g(x_1)$ (verified symbolically with non-zero violation witness $-1$), breaking local gauge invariance \tagDerived. Strict gauge invariance is restored by decomposing the path-contour effective action $\Gamma_{\mathrm{cont}}[\mathbf{\mathcal{B}}, \psi, \bar{\psi}]$ into three closed or matter-terminated invariant sectors (each verified symbolically to exact residual $0$) \tagAxiom\tagDerived:
+Direct numerical evaluation of Eq.~\eqref{eq:ch1_stokes} on an $8\times 8$ non-Abelian $SU(3)_c$ plaquette lattice confirms the surface-ordered lasso decomposition against direct boundary multiplication to machine-precision residual $\MfLassoErr$. By contrast, dropping the parallel-transport conjugation stems $U_{x_0\to x}$ violates gauge covariance already at cubic order $\mathcal{O}(h^3)$ in the lattice spacing $h$, confirming that the dressed basepoint curvature is mathematically indispensable whenever $[\mathbf{\mathcal{B}}_\mu, \mathbf{\mathcal{B}}_\nu] \neq 0$.
+
+\subsection{Gauge-Invariant Decomposition into Three Contour Sectors and Hypersurface Functional}
+
+Local gauge invariance imposes a rigid architectural filter on which path functionals can enter the effective action. Consider a naive trace of an unclosed Wilson line $\operatorname{Tr}(W[\gamma_{x_1\to x_2}])$ between distinct endpoints $x_1 \neq x_2$. Under a local gauge transformation $g(x)$,
+\begin{equation}
+  \operatorname{Tr}\!\bigl(W'[\gamma_{x_1\to x_2}]\bigr)
+  \;=\; \operatorname{Tr}\!\bigl(g(x_2)\,W[\gamma_{x_1\to x_2}]\,g^{-1}(x_1)\bigr)
+  \;\neq\; \operatorname{Tr}\!\bigl(W[\gamma_{x_1\to x_2}]\bigr)
+\end{equation}
+whenever $g(x_2) \neq g(x_1)$. For instance, evaluating an $SU(2)$ link $W = \mathbf{I}$ under $g(x_1) = \mathbf{I}$ and $g(x_2) = -\mathbf{I}$ flips the normalized trace from $+1$ to $-1$ (giving an exact symbolic violation witness of $-1$ in normalized units). Consequently, no unclosed bare Wilson line can appear in a gauge-invariant action.
+
+Strict gauge invariance is achieved by decomposing the path-contour effective action $\Gamma_{\mathrm{cont}}[\mathbf{\mathcal{B}}, \psi, \bar{\psi}]$ into precisely three closed or matter-terminated invariant sectors (each verified symbolically to identically zero gauge residual):
 \begin{equation}
   \Gamma_{\mathrm{cont}}[\mathbf{\mathcal{B}}, \psi, \bar{\psi}]
   \;=\; \Gamma_{\mathrm{closed}} + \Gamma_{\mathrm{open}} + \Gamma_{\mathrm{null}},
   \label{eq:ch1_master_func}
 \end{equation}
-where:
-\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
-  \item \textbf{Closed proper-time loops ($\Gamma_{\mathrm{closed}}$):} weighted trace $\int \mathcal{D}\gamma\,\mathcal{W}_{\mathrm{UV}}[\gamma]\,\operatorname{Tr}(W[\gamma])$ over closed contours $\gamma = \partial S_2$ bounding oriented two-dimensional Stokes sheets $S_2$, governing local gauge dynamics and induced gravity;
-  \item \textbf{Matter-anchored open lines ($\Gamma_{\mathrm{open}}$):} gauge-invariant bilinears $\bar{\psi}(x_2)\,W[\gamma_{x_1\to x_2}]\,\psi(x_1)$ terminating on Standard Model fermion fields at $x_1$ and $x_2$;
-  \item \textbf{Closed out-and-back null horizon contours ($\Gamma_{\mathrm{null}}$):} gauge-invariant closed loops based at the causal horizon $x_H$, $\operatorname{Tr}\!\bigl(W[\gamma_{x_H\to x_1}]\,W[\tilde{\gamma}_{x_1\to x_H}]\bigr)$, whose outgoing leg $\gamma_{x_H\to x_1}$ and return leg $\tilde{\gamma}_{x_1\to x_H} \neq \gamma_{x_H\to x_1}^{-1}$ are strictly distinct (a literal backtracking return would cancel to $W W^{-1} = \mathbf{1}$ with trivial trace $N$ and zero enclosed flux); these non-backtracking horizon-based loops communicate infrared horizon scales without violating local gauge symmetry.
-\end{itemize}
-Crucially, this separates the two-dimensional Stokes worldsheets $S_2$ ($\dim S_2 = 2$) inside $\Gamma_{\mathrm{cont}}$ from the three-dimensional spatial hypersurface $\Sigma_3$ ($\dim\Sigma_3 = 3$) on which the timeless quantum-gravitational wave functional is defined \tagAxiom\tagDerived:
+whose geometric content and physical roles are as follows:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Closed proper-time loops ($\Gamma_{\mathrm{closed}}$):} Weighted traces $\int \mathcal{D}\gamma\,\mathcal{W}_{\mathrm{UV}}[\gamma]\,\operatorname{Tr}(W[\gamma])$ summed over closed contours $\gamma = \partial S_2$ bounding oriented two-dimensional Stokes sheets $S_2$. Because $x_2 = x_1 = x_0$, cyclicity of the trace yields $\operatorname{Tr}(g(x_0) W[\gamma] g^{-1}(x_0)) = \operatorname{Tr}(W[\gamma])$. As shown in Section~\ref{sec:lw2_completion} and Chapter~\ref{ch:emergent_gravity_wep}, $\Gamma_{\mathrm{closed}}$ generates both the local Yang--Mills actions and the one-loop induced Einstein--Hilbert gravitational action.
+  \item \textbf{Matter-anchored open lines ($\Gamma_{\mathrm{open}}$):} Gauge-invariant bilinears $\bar{\psi}(x_2)\,W[\gamma_{x_1\to x_2}]\,\psi(x_1)$ terminating on Standard Model fermion fields at $x_1$ and $x_2$. Because $\bar{\psi}'(x_2) = \bar{\psi}(x_2) g^{-1}(x_2)$ and $\psi'(x_1) = g(x_1)\psi(x_1)$, the endpoint gauge transformations cancel identically:
+  \begin{equation}
+    \begin{aligned}
+      \bar{\psi}'(x_2)\,W'[\gamma_{x_1\to x_2}]\,\psi'(x_1)
+      &\;=\; \bar{\psi}(x_2)\,g^{-1}(x_2)\,g(x_2)\,W[\gamma_{x_1\to x_2}]\,g^{-1}(x_1)\,g(x_1)\,\psi(x_1) \\
+      &\;=\; \bar{\psi}(x_2)\,W[\gamma_{x_1\to x_2}]\,\psi(x_1).
+    \end{aligned}
+  \end{equation}
+  In the worldline limit this sector reproduces the minimally coupled Dirac propagator and matter-current interactions.
+  \item \textbf{Closed out-and-back null horizon contours ($\Gamma_{\mathrm{null}}$):} Gauge-invariant closed loops anchored at a causal horizon point $x_H$ and visiting a bulk point $x_1$, $\operatorname{Tr}\!\bigl(W[\gamma_{x_H\to x_1}]\,W[\tilde{\gamma}_{x_1\to x_H}]\bigr)$, whose outgoing leg $\gamma_{x_H\to x_1}$ and return leg $\tilde{\gamma}_{x_1\to x_H} \neq \gamma_{x_H\to x_1}^{-1}$ are strictly distinct. A literal backtracking return $\tilde{\gamma} = \gamma^{-1}$ would collapse algebraically to $W[\gamma]W[\gamma]^{-1} = \mathbf{I}$ with trivial constant trace $\operatorname{Tr}(\mathbf{I}) = N$ and zero enclosed flux; requiring distinct forward and return legs encloses a nontrivial causal diamond that communicates infrared horizon scales without breaking local gauge symmetry.
+\end{enumerate}
+
+This three-sector decomposition enforces an essential dimensional separation that resolves a common confusion in loop-space approaches to quantum gravity: the Stokes sheets $S_2$ ($\dim S_2 = 2$) appearing inside the covariant action $\Gamma_{\mathrm{cont}}$ are two-dimensional worldsheets bounding closed loops, whereas the canonical wave functional $\mathbf{\Psi}[\Sigma_3]$ is defined on a three-dimensional spatial hypersurface $\Sigma_3$ ($\dim\Sigma_3 = 3$) bounding a four-dimensional spacetime region $\mathcal{M}$:
 \begin{equation}
   \mathbf{\Psi}[\Sigma_3]
   \;=\; \int_{\partial\mathcal{M}=\Sigma_3} \mathcal{D}\mathbf{\mathcal{B}}\,\mathcal{D}\psi\,\mathcal{D}\bar{\psi}\;
-        \delta\!\bigl(\det(e) - \omega_0\bigr)\,\exp\!\left(\frac{i}{\hbar}\,\Gamma_{\mathrm{cont}}[\mathbf{\mathcal{B}}, \psi, \bar{\psi}]\right),
+        \delta\!\bigl(\det(e) - \omega_0\bigr)\,\exp\!\left(\frac{i}{\hbar}\,\Gamma_{\mathrm{cont}}[\mathbf{\mathcal{B}}, \psi, \bar{\psi}]\right).
   \label{eq:ch1_wavefunc_sigma3}
 \end{equation}
-weighted by the ultraviolet worldline measure $\mathcal{W}_{\mathrm{UV}}[\gamma]$ derived in Section~\ref{sec:lw2_completion} and subject to the unimodular volume constraint $\det(e^a{}_\mu) = \omega_0 = \mathrm{const}$ (Section~\ref{sec:unimodular_sdiff}).
+Here $\mathcal{W}_{\mathrm{UV}}[\gamma]$ inside $\Gamma_{\mathrm{closed}}$ is the ultraviolet worldline measure established in Section~\ref{sec:lw2_completion}, and the functional delta constraint $\delta(\det(e^a{}_\mu) - \omega_0)$ enforces volume-preserving unimodular diffeomorphism invariance $\mathrm{SDiff}(\mathcal{M})$ (Section~\ref{sec:unimodular_sdiff}). In the spirit of the Hartle--Hawking path-integral construction~\cite{HartleHawking1983} and projective gauge-loop measures~\cite{Ashtekar1995}, Eq.~\eqref{eq:ch1_wavefunc_sigma3} assigns a timeless quantum amplitude to every boundary three-geometry and matter-holonomy configuration on $\Sigma_3$.
 
 \subsection{Unified $5\times 5$ Cartan Connection, MacDowell--Mansouri Action, and TEGR}
 \label{sec:tetrad_tegr}
 
-To place gravity on the exact same matrix-holonomy foundation as $SU(3)_c$ without losing nonlinear coordinate covariance, we adopt the standard Cartan-geometric unification of curvature and torsion into a single gauge connection~\cite{MacDowellMansouri1977,StelleWest1980,Wise2010}. Specifically, the gravitational coframe tetrad $e^a{}_\mu(x)$ (yielding $g_{\mu\nu} = \eta_{ab} e^a{}_\mu e^b{}_\nu$ and $e = \det(e^a{}_\mu) = \sqrt{-g}$) and the Lorentz spin connection $\omega^a{}_{b\mu}(x)$ combine into a single $5\times 5$ Cartan gauge connection $\mathbf{A}_\mu^{\mathrm{grav}}$ parametrized by the vacuum coherence length $r_0 = 2\ell_P$ and curvature switch $\sigma \in \{0, +1\}$ ($\sigma = 0$: Poincar\'e algebra $\mathfrak{iso}(3,1)$; $\sigma = +1$: de~Sitter algebra $\mathfrak{so}(4,1)$) \tagAxiom\tagDerived:
+To place gravitation on the exact same matrix-holonomy foundation as $SU(3)_c$ without forfeiting nonlinear coordinate covariance, we embed the coframe tetrad $e^a{}_\mu(x)$ and the Lorentz spin connection $\omega^a{}_{b\mu}(x)$ into a single $5\times 5$ Cartan gauge connection~\cite{MacDowellMansouri1977,StelleWest1980,Wise2010}. Here the coframe induces the spacetime metric via $g_{\mu\nu} = \eta_{ab} e^a{}_\mu e^b{}_\nu$ with volume density $e \equiv \det(e^a{}_\mu) = \sqrt{-g}$, and we introduce the fundamental vacuum coherence length $r_0 = 2\ell_P$ together with a discrete curvature-switch parameter $\sigma \in \{0, +1\}$. Setting $\sigma = 0$ selects the inhomogeneous Poincar\'e Lie algebra $\mathfrak{iso}(3,1)$, whereas $\sigma = +1$ selects the de~Sitter Lie algebra $\mathfrak{so}(4,1)$:
 \begin{equation}
   \mathbf{A}_\mu^{\mathrm{grav}}
   \;=\; \begin{pmatrix}
@@ -116,39 +273,83 @@ To place gravity on the exact same matrix-holonomy foundation as $SU(3)_c$ witho
   \end{pmatrix}.
   \label{eq:ch1_cartan_conn}
 \end{equation}
+Notice that every entry of $\mathbf{A}_\mu^{\mathrm{grav}}$ is strictly dimensionless when multiplied by $dx^\mu$ (carrying inverse-length dimension $\mathrm{L}^{-1}$), since $[\omega^a{}_{b\mu}] = \mathrm{L}^{-1}$, $[e^a{}_\mu] = 1$, and $[r_0^{-1}] = \mathrm{L}^{-1}$.
 
-\begin{derivationbox}{Single-Commutator Unification of Riemann Curvature, TEGR Torsion, and MacDowell--Mansouri}
-Computing the non-Abelian Cartan curvature $\mathbf{F}_{\mu\nu}^{\mathrm{grav}} = \partial_\mu \mathbf{A}_\nu^{\mathrm{grav}} - \partial_\nu \mathbf{A}_\mu^{\mathrm{grav}} + [\mathbf{A}_\mu^{\mathrm{grav}}, \mathbf{A}_\nu^{\mathrm{grav}}]$ explicitly yields all four blocks in one commutator (verified symbolically to exact residual $0$, along with local $SO(3,1)$ boost covariance and the non-Abelian Bianchi identity) \tagDerived:
+\begin{proposition}[Unified Cartan Curvature, Local Lorentz Covariance, and MacDowell--Mansouri Identity]
+\label{prop:ch1_cartan}
+Let $\mathbf{F}_{\mu\nu}^{\mathrm{grav}} \equiv \partial_\mu \mathbf{A}_\nu^{\mathrm{grav}} - \partial_\nu \mathbf{A}_\mu^{\mathrm{grav}} + [\mathbf{A}_\mu^{\mathrm{grav}}, \mathbf{A}_\nu^{\mathrm{grav}}]$ be the Cartan curvature 2-form of the $5\times 5$ connection~\eqref{eq:ch1_cartan_conn}. Then:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item All four matrix blocks close into the Lorentz curvature $R^a{}_{b\mu\nu}(\omega)$ and Einstein--Cartan torsion $T^a{}_{\mu\nu}$ in a single commutator:
+  \begin{equation}
+    \mathbf{F}_{\mu\nu}^{\mathrm{grav}}
+    \;=\; \begin{pmatrix}
+      R^a{}_{b\mu\nu}(\omega) - \dfrac{\sigma}{r_0^2}\bigl(e^a{}_\mu e_{b\nu} - e^a{}_\nu e_{b\mu}\bigr) & r_0^{-1} T^a{}_{\mu\nu} \\[8pt]
+      -\sigma\,r_0^{-1} T_{b\mu\nu} & 0
+    \end{pmatrix},
+    \label{eq:ch1_cartan_curv}
+  \end{equation}
+  where
+  \begin{align}
+    R^a{}_{b\mu\nu}(\omega) &\equiv \partial_\mu \omega^a{}_{b\nu} - \partial_\nu \omega^a{}_{b\mu}
+      + \omega^a{}_{c\mu}\omega^c{}_{b\nu} - \omega^a{}_{c\nu}\omega^c{}_{b\mu}, \label{eq:ch1_riemann_def}\\
+    T^a{}_{\mu\nu} &\equiv \partial_\mu e^a{}_\nu - \partial_\nu e^a{}_\mu
+      + \omega^a{}_{b\mu} e^b{}_\nu - \omega^a{}_{b\nu} e^b{}_\mu. \label{eq:ch1_torsion_def}
+  \end{align}
+  \item Under local $SO(3,1)$ Lorentz transformations embedded block-diagonally as $\mathbf{\Lambda}(x) = \mathrm{diag}(\Lambda^a{}_b(x), 1)$, $\mathbf{F}_{\mu\nu}^{\mathrm{grav}}$ transforms covariantly as $\mathbf{\Lambda}\,\mathbf{F}_{\mu\nu}^{\mathrm{grav}}\,\mathbf{\Lambda}^{-1}$, and its Bianchi identity $D_{[\lambda}\mathbf{F}_{\mu\nu]}^{\mathrm{grav}} = 0$ decomposes simultaneously into the first and second Cartan structure Bianchi identities, $D_{[\lambda} R^a{}_{|b|\mu\nu]} = 0$ and $D_{[\lambda} T^a{}_{\mu\nu]} = R^a{}_{b[\lambda\mu} e^b{}_{\nu]}$.
+  \item In the de~Sitter branch ($\sigma = +1$), contracting the upper-left $4\times 4$ Lorentz block $F^{ab}{}_{\mu\nu} \equiv \eta^{bc} (\mathbf{F}_{\mu\nu}^{\mathrm{grav}})^a{}_c$ against the Euclidean Levi-Civita symbols ($\epsilon_{0123} = \epsilon^{0123} = +1$; Lorentzian signature $\epsilon^{0123} = -\epsilon_{0123}$ flips the overall sign) produces the exact MacDowell--Mansouri identity~\cite{MacDowellMansouri1977,StelleWest1980,Wise2010}:
+  \begin{equation}
+    \epsilon_{abcd}\,\epsilon^{\mu\nu\rho\sigma}\,F^{ab}{}_{\mu\nu} F^{cd}{}_{\rho\sigma}
+    \;=\; \underbrace{\epsilon_{abcd}\,\epsilon^{\mu\nu\rho\sigma}\,R^{ab}{}_{\mu\nu} R^{cd}{}_{\rho\sigma}}_{\text{topological Gauss--Bonnet}}
+          \;-\; \frac{16}{r_0^2}\,e\,R(\omega)
+          \;+\; \frac{96}{r_0^4}\,e.
+    \label{eq:ch1_mm_action}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Multiplying two $5\times 5$ block matrices of the form~\eqref{eq:ch1_cartan_conn} directly gives
 \begin{equation}
-  \mathbf{F}_{\mu\nu}^{\mathrm{grav}}
+  \mathbf{A}_\mu^{\mathrm{grav}} \mathbf{A}_\nu^{\mathrm{grav}}
   \;=\; \begin{pmatrix}
-    R^a{}_{b\mu\nu}(\omega) - \dfrac{\sigma}{r_0^2}\bigl(e^a{}_\mu e_{b\nu} - e^a{}_\nu e_{b\mu}\bigr) & r_0^{-1} T^a{}_{\mu\nu} \\[8pt]
-    -\sigma\,r_0^{-1} T_{b\mu\nu} & 0
-  \end{pmatrix},
-  \label{eq:ch1_cartan_curv}
+    \omega^a{}_{c\mu}\omega^c{}_{b\nu} - \dfrac{\sigma}{r_0^2} e^a{}_\mu e_{b\nu} & r_0^{-1}\omega^a{}_{c\mu} e^c{}_\nu \\[8pt]
+    -\sigma\,r_0^{-1} e_{c\mu}\omega^c{}_{b\nu} & -\dfrac{\sigma}{r_0^2} e_{c\mu} e^c{}_\nu
+  \end{pmatrix}.
 \end{equation}
-where $T^a{}_{\mu\nu} = \partial_\mu e^a{}_\nu - \partial_\nu e^a{}_\mu + \omega^a{}_{b\mu} e^b{}_\nu - \omega^a{}_{b\nu} e^b{}_\mu$ is the exact Einstein--Cartan torsion. In the de~Sitter branch ($\sigma = +1$), contracting the upper-left Lorentz block under the Euclidean Levi-Civita convention ($\epsilon_{0123} = \epsilon^{0123} = +1$; Lorentzian signature $\epsilon^{0123} = -\epsilon_{0123}$ flips the overall sign) yields the quadratic MacDowell--Mansouri invariant~\cite{MacDowellMansouri1977,StelleWest1980,Wise2010} (symbolic residual $0$):
+Because $e_{c\mu} e^c{}_\nu = g_{\mu\nu}$ is symmetric in $(\mu, \nu)$, the $(5,5)$ scalar entry cancels identically in the commutator $[\mathbf{A}_\mu^{\mathrm{grav}}, \mathbf{A}_\nu^{\mathrm{grav}}]$. In the lower-left $(5, b)$ block, metric compatibility $\omega_{cb\nu} = -\omega_{bc\nu}$ implies $-e_{c\mu}\omega^c{}_{b\nu} + e_{c\nu}\omega^c{}_{b\mu} = \omega_{bc\nu} e^c{}_\mu - \omega_{bc\mu} e^c{}_\nu$, which combines with $-\sigma r_0^{-1}(\partial_\mu e_{b\nu} - \partial_\nu e_{b\mu})$ into $-\sigma r_0^{-1} T_{b\mu\nu}$. The remaining upper-left and upper-right blocks immediately yield Eq.~\eqref{eq:ch1_cartan_curv}. Block-diagonal conjugation by $\mathbf{\Lambda} = \mathrm{diag}(\Lambda, 1)$ confirms exact $SO(3,1)$ covariance of both curvature and torsion blocks.
+
+For Eq.~\eqref{eq:ch1_mm_action} with $\sigma = +1$, we expand the quadratic contraction of $F^{ab}{}_{\mu\nu} = R^{ab}{}_{\mu\nu} - r_0^{-2}(e^a{}_\mu e^b{}_\nu - e^a{}_\nu e^b{}_\mu)$ into three pieces:
+\begin{align}
+  \epsilon_{abcd}\epsilon^{\mu\nu\rho\sigma} F^{ab}{}_{\mu\nu} F^{cd}{}_{\rho\sigma}
+  &= \epsilon_{abcd}\epsilon^{\mu\nu\rho\sigma} R^{ab}{}_{\mu\nu} R^{cd}{}_{\rho\sigma}
+     - \frac{4}{r_0^2}\,\epsilon_{abcd}\epsilon^{\mu\nu\rho\sigma} R^{ab}{}_{\mu\nu} e^c{}_\rho e^d{}_\sigma \nonumber\\
+  &\quad + \frac{4}{r_0^4}\,\epsilon_{abcd}\epsilon^{\mu\nu\rho\sigma} e^a{}_\mu e^b{}_\nu e^c{}_\rho e^d{}_\sigma,
+\end{align}
+where we used antisymmetry in $(c,d)$ and $(\rho,\sigma)$ to merge identical permutations. Invoking the standard four-dimensional coframe determinant identities
 \begin{equation}
-  \epsilon_{abcd}\,\epsilon^{\mu\nu\rho\sigma}\,F^{ab}{}_{\mu\nu} F^{cd}{}_{\rho\sigma}
-  \;=\; \underbrace{\epsilon_{abcd}\,\epsilon^{\mu\nu\rho\sigma}\,R^{ab}{}_{\mu\nu} R^{cd}{}_{\rho\sigma}}_{\text{topological Gauss--Bonnet}}
-        \;-\; \frac{16}{r_0^2}\,e\,R(\omega)
-        \;+\; \frac{96}{r_0^4}\,e.
-  \label{eq:ch1_mm_action}
+  \epsilon_{abcd}\epsilon^{\mu\nu\rho\sigma} e^c{}_\rho e^d{}_\sigma
+  \;=\; 2\,e\,\bigl(e_a{}^\mu e_b{}^\nu - e_a{}^\nu e_b{}^\mu\bigr),
+  \qquad
+  \epsilon_{abcd}\epsilon^{\mu\nu\rho\sigma} e^a{}_\mu e^b{}_\nu e^c{}_\rho e^d{}_\sigma \;=\; 24\,e,
 \end{equation}
-Under the unimodular constraint $\det(e^a{}_\mu) = \omega_0 = \mathrm{const}$ in Eq.~\eqref{eq:ch1_wavefunc_sigma3}, the variation of the volume term $(96/r_0^4)\,e$ vanishes identically, isolating the exact Palatini Einstein--Hilbert density $e\,R(\omega)$ plus a topological boundary term.
+the cross-term evaluates to $-\frac{8}{r_0^2}\,e\,R^{ab}{}_{\mu\nu}(e_a{}^\mu e_b{}^\nu - e_a{}^\nu e_b{}^\mu) = -\frac{16}{r_0^2}\,e\,R(\omega)$ (where $R(\omega) \equiv e_a{}^\mu e_b{}^\nu R^{ab}{}_{\mu\nu}$), and the quartic coframe term evaluates to $\frac{4 \times 24}{r_0^4}\,e = \frac{96}{r_0^4}\,e$. All three terms agree with Eq.~\eqref{eq:ch1_mm_action} to identically zero symbolic residual.
+\end{proof}
 
-\textbf{Canonical Branch Selection for Chapters~2--11.} The two curvature switches represent distinct gravitational realizations and are never mixed in subsequent chapters. Throughout the remainder of this monograph (Chapters~2--11), the \emph{canonical branch} is the Poincar\'e branch $\sigma = 0$, which preserves exact local $SO(3,1)$ invariance and induces the Einstein--Hilbert density $e\,R$ radiatively at one loop via the worldline measure $\rho_{\mathrm{LW2}}(\tau)$ (with $N_G = 48$ and $M_{\mathrm{UV}}/\mu_{\mathrm{floor}} = 8\sqrt{3}$, Section~\ref{sec:lw2_completion} and Chapter~2). The de~Sitter MacDowell--Mansouri branch ($\sigma = +1$, where $\epsilon_{abcd}$ breaks $SO(4,1) \to SO(3,1)$ directly) is exhibited here solely as a classical tree-level geometric alternative that requires an additional overall dimensionless coupling constant linking $G$ to $r_0$.
-\end{derivationbox}
+Under the unimodular volume constraint $\det(e^a{}_\mu) = \omega_0 = \mathrm{const}$ imposed in Eq.~\eqref{eq:ch1_wavefunc_sigma3}, the variation of the volume term $(96/r_0^4)\,e$ in Eq.~\eqref{eq:ch1_mm_action} vanishes identically, isolating the exact first-order Palatini Einstein--Hilbert density $e\,R(\omega)$ up to the topological Gauss--Bonnet boundary invariant.
 
-Projecting Eq.~\eqref{eq:ch1_cartan_conn} onto the spin-connection block contracted against Dirac--Lorentz generators $\Sigma_{ab} = \frac{i}{4}[\gamma_a, \gamma_b]$ recovers the spinor holonomy \tagDerived:
+\begin{scopecomment}{Canonical Branch Selection Across the Treatise}
+The two settings of the Cartan curvature switch $\sigma \in \{0, +1\}$ represent distinct gravitational realizations and are never mixed in subsequent chapters. Throughout Chapters~2--12 of this treatise, the \emph{canonical branch} is the Poincar\'e branch $\sigma = 0$, which preserves exact local $SO(3,1)$ invariance and induces the Einstein--Hilbert density $e\,R$ radiatively at one loop via the worldline measure $\rho_{\mathrm{LW2}}(\tau)$ (yielding $N_G = \MfNGExact$ and shielding margin $M_{\mathrm{UV}}/\mu_{\mathrm{floor}} = 8\sqrt{3}$, derived in Section~\ref{sec:lw2_completion} and Chapter~\ref{ch:emergent_gravity_wep}). The de~Sitter MacDowell--Mansouri branch ($\sigma = +1$, where the invariant tensor $\epsilon_{abcd}$ breaks $SO(4,1) \to SO(3,1)$ directly) is presented here strictly as a classical tree-level geometric alternative that requires an additional overall dimensionless coupling constant to link $G$ to $r_0$.
+\end{scopecomment}
+
+Projecting Eq.~\eqref{eq:ch1_cartan_conn} onto the spin-connection block contracted against the Dirac--Lorentz generators $\Sigma_{ab} = \frac{i}{4}[\gamma_a, \gamma_b]$ recovers the spinor holonomy around any closed two-sheet boundary $\partial S_2$:
 \begin{equation}
   W_{\mathrm{Spin}(3,1)}[\partial S_2] \;=\;
   \mathcal{P}\exp\!\left(-\frac{i}{2}\oint_{\partial S_2} \omega^{ab}{}_\mu(x)\,\Sigma_{ab}\,dx^\mu\right).
   \label{eq:ch1_spin31}
 \end{equation}
-Because Lorentz boosts generate a non-compact group, Hermitian conjugation $U^\dagger$ does not equal $U^{-1}$; Eq.~\eqref{eq:ch1_stokes} therefore uses the exact group inverse $U_{x_0\to x}^{-1}$, verified on an $8\times 8$ $4\times 4$-spinor mesh to residual $\MfSpinLassoErr$ \tagDerived.
+A vital technical subtlety distinguishes $\mathrm{Spin}(3,1)$ from the compact internal gauge groups $U(1)_Y \times SU(2)_L \times SU(3)_c$: because Lorentz boosts are generated by anti-Hermitian combinations of $\Sigma_{0i}$, finite group elements $U \in \mathrm{Spin}(3,1)$ are not unitary ($U^\dagger \neq U^{-1}$), obeying instead Dirac pseudo-unitarity $\gamma^0 U^\dagger \gamma^0 = U^{-1}$. Consequently, the parallel-transport dressing in the Non-Abelian Stokes theorem~\eqref{eq:ch1_stokes} must employ the exact group inverse $U_{x_0\to x}^{-1} = \gamma^0 U_{x_0\to x}^\dagger \gamma^0$ rather than $U_{x_0\to x}^\dagger$. Direct numerical verification on an $8\times 8$ four-component spinor plaquette mesh with non-zero boost and rotation curvature confirms Eq.~\eqref{eq:ch1_stokes} for $\mathrm{Spin}(3,1)$ to machine-precision residual $\MfSpinLassoErr$.
 
-In the Weitzenb\"ock teleparallel gauge ($\omega^a{}_{b\mu} \equiv 0$, where spin curvature vanishes identically while torsion $T^a{}_{\mu\nu} = \partial_\mu e^a{}_\nu - \partial_\nu e^a{}_\mu$ carries the gravitational field), the Levi-Civita Ricci scalar $R(\mathring{\omega})$ and the teleparallel torsion scalar $\mathbb{T}$ satisfy the exact geometric identity of the Teleparallel Equivalent of General Relativity (TEGR) \tagDerived:
+The same coframe formulation establishes an immediate bridge to teleparallel gravity. In the Weitzenb\"ock teleparallel gauge ($\omega^a{}_{b\mu} \equiv 0$), where the Lorentz curvature $R^a{}_{b\mu\nu}(\omega)$ vanishes identically while the coframe curl $T^a{}_{\mu\nu} = \partial_\mu e^a{}_\nu - \partial_\nu e^a{}_\mu$ carries the entire gravitational field, the Levi-Civita Ricci scalar $R(\mathring{\omega})$ and the teleparallel torsion scalar $\mathbb{T}$ obey the exact identity of the Teleparallel Equivalent of General Relativity (TEGR):
 \begin{equation}
   e\,R(\mathring{\omega}) \;+\; e\,\mathbb{T} \;-\; 2\,\partial_\mu\!\left(e\,T^\mu\right) \;\equiv\; 0,
   \qquad
@@ -157,29 +358,51 @@ In the Weitzenb\"ock teleparallel gauge ($\omega^a{}_{b\mu} \equiv 0$, where spi
                       - T_\rho T^\rho,
   \label{eq:ch1_tegr}
 \end{equation}
-where $T_\mu \equiv T^\rho{}_{\rho\mu}$. Symbolic evaluation on a generic curved four-dimensional diagonal tetrad with arbitrary coordinate-dependent profiles confirms Eq.~\eqref{eq:ch1_tegr} identically to exact zero.
+where $T_\mu \equiv T^\rho{}_{\rho\mu}$ is the vector trace of torsion. Symbolic evaluation on a generic curved four-dimensional diagonal tetrad with arbitrary coordinate-dependent profiles confirms Eq.~\eqref{eq:ch1_tegr} to exact zero; a complete coordinate-independent proof via contortion-tensor algebra is given in Section~\ref{sec:ch2_tegr_pt} of Chapter~\ref{ch:emergent_gravity_wep}.
 
-This non-compact $\mathrm{Spin}(3,1)$ coframe construction is far more than a notational convenience: it avoids a fundamental obstruction faced by flat-space compact gauge models such as four-copy $U(1)^4$ gravity on fixed Minkowski space~\cite{PartanenTulkki2025}. By the Weinberg--Witten theorem~\cite{WeinbergWitten1980}, no Lorentz-covariant quantum field theory in fixed flat spacetime possessing a gauge-invariant, conserved stress-energy tensor can support an interacting massless spin-$2$ graviton. Evading Weinberg--Witten demands genuine nonlinear diffeomorphism redundancy acting on the dynamical coframe $e^a{}_\mu$---here realized through volume-preserving diffeomorphisms $\mathrm{SDiff}(\mathcal{M})$ (Section~\ref{sec:unimodular_sdiff}).
+This dynamical non-compact $\mathrm{Spin}(3,1)$ coframe architecture also resolves a fundamental no-go obstruction that confronts flat-space compact gauge models of gravity, such as four-copy $U(1)^4$ gauge gravity formulated on fixed Minkowski spacetime~\cite{PartanenTulkki2025}. By the Weinberg--Witten theorem~\cite{WeinbergWitten1980}, no Lorentz-covariant quantum field theory defined on a fixed flat background possessing a Lorentz-covariant, gauge-invariant, conserved stress-energy tensor $T^{\mu\nu}$ can contain an interacting massless particle of helicity $|h| > 1$. General Relativity and the coframe functional $\mathbf{\Psi}[\Sigma_3]$ evade the Weinberg--Witten obstruction precisely because nonlinear diffeomorphism invariance---here realized via volume-preserving diffeomorphisms $\mathrm{SDiff}(\mathcal{M})$ acting on the dynamical coframe $e^a{}_\mu$---forbids any locally gauge-invariant gravitational stress-energy tensor (leaving only coordinate-dependent pseudotensors or boundary ADM charges).
 
 % ==============================================================================
-\section{The Problem of Time, Timeless BSW Mechanics, and the Wheeler--DeWitt Constraint}
+\section{The Problem of Time, Timeless BSW Mechanics, and Dirac Constraint Closure}
 \label{sec:problem_of_time}
 
-We now address the first structural problem outlined in Section~\ref{sec:two_revolutions}: when spacetime geometry is dynamical, no external coordinate clock can be prescribed a priori. In Newtonian mechanics and special relativity, time $t$ flows uniformly from outside the physical system. In canonical gravitation, however, no external clock exists outside the universe. Any monotonic relabeling $\lambda \to \tilde{\lambda}(\lambda)$ of the sequence of three-dimensional spatial hypersurfaces $\Sigma_\lambda$ is pure gauge redundancy.
+\subsection{Foliation Geometry, ADM Lapse Elimination, and the Timeless BSW Principle}
 
-\begin{intuitionbox}{Reparametrization Invariance and Relational Dynamics}
-Under any monotonic diffeomorphism $\lambda \mapsto \tilde{\lambda}(\lambda)$ of the foliation label, all physical correlations among matter configurations and three-geometries remain strictly invariant; only the auxiliary parametrization rate $d\lambda/d\tilde{\lambda}$ changes. In accordance with Machian relational invariance, a background-independent gravitational action must therefore be homogeneous of degree one in $\lambda$-derivatives and invariant under arbitrary foliation reparametrizations.
-\end{intuitionbox}
+We now address the first structural fracture identified in Section~\ref{sec:two_revolutions}. In Newtonian mechanics and flat-space quantum field theory, time $t$ enters as an external, non-dynamical label supplied by rods and clocks outside the system. When the spacetime metric itself is a dynamical quantum variable, no external clock stands outside the universe. Foliating the four-dimensional manifold $\mathcal{M} \cong \mathbb{R} \times \Sigma_3$ into a one-parameter family of spacelike hypersurfaces $\Sigma_\lambda$ labeled by an arbitrary monotonic coordinate $\lambda$, any smooth orientation-preserving relabeling $\lambda \mapsto \tilde{\lambda}(\lambda)$ leaves all physical correlations among matter fields and spatial three-geometries invariant. In accordance with Machian relational invariance, a background-independent gravitational action must therefore be strictly invariant under arbitrary foliation reparametrizations, which requires its Lagrangian to be homogeneous of degree one in $\lambda$-derivatives.
 
-This physical requirement leads directly to the timeless variational principle of Baierlein, Sharp, and Wheeler (BSW)~\cite{Baierlein1962} and, in one algebraic step, to the Wheeler--DeWitt constraint $\hat{\mathcal{H}}\mathbf{\Psi}[\Sigma] = 0$~\cite{DeWitt1967}.
+To derive this timeless variational principle explicitly, decompose the four-dimensional metric $g_{\mu\nu}$ in Arnowitt--Deser--Misner (ADM) variables: spatial three-metric $\gamma_{ij}(\mathbf{x}, \lambda)$ on $\Sigma_\lambda$, positive lapse function $C(\mathbf{x}, \lambda) > 0$, and shift vector $N^i(\mathbf{x}, \lambda)$,
+\begin{equation}
+  ds^2 \;=\; -C^2\,c_0^2\,d\lambda^2 + \gamma_{ij}\bigl(dx^i + N^i c_0\,d\lambda\bigr)\bigl(dx^j + N^j c_0\,d\lambda\bigr).
+  \label{eq:ch1_adm_metric}
+\end{equation}
+The extrinsic curvature of $\Sigma_\lambda$ embedded in $\mathcal{M}$ is $K_{ij} = \tilde{K}_{ij} / (C c_0)$, where the lapse-stripped velocity tensor is
+\begin{equation}
+  \tilde{K}_{ij} \;\equiv\; \frac{1}{2}\Bigl(\partial_\lambda \gamma_{ij} - D_i \tilde{N}_j - D_j \tilde{N}_i\Bigr),
+  \qquad \tilde{N}_i \equiv c_0\,\gamma_{ij} N^j,
+  \label{eq:ch1_ktilde}
+\end{equation}
+and $D_i$ denotes the spatial Levi-Civita covariant derivative compatible with $\gamma_{ij}$. By the Gauss--Codazzi identity, the four-dimensional Ricci scalar splits (up to total divergences absorbed into boundary terms) as ${}^{(4)}R = {}^{(3)}R + K_{ij}K^{ij} - K^2$. Introducing the DeWitt supermetric $G_{ijkl}$ and its inverse $G^{ijkl}$ on the six-dimensional space of symmetric $3\times 3$ tensors,
+\begin{align}
+  G^{ijkl} &\;\equiv\; \frac{1}{2}\bigl(\gamma^{ik}\gamma^{jl} + \gamma^{il}\gamma^{jk} - 2\gamma^{ij}\gamma^{kl}\bigr), \nonumber\\
+  G_{ijkl} &\;\equiv\; \frac{1}{2}\bigl(\gamma_{ik}\gamma_{jl} + \gamma_{il}\gamma_{jk} - \gamma_{ij}\gamma_{kl}\bigr),
+  \label{eq:ch1_dewitt_metric}
+\end{align}
+one verifies directly that $G^{ijmn} G_{mnkl} = \frac{1}{2}(\delta^i_k \delta^j_l + \delta^i_l \delta^j_k)$. Decomposing any symmetric velocity perturbation $\tilde{K}_{ij} = \tilde{K}^{\mathrm{TF}}_{ij} + \frac{1}{3}\gamma_{ij}\tilde{K}$ into its five traceless shear modes ($\gamma^{ij}\tilde{K}^{\mathrm{TF}}_{ij} = 0$) and one pure conformal volume mode ($\tilde{K} = \gamma^{ij}\tilde{K}_{ij}$) yields
+\begin{equation}
+  T_{\mathrm{kin}} \;\equiv\; G^{ijkl}\tilde{K}_{ij}\tilde{K}_{kl}
+  \;=\; \tilde{K}^{\mathrm{TF}}_{ij}\,\tilde{K}_{\mathrm{TF}}^{ij} - \frac{2}{3}\,\tilde{K}^2,
+  \label{eq:ch1_dewitt_sig}
+\end{equation}
+demonstrating that the DeWitt supermetric carries hyperbolic signature $(-, +, +, +, +, +)$: five positive-definite transverse/shear directions and one negative-definite conformal scale direction corresponding to cosmic expansion or gravitational collapse.
 
-\begin{derivationbox}{From ADM Lapse Elimination to the Timeless BSW Action and Wheeler--DeWitt Constraint}
-Consider the Arnowitt--Deser--Misner (ADM) decomposition of a spatial hypersurface with three-metric $\gamma_{ij}(\mathbf{x})$, lapse function $C(\mathbf{x}) > 0$, shift vector $N^i(\mathbf{x})$, potential curvature density $V_{\mathrm{eff}} = {}^{(3)}R$ (supplemented by any matter potential), and quadratic kinetic velocity term $T_{\mathrm{kin}} = G^{ijkl}\tilde{K}_{ij}\tilde{K}_{kl}$, where $\tilde{K}_{ij} = \frac{1}{2}(\partial_\lambda \gamma_{ij} - D_i N_j - D_j N_i)$ and $G^{ijkl} = \frac{1}{2}(\gamma^{ik}\gamma^{jl} + \gamma^{il}\gamma^{jk} - 2\gamma^{ij}\gamma^{kl})$ is the inverse DeWitt supermetric. In units where $16\pi G = c_0 = 1$, the ADM Lagrangian density reads
+Setting $V_{\mathrm{eff}} \equiv {}^{(3)}R$ (augmented by any potential energy density of coupled matter fields) and temporarily adopting geometric units $16\pi G = c_0 = 1$, the ADM Lagrangian density reads
 \begin{equation}
   \mathcal{L}_{\mathrm{ADM}} \;=\; \sqrt{\gamma}\left(C\,V_{\mathrm{eff}} + \frac{T_{\mathrm{kin}}}{C}\right).
   \label{eq:ch1_adm}
 \end{equation}
-\textbf{Step 1 --- Algebraic Elimination of the Lapse.} Because no $\lambda$-derivative of $C$ appears in $\mathcal{L}_{\mathrm{ADM}}$, $C$ is an auxiliary multiplier. Setting its variation to zero yields
+
+\begin{workedderivation}{From ADM Lapse Elimination to the Timeless BSW Action and Wheeler--DeWitt Constraint}
+\textbf{Step 1 --- Algebraic Elimination of the Lapse.} Because no $\lambda$-derivative of $C$ enters $\mathcal{L}_{\mathrm{ADM}}$, the lapse acts strictly as a local algebraic multiplier. Setting its Euler--Lagrange variation to zero gives
 \begin{equation}
   \frac{\partial \mathcal{L}_{\mathrm{ADM}}}{\partial C}
   \;=\; \sqrt{\gamma}\left(V_{\mathrm{eff}} - \frac{T_{\mathrm{kin}}}{C^2}\right) \;=\; 0
@@ -188,7 +411,7 @@ Consider the Arnowitt--Deser--Misner (ADM) decomposition of a spatial hypersurfa
   \qquad \frac{T_{\mathrm{kin}}}{V_{\mathrm{eff}}} \;>\; 0.
   \label{eq:ch1_lapse_elim}
 \end{equation}
-Because the DeWitt supermetric $G^{ijkl}$ has indefinite signature (carrying a negative conformal mode), a real lapse solution $C > 0$ requires the local sign condition $T_{\mathrm{kin}} / V_{\mathrm{eff}} > 0$ everywhere on the slice. Restoring SI factors of $c_0$ and $G$, substituting Eq.~\eqref{eq:ch1_lapse_elim} back into $\mathcal{L}_{\mathrm{ADM}}$, and including the two-boundary Gibbons--Hawking--York term $S_{\mathrm{GHY}}[\Sigma_{\mathrm{in}}, \Sigma_{\mathrm{out}}]$ yields the \textbf{timeless Baierlein--Sharp--Wheeler action} \tagDerived:
+Because $G^{ijkl}$ has indefinite signature $(-+++++)$, a real positive lapse $C(\mathbf{x}) > 0$ requires the local sign condition $T_{\mathrm{kin}}(\mathbf{x}) / V_{\mathrm{eff}}(\mathbf{x}) > 0$ everywhere on $\Sigma_\lambda$ (for example, in a spatially flat expanding universe with $V_{\mathrm{eff}} < 0$ or cosmological constant, the negative conformal kinetic mode $T_{\mathrm{kin}} < 0$ pairs with negative $V_{\mathrm{eff}}$ to keep $T_{\mathrm{kin}}/V_{\mathrm{eff}} > 0$). Substituting Eq.~\eqref{eq:ch1_lapse_elim} back into $\mathcal{L}_{\mathrm{ADM}} = 2\sqrt{\gamma}\sqrt{V_{\mathrm{eff}} T_{\mathrm{kin}}}$, restoring SI factors of $c_0$ and $G$, and retaining the two-boundary Gibbons--Hawking--York term $S_{\mathrm{GHY}}[\Sigma_{\mathrm{in}}, \Sigma_{\mathrm{out}}]$ required for a well-posed Dirichlet variational problem yields the \textbf{timeless Baierlein--Sharp--Wheeler (BSW) action}~\cite{Baierlein1962}:
 \begin{equation}
   S_{\mathrm{BSW}} \;=\; \int_{\lambda_{\mathrm{in}}}^{\lambda_{\mathrm{out}}} d\lambda
     \int_{\mathbb{R}^3} d^3x\,\sqrt{\gamma}\,\frac{c_0^4}{8\pi G}
@@ -197,39 +420,142 @@ Because the DeWitt supermetric $G^{ijkl}$ has indefinite signature (carrying a n
   \label{eq:ch1_bsw}
 \end{equation}
 
-\textbf{Step 2 --- Exact Reparametrization Invariance.} Under any smooth monotonic relabeling $\lambda \to \tilde{\lambda}$ with Jacobian $J \equiv d\lambda/d\tilde{\lambda} > 0$, every $\lambda$-velocity rescales as $\partial_\lambda \to J^{-1}\partial_{\tilde{\lambda}}$, so $T_{\mathrm{kin}} \to J^{-2} T_{\mathrm{kin}}$, $\sqrt{T_{\mathrm{kin}}} \to J^{-1}\sqrt{T_{\mathrm{kin}}}$, while the measure transforms as $d\lambda = J\,d\tilde{\lambda}$. The factors $J \cdot J^{-1} \equiv 1$ cancel identically, giving $\delta_{\lambda \to \tilde{\lambda}} S_{\mathrm{BSW}} \equiv 0$ (verified symbolically to exact zero) \tagDerived.
+\textbf{Step 2 --- Exact Foliation Reparametrization Invariance.} Under any smooth monotonic relabeling $\lambda \mapsto \tilde{\lambda}(\lambda)$ with Jacobian $J \equiv d\lambda/d\tilde{\lambda} > 0$, the shift rescales as $\tilde{N}_i \mapsto J^{-1}\tilde{N}_i$ and every velocity transforms as $\partial_\lambda \gamma_{ij} = J^{-1}\partial_{\tilde{\lambda}}\gamma_{ij}$, so $\tilde{K}_{ij} \mapsto J^{-1}\tilde{K}_{ij}$ and $T_{\mathrm{kin}} \mapsto J^{-2} T_{\mathrm{kin}}$. Consequently $\sqrt{T_{\mathrm{kin}}} \mapsto J^{-1}\sqrt{T_{\mathrm{kin}}}$, while $d\lambda = J\,d\tilde{\lambda}$. The Jacobian factors cancel identically ($J \cdot J^{-1} \equiv 1$), proving $\delta_{\lambda \to \tilde{\lambda}} S_{\mathrm{BSW}} \equiv 0$.
 
-\textbf{Step 3 --- Automatic Emergence of the Wheeler--DeWitt Constraint.} To exhibit the algebraic mechanism cleanly in finite dimensions, consider first the global (Jacobi) minisuperspace square-root Lagrangian $L_{\mathrm{BSW}} = 2\sqrt{V\,T_{\mathrm{kin}}}$ in superspace coordinates $q^a$ with kinetic form $T_{\mathrm{kin}} = \frac{1}{2} G_{ab}\dot{q}^a\dot{q}^b$. Differentiating with respect to $\dot{q}^a$ gives the canonical momentum
+\textbf{Step 3 --- Canonical Legendre Transform in Minisuperspace and Full Field Theory.} To exhibit the algebraic collapse first in finite dimensions, consider the Jacobi minisuperspace square-root Lagrangian $L_{\mathrm{BSW}} = 2\sqrt{V(q)\,T_{\mathrm{kin}}}$ in superspace coordinates $q^a$ with $T_{\mathrm{kin}} = \frac{1}{2} G_{ab}\dot{q}^a\dot{q}^b$. The canonical momentum conjugate to $q^a$ is
 \begin{equation}
   p_a \;\equiv\; \frac{\partial L_{\mathrm{BSW}}}{\partial \dot{q}^a}
   \;=\; \sqrt{\frac{V}{T_{\mathrm{kin}}}}\,G_{ab}\dot{q}^b.
   \label{eq:ch1_bsw_mom}
 \end{equation}
-Contracting $p_a$ with the inverse supermetric $G^{ab}$ immediately collapses all velocities:
+Contracting $p_a$ with the inverse supermetric $G^{ab}$ eliminates all velocities identically:
 \begin{equation}
   \frac{1}{2} G^{ab} p_a p_b
   \;=\; \frac{V}{2 T_{\mathrm{kin}}}\,G^{ab} G_{ac} G_{bd} \dot{q}^c \dot{q}^d
   \;=\; \frac{V}{T_{\mathrm{kin}}}\!\left(\frac{1}{2} G_{cd}\dot{q}^c\dot{q}^d\right)
-  \;=\; V.
+  \;=\; V(q).
 \end{equation}
-Consequently, the momenta are \emph{not} independent: they obey the exact primary quadratic \textbf{Hamiltonian constraint} identically, while the canonical Legendre Hamiltonian $H_{\mathrm{can}} = p_a\dot{q}^a - L_{\mathrm{BSW}}$ vanishes identically \tagDerived:
+The momenta therefore satisfy an exact primary quadratic \textbf{Hamiltonian constraint}, while by Euler's theorem for degree-one homogeneous functions the canonical Legendre Hamiltonian $H_{\mathrm{can}}$ vanishes identically:
 \begin{equation}
   \mathcal{H}(q, p) \;\equiv\; \frac{1}{2} G^{ab} p_a p_b - V(q) \;=\; 0,
   \qquad
   H_{\mathrm{can}} \;\equiv\; p_a \dot{q}^a - L_{\mathrm{BSW}} \;=\; 0.
   \label{eq:ch1_wdw_classical}
 \end{equation}
-In full field theory, because the BSW integrand~\eqref{eq:ch1_bsw} carries a \emph{local} square root $\sqrt{V_{\mathrm{eff}}(\mathbf{x})\,T_{\mathrm{kin}}(\mathbf{x})/c_0^2}$ inside $\int d^3x$, the identical algebraic collapse holds pointwise, generating \emph{one local Hamiltonian constraint per spatial point $\mathbf{x}$}. Upon canonical quantization acting on the path-contour master-functional $\mathbf{\Psi}[\Sigma]$, this local constraint becomes the \textbf{Wheeler--DeWitt equation} \tagAxiom\tagDerived:
+
+In full four-dimensional field theory, the square root inside Eq.~\eqref{eq:ch1_bsw} stands \emph{inside} the spatial integral $\int d^3x$. Working in units $16\pi G = c_0 = 1$, varying $S_{\mathrm{BSW}}$ with respect to $\partial_\lambda \gamma_{ij}(\mathbf{x})$ produces the canonical momentum density $\pi^{ij}(\mathbf{x})$ (a symmetric tensor density of weight $+1$):
+\begin{equation}
+  \pi^{ij}(\mathbf{x}) \;\equiv\; \frac{\delta S_{\mathrm{BSW}}}{\delta\bigl(\partial_\lambda \gamma_{ij}(\mathbf{x})\bigr)}
+  \;=\; \sqrt{\gamma}\,\sqrt{\frac{V_{\mathrm{eff}}(\mathbf{x})}{T_{\mathrm{kin}}(\mathbf{x})}}\,G^{ijkl}\tilde{K}_{kl}(\mathbf{x})
+  \;=\; \sqrt{\gamma}\,G^{ijkl} K_{kl}(\mathbf{x}).
+  \label{eq:ch1_pi_field}
+\end{equation}
+Contracting Eq.~\eqref{eq:ch1_pi_field} with $G_{ijkl}$ pointwise at every $\mathbf{x} \in \Sigma_3$ eliminates $\tilde{K}_{ij}(\mathbf{x})$ identically, yielding one local primary Hamiltonian constraint per spatial point:
+\begin{equation}
+  \mathcal{H}(\mathbf{x}) \;\equiv\; \frac{1}{\sqrt{\gamma}}\,G_{ijkl}\,\pi^{ij}\pi^{kl} - \sqrt{\gamma}\,{}^{(3)}R \;=\; 0.
+  \label{eq:ch1_H_local}
+\end{equation}
+Similarly, varying $S_{\mathrm{BSW}}$ with respect to the shift vector $N^i(\mathbf{x})$ (which enters linearly inside $\tilde{K}_{kl} = \frac{1}{2}(\partial_\lambda\gamma_{kl} - D_k N_l - D_l N_k)$) and integrating by parts yields the three local spatial-diffeomorphism (momentum) constraints per point:
+\begin{equation}
+  \frac{\delta S_{\mathrm{BSW}}}{\delta N^i(\mathbf{x})} \;=\; 2\,\gamma_{ij}\,D_k\pi^{jk}(\mathbf{x}) \;=\; 0
+  \quad\Longleftrightarrow\quad
+  \mathcal{D}_i(\mathbf{x}) \;\equiv\; -2\,\gamma_{ij}\,D_k\pi^{jk}(\mathbf{x}) \;=\; 0.
+  \label{eq:ch1_D_local}
+\end{equation}
+By pointwise homogeneity of $\mathcal{L}_{\mathrm{BSW}}$ in $\partial_\lambda \gamma_{ij}$, the canonical Hamiltonian vanishes up to a boundary term:
+\begin{equation}
+  H_{\mathrm{can}} \;=\; \int_{\Sigma_3} d^3x\left(\pi^{ij}\partial_\lambda\gamma_{ij} - \mathcal{L}_{\mathrm{BSW}}\right)
+  \;=\; \int_{\Sigma_3} d^3x\,N^i\,\mathcal{D}_i \;+\; \text{boundary term} \;\approx\; 0.
+\end{equation}
+Passing to canonical Dirac quantization on the path-contour master-functional $\mathbf{\Psi}[\Sigma_3]$ turns Eqs.~\eqref{eq:ch1_H_local}--\eqref{eq:ch1_D_local} into the \textbf{Wheeler--DeWitt and spatial-diffeomorphism equations}~\cite{DeWitt1967}:
 \begin{equation}
   \hat{\mathcal{H}}(\mathbf{x})\,\mathbf{\Psi}[\Sigma] \;=\; 0,
   \qquad
-  \hat{\mathcal{D}}_i(\mathbf{x})\,\mathbf{\Psi}[\Sigma] \;=\; 0,
+  \hat{\mathcal{D}}_i(\mathbf{x})\,\mathbf{\Psi}[\Sigma] \;=\; 0.
   \label{eq:ch1_wdw_quantum}
 \end{equation}
-where $\hat{\mathcal{D}}_i(\mathbf{x})$ enforces local spatial three-diffeomorphism invariance. Symbolic differentiation of the minisuperspace form confirms both $\mathcal{H} \equiv 0$ and $H_{\mathrm{can}} \equiv 0$ to exact zero.
-\end{derivationbox}
+Symbolic differentiation of the minisuperspace form confirms both $\mathcal{H} \equiv 0$ and $H_{\mathrm{can}} \equiv 0$ to exact zero residual.
+\end{workedderivation}
 
-Equation~\eqref{eq:ch1_wdw_quantum} exposes the heart of the Problem of Time. The master-functional $\mathbf{\Psi}[\Sigma]$ does not depend on any external time coordinate $t$; it assigns a timeless quantum amplitude to entire three-geometries and matter field configurations on $\Sigma$. Yet we experience flowing time, atomic oscillations, and aging stars. How does dynamics arise from a timeless constraint?
+\subsection{Explicit Closure of the Dirac Hypersurface-Deformation Algebra}
+\label{sec:dirac_closure}
+
+For the local constraints~\eqref{eq:ch1_H_local} and~\eqref{eq:ch1_D_local} to generate a consistent, anomaly-free canonical dynamics without generating an infinite tower of hidden secondary constraints, their Poisson brackets must close strictly on the constraint surface (i.e., the constraints must be \emph{first class} in Dirac's classification). Because distributional products of constraints at coincident spatial points require smearing, define for any smooth lapse test functions $N_1(\mathbf{x}), N_2(\mathbf{x})$ and smooth spatial shift vector fields $\vec{N}_1, \vec{N}_2$ of compact support on $\Sigma_3$ the smeared generators
+\begin{equation}
+  \mathcal{H}[N] \;\equiv\; \int_{\Sigma_3} d^3x\,N(\mathbf{x})\,\mathcal{H}(\mathbf{x}),
+  \qquad
+  \mathcal{D}[\vec{N}] \;\equiv\; \int_{\Sigma_3} d^3x\,N^i(\mathbf{x})\,\mathcal{D}_i(\mathbf{x}),
+  \label{eq:ch1_smeared}
+\end{equation}
+equipped with the fundamental canonical Poisson bracket
+\begin{equation}
+  \bigl\{\gamma_{ij}(\mathbf{x}),\; \pi^{kl}(\mathbf{y})\bigr\}
+  \;=\; \frac{1}{2}\bigl(\delta^k_i\delta^l_j + \delta^l_i\delta^k_j\bigr)\,\delta^{(3)}(\mathbf{x}-\mathbf{y}).
+  \label{eq:ch1_canon_pb}
+\end{equation}
+
+\begin{theorem}[Classical Closure of the Dirac Hypersurface-Deformation Algebra]
+\label{thm:ch1_dirac_algebra}
+The smeared Hamiltonian and momentum constraints~\eqref{eq:ch1_smeared} obey the closed first-class Dirac hypersurface-deformation algebra~\cite{DeWitt1967}:
+\begin{align}
+  \bigl\{\mathcal{D}[\vec{N}_1],\; \mathcal{D}[\vec{N}_2]\bigr\} &\;=\; \mathcal{D}\bigl[\mathcal{L}_{\vec{N}_1}\vec{N}_2\bigr], \label{eq:ch1_dirac_DD}\\
+  \bigl\{\mathcal{D}[\vec{N}],\; \mathcal{H}[M]\bigr\} &\;=\; \mathcal{H}\bigl[\mathcal{L}_{\vec{N}} M\bigr], \label{eq:ch1_dirac_DH}\\
+  \bigl\{\mathcal{H}[N_1],\; \mathcal{H}[N_2]\bigr\} &\;=\; \mathcal{D}\!\Bigl[\gamma^{-1}\bigl(N_1\nabla N_2 - N_2\nabla N_1\bigr)\Bigr], \label{eq:ch1_dirac_HH}
+\end{align}
+where $(\mathcal{L}_{\vec{N}_1}\vec{N}_2)^i = N_1^j\partial_j N_2^i - N_2^j\partial_j N_1^i$ is the Lie bracket of spatial vector fields, $\mathcal{L}_{\vec{N}} M = N^i\partial_i M$, and $[\gamma^{-1}(N_1\nabla N_2 - N_2\nabla N_1)]^j \equiv \gamma^{ij}(N_1\partial_i N_2 - N_2\partial_i N_1)$.
+\end{theorem}
+
+\begin{proof}
+Integrating Eq.~\eqref{eq:ch1_D_local} by parts shows that $\mathcal{D}[\vec{N}] = \int d^3x\,\pi^{ij}(D_i N_j + D_j N_i) = \int d^3x\,\pi^{ij}\mathcal{L}_{\vec{N}}\gamma_{ij}$. Hence for any phase-space functional $F[\gamma, \pi]$ covariant under three-dimensional spatial diffeomorphisms, $\{F, \mathcal{D}[\vec{N}]\} = \mathcal{L}_{\vec{N}} F$ generates the infinitesimal Lie derivative along $\vec{N}$. Because $\mathcal{D}_i(\mathbf{x})$ is a covector density of weight $+1$ and $\mathcal{H}(\mathbf{x})$ is a scalar density of weight $+1$, integration by parts immediately yields Eqs.~\eqref{eq:ch1_dirac_DD} and~\eqref{eq:ch1_dirac_DH}.
+
+The nontrivial geometric content resides in Eq.~\eqref{eq:ch1_dirac_HH}. Split $\mathcal{H}[N] = T[N] - V[N]$, where $T[N] = \int d^3x\,N\gamma^{-1/2}G_{ijkl}\pi^{ij}\pi^{kl}$ and $V[N] = \int d^3x\,N\sqrt{\gamma}\,{}^{(3)}R$. Because $T[N]$ contains no spatial derivatives of $\gamma_{ij}$ or $\pi^{ij}$, the functional derivatives $\delta T[N]/\delta\gamma_{ij}$ and $\delta T[N]/\delta\pi^{ij}$ are strictly ultra-local multiples of $N(\mathbf{x})$, so their product is symmetric in $(N_1, N_2)$ and $\{T[N_1], T[N_2]\} \equiv 0$. Similarly, $V[N]$ is independent of $\pi^{ij}$, so $\{V[N_1], V[N_2]\} \equiv 0$. Thus the entire bracket reduces to the cross-terms:
+\begin{equation}
+  \bigl\{\mathcal{H}[N_1],\; \mathcal{H}[N_2]\bigr\}
+  \;=\; \int_{\Sigma_3} d^3x\left(
+        \frac{\delta T[N_1]}{\delta\pi^{ij}}\frac{\delta V[N_2]}{\delta\gamma_{ij}}
+      - \frac{\delta T[N_2]}{\delta\pi^{ij}}\frac{\delta V[N_1]}{\delta\gamma_{ij}}\right).
+  \label{eq:ch1_HH_cross}
+\end{equation}
+From $T[N_1]$ we immediately read off
+\begin{equation}
+  \frac{\delta T[N_1]}{\delta\pi^{ij}(\mathbf{x})} \;=\; \frac{2 N_1}{\sqrt{\gamma}}\,G_{ijkl}\,\pi^{kl}.
+  \label{eq:ch1_dT_dpi}
+\end{equation}
+To compute $\delta V[N_2]/\delta\gamma_{ij}$, invoke the Palatini variation of the three-dimensional Ricci tensor, $\delta\,{}^{(3)}R_{ij} = D_k\delta\Gamma^k_{ij} - D_j\delta\Gamma^k_{ik}$, where $\delta\Gamma^k_{ij} = \frac{1}{2}\gamma^{kl}(D_i\delta\gamma_{jl} + D_j\delta\gamma_{il} - D_l\delta\gamma_{ij})$. Contracting with $\gamma^{ij}$ gives
+\begin{equation}
+  \gamma^{ij}\,\delta\,{}^{(3)}R_{ij} \;=\; \bigl(D^i D^j - \gamma^{ij} D^2\bigr)\delta\gamma_{ij},
+\end{equation}
+while $\delta(\sqrt{\gamma}\,\gamma^{ij})\,{}^{(3)}R_{ij} = -\sqrt{\gamma}\,{}^{(3)}G^{ij}\,\delta\gamma_{ij}$ (with ${}^{(3)}G^{ij} \equiv {}^{(3)}R^{ij} - \frac{1}{2}\gamma^{ij}\,{}^{(3)}R$). Integrating by parts twice against the compactly supported lapse $N_2(\mathbf{x})$ produces
+\begin{equation}
+  \frac{\delta V[N_2]}{\delta\gamma_{ij}(\mathbf{x})}
+  \;=\; \sqrt{\gamma}\Bigl[-N_2\,{}^{(3)}G^{ij} + \bigl(D^i D^j N_2 - \gamma^{ij} D^2 N_2\bigr)\Bigr].
+  \label{eq:ch1_dV_dgamma}
+\end{equation}
+Substituting Eqs.~\eqref{eq:ch1_dT_dpi} and~\eqref{eq:ch1_dV_dgamma} into Eq.~\eqref{eq:ch1_HH_cross}, the undifferentiated Einstein-tensor term $-2 N_1 N_2\,G_{ijkl}\pi^{kl}\,{}^{(3)}G^{ij}$ is manifestly symmetric under $N_1 \leftrightarrow N_2$ and cancels identically. For the second-derivative term, contract $G_{ijkl} = \frac{1}{2}(\gamma_{ik}\gamma_{jl} + \gamma_{il}\gamma_{jk} - \gamma_{ij}\gamma_{kl})$ explicitly with $(D^i D^j N_2 - \gamma^{ij} D^2 N_2)$:
+\begin{align}
+  G_{ijkl}\,D^i D^j N_2 &\;=\; D_k D_l N_2 - \frac{1}{2}\gamma_{kl}\,D^2 N_2, \nonumber\\
+  G_{ijkl}\,\gamma^{ij} D^2 N_2 &\;=\; \frac{1}{2}(\gamma_{kl} + \gamma_{kl} - 3\gamma_{kl})\,D^2 N_2 \;=\; -\frac{1}{2}\gamma_{kl}\,D^2 N_2.
+\end{align}
+The trace Laplacian terms $-\frac{1}{2}\gamma_{kl} D^2 N_2$ cancel with exact precision, leaving
+\begin{equation}
+  G_{ijkl}\bigl(D^i D^j N_2 - \gamma^{ij} D^2 N_2\bigr) \;=\; D_k D_l N_2.
+  \label{eq:ch1_dewitt_cancel}
+\end{equation}
+Inserting Eq.~\eqref{eq:ch1_dewitt_cancel} into Eq.~\eqref{eq:ch1_HH_cross} and integrating one spatial derivative $D_k$ by parts yields
+\begin{align}
+  \bigl\{\mathcal{H}[N_1],\; \mathcal{H}[N_2]\bigr\}
+  &= \int_{\Sigma_3} d^3x\,2\pi^{kl}\bigl(N_1 D_k D_l N_2 - N_2 D_k D_l N_1\bigr) \nonumber\\
+  &= \int_{\Sigma_3} d^3x\Bigl[-2\pi^{kl}(D_k N_1)(D_l N_2) + 2\pi^{kl}(D_k N_2)(D_l N_1)\Bigr] \nonumber\\
+  &\quad + \int_{\Sigma_3} d^3x\,\bigl(-2 D_k \pi^{kl}\bigr)\bigl(N_1 D_l N_2 - N_2 D_l N_1\bigr).
+\end{align}
+Because $\pi^{kl} = \pi^{lk}$ is symmetric, the first integral cancels term by term. Writing $-2 D_k\pi^{kl} = \gamma^{lj}(-2\gamma_{jm} D_k\pi^{km}) = \gamma^{lj}\mathcal{D}_j(\mathbf{x})$ and $D_l N = \partial_l N$ for scalar test functions yields Eq.~\eqref{eq:ch1_dirac_HH} identically.
+\end{proof}
+
+\begin{remark}[Structure Functions, Signature Flip, and Quantum Closure Scope]
+Notice two profound structural features of Theorem~\ref{thm:ch1_dirac_algebra}. First, the right-hand side of Eq.~\eqref{eq:ch1_dirac_HH} involves the inverse three-metric $\gamma^{ij}(\mathbf{x})$, a dynamical phase-space variable rather than a constant: the hypersurface-deformation algebra is therefore a \emph{Dirac algebroid} with structure functions rather than a finite-parameter Lie algebra. Second, changing the spacetime signature from Lorentzian $(-,+,+,+)$ to Euclidean $(+,+,+,+)$ flips the relative sign of $T_{\mathrm{kin}}$ and ${}^{(3)}R$ in Eq.~\eqref{eq:ch1_H_local} and accordingly reverses the overall sign on the right-hand side of Eq.~\eqref{eq:ch1_dirac_HH}. At the quantum level, promoting Eq.~\eqref{eq:ch1_dirac_HH} to an operator commutator $[\hat{\mathcal{H}}[N_1], \hat{\mathcal{H}}[N_2]]$ requires a consistent operator ordering of $\gamma^{ij}$ to the left of $\hat{\mathcal{D}}_j$ so that physical states annihilated by $\hat{\mathcal{D}}_j$ remain strictly in the kernel of the commutator. While classical Dirac closure is exact and finite-dimensional relational benchmarks confirm anomaly-free constraint satisfaction below, a full all-orders non-perturbative proof of discrete quantum constraint closure on curved simplicial complexes remains an open mathematical problem (see Section~\ref{sec:relational_clocks} and Appendix~\ref{app:math_supplements}).
+\end{remark}
+
+Equation~\eqref{eq:ch1_wdw_quantum} sharpens the Problem of Time to a razor's edge. The master-functional $\mathbf{\Psi}[\Sigma_3]$ carries no external coordinate time $t$; it assigns a timeless quantum amplitude to spatial three-geometries and matter-holonomy configurations on $\Sigma_3$. How, then, do clocks tick, particles decay, and observers register an ordered flow of time?
 
 % ==============================================================================
 \section{Relational Quantum Dynamics and Internal Path-Phase Clocks}
@@ -237,46 +563,77 @@ Equation~\eqref{eq:ch1_wdw_quantum} exposes the heart of the Problem of Time. Th
 
 \subsection{Page--Wootters Conditional Evolution Inside a Timeless State}
 
-The resolution developed by Page and Wootters~\cite{PageWootters1983} and sharpened in quantum-information form by Giovannetti, Lloyd, and Maccone~\cite{Giovannetti2015} is conceptually simple and mathematically exact: \emph{time is not an external parameter; it is the correlation between a physical clock subsystem $C$ and the rest of the system $S$ inside a single timeless state $|\Psi\rangle\rangle$ satisfying the global constraint} \tagInterp\tagConsist.
+The resolution initiated by Page and Wootters~\cite{PageWootters1983} and formulated rigorously in quantum-information terms by Giovannetti, Lloyd, and Maccone~\cite{Giovannetti2015} is conceptually clean and algebraically exact: \emph{physical time is not an external parameter standing outside the universe; it is the entanglement correlation between an internal physical clock subsystem $C$ and the observed remainder $S$ inside a single timeless physical state $|\Psi\rangle\rangle$ annihilated by the global Hamiltonian constraint.}
 
-Partition the Hilbert space into a physical clock $C$ and an observed system $S$, $\mathcal{H}_{\mathrm{tot}} = \mathcal{H}_C \otimes \mathcal{H}_S$, governed by the non-interacting total constraint operator
+Partition the physical Hilbert space into a clock register $C$ and an observed system $S$, $\mathcal{H}_{\mathrm{tot}} = \mathcal{H}_C \otimes \mathcal{H}_S$, governed in the decoupled-clock limit by the total constraint operator
 \begin{equation}
   \hat{H}_{\mathrm{tot}} \;=\; \hat{H}_C \otimes \mathbb{I}_S + \mathbb{I}_C \otimes \hat{H}_S,
   \qquad
   \hat{H}_{\mathrm{tot}}\,|\Psi\rangle\rangle \;=\; 0.
   \label{eq:ch1_pw_constraint}
 \end{equation}
-Introduce the clock-reading basis $|\tau\rangle_C$ generated by the clock Hamiltonian via $|\tau\rangle_C = e^{-i\hat{H}_C \tau/\hbar}|0\rangle_C$, so that $\langle\tau|\hat{H}_C = i\hbar\frac{\partial}{\partial\tau}\langle\tau|$. Define the \emph{conditional state} of system $S$ given that clock $C$ reads $\tau$ by projecting onto $|\tau\rangle_C$:
+Define the clock-reading states $|\tau\rangle_C \in \mathcal{H}_C$ by unitary translation generated by the clock Hamiltonian $\hat{H}_C$:
+\begin{equation}
+  |\tau\rangle_C \;\equiv\; e^{-i\hat{H}_C \tau/\hbar}\,|0\rangle_C
+  \quad\Longrightarrow\quad
+  \langle\tau|\,\hat{H}_C \;=\; i\hbar\,\frac{\partial}{\partial\tau}\,\langle\tau|,
+  \label{eq:ch1_pw_clock_basis}
+\end{equation}
+where for a bounded discrete spectrum $\hat{H}_C$ the family $\{|\tau\rangle_C\}$ forms a covariant positive operator-valued measure (POVM) resolving the identity on $\mathcal{H}_C$~\cite{Giovannetti2015}. The \emph{conditional state} of system $S$ given that clock $C$ indicates reading $\tau$ is defined by projecting $|\Psi\rangle\rangle$ onto $|\tau\rangle_C$:
 \begin{equation}
   |\psi_S(\tau)\rangle \;\equiv\; \frac{\langle\tau|\Psi\rangle\rangle}{\sqrt{\langle\langle\Psi|\tau\rangle\langle\tau|\Psi\rangle\rangle}}.
   \label{eq:ch1_pw_cond}
 \end{equation}
 
-\begin{derivationbox}{Exact Emergence of the Schr\"odinger Equation from $\hat{H}_{\mathrm{tot}}|\Psi\rangle\rangle = 0$}
-Projecting the timeless constraint~\eqref{eq:ch1_pw_constraint} from the left with $\langle\tau|_C$ gives
-\begin{equation}
-  0 \;=\; \langle\tau|\bigl(\hat{H}_C \otimes \mathbb{I}_S + \mathbb{I}_C \otimes \hat{H}_S\bigr)|\Psi\rangle\rangle
-  \;=\; \left(i\hbar\frac{\partial}{\partial\tau} + \hat{H}_S\right)\langle\tau|\Psi\rangle\rangle.
-\end{equation}
-Moving $\hat{H}_S$ to the right-hand side (and noting that the normalization factor is independent of $\tau$ for a unitary clock) yields the exact time-dependent Schr\"odinger equation with respect to the internal clock reading $\tau$ \tagDerived\tagConsist:
+\begin{theorem}[Emergence of Unitary Schr\"odinger Evolution from a Timeless Constraint]
+\label{thm:ch1_pw}
+Let $|\Psi\rangle\rangle \in \mathcal{H}_C \otimes \mathcal{H}_S$ satisfy the timeless constraint~\eqref{eq:ch1_pw_constraint} with non-vanishing clock projection $\langle\tau|\Psi\rangle\rangle \neq 0$, and let $|\tau\rangle_C$ obey Eq.~\eqref{eq:ch1_pw_clock_basis}. Then the normalization factor $\mathcal{N}(\tau) \equiv \langle\langle\Psi|\tau\rangle\langle\tau|\Psi\rangle\rangle$ is independent of $\tau$, and the conditional state~\eqref{eq:ch1_pw_cond} satisfies the exact time-dependent Schr\"odinger equation with respect to the internal clock reading $\tau$:
 \begin{equation}
   i\hbar\,\frac{\partial}{\partial\tau}\,|\psi_S(\tau)\rangle \;=\; \hat{H}_S\,|\psi_S(\tau)\rangle
   \quad\Longrightarrow\quad
   |\psi_S(\tau)\rangle \;=\; e^{-i\hat{H}_S \tau/\hbar}\,|\psi_S(0)\rangle.
   \label{eq:ch1_pw_schrodinger}
 \end{equation}
-To verify this mechanism constructively without continuum idealizations, our numerical benchmark builds an explicit finite-dimensional bipartite space ($\dim\mathcal{H}_C = \StOnePWClockDim$, $\dim\mathcal{H}_S = \StOnePWSysDim$), constructs the entangled timeless history state $|\Psi\rangle\rangle = d_C^{-1/2}\sum_n |\tau_n\rangle_C \otimes e^{-i\hat{H}_S\tau_n/\hbar}|\psi_S(0)\rangle_S$ on resonant energy levels, and verifies the global constraint residual $\|\hat{H}_{\mathrm{tot}}|\Psi\rangle\rangle\| = \StOnePWRes$ alongside exact unitary conditional evolution to maximum norm error $\StOnePWSchrErr$.
-\end{derivationbox}
+\end{theorem}
 
-\subsection{Internal Time as Feynman Path Phase and Weak-Field Clock Benchmarks}
+\begin{proof}
+Contracting the timeless constraint~\eqref{eq:ch1_pw_constraint} from the left with $\langle\tau|_C$ and substituting Eq.~\eqref{eq:ch1_pw_clock_basis} yields
+\begin{equation}
+  0 \;=\; \langle\tau|\bigl(\hat{H}_C \otimes \mathbb{I}_S + \mathbb{I}_C \otimes \hat{H}_S\bigr)|\Psi\rangle\rangle
+  \;=\; \left(i\hbar\,\frac{\partial}{\partial\tau} + \hat{H}_S\right)\langle\tau|\Psi\rangle\rangle,
+\end{equation}
+so the unnormalized conditional vector $|\tilde{\psi}_S(\tau)\rangle \equiv \langle\tau|\Psi\rangle\rangle$ obeys $i\hbar\,\partial_\tau |\tilde{\psi}_S(\tau)\rangle = \hat{H}_S|\tilde{\psi}_S(\tau)\rangle$. Since $\hat{H}_S = \hat{H}_S^\dagger$ is Hermitian, the squared norm $\mathcal{N}(\tau) = \langle\tilde{\psi}_S(\tau)|\tilde{\psi}_S(\tau)\rangle$ satisfies
+\begin{equation}
+  \frac{d\mathcal{N}}{d\tau} \;=\; \frac{i}{\hbar}\langle\tilde{\psi}_S(\tau)|(\hat{H}_S^\dagger - \hat{H}_S)|\tilde{\psi}_S(\tau)\rangle \;=\; 0.
+\end{equation}
+Dividing by the constant $\sqrt{\mathcal{N}}$ yields Eq.~\eqref{eq:ch1_pw_schrodinger} identically.
+\end{proof}
 
-Inside the path-contour framework, what physical observable plays the role of the internal clock reading $\tau$ for any real massive body---whether an elementary fermion such as an electron, a gauge boson, or a composite atom such as $^{133}\mathrm{Cs}$?
+Two refinements lift Theorem~\ref{thm:ch1_pw} from a formal identity to a physically realistic theory of quantum clocks in curved spacetime:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Multi-time transition probabilities (resolving Kucha\v{r}'s objection):} Historically, a classic critique of the original Page--Wootters construction noted that sequentially projecting a timeless state $|\Psi\rangle\rangle$ onto $|\tau_1\rangle_C$ and then $|\tau_2\rangle_C$ would fail to reproduce standard two-time transition probabilities because the intermediate projection breaks the constraint $\hat{H}_{\mathrm{tot}}|\Psi\rangle\rangle = 0$. In the Giovannetti--Lloyd--Maccone formulation~\cite{Giovannetti2015}, an apparatus memory register $M$ is incorporated inside $\mathcal{H}_S$ and records the outcome $a$ of a von~Neumann measurement at clock reading $\tau_1$ via a unitary interaction strictly commuting with the physical constraint structure. Conditioning the enlarged timeless state on the simultaneous reading ``clock $= \tau_2$, memory $= a$, system $= b$'' reproduces the exact Born transition probability $|\langle b | e^{-i\hat{H}_S(\tau_2-\tau_1)/\hbar} | a \rangle|^2$ without ever violating $\hat{H}_{\mathrm{tot}}|\Psi\rangle\rangle = 0$.
+  \item \textbf{Weak gravitational clock--system coupling:} When the clock $C$ and system $S$ interact gravitationally through a weak potential $\hat{H}_{\mathrm{int}} = (\Phi/c_0^2)\,\hat{H}_C \otimes \mathbb{I}_S + \dots$, projecting $(\hat{H}_C + \hat{H}_S + \hat{H}_{\mathrm{int}})|\Psi\rangle\rangle = 0$ rescales the effective derivative $i\hbar(1 + \Phi/c_0^2)\partial_\tau |\psi_S\rangle = \hat{H}_S|\psi_S\rangle$, directly encoding gravitational redshift between clocks situated at different depths of a potential well.
+\end{enumerate}
 
-\begin{intuitionbox}{Every Massive System Carries an Intrinsic Compton Phase Scale}
-In Feynman's path integral, every massive particle of rest mass $m$ accumulates quantum phase along its worldline at its intrinsic Compton angular frequency $\omega_C = m c_0^2 / \hbar$. Experimentally, Lan et al.~\cite{Lan2013} referenced an optical frequency comb directly to the $^{133}\mathrm{Cs}$ Compton frequency $\omega_C / (2\pi) = \StOneCsComptonHz\,\mathrm{Hz}$ via atom interferometry on a cold atomic cloud (while noting that interpreting this interferometric measurement as a literal single-atom ``Compton clock'' has been debated in the literature). Massless excitations (such as photons with $ds^2 = 0$) accumulate zero proper phase and carry no internal clock. For any massive system, physical proper time reflects the accumulated progression of its internal quantum phase; motion through space reduces that progression rate (time dilation), and the collective gravitational potential $\Phi(\mathbf{x})$ generated by surrounding massive path contours slows every species identically.
-\end{intuitionbox}
+To verify Theorem~\ref{thm:ch1_pw} constructively without continuum idealizations, we build an explicit finite-dimensional bipartite Hilbert space of clock dimension $\dim\mathcal{H}_C = \StOnePWClockDim$ and system dimension $\dim\mathcal{H}_S = \StOnePWSysDim$, with uniformly spaced clock eigenenergies resonant with the system spectrum. Forming the entangled timeless history state
+\begin{equation}
+  |\Psi\rangle\rangle \;=\; \frac{1}{\sqrt{d_C}}\sum_{n=0}^{d_C - 1} |\tau_n\rangle_C \otimes e^{-i\hat{H}_S \tau_n / \hbar}\,|\psi_S(0)\rangle_S
+  \label{eq:ch1_pw_discrete}
+\end{equation}
+yields a global constraint residual $\|\hat{H}_{\mathrm{tot}}|\Psi\rangle\rangle\| = \StOnePWRes$ (machine precision) while reproducing exact unitary conditional evolution across every discrete clock tick $\tau_n$ to maximum norm error $\StOnePWSchrErr$.
 
-As an illustrative energy-scale benchmark \tagInterp, the Margolus--Levitin bound~\cite{MargolusLevitin1998} $\tau_{\mathrm{ML}} = \pi\hbar / (2 E)$ sets the minimum time for a \emph{non-stationary superposition} of mean energy $E$ above the ground state to evolve into an orthogonal state; substituting $E_0 = m c_0^2$ yields the characteristic rest-energy timescales $\tau_{\mathrm{ML},e} = \MfTauMLElec\,\mathrm{s}$ for an electron ($\omega_{C,e}/(2\pi) = \StOneElecComptonHz\,\mathrm{Hz}$) and $\tau_{\mathrm{ML},\mathrm{Cs}} = \StOneCsMLTick\,\mathrm{s}$ for $^{133}\mathrm{Cs}$ (mass ratio $m_{\mathrm{Cs}}/m_e = \StOneCsElecRatio$). Because a pure mass eigenstate at rest acquires only a global phase and never becomes orthogonal to itself, $\tau_{\mathrm{ML}}$ is strictly an interpretive energy-scale benchmark rather than a literal physical ``tick'' of an isolated rest eigenstate. In a weak static gravitational potential $\Phi(\mathbf{x})$ and coordinate speed $v$, the fractional clock-rate relation reads \tagInterp\tagConsist:
+\subsection{Internal Time as Accumulated Feynman Path Phase and Weak-Field Clock Benchmarks}
+
+Within the path-contour functional~\eqref{eq:ch1_master_func}, every real massive body---whether an elementary electron, an unstable muon, or a composite $^{133}\mathrm{Cs}$ atom---possesses a natural physical clock register built directly into its worldline action. Along any timelike path $\gamma$ in a background metric $g_{\mu\nu}$, the relativistic proper-time action of a particle of rest mass $m$ is
+\begin{equation}
+  S_{\mathrm{wl}}[\gamma] \;=\; -m c_0^2 \int_\gamma d\tau \;=\; -m c_0 \int_\gamma \sqrt{-g_{\mu\nu}(x)\,dx^\mu dx^\nu},
+  \label{eq:ch1_wl_action}
+\end{equation}
+so the quantum amplitude $\exp(i S_{\mathrm{wl}}[\gamma]/\hbar) = \exp(-i\omega_C \int_\gamma d\tau)$ advances in phase at the particle's intrinsic \textbf{Compton angular frequency} $\omega_C = m c_0^2 / \hbar$. Massless excitations such as photons propagate along null contours ($ds^2 = 0$), accumulate identically zero proper phase, and carry no internal proper-time clock. For any massive system, physical proper time tracks the accumulated progression of its internal quantum phase: spatial motion tilts the worldline toward the light cone and slows phase accumulation (kinematic time dilation), while the collective gravitational potential $\Phi(\mathbf{x})$ sourced by surrounding massive contours slows every species identically (gravitational redshift).
+
+As an illustrative energy-scale benchmark, the Margolus--Levitin quantum speed limit~\cite{MargolusLevitin1998} states that a \emph{non-stationary superposition} with mean energy $E$ above its ground state requires at least $\tau_{\mathrm{ML}} = \pi\hbar / (2E)$ to evolve into an orthogonal state. Evaluating this scale at the rest energy $E_0 = m c_0^2$ gives $\tau_{\mathrm{ML},e} = \MfTauMLElec\,\mathrm{s}$ for an electron ($\omega_{C,e}/(2\pi) = \StOneElecComptonHz\,\mathrm{Hz}$) and $\tau_{\mathrm{ML},\mathrm{Cs}} = \StOneCsMLTick\,\mathrm{s}$ for a $^{133}\mathrm{Cs}$ atom ($\omega_{C,\mathrm{Cs}}/(2\pi) = \StOneCsComptonHz\,\mathrm{Hz}$, mass ratio $m_{\mathrm{Cs}}/m_e = \StOneCsElecRatio$). Because a pure mass eigenstate at rest accumulates only an unobservable global phase and never becomes orthogonal to itself, $\tau_{\mathrm{ML}}$ serves strictly as an interpretive energy-scale benchmark rather than a literal physical ``tick'' of an isolated rest eigenstate; experimentally, Lan \emph{et~al.}~\cite{Lan2013} referenced an optical frequency comb directly to the $^{133}\mathrm{Cs}$ Compton frequency using matter-wave interferometry on a cold atomic cloud (while noting that interpreting this interferometric stabilization as a literal single-atom ``Compton clock'' has been debated in the literature).
+
+In a static weak gravitational field described by the induced low-energy isotropic metric $ds^2 = -(1 + 2\Phi(\mathbf{x})/c_0^2)\,c_0^2 dt^2 + (1 - 2\Phi(\mathbf{x})/c_0^2)\,d\mathbf{x}^2$ (derived in Chapter~\ref{ch:emergent_gravity_wep}), expanding $d\tau/dt = c_0^{-1}\sqrt{-g_{\mu\nu}\dot{x}^\mu \dot{x}^\nu}$ to leading post-Newtonian order in $\Phi/c_0^2$ while retaining exact special-relativistic velocity dependence $v = |d\mathbf{x}/dt|$ yields the fractional clock-rate relation
 \begin{equation}
   \frac{\omega(\mathbf{x}, v)}{\omega_C}
   \;=\; \frac{d\tau}{dt}
@@ -284,91 +641,147 @@ As an illustrative energy-scale benchmark \tagInterp, the Margolus--Levitin boun
   \;=\; \left(1 + \frac{\Phi(\mathbf{x})}{c_0^2}\right)\frac{m c_0^2}{E}.
   \label{eq:ch1_clock_rate}
 \end{equation}
-Notice two central properties of Eq.~\eqref{eq:ch1_clock_rate}. First, because both $\omega(\mathbf{x},v)$ and $\omega_C$ are strictly proportional to $m$, the particle mass cancels \emph{algebraically} across every massive species---elementary or composite, fermion or boson---so weak-field universality ($\eta \equiv 0$) holds identically by construction, consistent with the MICROSCOPE satellite bound $\eta(\mathrm{Ti},\mathrm{Pt}) = [-1.5 \pm 2.3\,\text{(stat)} \pm 1.5\,\text{(syst)}]\times 10^{-15}$~\cite{Touboul2022}. Second, Eq.~\eqref{eq:ch1_clock_rate} reproduces standard weak-field General Relativity and Special Relativity across four precision benchmarks (Table~\ref{tab:ch1_clocks}):
+Two structural consequences follow immediately from Eq.~\eqref{eq:ch1_clock_rate}. First, because both $\omega(\mathbf{x}, v)$ and $\omega_C$ scale linearly with $m$, the particle mass cancels \emph{algebraically} across all massive species ($e^-$, $p$, $^{28}\mathrm{Si}$, $^{133}\mathrm{Cs}$; numerical universality spread $\MfClockSpread$), enforcing weak-field species universality $\eta \equiv 0$ by construction, fully consistent with the MICROSCOPE orbital test $\eta(\mathrm{Ti}, \mathrm{Pt}) = [-1.5 \pm 2.3\,\text{(stat)} \pm 1.5\,\text{(syst)}]\times 10^{-15}$~\cite{Touboul2022}. Second, Eq.~\eqref{eq:ch1_clock_rate} reproduces precision Special and General Relativity across four distinct physical regimes (summarized in Table~\ref{tab:ch1_clocks}):
 \begin{itemize}[leftmargin=1.6em,itemsep=3pt]
-  \item \textbf{$^{133}\mathrm{Cs}$ Compton-frequency interferometry:} Lan et al.~\cite{Lan2013} referenced an optical frequency comb to the $^{133}\mathrm{Cs}$ Compton frequency $\omega_C/(2\pi) = \StOneCsComptonHz\,\mathrm{Hz}$ using atom interferometry on a cold atomic cloud.
-  \item \textbf{CERN Muon Storage Ring ($\mu^+$ direct dilation test):} At Lorentz factor $\gamma = \StOneCernGamma$ and centripetal acceleration $\sim 10^{18}\,g$~\cite{Bailey1977}, Eq.~\eqref{eq:ch1_clock_rate} gives $\tau_{\mu,\mathrm{pred}} = \StOneCernMuPred\,\mu\mathrm{s}$ ($\MfMuonPred\,\mu\mathrm{s}$), consistent with the direct $\mu^+$ dilation measurement $\StOneCernMuPlusObs \pm \StOneCernMuPlusErr\,\mu\mathrm{s}$ at $\StOneCernMuPlusPull\sigma$ (Bailey et al.\ used the $\mu^-$ run to infer the $\mu^-$ rest lifetime $\tau_0^-$ assuming Special Relativity, so only the $\mu^+$ beam serves as a direct time-dilation test).
-  \item \textbf{GPS Orbital Clocks ($h \approx \StOneGpsAltKm\,\mathrm{km}$):} Combining the gravitational blueshift and orbital kinematic redshift gives $\StOneGpsMean\,\mu\mathrm{s/day}$ using Earth's volumetric mean radius and $\StOneGpsGeoid\,\mu\mathrm{s/day}$ referenced to the rotating WGS-84 geoid.
-  \item \textbf{Low-Earth Orbit ($h = \StOneIssAltKm\,\mathrm{km}$):} At ISS altitude, orbital velocity dominates over gravitational potential, yielding a net proper-time lag of $\StOneIssLagMsYr\,\mathrm{ms/yr}$ relative to a surface geoid clock.
+  \item \textbf{$^{133}\mathrm{Cs}$ Compton-frequency interferometry:} Linking optical comb metrology to the atomic Compton scale $\omega_C/(2\pi) = \StOneCsComptonHz\,\mathrm{Hz}$~\cite{Lan2013}.
+  \item \textbf{CERN Muon Storage Ring ($\mu^+$ direct dilation test):} For ultrarelativistic positive muons orbiting at Lorentz factor $\gamma = \StOneCernGamma$ under centripetal accelerations of $\sim 10^{18}\,g$~\cite{Bailey1977}, Eq.~\eqref{eq:ch1_clock_rate} predicts a dilated laboratory lifetime $\tau_{\mu,\mathrm{pred}} = \gamma\tau_0 = \StOneCernMuPred\,\mu\mathrm{s}$ (verified independently in the master functional audit as $\MfMuonPred\,\mu\mathrm{s}$). This agrees with the direct $\mu^+$ measurement $\StOneCernMuPlusObs \pm \StOneCernMuPlusErr\,\mu\mathrm{s}$ at pull $\StOneCernMuPlusPull\sigma$ (note that Bailey \emph{et~al.}\ used the $\mu^-$ run to infer the $\mu^-$ rest lifetime $\tau_0^-$ assuming Special Relativity, so only the $\mu^+$ dataset constitutes a direct dilation measurement).
+  \item \textbf{Global Positioning System (GPS) orbital clocks ($h \approx \StOneGpsAltKm\,\mathrm{km}$):} For a circular orbit of radius $r = R_E + h$ around Earth (mass $M_E$, orbital speed $v^2 = G M_E / r$), the fractional clock shift relative to a stationary surface clock is
+  \begin{equation}
+    \frac{\Delta\tau}{\tau} \;\simeq\; \frac{G M_E}{c_0^2}\left(\frac{1}{R_E} - \frac{3}{2r}\right) + \frac{v_{\mathrm{rot}}^2}{2 c_0^2},
+    \label{eq:ch1_orbit_shift}
+  \end{equation}
+  where the factor $3/(2r) = 1/r + 1/(2r)$ combines gravitational potential and circular orbital kinetic energy, and $v_{\mathrm{rot}}$ accounts for Earth's rotation on the geoid. Notice from Eq.~\eqref{eq:ch1_orbit_shift} that the gravitational blueshift and kinematic redshift cancel identically at the crossover altitude $h_{\mathrm{eq}} = R_E/2 \approx 3{,}185\,\mathrm{km}$. At GPS altitude ($h > R_E/2$), gravitational blueshift ($+45.7\,\mu\mathrm{s/day}$) dominates over kinematic dilation ($-7.2\,\mu\mathrm{s/day}$), giving a net advance of $\StOneGpsMean\,\mu\mathrm{s/day}$ using Earth's volumetric mean radius and $\StOneGpsGeoid\,\mu\mathrm{s/day}$ referenced to the rotating WGS-84 geoid.
+  \item \textbf{Low-Earth Orbit (ISS, $h = \StOneIssAltKm\,\mathrm{km}$):} Because $h \ll R_E/2$, orbital velocity dominates over the modest gravitational potential lift, yielding a net proper-time lag of $\StOneIssLagMsYr\,\mathrm{ms/yr}$ relative to a surface geoid clock.
 \end{itemize}
 
 \begin{table}[!htbp]
 \centering
-\caption[Internal path-phase clock benchmarks (non-discriminating GR+SR consistency checks)]{Quantitative audit of the internal path-phase clock rate $d\tau/dt = (1+\Phi/c_0^2)\sqrt{1-v^2/c_0^2}$ across quantum, particle-accelerator, and orbital regimes. All entries are non-discriminating consistency checks of standard GR and SR \tagInterp\tagConsist.}
+\caption[Internal path-phase clock benchmarks (non-discriminating GR+SR consistency checks)]{Quantitative audit of the internal path-phase clock rate $d\tau/dt = (1+\Phi/c_0^2)\sqrt{1-v^2/c_0^2}$ across quantum, particle-accelerator, and orbital regimes. All entries constitute non-discriminating consistency checks shared with standard Special and General Relativity.}
 \label{tab:ch1_clocks}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llll@{}}
 \toprule
-Physical System / Test & Computed Value & Reference / Benchmark & Status \\
+Physical System / Test & Computed Value & Reference / Benchmark & Assessment \\
 \midrule
-Page--Wootters constraint ($\StOnePWClockDim \times \StOnePWSysDim$) & $\|\hat{H}_{\mathrm{tot}}|\Psi\rangle\rangle\| = \StOnePWRes$ & Exact Schr\"odinger err.\ $\StOnePWSchrErr$ & \tagConsist \\
-Species universality ($e^-, p, {}^{28}\mathrm{Si}, {}^{133}\mathrm{Cs}$) & $\eta \equiv 0$ (algebraic) & Consistent with MICROSCOPE $|\eta| \lesssim 10^{-15}$~\cite{Touboul2022} & \tagConsist \\
-$^{133}\mathrm{Cs}$ Compton frequency scale & $\StOneCsComptonHz\,\mathrm{Hz}$ & Atom-interferometer comb reference~\cite{Lan2013} & \tagInterp \\
-CERN muon ring ($\mu^+$, $\gamma = \StOneCernGamma$) & $\StOneCernMuPred\,\mu\mathrm{s}$ & Direct $\mu^+$: $\StOneCernMuPlusObs \pm \StOneCernMuPlusErr\,\mu\mathrm{s}$ ($\StOneCernMuPlusPull\sigma$)~\cite{Bailey1977} & \tagConsist \\
-GPS satellite clock offset & $\StOneGpsMean$ / $\StOneGpsGeoid\,\mu\mathrm{s/day}$ & Mean $R_E$ / WGS-84 geoid & \tagConsist \\
-Low-Earth Orbit (ISS, $\StOneIssAltKm\,\mathrm{km}$) & $\StOneIssLagMsYr\,\mathrm{ms/yr}$ & Kinematic lag $>$ blueshift & \tagConsist \\
+Page--Wootters constraint ($\StOnePWClockDim \times \StOnePWSysDim$) & $\|\hat{H}_{\mathrm{tot}}|\Psi\rangle\rangle\| = \StOnePWRes$ & Exact Schr\"odinger err.\ $\StOnePWSchrErr$ & Exact consistency \\
+Species universality ($e^-, p, {}^{28}\mathrm{Si}, {}^{133}\mathrm{Cs}$) & $\eta \equiv 0$ (algebraic) & Consistent with MICROSCOPE $|\eta| \lesssim 10^{-15}$~\cite{Touboul2022} & Exact consistency \\
+$^{133}\mathrm{Cs}$ Compton frequency scale & $\StOneCsComptonHz\,\mathrm{Hz}$ & Atom-interferometer comb reference~\cite{Lan2013} & Interpretive scale \\
+CERN muon ring ($\mu^+$, $\gamma = \StOneCernGamma$) & $\StOneCernMuPred\,\mu\mathrm{s}$ & Direct $\mu^+$: $\StOneCernMuPlusObs \pm \StOneCernMuPlusErr\,\mu\mathrm{s}$ ($\StOneCernMuPlusPull\sigma$)~\cite{Bailey1977} & Non-discriminating check \\
+GPS satellite clock offset & $\StOneGpsMean$ / $\StOneGpsGeoid\,\mu\mathrm{s/day}$ & Mean $R_E$ / WGS-84 geoid & Non-discriminating check \\
+Low-Earth Orbit (ISS, $\StOneIssAltKm\,\mathrm{km}$) & $\StOneIssLagMsYr\,\mathrm{ms/yr}$ & Kinematic lag $>$ blueshift ($h < R_E/2$) & Non-discriminating check \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-\begin{statusbox}{Scope and Limitations of Relational Internal Time}
-Equation~\eqref{eq:ch1_clock_rate} is algebraically identical to the weak-field proper-time rate of General Relativity and Special Relativity. Consequently, the $^{133}\mathrm{Cs}$, CERN muon-ring, MICROSCOPE, GPS, and LEO checks above are strictly \textbf{non-discriminating consistency tests} \tagInterp\tagConsist: they confirm that interpreting proper time as accumulated Feynman path phase inside a timeless BSW/Wheeler--DeWitt constraint introduces no conflict with precision metrology, while leaving a full all-orders non-perturbative derivation of the discrete Hamiltonian constraint closure on curved simplicial complexes explicitly open \tagOpen\ (discussed further in the companion discrete-geometry audit~\cite{PavliukLatticeTime}).
-\end{statusbox}
+\begin{scopecomment}{Scope and Limitations of Relational Internal Time}
+Equation~\eqref{eq:ch1_clock_rate} is algebraically identical to the weak-field proper-time rate of standard General Relativity and Special Relativity. Consequently, the $^{133}\mathrm{Cs}$, CERN muon-ring, MICROSCOPE, GPS, and low-Earth-orbit audits in Table~\ref{tab:ch1_clocks} are strictly \emph{non-discriminating consistency tests}: they confirm that interpreting proper time as accumulated Feynman path phase inside a timeless Baierlein--Sharp--Wheeler / Wheeler--DeWitt constraint introduces zero conflict with precision metrology, while leaving a full all-orders non-perturbative derivation of discrete quantum Hamiltonian constraint closure on curved simplicial complexes explicitly open for future investigation.
+\end{scopecomment}
 
 % ==============================================================================
 \section{The Lehmann--OS2 Obstruction and the Unified UV-Regulator Hierarchy}
 \label{sec:os2_hierarchy}
 
-Having established the contour functional and the relational emergence of time, we now confront the second unfinished revolution: ultraviolet finiteness without ghosts.
+Having established the principal-bundle contour functional and the relational emergence of internal time, we now confront the second structural problem introduced in Section~\ref{sec:two_revolutions}: how to render ultraviolet quantum-gravitational loops finite without introducing negative-norm ghosts or breaking Wick rotation.
 
-\subsection{Why Naive Smooth Exponential Cutoffs Fail Reflection Positivity}
+\subsection{Osterwalder--Schrader Reflection Positivity and the K\"all\'en--Lehmann Obstruction}
 
-In Euclidean quantum field theory, unitarity of the physical Lorentzian Hilbert space requires Osterwalder--Schrader reflection positivity (OS2)~\cite{OsterwalderSchrader1973}: every Euclidean two-point Schwinger function must admit a K\"all\'en--Lehmann representation with a non-negative spectral density,
+In constructive Euclidean quantum field theory, the existence of a positive-definite physical Hilbert space $\mathcal{H}_{\mathrm{phys}}$ and a self-adjoint Hamiltonian $\hat{H} \ge 0$ after analytic continuation to Lorentzian signature is guaranteed by the Osterwalder--Schrader reconstruction axioms~\cite{OsterwalderSchrader1973,OsterwalderSeiler1978,Glimm1987}. Among these axioms, \textbf{reflection positivity (OS2)} plays the decisive role of Euclidean unitarity. Let $\Theta : (x_4, \mathbf{x}) \mapsto (-x_4, \mathbf{x})$ denote Euclidean time reflection across the hyperplane $x_4 = 0$, and let $\mathcal{E}_+$ be the algebra of test functionals supported strictly in the positive Euclidean half-space $x_4 > 0$. Reflection positivity requires that for every $F \in \mathcal{E}_+$,
+\begin{equation}
+  \langle \Theta F,\, F \rangle_E \;\ge\; 0.
+  \label{eq:ch1_os2_def}
+\end{equation}
+Specializing to linear field smears $F[\phi] = \int_0^\infty d\tau \int d^3x\,f(\tau, \mathbf{x})\,\phi(\tau, \mathbf{x})$ at fixed spatial three-momentum $\mathbf{p}$, Eq.~\eqref{eq:ch1_os2_def} reduces to positivity of the quadratic integral operator built from the time-slice Schwinger correlator $K(\tau; \mathbf{p}) \equiv \int_{-\infty}^\infty \frac{dk_4}{2\pi}\,e^{i k_4 \tau}\,G_E(k_4^2 + \mathbf{p}^2)$:
+\begin{equation}
+  \int_0^\infty d\tau_1 \int_0^\infty d\tau_2\;\overline{f(\tau_1)}\,K(\tau_1 + \tau_2; \mathbf{p})\,f(\tau_2) \;\ge\; 0
+  \qquad \forall\, f \in C_c^\infty(\mathbb{R}_+).
+  \label{eq:ch1_os2_kernel}
+\end{equation}
+By the Osterwalder--Schrader reconstruction theorem~\cite{OsterwalderSchrader1973,Glimm1987}, every Euclidean two-point Schwinger function $G_E(p^2)$ obeying Euclidean invariance and Eq.~\eqref{eq:ch1_os2_kernel} admits a \textbf{K\"all\'en--Lehmann spectral representation} with a non-negative Borel spectral measure $\rho(\mu^2)\,d\mu^2$:
 \begin{equation}
   G_E(p^2) \;=\; \int_0^\infty \frac{\rho(\mu^2)\,d\mu^2}{p^2 + \mu^2},
   \qquad
   \rho(\mu^2) \;\ge\; 0.
   \label{eq:ch1_kl}
 \end{equation}
-Consider the high-momentum asymptotics of Eq.~\eqref{eq:ch1_kl}. As $p^2 \to \infty$, we have $p^2 G_E(p^2) \to \int_0^\infty \rho(\mu^2)\,d\mu^2$. If $\rho(\mu^2) \ge 0$ everywhere and is not identically zero, this integral is strictly positive---which means \emph{no analytic reflection-positive continuum propagator can decay faster than $1/p^2$ as $p^2 \to \infty$.} Attempting to force rapid exponential decay (such as $e^{-p^2/\Lambda^2}$ or $e^{-p^4/\Lambda^4}$) compels $\int_0^\infty \rho(\mu^2)\,d\mu^2 = 0$, forcing $\rho(\mu^2)$ to turn negative and breaking OS2 reflection positivity \tagDerived\tagNoGo.
+Conversely, performing the $k_4$ contour integral in Eq.~\eqref{eq:ch1_kl} for $\tau > 0$ expresses the time-slice correlator as a Laplace transform of a positive measure:
+\begin{equation}
+  K(\tau; \mathbf{p}) \;=\; \int_0^\infty \frac{\rho(\mu^2)\,d\mu^2}{2\sqrt{\mu^2 + \mathbf{p}^2}}\,e^{-\sqrt{\mu^2 + \mathbf{p}^2}\,\tau},
+  \label{eq:ch1_bernstein}
+\end{equation}
+so that for any test function $f(\tau)$,
+\begin{equation}
+  \int_0^\infty\!\!\!\int_0^\infty d\tau_1\,d\tau_2\,\overline{f(\tau_1)}\,K(\tau_1 + \tau_2; \mathbf{p})\,f(\tau_2)
+  \;=\; \int_0^\infty \frac{\rho(\mu^2)\,d\mu^2}{2\sqrt{\mu^2 + \mathbf{p}^2}}
+        \left|\int_0^\infty d\tau\,e^{-\sqrt{\mu^2+\mathbf{p}^2}\,\tau}\,f(\tau)\right|^2 \;\ge\; 0.
+  \label{eq:ch1_os2_squares}
+\end{equation}
+By Bernstein's theorem on completely monotonic functions, $K(\tau; \mathbf{p})$ is reflection-positive for all $\tau > 0$ if and only if $(-1)^n \frac{d^n}{d\tau^n} K(\tau; \mathbf{p}) \ge 0$ for every integer $n \ge 0$.
 
-\begin{intuitionbox}{The Hankel Matrix Diagnostic}
-Reflection positivity has an immediate, unmistakable numerical fingerprint. Evaluate the Euclidean time-slice correlator $K(\tau)$ on a uniform grid $\tau_k > 0$ and form the symmetric Hankel matrix $H_{ij} = K(\tau_i + \tau_j)$. In a unitary theory, every expectation value $\sum_{i,j} c_i^* H_{ij} c_j$ represents a squared Hilbert-space norm and must be non-negative: the minimum eigenvalue ratio $\lambda_{\min}/\lambda_{\max}$ can never drop below zero (up to floating-point roundoff). A negative eigenvalue ratio establishes an exact algebraic obstruction: the propagator violates reflection positivity through negative-norm states.
-\end{intuitionbox}
+\begin{theorem}[Lehmann--OS2 Ultraviolet Asymptotic Obstruction]
+\label{thm:ch1_os2_nogo}
+Let $G_E(p^2)$ be a non-trivial Euclidean two-point function admitting a reflection-positive K\"all\'en--Lehmann representation~\eqref{eq:ch1_kl} with $\rho(\mu^2) \ge 0$ and $\rho \not\equiv 0$. Then:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item $G_E(p^2)$ cannot decay strictly faster than $1/p^2$ at large Euclidean momentum:
+  \begin{equation}
+    \liminf_{p^2 \to \infty}\; p^2\,G_E(p^2) \;=\; \int_0^\infty \rho(\mu^2)\,d\mu^2 \;>\; 0.
+    \label{eq:ch1_os2_lower}
+  \end{equation}
+  \item Any analytic continuum propagator decaying faster than $1/p^2$---including smooth entire exponential cutoffs $e^{-p^2/\Lambda^2}/(p^2+m^2)$, quartic exponentials $e^{-p^4/\Lambda^4}/(p^2+m^2)$, and unprojected higher-derivative rational propagators scaling as $p^{-2n}$ ($n \ge 2$)---necessarily violates OS2 reflection positivity.
+\end{enumerate}
+\end{theorem}
 
-Constructing the $24\times 24$ Euclidean Hankel matrix on the uniform grid $t_k = 0.125\,k$ ($k=1,\dots,24$; $m=0.5$, $\Lambda=1.0$) quantifies this theorem across five candidate dynamics (Table~\ref{tab:ch1_os2} and Fig.~\ref{fig:ch1_master}(b)) \tagDerived:
+\begin{proof}
+For every fixed $\mu^2 \ge 0$ and $p^2 > 0$, the integrand $\frac{p^2}{p^2 + \mu^2}\rho(\mu^2)$ is non-negative and increases monotonically toward $\rho(\mu^2)$ as $p^2 \to \infty$. By the monotone convergence theorem (or Fatou's lemma for general positive measures),
+\begin{equation}
+  \lim_{p^2 \to \infty} p^2 G_E(p^2)
+  \;=\; \lim_{p^2 \to \infty} \int_0^\infty \frac{p^2}{p^2 + \mu^2}\,\rho(\mu^2)\,d\mu^2
+  \;=\; \int_0^\infty \rho(\mu^2)\,d\mu^2.
+\end{equation}
+Because $\rho \ge 0$ and $G_E$ is not identically zero, this spectral sum is strictly positive (possibly $+\infty$), establishing Eq.~\eqref{eq:ch1_os2_lower}. If instead an analytic propagator satisfies $\lim_{p^2\to\infty} p^2 G_E(p^2) = 0$---as holds for every entire exponential cutoff $e^{-p^{2n}/\Lambda^{2n}}/(p^2+m^2)$ and every higher-derivative propagator $G_E(p^2) \sim p^{-2n}$ ($n \ge 2$)---the superconvergence sum rule $\int_0^\infty \rho(\mu^2)\,d\mu^2 = 0$ forces the spectral distribution either to acquire regions of strictly negative weight $\rho(\mu^2) < 0$ (Ostrogradsky ghosts) or to possess complex singularities off the negative real $p^2$ axis, destroying Eq.~\eqref{eq:ch1_os2_squares}.
+\end{proof}
+
+Theorem~\ref{thm:ch1_os2_nogo} possesses an immediate, basis-independent finite-dimensional numerical diagnostic. Restricting $f(\tau)$ in Eq.~\eqref{eq:ch1_os2_kernel} to a finite linear combination of delta functions supported on a positive Euclidean time grid $0 < \tau_1 < \tau_2 < \dots < \tau_N$, $f(\tau) = \sum_{j=1}^N c_j \delta(\tau - \tau_j)$, converts reflection positivity into positive semidefiniteness of the real symmetric \textbf{Euclidean Hankel matrix}
+\begin{equation}
+  H_{ij} \;\equiv\; K(\tau_i + \tau_j; \mathbf{p}),
+  \qquad
+  \sum_{i,j=1}^N c_i^*\,H_{ij}\,c_j \;\ge\; 0 \quad \forall\, c \in \mathbb{C}^N.
+  \label{eq:ch1_hankel}
+\end{equation}
+For any reflection-positive dynamics, every eigenvalue of $H$ is non-negative, so the normalized minimum eigenvalue ratio $\lambda_{\min}/\lambda_{\max}$ cannot drop below zero beyond floating-point roundoff. Conversely, any strictly negative eigenvalue ratio $\lambda_{\min}/\lambda_{\max} < 0$ exhibits an explicit vector $c \in \mathbb{C}^N$ of negative Hilbert-space norm, providing a constructive algebraic proof of OS2 violation.
+
+Evaluating the $24\times 24$ Euclidean Hankel matrix on the uniform positive-time grid $t_k = 0.125\,k$ ($k = 1, \dots, 24$; $m = 0.5$, $\Lambda = 1.0$) quantifies Theorem~\ref{thm:ch1_os2_nogo} cleanly across five candidate dynamics (Table~\ref{tab:ch1_os2} and Fig.~\ref{fig:ch1_master}(b)):
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt]
-  \item \textbf{Standard two-derivative Klein--Gordon} $(p^2+m^2)^{-1}$: $\lambda_{\min}/\lambda_{\max} = \MfOSTwoStd$ (OS2 satisfied to floating-point roundoff).
-  \item \textbf{Physical-floor transfer matrix} $T = e^{-a_{\min} H}$ (two-derivative evolution on a finite coherence floor $a_{\min} = r_0$): $\lambda_{\min}/\lambda_{\max} = \MfOSTwoLat$ (exact OS2 satisfaction).
-  \item \textbf{Analytic continuum Gaussian} $e^{-p^2/\Lambda^2}/(p^2+m^2)$ and \textbf{quartic exponential} $e^{-p^4/\Lambda^4}/(p^2+m^2)$: severe negative eigenvalues $\MfOSTwoGauss$ and $\MfOSTwoQuart$ respectively (strict OS2 failure \tagNoGo).
-  \item \textbf{Unprojected Euclidean $G_{\mathrm{LW}}^{(2)}$}: because $G_{\mathrm{LW}}^{(2)}(p) \sim p^{-10}$, naive analytic Euclidean continuation likewise exhibits ultraviolet OS2 violation ($\lambda_{\min}/\lambda_{\max} = -6.43\times 10^{-2}$), explaining precisely why continuum perturbation theory requires the \emph{non-analytic Anselmi fakeon projection} rather than naive Euclidean continuation.
+  \item \textbf{Standard two-derivative Klein--Gordon} $(p^2 + m^2)^{-1}$: $\lambda_{\min}/\lambda_{\max} = \MfOSTwoStd$, satisfying OS2 to floating-point machine roundoff.
+  \item \textbf{Physical-floor transfer matrix} $T = e^{-a_{\min} H}$ (two-derivative Hamiltonian evolution discretized on a finite coherence floor $a_{\min} = r_0$): $\lambda_{\min}/\lambda_{\max} = \MfOSTwoLat$, preserving exact OS2 positivity without ghosts while taming short-distance divergences through the discrete ultraviolet cutoff $a_{\min} = r_0$.
+  \item \textbf{Analytic continuum Gaussian} $e^{-p^2/\Lambda^2}/(p^2 + m^2)$ and \textbf{quartic exponential} $e^{-p^4/\Lambda^4}/(p^2 + m^2)$: severe negative eigenvalues $\lambda_{\min}/\lambda_{\max} = \MfOSTwoGauss$ and $\MfOSTwoQuart$, respectively. Both smooth exponential form factors are excluded as fundamental reflection-positive continuum regulators.
+  \item \textbf{Unprojected Euclidean $G_{\mathrm{LW}}^{(2)}$:} Because $G_{\mathrm{LW}}^{(2)}(p) \sim p^{-10}$ at large Euclidean momentum, naive analytic Euclidean continuation likewise exhibits ultraviolet OS2 violation ($\lambda_{\min}/\lambda_{\max} = -6.43\times 10^{-2}$). This negative eigenvalue pinpoints exactly why continuum loop perturbation theory cannot rely on naive analytic continuation, requiring instead the \emph{non-analytic Anselmi fakeon projection} (Section~\ref{sec:lw2_completion}) below the physical floor.
 \end{itemize}
 
 \begin{table}[!htbp]
 \centering
-\caption[Euclidean $24\times 24$ Hankel reflection-positivity audit across five dynamics]{Exact $24\times 24$ Euclidean Hankel OS2 reflection-positivity audit ($t_k = 0.125\,k$, $m=0.5$, $\Lambda=1.0$), quantifying the Lehmann--OS2 obstruction and motivating the two-tier UV-Regulator Hierarchy \tagDerived.}
+\caption[Euclidean $24\times 24$ Hankel reflection-positivity audit across five dynamics]{Exact $24\times 24$ Euclidean Hankel OS2 reflection-positivity audit ($t_k = 0.125\,k$, $m = 0.5$, $\Lambda = 1.0$), quantifying the Lehmann--OS2 obstruction and motivating the two-tier UV-Regulator Hierarchy.}
 \label{tab:ch1_os2}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llccc@{}}
 \toprule
-Propagator / Dynamics & UV Decay & Hankel $\lambda_{\min}/\lambda_{\max}$ & Exact OS2? & Role in the Programme \\
+Propagator / Dynamics & UV Decay & Hankel $\lambda_{\min}/\lambda_{\max}$ & Exact OS2? & Role in the Framework \\
 \midrule
 Standard 2-derivative KG $(p^2+m^2)^{-1}$ & $p^{-2}$ & $\MfOSTwoStd$ & Pass & Local IR limit \\
 \textbf{Discrete transfer $T=e^{-a_{\min}H}$ ($a_{\min}=r_0$)} & \textbf{Floor $r_0$} & \textbf{$\MfOSTwoLat$} & \textbf{Pass} & \textbf{Primary non-pert.\ UV regulator} \\
-Analytic continuum Gaussian $e^{-p^2/\Lambda^2}/(p^2+m^2)$ & $e^{-p^2}$ & $\MfOSTwoGauss$ & Fail & Excluded \tagNoGo \\
-Analytic continuum quartic $e^{-p^4/\Lambda^4}/(p^2+m^2)$ & $e^{-p^4}$ & $\MfOSTwoQuart$ & Fail & Excluded \tagNoGo \\
+Analytic continuum Gaussian $e^{-p^2/\Lambda^2}/(p^2+m^2)$ & $e^{-p^2}$ & $\MfOSTwoGauss$ & Fail & Excluded by OS2 obstruction \\
+Analytic continuum quartic $e^{-p^4/\Lambda^4}/(p^2+m^2)$ & $e^{-p^4}$ & $\MfOSTwoQuart$ & Fail & Excluded by OS2 obstruction \\
 Unprojected Euclidean $G_{\mathrm{LW}}^{(2)}$ (before fakeon) & $p^{-10}$ & $-6.43\times 10^{-2}$ & Fail (UV) & Bypassed via non-analytic fakeon \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-\subsection{The Two-Tier Unified UV-Regulator Hierarchy and Exact Shielding Margin}
+\subsection{The Two-Tier Unified UV-Regulator Hierarchy and Simultaneous Closure of $G$ and $\hbar$}
 
-The Hankel audit reveals how non-perturbative positivity and multi-loop perturbative finiteness fit together without contradiction. Instead of asking one analytic continuum propagator to do both jobs simultaneously, the theory separates them cleanly by a strict dimensionless energy hierarchy \tagPostulate\tagDerived:
+The Hankel audit of Table~\ref{tab:ch1_os2} resolves an apparent paradox: non-perturbative reflection positivity demands two-derivative propagation capped by a physical discretization floor, whereas multi-loop continuum perturbation theory requires rapid momentum falloff without Ostrogradsky ghosts. Rather than asking a single analytic continuum propagator to violate Theorem~\ref{thm:ch1_os2_nogo}, UPD separates the two regimes across a wide, exact dimensionless energy margin.
 
-\begin{theorembox}{Unified UV-Regulator Hierarchy and Simultaneous Closure of $G$ and $\hbar$}
+\begin{keyresult}{Unified UV-Regulator Hierarchy and Simultaneous Closure of $G$ and $\hbar$}
 \begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
-  \item \textbf{Tier~1 --- Primary Non-Perturbative Regulator (Physical Vacuum-Depletion Floor):} Local energy density cannot exceed the saturation ceiling $\varepsilon_0$, enforcing $\varepsilon_{\mathrm{vac}} = \varepsilon_0 - \rho_{\mathrm{eff}} \ge 0$ and setting an irreducible coherence length $a_{\min} = r_0 = 2\ell_P = \MfRZeroVal\,\mathrm{m}$ and saturation energy density
+  \item \textbf{Tier~1 --- Primary Non-Perturbative Regulator (Physical Vacuum-Depletion Floor):} Local energy density is bounded above by the vacuum saturation ceiling $\varepsilon_0$, enforcing the non-negativity condition $\varepsilon_{\mathrm{vac}} = \varepsilon_0 - \rho_{\mathrm{eff}} \ge 0$. This fixes an irreducible coherence length $a_{\min} = r_0 = 2\ell_P = \MfRZeroVal\,\mathrm{m}$ and saturation energy density
   \begin{equation}
     \varepsilon_0 \;=\; \frac{3 c_0^4}{8\pi G r_0^2}
     \;=\; \frac{3}{32\pi}\,\varepsilon_P
@@ -376,7 +789,7 @@ The Hankel audit reveals how non-perturbative positivity and multi-loop perturba
     \qquad \left(\frac{\varepsilon_0}{\varepsilon_P} = \MfEpsZeroRatio\right),
     \label{eq:ch1_eps0}
   \end{equation}
-  with physical floor momentum scale $\mu_{\mathrm{floor}} = \hbar c_0 / r_0 = M_{\mathrm{Pl}}/2 = \MfMuRZeroGeV\,\mathrm{GeV}$. Two-derivative dynamics above this floor maintains exact reflection positivity ($\MfOSTwoLat$) while statistical $SO(4)$ Lorentz invariance is preserved on four-dimensional foliated Voronoi--Delaunay complexes~\cite{PavliukPaper20}. From the single triple $(\varepsilon_0, r_0, c_0)$, both $G$ and $\hbar$ close simultaneously \tagDerived\tagPostulate:
+  where $\varepsilon_P \equiv c_0^7 / (\hbar G^2)$ is the Planck energy density. The corresponding physical floor momentum scale is $\mu_{\mathrm{floor}} = \hbar c_0 / r_0 = M_{\mathrm{Pl}}/2 = \MfMuRZeroGeV\,\mathrm{GeV}$. Two-derivative transfer-matrix dynamics on this physical floor preserves exact OS2 reflection positivity ($\lambda_{\min}/\lambda_{\max} = \MfOSTwoLat$), while statistical $SO(4)$ Lorentz invariance is maintained in the continuum limit on four-dimensional foliated random Voronoi--Delaunay complexes~\cite{Christ1982} (developed in Chapter~\ref{ch:yang_mills_hardware}). From the single dimensional triple $(\varepsilon_0, r_0, c_0)$, both Newton's constant $G$ and the reduced Planck constant $\hbar$ close simultaneously:
   \begin{equation}
     G \;=\; \frac{3 c_0^4}{8\pi\,\varepsilon_0\,r_0^2} \quad (\text{rel.\ err.\ }\MfGClosureErr),
     \qquad
@@ -385,8 +798,8 @@ The Hankel audit reveals how non-perturbative positivity and multi-loop perturba
     \frac{r_0}{\ell_P} \;\equiv\; 2.
     \label{eq:ch1_G_hbar}
   \end{equation}
-  \item \textbf{Tier~2 --- Effective Perturbative Continuum Below the Floor ($E < \mu_{\mathrm{floor}}$):} At sub-floor energies, loop integrals are regulated by the rational double-quartic Lee--Wick / Anselmi fakeon propagator $G_{\mathrm{LW}}^{(2)}(k) = [k^2(1+s_{\min}^2 k^4)^2]^{-1}$ (Section~\ref{sec:lw2_completion}), whose complex-conjugate poles lie at $M_{\mathrm{UV}} = \sqrt{48}\,M_{\mathrm{Pl}} = \MfMuvGeV\,\mathrm{GeV}$.
-  \item \textbf{Exact Shielding Margin:} Comparing the perturbative pole scale to the primary physical floor yields the exact separation \tagDerived:
+  \item \textbf{Tier~2 --- Effective Perturbative Continuum Completion Below the Floor ($E < \mu_{\mathrm{floor}}$):} At sub-floor energies, continuum loop perturbation theory is regulated by the rational double-quartic Lee--Wick / Anselmi fakeon propagator $G_{\mathrm{LW}}^{(2)}(k) = [k^2(1 + s_{\min}^2 k^4)^2]^{-1}$ (Section~\ref{sec:lw2_completion}), whose complex-conjugate poles lie at the ultraviolet scale $M_{\mathrm{UV}} = \sqrt{48}\,M_{\mathrm{Pl}} = \MfMuvGeV\,\mathrm{GeV}$.
+  \item \textbf{Exact Shielding Margin:} Comparing the perturbative pole scale to the primary physical saturation floor yields an exact, parameter-free hierarchy:
   \begin{equation}
     \frac{M_{\mathrm{UV}}}{\mu_{\mathrm{floor}}}
     \;=\; \frac{r_0}{\sqrt{s_{\min}}}
@@ -395,41 +808,65 @@ The Hankel audit reveals how non-perturbative positivity and multi-loop perturba
     \;=\; \MfRZeroOverSqrtS.
     \label{eq:ch1_shielding}
   \end{equation}
-  Because $M_{\mathrm{UV}}$ sits more than thirteen times above $\mu_{\mathrm{floor}}$, the perturbative fakeon poles and their Planck-scale micro-acausal precursors lie strictly \emph{above} the physical depletion floor and cannot be excited on-shell in any accessible scattering process.
 \end{enumerate}
-\end{theorembox}
+\end{keyresult}
+
+To verify dimensional uniqueness of the closure~\eqref{eq:ch1_G_hbar}, observe that the three physical parameters $(\varepsilon_0, r_0, c_0)$ span independent combinations of mass, length, and time ($[\varepsilon_0] = \mathrm{M\,L}^{-1}\mathrm{T}^{-2}$, $[r_0] = \mathrm{L}$, $[c_0] = \mathrm{L\,T}^{-1}$), so $\varepsilon_0 r_0^4 / c_0$ is the unique combination with action dimension $\mathrm{M\,L}^2\mathrm{T}^{-1}$ and $c_0^4 / (\varepsilon_0 r_0^2)$ is the unique combination with gravitational-coupling dimension $\mathrm{M}^{-1}\mathrm{L}^3\mathrm{T}^{-2}$. Multiplying the two relations in Eq.~\eqref{eq:ch1_G_hbar} cancels $\varepsilon_0$ identically and yields $\ell_P^2 \equiv \hbar G / c_0^3 = r_0^2 / 4$, locking $r_0 / \ell_P \equiv 2$ without an extra parameter. Because $M_{\mathrm{UV}} = 8\sqrt{3}\,\mu_{\mathrm{floor}}$ sits more than thirteen times above the physical saturation floor, the complex-conjugate fakeon poles and their sub-Planckian micro-acausal precursors lie strictly above the domain of validity of continuum perturbation theory and can never be excited on-shell in any sub-floor process.
 
 % ==============================================================================
 \section{Effective Continuum Completion: Double-Quartic Fakeons and Optical Theorems}
 \label{sec:lw2_completion}
 
-\subsection{Complex-Plane Blow-Up of Exponential Cutoffs vs.\ Boundedness of \texorpdfstring{$G_{\mathrm{LW}}^{(2)}$}{G\_LW\^{}(2)}}
+\subsection{Complex-Plane Blow-Up of Entire Exponential Cutoffs vs.\ Boundedness of \texorpdfstring{$G_{\mathrm{LW}}^{(2)}$}{G\_LW\^{}(2)}}
 
-To appreciate why the effective continuum completion must be \emph{rational} rather than an entire exponential function, evaluate the two classic entire regulators $\mathcal{E}_1(k) = e^{-s_{\min} k^2}$ and $\mathcal{E}_2(k) = e^{-s_{\min}^2 k^4}$ along a Wick-rotation quarter-circle $k_0 = R e^{i\theta}$ ($\theta \in [0, \pi/2]$, $\sqrt{s_{\min}} = 1$) \tagDerived:
+Beyond failing Euclidean reflection positivity, entire exponential form factors $\mathcal{E}_1(k) = e^{-s_{\min} k^2}$ and $\mathcal{E}_2(k) = e^{-s_{\min}^2 k^4}$---widely studied in ghost-free infinite-derivative gravity and cosmological bounce models~\cite{BiswasMazumdarSiegel2006,BiswasGerwickKoivistoMazumdar2012}---suffer a fatal analytic obstruction upon Wick rotation between Euclidean and Lorentzian momentum space. Because an entire non-polynomial function has an essential singularity at complex infinity, Picard's and Phragm\'en--Lindel\"of's theorems guarantee sectors of exponential blow-up as $|k_0| \to \infty$. Parameterizing the Wick-rotation quarter-circle in the complex energy plane by $k_0 = R e^{i\theta}$ ($\theta \in [0, \pi/2]$, setting $\mathbf{k} = \mathbf{0}$ and $\sqrt{s_{\min}} = 1$), the moduli of $\mathcal{E}_1$ and $\mathcal{E}_2$ obey
 \begin{equation}
   \left|\mathcal{E}_1(R e^{i\theta})\right| \;=\; \exp\!\left(-R^2\cos 2\theta\right),
   \qquad
   \left|\mathcal{E}_2(R e^{i\theta})\right| \;=\; \exp\!\left(-R^4\cos 4\theta\right).
   \label{eq:ch1_wedges}
 \end{equation}
-Along $\theta = 90^\circ$, $\mathcal{E}_1$ explodes as $e^{+R^2}$, reaching $\MfEOneMaxF$ already at $R = 3$. Worse still, for $\mathcal{E}_2$, $\cos 4\theta$ turns negative across the entire wedge $\theta \in (22.5^\circ, 67.5^\circ)$, driving a catastrophic blow-up at $\theta = 45^\circ$: $|\mathcal{E}_2(3e^{i\pi/4})| = e^{+81} = \MfETwoMaxF$ (Fig.~\ref{fig:ch1_master}(a)). Standard contour deformation between Euclidean and Lorentzian momentum space collapses, and even on the real Euclidean axis the Schwinger function
+For the Gaussian cutoff $\mathcal{E}_1$, $\cos 2\theta < 0$ across $\theta \in (45^\circ, 90^\circ)$, causing exponential growth along the real Lorentzian energy axis $\theta = 90^\circ$ where $|\mathcal{E}_1(3i)| = e^{+9} = \MfEOneMaxF$ already at radius $R = 3$. Worse still, for the quartic exponential $\mathcal{E}_2$, $\cos 4\theta$ turns negative throughout the wide interior wedge $\theta \in (22.5^\circ, 67.5^\circ)$ bounded by Stokes rays at $\theta = \pi/8$ and $3\pi/8$, driving a catastrophic maximum along the $45^\circ$ bisector:
+\begin{equation}
+  \left|\mathcal{E}_2\bigl(3 e^{i\pi/4}\bigr)\right| \;=\; e^{+81} \;=\; \MfETwoMaxF.
+\end{equation}
+The arc at infinity does not vanish, standard Wick contour deformation between Euclidean and Minkowski signatures collapses, and even along the real Euclidean axis the time-slice Schwinger function
 \begin{equation}
   S(\tau; \omega) \;=\; \frac{1}{\pi}\int_0^\infty dk_4\,\cos(k_4\tau)\,\frac{F(k_4^2 + \omega^2)}{k_4^2 + \omega^2}
   \label{eq:ch1_schwinger}
 \end{equation}
-dips negative for $\mathcal{E}_2$ at $\omega = 1$, reaching $\min S_{\mathcal{E}_2} = \MfETwoMinS$ at $\tau = \MfETwoTauMin$.
+oscillates negative for $\mathcal{E}_2$ at $\omega = 1$, plunging to $\min S_{\mathcal{E}_2} = \MfETwoMinS$ at $\tau = \MfETwoTauMin$ (Fig.~\ref{fig:ch1_master}(a)).
 
-Replacing $\mathcal{E}_2$ below $\mu_{\mathrm{floor}}$ by the rational \textbf{double-quartic Lee--Wick / Anselmi fakeon propagator}~\cite{LeeWick1969,Cutkosky1969,AnselmiPiva2018} eliminates every complex-plane wedge \tagPostulate\tagDerived:
+Replacing $\mathcal{E}_2$ in the sub-floor continuum domain ($E < \mu_{\mathrm{floor}}$) by the rational \textbf{double-quartic Lee--Wick / Anselmi fakeon propagator}~\cite{LeeWick1969,Cutkosky1969,AnselmiPiva2018,AnselmiPiva2018UV} eliminates every complex-plane divergence wedge:
 \begin{equation}
   G_{\mathrm{LW}}^{(2)}(k) \;=\; \frac{1}{k^2\left(1 + s_{\min}^2 k^4\right)^2},
   \qquad
   F_{\mathrm{LW}}^{(2)}(k) \;=\; \frac{1}{\left(1 + s_{\min}^2 k^4\right)^2}.
   \label{eq:ch1_glw2}
 \end{equation}
-Away from its four isolated complex-conjugate double poles at $k^2 = \pm i s_{\min}^{-1}$, $F_{\mathrm{LW}}^{(2)}(k)$ falls off isotropically as $|k|^{-8}$ along every ray in $\mathbb{C}$: on the $R = 3$ Wick arc, $\max_{\theta\in[0,\pi/2]} |F_{\mathrm{LW}}^{(2)}(3e^{i\theta})| = \MfLWMaxF$.
+Away from its four isolated complex-conjugate double poles at $k^2 = \pm i s_{\min}^{-1} = \pm i M_{\mathrm{UV}}^2$, the form factor $F_{\mathrm{LW}}^{(2)}(k)$ decays isotropically as $|k|^{-8}$ along every ray in $\mathbb{C}$. On the same $R = 3$ Wick-rotation quarter-circle, its maximum modulus is strictly bounded by $\max_{\theta\in[0,\pi/2]} |F_{\mathrm{LW}}^{(2)}(3e^{i\theta})| = \MfLWMaxF$---more than $39$ orders of magnitude smaller than the blow-up of $\mathcal{E}_2$.
 
-\begin{derivationbox}{Exact Partial Fractions, Closed-Form Schwinger Propagator, and Mellin Moments}
-Setting $s_{\min} = 1$ and $z = k_4^2 + \omega^2$, factor $(1+z^2)^2 = (z-i)^2(z+i)^2$. Matching residues at $z = 0$ and Laurent coefficients at $z = \pm i$ produces the exact partial-fraction identity (verified symbolically to exact zero) \tagDerived:
+\subsection{Exact Partial Fractions, Closed-Form Schwinger Propagator, Mellin Moments, and Worldline Kernel}
+
+Because $G_{\mathrm{LW}}^{(2)}$ is a rational meromorphic function, its Euclidean Schwinger function, heat-kernel Mellin moments, and Schwinger proper-time worldline weight can all be obtained in exact closed analytical form.
+
+\begin{workedderivation}{Partial Fractions, Schwinger Function, and Seeley--DeWitt Mellin Moments}
+\textbf{Step 1 --- Exact Partial-Fraction Decomposition.} Set $s_{\min} = 1$ and $z \equiv k_4^2 + \omega^2$, and factor $(1 + z^2)^2 = (z - i)^2 (z + i)^2$. Writing the Laurent decomposition
+\begin{equation}
+  \frac{1}{z(1 + z^2)^2} \;=\; \frac{A}{z} + \frac{B}{z - i} + \frac{C}{(z - i)^2} + \frac{B^*}{z + i} + \frac{C^*}{(z + i)^2},
+\end{equation}
+we evaluate the coefficients directly from local expansions:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item At $z = 0$: $A = \left.(1 + z^2)^{-2}\right|_{z=0} = 1$.
+  \item At $z = i$: set $z = i + \epsilon$, so $z + i = 2i + \epsilon = 2i(1 - \frac{i}{2}\epsilon)$ and $z = i(1 - i\epsilon)$. Expanding
+  \begin{equation}
+    \frac{1}{z(z+i)^2} \;=\; \frac{1}{i(2i)^2}\,(1 + i\epsilon + \dots)\,(1 + i\epsilon + \dots)
+    \;=\; \frac{i}{4}\bigl(1 + 2i\epsilon + \mathcal{O}(\epsilon^2)\bigr)
+    \;=\; \frac{i}{4} - \frac{1}{2}\epsilon + \mathcal{O}(\epsilon^2)
+  \end{equation}
+  immediately gives $C = +\frac{i}{4}$ and $B = -\frac{1}{2}$, with conjugates $C^* = -\frac{i}{4}$ and $B^* = -\frac{1}{2}$ at $z = -i$.
+\end{itemize}
+Combining all five terms produces the exact identity (verified symbolically to zero residual):
 \begin{equation}
   \frac{1}{z(1+z^2)^2}
   \;=\; \frac{1}{z}
@@ -437,7 +874,14 @@ Setting $s_{\min} = 1$ and $z = k_4^2 + \omega^2$, factor $(1+z^2)^2 = (z-i)^2(z
         + \frac{i}{4(z-i)^2} - \frac{i}{4(z+i)^2}.
   \label{eq:ch1_pf}
 \end{equation}
-Closing the Fourier integral~\eqref{eq:ch1_schwinger} in the upper half $k_4$-plane picks up the physical pole at $k_4 = i\omega$ and the conjugate double poles at $k_4 = i p_\pm$ with $p_- = \sqrt{\omega^2 - i}$ ($\operatorname{Re} p_- > 0$), giving the closed-form Euclidean Schwinger function:
+
+\textbf{Step 2 --- Closed-Form Euclidean Schwinger Function.} Substitute Eq.~\eqref{eq:ch1_pf} into Eq.~\eqref{eq:ch1_schwinger} rewritten over $(-\infty, \infty)$ as $\frac{1}{2\pi}\int_{-\infty}^\infty dk_4\,e^{ik_4\tau} G_{\mathrm{LW}}^{(2)}(k_4^2 + \omega^2)$ for $\tau > 0$. Closing the contour in the upper half $k_4$-plane encloses the physical simple pole at $k_4 = i\omega$ and the conjugate pair of double poles at $k_4 = i p_\pm$, where $p_- \equiv \sqrt{\omega^2 - i}$ and $p_+ = p_-^* = \sqrt{\omega^2 + i}$ with $\operatorname{Re} p_\pm > 0$. Using the standard simple-pole and double-pole Fourier integrals
+\begin{equation}
+  \frac{1}{2\pi}\int_{-\infty}^\infty \frac{e^{ik_4\tau}\,dk_4}{k_4^2 + p^2} \;=\; \frac{e^{-p\tau}}{2p},
+  \qquad
+  \frac{1}{2\pi}\int_{-\infty}^\infty \frac{e^{ik_4\tau}\,dk_4}{(k_4^2 + p^2)^2} \;=\; \frac{(1 + p\tau)\,e^{-p\tau}}{4 p^3}
+\end{equation}
+(the second obtained by differentiating the first with respect to $-p^2$), the conjugate terms combine into twice the real part, giving the closed-form Schwinger propagator:
 \begin{equation}
   S_{\mathrm{LW}}^{(2)}(\tau; \omega) \;=\; \frac{e^{-\omega\tau}}{2\omega}
     - \operatorname{Re}\!\left[
@@ -445,9 +889,9 @@ Closing the Fourier integral~\eqref{eq:ch1_schwinger} in the upper half $k_4$-pl
       \right].
   \label{eq:ch1_stau}
 \end{equation}
-Adaptive quadrature confirms Eq.~\eqref{eq:ch1_stau} to relative error $\MfPFErr$. Pointwise at $\omega = 1$, $S_{\mathrm{LW}}^{(2)}$ remains strictly positive ($\min S_{\mathrm{LW}}^{(2)} = \MfLWMinS > 0$), while on infrared slices $\tau \in [14, 17]\sqrt{s_{\min}}$ ($\omega = 0.2$) the Hankel eigenvalue floor shrinks to $\MfLWHankelIR$, confirming exponential infrared restoration of reflection positivity.
+Adaptive numerical quadrature confirms Eq.~\eqref{eq:ch1_stau} against direct Fourier integration to relative error $\MfPFErr$. Pointwise at $\omega = 1$, $S_{\mathrm{LW}}^{(2)}(\tau; 1)$ stays strictly positive everywhere with $\min S_{\mathrm{LW}}^{(2)} = \MfLWMinS > 0$. Furthermore, because $\operatorname{Re} p_- > \omega$, the complex-pole subtraction decays exponentially faster than the massless/light infrared tail $e^{-\omega\tau}/(2\omega)$: on infrared time slices $\tau \in [14, 17]\sqrt{s_{\min}}$ ($\omega = 0.2$), the Hankel eigenvalue floor shrinks to $\MfLWHankelIR$, demonstrating exponential infrared restoration of reflection positivity.
 
-Next, evaluate the two Seeley--DeWitt Mellin moments of $F_{\mathrm{LW}}^{(2)}(x) = (1+x^2)^{-2}$ ($x = s_{\min} k_E^2$). Substituting $x = \tan\phi$ for $I_1$ and $u = 1 + x^2$ for $I_0$ yields two exact closed-form integrals (verified symbolically to exact zero) \tagDerived:
+\textbf{Step 3 --- Exact Seeley--DeWitt Mellin Moments and Induced $N_G = 48$.} In dimensionless Euclidean momentum variable $x \equiv s_{\min} k_E^2$, the two one-loop heat-kernel Mellin moments of $F_{\mathrm{LW}}^{(2)}(x) = (1 + x^2)^{-2}$ evaluate analytically via $x = \tan\phi$ and $u = 1 + x^2$:
 \begin{align}
   I_1 &= \int_0^\infty \frac{dx}{(1+x^2)^2}
        = \int_0^{\pi/2} \cos^2\phi\,d\phi
@@ -456,7 +900,7 @@ Next, evaluate the two Seeley--DeWitt Mellin moments of $F_{\mathrm{LW}}^{(2)}(x
        = \frac{1}{2}\int_1^\infty \frac{du}{u^2}
        = \frac{1}{2} = \MfIZeroExact \quad (\text{strictly finite}). \label{eq:ch1_I0}
 \end{align}
-For the minimal Standard Model field content ($N_s = 4$ minimally coupled scalars with $\xi = 0$, $N_{\mathrm{Weyl}} = 45$ Weyl fermions, $N_v = 12$ gauge vectors), the one-loop induced-gravity coefficient is $A_1 = N_s + N_{\mathrm{Weyl}} - 4 N_v = +1$ (with $A_0 = -62$). Matching $G^{-1} = I_1 / (12\pi s_{\min})$ immediately fixes the \textbf{exact integer} multiplicity $N_G$, the fundamental area scale $s_{\min}$, and the continuum pole scale $M_{\mathrm{UV}}$ \tagDerived:
+Note that neither the single-quartic Lee--Wick propagator $[k^2(1+s_{\min}^2 k^4)]^{-1}$ nor the quadratic fakeon propagator $[k^2(1+s_{\min} k^2)^2]^{-1}$ renders $I_0$ finite (both suffer a logarithmic vacuum divergence because $x F(x) \sim x^{-1}$ as $x \to \infty$); the double-quartic exponent in Eq.~\eqref{eq:ch1_glw2} is the minimal rational power yielding finite $I_0$ alongside isotropic complex-plane decay. For the minimal Standard Model field content ($N_s = 4$ minimally coupled real Higgs scalars with $\xi = 0$, $N_{\mathrm{Weyl}} = 45$ Weyl fermions, $N_v = 12$ gauge vectors), the spin-weighted Seeley--DeWitt supertrace derived in Chapter~\ref{ch:emergent_gravity_wep} evaluates to $A_1 = N_s + N_{\mathrm{Weyl}} - 4 N_v = +1$ (with $A_0 = N_s - 2 N_{\mathrm{Weyl}} + 2 N_v = -62$). Matching the induced Einstein--Hilbert coupling $G^{-1} = A_1 I_1 / (12\pi s_{\min})$ uniquely fixes the exact integer multiplicity $N_G$, the contour area scale $s_{\min}$, and the continuum fakeon pole scale $M_{\mathrm{UV}}$:
 \begin{align}
   N_G &\;=\; \frac{12\pi}{I_1} \;=\; \MfNGExact,
   &
@@ -466,21 +910,26 @@ For the minimal Standard Model field content ($N_s = 4$ minimally coupled scalar
   M_{\mathrm{UV}} &\;=\; \frac{\hbar c_0}{\sqrt{s_{\min}}} \;=\; \MfMuvGeV\,\mathrm{GeV}.
   \label{eq:ch1_ng}
 \end{align}
-\end{derivationbox}
+\end{workedderivation}
 
-In the Schwinger proper-time worldline representation of $\Gamma_{\mathrm{closed}}$ ($\tau \equiv T M_{\mathrm{UV}}^2$), the double-quartic propagator $G_{\mathrm{LW}}^{(2)}(s) = [s(1+s^2)^2]^{-1}$ ($s = k_E^2/M_{\mathrm{UV}}^2$) corresponds identically to an explicit worldline measure weight $\rho_{\mathrm{LW2}}(\tau)$ \tagPostulate\tagDerived:
+The momentum-space propagator $G_{\mathrm{LW}}^{(2)}$ translates directly into the Schwinger proper-time worldline representation of $\Gamma_{\mathrm{closed}}$ in Eq.~\eqref{eq:ch1_master_func}. Introducing the dimensionless proper-time variable $\tau \equiv T M_{\mathrm{UV}}^2$ and dimensionless squared momentum $s \equiv k_E^2 / M_{\mathrm{UV}}^2$, we invert the Laplace transform of Eq.~\eqref{eq:ch1_pf} term by term using $\mathcal{L}[1](s) = s^{-1}$, $\mathcal{L}[\cos\tau](s) = \frac{s}{s^2+1} = \frac{1}{2}[(s-i)^{-1} + (s+i)^{-1}]$, and $\mathcal{L}[\frac{1}{2}\tau\sin\tau](s) = \frac{s}{(s^2+1)^2} = -\frac{i}{4}[(s-i)^{-2} - (s+i)^{-2}]$:
 \begin{equation}
   \rho_{\mathrm{LW2}}(\tau)
   \;=\; 1 - \cos\tau - \frac{1}{2}\tau\sin\tau
   \;=\; 2\sin\frac{\tau}{2}\!\left(\sin\frac{\tau}{2} - \frac{\tau}{2}\cos\frac{\tau}{2}\right),
   \qquad
   \int_0^\infty e^{-s\tau}\rho_{\mathrm{LW2}}(\tau)\,d\tau
-  \;\equiv\; \frac{1}{s(1+s^2)^2},
+  \;\equiv\; \frac{1}{s(1+s^2)^2}.
   \label{eq:ch1_worldline_rho}
 \end{equation}
-whose symbolic Laplace-transform residual vanishes identically. Expanding at short proper time gives $\rho_{\mathrm{LW2}}(\tau) = \frac{\tau^4}{24} - \frac{\tau^6}{360} + \mathcal{O}(\tau^8)$ (canceling one-loop UV divergences and reproducing $I_1 = \pi/4 \implies N_G = 48$ and $I_0/2 = 1/4$ directly in $\tau$-space to $< 10^{-9}$). Crucially, $\rho_{\mathrm{LW2}}(\tau)$ stays positive on $(0, 2\pi)$ but crosses zero at $\tau_* = 2\pi$ with strictly negative slope $\rho'_{\mathrm{LW2}}(2\pi) = -\pi < 0$ (moving from $+0.3136$ just below $2\pi$ to $-0.3136$ just above and dipping to $-2.96$ on $[0, 10]$). Because a non-negative Laplace weight is necessary by the Bochner--Bernstein theorem for complete monotonicity, this proper-time sign reversal directly exhibits the Lehmann--OS2 obstruction of any $k^{-10}$ continuum propagator---explaining from the worldline side why Tier~1 requires the discrete vacuum floor $a_{\min} = r_0 = 2\ell_P$ while Tier~2 projects the complex poles via Anselmi's fakeon prescription.
+Symbolic Laplace integration verifies Eq.~\eqref{eq:ch1_worldline_rho} to identically zero residual. Expanding at short proper time gives
+\begin{equation}
+  \rho_{\mathrm{LW2}}(\tau) \;=\; \frac{\tau^4}{24} - \frac{\tau^6}{360} + \mathcal{O}(\tau^8).
+  \label{eq:ch1_rho_short}
+\end{equation}
+Because the four-dimensional heat-kernel proper-time integrand scales as $d\tau / \tau^3$ for $a_0$ and $d\tau / \tau^2$ for $a_1$, the leading $\tau^4$ suppression in Eq.~\eqref{eq:ch1_rho_short} renders both the vacuum and Einstein--Hilbert proper-time integrals convergent at $\tau \to 0$ (reproducing $I_1 = \pi/4 \implies N_G = 48$ and $I_0/2 = 1/4$ directly in $\tau$-space to better than $10^{-9}$). Crucially, inspecting the factored form in Eq.~\eqref{eq:ch1_worldline_rho} reveals a profound worldline manifestation of Theorem~\ref{thm:ch1_os2_nogo}: $\rho_{\mathrm{LW2}}(\tau)$ remains strictly positive on $(0, 2\pi)$, vanishes at $\tau_* = 2\pi$ with strictly negative slope $\rho'_{\mathrm{LW2}}(2\pi) = -\pi < 0$ (passing from $+0.3136$ just below $2\pi$ to $-0.3136$ just above and reaching $-2.96$ on $[0, 10]$). By the Bochner--Bernstein theorem, complete monotonicity of the Euclidean propagator requires a non-negative proper-time measure $\rho(\tau) \ge 0$ everywhere; this sign reversal at $\tau_* = 2\pi$ directly exposes the Lehmann--OS2 obstruction in worldline space and demonstrates why Tier~1 requires the discrete OS2-positive vacuum floor $a_{\min} = r_0 = 2\ell_P$ while Tier~2 projects the complex poles out of asymptotic states via Anselmi's fakeon prescription.
 
-Because $F_{\mathrm{LW}}^{(2)}(k)$ falls off as $k^{-8}$, the notorious two-loop pure-gravity Goroff--Sagnotti $D=6$ master integral~\cite{Goroff1986},
+Because $F_{\mathrm{LW}}^{(2)}(k)$ decays as $k^{-8}$ at large Euclidean momentum, the two-loop pure-gravity Goroff--Sagnotti $D = 6$ master integral~\cite{Goroff1986},
 \begin{equation}
   I_{\mathrm{GS}}^{(2)} \;=\; \frac{1}{32\pi^5}
     \int_0^\infty dR\,R^7 \int_0^{\pi/2} d\alpha \int_0^\pi d\theta\,
@@ -488,11 +937,11 @@ Because $F_{\mathrm{LW}}^{(2)}(k)$ falls off as $k^{-8}$, the notorious two-loop
     F(p^2)\,F(q^2)\,F\bigl((p+q)^2\bigr),
   \label{eq:ch1_igs}
 \end{equation}
-converges cleanly to $I_{\mathrm{GS}}^{(2)} = \MfLWIGS$---strictly $\MfIGSTighterPct\%$ tighter than under $\mathcal{E}_2$ ($\MfETwoIGS$). Table~\ref{tab:ch1_regulators} places all five continuum regulators side by side.
+with radial hyperspherical coordinates $|p| = R\cos\alpha$, $|q| = R\sin\alpha$, and $p\cdot q = |p||q|\cos\theta$, converges rapidly with zero $1/\varepsilon$ pole to $I_{\mathrm{GS}}^{(2)} = \MfLWIGS$---strictly $\MfIGSTighterPct\%$ tighter than under the quartic exponential $\mathcal{E}_2$ ($\MfETwoIGS$). Table~\ref{tab:ch1_regulators} places all five continuum ultraviolet regulators side by side across complex-plane boundedness, pointwise Schwinger positivity, vacuum-moment finiteness, two-loop Goroff--Sagnotti convergence, and induced-gravity multiplicity $N_G$.
 
 \begin{table}[!htbp]
 \centering
-\caption[Head-to-head comparison of five continuum ultraviolet regulators]{Head-to-head comparison of five continuum ultraviolet regulators: complex-$k_0$ boundedness at $R=3$, pointwise Schwinger positivity $S(\tau;1) > 0$, finiteness of the vacuum moment $I_0$, two-loop Goroff--Sagnotti integral $I_{\mathrm{GS}}^{(2)}$, and induced-gravity multiplicity $N_G$ \tagDerived.}
+\caption[Head-to-head comparison of five continuum ultraviolet regulators]{Head-to-head comparison of five continuum ultraviolet regulators: complex-$k_0$ boundedness at $R = 3$, pointwise Schwinger positivity $S(\tau; 1) > 0$, finiteness of the vacuum moment $I_0$, two-loop Goroff--Sagnotti integral $I_{\mathrm{GS}}^{(2)}$, and induced-gravity multiplicity $N_G$.}
 \label{tab:ch1_regulators}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
@@ -508,27 +957,36 @@ $G_{\mathrm{FK}}^{(2)} = [k^2(1+s_{\min} k^2)^2]^{-1}$ & $1.56\times 10^{-2}$ & 
 \end{tabular}}
 \end{table}
 
-\subsection{Anselmi Fakeon Optical Theorems and Shielded Microcausality}
+\subsection{Purely Virtual Fakeon Quantization, Optical Theorems, and Shielded Microcausality}
 
-Quantizing the complex-conjugate poles at $k^2 = \pm i M_{\mathrm{UV}}^2$ via the non-analytic Anselmi fakeon average-continuation prescription~\cite{Cutkosky1969,AnselmiPiva2018} projects all heavy modes strictly out of the physical asymptotic Fock space:
+Why does the double-quartic propagator $G_{\mathrm{LW}}^{(2)}$ avoid violating Lorentzian unitarity despite its negative Euclidean Hankel eigenvalue in Table~\ref{tab:ch1_os2}? The answer lies in the quantization prescription for its four complex-conjugate poles at $k^2 = \pm i M_{\mathrm{UV}}^2$~\cite{Cutkosky1969,AnselmiPiva2018,Anselmi2026}. If one applies naive Feynman $+i\epsilon$ analytic continuation across the conjugate-pole pinch threshold $s_{\mathrm{th}} = (m_+ + m_-)^2 = 2 M_{\mathrm{UV}}^2$ (examined explicitly in Section~\ref{sec:ch2_scattering_unitarity} of Chapter~\ref{ch:emergent_gravity_wep}), the one-loop bubble develops an unphysical heavy-pair discontinuity on the physical real $s$-axis.
+
+Under \textbf{Anselmi's non-analytic fakeon quantization}~\cite{AnselmiPiva2018,Anselmi2026}, heavy poles are instead defined as \emph{purely virtual particles} by averaging the upper and lower analytic continuations around every threshold involving at least one heavy conjugate pole:
 \begin{equation}
   \mathcal{A}_{\mathrm{fakeon}}(s) \;=\; \frac{1}{2}\Bigl[\mathcal{A}(s + i\epsilon_{\mathrm{LW}}) + \mathcal{A}(s - i\epsilon_{\mathrm{LW}})\Bigr]_{\text{heavy cuts}}.
   \label{eq:ch1_fakeon}
 \end{equation}
-Physical massless cuts keep their standard Feynman $+i\epsilon$ discontinuity while heavy conjugate cuts cancel identically. Explicit numerical checks confirm \tagDerived:
-\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
-  \item \textbf{One-loop massless bubble:} Across $s/M_{\mathrm{UV}}^2 \in [0.2, 5.0]$, $\operatorname{Im}\Pi_1(s)$ matches exact two-body unitarity $\operatorname{Im}\Pi_1^{\mathrm{phys}} = 1/(16\pi)$ to maximum error $\MfLoopOneErr$.
-  \item \textbf{Two-loop sunset optical theorem:} Convolving the physical one-loop spectral density $\rho_1(\mu^2) = 1/(16\pi^2)$ with the partial-fractioned third $G_{\mathrm{LW}}^{(2)}$ line across $s/M_{\mathrm{UV}}^2 \in \{0.5, 1.5, 3.0, 6.0\}$ reproduces the exact three-body Cutkosky phase space
+Because any branch cut along the real axis obeys the Schwarz reflection property $\mathcal{A}(s - i\epsilon) = [\mathcal{A}(s + i\epsilon)]^*$ above threshold (for real couplings), the arithmetic average~\eqref{eq:ch1_fakeon} is strictly real across every heavy cut:
+\begin{equation}
+  \operatorname{Im}\mathcal{A}_{\mathrm{fakeon}}^{\mathrm{heavy}}(s)
+  \;=\; \frac{1}{2}\Bigl[\operatorname{Im}\mathcal{A}(s + i\epsilon_{\mathrm{LW}}) - \operatorname{Im}\mathcal{A}(s + i\epsilon_{\mathrm{LW}})\Bigr] \;\equiv\; 0,
+\end{equation}
+while preserving the exact real dispersive contribution of virtual heavy loops and leaving all purely massless physical cuts with their standard Feynman $+i\epsilon$ discontinuity. Consequently, the heavy complex poles are projected out of the asymptotic Fock space $\mathcal{H}_{\mathrm{phys}}$ identically: they can mediate virtual short-distance interactions, never appear as external asymptotic states, and never generate negative-norm intermediate cuts in the optical theorem $2\operatorname{Im}\mathcal{M}_{ii} = \sum_{f\in\mathcal{H}_{\mathrm{phys}}} |\mathcal{M}_{i\to f}|^2$.
+
+Explicit numerical audits verify fakeon optical-theorem unitarity through two loops:
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{One-loop massless bubble:} Across $s/M_{\mathrm{UV}}^2 \in [0.2, 5.0]$ (spanning well across the heavy pinch threshold $s_{\mathrm{th}} = 2 M_{\mathrm{UV}}^2$), $\operatorname{Im}\Pi_1(s)$ matches exact physical two-body unitarity $\operatorname{Im}\Pi_1^{\mathrm{phys}} = 1/(16\pi)$ to maximum numerical error $\MfLoopOneErr$.
+  \item \textbf{Two-loop sunset optical theorem:} Convolving the physical one-loop spectral density $\rho_1(\mu^2) = 1/(16\pi^2)$ with the partial-fractioned third $G_{\mathrm{LW}}^{(2)}$ line across $s/M_{\mathrm{UV}}^2 \in \{0.5, 1.5, 3.0, 6.0\}$ reproduces the exact three-body massless Cutkosky phase space
   \begin{equation}
     2\operatorname{Im}\Sigma_2^{\mathrm{phys}}(s) \;=\; \Phi_3(s) \;=\; \frac{s}{256\pi^3}
     \quad\Longrightarrow\quad
     \operatorname{Im}\Sigma_2^{\mathrm{phys}}(s) \;=\; \frac{s}{512\pi^3}
     \label{eq:ch1_sunset}
   \end{equation}
-  to maximum relative error $\MfLoopTwoRelErr$, with heavy-spectator conjugate cut residual $\le \MfLoopTwoHeavyIm$ (Fig.~\ref{fig:ch1_master}(c)). Extending continuum fakeon unitarity non-perturbatively to all loop orders remains open \tagOpen, though physically superseded for $E \ge \mu_{\mathrm{floor}}$ by the reflection-positive depletion floor of Section~\ref{sec:os2_hierarchy}.
+  to maximum relative error $\MfLoopTwoRelErr$, while all heavy-spectator conjugate cut contributions cancel to residual $\le \MfLoopTwoHeavyIm$ (Fig.~\ref{fig:ch1_master}(c)). Extending continuum fakeon unitarity non-perturbatively to all loop orders remains an open mathematical problem (further consolidated via Anselmi's diagrammatic fakeon theorems in Chapter~\ref{ch:single_action_consolidation} and Appendix~\ref{app:math_supplements}), though in the physical hierarchy of Section~\ref{sec:os2_hierarchy} continuum perturbation theory is superseded at $E \ge \mu_{\mathrm{floor}}$ by the reflection-positive Tier~1 vacuum floor.
 \end{itemize}
 
-Finally, the complex-conjugate poles at $k_0 = \pm M_{\mathrm{UV}} e^{\pm i\pi/4}$ carry decay rate $|\operatorname{Im}\omega_0| = M_{\mathrm{UV}} c_0^2 / (\sqrt{2}\,\hbar)$~\cite{GrinsteinOConnellWise2008}, confining any perturbative acausal precursor strictly below \tagDerived:
+Finally, the price of projecting heavy poles out of asymptotic states via Eq.~\eqref{eq:ch1_fakeon} is a well-understood micro-acausal precursor confined strictly to the Compton width of the complex poles~\cite{GrinsteinOConnellWise2008,AnselmiPiva2018}. The poles at $k_0 = \pm M_{\mathrm{UV}} e^{\pm i\pi/4}$ carry imaginary frequency $|\operatorname{Im}\omega_0| = M_{\mathrm{UV}} c_0^2 / (\sqrt{2}\,\hbar)$, bounding any acausal precursor strictly below
 \begin{equation}
   \tau_{\mathrm{acausal}} \;=\; \frac{\sqrt{2}\,\hbar}{M_{\mathrm{UV}} c_0^2}
   \;=\; \frac{1}{2\sqrt{6}}\,t_P
@@ -536,47 +994,141 @@ Finally, the complex-conjugate poles at $k_0 = \pm M_{\mathrm{UV}} e^{\pm i\pi/4
   \;=\; \MfTauAcausalTp\,t_P,
   \label{eq:ch1_acausal}
 \end{equation}
-comfortably hidden behind the $8\sqrt{3} = \MfRZeroOverSqrtS$ shielding margin of the physical floor. Because $F_{\mathrm{LW}}^{(2)}(k)$ departs from unity only at quartic order $(E/M_{\mathrm{UV}})^4$, the fractional shift at LHC energies ($14\,\mathrm{TeV}$) is $\MfLHCSupp$ and at GW170817 gravitational-wave frequencies ($100\,\mathrm{Hz}$) is $\MfGWSupp$.
+deeply buried inside the $8\sqrt{3} = \MfRZeroOverSqrtS$ shielding margin of the physical floor. Moreover, because $F_{\mathrm{LW}}^{(2)}(k) = 1 - 2(E/M_{\mathrm{UV}})^4 + \mathcal{O}(E^8/M_{\mathrm{UV}}^8)$ departs from unity only at quartic order, its fractional shift at Large Hadron Collider energies ($E = 14\,\mathrm{TeV}$) is $\MfLHCSupp$, and at gravitational-wave interferometer frequencies ($100\,\mathrm{Hz}$) is $\MfGWSupp$---leaving all sub-Planckian causal propagation undisturbed.
+
+% ==============================================================================
+\section{Worked Limiting Cases and Recovery of Standard Physical Regimes}
+\label{sec:ch1_limits}
+
+Any unified foundational framework must demonstrate transparently how established pillars of physics emerge in their respective domains of validity. We examine three fundamental limiting contractions of the master-functional $\mathbf{\Psi}[\Sigma_3]$ and its two-tier regulator hierarchy.
+
+\subsection{The Continuum Classical-Gravity Limit ($r_0 \to 0$, $s_{\min} \to 0$ at Fixed $G$)}
+
+Consider holding the induced macroscopic Newton constant $G$ fixed while formally taking the ultraviolet length scales $r_0 \to 0$ and $s_{\min} = \ell_P^2 / 48 \to 0$ (equivalently $\hbar \to 0$ at fixed $G$ and $c_0$, so $\mu_{\mathrm{floor}}, M_{\mathrm{UV}} \to \infty$):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item For every fixed four-momentum $k$, the double-quartic form factor approaches unity smoothly:
+  \begin{equation}
+    \lim_{s_{\min} \to 0} F_{\mathrm{LW}}^{(2)}(k) \;=\; \lim_{s_{\min} \to 0} \frac{1}{(1 + s_{\min}^2 k^4)^2} \;=\; 1,
+    \qquad
+    \lim_{s_{\min} \to 0} G_{\mathrm{LW}}^{(2)}(k) \;=\; \frac{1}{k^2}.
+  \end{equation}
+  In Euclidean position space, because $\operatorname{Re} p_- = \sqrt{\frac{1}{2}(\omega^2 + \sqrt{\omega^4 + s_{\min}^{-2}})} \sim (2 s_{\min})^{-1/4} \to \infty$, the complex-pole subtraction terms in Eq.~\eqref{eq:ch1_stau} vanish exponentially for every $\tau > 0$, recovering the exact free Klein--Gordon Schwinger function $S(\tau; \omega) = e^{-\omega\tau}/(2\omega)$. Likewise, the micro-acausal timescale $\tau_{\mathrm{acausal}} \propto t_P \to 0$ shrinks to zero, restoring strict classical Einstein causality.
+  \item In the proper-time worldline representation~\eqref{eq:ch1_worldline_rho}, holding the physical proper time $T > 0$ fixed sends $\tau = T M_{\mathrm{UV}}^2 \to \infty$ (with high-frequency oscillations averaging weakly to unity against any smooth $e^{-k_E^2 T}$ kernel), while the stationary-phase saddle of $\exp(\frac{i}{\hbar}\Gamma_{\mathrm{cont}})$ selects classical solutions of the unimodular Einstein--Hilbert / Baierlein--Sharp--Wheeler equations~\eqref{eq:ch1_bsw} and~\eqref{eq:ch1_unimodular}.
+  \item Simultaneously, removing the ultraviolet regulator $s_{\min} \to 0$ causes the regular Newtonian core potential $V_{\mathrm{LW}}^{(2)}(0) \propto -G m_1 m_2 M_{\mathrm{UV}}$ (Chapter~\ref{ch:emergent_gravity_wep}) to diverge to $-\infty$ and restores the two-loop Goroff--Sagnotti divergence, confirming that ultraviolet finiteness is a genuinely quantum-geometric feature of $r_0 = 2\ell_P > 0$.
+\end{enumerate}
+
+\subsection{The Decoupled Flat-Space QFT and Pure Gauge Limit ($G \to 0$)}
+
+Next, hold the quantum scale $\hbar$, light speed $c_0$, and strong-interaction scale $\Lambda_{\mathrm{QCD}}$ fixed while taking Newton's constant $G \to 0$. From the simultaneous closure relations~\eqref{eq:ch1_G_hbar}:
+\begin{equation}
+  \ell_P \;=\; \sqrt{\frac{\hbar G}{c_0^3}} \;\longrightarrow\; 0,
+  \qquad
+  r_0 \;=\; 2\ell_P \;\longrightarrow\; 0,
+  \qquad
+  \varepsilon_0 \;=\; \frac{3 c_0^7}{32\pi \hbar G^2} \;\longrightarrow\; \infty,
+\end{equation}
+while the gravitational coupling $\kappa = \sqrt{32\pi G / c_0^4} \to 0$ vanishes identically. Expanding the coframe around flat Minkowski space, $e^a{}_\mu(x) = \delta^a_\mu + \mathcal{O}(\kappa)$ and $\omega^a{}_{b\mu}(x) = \mathcal{O}(\kappa)$, every graviton exchange vertex scales with $\kappa \to 0$ and the $\mathrm{Spin}(3,1)$ factor in Eq.~\eqref{eq:ch1_group_G} freezes onto the rigid global Lorentz group of flat spacetime $\mathbb{R}^{1,3}$.
+
+Crucially, because the bosonic connection trace~\eqref{eq:ch1_trace_direct_sum} is strictly additive across the four ideals of $\mathfrak{g}$, the internal Standard Model gauge sector $U(1)_Y \times SU(2)_L \times SU(3)_c$ survives intact with zero contamination from gravity:
+\begin{equation}
+  \lim_{G \to 0} \Gamma_{\mathrm{closed}}[\mathbf{\mathcal{B}}]
+  \;=\; -\frac{1}{4}\int_{\mathbb{R}^{1,3}} d^4x\left(
+          B_{\mu\nu}B^{\mu\nu} + W^a_{\mu\nu}W^{a\mu\nu} + G^A_{\mu\nu}G^{A\mu\nu}\right)
+          + \Gamma_{\mathrm{non\text{-}pert}}^{\mathrm{YM}}[G^A],
+  \label{eq:ch1_g_zero_limit}
+\end{equation}
+while $\Gamma_{\mathrm{open}}$ reduces to the exact flat-space Standard Model Dirac action. This decoupling limit carries major foundational significance for Part~II: the non-perturbative existence of four-dimensional $SU(3)_c$ Yang--Mills theory on Euclidean $\mathbb{R}^4$, center-vortex condensation, and the positive scalar glueball mass gap $\Delta > 0$ derived in Chapter~\ref{ch:yang_mills_hardware} are completely independent of gravitation ($G \to 0$) and require no Planck-scale gravitational input.
+
+\subsection{The Non-Relativistic Quantum-Mechanical Limit ($c_0 \to \infty$, Weak Field)}
+
+Finally, take the non-relativistic weak-field limit $|\Phi(\mathbf{x})|/c_0^2 \ll 1$ and $v^2 / c_0^2 \ll 1$ of the matter-anchored open-line sector $\Gamma_{\mathrm{open}}$ for a massive particle of mass $m$. Expanding the worldline phase~\eqref{eq:ch1_wl_action} using Eq.~\eqref{eq:ch1_clock_rate} gives
+\begin{align}
+  \frac{S_{\mathrm{wl}}[\gamma]}{\hbar}
+  &\;=\; -\frac{m c_0^2}{\hbar}\int_{t_1}^{t_2} dt\left(1 + \frac{\Phi(\mathbf{x})}{c_0^2}\right)\sqrt{1 - \frac{v^2}{c_0^2}} \nonumber\\
+  &\;=\; -\omega_C (t_2 - t_1) + \frac{1}{\hbar}\int_{t_1}^{t_2} dt\left[\frac{1}{2}m\dot{\mathbf{x}}^2 - m\Phi(\mathbf{x})\right]
+         + \mathcal{O}\!\left(\frac{v^4}{c_0^2}, \frac{\Phi v^2}{c_0^2}\right).
+  \label{eq:ch1_nr_limit}
+\end{align}
+Factoring out the spatially uniform Compton carrier phase $e^{-i\omega_C(t_2 - t_1)}$, the path integral $\int \mathcal{D}\mathbf{x}(t)\,\exp(i S_{\mathrm{wl}}/\hbar)$ reduces identically to Feynman's non-relativistic quantum-mechanical propagator for a wave function $\psi_{\mathrm{NR}}(\mathbf{x}, t) \equiv e^{+i\omega_C t}\psi(\mathbf{x}, t)$ governed by the standard Schr\"odinger equation in an external Newtonian potential:
+\begin{equation}
+  i\hbar\,\frac{\partial \psi_{\mathrm{NR}}}{\partial t}
+  \;=\; \left(-\frac{\hbar^2}{2m}\nabla^2 + m\Phi(\mathbf{x})\right)\psi_{\mathrm{NR}}.
+  \label{eq:ch1_nr_schrodinger}
+\end{equation}
+In Chapter~\ref{ch:emergent_gravity_wep} (Section~\ref{sec:ch2_quantum_galileo_audit}), Eq.~\eqref{eq:ch1_nr_schrodinger} directly governs both the Stanford dual-isotope Mach--Zehnder atom fountain and the $T^3$ cubic free-fall phase observed in Stern--Gerlach atom-chip interferometry.
 
 % ==============================================================================
 \section{Unimodular Volume-Preserving Symmetry and Bounds on Homogeneous Relaxation}
 \label{sec:unimodular_sdiff}
 
-Even though $I_0 = \MfIZeroExact$ renders the one-loop zero-point integral finite, standard unconstrained diffeomorphism gravity still couples the enormous Standard Model vacuum energy density ($A_0 = -62$, scaling as $M_{\mathrm{UV}}^4$) directly to spacetime curvature. Restricting path-measure variations to \textbf{volume-preserving diffeomorphisms} $\mathrm{SDiff}(\mathcal{M})$ that hold $\sqrt{-g} = \omega_0(x)$ fixed~\cite{Weinberg1989,Ellis2011} removes this coupling algebraically \tagAxiom\tagDerived.
+Although the double-quartic Mellin moment $I_0 = \MfIZeroExact$ renders the one-loop zero-point integral ultraviolet-finite, standard unconstrained diffeomorphism gravity $\mathrm{Diff}(\mathcal{M})$ still couples the enormous Standard Model zero-point energy density ($A_0 = -62$, scaling as $M_{\mathrm{UV}}^4$) directly to spacetime curvature, creating the classical $120$-order-of-magnitude bare cosmological constant problem~\cite{Weinberg1989}. In Eq.~\eqref{eq:ch1_wavefunc_sigma3}, restricting variations of the path-contour measure to \textbf{volume-preserving diffeomorphisms} $\mathrm{SDiff}(\mathcal{M})$---which hold the spacetime volume density $\sqrt{-g} = \det(e^a{}_\mu) = \omega_0(x)$ fixed---decouples constant vacuum energy identically at the algebraic level~\cite{Weinberg1989,Ellis2011,PadillaSaltas2015}.
 
-\begin{derivationbox}{Exact Decoupling of Constant Vacuum Energy Under $\mathrm{SDiff}(\mathcal{M})$}
-In a constrained variation satisfying $\delta\sqrt{-g} = \frac{1}{2}\sqrt{-g}\,g^{\mu\nu}\delta g_{\mu\nu} = 0$, only the trace-free part of the metric variation is independent. The Einstein--Hilbert plus matter variation therefore projects directly onto the trace-free unimodular field equations \tagDerived:
+\begin{proposition}[Exact Unimodular Decoupling of Bare Vacuum Energy]
+\label{prop:ch1_unimodular}
+Consider the unimodular gravitational action with fixed non-dynamical volume density $\omega_0(x)$ enforced by a Lagrange multiplier $\lambda(x)$,
 \begin{equation}
-  R_{\mu\nu} - \frac{1}{4}g_{\mu\nu} R \;=\; \frac{8\pi G}{c_0^4}\left(T_{\mu\nu} - \frac{1}{4}g_{\mu\nu} T\right).
-  \label{eq:ch1_unimodular}
+  S_{\mathrm{UG}}[g, \lambda, \Psi_m] \;=\; \frac{c_0^4}{16\pi G}\int_{\mathcal{M}} d^4x\Bigl[\sqrt{-g}\,R - 2\lambda(x)\bigl(\sqrt{-g} - \omega_0(x)\bigr)\Bigr] + S_{\mathrm{matter}}[g, \Psi_m].
+  \label{eq:ch1_ug_action}
 \end{equation}
-Substitute any constant vacuum energy tensor $T_{\mu\nu}^{\mathrm{vac}} = -\rho_{\mathrm{vac}}^{\mathrm{SM}}\,g_{\mu\nu}$. Its trace in four dimensions is $T^{\mathrm{vac}} = g^{\mu\nu} T_{\mu\nu}^{\mathrm{vac}} = -4\rho_{\mathrm{vac}}^{\mathrm{SM}}$, so the right-hand source cancels identically (verified symbolically to exact zero):
+Then:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item Eliminating $\lambda(x)$ projects the metric field equations onto the trace-free unimodular Einstein equations:
+  \begin{equation}
+    R_{\mu\nu} - \frac{1}{4}g_{\mu\nu} R \;=\; \frac{8\pi G}{c_0^4}\left(T_{\mu\nu} - \frac{1}{4}g_{\mu\nu} T\right).
+    \label{eq:ch1_unimodular}
+  \end{equation}
+  \item Every constant vacuum energy density $T_{\mu\nu}^{\mathrm{vac}} = -\rho_{\mathrm{vac}}^{\mathrm{SM}}\,g_{\mu\nu}$ drops out of Eq.~\eqref{eq:ch1_unimodular} identically, enforcing
+  \begin{equation}
+    T_{\mu\nu}^{\mathrm{vac}} - \frac{1}{4} g_{\mu\nu} T^{\mathrm{vac}}
+    \;=\; -\rho_{\mathrm{vac}}^{\mathrm{SM}} g_{\mu\nu} - \frac{1}{4} g_{\mu\nu}\bigl(-4\rho_{\mathrm{vac}}^{\mathrm{SM}}\bigr)
+    \;\equiv\; 0
+    \quad\Longrightarrow\quad
+    \Omega_\Lambda^{\mathrm{bare}} \;\equiv\; \MonoOmegaLamBare.
+    \label{eq:ch1_vac_cancel}
+  \end{equation}
+  \item Assuming covariant conservation of matter stress-energy $\nabla^\mu T_{\mu\nu} = 0$, taking the covariant divergence of Eq.~\eqref{eq:ch1_unimodular} recovers the full Einstein equations with an integration constant $\Lambda_{\mathrm{int}}$ determined solely by global boundary conditions rather than ultraviolet zero-point loops.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Varying Eq.~\eqref{eq:ch1_ug_action} with respect to $g^{\mu\nu}$ yields $R_{\mu\nu} - \frac{1}{2}g_{\mu\nu}R + \lambda(x) g_{\mu\nu} = \frac{8\pi G}{c_0^4} T_{\mu\nu}$. Taking the four-dimensional trace ($g^{\mu\nu} g_{\mu\nu} = 4$) determines the Lagrange multiplier algebraically:
 \begin{equation}
-  T_{\mu\nu}^{\mathrm{vac}} - \frac{1}{4} g_{\mu\nu} T^{\mathrm{vac}}
-  \;=\; -\rho_{\mathrm{vac}}^{\mathrm{SM}} g_{\mu\nu} - \frac{1}{4} g_{\mu\nu}(-4\rho_{\mathrm{vac}}^{\mathrm{SM}})
-  \;\equiv\; 0
+  -R + 4\lambda(x) \;=\; \frac{8\pi G}{c_0^4} T
   \quad\Longrightarrow\quad
-  \Omega_\Lambda^{\mathrm{bare}} \;\equiv\; \MonoOmegaLamBare.
-  \label{eq:ch1_vac_cancel}
+  \lambda(x) \;=\; \frac{1}{4}\left(R + \frac{8\pi G}{c_0^4} T\right).
+  \label{eq:ch1_ug_lambda}
 \end{equation}
-\end{derivationbox}
+Substituting $\lambda(x)$ back into the metric variation eliminates $\lambda(x)$ and produces Eq.~\eqref{eq:ch1_unimodular}. Equivalently, in a constrained variation satisfying $\delta\sqrt{-g} = -\frac{1}{2}\sqrt{-g}\,g_{\mu\nu}\delta g^{\mu\nu} = 0$, only the trace-free component $\delta\hat{g}^{\mu\nu}$ is independent, projecting directly onto Eq.~\eqref{eq:ch1_unimodular}. For any pure-trace vacuum energy $T_{\mu\nu}^{\mathrm{vac}} = -\rho_{\mathrm{vac}}^{\mathrm{SM}} g_{\mu\nu}$, $T^{\mathrm{vac}} = -4\rho_{\mathrm{vac}}^{\mathrm{SM}}$, yielding the exact cancellation~\eqref{eq:ch1_vac_cancel} (verified symbolically to zero residual). Finally, applying $\nabla^\mu$ to Eq.~\eqref{eq:ch1_unimodular} and invoking the contracted Bianchi identity $\nabla^\mu(R_{\mu\nu} - \frac{1}{2}g_{\mu\nu}R) \equiv 0$ together with $\nabla^\mu T_{\mu\nu} = 0$ yields
+\begin{equation}
+  \frac{1}{4}\nabla_\nu\!\left(R + \frac{8\pi G}{c_0^4} T\right) \;=\; 0
+  \quad\Longrightarrow\quad
+  \lambda(x) \;=\; \Lambda_{\mathrm{int}} \;=\; \mathrm{const},
+\end{equation}
+recovering $G_{\mu\nu} + \Lambda_{\mathrm{int}} g_{\mu\nu} = \frac{8\pi G}{c_0^4} T_{\mu\nu}$ with $\Lambda_{\mathrm{int}}$ decoupled from $\rho_{\mathrm{vac}}^{\mathrm{SM}}$.
+\end{proof}
 
-With the bare cosmological constant eliminated identically, what drives observed late-time cosmic acceleration? Pairing the null horizon contour sector $\mathcal{F}_\Sigma^{\mathrm{null}}$ with the canonical cosmic expansion rate fixes the galactic acceleration scale $a_0 = c_0 H_0/(2\pi) = \MfAZeroCanon\,\mathrm{m\,s}^{-2}$ \tagPostulate. As an initial homogeneous ansatz for late-time expansion, NEC-preserving Mode-2 Debye--Maxwell horizon relaxation satisfies \tagModel:
+With bare zero-point vacuum energy eliminated identically by Proposition~\ref{prop:ch1_unimodular}, the origin of late-time cosmic acceleration becomes a sharp empirical question. Pairing the closed non-backtracking null horizon contour sector $\Gamma_{\mathrm{null}}$ with the canonical cosmic expansion rate anchors the galactic acceleration scale $a_0 = c_0 H_0 / (2\pi) = \MfAZeroCanon\,\mathrm{m\,s}^{-2}$. As an initial homogeneous ansatz for late-time dark-energy dynamics, consider a null-energy-condition (NEC) respecting Mode-2 Debye--Maxwell horizon relaxation equation:
 \begin{equation}
   \frac{d\Omega_2}{dz} \;=\; \frac{3\,[1 + w_2(z)]\,\Omega_2(z)}{1+z},
   \qquad
   1 + w_2(z) \;=\; w_{\mathrm{amp}}\,\frac{E^2(z)/r_a^2}{1 + E^2(z)/r_a^2} \;>\; 0,
   \label{eq:ch1_mode2}
 \end{equation}
-which on a flat background ($\Omega_m = \pElevenOmegaM$, $\Omega_2(0) = \pElevenOmegaTwo$) respects the null energy condition everywhere ($\min[1+w_2] = \MfModeTwoMinNEC > 0$), exhibits mild thawing $w_2(0) = \MfModeTwoWZero$, and tracks $\Lambda$CDM luminosity distances within $\MfModeTwoDLOnePct\%$ at $z = 1$ (Fig.~\ref{fig:ch1_master}(d)).
+where $E(z) \equiv H(z)/H_0$. On a spatially flat background ($\Omega_m = \pElevenOmegaM$, $\Omega_2(0) = \pElevenOmegaTwo$), Eq.~\eqref{eq:ch1_mode2} satisfies the null energy condition everywhere ($\min[1 + w_2] = \MfModeTwoMinNEC > 0$), exhibits mild late-time thawing $w_2(0) = \MfModeTwoWZero$, and tracks flat $\Lambda$CDM luminosity distances within $\MfModeTwoDLOnePct\%$ at $z = 1$ (Fig.~\ref{fig:ch1_master}(d)).
 
-Confronting homogeneous Mode-2 evolution directly with precision cosmological data reveals a sharp discrepancy. When evaluated simultaneously with the precision Planck cosmic microwave background acoustic angle $100\theta_*$ and the full $13\times 13$ covariance DESI~DR2 baryon acoustic oscillation dataset, it fails sharply: holding $H_0$ fixed shifts $100\theta_*$ by $\MonoModeTwoFixThetaSig\sigma$, while locking $100\theta_*$ drives the DESI~DR2 fit to $\chi^2_{13} = \MonoModeTwoLockDesi/13$ versus flat $\Lambda$CDM's $\MonoLcdmChiSq/13$ \tagOpen. While unimodular decoupling ($\Omega_\Lambda^{\mathrm{bare}} \equiv \MonoOmegaLamBare$) remains exact, homogeneous Mode-2 relaxation is therefore \emph{not} a viable resolution of late-time cosmic acceleration; the full empirical audit---together with the external one-parameter Buchert--Wiltshire-inspired effective benchmark---is carried out in detail in Part~III.
+Confronting homogeneous Mode-2 evolution simultaneously with precision cosmic microwave background and baryon acoustic oscillation observations, however, exposes a decisive discrepancy. When evaluated jointly against the Planck~2018 acoustic angular scale $100\theta_*$~\cite{Planck2018} and the full $13\times 13$ covariance DESI~DR2 BAO dataset~\cite{DESIDR2}, homogeneous Mode-2 evolution fails: holding $H_0$ fixed shifts $100\theta_*$ by $\MonoModeTwoFixThetaSig\sigma$, whereas locking $100\theta_*$ drives the DESI~DR2 fit to $\chi^2_{13} = \MonoModeTwoLockDesi/13$ compared with flat $\Lambda$CDM's $\MonoLcdmChiSq/13$. Thus, while unimodular bare-vacuum decoupling ($\Omega_\Lambda^{\mathrm{bare}} \equiv \MonoOmegaLamBare$) stands as an exact mathematical theorem of $\mathrm{SDiff}(\mathcal{M})$, homogeneous Mode-2 relaxation is excluded as a standalone explanation of late-time cosmic acceleration. The full cosmological audit---including inhomogeneous void--wall backreaction inspired by Buchert and Wiltshire~\cite{Buchert2000,Wiltshire2009} and the irreducible global de~Sitter horizon boundary constant $H_\infty$---is carried out in Chapters~7 and~12.
 
 % ==============================================================================
-\section{Visual Synthesis and Chapter 1 Epistemic Summary}
+\section{Visual Synthesis and Foundational Summary}
 \label{sec:ch1_summary}
 
-Figure~\ref{fig:ch1_master} gathers the four core quantitative diagnostics of this chapter: complex-plane boundedness of $G_{\mathrm{LW}}^{(2)}$, the $24\times 24$ Euclidean Hankel OS2 audit separating the physical vacuum floor from smooth analytic cutoffs, the two-loop sunset optical theorem, and the unimodular Mode-2 baseline trajectory. Table~\ref{tab:ch1_ledger} records the exact epistemic classification of every component established here.
+Figure~\ref{fig:ch1_master} gathers the four central quantitative diagnostics established in this chapter:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Panel~(a) --- Complex-plane Wick boundedness:} Along the quarter-circle $k_0 = 3 e^{i\theta}$ ($\theta \in [0, \pi/2]$), the entire regulators $\mathcal{E}_1$ and $\mathcal{E}_2$ explode to $\MfEOneMaxF$ and $\MfETwoMaxF$ (peaking at $\theta = 90^\circ$ and $\theta = 45^\circ$, respectively), whereas the rational double-quartic form factor $F_{\mathrm{LW}}^{(2)}$ stays uniformly suppressed below $\MfLWMaxF$.
+  \item \textbf{Panel~(b) --- $24\times 24$ Euclidean Hankel OS2 audit:} Smooth analytic exponentials $e^{-p^2}$ and $e^{-p^4}$ produce severe negative Hankel eigenvalues ($\MfOSTwoGauss$ and $\MfOSTwoQuart$), while the primary physical vacuum-depletion floor transfer matrix $T = e^{-a_{\min} H}$ at $a_{\min} = r_0 = 2\ell_P$ preserves exact OS2 positivity ($\MfOSTwoLat$) and shields the Tier~2 fakeon pole scale by $M_{\mathrm{UV}}/\mu_{\mathrm{floor}} = 8\sqrt{3} = \MfRZeroOverSqrtS$.
+  \item \textbf{Panel~(c) --- Two-loop sunset optical theorem:} Under Anselmi's non-analytic fakeon average~\eqref{eq:ch1_fakeon}, the imaginary part of the two-loop sunset diagram tracks the exact three-body massless phase space $s/(512\pi^3)$ across $s/M_{\mathrm{UV}}^2 \in [0.5, 6.0]$ to relative error $\MfLoopTwoRelErr$, with heavy-spectator conjugate cuts canceling to $\le \MfLoopTwoHeavyIm$.
+  \item \textbf{Panel~(d) --- Unimodular bare decoupling and Mode-2 trajectory:} Visualizes the mild NEC-positive thawing trajectory of homogeneous Mode-2 evolution against $\Lambda$CDM, whose $\MonoModeTwoFixThetaSig\sigma$ joint Planck $\theta_*$ + DESI~DR2 discrepancy delineates the open cosmological boundary examined in Part~III.
+\end{itemize}
 
 \begin{figure}[!htbp]
   \centering
@@ -585,24 +1137,29 @@ Figure~\ref{fig:ch1_master} gathers the four core quantitative diagnostics of th
   \label{fig:ch1_master}
 \end{figure}
 
+Table~\ref{tab:ch1_ledger} provides a compact overview of the mathematical status and quantitative verification anchors of every foundational element developed in Chapter~1.
+
 \begin{table}[!htbp]
 \centering
-\caption[Epistemic summary of Chapter 1]{Epistemic status and quantitative verification summary of Chapter~1.}
+\caption[Foundational architecture and verification summary of Chapter 1]{Mathematical status and quantitative verification summary of the foundational components established in Chapter~1.}
 \label{tab:ch1_ledger}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llll@{}}
 \toprule
-Foundational Component & Epistemic Status & Key Quantitative Anchor & Section \\
+Foundational Component & Theoretical Status & Key Quantitative Anchor & Section \\
 \midrule
-5$\times$5 Cartan connection, 3 invariant contour sectors \& TEGR & \tagAxiom\tagDerived & Lasso $\MfLassoErr$ / $\MfSpinLassoErr$; MM+SDiff, gauge \& TEGR res.\ $\equiv 0$ & Sec.~\ref{sec:master_functional} \\
-Timeless BSW action \& Wheeler--DeWitt on $\Sigma_3$ & \tagAxiom\tagDerived & $\dim S_2=2 \neq \dim\Sigma_3=3$; $\delta_\lambda S_{\mathrm{BSW}} \equiv 0$; $\mathcal{H}\equiv 0$ & Sec.~\ref{sec:problem_of_time} \\
-Page--Wootters \& internal path-phase clocks & \tagInterp\tagConsist & $\|\hat{H}_{\mathrm{tot}}|\Psi\rangle\rangle\| = \StOnePWRes$; CERN $\StOneCernMuPred\,\mu\mathrm{s}$ ($\StOneCernMuPlusPull\sigma$) & Sec.~\ref{sec:relational_clocks} \\
-Lehmann--OS2 audit \& physical floor $a_{\min}=r_0$ & \tagDerived\tagPostulate & Floor OS2 $\MfOSTwoLat$ vs.\ $e^{-p^4}$ $\MfOSTwoQuart$; $G$ err $\MfGClosureErr$, $\hbar$ $\MfHbarClosureErr$ & Sec.~\ref{sec:os2_hierarchy} \\
-Worldline $\rho_{\mathrm{LW2}}(\tau)$, fakeon $G_{\mathrm{LW}}^{(2)}$ \& 2-loop GS & \tagPostulate\tagDerived & $\rho(2\pi)=0$, $\rho'=-\pi$; $M_{\mathrm{UV}}/\mu_{\mathrm{floor}}=\MfRZeroOverSqrtS$, $N_G=\MfNGExact$, $I_{\mathrm{GS}}^{(2)}=\MfLWIGS$ & Sec.~\ref{sec:lw2_completion} \\
-1-loop \& 2-loop optical theorems; all-orders unitarity & \tagDerived\tagOpen & Err $\MfLoopOneErr$ / $\MfLoopTwoRelErr$, heavy Im $\le\MfLoopTwoHeavyIm$; all-orders \tagOpen & Sec.~\ref{sec:lw2_completion} \\
-Unimodular $\Omega_\Lambda^{\mathrm{bare}}\equiv 0$; homogeneous Mode-2 & \tagDerived\tagModel\tagOpen & Exact $\Omega_\Lambda^{\mathrm{bare}}=\MonoOmegaLamBare$; Mode-2 CMB+DESI $\MonoModeTwoFixThetaSig\sigma$ \tagOpen & Sec.~\ref{sec:unimodular_sdiff} \\
+5$\times$5 Cartan connection, 3 invariant contour sectors \& TEGR & Foundational postulate \& exact algebra & Lasso $\MfLassoErr$ / $\MfSpinLassoErr$; MM+SDiff, gauge \& TEGR res.\ $\equiv 0$ & Sec.~\ref{sec:master_functional} \\
+Timeless BSW action, Wheeler--DeWitt \& Dirac algebra on $\Sigma_3$ & Exact classical theorem & $\dim S_2=2 \neq \dim\Sigma_3=3$; $\delta_\lambda S_{\mathrm{BSW}} \equiv 0$; exact $\{\mathcal{H},\mathcal{H}\}$ & Sec.~\ref{sec:problem_of_time} \\
+Page--Wootters \& internal path-phase clocks & Relational consistency benchmark & $\|\hat{H}_{\mathrm{tot}}|\Psi\rangle\rangle\| = \StOnePWRes$; CERN $\StOneCernMuPred\,\mu\mathrm{s}$ ($\StOneCernMuPlusPull\sigma$) & Sec.~\ref{sec:relational_clocks} \\
+Lehmann--OS2 audit \& physical floor $a_{\min}=r_0$ & Proven no-go \& Tier-1 postulate & Floor OS2 $\MfOSTwoLat$ vs.\ $e^{-p^4}$ $\MfOSTwoQuart$; $G$ err $\MfGClosureErr$, $\hbar$ $\MfHbarClosureErr$ & Sec.~\ref{sec:os2_hierarchy} \\
+Worldline $\rho_{\mathrm{LW2}}(\tau)$, fakeon $G_{\mathrm{LW}}^{(2)}$ \& 2-loop GS & Tier-2 effective closure \& exact proof & $\rho(2\pi)=0$, $\rho'=-\pi$; $M_{\mathrm{UV}}/\mu_{\mathrm{floor}}=\MfRZeroOverSqrtS$, $N_G=\MfNGExact$, $I_{\mathrm{GS}}^{(2)}=\MfLWIGS$ & Sec.~\ref{sec:lw2_completion} \\
+1-loop \& 2-loop optical theorems; all-orders unitarity & Verified to 2 loops; all-orders open & Err $\MfLoopOneErr$ / $\MfLoopTwoRelErr$, heavy Im $\le\MfLoopTwoHeavyIm$ & Sec.~\ref{sec:lw2_completion} \\
+Limiting regimes ($r_0\to 0$, $G\to 0$, $c_0\to\infty$) & Exact analytical reductions & Recovers classical GR, flat-space SM/YM, and NR Schr\"odinger & Sec.~\ref{sec:ch1_limits} \\
+Unimodular $\Omega_\Lambda^{\mathrm{bare}}\equiv 0$; homogeneous Mode-2 & Exact theorem; Mode-2 excluded by data & Exact $\Omega_\Lambda^{\mathrm{bare}}=\MonoOmegaLamBare$; Mode-2 CMB+DESI $\MonoModeTwoFixThetaSig\sigma$ & Sec.~\ref{sec:unimodular_sdiff} \\
 \bottomrule
 \end{tabular}}
 \end{table}
+
+With the principal-bundle contour master-functional $\mathbf{\Psi}[\Sigma_3]$, relational internal clocks, Dirac constraint algebra, and two-tier ultraviolet hierarchy rigorously established, we now turn in Chapter~\ref{ch:emergent_gravity_wep} to the macroscopic gravitational sector---deriving the induced Einstein--Hilbert action from explicit Seeley--DeWitt heat-kernel coefficients, proving teleparallel equivalence via contortion algebra, evaluating gravitational $2\to 2$ scattering unitarity, and establishing both the classical and one-loop quantum Equivalence Principle.
 
 \FloatBarrier

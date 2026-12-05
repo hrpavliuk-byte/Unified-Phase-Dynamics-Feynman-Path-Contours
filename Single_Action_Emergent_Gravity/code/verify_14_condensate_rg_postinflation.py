@@ -441,6 +441,11 @@ def make_figure(res: dict) -> Path:
         bbox=dict(boxstyle="round,pad=0.25", fc="#fdfefe", ec="#1b7a46", alpha=0.95),
     )
 
+    def fmt_sci_tex(val: float, digits: int = 2) -> str:
+        exp = int(math.floor(math.log10(abs(val))))
+        mant = val / (10.0 ** exp)
+        return rf"{mant:.{digits}f}\times 10^{{{exp}}}"
+
     # (b) Exact Starobinsky Post-Inflationary Reheating Thermal History T(N) vs f_Theta and Boundary-1 M_PS
     ax = axes[0, 1]
     aC = res["pillar_B3C_B3D_post_inflationary"]
@@ -452,7 +457,10 @@ def make_figure(res: dict) -> Path:
     ax.semilogy(N_g, H_g, color="#1f4e79", lw=2.0, ls="--", label=r"Post-inflationary Hubble rate $H(N)$")
     f_h = aC["required_decay_constant_f_Theta"]["f_Theta_harmonic_GeV"]
     f_a = aC["required_decay_constant_f_Theta"]["f_Theta_anharmonic_GeV"]
-    ax.axhspan(f_a, f_h, color="#1b7a46", alpha=0.25, label=rf"Required $f_\Theta = {f_a:.1e}$–${f_h:.1e}$ GeV ($\xi_\Theta \equiv 0$!)")
+    t_max_tex = fmt_sci_tex(aC["reheating_timeline"]["T_max_reheating_exact_GeV"], 2)
+    f_a_tex = fmt_sci_tex(f_a, 1)
+    f_h_tex1 = fmt_sci_tex(f_h, 1)
+    ax.axhspan(f_a, f_h, color="#1b7a46", alpha=0.25, label=rf"Required $f_\Theta = {f_a_tex}$–${f_h_tex1}$ GeV ($\xi_\Theta \equiv 0$)")
     ax.axhline(M_PS_10R_B1, color="#8e44ad", ls="-.", lw=1.4, label=rf"2-loop $SO(10)$ $M_{{\mathrm{{PS}}}}(10_R) = 10^{{11.53}}$ GeV")
     ax.axhline(T_RH_GRAV, color="#d35400", ls=":", lw=1.4, label=rf"Gravitational reheating $T_{{\mathrm{{rh}}}} = 5.0\times 10^9$ GeV")
     ax.set_xlim(0.0, 22.0)
@@ -500,34 +508,50 @@ def make_figure(res: dict) -> Path:
     # (d) Binary Experimental Kill Switch: Branch A (CMB-S4 Isocurvature) vs Branch B (Zero Isocurvature + Miniclusters)
     ax = axes[1, 1]
     ax.axis("off")
+    ax.set_title(r"(d) Condensate Origin & CMB-S4 Experimental Fork")
     aA = res["pillar_B3A_weyl_frame"]
-    summary_text = (
-        "CONDENSATE ORIGIN & CMB-S4 EXPERIMENTAL FORK\n"
-        "==========================================================\n\n"
-        "1. STRICT [NO-GO] ELIMINATED:\n"
-        f"   • Weyl frame rescaling (xi_J = 0): AMPLIFIES phi_E by {aA['phiE_end_over_phiE_star_at_xiJ_0']:.2f}x\n"
-        "     instead of 10^-7 damping (symbolic residual = 0).\n"
-        "   • Pure shift-symmetric Goldstone (lam_4 = 0): beta_xi(0) = 0.\n\n"
-        "2. BRANCH A — 1-LOOP RG CONFORMAL ATTRACTION [DERIVED]:\n"
-        "   • Exact minimal UV coupling xi(mu_floor) === 0 for complex Psi_1\n"
-        f"     with perturbative lam_4(mu_floor) = {l_req_c:.2f} (< 4 pi/3 = {u_lim:.2f})\n"
-        "     runs POSITIVELY to exact xi(H_*) = 0.06508 (Landau-pole free!).\n"
-        "   • Sharp prediction: CMB-S4 / LiteBIRD CDM isocurvature\n"
-        "     beta_iso = 2.0 x 10^-3 (safe vs Planck 0.038, detectable!).\n\n"
-        "3. BRANCH B — POST-INFLATIONARY PATI-SALAM PHASE [DERIVED]:\n"
-        "   • ZERO bare xi_Theta needed (xi_Theta === 0)! Exact reheating peak\n"
-        f"     T_max = {aC['reheating_timeline']['T_max_reheating_exact_GeV']:.2e} GeV > f_Theta = {f_h:.2e} GeV > T_rh.\n"
-        "   • Required f_Theta = 10^10.99–10^11.06 GeV sits squarely in\n"
-        "     the 2-loop SO(10) breaking window (M_LR=10^10.19, M_PS=10^11.53).\n"
-        f"   • Sharp prediction: beta_iso === 0 (clean CMB-S4 binary fork vs.\n"
-        f"     Branch A!) + ultra-light miniclusters M_mc = {aC['required_decay_constant_f_Theta']['minicluster_mass_Msun']:.1e} M_sun\n"
-        f"     (3.5e5 kg — 100% safe against all microlensing bounds!)."
+
+    f_h_tex = fmt_sci_tex(f_h, 2)
+    m_mc_tex = fmt_sci_tex(aC["required_decay_constant_f_Theta"]["minicluster_mass_Msun"], 1)
+    weyl_amp = aA["phiE_end_over_phiE_star_at_xiJ_0"]
+    log_fa = aC["required_decay_constant_f_Theta"]["log10_f_Theta_anharmonic"]
+    log_fh = aC["required_decay_constant_f_Theta"]["log10_f_Theta_harmonic"]
+
+    from matplotlib.patches import FancyBboxPatch
+    card_box = FancyBboxPatch(
+        (0.02, 0.02), 0.96, 0.94,
+        boxstyle="round,pad=0.015,rounding_size=0.025",
+        transform=ax.transAxes, facecolor="#f8f9fa", edgecolor="#1f4e79",
+        linewidth=1.35, clip_on=False, zorder=0,
     )
-    ax.text(
-        0.02, 0.96, summary_text, transform=ax.transAxes,
-        ha="left", va="top", fontsize=7.6, family="monospace",
-        bbox=dict(boxstyle="round,pad=0.55", fc="#f8f9f9", ec="#1f4e79", lw=1.4),
-    )
+    ax.add_patch(card_box)
+
+    lines = [
+        (0.045, 0.930, r"1. Excluded Mechanisms", True, "#b03a2e", 8.5),
+        (0.045, 0.862, rf"• Weyl rescaling ($\xi_J = 0$): amplifies $\phi_E$ by ${weyl_amp:.2f}\times$ instead of $10^{{-7}}$", False, "#1c2833", 7.6),
+        (0.072, 0.810, r"damping (exact symbolic residual $= 0$).", False, "#1c2833", 7.6),
+        (0.045, 0.752, r"• Pure shift-symmetric Goldstone ($\lambda_4 = 0$): $\beta_\xi(0) \equiv 0$.", False, "#1c2833", 7.6),
+        (0.045, 0.668, r"2. Branch A — 1-Loop RG Conformal Attraction", True, "#1f4e79", 8.5),
+        (0.045, 0.600, rf"• Minimal UV coupling $\xi(\mu_{{\mathrm{{floor}}}}) \equiv 0$ for complex $\Psi_1$ with", False, "#1c2833", 7.6),
+        (0.072, 0.544, rf"perturbative $\lambda_4(\mu_{{\mathrm{{floor}}}}) = {l_req_c:.2f} < 4\pi/3 = {u_lim:.2f}$ runs positively", False, "#1c2833", 7.6),
+        (0.072, 0.490, r"to $\xi_\Theta(H_*) = 0.06508$ (Landau-pole free).", False, "#1c2833", 7.6),
+        (0.045, 0.432, r"• Prediction: CMB-S4 / LiteBIRD CDM isocurvature", False, "#1c2833", 7.6),
+        (0.072, 0.378, r"$\beta_{\mathrm{iso}} = 2.0\times 10^{-3}$ (safe vs. Planck $0.038$, testable).", False, "#1c2833", 7.6),
+        (0.045, 0.294, r"3. Branch B — Post-Inflationary Pati–Salam Phase Transition", True, "#1b7a46", 8.5),
+        (0.045, 0.226, rf"• Zero bare coupling ($\xi_\Theta \equiv 0$); reheating peak", False, "#1c2833", 7.6),
+        (0.072, 0.172, rf"$T_{{\max}} = {t_max_tex}$ GeV $> f_\Theta = {f_h_tex}$ GeV $> T_{{\mathrm{{rh}}}}$.", False, "#1c2833", 7.6),
+        (0.045, 0.114, rf"• $f_\Theta = 10^{{{log_fa:.2f}}}$–$10^{{{log_fh:.2f}}}$ GeV lies in $SO(10)$ ($M_{{\mathrm{{LR}}}} = 10^{{10.19}}$, $M_{{\mathrm{{PS}}}} = 10^{{11.53}}$).", False, "#1c2833", 7.6),
+        (0.045, 0.056, rf"• Prediction: $\beta_{{\mathrm{{iso}}}} \equiv 0$ (CMB-S4 fork) + $M_{{\mathrm{{mc}}}} = {m_mc_tex}\,M_\odot$ ($3.5\times 10^5$ kg).", False, "#1c2833", 7.6),
+    ]
+    for x_pos, y_pos, txt, is_bold, col, fsz in lines:
+        ax.text(
+            x_pos, y_pos, txt, transform=ax.transAxes,
+            ha="left", va="center", fontsize=fsz,
+            fontweight="bold" if is_bold else "normal",
+            color=col, zorder=2,
+        )
+    for y_div in (0.710, 0.336):
+        ax.plot([0.04, 0.96], [y_div, y_div], transform=ax.transAxes, color="#d5dbdb", lw=0.9, zorder=1)
 
     fig.tight_layout(rect=[0.0, 0.0, 1.0, 0.955])
     out_png = FIG_OUT_DIR / "fig23_condensate_rg_postinflation.png"

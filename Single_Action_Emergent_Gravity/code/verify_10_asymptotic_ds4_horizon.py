@@ -510,7 +510,7 @@ def make_figure(res: dict) -> Path:
         0.97, 0.96,
         "Asymptotic horizon status:\n"
         r"  1. Flat WdW removes $10^{123}$ UV loops" + "\n"
-        r"  2. Local eqs CANNOT fix $H_\infty$ [NO-GO]" + "\n"
+        r"  2. Local eqs cannot fix $H_\infty$ (excluded)" + "\n"
         r"  3. $|\Psi_{\mathrm{HH}}|^2 = e^{+S_{dS}}$ + Weinberg $\Rightarrow K \sim 1$–$10^2$" + "\n"
         f"  4. Coincidence: $t_{{\\mathrm{{SF}}}}={tl['t_peak_star_formation_z2']:.1f}$, $t_{{\\mathrm{{eq}}}}={tl['t_eq_matter_Lambda']:.1f}$, $t_0={tl['t_today_z0']:.1f}$ Gyr\n"
         r"  $\Rightarrow H_\infty$ is cosmology's 1 global IR constant!",

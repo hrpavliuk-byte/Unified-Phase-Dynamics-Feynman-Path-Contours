@@ -1,20 +1,25 @@
-# Unified Phase Dynamics of Feynman Path Contours — Second Edition
+# Unified Phase Dynamics of Feynman Path Contours
 
-[![Core Monograph Concept DOI](https://img.shields.io/badge/Core%20Monograph%20DOI-10.5281%2Fzenodo.24747001-blue)](https://doi.org/10.5281/zenodo.24747001)
+[![Core Treatise Concept DOI](https://img.shields.io/badge/Research%20Treatise%20DOI-10.5281%2Fzenodo.24747001-blue)](https://doi.org/10.5281/zenodo.24747001)
+[![Single-Action Concept DOI](https://img.shields.io/badge/Single--Action%20DOI-10.5281%2Fzenodo.24799502-1b7a46)](https://doi.org/10.5281/zenodo.24799502)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0000--0899--3463-green)](https://orcid.org/0009-0000-0899-3463)
-[![GitHub Release](https://img.shields.io/badge/Release-v7.0.0--Second--Edition-1b7a46)](https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/releases/tag/v7.0.0-Second-Edition)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
-**Author:** H. Pavliuk (Hryhorii Pavliuk, Independent Researcher)
-**Second Edition Permanent Concept DOI:** [`10.5281/zenodo.24747001`](https://doi.org/10.5281/zenodo.24747001)
-**Compiled Monograph PDF:** [`monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours_Second_Edition.pdf`](monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours_Second_Edition.pdf) (192 pages, 5 parts, 11 chapters, 2 appendices, 364 references)
+**Author:** H. Pavliuk (Hryhorii Pavliuk, Independent Researcher)  
+**Research Treatise Permanent Concept DOI:** [`10.5281/zenodo.24747001`](https://doi.org/10.5281/zenodo.24747001) (`v2.2.1`)  
+**Compiled Treatise PDF:** [`monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours.pdf`](monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours.pdf) (377 pages, 5 parts, 12 chapters, 2 appendices, 37 figures, 360 external references)  
+**Single-Action Flagship Consolidation (`v2.3.2`):** [`Single_Action_Emergent_Gravity/Pavliuk_2026_Single_Action_Emergent_Gravity.pdf`](Single_Action_Emergent_Gravity/Pavliuk_2026_Single_Action_Emergent_Gravity.pdf) (43 pages, 23 figures, 14 verification suites — Concept DOI [`10.5281/zenodo.24799502`](https://doi.org/10.5281/zenodo.24799502))  
+**Official Research Portal:** [https://hrpavliuk-byte.github.io/Unified-Phase-Dynamics-Feynman-Path-Contours/](https://hrpavliuk-byte.github.io/Unified-Phase-Dynamics-Feynman-Path-Contours/)
 
 ## Repository Layout (All Sources Unpacked)
-- [`monograph/`](monograph/) — Complete 192-page Second Edition monograph PDF and unpacked [`latex_source/`](monograph/latex_source/) (`main.tex`, chapters, bibliography, numerical macro tables, and 30 figures).
+- [`monograph/`](monograph/) — Complete 377-page Research Treatise PDF (`v2.2.1`) and unpacked [`latex_source/`](monograph/latex_source/) (`Unified_Phase_Dynamics_Treatise_EN.tex`, 12 chapters, 2 appendices, 6 programmatic macro ledgers, 360 alphabetized references, and 37 figures).
+- [`Single_Action_Emergent_Gravity/`](Single_Action_Emergent_Gravity/) — Flagship single-action consolidation paper (`v2.3.2`, Concept DOI [`10.5281/zenodo.24799502`](https://doi.org/10.5281/zenodo.24799502)), complete LaTeX source, 23 figures, 14 verification scripts, and JSON datasets.
+- [`Universal_Emergent_Gravitation/`](Universal_Emergent_Gravitation/) — Standalone emergent gravitation paper (`v5.2.0`, Concept DOI [`10.5281/zenodo.24348874`](https://doi.org/10.5281/zenodo.24348874)), LaTeX source, figures, verification code, and data.
 - [`formula_library/`](formula_library/) — Importable NumPy/SciPy formula library ([`upd_formulas.py`](formula_library/upd_formulas.py)), unit test suite ([`test_formulas.py`](formula_library/test_formulas.py)), Markdown reference ([`FORMULAS_REFERENCE.md`](formula_library/FORMULAS_REFERENCE.md), `EQ-01`–`EQ-18`), and JSON equation catalog ([`formulas_catalog.json`](formula_library/formulas_catalog.json)).
 - [`simulations/`](simulations/) — Self-contained deterministic Python computation suites and figure generators for Chapters 1–11.
 - [`data/`](data/) — Portable observational/hardware input JSON datasets (`sparc_175_dataset.json`, Gaia DR3, CMB, lensing, IBM Quantum $SU(3)$, nuclear/hadronic data), TeX numerical tables, and [`reference_outputs/`](data/reference_outputs/).
-- [`papers/`](papers/) and [`erratum/`](erratum/) — Standalone companion papers and EC1 erratum archive corresponding to their Permanent Zenodo Concept DOIs.
+- [`papers/`](papers/) and [`erratum/`](erratum/) — Clean standalone companion papers (`Pavliuk_2026_*.pdf`, `v5.0.0`) and Experimentum Crucis 1 erratum archive mapped to their Permanent Zenodo Concept DOIs.
+- [`Covariant_Model_F_Complete_Benchmark/`](Covariant_Model_F_Complete_Benchmark/) — Standalone all-scales covariant IR $Q_D$ Phase Medium precision cosmology & galaxy dynamics benchmark ([`10.5281/zenodo.24788213`](https://doi.org/10.5281/zenodo.24788213)).
 
 ## Reproducibility Quick Start
 ```bash
@@ -22,27 +27,38 @@ pip install -r requirements.txt
 python -I formula_library/test_formulas.py
 python -I run_all.py --quick --figures
 ```
+To compile the 377-page Research Treatise from source:
+```bash
+cd monograph/latex_source
+tectonic Unified_Phase_Dynamics_Treatise_EN.tex
+```
+To run all 14 Single-Action verification suites:
+```bash
+cd Single_Action_Emergent_Gravity
+python code/run_all_verifications.py
+```
 To include the full ~10-minute 4D $SU(3)$ lattice heat-bath Monte Carlo sweep in Chapter 3, run `python -I run_all.py --full --figures`.
 
 ## Companion Publications (Permanent Zenodo Concept DOIs)
-| # | Topic | Permanent Concept DOI |
-|---:|---|---|
-| 01 | Emergent Gravitation, 2-Loop Unitarity & Quantum WEP | [`10.5281/zenodo.24348874`](https://doi.org/10.5281/zenodo.24348874) |
-| 02 | Constructive Loop-Space Measure & 4D SU(3) Mass Gap on R^4 | [`10.5281/zenodo.24315867`](https://doi.org/10.5281/zenodo.24315867) |
-| 03 | 4D Foliated Voronoi-Delaunay SU(3) Gauge Theory | [`10.5281/zenodo.24500936`](https://doi.org/10.5281/zenodo.24500936) |
-| 04 | Truncated Plaquette Benchmarks on 156-Qubit IBM Hardware | [`10.5281/zenodo.24561412`](https://doi.org/10.5281/zenodo.24561412) |
-| 05 | SPARC 175-Galaxy RAR & Covariant Two-Mode Model F | [`10.5281/zenodo.24293023`](https://doi.org/10.5281/zenodo.24293023) |
-| 06 | Gaia DR3 Wide Binaries & Solar Tidal Screening | [`10.5281/zenodo.24496118`](https://doi.org/10.5281/zenodo.24496118) |
-| 07 | Bullet Cluster & Relativistic Lensing Without WIMPs | [`10.5281/zenodo.24293793`](https://doi.org/10.5281/zenodo.24293793) |
-| 08 | Causal Vacuum Phase Fluid CMB Spectra & FIRAS Bounds | [`10.5281/zenodo.24301701`](https://doi.org/10.5281/zenodo.24301701) |
-| 09 | Primordial Inflation via Critical-Boundary xi R chi^2 Closure | [`10.5281/zenodo.24338709`](https://doi.org/10.5281/zenodo.24338709) |
-| 10 | Unimodular Vacuum Decoupling & DESI DR2 Confrontation | [`10.5281/zenodo.24338193`](https://doi.org/10.5281/zenodo.24338193) |
-| 11 | Regular Black Holes (Closure III-SE), QNM Echoes & Page Curve | [`10.5281/zenodo.24312841`](https://doi.org/10.5281/zenodo.24312841) |
-| 12 | Neutrino Mass Spectrum, SM Anomalies & A4-Vortex Mixing | [`10.5281/zenodo.24445777`](https://doi.org/10.5281/zenodo.24445777) |
-| 13 | Experimentum Crucis 1: Cryogenic Optomechanical Bounds | [`10.5281/zenodo.24339964`](https://doi.org/10.5281/zenodo.24339964) |
-| 14 | Local Two-Boundary Timeless Bell Correlations | [`10.5281/zenodo.24553270`](https://doi.org/10.5281/zenodo.24553270) |
-| 15 | Quantum Galileo and Equivalence Principles (Single-Frame Spin(3,1) Soldering) | [`10.5281/zenodo.24408030`](https://doi.org/10.5281/zenodo.24408030) |
-| 16 | **Covariant Model F Across All Scales: SPARC, DESI DR2 Unimodular Diffusion, 3D-PM, CMB Lensing & nuHDM Benchmark** | [`10.5281/zenodo.24788213`](https://doi.org/10.5281/zenodo.24788213) |
-| 17 | 4D SU(3) Balaban Crossover Window & Live 156-Qubit IBM Heron r2 ([Portal](https://hrpavliuk-byte.github.io/SU3-Balaban-Crossover-Window-IBM-Quantum/)) | [`10.5281/zenodo.24665738`](https://doi.org/10.5281/zenodo.24665738) |
-| 18 | Unified 3D Vacuum-Capacity Wave Gravitation Monograph — VCWG v1.0 ([Portal](https://hrpavliuk-byte.github.io/Unified-3D-Vacuum-Capacity-Wave-Gravitation-VCWG/)) | [`10.5281/zenodo.24663245`](https://doi.org/10.5281/zenodo.24663245) |
-| 19 | **Single-Action Emergent Gravity: All-Loop Fakeon Unitarity, Spinning Regular Kerr Black Holes, Covariant Raychaudhuri 3D Screening, dS4 Horizon Bounds, and SO(10) / Voronoi Standard Model Closures (v2.3.0 — Complete Boundary-Closure Edition)** | [`10.5281/zenodo.24799502`](https://doi.org/10.5281/zenodo.24799502) |
+| # | Topic | Local PDF | Permanent Concept DOI |
+|---:|---|---|---|
+| 00 | **Research Treatise (`v2.2.1`, 377 pp., 12 Chapters, 37 Figures)** | [PDF](monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours.pdf) | [`10.5281/zenodo.24747001`](https://doi.org/10.5281/zenodo.24747001) |
+| SA | **Single-Action Emergent Gravity (`v2.3.2`, 43 pp., 23 Figures, 14 Verifiers)** | [PDF](Single_Action_Emergent_Gravity/Pavliuk_2026_Single_Action_Emergent_Gravity.pdf) | [`10.5281/zenodo.24799502`](https://doi.org/10.5281/zenodo.24799502) |
+| 01 | Universal Emergent Gravitation, Fakeon 2-Loop Finiteness & WEP/SEP (`v5.2.0`) | [PDF](Universal_Emergent_Gravitation/Pavliuk_2026_Universal_Emergent_Gravitation.pdf) | [`10.5281/zenodo.24348874`](https://doi.org/10.5281/zenodo.24348874) |
+| 02 | Constructive Loop-Space Measure & 4D SU(3) Mass Spectrum on R^4 (`v5.0.0`) | [PDF](papers/05_p02_yang_mills_r4/Pavliuk_2026_Yang_Mills_R4.pdf) | [`10.5281/zenodo.24315867`](https://doi.org/10.5281/zenodo.24315867) |
+| 03 | 4D Foliated Voronoi-Delaunay SU(3) Gauge Dynamics (`v5.0.0`) | [PDF](papers/06_p20_voronoi_4d_gauge/Pavliuk_2026_Voronoi_4D_Gauge.pdf) | [`10.5281/zenodo.24500936`](https://doi.org/10.5281/zenodo.24500936) |
+| 04 | Yang-Mills Mass Gap & OS2 Benchmarks on 156-Qubit IBM Hardware (`v5.0.0`) | [PDF](papers/07_p29_ibm_quantum_hardware/Pavliuk_2026_IBM_Quantum_Hardware.pdf) | [`10.5281/zenodo.24561412`](https://doi.org/10.5281/zenodo.24561412) |
+| 05 | SPARC 175-Galaxy RAR & Covariant IR Q_D Phase Medium (`v5.0.0`) | [PDF](papers/09_p08_sparc_galaxies_rar/Pavliuk_2026_SPARC_Galaxies_RAR.pdf) | [`10.5281/zenodo.24293023`](https://doi.org/10.5281/zenodo.24293023) |
+| 06 | Gaia DR3 Wide Binaries & Solar Tidal Screening (`v5.0.0`) | [PDF](papers/10_p09_gaia_wide_binaries/Pavliuk_2026_Gaia_Wide_Binaries.pdf) | [`10.5281/zenodo.24496118`](https://doi.org/10.5281/zenodo.24496118) |
+| 07 | Bullet Cluster & Relativistic Lensing in IR Q_D Phase Medium (`v5.0.0`) | [PDF](papers/11_p10_relativistic_lensing/Pavliuk_2026_Relativistic_Lensing.pdf) | [`10.5281/zenodo.24293793`](https://doi.org/10.5281/zenodo.24293793) |
+| 08 | CMB Acoustic Peaks & Causal Two-Mode IR Phase Medium (`v5.0.0`) | [PDF](papers/12_p11_cmb_perturbations/Pavliuk_2026_CMB_Perturbations.pdf) | [`10.5281/zenodo.24301701`](https://doi.org/10.5281/zenodo.24301701) |
+| 09 | Primordial Inflation from Conformal Phase Curvature (`v5.0.0`) | [PDF](papers/13_p16_primordial_inflation/Pavliuk_2026_Primordial_Inflation.pdf) | [`10.5281/zenodo.24338709`](https://doi.org/10.5281/zenodo.24338709) |
+| 10 | Cosmological Constant, Unimodular Decoupling & DESI DR2 (`v5.0.0`) | [PDF](papers/08_p15_cosmological_constant/Pavliuk_2026_Cosmological_Constant.pdf) | [`10.5281/zenodo.24338193`](https://doi.org/10.5281/zenodo.24338193) |
+| 11 | Regular Black Holes, Closure III-SE & Unitary Page Curve (`v5.0.0`) | [PDF](papers/04_p04_regular_black_holes/Pavliuk_2026_Regular_Black_Holes.pdf) | [`10.5281/zenodo.24312841`](https://doi.org/10.5281/zenodo.24312841) |
+| 12 | Neutrino Mass Spectrum, Unified Seesaw & A4-Vortex PMNS Mixing (`v5.0.0`) | [PDF](papers/14_p26_neutrino_mass_spectrum/Pavliuk_2026_Neutrino_Mass_Spectrum.pdf) | [`10.5281/zenodo.24445777`](https://doi.org/10.5281/zenodo.24445777) |
+| 13 | Experimentum Crucis 1: Seven-Bound Audit & Cryogenic Interferometry (`v5.0.0`) | [PDF](erratum/p06_experimentum_crucis_1/Pavliuk_2026_Experimentum_Crucis_1.pdf) | [`10.5281/zenodo.24339964`](https://doi.org/10.5281/zenodo.24339964) |
+| 14 | Quantum Entanglement, Cosmic Bell & Channel III / QGEM Cutoff (`v5.0.0`) | [PDF](papers/15_p28_bell_entanglement/Pavliuk_2026_Bell_Entanglement.pdf) | [`10.5281/zenodo.24553270`](https://doi.org/10.5281/zenodo.24553270) |
+| 15 | Quantum Galileo & Equivalence Principles (`v5.0.0`) | [PDF](papers/03_p07_quantum_galileo_wep/Pavliuk_2026_Quantum_Galileo_WEP.pdf) | [`10.5281/zenodo.24408030`](https://doi.org/10.5281/zenodo.24408030) |
+| 16 | Covariant IR Q_D Phase Medium Across All Scales: SPARC, DESI DR2, 3D-PM & CMB Lensing | [PDF](Covariant_Model_F_Complete_Benchmark/Pavliuk_2026_Covariant_Model_F_Complete_Benchmark.pdf) | [`10.5281/zenodo.24788213`](https://doi.org/10.5281/zenodo.24788213) |
+| 17 | 4D SU(3) Balaban Crossover Window & Live 156-Qubit IBM Heron r2 ([Portal](https://hrpavliuk-byte.github.io/SU3-Balaban-Crossover-Window-IBM-Quantum/)) | — | [`10.5281/zenodo.24665738`](https://doi.org/10.5281/zenodo.24665738) |
+| 18 | Unified 3D Vacuum-Capacity Wave Gravitation Monograph — VCWG v1.0 ([Portal](https://hrpavliuk-byte.github.io/Unified-3D-Vacuum-Capacity-Wave-Gravitation-VCWG/)) | — | [`10.5281/zenodo.24663245`](https://doi.org/10.5281/zenodo.24663245) |

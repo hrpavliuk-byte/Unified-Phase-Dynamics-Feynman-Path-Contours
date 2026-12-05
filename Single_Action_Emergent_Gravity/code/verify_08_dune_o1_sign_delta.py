@@ -43,8 +43,8 @@ from scipy.spatial import Delaunay
 V22_ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = V22_ROOT / "data"
 FIG_OUT_DIR = V22_ROOT / "figures"
-sys.path.insert(0, str(OUT_DIR))
-from prob2_simplex_yukawa_cp import (
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from verify_07_simplex_yukawa_cp import (
     EPS_UPD,
     NUFIT6_NO,
     extract_ckm_and_delta,
@@ -554,7 +554,7 @@ def make_figure(res: dict) -> Path:
     ax.hist(c1_alg, bins=bins, density=True, alpha=0.45, color="#8e44ad", edgecolor="#8e44ad",
             label=rf"Light resolvent $m^2=0.032$ ($q=1$, med ${a1['prefactor_stats']['hop_q1']['c_median']:.2f}$)")
     ax.hist(c2_alg, bins=bins, density=True, alpha=0.48, color="#d35400", edgecolor="#d35400",
-            label=rf"Light resolvent $q=2$ (med ${a1['prefactor_stats']['hop_q2']['c_median']:.2f}$, $1/r^2$ [NO-GO])")
+            label=rf"Light resolvent $q=2$ (med ${a1['prefactor_stats']['hop_q2']['c_median']:.2f}$, $1/r^2$, excluded)")
     ax.axvspan(0.51, 1.83, color="#1b7a46", alpha=0.18, label=r"PDG 2024 light-fermion $c_f \in [0.51,\,1.83]$")
     ax.axvline(0.51, color="#1b7a46", lw=1.2, ls="--")
     ax.axvline(1.83, color="#1b7a46", lw=1.2, ls="--")
@@ -571,7 +571,7 @@ def make_figure(res: dict) -> Path:
         f"Real 4D Delaunay ($N={a1['n_vertices']}$):\n"
         f"  Heavy $e^{{-Mr}}$ $q=1$: $[{e1['c_p16']:.2f},\\,{e1['c_p84']:.2f}]$ ({e1['pct_inside_PDG_band_0p51_1p83']:.0f}% in PDG)\n"
         f"  Heavy $e^{{-Mr}}$ $q=2$: med {e2['c_median']:.2f}, $\\sigma(\\ln c)={e1['sigma_ln_c']:.2f}$\n"
-        r"  Light $1/r^2$ $q=2$: $c \sim 4.6$ [NO-GO]",
+        r"  Light $1/r^2$ $q=2$: $c \sim 4.6$ (excluded)",
         transform=ax.transAxes, ha="right", va="top", fontsize=7.1,
         bbox=dict(boxstyle="round,pad=0.25", fc="#fdfefe", ec="#1f4e79", alpha=0.95),
     )
@@ -616,8 +616,8 @@ def make_figure(res: dict) -> Path:
     ax.legend(loc="upper right", fontsize=7.2, framealpha=0.95)
     ax.text(
         0.03, 0.96,
-        f"Thermal leptog. ($M_1=\\mu_{{12}}$): $10^{{{a2['thermal_leptogenesis_Boltzmann_log10']:.0f}}}$ [NO-GO]\n"
-        f"Non-thermal $\\theta\\to N_1 N_1$: $M_{{\\mathrm{{inf}}}}/(2\\mu_{{12}})={a2['nonthermal_kinematic_ratio_Minf_over_2mu12']:.2f}$ (OPEN!)\n"
+        f"Thermal leptog. ($M_1=\\mu_{{12}}$): $10^{{{a2['thermal_leptogenesis_Boltzmann_log10']:.0f}}}$ (excluded)\n"
+        f"Non-thermal $\\theta\\to N_1 N_1$: $M_{{\\mathrm{{inf}}}}/(2\\mu_{{12}})={a2['nonthermal_kinematic_ratio_Minf_over_2mu12']:.2f}$ (kinematically open)\n"
         f"Hits $\\eta_B=6.12\\times 10^{{-10}}$ at $\\mathrm{{BR}}={cmr['required_BR_for_etaB_6p12e_10']:.2e}$",
         transform=ax.transAxes, ha="left", va="top", fontsize=7.1,
         bbox=dict(boxstyle="round,pad=0.25", fc="#fdfefe", ec="#8e44ad", alpha=0.95),

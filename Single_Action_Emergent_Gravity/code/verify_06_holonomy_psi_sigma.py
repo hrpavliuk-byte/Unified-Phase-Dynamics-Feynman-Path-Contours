@@ -468,7 +468,7 @@ def make_figure(res: dict) -> Path:
         0.97, 0.06,
         rf"Direct match: $\mu_{{23}} = 10^{{16.46}}$ GeV ($212\times$ below $\mu_{{\mathrm{{floor}}}}$)" + "\n"
         rf"+ 4D Dashen-Gross: $\mu = 10^{{{m_dg['log10_mu_match']:.2f}}}$ GeV (${m_dg['ratio_mu_floor_over_mu_match']:.0f}\times$ below $\mu_{{\mathrm{{floor}}}}$)" + "\n"
-        rf"At $\mu_{{\mathrm{{floor}}}}$: direct gives $\alpha_s={as_dir_fl:.3f}$, +DG gives $\alpha_s={as_dg_fl:.3f}$ [NO-GO]",
+        rf"At $\mu_{{\mathrm{{floor}}}}$: direct gives $\alpha_s={as_dir_fl:.3f}$, +DG gives $\alpha_s={as_dg_fl:.3f}$ (excluded)",
         transform=ax.transAxes, ha="right", va="bottom", fontsize=7.2,
         bbox=dict(boxstyle="round,pad=0.26", fc="#fdfefe", ec="#c0392b", alpha=0.95),
     )

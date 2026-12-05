@@ -612,7 +612,7 @@ def make_figure(res: dict) -> Path:
     z_dyn_3 = tr["UPD_dynamic_a0_of_z"]["z_coll"]
     ax.text(
         0.97, 0.50,
-        f"Strict [NO-GO]: unscreened $a_0(z)=cH(z)/2\\pi$\n"
+        f"Strict exclusion: unscreened $a_0(z)=cH(z)/2\\pi$\n"
         f"  collapses at $z = {z_dyn_3:.0f}$ (Dark Ages!)\n"
         r"Local-$H_{\mathrm{loc}}$ decoupling keeps $S_8 = 0.834$" + "\n"
         r"  & transitions smoothly to SPARC RAR!",

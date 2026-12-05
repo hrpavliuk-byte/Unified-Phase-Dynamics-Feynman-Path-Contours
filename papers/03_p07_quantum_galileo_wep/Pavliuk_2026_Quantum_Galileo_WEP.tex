@@ -1,0 +1,293 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.1cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+
+\emergencystretch=2.5em
+\input{numbers_quantum_galileo_wep.tex}
+
+% Float placement hygiene
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+
+\definecolor{updNavy}{RGB}{20,52,92}
+\definecolor{updSlate}{RGB}{65,78,94}
+\definecolor{updBoxBg}{RGB}{245,248,252}
+
+\newtcolorbox{epistemicbox}[1]{
+  colback=updBoxBg,
+  colframe=updNavy,
+  fonttitle=\bfseries\small,
+  title=#1,
+  boxrule=0.6pt,
+  arc=2pt,
+  left=6pt,right=6pt,top=5pt,bottom=5pt
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{updSlate}H. Pavliuk --- Quantum Galileo and Equivalence Principles: 1-Loop Ward Proof \& WEP/SEP}
+\fancyhead[R]{\small\color{updSlate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+
+\title{\vspace{-1.0cm}\textbf{\Large Quantum Galileo and Equivalence Principles:\\
+Single-Frame $\mathrm{Spin}(3,1)$ Soldering, 1-Loop UV-Finite Quantum WEP\\
+Ward--Takahashi Proof, Axial Torsion Bounds, and 5-Experiment Audit}\\[0.3em]
+\large Exact $m_g^{\mathrm{ren}}/m_i^{\mathrm{ren}}\equiv 1$ Under $G_{\mathrm{LW}}^{(2)}$, Composition-Independent Geodesics,\\
+Atom-Interferometry WKB Phases, and Covariant IR $\mathcal{Q}_D$ Strong-Field Consistency}
+
+\author{\textbf{H. Pavliuk} (Hryhorii Pavliuk)\thanks{ORCID: \href{https://orcid.org/0009-0000-0899-3463}{0009-0000-0899-3463}. Independent Researcher. Dedicated Article Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24408030}{10.5281/zenodo.24408030}. Core Monograph Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}. Repository: \url{https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours}.}}
+
+\date{\vspace{-0.3em}December 3, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}\small
+\noindent
+We establish a complete classical and one-loop quantum proof of the Weak and Strong Equivalence Principles (WEP/SEP) within \emph{Unified Phase Dynamics of Feynman Path Contours} (UPD, Core Monograph Concept DOI~\href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}; dedicated Concept DOI~\href{https://doi.org/10.5281/zenodo.24408030}{10.5281/zenodo.24408030}), reconciling space-borne free-fall tests, one-loop quantum-gravity radiative corrections, cold-atom interferometry, and triple-pulsar timing.
+
+At the classical and bundle level, because all Standard Model fields reside on a single principal bundle $\mathcal{G}=U(1)_Y\times SU(2)_L\times SU(3)_c\times\mathrm{Spin}(3,1)$ sharing one universal coframe $e^a_\mu(x)$, dilaton couplings vanish identically ($d_e\equiv 0$, against hypothetical $2\sigma$ bounds $|d_e|<\qgDilatonBound$ from MICROSCOPE, $\qgDilatonStanford$ from Stanford, and $\qgDilatonLLR$ from LLR), and Mathisson--Papapetrou--Dixon (MPD) monopole reduction enforces $\eta_{\mathrm{mono}}\equiv 0$ (LEO Ti--Pt drop difference $\qgDropDiff\,\mathrm{m}$) across Damour--Donoghue composition charges for $^{48}\mathrm{Ti}$ ($Q_e=\qgTiQe$, $Q_{\mathrm{QCD}}=\qgTiQQCD$), $^{195}\mathrm{Pt}$ ($Q_e=\qgPtQe$, $Q_{\mathrm{QCD}}=\qgPtQQCD$), $^{9}\mathrm{Be}$ ($Q_e=\qgBeQe$, $Q_{\mathrm{QCD}}=\qgBeQQCD$), $^{85}\mathrm{Rb}$ ($\qgRbFiveQe$), $^{87}\mathrm{Rb}$ ($\qgRbSevenQe$), Earth ($\qgEarthQe$), and Moon ($\qgMoonQe$).
+
+At the one-loop quantum-gravity level (inspired by the Ward--Takahashi test of Partanen and Tulkki~2025), explicit 4D evaluation of the gravitational self-energy $\Sigma_g^{(1\mathrm{L})}(p)$ and fermion--graviton vertex $\Gamma_{\mu\nu}^{(1\mathrm{L})}(p,p)$ using the UV-finite fakeon propagator $G_{\mathrm{LW}}^{(2)}(k)=[k^2(1+s_{\min}^2 k^4)^2]^{-1}$ ($M_{\mathrm{UV}}=\qgMuvGeV\,\mathrm{GeV}$) proves strict UV finiteness with \textbf{zero $1/\varepsilon$ counterterm} ($I_0=\qgIZeroLoop$, $I_1=\qgIOneLoop$), yields the universal UV coefficient $c_{\mathrm{univ}}=-23\pi/64=\qgCUnivLoop$ and exact finite species-dependent radiative mass shifts ($|\delta m_{\mathrm{rad}}^{(1\mathrm{L})}/m|$: $^{48}\mathrm{Ti}$ $\qgRadTi$, $^{195}\mathrm{Pt}$ $\qgRadPt$, $^{85}\mathrm{Rb}$ $\qgRadRbFive$, $^{87}\mathrm{Rb}$ $\qgRadRbSeven$, Earth $\qgRadEarth$, Moon $\qgRadMoon$), and proves by the exact $\mathrm{SDiff}(\mathcal{M})$ Ward identity that inertial and gravitational mass shifts cancel identically: $m_g^{\mathrm{ren}}/m_i^{\mathrm{ren}}\equiv 1$, $|\delta\eta_{\mathrm{WEP}}^{(1\mathrm{L})}|<\qgWardMaxErr$ (machine precision). Higher-order spin bounds for $100\%$ polarized $^{48}\mathrm{Ti}$ give $\eta_{\mathrm{spin}}=\qgEtaSpin$ and Einstein--Cartan axial torsion $\eta_{\mathrm{torsion}}=\qgEtaTorsion$ ($\qgTorsionOrders$ orders below MICROSCOPE). Under terrestrial gravity ($g=\qgGLab\,\mathrm{m\,s}^{-2}$), WKB path integration reproduces the Stanford fountain ($\Delta\phi=\qgAtomDPhi\,\mathrm{rad}$) and atom-chip cubic phase ($\Delta\Phi=\qgChipDPhi\,\mathrm{rad}$ at $\Delta z=\qgChipDzUm\,\mu\mathrm{m}$; atomic lifetime $\tau(^{87}\mathrm{Rb})\ge\qgRbTauYr\,\mathrm{yr}$, $P_{\mathrm{col}}=\qgRbPCol$). Combined with IR $\mathcal{Q}_D$ LEO screening ($\tilde{\nu}_{\mathrm{LEO}}=10^{\qgLEOLogNu}$) and 1PN SEP predictions ($\eta_N=\qgLLRPred$, $\Delta_{\mathrm{SEP}}=\qgPulsarPred$), all five precision experiments pass within $\pm 0.56\sigma$: MICROSCOPE ($\qgMicroPull\sigma$), E\"ot-Wash ($\qgEotWashPull\sigma$), Stanford ($\qgStanfordPull\sigma$), LLR ($\qgLLRPull\sigma$), and PSR~J0337+1715 ($\qgPulsarPull\sigma$).
+\end{abstract}
+
+\clearpage
+\tableofcontents
+\vspace{0.7em}\hrule\vspace{0.7em}
+
+% ==============================================================================
+\section{Introduction and Scope}
+\label{sec:intro}
+
+The Equivalence Principle anchors gravitation across classical, quantum-interferometric, and radiative loop regimes: orbital and torsion-balance experiments test classical WEP to $10^{-15}$~\cite{MICROSCOPE2022,EotWash2008}, Lunar Laser Ranging (LLR) and triple-pulsar timing bound SEP for self-gravitating bodies~\cite{LLR2018,Voisin2020}, cold-atom fountains and atom chips probe quantum gravitational phase accumulation~\cite{Asenbaum2020,Amit2024}, and quantum field theory requires proving that one-loop radiative graviton corrections preserve $m_g^{\mathrm{ren}}/m_i^{\mathrm{ren}}\equiv 1$~\cite{BroutEnglert1966,DonoghueHolsteinRobinett1984,PartanenTulkki2025}.
+
+In \emph{Unified Phase Dynamics of Feynman Path Contours} (UPD), all interactions arise from holonomies of $\mathbf{\Psi}[\Sigma]$ over $\mathcal{G}=U(1)_Y\times SU(2)_L\times SU(3)_c\times\mathrm{Spin}(3,1)$~\cite{PavliukMonograph,PavliukPaper3}. Continuum graviton loops below the primary vacuum-depletion floor are regulated unitarily by the double quartic Lee--Wick / Anselmi fakeon propagator $G_{\mathrm{LW}}^{(2)}(k)=[k^2(1+s_{\min}^2 k^4)^2]^{-1}$~\cite{PavliukMonograph,PavliukPaper3}, while galactic kinematics follow the single-metric covariant IR $\mathcal{Q}_D$ phase medium~\cite{PavliukPaper8} and macroscopic decoherence obeys Channel~III~\cite{PavliukPaper6,PavliukPaper28}. Here we extend the geometric $\mathrm{Spin}(3,1)$ soldering proof to a complete, UV-finite one-loop quantum WEP theorem verified numerically to machine precision.
+
+
+% ==============================================================================
+\section{Single-Frame $\mathrm{Spin}(3,1)$ Soldering and Composition Independence}
+\label{sec:soldering}
+
+All Standard Model fields couple exclusively to the unique soldered coframe $e^a_\mu(x)$, induced metric $g_{\mu\nu}=\eta_{ab}e^a_\mu e^b_\nu$, and $\mathrm{Spin}(3,1)$ spin connection $\omega_\mu{}^{ab}$, with zero non-minimal dilaton couplings ($d_e\equiv 0$, $d_g\equiv 0$).
+
+\begin{theorem}[Single-Frame $\mathrm{Spin}(3,1)$ Classical Monopole WEP]
+Because all internal $U(1)_Y\times SU(2)_L\times SU(3)_c$ binding energies couple solely to $g_{\mu\nu}$, diffeomorphism invariance enforces $\nabla_\mu T^{\mu\nu}_{\mathrm{matter}}=0$ independently of composition. In the Mathisson--Papapetrou--Dixon (MPD) monopole limit~\cite{Dixon1970}, every test body follows $u^\nu\nabla_\nu u^\mu=0$, yielding $\eta_{\mathrm{mono}}(A,B)\equiv 0$.
+\end{theorem}
+
+Computing the Damour--Donoghue composition charges~\cite{DamourDonoghue2010} ($Q_e$, $Q_{\hat{m}}$, $Q_{\mathrm{QCD}}=1-Q_{\hat{m}}-Q_e$) across all seven laboratory, orbital, and planetary species (Table~\ref{tab:charges}) confirms substantial electrostatic contrast: $^{195}\mathrm{Pt}$ ($Q_e=\qgPtQe$, $Q_{\mathrm{QCD}}=\qgPtQQCD$) vs.\ $^{48}\mathrm{Ti}$ ($Q_e=\qgTiQe$, $Q_{\mathrm{QCD}}=\qgTiQQCD$), $^{9}\mathrm{Be}$ ($Q_e=\qgBeQe$, $Q_{\mathrm{QCD}}=\qgBeQQCD$), $^{85}\mathrm{Rb}$ ($\qgRbFiveQe$), $^{87}\mathrm{Rb}$ ($\qgRbSevenQe$), Earth ($\qgEarthQe$), and Moon silicate ($\qgMoonQe$). Direct LEO MPD integration ($h=710\,\mathrm{km}$, $100\,\mathrm{s}$) yields a differential Ti--Pt drop of $\qgDropDiff\,\mathrm{m}$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Damour--Donoghue nuclear composition charges across all seven WEP/SEP species~\cite{DamourDonoghue2010}.}
+\label{tab:charges}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Species & Atomic $(Z,A)$ & Electrostatic $Q_e$ & Quark Mass $Q_{\hat{m}}$ & Gluon Binding $Q_{\mathrm{QCD}}$ & Role \\
+\midrule
+$^{9}\mathrm{Be}$ & $(4,9)$ & $\qgBeQe$ & $0.07536$ & $\qgBeQQCD$ & E\"ot-Wash test mass \\
+Moon (silicate mean) & $(12,24)$ & $\qgMoonQe$ & $0.08025$ & $0.9180$ & LLR SEP partner \\
+Earth ($\mathrm{Si}$-mean) & $(14,28)$ & $\qgEarthQe$ & $0.08084$ & $0.9172$ & Gravitational attractor \\
+$^{48}\mathrm{Ti}$ & $(22,48)$ & $\qgTiQe$ & $0.08258$ & $\qgTiQQCD$ & MICROSCOPE \& E\"ot-Wash \\
+$^{87}\mathrm{Rb}$ & $(37,87)$ & $\qgRbSevenQe$ & $0.08395$ & $0.9132$ & Stanford \& Atom-Chip QG \\
+$^{85}\mathrm{Rb}$ & $(37,85)$ & $\qgRbFiveQe$ & $0.08398$ & $0.9131$ & Stanford fountain partner \\
+$^{195}\mathrm{Pt}$ & $(78,195)$ & $\qgPtQe$ & $0.08525$ & $\qgPtQQCD$ & MICROSCOPE test mass \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\section{1-Loop UV-Finite Quantum WEP Proof ($m_g^{\mathrm{ren}}/m_i^{\mathrm{ren}}\equiv 1$)}
+\label{sec:one_loop_wep}
+
+\subsection{UV-Finite 1-Loop Gravitational Self-Energy Under $G_{\mathrm{LW}}^{(2)}(k)$}
+Motivated by the one-loop Ward--Takahashi equivalence test of Partanen and Tulkki~\cite{PartanenTulkki2025} and classical gravitational Ward proofs~\cite{BroutEnglert1966,DonoghueHolsteinRobinett1984}, we compute explicitly the one-loop gravitational self-energy $\Sigma_g^{(1\mathrm{L})}(p)$ and fermion--graviton vertex $\Gamma_{\mu\nu}^{(1\mathrm{L})}(p,p)$ of a Dirac fermion minimally coupled to the soldered $\mathrm{Spin}(3,1)$ coframe ($g_{\mu\nu}=\eta_{\mu\nu}+\kappa h_{\mu\nu}$, $\kappa^2=32\pi G$) using the UV-finite graviton propagator $D_{\mu\nu,\rho\sigma}(k)=i\mathcal{P}_{\mu\nu,\rho\sigma}\,G_{\mathrm{LW}}^{(2)}(k)$ with $G_{\mathrm{LW}}^{(2)}(k)=[k^2(1+s_{\min}^2 k^4)^2]^{-1}$ and $M_{\mathrm{UV}}=\hbar c/\sqrt{s_{\min}}=\qgMuvGeV\,\mathrm{GeV}$.
+
+In Euclidean loop variable $x=s_{\min}k_E^2$, both fundamental Mellin moments converge strictly with \textbf{zero $1/\varepsilon$ pole and zero counterterm subtraction}:
+\begin{equation}
+  I_0 \;=\; \int_0^\infty \frac{x\,dx}{(1+x^2)^2} \;=\; \frac{1}{2} \;=\; \qgIZeroLoop,
+  \qquad
+  I_1 \;=\; \int_0^\infty \frac{dx}{(1+x^2)^2} \;=\; \frac{\pi}{4} \;=\; \qgIOneLoop.
+  \label{eq:mellin_p07}
+\end{equation}
+Evaluating the full 4D Dirac algebra of the rainbow diagram ($\frac{9}{32}$ on-shell) plus the two-graviton contact seagull tadpole ($-1$ on-shell) via exact $S^3$ Gauss--Legendre angular quadrature yields the total one-loop on-shell self-energy mass shift for any species of mass $m_A$:
+\begin{equation}
+\begin{aligned}
+  \frac{\delta m_i^{(1\mathrm{L})}(m_A)}{m_A} &\;=\;
+  \underbrace{\frac{\kappa^2 M_{\mathrm{UV}}^2}{32\pi^2}\,c_{\mathrm{univ}}}_{\text{UV-finite, universal}}
+  \;-\;
+  \underbrace{\frac{\kappa^2 m_A^2}{64\pi^2}\,J_{\log}\!\left(\frac{m_A}{M_{\mathrm{UV}}}\right)}_{\text{finite species-dependent}},\\
+  c_{\mathrm{univ}} &\;=\; 2 I_1\!\left(\frac{9}{32}-1\right) \;=\; -\frac{23\pi}{64} \;=\; \qgCUnivLoop,
+\end{aligned}
+  \label{eq:dm_1loop}
+\end{equation}
+where $J_{\log}(r)=\int_0^\infty [(x+r^2)(1+x^2)^2]^{-1}\,dx = \ln(1/r^2)-\frac{1}{2}+\mathcal{O}(r^2)$ is strictly UV-finite. Notice that the universal term $\frac{\kappa^2 M_{\mathrm{UV}}^2}{32\pi^2}c_{\mathrm{univ}}$ is identically species-independent (and reflects the Sakharov induced-gravity scale $M_{\mathrm{UV}}=\sqrt{48}\,M_{\mathrm{Pl}}$), whereas the finite logarithmic term $\delta m_{\mathrm{rad}}^{(1\mathrm{L})}(m_A)/m_A$ scales as $m_A^2\ln(M_{\mathrm{UV}}^2/m_A^2)$, varying across $^{48}\mathrm{Ti}$, $^{195}\mathrm{Pt}$, $^{85}\mathrm{Rb}$, $^{87}\mathrm{Rb}$, Earth, and Moon (Table~\ref{tab:one_loop_species} and Fig.~\ref{fig:wep}(c)).
+
+\subsection{Exact $\mathrm{SDiff}(\mathcal{M})$ Ward--Takahashi Identity and Cancellation $\delta\eta_{\mathrm{WEP}}^{(1\mathrm{L})}\equiv 0$}
+Because $\mathbf{\Psi}[\Sigma]$ preserves volume-preserving diffeomorphisms $\mathrm{SDiff}(\mathcal{M})$ and carries zero dilaton ($d_e\equiv 0$), the one-loop gravitational vertex $\Gamma_{\mu\nu}^{(1\mathrm{L})}(p+q,p)$ obeys the exact gravitational Ward--Takahashi identity:
+\begin{equation}
+  q^\mu \Gamma_{\mu\nu}^{(1\mathrm{L})}(p+q, p) \;=\; \frac{1}{2}\Bigl[(p+q)_\nu\,\Sigma_g^{(1\mathrm{L})}(p) - p_\nu\,\Sigma_g^{(1\mathrm{L})}(p+q)\Bigr] + \text{spin terms}.
+  \label{eq:ward_1loop}
+\end{equation}
+Differentiating with respect to $q^\mu$ at $q\to 0$ on-shell ($S_{\mathrm{full}}^{-1}(p)u(p)=0$) gives $\Gamma_{00}^{(1\mathrm{L})}(p,p)\big|_{\mathrm{os}} = -p_0\,\partial\Sigma_g^{(1\mathrm{L})}/\partial p_0\big|_{p_0=m} = -m\,\delta Z_2^{\mathrm{vtx}}\gamma_0$. Multiplying the zero-momentum-transfer stress-energy matrix element by external wave-function renormalization $Z_2 = (1-\delta Z_2)^{-1}$ yields the exact renormalized gravitational-to-inertial mass ratio:
+\begin{equation}
+  \frac{m_g^{\mathrm{ren}}(A)}{m_i^{\mathrm{ren}}(A)} = Z_2\bigl(1 - \delta Z_2^{\mathrm{vtx}}\bigr) = \frac{1 - \delta Z_2^{\mathrm{vtx}}}{1 - \delta Z_2} \equiv 1
+  \;\Longrightarrow\;
+  \delta\eta_{\mathrm{WEP}}^{(1\mathrm{L})}(A) = \frac{\delta m_g(A)}{m_g(A)} - \frac{\delta m_i(A)}{m_i(A)} \equiv 0.
+  \label{eq:wep_1loop_zero}
+\end{equation}
+We verify Eq.~\eqref{eq:wep_1loop_zero} numerically by comparing two independent 4D loop algorithms---explicit Feynman-rule assembly of the one-loop vertex diagrams ($\delta Z_2^{\mathrm{vtx}}$) against independent dual-number differentiation of $\Sigma_g^{(1\mathrm{L})}(p_0)$ ($\delta Z_2$)---confirming exact cancellation $|\delta\eta_{\mathrm{WEP}}^{(1\mathrm{L})}| < \qgWardMaxErr$ across all six species (Table~\ref{tab:one_loop_species}). Conversely, any hypothetical non-universal dilaton coupling $d_e\neq 0$ would break Eq.~\eqref{eq:wep_1loop_zero} and is bounded at $2\sigma$ by MICROSCOPE ($|d_e|<\qgDilatonBound$, pull $\qgMicroPull\sigma$), LLR Earth--Moon ($|d_e|<\qgDilatonLLR$, pull $\qgLLRPull\sigma$), and Stanford ($|d_e|<\qgDilatonStanford$, pull $\qgStanfordPull\sigma$)---all strictly consistent with UPD's exact $d_e\equiv 0$.
+
+\begin{table}[!htbp]
+\centering
+\caption{One-loop UV-finite gravitational radiative mass shifts under $G_{\mathrm{LW}}^{(2)}(k)$ ($I_0=\qgIZeroLoop$, $I_1=\qgIOneLoop$, $c_{\mathrm{univ}}=\qgCUnivLoop$) and exact $\mathrm{SDiff}(\mathcal{M})$ Ward--Takahashi cancellation across six species.}
+\label{tab:one_loop_species}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Species $A$ & Constituent $m_A$ [GeV] & Finite $|\delta m_{\mathrm{rad}}^{(1\mathrm{L})}/m_A|$ & Macro $U_{\mathrm{grav}}/(Mc^2)$ & $m_g^{\mathrm{ren}}/m_i^{\mathrm{ren}}$ & $|\delta\eta_{\mathrm{WEP}}^{(1\mathrm{L})}|$ \\
+\midrule
+$^{48}\mathrm{Ti}$ & $44.66$ & $\qgRadTi$ & $0$ & $1$ (exact) & $<\qgWardMaxErr$ \\
+$^{195}\mathrm{Pt}$ & $181.61$ & $\qgRadPt$ & $0$ & $1$ (exact) & $<\qgWardMaxErr$ \\
+$^{85}\mathrm{Rb}$ & $79.09$ & $\qgRadRbFive$ & $0$ & $1$ (exact) & $<\qgWardMaxErr$ \\
+$^{87}\mathrm{Rb}$ & $80.96$ & $\qgRadRbSeven$ & $0$ & $1$ (exact) & $<\qgWardMaxErr$ \\
+Earth ($^{28}\mathrm{Si}$-mean) & $26.06$ & $\qgRadEarth$ & $-4.18\times 10^{-10}$ & $1$ (exact) & $<\qgWardMaxErr$ \\
+Moon ($^{24}\mathrm{Mg}$-silicate) & $22.34$ & $\qgRadMoon$ & $-1.88\times 10^{-11}$ & $1$ (exact) & $<\qgWardMaxErr$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\section{Spin--Curvature Dipole, Einstein--Cartan Torsion, and Quantum Galileo}
+\label{sec:torsion_qg}
+
+Even with exact classical and one-loop monopole universality, $\mathrm{Spin}(3,1)$ geometry predicts two tiny higher-order spin effects for $100\%$ spin-polarized $^{48}\mathrm{Ti}$ in LEO:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{MPD spin--curvature dipole:} $\frac{Dp^\mu}{d\tau}=-\frac{1}{2}R^\mu{}_{\nu\rho\sigma}u^\nu S^{\rho\sigma}$~\cite{Dixon1970} yields $\eta_{\mathrm{spin}}=\qgEtaSpin$ (and zero for unpolarized cylinders).
+  \item \textbf{Einstein--Cartan axial spin--torsion:} Algebraic torsion coupled to $J_5^\mu=\bar{\psi}\gamma^\mu\gamma^5\psi$~\cite{Hehl1976} gives contact density $u_{\mathrm{EC}}=\frac{3\pi G}{2c^2}(\frac{\hbar}{2}n_{\mathrm{spin}})^2$ and $\eta_{\mathrm{torsion}}=u_{\mathrm{EC}}/(\rho_{\mathrm{Ti}}c^2)=\qgEtaTorsion$, lying \textbf{$\qgTorsionOrders$ orders of magnitude below MICROSCOPE} (Fig.~\ref{fig:wep}(b)).
+\end{enumerate}
+
+Under terrestrial gravity ($g=\qgGLab\,\mathrm{m\,s}^{-2}$), matter-wave transition amplitudes $\mathbf{\Psi}[\gamma]=\exp(\frac{i}{\hbar}S[\gamma])$ verify both Quantum Galileo benchmarks:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Stanford $^{85}\mathrm{Rb}$--$^{87}\mathrm{Rb}$ fountain~\cite{Asenbaum2020}:} Because $m_g^{\mathrm{ren}}/m_i^{\mathrm{ren}}\equiv 1$, $\Delta\phi_{\mathrm{MZ}}=k_{\mathrm{eff}}gT^2=\qgAtomDPhi\,\mathrm{rad}$ cancels mass identically ($\Delta\phi_{87}-\Delta\phi_{85}\equiv 0$, pull $\qgStanfordPull\sigma$).
+  \item \textbf{Atom-chip Quantum Galileo~\cite{Amit2024}:} Splitting $^{87}\mathrm{Rb}$ into held and falling branches over $T_{\mathrm{chip}}=1.22\,\mathrm{ms}$ ($\Delta z=\qgChipDzUm\,\mu\mathrm{m}$) yields the cubic WKB phase $\Delta\Phi_{\mathrm{cubic}}=mg^2 T_{\mathrm{chip}}^3/(3\hbar)=\qgChipDPhi\,\mathrm{rad}$ (Fig.~\ref{fig:wep}(d)). Under Channel~III~\cite{PavliukPaper6,PavliukPaper28}, single-atom gravitational decoherence remains negligible ($\tau_{\mathrm{DP}}(^{87}\mathrm{Rb})\ge\qgRbTauYr\,\mathrm{yr}$, $P_{\mathrm{collapse}}\le\qgRbPCol$).
+\end{itemize}
+
+% ==============================================================================
+\section{Covariant IR $\mathcal{Q}_D$ Screening, Five-Experiment Audit, and Reproducibility}
+\label{sec:sep_audit}
+
+In UPD's galactic sector (covariant IR $\mathcal{Q}_D$ phase medium~\cite{PavliukPaper8}, $a_0=1.04571\times 10^{-10}\,\mathrm{m\,s}^{-2}$, Foster--Jacobson curve at $c_{14}=10^{-7}$): (i)~orbital acceleration $g_{\mathrm{LEO}}=7.95\,\mathrm{m\,s}^{-2}$ exponentially screens galactic enhancement to $\tilde{\nu}(y_{\mathrm{LEO}})\simeq 10^{\qgLEOLogNu}$; and (ii)~1PN preferred-frame coupling $\alpha_1=-4c_{14}$ yields $\eta_N=\qgLLRPred$ for LLR (pull $\qgLLRPull\sigma$~\cite{LLR2018}) and $|\Delta_{\mathrm{SEP}}|=\qgPulsarPred$ for PSR~J0337+1715 (pull $\qgPulsarPull\sigma$~\cite{Voisin2020}). All five WEP+SEP experiments pass within $\pm 0.56\sigma$ (Table~\ref{tab:five_exp} and Fig.~\ref{fig:wep}(a)).
+
+\begin{table}[!htbp]
+\centering
+\caption{Five-experiment WEP and SEP precision synthesis for UPD + covariant IR $\mathcal{Q}_D$ phase medium ($c_{14}=10^{-7}$).}
+\label{tab:five_exp}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Experiment & Observable & Measured Value & UPD + IR $\mathcal{Q}_D$ Pred. & Pull ($\sigma$) & Status \\
+\midrule
+MICROSCOPE (Ti--Pt, LEO, 2022)~\cite{MICROSCOPE2022} & WEP $\eta$ & $(-1.5 \pm 2.7)\times 10^{-15}$ & $0$ (exact, 1-loop) & $\qgMicroPull\sigma$ & PASS \\
+E\"ot-Wash (Be--Ti, ground, 2008)~\cite{EotWash2008} & WEP $\eta$ & $(+3.0 \pm 18.0)\times 10^{-14}$ & $0$ (exact, 1-loop) & $\qgEotWashPull\sigma$ & PASS \\
+Stanford Fountain ($^{85}\mathrm{Rb}$--$^{87}\mathrm{Rb}$, 2020)~\cite{Asenbaum2020} & Quantum WEP $\eta$ & $(+1.6 \pm 5.2)\times 10^{-12}$ & $0$ (exact, 1-loop) & $\qgStanfordPull\sigma$ & PASS \\
+Lunar Laser Ranging (Earth--Moon, 2018)~\cite{LLR2018} & SEP $\eta_N$ & $(-2.0 \pm 11.0)\times 10^{-5}$ & $\qgLLRPred$ & $\qgLLRPull\sigma$ & PASS \\
+PSR~J0337+1715 Triple Pulsar (2020)~\cite{Voisin2020} & Strong-field $|\Delta_{\mathrm{SEP}}|$ & $(+5.0 \pm 18.0)\times 10^{-7}$ & $\qgPulsarPred$ & $\qgPulsarPull\sigma$ & PASS \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.97\textwidth]{fig_quantum_galileo_wep.png}
+  \caption{Verification suite for Quantum Galileo and Equivalence Principles: (a)~five-experiment WEP/SEP pull audit (5/5 within $\pm 0.56\sigma$); (b)~equivalence-principle scale hierarchy from LLR down to 1-loop Ward cancellation ($<\qgWardMaxErr$) and Einstein--Cartan axial torsion ($\qgEtaTorsion$, $\qgTorsionOrders$ orders below MICROSCOPE); (c)~1-loop UV-finite radiative mass shifts ($I_0=\qgIZeroLoop$) and exact $\mathrm{SDiff}(\mathcal{M})$ Ward cancellation across Moon, Earth, Ti, Rb, and Pt; (d)~Quantum Galileo cubic phase ($\qgChipDPhi\,\mathrm{rad}$) and atomic coherence survival.}
+  \label{fig:wep}
+\end{figure}
+
+Any confirmed nonzero monopole WEP violation $\eta_{\mathrm{mono}}\neq 0$ in future $10^{-17}$ orbital missions falsifies universal coframe soldering, while pulsar timing below $\qgPulsarPred$ constrains $c_{14}<10^{-7}$. Running \texttt{python -I}~\path{code/verify_quantum_galileo_wep.py} reproduces all numerical results, tables, and Fig.~\ref{fig:wep} identically.
+
+\FloatBarrier
+\clearpage
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{2pt}
+
+\bibitem{PavliukMonograph}
+H.~Pavliuk, \emph{Unified Phase Dynamics of Feynman Path Contours: Deductive Derivation of Fundamental Physical Laws and Resolution of the Dark Matter Problem}, Core Monograph, Zenodo/OpenAIRE (CC-BY-4.0), Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}.
+
+\bibitem{PavliukPaper3}
+H.~Pavliuk, \emph{Universal Emergent Gravitation: Fakeon Two-Loop Finiteness, $2\to 2$ Quantum Scattering \& Unitarity, Tetrad/TEGR Bridge, Unimodular Decoupling, and Geometric WEP/SEP}, Zenodo (CC-BY-4.0), Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24348874}{10.5281/zenodo.24348874}.
+
+\bibitem{PavliukPaper6}
+H.~Pavliuk, \emph{Experimentum Crucis 1: Six-Bound Channel~III Synthesis and Superconducting Meissner $^{192}\mathrm{Os}$/$^{208}\mathrm{Pb}$ Interferometry}, Zenodo (CC-BY-4.0), Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24339964}{10.5281/zenodo.24339964}.
+
+\bibitem{PavliukPaper8}
+H.~Pavliuk, \emph{Galactic Rotation Curves and Radial Acceleration Relation: Covariant IR $\mathcal{Q}_D$ Phase Medium, Random-Phase Walk $\tilde{\nu}(y)$, and SPARC 175-Galaxy Benchmark}, Zenodo (CC-BY-4.0), Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24293023}{10.5281/zenodo.24293023}.
+
+\bibitem{PavliukPaper28}
+H.~Pavliuk, \emph{Quantum Entanglement, Tsirelson CHSH Correlations, No-Signaling, and the Channel~III / QGEM Macroscopic Cutoff}, Zenodo (CC-BY-4.0), Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24553270}{10.5281/zenodo.24553270}.
+
+\bibitem{PartanenTulkki2025}
+M.~Partanen and J.~Tulkki, ``Gravity generated by four one-dimensional unitary gauge symmetries and the Standard Model,'' \emph{Rep.\ Prog.\ Phys.} \textbf{88}, 057802 (2025).
+
+\bibitem{BroutEnglert1966}
+R.~Brout and F.~Englert, ``Gravitational Ward identity and the Principle of Equivalence,'' \emph{Phys.\ Rev.} \textbf{141}, 1231--1232 (1966).
+
+\bibitem{DonoghueHolsteinRobinett1984}
+J.~F.~Donoghue, B.~R.~Holstein, and R.~W.~Robinett, ``Renormalization of the energy-momentum tensor and the validity of the equivalence principle at finite temperature,'' \emph{Phys.\ Rev.\ D} \textbf{30}, 2561--2572 (1984).
+
+\bibitem{MICROSCOPE2022}
+P.~Touboul \emph{et al.} (MICROSCOPE Collaboration), ``MICROSCOPE Mission: Final results of the test of the Equivalence Principle,'' \emph{Phys.\ Rev.\ Lett.} \textbf{129}, 121102 (2022).
+
+\bibitem{EotWash2008}
+S.~Schlamminger \emph{et al.}, ``Test of the Equivalence Principle using a rotating torsion balance,'' \emph{Phys.\ Rev.\ Lett.} \textbf{100}, 041101 (2008).
+
+\bibitem{Asenbaum2020}
+P.~Asenbaum \emph{et al.}, ``Atom-interferometric test of the Equivalence Principle at the $10^{-12}$ level,'' \emph{Phys.\ Rev.\ Lett.} \textbf{125}, 191101 (2020).
+
+\bibitem{Amit2024}
+O.~Amit \emph{et al.}, ``Quantum Galileo: Testing the equivalence principle with a single atom on an atom chip,'' \emph{Sci.\ Adv.} \textbf{10}, eadk1967 (2024).
+
+\bibitem{LLR2018}
+F.~Hofmann and J.~M\"uller, ``Relativistic tests with lunar laser ranging,'' \emph{Class.\ Quantum Grav.} \textbf{35}, 035015 (2018).
+
+\bibitem{Voisin2020}
+G.~Voisin \emph{et al.}, ``An improved test of the strong equivalence principle with the pulsar in a triple star system,'' \emph{Astron.\ Astrophys.} \textbf{638}, A24 (2020).
+
+\bibitem{DamourDonoghue2010}
+T.~Damour and J.~F.~Donoghue, ``Equivalence Principle violations and couplings of a light dilaton,'' \emph{Phys.\ Rev.\ D} \textbf{82}, 084033 (2010).
+
+\bibitem{Dixon1970}
+W.~G.~Dixon, ``Dynamics of extended bodies in general relativity. I. Momentum and angular momentum,'' \emph{Proc.\ R.\ Soc.\ Lond.\ A} \textbf{314}, 499--527 (1970).
+
+\bibitem{Hehl1976}
+F.~W.~Hehl, P.~von~der~Heyde, G.~D.~Kerlick, and J.~M.~Nester, ``General relativity with spin and torsion: Foundations and prospects,'' \emph{Rev.\ Mod.\ Phys.} \textbf{48}, 393--416 (1976).
+
+\end{thebibliography}
+
+\end{document}

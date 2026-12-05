@@ -664,7 +664,7 @@ def make_figure(res: dict) -> Path:
     l1 = ax.plot(xis, log_phi0, lw=2.3, color="#1f4e79", label=r"Required $\log_{10}(\phi_0/\mathrm{GeV})$ ($N_* = 56.5$)")
     ax.axhline(math.log10(M_PL_RED_GEV), color="#1b7a46", lw=1.4, ls="--", label=r"Natural $\phi_0 = M_{\mathrm{Pl,red}}$ ($10^{18.39}$ GeV)")
     ax.axvline(1.0 / 6.0, color="#c0392b", lw=1.3, ls=":", label=r"Conformal $\xi_\Theta = 1/6$ ($10^{-18}$ underprod. at $N=56.5$)")
-    ax.axvspan(0.0, 0.0600, color="#c0392b", alpha=0.10, label=r"Stationary isocurvature [NO-GO] ($\xi_\Theta < 0.060$)")
+    ax.axvspan(0.0, 0.0600, color="#c0392b", alpha=0.10, label=r"Stationary isocurvature excluded ($\xi_\Theta < 0.060$)")
     xi_hit = a3A["conformal_xi_1_6_audit"]["exact_xi_damp_for_N56p5"]
     ax.scatter([xi_hit], [math.log10(M_PL_RED_GEV)], s=85, marker="*", color="#d35400", zorder=7,
                label=rf"Exact hit: $\xi_\Theta = {xi_hit:.5f}$ ($\beta_{{\mathrm{{iso}}}}^{{\mathrm{{codamp}}}} = 2\times 10^{{-3}}$)")
@@ -672,13 +672,13 @@ def make_figure(res: dict) -> Path:
     ax.set_ylim(11.0, 38.0)
     ax.set_xlabel(r"Non-minimal curvature coupling $\xi_\Theta$ ($\frac{1}{2}\xi_\Theta R\phi^2$)")
     ax.set_ylabel(r"Required initial amplitude $\log_{10}(\phi_0/\mathrm{GeV})$")
-    ax.set_title(r"(a) Shift-Symmetry [NO-GO] vs. Curvature Damping Window ($\xi_\Theta$)")
+    ax.set_title(r"(a) Shift-Symmetry Exclusion vs. Curvature Damping Window ($\xi_\Theta$)")
     ax.grid(True, alpha=0.25)
     ax.legend(loc="upper left", fontsize=7.0, framealpha=0.95)
     ax.text(
         0.97, 0.05,
         "Exact shift symmetry ($\\Theta\\to\\Theta+c$):\n"
-        r"  $\beta_{\xi_\Theta}(0)\equiv 0$ (all loops [NO-GO])" + "\n"
+        r"  $\beta_{\xi_\Theta}(0)\equiv 0$ (all loops, excluded)" + "\n"
         r"  Matter portals $<10^{-21}$, $R^2$ shift $2.8\times 10^{-11}$" + "\n"
         rf"  Conformal $\xi=1/6$ needs $N_{{\mathrm{{damp}}}}={a3A['conformal_xi_1_6_audit']['exact_N_damp_for_conformal_1_6']:.2f}$ e-folds",
         transform=ax.transAxes, ha="right", va="bottom", fontsize=7.1,

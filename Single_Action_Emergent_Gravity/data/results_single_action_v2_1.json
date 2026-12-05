@@ -733,12 +733,12 @@
         "Phase2_gamma_bound": 0.002,
         "falsification_rule": "UPD Eq.(1) enforces Psi == Phi (gamma_PPN == 1) and |alpha_1| < 10^-134,000 at Earth's surface. Any confirmed >1% deviation from GR Lense-Thirring in GINGER Phase 1 (or >0.3% in Phase 2 at >3 sigma) falsifies the Spin(3,1) coframe holonomy and Psi == Phi theorem."
       },
-      "EC1_and_BMV_reconciled_from_p06": {
+      "EC1_and_QGEM_reconciled_from_p06": {
         "flagship_Table2_ERRATUM_DETECTED": true,
-        "erratum_summary": "Single-Action v1.0.0 Table 2 line 241 cites legacy 'tau_crit ~ 10 ms, tau_env > 800 s' for a Si nanosphere; p06 v5.0.0 (10.5281/zenodo.24339964) proves Markovian 205 fm collapse is ruled out by HPGe (1.83e7x) and XENONnT (1.06e10x), while the strictly unitary core predicts ZERO 10 ms collapse and POSITIVE BMV entanglement.",
+        "erratum_summary": "Single-Action v1.0.0 Table 2 line 241 cites legacy 'tau_crit ~ 10 ms, tau_env > 800 s' for a Si nanosphere; p06 v5.0.0 (10.5281/zenodo.24339964) proves Markovian 205 fm collapse is ruled out by HPGe (1.83e7x) and XENONnT (1.06e10x), while the strictly unitary core predicts ZERO 10 ms collapse and POSITIVE QGEM entanglement.",
         "unitary_core_DeltaC_81nm": 4.765134999522276e-38,
-        "BMV_D_um": 10.95794933218772,
-        "BMV_t_pi_s": 0.5031119783601452,
+        "QGEM_D_um": 10.95794933218772,
+        "QGEM_t_pi_s": 0.5031119783601452,
         "Channel_III_Os192_R_nm": 478.97466609386004,
         "Channel_III_Os192_M_amu": 6261716093171.733,
         "Channel_III_Os192_tau_DP_ms": 10.000000000000044,

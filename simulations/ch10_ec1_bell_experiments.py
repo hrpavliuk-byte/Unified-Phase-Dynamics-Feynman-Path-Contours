@@ -46,9 +46,9 @@ M_SI28_ATOM = 27.976926535 * U_AMU
 ZETA_9 = 1.0020083928260822
 
 # Channel III Phenomenological Benchmark Parameters
-R_LOC_M = 2.05e-13       # [INPUT]
-OMEGA_C_RAD_S = 1.0e6    # [POSTULATE]
-T_NOISE_K = 2.7255       # [POSTULATE]
+R_LOC_M = 2.05e-13       # empirical parameter
+OMEGA_C_RAD_S = 1.0e6    # model parameter
+T_NOISE_K = 2.7255       # model parameter
 
 # Material Densities & Cryo-XHV Point
 RHO_OS192 = 22590.0
@@ -438,7 +438,7 @@ def verify_bell() -> tuple[dict, dict[str, str]]:
                 td = 0.5 * float(np.sum(np.linalg.svd(rho_a - rho_ref_a, compute_uv=False)))
                 max_td = max(max_td, td)
 
-    # 3. Cosmic Bell Horizon Bounce & Shannon DPI [NO-GO]
+    # 3. Cosmic Bell Horizon Bounce & Shannon DPI No-Go
     H0 = 67.36
     cH0 = C_KM_S / H0
     H0_s = (H0 * 1e3) / MPC_M
@@ -582,7 +582,7 @@ def verify_bell() -> tuple[dict, dict[str, str]]:
     s_ch3_15 = 2.0 * math.sqrt(2.0) * math.exp(-(g_dp_os + g_env_os) * 0.015)
     s_unit_15 = 2.0 * math.sqrt(2.0) * math.exp(-g_env_os * 0.015)
 
-    # 6. Dual-192Os BMV fork (Wootters concurrence & Horodecki CHSH)
+    # 6. Dual-192Os QGEM fork (Wootters concurrence & Horodecki CHSH)
     D_bmv = 2.0 * r_os + 10.0e-6
     omega_bmv = G_N * (bud_os["M_kg"] ** 2) / (HBAR * D_bmv)
     t_bmv_pi = math.pi / omega_bmv

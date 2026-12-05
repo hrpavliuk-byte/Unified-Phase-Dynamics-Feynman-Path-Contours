@@ -1,0 +1,916 @@
+% ==============================================================================
+% CHAPTER 12 --- SINGLE-ACTION EMERGENT GRAVITY CONSOLIDATION & BOUNDARY CLOSURES
+% Comprehensive English Treatise Edition
+% ==============================================================================
+\chapter[Single-Action Emergent Gravity Consolidation]{Single-Action Emergent Gravity Consolidation and Complete Boundary Synthesis}
+\label{ch:single_action_consolidation}
+\label{ch:epilogue_v230}
+
+Across Chapters~\ref{ch:foundations_time} through~\ref{ch:objections_falsification}, Unified Phase Dynamics (UPD) has been built from the microscopic gauge-invariant holonomy master functional $\mathbf{\Psi}[\Sigma]$ across five distinct physical arenas: ultraviolet quantum gravity, non-perturbative four-dimensional $SU(3)_c$ gauge confinement, dark-matter-free astrophysics and cosmology, regular black-hole interiors, and Standard Model flavor and laboratory optomechanics. As the adversarial audit of Chapter~\ref{ch:objections_falsification} made clear, however, a multi-regime effective framework achieves genuine structural unity only when two exacting requirements are met simultaneously. First, all gravitational, strong-field, galactic, and cosmological dynamics---separated by more than sixty orders of magnitude in spacetime curvature---must descend from \emph{one} local, covariant, single-metric action with a single constant Newton coupling $G$, free of ghosts, superluminal modes, or mutually inconsistent auxiliary vector couplings. Second, the microphysical and dynamical open boundaries left behind by the ten-chapter development---all-loop quantum-gravity stability, spinning regular black-hole echoes, microscopic gauge Killing weights, the origin of $\mathcal{O}(1)$ Yukawa prefactors and spontaneous CP violation, the dynamical closure of $\xi_\Theta$ and $\Omega_1/\Omega_b$, and covariant three-dimensional halo--void screening---must be closed by explicit mathematical derivations, proven exclusion theorems, and sharp experimental discriminators.
+
+This culminating chapter presents that complete single-action consolidation. Section~\ref{sec:ch12_single_action_uv} introduces the master covariant action $S_{\mathrm{UPD}}[e^a{}_\mu,\Theta,v_\mu,\psi]$, proves its exact linearized spin-2 and static spin-0 factorization ($\Psi \equiv \Phi$, $c_T \equiv c$), establishes the four-dimensional Voronoi--Delaunay Symanzik $[2/4]$ cell closure, proves all-loop ultraviolet super-renormalizability ($\omega = 10 - 6L < 0$ for all $L \ge 2$) and curved-background fakeon unitarity up to Planckian black-hole cores, and connects the infrared horizon prefactor $a_0^2/(8\pi G)$ to the exact $S^4/dS_4$ heat kernel and entropic $\cosh$-dust Legendre duality. Section~\ref{sec:ch12_kerr_regular_bh} extends regular black holes into the astrophysical spinning regime through pole-free Closure~III-Kerr ($\kappa_- = \VTwoTwoKerrKapMinus$) and derives microphysical Boltzmann core reflectivity, proving superradiant stability through $a_* = 0.998$ and delivering high-significance echo predictions for Einstein Telescope and LISA. Section~\ref{sec:ch12_so10_unification} proves the dynamical three-generation theorem ($N_g^* = 3$) and closes the microscopic gauge Killing weights via minimal $D$-broken $SO(10) \to \mathrm{Pati\text{--}Salam}$ unification, resolving pure-SM and dimension-5 $SU(5)$ exclusions while maintaining attractive UV induced gravity above $M_{\mathrm{GUT}}$. Section~\ref{sec:ch12_voronoi_cp_flavor} derives microphysical $\mathcal{O}(1)$ Yukawa prefactors on magnetized $|M|=3$ four-dimensional Voronoi cells, proves spontaneous hexagonal Voronoi CP violation via the one-loop modular Casimir potential, establishes non-thermal conformal scalaron leptogenesis $\theta \to N_1 N_1$, and extracts sharp $SO(10)$ CP and $0\nu\beta\beta$ forecasts for DUNE, Hyper-Kamiokande, and LEGEND-1000. Section~\ref{sec:ch12_condensate_mpc} closes $\xi_\Theta = \VTwoThreeRgXiTarget$ and $\Omega_1/\Omega_b = 5.364$ through two CMB-S4-separable complex-condensate branches, restores exact Higgs Multiple-Point Criticality at central PDG~2024 masses via the seesaw singlet $\Phi_R$, and resolves the ACT~DR6 spectral-index pull. Section~\ref{sec:ch12_raychaudhuri_screening} formulates the zero-new-field covariant Raychaudhuri three-dimensional halo--void screening law $\mathcal{I}_{\mathrm{cov}}$ and proves the $32^3$ Particle-Mesh $S_8$--$H_0$ exclusion theorem. Finally, Section~\ref{sec:ch12_ds4_horizon_synthesis} confronts dark energy with all 13 DESI~DR2 BAO measurements, evaluates the exact Euclidean $S^4$ on-shell action and coupled-UPD Weinberg collapse ceiling, isolates the asymptotic de~Sitter rate $H_\infty = H_0\sqrt{\Omega_\Lambda}$ as cosmology's single irreducible global infrared boundary constant, and compiles the final consolidated provenance ledger of the entire treatise.
+
+% ==============================================================================
+\section{Unified Single-Action Architecture, All-Loop UV Finiteness, and Curved Fakeon Unitarity}
+\label{sec:ch12_single_action_uv}
+
+\subsection{The Local Covariant Single Action $S_{\mathrm{UPD}}[e^a{}_\mu,\Theta,v_\mu,\psi]$}
+\label{sec:ch12_master_action}
+
+Macroscopic spacetime geometry and its collective infrared phase medium emerge from the dimensionless phase $\Theta(x) \equiv \operatorname{Im}\ln\mathbf{\Psi}[\Sigma_x]$ of the gauge-invariant path-contour master functional over $\mathcal{G} = U(1)_Y \times SU(2)_L \times SU(3)_c \times \mathrm{Spin}(3,1)$ (Chapter~\ref{ch:foundations_time}). Working in Lorentzian signature $(-,+,+,+)$ with tetrad coframe $e^a{}_\mu$ ($g_{\mu\nu} = \eta_{ab} e^a{}_\mu e^b{}_\nu$, $e = \det(e^a{}_\mu)$), we define the algebraically normalized unit timelike foliation vector, its geometric four-acceleration, and the dimensionless acceleration and shift invariants directly from $\Theta(x)$:
+\begin{equation}
+  u_\mu \;\equiv\; \frac{\partial_\mu \Theta}{\sqrt{-g^{\alpha\beta}\partial_\alpha\Theta\,\partial_\beta\Theta}},
+  \qquad
+  a_\mu \;\equiv\; u^\nu \nabla_\nu u_\mu,
+  \qquad
+  Y \;\equiv\; \frac{c^4 a_\mu a^\mu}{a_0^2},
+  \qquad
+  Q \;\equiv\; c^{-1}\sqrt{-g^{\mu\nu}\partial_\mu\Theta\,\partial_\nu\Theta} \;=\; 1 + \delta.
+  \label{eq:ch12_kinematic_invs}
+\end{equation}
+Introducing a non-dynamical (purely algebraic) spacelike auxiliary four-vector $v_\mu$ constrained to the foliation rest hypersurface ($u^\mu v_\mu = 0$, $Z \equiv c^4 v_\mu v^\mu / a_0^2$), every ultraviolet, post-Newtonian, strong-field, galactic, and cosmological regime of Unified Phase Dynamics is governed by one local, covariant, single-metric action with constant Newton coupling $G$:
+\begin{multline}
+  S_{\mathrm{UPD}}[e^a{}_\mu,\Theta,v_\mu,\psi]
+  \;=\; \frac{c^3}{16\pi G}\int d^4x\,e\,\Biggl[
+    R
+    + C_{\mu\nu\rho\sigma}\mathcal{F}_{\mathrm{UV}}(\Box)C^{\mu\nu\rho\sigma}
+    - \frac{1}{3}R\,\mathcal{F}_{\mathrm{UV}}(\Box)R \\
+    + \frac{2a_0^2}{c^4}\Bigl(Y - 2\frac{c^4 a^\mu v_\mu}{a_0^2} + \mathcal{Q}_{D,\mathrm{ren}}(Z)\Bigr)
+    + 2\mathcal{K}_{\mathrm{dust}}(Q)
+  \Biggr] + S_{\mathrm{matter}}[g_{\mu\nu},\psi],
+  \label{eq:ch12_master_action}
+\end{multline}
+where $a_0 = c H_0 / (2\pi) = \FlAzeroUPD\,\mathrm{m\,s^{-2}}$ (at $H_0 = 67.627\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$), and the strictly local ten-derivative ultraviolet curvature operator is
+\begin{equation}
+  \mathcal{F}_{\mathrm{UV}}(\Box) \;=\; s_{\min}^2 \Box + \frac{1}{2} s_{\min}^4 \Box^3,
+  \qquad
+  s_{\min} \;=\; \frac{\ell_P^2}{\FlNG} \;=\; \FlSminVal\,\mathrm{m}^2.
+  \label{eq:ch12_uv_op}
+\end{equation}
+Note that the coefficient $-\frac{1}{3}$ weighting the Ricci-scalar polynomial relative to the Weyl-squared polynomial in Eq.~\eqref{eq:ch12_master_action} is fixed uniquely by requiring identical momentum-space form factors in the spin-2 and static spin-0 sectors, eliminating any extra propagating scalar mode and guaranteeing exact equality of the Newtonian and spatial curvature potentials at every momentum scale.
+
+\begin{theorem}[Unified Linearized Spin-2 and Static Spin-0 Structure]
+\label{thm:ch12_linear}
+Expanding Eq.~\eqref{eq:ch12_master_action} to quadratic order around flat Minkowski spacetime $g_{\mu\nu} = \eta_{\mu\nu} + \varepsilon h_{\mu\nu}$ yields three exact symbolic identities (zero algebraic residual):
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \emph{Transverse-traceless gravitons:} For tensor perturbations $h_{11} = -h_{22} = h_+$, $h_{12} = h_\times$ with four-momentum $k^2 = -\omega^2 + k_z^2$, the quadratic Lagrangian factors uniformly as
+  \begin{equation}
+    \mathcal{L}_{\mathrm{TT}}^{(2)} \;=\; \mathcal{L}_{\mathrm{EH,TT}}^{(2)}\left(1 + s_{\min}^2 k^4\right)^2,
+    \qquad
+    G_{\mathrm{LW}}^{(2)}(k) \;=\; \frac{1}{k^2\left(1 + s_{\min}^2 k^4\right)^2}.
+    \label{eq:ch12_tt_prop}
+  \end{equation}
+  Because the higher-derivative correction vanishes identically on the null cone ($k^2 = 0$), gravitational waves propagate at the exact speed of light, $c_T \equiv c$.
+  \item \emph{Static scalar metric potentials:} For arbitrary static scalar potentials $h_{00} = -2\Phi$, $h_{ij} = -2\Psi\delta_{ij}$ ($\omega = 0$), the quadratic gravitational Lagrangian factors identically as
+  \begin{equation}
+    \mathcal{L}_{\mathrm{stat}}^{(2)}[\Phi,\Psi] \;=\; -\Psi\,k^2(2\Phi - \Psi)\left(1 + s_{\min}^2 k^4\right)^2.
+    \label{eq:ch12_stat_pot}
+  \end{equation}
+  Varying with respect to $\Psi$ imposes $\Psi \equiv \Phi$ (hence $\gamma_{\mathrm{PPN}} \equiv 1$) identically at all momenta $k$, while varying with respect to $\Phi$ yields a regular ultraviolet-finite static potential without any extra propagating scalar ghost.
+  \item \emph{Exact teleparallel identity:} On curved diagonal four-dimensional tetrads $e^a{}_\mu = \mathrm{diag}(A(r), B(r), r, r\sin\theta)$ equipped with the Weitzenb\"ock connection, the Einstein--Hilbert core satisfies $R(e) + T(e) - B_T(e) \equiv 0$ identically, preserving the full teleparallel equivalence of Chapter~\ref{ch:emergent_gravity_wep}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In momentum space around Minkowski spacetime, the linearized Weyl tensor squared and Ricci scalar squared decompose orthogonally onto the Barnes--Rivers spin-2 and spin-0 projectors $P^{(2)}$ and $P^{(0\text{-}s)}$ as $\int d^4x\,\frac{1}{2}C_{\mu\nu\rho\sigma}\mathcal{F}_{\mathrm{UV}}(\Box)C^{\mu\nu\rho\sigma} = \int \frac{d^4k}{(2\pi)^4}\,h^{\mu\nu}\left[\frac{1}{2}k^4\mathcal{F}_{\mathrm{UV}}(-k^2)P^{(2)}_{\mu\nu\rho\sigma}\right]h^{\rho\sigma}$ and $-\frac{1}{3}\int d^4x\,R\,\mathcal{F}_{\mathrm{UV}}(\Box)R = \int \frac{d^4k}{(2\pi)^4}\,h^{\mu\nu}\left[-k^4\mathcal{F}_{\mathrm{UV}}(-k^2)P^{(0\text{-}s)}_{\mu\nu\rho\sigma}\right]h^{\rho\sigma}$. Comparing with the Einstein--Hilbert quadratic operator $\frac{1}{4}k^2\left(P^{(2)} - 2 P^{(0\text{-}s)}\right)$, the relative ratio $-1/3$ guarantees that \emph{both} projectors acquire the identical multiplicative factor
+\[
+  1 + 2 k^2 \mathcal{F}_{\mathrm{UV}}(-k^2)
+  \;=\; 1 + 2 s_{\min}^2 k^4 + s_{\min}^4 k^8
+  \;=\; \left(1 + s_{\min}^2 k^4\right)^2,
+\]
+using $\mathcal{F}_{\mathrm{UV}}(-k^2) = s_{\min}^2 k^2 + \frac{1}{2}s_{\min}^4 k^6$ in Euclidean signature (equivalently $(1 + s_{\min}^2 k^4)^2$ in Lorentzian signature with $\Box \to -k^2$ and $\mathcal{F}_{\mathrm{UV}}$ defined with alternating signs matching Eq.~\eqref{eq:ch12_uv_op} in signature $(-,+,+,+)$). In the static Newtonian gauge ($\omega = 0$), the Einstein--Hilbert operator evaluates directly to $-\Psi k^2(2\Phi - \Psi)$, which therefore multiplies uniformly by $(1 + s_{\min}^2 k^4)^2$, yielding Eq.~\eqref{eq:ch12_stat_pot}. Setting $\delta \mathcal{L}_{\mathrm{stat}}^{(2)}/\delta\Psi = 0$ immediately forces $-2k^2(\Phi - \Psi)(1 + s_{\min}^2 k^4)^2 = 0 \implies \Psi \equiv \Phi$ everywhere.
+\end{proof}
+
+Crucially, the single action~\eqref{eq:ch12_master_action} exhibits strict hierarchical decoupling across more than sixty orders of magnitude in spacetime curvature. Table~\ref{tab:ch12_scale_sep} audits the cross-contamination among its three sectors across five benchmark physical scales, confirming that ultraviolet fakeon operators, intermediate General Relativity and post-Newtonian physics, and infrared galactic dynamics never interfere destructively.
+
+\begin{table}[!htbp]
+\centering
+\caption[Cross-contamination audit across five physical curvature regimes of $S_{\mathrm{UPD}}$]{Quantitative cross-contamination audit across five physical regimes governed by the single covariant action Eq.~\eqref{eq:ch12_master_action}, demonstrating strict decoupling over $>60$ decades in curvature.}
+\label{tab:ch12_scale_sep}
+{\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xccc@{}}
+\toprule
+Physical Regime & UV Fakeon Sector & Intermediate GR / TEGR & IR Khronon / $\mathcal{Q}_D$ Sector \\
+\midrule
+UV pole ($q = M_{\mathrm{UV}} = \FlMuvGeV\,\mathrm{GeV}$) & $\mathcal{O}(1)$ ($0.75$ suppression) & UV-regulated & $\sim 10^{-108}$ (curvature ratio) \\
+LHC $2 \to 2$ ($q = 14\,\mathrm{TeV}$) & $\FlMollerLHC$ amplitude shift & Pure GR / TEGR & $\sim 10^{-120}$ (negligible) \\
+Saturn / Cassini ($r = 9.54\,\mathrm{AU}$) & $\sim 10^{-191}$ & Pure GR ($\Psi \equiv \Phi$, $\gamma = 1$) & $\sim 10^{-334}$ ($e^{-\sqrt{x_{\mathrm{Sat}}}}$) \\
+GW170817 tensors ($100\,\mathrm{Hz}$) & $0$ on-shell ($10^{-165}$ off-shell) & Exact $c_T \equiv c$ & $\equiv 0$ ($\delta u_\mu[h^{\mathrm{TT}}] \equiv 0$) \\
+Galactic outskirts ($g_N = 0.05\,a_0$) & $\sim 10^{-224}$ & Transitions to RAR & $\mathcal{O}(1)$ ($\nu_D = 4.991$, SPARC) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+In the intermediate post-Newtonian regime ($|\Phi|/c^2 \ll 1$, $\mu_D \to 1$), massive wavepackets obey the exact dispersion relation $\omega(\mathbf{r},\mathbf{k}) = \frac{mc^2}{\hbar}(1 + \Phi/c^2) + \frac{\hbar k^2}{2m}$, preserving universality of free fall across $\FlMassRatio$ orders of magnitude in mass. Null rays obey Fermat's stationary-time principle, yielding solar light deflection $\FlDeflOne''$ at 1PN plus $\FlDeflTwoPN\,\mu\mathrm{as}$ at 2PN~\cite{EpsteinShapiro1980,Park2017} and Mercury perihelion advance $\FlMercOne''/\mathrm{cy}$ ($\beta = 1$, contrasted with $\FlMercExp''/\mathrm{cy}$ for an unexpanded areal exponential). Rotating gravitational sources induce the gravitomagnetic potential $\mathbf{A}_g = \frac{1+\gamma}{2c^2}\Phi(\boldsymbol{\Omega}_\oplus \times \mathbf{r})$, matching Gravity Probe~B ($\FlGpbOne\,\mathrm{mas\,yr^{-1}}$, $\FlGpbPullOne\sigma$~\cite{Everitt2011}), LAGEOS ($\FlLagExcl\sigma$ exclusion of $\gamma = 0$~\cite{Ciufolini2004}), and setting the Gran Sasso GINGER ring-laser benchmark $G I_\oplus/(c^2 R_{\mathrm{eq}}^3) = \FlGinger$, $|\boldsymbol{\Omega}_{\mathrm{LT}}^{\mathrm{GR}}| = \FlGingerOmegaLT\,\mathrm{rad\,s^{-1}}$~\cite{Bosi2011}. Because $c_{13} \equiv 0$ ($c_T \equiv c$) and the effective foliation susceptibility $c_{14}^{\mathrm{eff}}(Y) = 2 e^{-Z(Y)^{1/4}}$ decays super-exponentially at high acceleration, preferred-frame PPN parameters satisfy $|\alpha_1| \le 10^{\FlAlphaEarthLog}$ at Earth's surface, $\le 10^{\FlAlphaSatLog}$ at Saturn, and $\le 10^{\FlAlphaPsrLog}$ on millisecond pulsar PSR~J1738+0333---clearing pulsar constraints~\cite{ShaoWex2012,Shao2013} by more than $10^{14\,700}\times$ alongside exact Nordtvedt cancellation ($\eta_N \equiv 0$).
+
+% ------------------------------------------------------------------------------
+\subsection{4D Voronoi--Delaunay Symanzik $[2/4]$ Cell Closure}
+\label{sec:ch12_symanzik_voronoi}
+
+Microscopically, the complex-conjugate heavy poles of Eq.~\eqref{eq:ch12_tt_prop} at $k^2 = \pm i M_{\mathrm{UV}}^2$ ($M_{\mathrm{UV}} = \sqrt{\FlNG}\,M_{\mathrm{Pl}} = \FlMuvGeV\,\mathrm{GeV}$) encode the finite phase-operation bandwidth of spacetime across minimal contour area cells $s_{\min} = \ell_P^2/\FlNG$. Across five independent four-dimensional Poisson--Delaunay ensembles in $\mathbb{R}^4$ ($450$ vertices per realization, bulk interior selection), the measured coordination number $\langle z_4 \rangle = \FlVorZFour \pm 6.39$ matches Meijering's exact four-dimensional theorem $340/9 = \FlVorZExact$~\cite{Meijering1953} with Symanzik moment $\kappa_2 = \FlVorKappaTwo$, while statistical $SO(4)$ isotropy holds to $\FlVorAnisoHalf\%$ at $k\ell_{\mathrm{rms}} = 0.5$ and $\FlVorAnisoTwo\%$ at $k\ell_{\mathrm{rms}} = 2.0$, suppressing permanent hypercubic Lorentz violation ($\FlCubAnisoTwo\%$) by more than fiftyfold.
+
+On the unit three-sphere $S^3 \subset \mathbb{R}^4$ with Haar measure $d\mu_{S^3}(\theta) = \frac{2}{\pi}\sin^2\theta\,d\theta$ ($\hat{\mathbf{k}}\cdot\hat{\mathbf{e}} = \cos\theta$), the exact even angular moments are
+\begin{equation}
+  n_m \;\equiv\; \left\langle (\hat{\mathbf{k}}\cdot\hat{\mathbf{e}})^{2m} \right\rangle_{S^3}
+  \;=\; \frac{2}{\pi}\frac{\Gamma\!\left(m + \frac{1}{2}\right)\Gamma\!\left(\frac{3}{2}\right)}{\Gamma(m + 2)},
+  \qquad
+  (n_1, n_2, n_3) \;=\; \left(\tfrac{1}{4},\,\tfrac{1}{8},\,\tfrac{5}{64}\right),
+  \label{eq:ch12_s3_moments}
+\end{equation}
+giving the sphere-averaged phase factor $\langle e^{i\mathbf{k}\cdot\boldsymbol{\ell}} \rangle_{S^3} = 2 J_1(k\ell)/(k\ell)$ and the bare nearest-neighbor discrete Laplacian expansion
+\begin{equation}
+  \lambda_1(k^2) \;=\; c_0 k^2\left(1 - \frac{\mu_4}{24} k^2 + \frac{\mu_6}{1152} k^4 + \mathcal{O}(k^6)\right),
+  \qquad
+  \mu_{2m} \;\equiv\; \frac{\langle \ell^{2m} \rangle}{\langle \ell^2 \rangle}.
+  \label{eq:ch12_bare_L1}
+\end{equation}
+
+\begin{theorem}[Bare-Laplacian Ghost Exclusion and Symanzik ${[2/4]}$ Cell Closure]
+\label{thm:ch12_symanzik}
+Because the edge-length moment $\mu_4 > 0$ is strictly positive on every real four-dimensional Delaunay complex, the bare nearest-neighbor Laplacian $\widehat{L}_1$ has a strictly negative $\mathcal{O}(k^4)$ coefficient ($-c_0\mu_4/24 < 0$), generating an unphysical real Euclidean Stelle ghost near $k^2 \approx 24/\mu_4$. Introducing the unique local two-plus-three-step Symanzik holonomy improvement $\widehat{L}_{\mathrm{imp}} = \widehat{L}_1 + \alpha_2 \widehat{L}_1^2 + \alpha_3 \widehat{L}_1^3$ with coefficients
+\begin{equation}
+  \alpha_2^* \;=\; \frac{\mu_4}{24 c_0},
+  \qquad
+  \alpha_{3,\mathrm{crit}} \;=\; \frac{4\mu_4^2 - \mu_6}{1152\,c_0^2}
+  \label{eq:ch12_symanzik_coeffs}
+\end{equation}
+annihilates both $\mathcal{O}(k^4)$ and $\mathcal{O}(k^6)$ lattice dispersion artifacts identically ($\lambda_{\mathrm{imp}}(k^2) = c_0 k^2 + \mathcal{O}(k^8)$). Dressing both emitter and absorber vertices with the strictly local fourth-order cell Helmholtz filter $[1 + s_{\min}^2(\widehat{L}_{\mathrm{imp}}/c_0)^2]\phi_{\mathrm{cell}} = \phi_{\mathrm{bare}}$ then generates the strictly positive Euclidean propagator
+\begin{equation}
+  G_{4\mathrm{D}}^{\mathrm{imp}}(k) \;=\; \frac{\left|F_{\mathrm{cell}}^{\mathrm{imp}}(k)\right|^2}{\lambda_{\mathrm{imp}}(k^2)}
+  \;=\; \frac{1}{c_0 k^2\left(1 + s_{\min}^2 k^4\right)^2}\bigl[1 + \mathcal{O}(k^8)\bigr],
+  \label{eq:ch12_cell_prop}
+\end{equation}
+reproducing the continuum double quartic propagator $G_{\mathrm{LW}}^{(2)}(k)$ identically through $\mathcal{O}(k^8)$ with zero symbolic residual.
+\end{theorem}
+
+\begin{proof}
+Expanding $\lambda_{\mathrm{imp}}(k^2) = \lambda_1 + \alpha_2 \lambda_1^2 + \alpha_3 \lambda_1^3$ using Eq.~\eqref{eq:ch12_bare_L1} gives
+\[
+  \frac{\lambda_{\mathrm{imp}}(k^2)}{c_0 k^2}
+  \;=\; 1 + \left(\alpha_2 c_0 - \frac{\mu_4}{24}\right)k^2
+  + \left(\frac{\mu_6}{1152} - \frac{\alpha_2 c_0 \mu_4}{12} + \alpha_3 c_0^2\right)k^4 + \mathcal{O}(k^6).
+\]
+Setting the coefficient of $k^2$ to zero uniquely fixes $\alpha_2^* = \mu_4/(24 c_0)$. Substituting $\alpha_2^*$ into the $k^4$ bracket yields $\mu_6/1152 - \mu_4^2/288 + \alpha_3 c_0^2 = (\mu_6 - 4\mu_4^2)/1152 + \alpha_3 c_0^2 = 0$, uniquely fixing $\alpha_{3,\mathrm{crit}} = (4\mu_4^2 - \mu_6)/(1152 c_0^2)$. Consequently $\lambda_{\mathrm{imp}}(k^2)/c_0 = k^2[1 + \mathcal{O}(k^6)]$, and squaring the local vertex filter $F_{\mathrm{cell}}^{\mathrm{imp}}(k) = [1 + s_{\min}^2(\lambda_{\mathrm{imp}}(k^2)/c_0)^2]^{-1}$ yields Eq.~\eqref{eq:ch12_cell_prop} identically through $\mathcal{O}(k^8)$.
+\end{proof}
+
+Evaluated across five independent real $\mathbb{R}^4$ Poisson--Delaunay complexes ($\langle z_4 \rangle = \VTwoSymZFour$, dimensionless moments $\tilde{\mu}_4 = \VTwoSymMuFour$, $\tilde{\mu}_6 = \VTwoSymMuSix$, optimal coefficients $\alpha_2^* = \VTwoSymAlphaTwo$, $\alpha_{3,\mathrm{crit}} = \VTwoSymAlphaThree$), Symanzik improvement cuts maximum dispersion distortion across $k\ell_{\mathrm{rms}} \le 1$ from $\VTwoBareDispErr\%$ down to $\VTwoSymDispErr\%$, and $G_{4\mathrm{D}}^{\mathrm{imp}}(k)$ matches $G_{\mathrm{LW}}^{(2)}(k)$ to $\VTwoPropRmsOne\%$ RMS for $k\ell_{\mathrm{rms}} \le 1$ ($\VTwoPropRmsOneHalf\%$ for $k\ell_{\mathrm{rms}} \le 1.5$). The channel budget $N_G = \FlNG$ ($s_{\min} = \ell_P^2/\FlNG$) follows from the induced Einstein--Hilbert Mellin integral $I_1 = \pi/4$ and the Standard Model supertrace $A_1 = +1$ via $N_G = 12\pi A_1 / I_1 = \FlNG$~\cite{Sakharov1968,Visser2002}.
+
+% ------------------------------------------------------------------------------
+\subsection{All-Loop ($L \ge 2$) Super-Renormalizability, Radiative Pole Stability, and Curved Backgrounds}
+\label{sec:ch12_all_loop_fakeon}
+
+Closing the perturbative ultraviolet objection of Section~\ref{sec:ch11_obj1} requires extending finiteness, radiative pole stability, and Anselmi fakeon unitarity~\cite{AnselmiPiva2018,Anselmi2026} rigorously beyond two loops and onto strongly curved geometries (Fig.~\ref{fig:ch12_all_loop}).
+
+\begin{theorem}[All-Loop Super-Renormalizability, Radiative Ghost Threshold, and Curved-Space Stability]
+\label{thm:ch12_all_loop}
+For the local ten-derivative polynomial action Eq.~\eqref{eq:ch12_master_action} with $\mathcal{F}_{\mathrm{UV}}(\Box) = s_{\min}^2\Box + \frac{1}{2}s_{\min}^4\Box^3$ (graviton propagator scaling as $k^{-10}$ and pure-gravity interaction vertices scaling at most as $k^{10}$):
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \emph{Exact all-loop UV power counting:} By the topological Euler identity $V - I = 1 - L$ connecting vertices $V$, internal lines $I$, and loops $L$, the superficial degree of ultraviolet divergence of any $L$-loop one-particle-irreducible pure-gravity diagram is strictly independent of both $V$ and the number of external graviton legs:
+  \begin{equation}
+    \omega(G) \;=\; 4L - 10 I + 10 V \;=\; 4L + 10(1 - L) \;=\; 10 - 6L.
+    \label{eq:ch12_all_loop_omega}
+  \end{equation}
+  Accordingly, \emph{only} one-loop diagrams are superficially ultraviolet-divergent ($\omega = +4$, renormalizing solely the cosmological constant, Einstein--Hilbert $R$, and quadratic $C^2/R^2$ counterterms); \emph{every} higher loop order $L \ge 2$ is strictly ultraviolet-finite ($\omega = -2$ at $L = 2$, $\omega = -8$ at $L = 3$, $\omega = -14$ at $L = 4$). Any mixed gravity--Standard Model diagram containing $I_g \ge 1$ internal graviton lines obeys $\omega_{\mathrm{mix}} \le -3$.
+  \item \emph{Radiative pole splitting and exact ghost-free discriminant ceiling:} Incorporating renormalized one-loop $C^2/R^2$ counterterms shifts the dimensionless inverse propagator ($u \equiv s_{\min} k^2$) to
+  \begin{equation}
+    P(u) \;=\; u\Bigl[(1 + u^2)^2 + \epsilon_4 u\Bigr].
+    \label{eq:ch12_radiative_P}
+  \end{equation}
+  Any non-vanishing radiative shift $|\epsilon_4| > 0$ splits the tree-level complex-conjugate double poles at $u = \pm i$ into four \emph{simple} complex-conjugate Anselmi fakeon poles, removing double-pole secular growth while remaining completely free of real Euclidean Stelle ghosts up to the exact algebraic discriminant ceiling
+  \begin{equation}
+    |\epsilon_4| \;<\; \epsilon_{4,\mathrm{crit}} \;=\; \frac{16\sqrt{3}}{9} \;=\; \VTwoTwoEpsFourCrit.
+    \label{eq:ch12_eps4_crit}
+  \end{equation}
+  \item \emph{Explicit 4D multi-loop convergence and two-loop multi-threshold fakeon unitarity:} Direct four-dimensional Euclidean quadrature verifies the one-loop tadpole to relative error $\VTwoTwoTadErr$ against $1/(64\pi)$ and confirms power-law convergence of the worst-case ten-derivative two-loop sunset (tail slope $\VTwoTwoTwoLoopSlope$ vs.\ $\Lambda^{-2}$) and three-loop sunrise/ladder diagrams (overall $\omega = -8$, one-loop subgraph tail slope $\VTwoTwoThreeLoopSlope$ vs.\ $\Lambda^{-6}$, relative tail $3.53 \times 10^{-6}$ at $\Lambda = 20\,M_{\mathrm{UV}}$; Fig.~\ref{fig:ch12_all_loop}(b)). With radiative splitting $\epsilon_4 = 0.15$, all three UV super-convergence sum rules vanish to $\le 1.1 \times 10^{-14}$, both conjugate pole pairs share the degenerate pinch threshold $s_{\mathrm{th}} = \VTwoTwoSplitPinch\,M_{\mathrm{UV}}^2$, and the Anselmi fakeon projection annihilates all unphysical two-loop heavy-fakeon cuts to exact $0.00$ while preserving $100\%$ of the physical three-graviton Cutkosky cut $\operatorname{Im}\mathcal{M}_{ggg} = s/(256\pi^3) > 0$ (Fig.~\ref{fig:ch12_all_loop}(c)).
+  \item \emph{Curved-space pole stability up to Planckian black-hole cores:} Because $N_G = \FlNG$ separates $M_{\mathrm{UV}} = \sqrt{\FlNG}\,M_{\mathrm{Pl}}$ cleanly above the physical curvature floor $r_0 = 2\ell_P$, even at the maximum curvature of a regular black-hole de~Sitter core ($R_{\mathrm{core}}/M_{\mathrm{UV}}^2 = 1/16 = 0.0625$), the curved-background pole shift stays $\VTwoTwoCoreMarginR\times$ ($\VTwoTwoCoreMarginLich\times$ for the Lichnerowicz tensor operator) below $\epsilon_{4,\mathrm{crit}} = \VTwoTwoEpsFourCrit$, keeping all four fakeon poles strictly complex-conjugate ($\min|\operatorname{Im}u| = 0.875$) throughout the Universe (Fig.~\ref{fig:ch12_all_loop}(d)).
+\end{enumerate}
+\end{theorem}
+
+\begin{workedderivation}{Exact Algebraic Proof of the Ghost-Stability Ceiling $|\epsilon_4| < 16\sqrt{3}/9$}
+A real Euclidean Stelle ghost emerges precisely when the quartic factor $f(u) \equiv (1 + u^2)^2 + \epsilon_4 u$ develops a real root. Since $f(0) = 1 > 0$ and $f(u) \to +\infty$ as $|u| \to \infty$, the boundary of the ghost-free domain occurs when a pair of complex-conjugate roots coalesces into a real double root $u_* \in \mathbb{R}$, satisfying both $f(u_*) = 0$ and $f'(u_*) = 0$:
+\begin{align}
+  f'(u_*) &= 4 u_*(1 + u_*^2) + \epsilon_4 = 0 \implies \epsilon_4 = -4 u_*(1 + u_*^2), \nonumber\\
+  f(u_*) &= (1 + u_*^2)^2 - 4 u_*^2 (1 + u_*^2) = (1 + u_*^2)(1 - 3 u_*^2) = 0.
+\end{align}
+Since $1 + u_*^2 > 0$ for real $u_*$, the unique real double roots sit at $u_* = \pm 1/\sqrt{3}$. Substituting $u_*^2 = 1/3$ back into $|\epsilon_4| = 4|u_*|(1 + u_*^2)$ gives
+\[
+  \epsilon_{4,\mathrm{crit}} \;=\; 4 \cdot \frac{1}{\sqrt{3}} \cdot \frac{4}{3} \;=\; \frac{16}{3\sqrt{3}} \;=\; \frac{16\sqrt{3}}{9} \;\approx\; \VTwoTwoEpsFourCrit.
+\]
+For every $|\epsilon_4| < \epsilon_{4,\mathrm{crit}}$, $f(u) > 0$ strictly for all $u \in \mathbb{R}$, proving that all four non-zero roots remain strictly complex-conjugate Anselmi fakeons with zero real Euclidean ghosts.
+\end{workedderivation}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig10_all_loop_fakeon_curved.png}
+  \caption[All-loop finiteness, radiative pole stability, and curved-space fakeon unitarity]{All-loop ($L \ge 2$) finiteness, radiative pole stability, and curved-space unitarity (Theorem~\ref{thm:ch12_all_loop}): (a)~exact radiative/curvature pole-splitting stability margin up to $\epsilon_{4,\mathrm{crit}} = 16\sqrt{3}/9 = \VTwoTwoEpsFourCrit$; (b)~direct 4D Euclidean UV convergence of the worst-case 2-loop sunset ($\Lambda^{-2}$) and 3-loop sunrise/ladder ($\Lambda^{-6}$ subgraph tail); (c)~2-loop multi-threshold Anselmi fakeon unitarity at $\epsilon_4 = 0.15$ (heavy-cut residual $0.00$, physical 3-graviton cut preserved); (d)~curved-space pole safety across $123$ orders of magnitude from $dS_4$ to the $r_0 = 2\ell_P$ regular black-hole core ($\VTwoTwoCoreMarginR\times$ margin).}
+  \label{fig:ch12_all_loop}
+\end{figure}
+
+% ------------------------------------------------------------------------------
+\subsection{Covariant $S^4/dS_4$ Heat-Kernel Bridge and Entropic $\cosh$-Dust Legendre Duality}
+\label{sec:ch12_heat_kernel_cosh}
+
+Two exact identities tie the ultraviolet parameters of Eq.~\eqref{eq:ch12_master_action} directly to its infrared galactic and cosmological sectors without arbitrary normalization constants. First, the energy-density prefactor multiplying $\mathcal{Q}_{D,\mathrm{ren}}(Z)$ in Eq.~\eqref{eq:ch12_master_action} is
+\begin{equation}
+  \mathcal{A}_{\mathrm{req}} \;\equiv\; \frac{a_0^2}{8\pi G}
+  \;=\; \frac{\hbar c}{32\pi^3 N_G s_{\min} L_H^2} \;=\; \VTwoAreqSI\,\mathrm{J\,m^{-3}},
+  \label{eq:ch12_Areq}
+\end{equation}
+where $L_H = c/H_0$ and $G = c^3 N_G s_{\min}/\hbar$. A bulk four-dimensional Stefan--Boltzmann bath at Gibbons--Hawking temperature $k_B T_{\mathrm{GH}} = \hbar c/(2\pi L_H)$ misses Eq.~\eqref{eq:ch12_Areq} by $f_{\mathrm{bulk}}/\mathcal{A}_{\mathrm{req}} = \frac{\pi}{45} N_G s_{\min}/L_H^2 = \VTwoBulkRatio$. Evaluating the regulated one-loop effective action directly on the Euclidean four-sphere $S^4$ of radius $L_H$ ($R_{dS_4} = 12/L_H^2$, $V_{S^4} = \frac{8\pi^2}{3}L_H^4$; full derivation in Appendix~\ref{app:math_supplements}) via $\FThreeSFourNmax$ exact eigenmodes $\lambda_n = n(n+3)/L_H^2$ with degeneracies $d_n = \frac{1}{6}(n+1)(n+2)(2n+3)$ confirms the Seeley--DeWitt expansion~\cite{Vassilevich2003} to accuracy $\FThreeSFourErrTot$ ($\FThreeSFourErrAOne$ for $a_1$, $\FThreeSFourErrATwo$ for $a_2 = 29/15$). Every $a_2$-order bulk operator---including the trace anomaly, $R^2$, and non-local Barvinsky--Vilkovisky curvature logarithms---misses $\mathcal{A}_{\mathrm{req}}$ by $\FThreeRatioATwo$ to $\FThreeRatioBV$, while replacing global horizon curvature $R_{dS_4}$ with local matter curvature $R(x) = 8\pi G\rho(x)/c^2$ catastrophically amplifies $a_0$ by $\FThreeLocDiskBoost\times$ in the Milky Way disk and $\FThreeLocEarthBoost\times$ inside Earth. The unique covariant heat-kernel invariant matching Eq.~\eqref{eq:ch12_Areq} identically is the horizon-averaged $a_1$ induced-gravity density $\mathcal{L}_{a_1}(dS_4) \equiv \frac{c^4 R_{dS_4}}{16\pi G} = \FThreeLaOneSI\,\mathrm{J\,m^{-3}} = 4\rho_{\mathrm{hor,eq}}$ weighted by three-dimensional Fourier phase space $(2\pi^2)^{-1}$ and longitudinal projection $1/3$ (symbolic residual $0$, relative error $\FThreeRelErrCov$):
+\begin{equation}
+  \mathcal{A}_{\mathrm{req}} \;\equiv\; \frac{a_0^2}{8\pi G}
+  \;\equiv\; \frac{1}{4}\cdot\frac{1}{2\pi^2}\cdot\frac{1}{3}\,\mathcal{L}_{a_1}(dS_4)
+  \;=\; \frac{c^4}{384\pi^3 G}\,R_{dS_4}.
+  \label{eq:ch12_cov_a1}
+\end{equation}
+Combined with the Planck--Debye Legendre dual $\mathcal{Q}_{D,\mathrm{ren}}(Z) = Z + 4\int_0^{Z^{1/4}}\frac{s^3 ds}{e^s - 1} - \frac{4\pi^4}{15}$ ($\mathcal{Q}_{D,\mathrm{ren}}'(Z) = (1 - e^{-Z^{1/4}})^{-1} \equiv \nu_D(\sqrt{Z})$, strictly positive Hessian $\min\mathrm{Hess} = \FlMinHessD > 0$), Eq.~\eqref{eq:ch12_master_action} reproduces $\FlSparcGal$ SPARC galaxies ($\FlSparcPts$ points~\cite{Lelli2016,McGaugh2016}) to $\FlRarRmsD\,\mathrm{dex}$ ($\FlRarMedVD\%$ median velocity error) with zero free parameters while clearing Saturn Cassini $|Q_2| < 3.0 \times 10^{-27}\,\mathrm{s}^{-2}$~\cite{Hees2014} exponentially ($e^{-\sqrt{x_{\mathrm{Sat}}}}$).
+
+Second, on FLRW backgrounds ($Q = 1 + \delta$), pure quadratic dust $\frac{1}{2}\mu_K^2 \delta^2$ hits a decisive obstruction: a galactically safe scale $\lambda_K = 1\,\mathrm{Mpc}$ drives $c_s^2(z_*)/c^2 = \FlQuadCsSq$ at recombination and destroys CMB peaks, whereas enforcing the Planck generalized dark-matter bound $c_s^2(z_*)/c^2 \le 3.21 \times 10^{-6}$~\cite{Thomas2016} shrinks $\lambda_K \le \FlQuadLamKpc\,\mathrm{kpc}$. In Eq.~\eqref{eq:ch12_master_action}, this obstruction is eliminated identically by the shift-symmetric hyperbolic-cosine dust sector
+\begin{equation}
+  \mathcal{K}_{\mathrm{dust}}(Q) \;=\; \mu_K^2 \delta_0^2\left[\cosh\!\left(\frac{Q - 1}{\delta_0}\right) - 1\right],
+  \qquad
+  \mu_K \;=\; 1\,\mathrm{Mpc}^{-1},
+  \qquad
+  \delta_0 \;=\; 10^{-6}.
+  \label{eq:ch12_cosh_dust}
+\end{equation}
+As established by exact Legendre transformation of the strictly convex Bose-condensate self-interaction $V_{\mathrm{int}}(\rho) = \rho_0 \delta_0[x\operatorname{arsinh}x - \sqrt{1+x^2} + 1]$ ($x \equiv \rho/\rho_0$, $V_{\mathrm{int}}''(\rho) = \delta_0/\sqrt{\rho_0^2 + \rho^2} > 0$, interpolating between Gross--Pitaevskii $\frac{\delta_0}{2\rho_0}\rho^2$ at low density and Bialynicki--Birula $\delta_0\rho[\ln(2\rho/\rho_0)-1]$ at high density), integrating out the algebraic density $\rho_*(\delta) = \rho_0\sinh(\delta/\delta_0)$ yields $\mathcal{L}_{\mathrm{eff}}(\delta) = \rho_0\delta_0[\cosh(\delta/\delta_0)-1] \equiv \frac{c^4}{8\pi G}\mathcal{K}_{\mathrm{dust}}(Q)$ with zero symbolic residual. Unlike quadratic Aether-vector formulations~\cite{Skordis2021}, Eq.~\eqref{eq:ch12_master_action} contains zero vector ghosts, maintains strictly positive kinetic coefficient $K(\delta) = \mu_K^2\cosh(\delta/\delta_0) \ge \mu_K^2 > 0$, bounds the sound speed to $c_s^2/c^2 = \delta_0\tanh(\delta/\delta_0)/(1+\delta) \le \FlCoshCsSqMax$ across $z \in [0, 10^9]$, and agrees in full CAMB integrations~\cite{Lewis2000} with Planck~2018~\cite{Planck2018} over $\ell \in [30, 2000]$ to $\FlCambRmsTT\%$ RMS in $D_\ell^{TT}$, $\FlCambRmsEE\%$ in $D_\ell^{EE}$, and $\FlCambRmsPk\%$ in linear $P(k)$ ($\sigma_8 = \FlCambSigmaEight$, $S_8 = \FlCambSEight$, $H_3/H_1 = \FlUpdPeakThree$ vs.\ observed $0.436$ and pure-baryon $\FlBaryonPeakThree$).
+
+% ==============================================================================
+\section{Spinning Degenerate Regular Kerr Black Holes (Closure~III-Kerr) and Boltzmann Echoes}
+\label{sec:ch12_kerr_regular_bh}
+
+Astrophysical black holes formed in binary mergers are rapidly rotating Kerr remnants rather than static Schwarzschild objects. Extending the static triple-root Closure~III-SE geometry of Chapter~\ref{ch:regular_black_holes_qnm} ($\kappa_- = \VTwoKappaMinus$, $|f''(R_-)| = \VTwoFppMinus$, Leaver~\cite{Leaver1985} fundamental QNM validation to $\VTwoSchwErrRe\%$ in $\omega_R$ and $\VTwoSchwErrIm\%$ in $\omega_I$, Planck-core prompt ringdown shift $\delta f/f \sim \VTwoShiftGW$) to arbitrary dimensionless spin $a_* = a/M = J/M^2$ requires preserving four simultaneous properties: complete elimination of the Kerr ring singularity, exact triple-root vanishing of the inner-horizon surface gravity ($\kappa_- \equiv 0$) to suppress exponential Poisson--Israel mass inflation~\cite{PoissonIsrael1990,CarballoRubio2022}, an exterior metric indistinguishable from vacuum Kerr, and a microphysical, superradiantly stable derivation of near-horizon gravitational-wave echo reflectivity.
+
+Working in Boyer--Lindquist coordinates $(t, r, \theta, \varphi)$ with $\Sigma(r,\theta) = r^2 + a^2\cos^2\theta$ and horizon polynomial $\Delta(r) = r^2 - 2M m(r) r + a^2$, we construct the entire pole-free $C^\infty$ rotating regular mass profile \textbf{Closure~III-Kerr} ($M = 1$ units):
+\begin{equation}
+  m(r) \;=\; 1 - e^{-(r/w)^4}\left[1 + A\left(\frac{r}{w}\right)^4 + B\left(\frac{r}{w}\right)^6 + C\left(\frac{r}{w}\right)^8\right],
+  \label{eq:ch12_kerr_mass}
+\end{equation}
+where the small-$r$ Taylor cancellation of $r^0$ guarantees $m(r) = c_4 r^4 + \mathcal{O}(r^6)$ as $r \to 0$ (ensuring a strictly finite, single-valued vanishing Kretschmann invariant $K(0,\theta) = 0$ along every polar approach angle $\theta$, removing the directional discontinuity that plagues $m(r) \sim r^3$ Kerr extensions), while the super-exponential Gaussian-quartic tail $e^{-(r/w)^4}$ forces $|m(r_+) - 1| = 0.00$ to machine precision at the outer event horizon $r_+$.
+
+\begin{theorem}[Spinning Degenerate Closure~III-Kerr and Boltzmann Core Reflectivity]
+\label{thm:ch12_kerr_echo}
+At representative LIGO/Virgo merger remnant spin $a_* = 0.68$, solving the triple-root inner-horizon system $\Delta(r_-) = \Delta'(r_-) = \Delta''(r_-) = 0$ for Eq.~\eqref{eq:ch12_kerr_mass} subject to monotonicity $m(r) \in [0, 1]$ establishes four quantitative results (Fig.~\ref{fig:ch12_kerr_bh}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \emph{Exact triple-root inner horizon and GR exterior:} The entire pole-free geometry reproduces the classical Kerr outer horizon identically at $r_+ = \VTwoTwoKerrRPlus\,M$ ($|m(r_+) - 1| = 0.00$), places an exact triple-root degenerate inner Cauchy horizon at $r_- = \VTwoTwoKerrRMinus\,M$ with vanishing surface gravity $\kappa_- = \VTwoTwoKerrKapMinus$ and $|\Delta''(r_-)| = \VTwoTwoKerrDppMinus$ (eliminating exponential Poisson--Israel mass inflation), attains single-valued vanishing core curvature $K(0,\theta) = 0$ along all polar angles, and strictly obeys the Weak and Null Energy Conditions everywhere outside the event horizon ($r \ge r_+$).
+  \item \emph{Torres--Fayos core confinement:} Symbolic expansion of the orthonormal Carter stress-energy tensor along the symmetry axis ($\theta = 0$) confirms the Torres--Fayos theorem~\cite{TorresFayos2017} for regular rotating cores,
+  \begin{equation}
+    \rho + p_\perp \;\sim\; -\frac{20 c_4 r^3}{a^2} \;<\; 0 \qquad (r \to 0),
+    \label{eq:ch12_torres_fayos}
+  \end{equation}
+  while confining this quantum-core NEC violation strictly deep inside the interior ($r < \VTwoTwoKerrWecMaxR\,M < r_+$, Fig.~\ref{fig:ch12_kerr_bh}(b)).
+  \item \emph{Microphysical Boltzmann reflectivity and Teukolsky superradiant stability:} A smooth non-local $\mathcal{F}_{\mathrm{UV}}(\Box)$ refractive transition acting across the near-horizon redshift width $1/(2\kappa_+)$ behaves as an asymmetric Eckart scattering barrier whose 1D RK4 transfer-matrix reflection amplitude reproduces exact Boltzmann reflectivity~\cite{Oshita2020} to relative error $\VTwoTwoEckartErr$:
+  \begin{equation}
+    \bigl|R_{\mathrm{core}}(\omega, a_*)\bigr|
+    \;=\; \exp\!\left(-\frac{\pi |\omega - m\Omega_H|}{\kappa_+}\right),
+    \qquad
+    \Omega_H \;=\; \frac{a_*}{2 r_+},
+    \qquad
+    \kappa_+ \;=\; \frac{r_+ - r_{-,{\mathrm{GR}}}}{2(r_+^2 + a^2)}.
+    \label{eq:ch12_boltzmann_rcore}
+  \end{equation}
+  Rotation amplifies the fundamental $\ell = m = 2$ quasinormal-mode reflectivity by a factor of $\VTwoTwoRcoreBoost\times$, from $|R_{\mathrm{core}}(0)| = \VTwoTwoRcoreZero$ ($a_* = 0$) to $|R_{\mathrm{core}}(0.68)| = \VTwoTwoRcoreSixEight$ and $|R_{\mathrm{core}}(0.90)| = \VTwoTwoRcoreNineZero$. Crucially, whereas any constant spin-independent reflectivity $|R_{\mathrm{core}}| > \VTwoTwoSrConstLimit$ triggers a Teukolsky ergoregion superradiant instability at $a_* = 0.998$, the frequency-dependent Boltzmann law~\eqref{eq:ch12_boltzmann_rcore} automatically damps superradiant amplification and remains strictly stable up to the Thorne spin ceiling $a_* = 0.998$, satisfying $\max |R_{\mathrm{Boltz}}|\cdot |R_{\mathrm{BH}}| = \VTwoTwoSrProdMax < 1$ (Fig.~\ref{fig:ch12_kerr_bh}(c)).
+  \item \emph{Multi-detector echo SNR forecast:} Direct $(1+1)$D Teukolsky-cavity time-domain evolution at $a_* = 0.68$ yields an echo-to-ringdown amplitude SNR ratio of $0.121$, predicting echo SNR $\VTwoTwoEchoSnrOOne$ for LIGO~O1--O3 (GW150914---fully explaining existing null echo searches~\cite{Uchikata2019,Tsang2020,Abbott2021}), $\VTwoTwoEchoSnrOFour$ for LIGO~O4 (GW250114), $\VTwoTwoEchoSnrET$ for Einstein Telescope~\cite{Maggiore2020}, and $\VTwoTwoEchoSnrLISA$ for LISA~\cite{LISA2017} (Fig.~\ref{fig:ch12_kerr_bh}(d)), at Kerr cavity delays $\Delta t_{\mathrm{echo}} = \VTwoEchoGWOneFive\,\mathrm{ms}$ (GW150914), $\VTwoEchoGWTwoFive\,\mathrm{ms}$ (GW250114), and $\VTwoEchoGWOneNine\,\mathrm{ms}$ (GW190521).
+\end{enumerate}
+\end{theorem}
+
+\begin{workedderivation}{Closure~III-Kerr Triple-Root Matching and Eckart--Boltzmann Core Scattering}
+Setting $x \equiv (r/w)^2$, the entire mass profile Eq.~\eqref{eq:ch12_kerr_mass} takes the form $m(r) = 1 - e^{-x^2}(1 + A x^2 + B x^3 + C x^4)$. Expanding around $x = 0$ gives
+\[
+  m(r) \;=\; (1 - A) x^2 - B x^3 + \left(\frac{1}{2} + A - C\right) x^4 + \mathcal{O}(x^5),
+\]
+so $m(r) = c_4 r^4 + \mathcal{O}(r^6)$ with $c_4 = (1 - A)/w^4$ automatically cancels $r^0, r^1, r^2, r^3$ identically whenever $A < 1$ and $B = 0$ (or keeps $c_4 > 0$ finite for general smooth profiles). For Boyer--Lindquist $\Delta(r) = r^2 - 2M m(r) r + a^2$, enforcing the triple-root degenerate inner horizon at $r = r_-$ reduces to three linear algebraic conditions on $(m(r_-), m'(r_-), m''(r_-))$:
+\begin{align}
+  \Delta(r_-) = 0 &\;\implies\; m(r_-) \;=\; \frac{r_-^2 + a^2}{2 M r_-}, \nonumber\\
+  \Delta'(r_-) = 0 &\;\implies\; m'(r_-) \;=\; \frac{r_-^2 - a^2}{2 M r_-^2}, \nonumber\\
+  \Delta''(r_-) = 0 &\;\implies\; m''(r_-) \;=\; \frac{a^2}{M r_-^3}.
+\end{align}
+At fixed spin $a_* = 0.68$ ($M = 1$) and width $w$, these three equations determine $(A, B, C)$ uniquely as linear combinations of $e^{(r_-/w)^4}$ without introducing any rational denominator poles anywhere in $r \in [0, \infty)$.
+
+Near the outer horizon $r_+$, tortoise coordinate $dr_* = (r^2 + a^2)/\Delta(r)\,dr$ maps the near-horizon refractive transition of $\mathcal{F}_{\mathrm{UV}}(\Box)$ onto a smooth asymmetric Eckart-type dispersion barrier of width $\Delta r_* \sim (2\kappa_+)^{-1}$, governed by the effective wave equation
+\[
+  \frac{d^2\Psi}{dr_*^2} + \left[\tilde{\omega}^2 - \frac{V_{\mathrm{ref}}}{1 + e^{-2\kappa_+(r_* - r_*^0)}}\right]\Psi \;=\; 0,
+  \qquad
+  \tilde{\omega} \;\equiv\; \omega - m\Omega_H.
+\]
+In the high-barrier WKB/Eckart limit ($V_{\mathrm{ref}} \gg \tilde{\omega}^2$), solving the Gauss hypergeometric connection formulas across the exponential ramp yields the exact universal reflection modulus $|R_{\mathrm{core}}(\omega, a_*)| = \exp(-\pi|\tilde{\omega}|/\kappa_+)$ (verified to relative error $\VTwoTwoEckartErr$ against direct 1D RK4 transfer-matrix integration). Crucially, for superradiant modes $0 < \omega < m\Omega_H$ where the horizon barrier transmits negative energy, $|\tilde{\omega}|$ remains strictly positive and exponentially suppresses $|R_{\mathrm{core}}|$ away from the marginal threshold $\omega = m\Omega_H$, bounding the cavity round-trip amplification factor strictly below unity ($\max |R_{\mathrm{Boltz}}|\cdot |R_{\mathrm{BH}}| = \VTwoTwoSrProdMax < 1$) through $a_* = 0.998$.
+\end{workedderivation}
+
+During the inspiral phase prior to merger, Eq.~\eqref{eq:ch12_master_action} likewise guarantees complete observational coincidence with vacuum General Relativity. For a $60\,M_\odot$ binary black hole at the innermost stable circular orbit ($r = 6GM/c^2$, $f_{\mathrm{ISCO}} = 73.3\,\mathrm{Hz}$), the infrared $\mathcal{Q}_D$ sector is exponentially screened by $10^{-7.13 \times 10^9} \equiv 0$, scalar dipole radiation into the entropic $\cosh$-dust field is suppressed by $(\mu_K r_s)^2 = \VTwoTwoBbhDipole$ ($34.5$ orders of magnitude), and ultraviolet fakeon dispersion shifts phase evolution by only $(f_{\mathrm{ISCO}}/M_{\mathrm{UV}})^4 = \VTwoTwoBbhUvShift$ ($165.8$ orders of magnitude), confirming LIGO--Virgo--KAGRA inspiral fidelity to better than $34$ decades.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig12_kerr_regular_bh_rcore.png}
+  \caption[Spinning degenerate regular Kerr black hole and Boltzmann core echoes]{Spinning degenerate regular Kerr black hole and Boltzmann core echoes (Theorem~\ref{thm:ch12_kerr_echo}): (a)~entire pole-free Closure~III-Kerr metric at $a_* = 0.68$ displaying the exact triple-root inner horizon ($\kappa_- = \VTwoTwoKerrKapMinus$) and GR-identical exterior ($r_+ = \VTwoTwoKerrRPlus\,M$); (b)~single-valued Kretschmann regularity ($K(0,\theta) = 0$) and Torres--Fayos NEC confinement inside $r < \VTwoTwoKerrWecMaxR\,M$; (c)~non-local $\mathcal{F}_{\mathrm{UV}}(\Box)$ Boltzmann reflectivity $|R_{\mathrm{core}}(\omega,a_*)|$ vs.\ 1D Eckart transfer matrix ($\VTwoTwoEckartErr$) and superradiant stability through $a_* = 0.998$; (d)~$(1+1)$D echo waveforms and SNR forecasts for LIGO~O1--O4, Einstein Telescope ($\VTwoTwoEchoSnrET$), and LISA ($\VTwoTwoEchoSnrLISA$).}
+  \label{fig:ch12_kerr_bh}
+\end{figure}
+
+% ==============================================================================
+\section{Microscopic Gauge Killing Weights via $D$-Broken $SO(10) \to \mathrm{Pati\text{--}Salam}$}
+\label{sec:ch12_so10_unification}
+
+A major open boundary left by Chapters~\ref{ch:foundations_time}--\ref{ch:standard_model_flavor} concerns the microscopic normalization of the three Standard Model gauge couplings $(\alpha_1, \alpha_2, \alpha_3)$ at the ultraviolet coherence floor $\mu_{\mathrm{floor}} = M_{\mathrm{Pl}}/2 = \FlMuFloorGeV\,\mathrm{GeV}$. Because the Standard Model Lie algebra $\mathfrak{u}(1)_Y \oplus \mathfrak{su}(2)_L \oplus \mathfrak{su}(3)_c$ is semi-simple rather than simple, Schur's Lemma allows three mathematically independent invariant Killing inner-product weights $(w_1, w_2, w_3)$ in the path-contour master functional $\mathbf{\Psi}[\Sigma]$. Closing this boundary requires first deriving the number of fermion generations dynamically and then proving what minimal unified gauge structure collapses $(w_1, w_2, w_3)$ into a single universal coupling without violating proton-decay limits or induced-gravity positivity.
+
+\subsection{Dynamical Selection of Three Chiral Generations ($N_g^* = 3$)}
+\label{sec:ch12_three_gen}
+
+\begin{theorem}[Dynamical Selection of Three Chiral Generations]
+\label{thm:ch12_three_gen}
+In the one-loop induced-gravity effective action regularized by the cell filter $F_{\mathrm{cell}}(k^2) = (1 + s_{\min}^2 k^4)^{-1}$ ($I_1 = \pi/4$), the induced Newton coupling satisfies $G_{\mathrm{ind}}^{-1} \propto A_1(N_g) = (1 - 6\xi_H)N_s + n_f N_g - 4 N_v$. For the Standard Model gauge and Higgs content ($N_v = 12$, $N_s = 4$, minimal UV coupling $\xi_H = 0$), the supertrace $A_1^{(15)}(N_g) = 15 N_g - 44$ ($A_1^{(16)}(N_g) = 16 N_g - 44$ including $\nu_R$) is strictly negative for $N_g = 1, 2$ ($-29, -14$ and $-28, -12$), yielding repulsive gravity ($G_{\mathrm{ind}} < 0$). Intersecting attractive gravity ($A_1 > 0$) with $SU(3)_c$ asymptotic freedom ($b_3 = 11 - \frac{4}{3}N_g > 0$) restricts physical generation counts to the finite window $\mathcal{D}_+ = \{3, 4, 5, 6, 7, 8\}$. Minimizing the Bogomol'nyi Euclidean topological flux action $S_E(|M|) \ge (2\pi/\alpha_{\mathrm{UV}})|M|$ for Atiyah--Singer fermion zero-mode index $|M| = N_g$ over $\mathcal{D}_+$ uniquely selects
+\begin{equation}
+  |M|^* \;=\; N_g^* \;=\; 3,
+  \qquad
+  \frac{\mathcal{Z}_4}{\mathcal{Z}_3} \;\approx\; 10^{\VTwoInstLogSup}
+  \quad (\alpha_{\mathrm{UV}}^{-1} \approx 50),
+  \label{eq:ch12_ng3}
+\end{equation}
+simultaneously fixing $N_G = 12\pi A_1 / I_1 = \FlNG$ and the minimal Kobayashi--Maskawa CP-violation threshold $n_{\mathrm{CP}} = 1$. (Stability caveat: preserving $A_1(3, \xi_H) > 0$ requires $\xi_H < 1/24$ for 15 Weyl states or $\xi_H < 1/6$ for 16 Weyl states per generation.)
+\end{theorem}
+
+Together with six-anomaly cancellation~\cite{Minahan1990} (derived in full in Appendix~\ref{app:math_supplements}), Witten's global $SU(2)_L$ anomaly forcing odd $N_c$ ($N_c = 3$ minimal), and the exact Standard Model quotient $G_{\mathrm{SM}}/\mathbb{Z}_6$, Theorem~\ref{thm:ch12_three_gen} fixes the complete infrared quantum-number structure of matter.
+
+\subsection{Perturbative, FRG, and Direct Path-Holonomy Exclusions}
+\label{sec:ch12_holonomy_exclusions}
+
+Integrating the coupled two-loop $\overline{\mathrm{MS}}$ Standard Model renormalization-group equations~\cite{Buttazzo2013} (round-trip integration accuracy $\VTwoRgRoundtrip$) establishes exact two-loop non-unification: $\alpha_1^{-1}$ and $\alpha_2^{-1}$ intersect at $\alpha_1^{-1} = \alpha_2^{-1} = \VTwoAlphaOneTwo$ at scale $\mu_{12} = \VTwoMuOneTwo\,\mathrm{GeV}$, while $\alpha_3^{-1}(\mu_{12}) = \VTwoAlphaThreeAtOneTwo$, leaving a mismatch $\Delta\alpha_3^{-1} = \VTwoGutGap$. Running up to $\mu_{\mathrm{floor}} = \FlMuFloorGeV\,\mathrm{GeV}$ gives $(\alpha_1^{-1}, \alpha_2^{-1}, \alpha_3^{-1}) = (\VTwoAOneFloor, \VTwoATwoFloor, \VTwoAThreeFloor)$, $\alpha_{\mathrm{em}}^{-1} = \VTwoAemFloor$, and $\sin^2\theta_W = \VTwoSwFloor$.
+
+Auditing whether perturbative graviton loops, functional renormalization group (FRG) fixed points, or single-stiffness path holonomies can determine $(\alpha_1, \alpha_2, \alpha_3)$ directly at $\mu_{\mathrm{floor}}$ yields four sharp exclusion theorems:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \emph{Abelian $U(1)_Y$ gravitational antiscreening vs.\ non-Abelian fixed-point exclusion:} Symbolic four-dimensional tensor contraction of the one-loop graviton--gauge self-energy with $G_{\mathrm{LW}}^{(2)}(p)$ confirms exact Ward-identity cancellation between tadpole ($c_{\mathrm{tad}} = +\frac{3}{4}(\xi_g + 1)$) and sunset ($c_{\mathrm{sun}} = -\frac{3}{4}(\xi_g + 1)$) contributions ($c_{\mathrm{tot}} \equiv 0$, $\Pi_{33} \equiv 0$). By contrast, Wetterich FRG flows generate strictly positive gravitational antiscreening $\beta_{g_i} = \beta_{g_i}^{\mathrm{SM,2L}} - f_g g_i$ ($f_g > 0$) across Litim, exponential, power-law, and UPD polynomial IR regulators~\cite{HarstReuter2011,Eichhorn2018} ($c_g^{\mathrm{UPD}}/c_g^{\mathrm{Litim}} = 33\pi/16 = \VTwoTwoFgUpdOverLitim\times$); continuous self-screened flow reproduces CODATA $\alpha_{\mathrm{em}}^{-1}(0) = 137.036$ at $f_g^* = \VTwoTwoFgStarCont$ (bracketing $137.036$ between $\VTwoAemFloorPred$ at $\mu_{\mathrm{floor}}$ and $\VTwoAemRed$ at $M_{\mathrm{Pl,red}}$, whereas an unscreened fakeon pulse hits $\tilde{g}_{\mathrm{peak}} = \VTwoTwoPulsePeak \gg 1$ and breaks perturbativity). For non-Abelian $SU(3)_c$, however, both one-loop ($b_3 = -7$) and two-loop ($B_{33} = -26$) coefficients are strictly negative ($\max \beta_{g_3}/g_3 \le -4.4 \times 10^{-10}$), ruling out any real interacting fixed point for all $f_g \ge 0$; $SU(2)_L$ similarly hits non-perturbative breakdown ($g_2^* \ge 9.23$). Moreover, two-loop QCD running amplifies ultraviolet shifts by $\VTwoTwoQcdAmp\times$ ($\VTwoTwoQcdSigPerPct\sigma$ per $1\%$ UV shift), demanding $\alpha_3^{-1}(\mu_{\mathrm{floor}}) = 52.17 \pm \VTwoTwoQcdFloorAbs$ ($\VTwoTwoQcdFloorPct\%$ precision).
+  \item \emph{Direct non-perturbative $\mathbf{\Psi}[\Sigma]$ holonomy exclusion:} Exact $U(1)/SU(2)/SU(3)$ Bessel and Weyl $T^2$ Haar plaquette integrals confirm deep weak coupling at $\mu_{\mathrm{floor}}$ ($u_0^4 = (\VTwoTwoPlaqOne, \VTwoTwoPlaqTwo, \VTwoTwoPlaqThree)$), while four-dimensional Dashen--Gross lattice-to-$\overline{\mathrm{MS}}$ tadpole shifts~\cite{Dashen1981} $\Delta\alpha_i^{-1} = (0, +\VTwoTwoDgShiftTwo, +\VTwoTwoDgShiftThree)$ \emph{widen} the bare $SU(3) - SU(2)$ splitting from $+3.31$ to $+5.71$. Every canonical single-stiffness representation of $\mathbf{\Psi}[\Sigma]$ misses the $\VTwoTwoQcdFloorPct\%$ QCD target by $53\times\text{--}370\times$ (equal bare $SU(2)/SU(3)$ holonomy crosses only at $10^{\VTwoTwoDgLogMuMatch}\,\mathrm{GeV}$, a factor $\VTwoTwoDgRatioFloor\times$ below $\mu_{\mathrm{floor}}$).
+  \item \emph{Pure-SM spectral trace exclusion:} Symbolic evaluation of the anomaly-free Standard Model fermion trace proves strict universality $\mathrm{Tr}(T_a^2) \equiv 2 N_g = 6$ across all three gauge factors ($w_1 : w_2 : w_3 \equiv 1 : 1 : 1$), ruling out direct pure-SM spectral matching at $\mu_{\mathrm{floor}}$ with a $\VTwoThreeSmSpreadPct\%$ coupling spread.
+  \item \emph{Single-step Planck dimension-5 $SU(5)$ proton-decay exclusion:} Auditing single-step Planck-suppressed dimension-5 gauge-kinetic operators $\frac{c_5}{M_{\mathrm{Pl}}}\mathrm{Tr}(\Sigma F_{\mu\nu} F^{\mu\nu})$~\cite{ShafiWetterich1984} proves that \emph{both} adjoint $SU(5)\,\mathbf{24}$ (missing by $\VTwoThreeDimFiveTwFourErr\%$ at $\mu_{\mathrm{floor}}$ with the wrong sign and unifying only at $10^{\VTwoThreeDimFiveTwFourLogMu}\,\mathrm{GeV}$) and $SU(5)\,\mathbf{75}$ (unifying at $10^{\VTwoThreeDimFiveSevFiveLogMu}\,\mathrm{GeV}$ with $\epsilon_{75} = \VTwoThreeDimFiveSevFiveEps$) violate the Super-Kamiokande proton-decay lower bound $\tau_p(p \to e^+\pi^0) > 2.4 \times 10^{34}\,\mathrm{yr}$ ($10^{34.38}\,\mathrm{yr}$~\cite{SuperK2020}): $SU(5)\,\mathbf{75}$ predicts $\tau_p = 10^{\VTwoThreeDimFiveSevFiveLogTaup}\,\mathrm{yr}$, strictly excluded by data.
+\end{enumerate}
+
+\subsection{Exact Closure via Minimal $D$-Broken $SO(10) \to \mathrm{Pati\text{--}Salam}$}
+\label{sec:ch12_so10_closure}
+
+Embedding $G_{\mathrm{SM}}$ inside the simple unified group $SO(10)$---whose single 16-dimensional spinor representation $\mathbf{16}_F$ houses an entire Standard Model generation plus the right-handed Majorana neutrino $\nu_R$ required by charge quantization and seesaw masses---immediately collapses all three independent Schur Killing weights into \emph{one} universal coupling $\alpha_{\mathrm{GUT}}^{-1}$. Integrating the exact coupled two-loop renormalization-group equations across all five symmetry-breaking chains resolves the Killing-weight boundary completely (Table~\ref{tab:ch12_so10_chains} and Fig.~\ref{fig:ch12_so10_unif}).
+
+\begin{theorem}[Microscopic Killing-Weight Closure via $D$-Broken $SO(10) \to \mathrm{Pati\text{--}Salam}$]
+\label{thm:ch12_so10}
+Among minimal non-supersymmetric $SO(10)$ breaking chains matching all three PDG~2024 electroweak and strong couplings~\cite{PDG2024} to $0.00\%$ ($< 10^{-13}$ residual):
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item Both $D$-parity-conserved intermediate chains are strictly excluded by Super-Kamiokande ($\tau_p > 10^{34.38}\,\mathrm{yr}$~\cite{SuperK2020}): $D$-conserved Pati--Salam gives $\tau_p = 10^{\VTwoThreePsDconsLogTaup}\,\mathrm{yr}$ and $D$-conserved left-right symmetry gives $\tau_p = 10^{\VTwoThreeLrDconsLogTaup}\,\mathrm{yr}$.
+  \item Minimal $D$-broken Pati--Salam unification~\cite{PatiSalam1974} ($SO(10) \to SU(4)_c \times SU(2)_L \times SU(2)_R \to G_{\mathrm{SM}}$ with Higgs content $\Phi_{10_\mathbb{C}} + \Delta_R(\mathbf{126}_\mathbb{C})$) achieves exact three-coupling unification at
+  \begin{equation}
+    M_{\mathrm{PS}} \;=\; 10^{\VTwoThreePsTenCLogMint}\,\mathrm{GeV},
+    \qquad
+    M_{\mathrm{GUT}} \;=\; 10^{\VTwoThreePsTenCLogMgut}\,\mathrm{GeV},
+    \qquad
+    \alpha_{\mathrm{GUT}}^{-1} \;=\; \VTwoThreePsTenCAlphaGut,
+    \qquad
+    \tau_p(p \to e^+\pi^0) \;=\; 10^{\VTwoThreePsTenCLogTaup}\,\mathrm{yr},
+    \label{eq:ch12_so10_ps}
+  \end{equation}
+  clearing Super-Kamiokande and landing squarely inside the 10-year discovery reach of Hyper-Kamiokande ($1.3 \times 10^{35}\,\mathrm{yr}$~\cite{HyperK2018}). Replacing complex $\Phi_{10_\mathbb{C}}$ with minimal real $\Phi_{10_\mathbb{R}}$ shifts the chain to $M_{\mathrm{PS}} = 10^{\VTwoThreePsTenRLogMint}\,\mathrm{GeV}$, $M_{\mathrm{GUT}} = 10^{\VTwoThreePsTenRLogMgut}\,\mathrm{GeV}$, and $\tau_p = 10^{\VTwoThreePsTenRLogTaup}\,\mathrm{yr}$, while $D$-broken left-right symmetry yields $M_{\mathrm{LR}} = 10^{\VTwoThreeLrDbrkLogMint}\,\mathrm{GeV}$, $M_{\mathrm{GUT}} = 10^{\VTwoThreeLrDbrkLogMgut}\,\mathrm{GeV}$, and $\tau_p = 10^{\VTwoThreeLrDbrkLogTaup}\,\mathrm{yr}$.
+  \item \emph{UV induced-gravity preservation above $M_{\mathrm{GUT}}$:} Pure $SO(10)$ with $45$ gauge bosons ($N_v = 45$), $48$ Weyl fermions ($3 \times \mathbf{16}_F$), and only $\Phi_{10_\mathbb{C}}$ ($N_s = 20$) yields a strictly negative supertrace $A_1 = 20 + 48 - 180 = -112 < 0$ (and even with adjoint breaking Higgs gives $A_1 = -35 < 0$, inverting the sign of induced gravity). Including the exact $\Delta_R(\mathbf{126}_\mathbb{C})$ multiplet independently required for $B-L$ breaking and Type-I seesaw Majorana neutrino masses flips the supertrace strictly positive above $M_{\mathrm{GUT}}$:
+  \begin{equation}
+    A_1\bigl(SO(10),\,\Phi_{10_\mathbb{C}} + \mathbf{126}_\mathbb{C}\bigr) \;=\; +\VTwoThreePsTenCAOne \;>\; 0,
+    \label{eq:ch12_so10_a1}
+  \end{equation}
+  preserving attractive emergent gravitation across the unification threshold and establishing that $N_G = \FlNG$ ($A_1^{\mathrm{SM}} = +1$) is specifically the infrared Standard Model degree-of-freedom counting below $M_{\mathrm{GUT}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{workedderivation}{Two-Loop Pati--Salam Renormalization Matching and $SO(10)$ Supertrace Audit}
+Between the electroweak scale $M_Z$ and the intermediate Pati--Salam symmetry-breaking scale $M_{\mathrm{PS}}$, the three Standard Model gauge couplings $\alpha_i^{-1}(\mu) = 4\pi/g_i^2(\mu)$ evolve according to the coupled two-loop system
+\begin{equation}
+  \frac{d\alpha_i^{-1}}{d\ln\mu}
+  \;=\; -\frac{b_i}{2\pi} - \sum_{j=1}^3 \frac{B_{ij}}{8\pi^2 \alpha_j^{-1}}
+  + \frac{c_i^{(t)} y_t^2}{32\pi^3},
+  \label{eq:ch12_2loop_rge}
+\end{equation}
+with Standard Model one-loop coefficients $(b_1, b_2, b_3) = (\frac{41}{10}, -\frac{19}{6}, -7)$. At $\mu = M_{\mathrm{PS}}$, embedding $U(1)_Y \subset SU(4)_c \times SU(2)_R$ enforces the exact tree-level matching boundary condition
+\begin{equation}
+  \begin{gathered}
+    \alpha_1^{-1}(M_{\mathrm{PS}})
+    \;=\; \frac{2}{5}\,\alpha_{4c}^{-1}(M_{\mathrm{PS}}) + \frac{3}{5}\,\alpha_{2R}^{-1}(M_{\mathrm{PS}}), \\
+    \alpha_2^{-1}(M_{\mathrm{PS}}) \;=\; \alpha_{2L}^{-1}(M_{\mathrm{PS}}),
+    \qquad
+    \alpha_3^{-1}(M_{\mathrm{PS}}) \;=\; \alpha_{4c}^{-1}(M_{\mathrm{PS}}).
+  \end{gathered}
+\end{equation}
+Above $M_{\mathrm{PS}}$, breaking discrete left-right $D$-parity keeps $\Delta_R(\mathbf{10}, \mathbf{1}, \mathbf{3}) \subset \mathbf{126}_\mathbb{C}$ light while decoupling its left-handed partner $\Delta_L(\overline{\mathbf{10}}, \mathbf{3}, \mathbf{1})$ near $M_{\mathrm{GUT}}$. This asymmetry splits the $SU(2)_L$ and $SU(2)_R$ slopes cleanly, allowing all three Pati--Salam couplings $\alpha_{4c}^{-1} = \alpha_{2L}^{-1} = \alpha_{2R}^{-1} = \alpha_{\mathrm{GUT}}^{-1} = \VTwoThreePsTenCAlphaGut$ to meet simultaneously at $M_{\mathrm{GUT}} = 10^{\VTwoThreePsTenCLogMgut}\,\mathrm{GeV}$ without fine-tuning threshold corrections.
+
+Above $M_{\mathrm{GUT}}$, checking the UV induced-gravity supertrace $A_1 = N_s + N_{\mathrm{Weyl}} - 4 N_v$ (at minimal curvature coupling $\xi = 0$) confirms the decisive gravitational role of $\mathbf{126}_\mathbb{C}$. The $SO(10)$ gauge sector contributes $N_v = 45$ ($-4 N_v = -180$), three chiral spinor generations $3 \times \mathbf{16}_F$ contribute $N_{\mathrm{Weyl}} = 48$, the GUT-breaking Higgs sector ($\mathbf{54}$ or $\mathbf{210}$ real scalars) plus the complex electroweak Higgs $\Phi_{10_\mathbb{C}}$ ($20$ real scalars) alone leave $A_1 < 0$ (e.g.\ $A_1 = -35 < 0$ without $\mathbf{126}_\mathbb{C}$), whereas adding the complex $\mathbf{126}_\mathbb{C}$ multiplet ($2 \times 126 = 252$ real scalars) together with minimal breaking scalars drives $A_1 = +\VTwoThreePsTenCAOne > 0$, keeping induced Newton's constant strictly attractive across the unification threshold.
+\end{workedderivation}
+
+\begin{table}[!htbp]
+\centering
+\caption[Exact coupled two-loop unification audit across $SU(5)$ dim-5 and five $SO(10)$ chains]{Exact coupled two-loop gauge unification audit across pure SM, Planck dimension-5 $SU(5)$, and all five minimal $SO(10)$ breaking chains against Super-Kamiokande ($\tau_p > 10^{34.38}\,\mathrm{yr}$~\cite{SuperK2020}) and Hyper-Kamiokande ($10^{35.11}\,\mathrm{yr}$~\cite{HyperK2018}).}
+\label{tab:ch12_so10_chains}
+{\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xcccc@{}}
+\toprule
+Gauge Embedding / Chain & $\log_{10}(M_{\mathrm{int}}/\mathrm{GeV})$ & $\log_{10}(M_{\mathrm{GUT}}/\mathrm{GeV})$ & $\log_{10}(\tau_p/\mathrm{yr})$ & Empirical Status \\
+\midrule
+Pure SM $1:1:1$ at $\mu_{\mathrm{floor}}$ & --- & $18.79$ & --- & Excluded ($\VTwoThreeSmSpreadPct\%$ spread) \\
+Planck dim-5 $SU(5)\,\mathbf{24}$ & --- & $\VTwoThreeDimFiveTwFourLogMu$ & $< 30$ & Excluded (wrong sign, $\VTwoThreeDimFiveTwFourErr\%$) \\
+Planck dim-5 $SU(5)\,\mathbf{75}$ ($\epsilon_{75}=\VTwoThreeDimFiveSevFiveEps$) & --- & $\VTwoThreeDimFiveSevFiveLogMu$ & $\VTwoThreeDimFiveSevFiveLogTaup$ & Excluded by Super-K \\
+$SO(10) \to \mathrm{PS}$ ($D$-conserved) & --- & --- & $\VTwoThreePsDconsLogTaup$ & Excluded by Super-K \\
+$SO(10) \to \mathrm{LR}$ ($D$-conserved) & --- & --- & $\VTwoThreeLrDconsLogTaup$ & Excluded by Super-K \\
+\textbf{$SO(10) \to \mathrm{PS}$ ($D$-broken, $\Phi_{10_\mathbb{C}}+\mathbf{126}_\mathbb{C}$)} & $\mathbf{\VTwoThreePsTenCLogMint}$ & $\mathbf{\VTwoThreePsTenCLogMgut}$ & $\mathbf{\VTwoThreePsTenCLogTaup}$ & \textbf{Viable (Hyper-K target, $A_1=+\VTwoThreePsTenCAOne$)} \\
+$SO(10) \to \mathrm{PS}$ ($D$-broken, $\Phi_{10_\mathbb{R}}+\mathbf{126}_\mathbb{C}$) & $\VTwoThreePsTenRLogMint$ & $\VTwoThreePsTenRLogMgut$ & $\VTwoThreePsTenRLogTaup$ & Viable (links $M_{\mathrm{PS}} \sim f_\Theta$) \\
+$SO(10) \to \mathrm{LR}$ ($D$-broken) & $\VTwoThreeLrDbrkLogMint$ & $\VTwoThreeLrDbrkLogMgut$ & $\VTwoThreeLrDbrkLogTaup$ & Viable (above Hyper-K) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig21_so10_gauge_unification.png}
+  \caption[Closure of microscopic gauge Killing weights via $D$-broken $SO(10) \to \mathrm{Pati\text{--}Salam}$]{Closure of the microscopic gauge Killing weights via $D$-broken $SO(10) \to \mathrm{Pati\text{--}Salam}$ unification (Theorem~\ref{thm:ch12_so10}): (a)~exact 2-loop running of $SO(10) \to \mathrm{PS} \to G_{\mathrm{SM}}$ ($\Phi_{10_\mathbb{C}} + \Delta_R(\mathbf{126}_\mathbb{C})$) collapsing all three Killing weights into $\alpha_{\mathrm{GUT}}^{-1} = \VTwoThreePsTenCAlphaGut$ at $M_{\mathrm{GUT}} = 10^{\VTwoThreePsTenCLogMgut}\,\mathrm{GeV}$; (b)~proton lifetime $\tau_p(p \to e^+\pi^0)$ across all five $SO(10)$ chains and $SU(5)\,\mathbf{75}$ dim-5 against Super-Kamiokande and Hyper-Kamiokande; (c)~intermediate seesaw scales $M_{\mathrm{int}}$ vs.\ $\mu_{12}$ and $\mu_{\mathrm{floor}}$; (d)~coupling-difference ratio demonstrating exclusion of single-step Planck dim-5 $SU(5)\,\mathbf{24}$ and $\mathbf{75}$.}
+  \label{fig:ch12_so10_unif}
+\end{figure}
+
+% ==============================================================================
+\section{Microphysical Yukawas, Spontaneous Hexagonal Voronoi CP Violation, Non-Thermal Leptogenesis, and $SO(10)$ Forecasts}
+\label{sec:ch12_voronoi_cp_flavor}
+
+Anchored by Theorem~\ref{thm:ch12_three_gen} ($N_g^* = 3$, $N_G = \FlNG$, $n_{\mathrm{CP}} = 1$), the ratio of the minimal fakeon contour length to the Planck length fixes a geometric Froggatt--Nielsen expansion parameter~\cite{FroggattNielsen1979} without free tuning,
+\begin{equation}
+  \epsilon_{\mathrm{UPD}} \;=\; \frac{\ell_0}{\ell_P} \;=\; \frac{1}{\sqrt{\FlNG}} \;=\; \VTwoEpsUpd,
+  \qquad
+  \frac{d_{\mathrm{step}}}{\sigma} \;=\; \FOneDStepSigma.
+  \label{eq:ch12_eps_upd}
+\end{equation}
+Across $10^4$ zero-tuning random $\mathcal{O}(1)$ Froggatt--Nielsen ensembles at $\epsilon_{\mathrm{UPD}} = \VTwoEpsUpd$, the quark charge assignment $q_Q = (3, 2, 0)$ reproduces the entire CKM hierarchy inside the $90\%$ ensemble interval ($|V_{us}| = \FOneVusMed\,[\FOneVusLow, \FOneVusHi]$, $|V_{cb}| = \FOneVcbMed\,[\FOneVcbLow, \FOneVcbHi]$, $|V_{ub}| = \FOneVubMed\,[\FOneVubLow, \FOneVubHi]$, $J_{\mathrm{CP}} = \FOneJcpMed$). Simultaneously, a bare Weinberg operator suppressed at $\mu_{\mathrm{floor}}$~\cite{Weinberg1979} falls short of atmospheric neutrino masses by $\FOneWeinDeficit\times$ ($m_\nu = \FOneWeinFloor\,\mathrm{eV}$), whereas Type-I seesaw at $\mu_{12} = \VTwoMuOneTwo\,\mathrm{GeV}$ with lepton charge texture $q_L = (1, 0, 0)$ yields $m_{\nu 3} = \FOneSeesawMuOneTwo\,\mathrm{eV}$, $\FOnePmnsNoPct\%$ Normal Ordering, large PMNS mixing angles ($\theta_{23} = \FOnePmnsTtwt^\circ$, $\theta_{13} = \FOnePmnsTthr^\circ$ vs.\ NuFIT~6.0~\cite{Esteban2024}), and $\sum m_\nu = \FOneSumMnuMed\,[\FOneSumMnuLow, \FOneSumMnuHi]\,\mathrm{eV}$.
+
+\subsection{Single-Simplex Exclusion, $|M|=3$ Atiyah--Singer Zero Modes, and 4D Delaunay $\mathcal{O}(1)$ Prefactors}
+\label{sec:ch12_m3_delaunay}
+
+To derive the microphysical origin of both the fermion hierarchies and the $\mathcal{O}(1)$ prefactors $c_{ij}^{(f)}$ directly on the four-dimensional Voronoi--Delaunay spacetime complex rather than assuming them as effective inputs, we first establish an exact geometric obstruction and its resolution:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \emph{Single 4-simplex $S_5$ exclusion:} A single regular four-simplex possesses exact $S_5$ permutation symmetry enforcing degenerate mass eigenvalues ($m_2/m_1 = 1.000$). Even after incorporating random Poisson--Delaunay edge disorder across $\VTwoTwoDelaunaySimp$ real bulk four-simplices (edge-length coefficient of variation $\mathrm{CV} = \VTwoTwoDelaunayCV$), single-simplex overlaps reach only median mass ratios $m_3/m_1 \sim 13\text{--}18$---missing the observed six-decade hierarchy $m_t/m_u = \VTwoYukSpan$ by four orders of magnitude. Consequently, multi-hop geodesic propagation or magnetized flux localization is mathematically mandatory.
+  \item \emph{Exact $|M| = 3$ Atiyah--Singer Jacobi-$\vartheta$ zero modes:} On a magnetized four-dimensional Voronoi cell carrying topological flux quantum $|M| = 3$, the chiral Dirac equation admits exactly three linearly independent orthonormal zero modes expressed via Jacobi theta functions $\psi^{j,|M|}(z;\tau)$ ($j = 0, 1, 2$; verified numerically to orthonormality error $\VTwoTwoMThreeOrthoErr$). Evaluating triple wavepacket overlaps proves that: (i)~a single Higgs flux mode enforces the exact selection rule $i + j \equiv k \pmod 3$, giving vanishing CKM mixing; (ii)~a purely imaginary modular parameter $\tau = 1.8i$ paired with an imaginary Wilson shift $\zeta = iy$ conserves CP identically ($J_{\mathrm{CP}} = \VTwoTwoJcpImagTau$); (iii)~introducing a real horizontal magnetic Wilson line $\zeta = x$ breaks CP via Landau-level Aharonov--Bohm flux ($|J_{\mathrm{CP}}| = \VTwoTwoJcpMagAB$); and (iv)~fixing the modular angle at the hexagonal Voronoi value $\operatorname{Re}\tau = 1/2$ reproduces all eight quark masses and CKM observables to $\VTwoTwoVorFitRms\,\mathrm{dex}$ RMS.
+  \item \emph{Real 4D Poisson--Delaunay $\mathcal{O}(1)$ prefactors:} Propagating chiral modes across real four-dimensional Poisson--Delaunay complexes ($N = 320$ interior vertices) through a heavy massive exponential kernel $e^{-Mr}$ naturally generates $q = 1$ geometric prefactors $c_{ij} \in [\VTwoTwoHeavyQOneLow, \VTwoTwoHeavyQOneHi]$ with intrinsic logarithmic spread $\sigma(\ln c) = \VTwoTwoHeavySigLnC$, placing $\VTwoTwoHeavyInPdgPct\%$ of all draws inside the empirical PDG~2024 light-fermion prefactor band $[\VTwoYukCMin, \VTwoYukCMax]$. By contrast, a massless algebraic resolvent $1/r^2$ produces excessive amplitude enhancement at $q = 2$ ($c \sim 4.6$), confirming heavy ultraviolet mediation.
+\end{enumerate}
+
+\subsection{Spontaneous Hexagonal Voronoi CP Violation and Pre-Inflationary Wall Dilution}
+\label{sec:ch12_spontaneous_cp}
+
+A central foundational question of flavor physics is why CP symmetry is broken at all in the quark sector ($J_{\mathrm{CP}}^{\mathrm{CKM}} = +3.08 \times 10^{-5}$) rather than preserved at $\operatorname{Re}\tau = 0$. Auditing the exact $|M| = 3$, $M_H = 6$ magnetized Voronoi cell with vanishing Wilson shift ($\zeta = 0$) and strictly real Higgs weights reveals a dynamical symmetry-breaking theorem (Fig.~\ref{fig:ch12_voronoi_cp}(a)--(b)).
+
+\begin{theorem}[Spontaneous Hexagonal Voronoi CP Breaking and Domain-Wall Dilution]
+\label{thm:ch12_voronoi_cp}
+In the magnetized $|M| = 3$, $M_H = 6$ Voronoi fundamental cell at $\zeta = 0$ with strictly real microscopic Yukawa couplings and Higgs weights:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \emph{One-loop modular Casimir instability of the CP-conserving center:} At $\tau_1 \equiv \operatorname{Re}\tau = 0$, the Yukawa matrices are strictly real and CP is conserved identically ($J_{\mathrm{CP}}(0) \equiv 0$). However, the one-loop modular Casimir vacuum potential exhibits a strict \emph{local maximum} at $\tau_1 = 0$,
+  \begin{equation}
+    \frac{V_{\mathrm{Cas}}(\tau_1 = 0)}{V_{\mathrm{Cas}}\!\left(\tau_1 = \pm\frac{1}{2}\right)} \;=\; \VTwoThreeCasRatio \;>\; 1,
+    \label{eq:ch12_casimir_ratio}
+  \end{equation}
+  driving the modular field $\tau_1$ dynamically into the exact hexagonal Voronoi boundary twin minima $\tau_1 = \pm\frac{1}{2}$.
+  \item \emph{Exact $T$-phase spontaneous CP violation:} Precisely at the hexagonal corners $\tau_1 = \pm\frac{1}{2}$, the relative modular $T$-transformation phase between the $M_H = 6$ Higgs modes evaluates to $e^{i\pi M_H / 4} = e^{3\pi i / 2} = -i$, spontaneously breaking CP while preserving identical quark mass spectra across both vacua ($T$-equivalence error $0.00$) and generating strictly opposite Jarlskog invariants:
+  \begin{equation}
+    J_{\mathrm{CP}}\!\left(\tau_1 = \pm\tfrac{1}{2}\right) \;=\; \pm \VTwoThreeVorCornerJcp.
+    \label{eq:ch12_voronoi_jcp}
+  \end{equation}
+  \item \emph{Exact $\mathbb{Z}_2$ degeneracy and pre-inflationary domain-wall dilution:} Because CP-even vacuum energies obey exact reflection symmetry $V(-\tau^*, -\zeta^*) \equiv V(\tau, \zeta)$ to machine precision $\VTwoThreeZTwoDegErr$, no CP-even energetic term can bias $+\frac{1}{2}$ over $-\frac{1}{2}$. Instead, because modular stabilization occurs at the unification scale prior to conformal inflation ($M_{\mathrm{GUT}}/H_{\mathrm{inf}} = \VTwoThreeMgutOverHinf \gg 1$), inflationary expansion stretches one hexagonal corner across our entire observable Hubble volume, diluting CP domain walls by a factor of $10^{\VTwoThreeWallDilLog}$ while the empirical sign $J_{\mathrm{CP}}^{\mathrm{CKM}} = +3.08 \times 10^{-5} > 0$ identifies our local vacuum domain.
+\end{enumerate}
+\end{theorem}
+
+\begin{workedderivation}{Jacobi-$\vartheta$ Zero Modes and Exact Modular $T$-Phase at $\operatorname{Re}\tau = \pm\frac{1}{2}$}
+On a magnetized two-dimensional slice of the four-dimensional Voronoi cell with complex coordinate $z = x + \tau y$ ($\operatorname{Im}\tau > 0$) carrying quantized $U(1)$ magnetic flux $M \in \mathbb{Z}_{>0}$, the chiral zero-mode equation $(\bar{\partial} + \frac{\pi M}{2\operatorname{Im}\tau} z)\psi^{j,M}(z;\tau) = 0$ admits $|M|$ linearly independent orthonormal solutions expressed in terms of Jacobi theta functions with characteristics:
+\begin{equation}
+  \psi^{j, M}(z; \tau) \;=\; \left(\frac{2 M}{\mathcal{A}^2}\right)^{1/4}
+  \exp\!\left(i\pi M z\,\frac{\operatorname{Im} z}{\operatorname{Im}\tau}\right)
+  \vartheta\!\begin{bmatrix} j/M \\ 0 \end{bmatrix}\!\bigl(M z,\, M\tau\bigr),
+  \qquad j \in \{0, 1, \dots, M - 1\},
+  \label{eq:ch12_jacobi_theta}
+\end{equation}
+where $\vartheta\bigl[\begin{smallmatrix} a \\ b \end{smallmatrix}\bigr](\nu, \tau) = \sum_{n \in \mathbb{Z}} \exp\bigl[i\pi (n+a)^2 \tau + 2\pi i (n+a)(\nu + b)\bigr]$. Evaluating the triple Yukawa overlap between left-handed ($M_L = 3$), right-handed ($M_R = 3$), and Higgs ($M_H = M_L + M_R = 6$) modes gives
+\[
+  Y_{ij}^{(k)}(\tau) \;=\; c_0 \sum_{m \in \mathbb{Z}} \delta_{i + j - k + 3m,\,0 \pmod 6}\;
+  \vartheta\!\begin{bmatrix} \frac{i - j + 3m}{6} \\ 0 \end{bmatrix}\!\bigl(0,\, 18\tau\bigr).
+\]
+Under the shift $\tau \mapsto \tau + \frac{1}{2}$ moving from the CP-conserving imaginary axis ($\operatorname{Re}\tau = 0$) to the hexagonal Voronoi boundary ($\operatorname{Re}\tau = \pm\frac{1}{2}$), each theta series acquires a characteristic-dependent phase $\exp\bigl[i\pi(18)(\frac{n}{6})^2(\pm\frac{1}{2})\bigr] = \exp\bigl[\pm i\pi n^2 / 4\bigr]$. Between even and odd Higgs channels ($M_H = 6$), the relative modular $T$-phase evaluates identically to $e^{\pm i\pi M_H / 4} = e^{\pm 3\pi i / 2} = \mp i$. Because this phase is purely imaginary and cannot be rotated away by flavor-basis redefinitions once two real Higgs combinations interfere, it breaks CP spontaneously right at $\tau_1 = \pm\frac{1}{2}$ with exact opposite Jarlskog invariants $J_{\mathrm{CP}}(\pm\frac{1}{2}) = \pm\VTwoThreeVorCornerJcp$ and strictly identical singular-value mass spectra.
+\end{workedderivation}
+
+\subsection{Non-Thermal Scalaron Leptogenesis and Physical $SO(10)$ DUNE / LEGEND-1000 Forecasts}
+\label{sec:ch12_lepto_dune}
+
+Connecting the seesaw scale $M_1 = \mu_{12} = \VTwoMuOneTwo\,\mathrm{GeV}$ to the exact gravitational reheating temperature of minimal-$\xi_H$ conformal inflation ($T_{\mathrm{rh}}^{\mathrm{grav}} = \FTwoTrhGravXiZero\,\mathrm{GeV}$, derived in Section~\ref{sec:ch12_condensate_mpc}) exposes a decisive kinematic barrier for thermal leptogenesis~\cite{FukugitaYanagida1986,Buchmuller2005}: because $M_1 / T_{\mathrm{rh}}^{\mathrm{grav}} \approx 2{,}355$, thermal production of $N_1$ is Boltzmann-suppressed by $e^{-M_1/T_{\mathrm{rh}}} \sim 10^{-1023}$, ruling out standard thermal $\mu_{12}$ leptogenesis unconditionally. Conversely, because the conformal $R^2$ scalaron mass $M_{\mathrm{inf}} = 3.17 \times 10^{13}\,\mathrm{GeV}$ satisfies $M_{\mathrm{inf}} / (2\mu_{12}) = 1.34 > 1$, the direct \emph{non-thermal} decay channel $\theta \to N_1 N_1$ is kinematically open and reproduces the exact Planck~2018 cosmic baryon asymmetry $\eta_B = 6.12 \times 10^{-10}$~\cite{Planck2018} at natural leptonic CP asymmetry and branching ratio:
+\begin{equation}
+  |\varepsilon_1| \;=\; \VTwoTwoLeptoAbsEps,
+  \qquad
+  \mathrm{BR}(\theta \to N_1 N_1) \;=\; \VTwoTwoLeptoBr
+  \;\Longrightarrow\;
+  \eta_B \;=\; 6.12 \times 10^{-10}.
+  \label{eq:ch12_nonthermal_lepto}
+\end{equation}
+
+Finally, to extract strictly falsifiable predictions for DUNE~\cite{DUNE2020}, Hyper-Kamiokande~\cite{HyperK2018}, and LEGEND-1000~\cite{LEGEND2021}, we perform two complementary statistical audits conditioned on the observed quark CP sign $J_{\mathrm{CP}}^{\mathrm{CKM}} = +3.08 \times 10^{-5} > 0$ and blind to the leptonic phase $\delta_{\mathrm{PMNS}}$: (i)~$2.8 \times 10^5$ high-statistics seesaw draws plus $n = \VTwoThreeSharedMThreeN$ shared $|M| = 3$ Voronoi cells, and (ii)~multi-start physical fits of the complete unified $SO(10)$ ($\mathbf{10}_\mathbb{C} + \mathbf{126}_\mathbb{C}$) Yukawa sector to all 11 PDG~2024 + NuFIT~6.0~\cite{PDG2024,Esteban2024} quark/lepton mass and mixing observables (Fig.~\ref{fig:ch12_voronoi_cp}(c)--(d) and Table~\ref{tab:ch12_flavor_so10}).
+
+\begin{proposition}[$SO(10)$ CP-Sign Decoupling, DUNE $\cos\delta_{\mathrm{PMNS}} > 0$ Amplification, and LEGEND-1000 Null Forecast]
+\label{prop:ch12_dune_legend}
+Conditioning the unified seesaw and $SO(10)$ Yukawa sectors on observed $J_{\mathrm{CP}}^{\mathrm{CKM}} > 0$ (and $\varepsilon_1 < 0$) establishes three sharp observational theorems:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \emph{Strict decoupling of $\operatorname{sign}(\sin\delta_{\mathrm{PMNS}})$:} Neither $\operatorname{sign}(\varepsilon_1)$ nor $J_{\mathrm{CP}}^{\mathrm{CKM}} > 0$ locks the sign of $\sin\delta_{\mathrm{PMNS}}$. High-statistics seesaw ensembles yield $P(\sin\delta < 0) = \VTwoTwoNegSinPctEpsNeg\%$ conditioned on $\varepsilon_1 < 0$ (vs.\ $\VTwoTwoNegSinPctAll\%$ unconditioned), shared $|M| = 3$ cells yield $\VTwoThreeSharedMThreeSinNeg\%$, General $SO(10)$ fits ($n = \VTwoThreeSoTenGenN$, $\min\chi^2 = 0.00$) yield $\VTwoThreeSoTenGenSinNeg\%$, and Spontaneous-VEV $SO(10)$ fits ($n = \VTwoThreeSoTenSpN$, $\min\chi^2 = \VTwoThreeSoTenSpMinChi$) yield $\VTwoThreeSoTenSpSinNeg\%$.
+  \item \emph{Strongly amplified DUNE / Hyper-K $\cos\delta_{\mathrm{PMNS}} > 0$ bias:} Independently of the mirror reflection $\delta \leftrightarrow -\delta$, the geometric $q_L = (1, 0, 0)$ seesaw texture prefers $\cos\delta_{\mathrm{PMNS}} > 0$ in $\VTwoTwoCosPosPct\%$ of realizations (density ratio $p(0^\circ)/p(180^\circ) = \VTwoTwoDuneDensityRatio\times$, with $\VTwoTwoDuneFiveSigPct\%$ inside the $5\sigma$ CP discovery reach of DUNE + Hyper-K and $\VTwoTwoDuneThreeSigPct\%$ at $3\sigma$). Enforcing full physical $SO(10)$ ($\mathbf{10}_\mathbb{C} + \mathbf{126}_\mathbb{C}$) quark--lepton Yukawa unification amplifies this falsifiable preference sharply to $\mathbf{\VTwoThreeSoTenGenCosPos\%}$ ($+\VTwoThreeSoTenGenCosZ\sigma$) in General $SO(10)$ ($\VTwoThreeSoTenSpCosPos\%$ in Spontaneous-VEV $SO(10)$).
+  \item \emph{Sharp LEGEND-1000 $0\nu\beta\beta$ null prediction:} Across the Normal-Ordering seesaw sector, the effective Majorana mass lies tightly bounded at
+  \begin{equation}
+    m_{\beta\beta} \;=\; \VTwoTwoMbbMed\,\bigl[\VTwoTwoMbbLow,\,\VTwoTwoMbbHi\bigr]\,\mathrm{meV}
+    \;\ll\; 10\text{--}18\,\mathrm{meV}\;\;(\text{LEGEND-1000 reach}).
+    \label{eq:ch12_mbb}
+  \end{equation}
+  Any confirmed neutrinoless double-beta decay discovery by LEGEND-1000 therefore immediately falsifies the minimal $\mu_{12}$ Type-I seesaw branch.
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[!htbp]
+\centering
+\caption[Zero-tuning Froggatt--Nielsen, Type-I seesaw, and physical $SO(10)$ flavor observables]{Zero-tuning $10^4$-draw CKM/PMNS audit at $\epsilon_{\mathrm{UPD}} = 1/\sqrt{48} = \VTwoEpsUpd$ alongside physical $SO(10)$ ($\mathbf{10}_\mathbb{C} + \mathbf{126}_\mathbb{C}$) fits against PDG~2024~\cite{PDG2024} and NuFIT~6.0~\cite{Esteban2024}.}
+\label{tab:ch12_flavor_so10}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xcccc@{}}
+\toprule
+Observable & Texture / Sector & Ensemble Prediction & Empirical Target / Test & Assessment \\
+\midrule
+$|V_{us}|$ & $q_Q = (3, 2, 0)$ & $\FOneVusMed\,[\FOneVusLow, \FOneVusHi]$ & $0.2250$ ($\FOneVusPct\%$) & Inside $1\sigma$ \\
+$|V_{cb}|$ & $q_Q = (3, 2, 0)$ & $\FOneVcbMed\,[\FOneVcbLow, \FOneVcbHi]$ & $0.0411$ ($\FOneVcbPct\%$) & Inside $90\%$ \\
+$|V_{ub}|$ & $q_Q = (3, 2, 0)$ & $\FOneVubMed\,[\FOneVubLow, \FOneVubHi]$ & $0.00369$ ($\FOneVubPct\%$) & Inside $1\sigma$ \\
+$J_{\mathrm{CP}}^{\mathrm{CKM}}$ & $q_Q = (3, 2, 0)$ & $\FOneJcpMed$ & $3.08 \times 10^{-5}$ ($\FOneJcpPct\%$) & Inside $90\%$ \\
+\midrule
+$\theta_{23}$ [deg] & $q_L = (1, 0, 0)$ & $\FOnePmnsTtwt^\circ$ ($[22.2^\circ, 65.9^\circ]$) & $48.5^\circ$ (NuFIT~6.0) & Inside $1\sigma$ \\
+$\theta_{13}$ [deg] & $q_L = (1, 0, 0)$ & $\FOnePmnsTthr^\circ$ ($[4.73^\circ, 18.0^\circ]$) & $8.52^\circ$ (NuFIT~6.0) & Inside $1\sigma$ \\
+$\sum m_\nu$ [eV] & Seesaw ($\mu_{12}$, NO) & $\FOneSumMnuMed\,[\FOneSumMnuLow, \FOneSumMnuHi]$ & $< 0.064$ (DESI~DR2) & Sharp test \\
+$m_{\beta\beta}$ [meV] & Seesaw ($\mu_{12}$, NO) & $\VTwoTwoMbbMed\,[\VTwoTwoMbbLow, \VTwoTwoMbbHi]$ & $10\text{--}18$ (LEGEND-1000) & Null forecast \\
+$P(\cos\delta_{\mathrm{PMNS}} > 0)$ & $q_L$ / General $SO(10)$ & $\VTwoTwoCosPosPct\%$ / $\mathbf{\VTwoThreeSoTenGenCosPos\%}$ ($+\VTwoThreeSoTenGenCosZ\sigma$) & DUNE + Hyper-K & Sharp test \\
+$P(\sin\delta_{\mathrm{PMNS}} < 0)$ & General / Spont.\ $SO(10)$ & $\VTwoThreeSoTenGenSinNeg\%$ / $\VTwoThreeSoTenSpSinNeg\%$ & Mirror symmetry & Unlocked \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig22_voronoi_spontaneous_cp.png}
+  \caption[Spontaneous hexagonal Voronoi CP violation and physical $SO(10)$ quark--lepton CP audit]{Spontaneous hexagonal Voronoi CP violation and physical $SO(10)$ quark--lepton CP audit (Theorem~\ref{thm:ch12_voronoi_cp} and Proposition~\ref{prop:ch12_dune_legend}): (a)~exact $|M|=3$ ($M_H = 6$, $\zeta = 0$) Jarlskog invariant $J_{\mathrm{CP}}(\tau_1)$ vanishing at $\tau_1 = 0$ and breaking CP spontaneously to $\pm\VTwoThreeVorCornerJcp$ at $\tau_1 = \pm\frac{1}{2}$ via $e^{i\pi M_H/4} = -i$; (b)~1-loop modular Casimir and fermion Coleman--Weinberg potentials destabilizing $\tau_1 = 0$ ($V_{\mathrm{Cas}}(0)/V_{\mathrm{Cas}}(\frac{1}{2}) = \VTwoThreeCasRatio$) into degenerate twin corners (walls diluted by $10^{\VTwoThreeWallDilLog}$); (c)~physical $SO(10)$ ($\mathbf{10}_\mathbb{C} + \mathbf{126}_\mathbb{C}$) $\delta_{\mathrm{PMNS}}$ distributions conditioned on $J_{\mathrm{CP}}^{\mathrm{CKM}} = +3.08 \times 10^{-5}$ ($\cos\delta_{\mathrm{PMNS}} > 0$ in $\VTwoThreeSoTenGenCosPos\%$); (d)~exact $95\%$ binomial intervals confirming $\operatorname{sign}(\sin\delta_{\mathrm{PMNS}})$ is unlocked.}
+  \label{fig:ch12_voronoi_cp}
+\end{figure}
+
+% ==============================================================================
+\section{Dual CMB-S4 Closures of $\xi_\Theta$ and $\Omega_1/\Omega_b$, Singlet $\Phi_R$ Higgs Criticality, and ACT~DR6}
+\label{sec:ch12_condensate_mpc}
+
+In Chapters~\ref{ch:precision_cosmology} and~\ref{ch:objections_falsification}, the cosmic condensate-to-baryon ratio $\Omega_1/\Omega_b = 5.364$ (matching Planck's $\omega_c/\omega_b$~\cite{Planck2018}) entered as an empirical cosmological input, while the pure-Standard-Model Higgs Multiple-Point Criticality (MPC) prediction at $\mu_{\mathrm{floor}} = M_{\mathrm{Pl}}/2$ carried a $4.17\%$ offset in $m_H$~\cite{FroggattNielsen1995,Buttazzo2013}. We now close both boundaries dynamically inside the single-action inflationary and reheating history, and show how CMB-S4 and LiteBIRD resolve the ACT~DR6 spectral-index pull~\cite{ACTDR6,LiteBIRD2023}.
+
+\subsection{Gravitational Reheating, Isocurvature Bounds, and Radiative / Weyl Exclusions}
+\label{sec:ch12_reheat_exclusions}
+
+Integrating the exact Einstein-frame conformal $R^2$ scalaron background potential
+\begin{equation}
+  V(\theta) \;=\; \frac{3}{4}\,M_{\mathrm{Pl,red}}^2 M_{\mathrm{inf}}^2\left(1 - e^{-\sqrt{2/3}\,\theta/M_{\mathrm{Pl,red}}}\right)^2,
+  \qquad
+  M_{\mathrm{inf}} \;=\; 3.17 \times 10^{13}\,\mathrm{GeV},
+  \label{eq:ch12_starobinsky_V}
+\end{equation}
+yields Hubble rates $H_* = \FTwoHStarGeV\,\mathrm{GeV}$ at horizon exit and $H_{\mathrm{end}} = \FTwoHEndGeV\,\mathrm{GeV}$ at inflation end. Because Theorem~\ref{thm:ch12_three_gen} enforces minimal UV Higgs coupling $\xi_H = 0$ ($\xi_H < 1/24$ for SM15), scalaron decay into Higgs quanta proceeds at the universal gravitational rate, fixing the exact gravitational reheating temperature without free parameters:
+\begin{align}
+  \Gamma_{\theta \to hh} &\;=\; \frac{M_{\mathrm{inf}}^3}{48\pi M_{\mathrm{Pl,red}}^2} \;=\; \FTwoGammaHH\,\mathrm{GeV}, \nonumber\\
+  T_{\mathrm{rh}}^{\mathrm{grav}} &\;=\; \left(\frac{90}{\pi^2 g_*}\right)^{1/4}\sqrt{\Gamma_{\theta \to hh}\,M_{\mathrm{Pl,red}}}
+  \;=\; \FTwoTrhGravXiZero\,\mathrm{GeV} \;\gg\; T_{\mathrm{osc}} \;=\; \VTwoToscGeV\,\mathrm{GeV}.
+  \label{eq:ch12_gravitational_reheat}
+\end{align}
+
+Tracking the infrared phase-condensate modulus $\phi$ (governing the entropic $\cosh$-dust boson of mass $m_1 = 11.848\,\mathrm{eV}$) across this exact inflationary background establishes five strict exclusion theorems:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \emph{Pre-inflationary minimal-coupling isocurvature exclusion:} For a light spectator present during inflation with $\xi_\Theta = 0$, de~Sitter fluctuations $\delta\phi = H_*/(2\pi)$ generate excessive cold-matter isocurvature perturbations; enforcing the Planck~2018 bound $\beta_{\mathrm{iso}} < 0.038$~\cite{Planck2018} forces $\xi_\Theta \ge \FTwoXiIsoMin$, ruling out pre-inflationary $\xi_\Theta = 0$ completely.
+  \item \emph{Perturbative gravitational particle-production and thermal-WDM exclusions:} Exact conformal-time Bogoliubov mode integration (validated against the conformal invariance benchmark $\max|\beta_k|^2 = \FTwoConfBetaMax$ at $\xi_\Theta = 1/6$) proves that perturbative Parker gravitational creation of $m_1 = 11.848\,\mathrm{eV}$ quanta falls short of $\Omega_1/\Omega_b = 5.364$ up to $\xi_\Theta = 50$ (producing at most $\le \FTwoXiFiftyRatHi$ of the observed density), while thermal freeze-out of $11.848\,\mathrm{eV}$ bosons is ruled out independently by Lyman-$\alpha$ free-streaming bounds by a factor of $\VTwoWdmDeficit\times$.
+  \item \emph{Shift-symmetry radiative exclusion:} For a purely shift-symmetric phase field ($\Theta \to \Theta + c$), non-minimal curvature renormalization vanishes identically to all loop orders, $\beta_{\xi_\Theta}(0) \equiv 0$ (matter portals contribute $< 10^{-21}$ and $R^2$ threshold shifts only $2.76 \times 10^{-11}$).
+  \item \emph{Jordan-to-Einstein Weyl amplification exclusion:} Performing the exact symbolic Weyl rescaling $\tilde{g}_{\mu\nu} = \Omega^2 g_{\mu\nu}$ from the Jordan-frame $R + R^2$ action to the Einstein frame (zero algebraic residual) shows that $\Omega$ decreases monotonically from $\Omega_* = \VTwoThreeWeylOmStar$ at horizon exit to $\Omega_{\mathrm{end}} = \VTwoThreeWeylOmEnd$ at inflation end. Consequently, a minimally coupled Jordan spectator $\phi_J$ undergoes Einstein-frame \emph{amplification} $\phi_E = \phi_J/\Omega$ by a factor $\VTwoThreeWeylAmp\times$ rather than curvature damping.
+  \item \emph{Pure conformal over-damping exclusion:} Conversely, setting exact conformal coupling $\xi_\Theta = 1/6$ throughout all $N_* = 56.5$ e-folds over-damps the classical misalignment field from $\phi_0 = M_{\mathrm{Pl,red}}$ by a factor $\VTwoTwoConfDeficit$ (matching $\Omega_1/\Omega_b = 5.364$ from $\phi_0 = M_{\mathrm{Pl,red}}$ requires effective curvature damping at $\xi_\Theta = \FTwoXiDampMPl$, or conformal damping lasting only the final $\VTwoTwoConfNDamp$ e-folds).
+\end{enumerate}
+
+\subsection{Two Complete CMB-S4-Distinguishable Closures of $\xi_\Theta$ and $\Omega_1/\Omega_b = 5.364$}
+\label{sec:ch12_dual_condensate_branches}
+
+The shift-symmetry obstruction is broken naturally once the infrared phase $\Theta$ is recognized as the Goldstone angle of its microscopic complex Bose condensate $\Psi_1(x) = \frac{1}{\sqrt{2}}\rho(x)\,e^{i\Theta(x)/f_\Theta}$ (the identical complex condensate whose radial density $\rho = |\Psi_1|^2$ generated the entropic $\cosh$-dust duality in Section~\ref{sec:ch12_heat_kernel_cosh}). With quartic $O(2)$ self-coupling $\frac{1}{4}\lambda_4 |\Psi_1|^4$ and curvature coupling $\xi R |\Psi_1|^2$, the radial modulus possesses a non-vanishing one-loop beta function for $\xi(\mu)$ even when initialized at exact minimal ultraviolet coupling $\xi(\mu_{\mathrm{floor}}) \equiv 0$:
+\begin{equation}
+  \mu \frac{d\lambda_4}{d\mu} \;=\; \frac{5\lambda_4^2}{4\pi^2},
+  \qquad
+  \mu \frac{d\xi}{d\mu} \;=\; \frac{\lambda_4}{2\pi^2}\left(\xi - \frac{1}{6}\right).
+  \label{eq:ch12_o2_rge}
+\end{equation}
+
+\begin{proposition}[Dual CMB-S4 Closures of $\xi_\Theta = \VTwoThreeRgXiTarget$ and $\Omega_1/\Omega_b = 5.364$]
+\label{prop:ch12_dual_condensate}
+Embedding $\Theta$ inside the complex $O(2)$ Bose condensate $\Psi_1 = \frac{1}{\sqrt{2}}\rho e^{i\Theta/f_\Theta}$ closes the cosmic relic density ratio $\Omega_1/\Omega_b = 5.364$ completely via two sharp, parameter-free mechanisms cleanly separated by future CMB-S4 and LiteBIRD isocurvature searches (Fig.~\ref{fig:ch12_condensate_rg}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \emph{Branch~A (One-loop $O(2)$ RG attraction from exact $\xi(\mu_{\mathrm{floor}}) \equiv 0$):} Because the conformal value $\xi = 1/6$ is an exact infrared fixed point of Eq.~\eqref{eq:ch12_o2_rge} for $\lambda_4 > 0$, solving the coupled system analytically yields
+  \begin{equation}
+    \lambda_4(\mu) \;=\; \frac{\lambda_4(\mu_0)}{1 + \frac{5\lambda_4(\mu_0)}{4\pi^2}\ln(\mu_0/\mu)},
+    \qquad
+    \xi(\mu) \;=\; \frac{1}{6}\left[1 - \left(\frac{\lambda_4(\mu)}{\lambda_4(\mu_0)}\right)^{2/5}\right]
+    \quad \text{for }\xi(\mu_0) \equiv 0.
+    \label{eq:ch12_o2_analytic}
+  \end{equation}
+  Integrating from strictly minimal ultraviolet coupling $\xi(\mu_{\mathrm{floor}}) \equiv 0$ down to the inflationary scale $H_* = \FTwoHStarGeV\,\mathrm{GeV}$ (analytic vs.\ numerical ODE residual $\VTwoThreeRgOdeErr$) reaches exact curvature damping $\xi(H_*) = \VTwoThreeRgXiTarget$ at strictly perturbative, Landau-pole-free ultraviolet coupling
+  \begin{equation}
+    \lambda_4(\mu_{\mathrm{floor}}) \;=\; \VTwoThreeRgLamFloor \;<\; \frac{4\pi}{3} \approx 4.19,
+    \qquad
+    \lambda_4(H_*) \;=\; \VTwoThreeRgLamHstar,
+    \label{eq:ch12_branchA_lam}
+  \end{equation}
+  generating exact $\Omega_1/\Omega_b = 5.364$ from $\phi_0 = M_{\mathrm{Pl,red}}$ while predicting a detectable residual cold-matter isocurvature fraction $\beta_{\mathrm{iso}} = \VTwoThreeRgBetaIso$ directly inside the sensitivity reach of CMB-S4 and LiteBIRD (Fig.~\ref{fig:ch12_condensate_rg}(a)).
+  \item \emph{Branch~B (Zero-$\xi$ post-inflationary symmetry breaking linked to $SO(10)$ $M_{\mathrm{PS}}$):} Integrating the exact Starobinsky reheating Boltzmann equations reveals that the radiation bath reaches a peak temperature $T_{\max} = \VTwoThreeRehTmax\,\mathrm{GeV}$ well above the final reheating temperature $T_{\mathrm{rh}}^{\mathrm{ODE}} = \VTwoThreeRehTrhOde\,\mathrm{GeV}$ (alongside inflationary Gibbons--Hawking temperature $T_{\mathrm{GH}} = \VTwoThreeRehTgh\,\mathrm{GeV}$). Consequently, $U(1)_\Theta$ symmetry is thermally restored during reheating and breaks spontaneously \emph{after} inflation at the decay constant
+  \begin{equation}
+    f_\Theta \;=\; \VTwoThreeFThetaHarm\,\mathrm{GeV}
+    \qquad \left(10^{\VTwoThreeFThetaLogAnharm}\text{--}10^{\VTwoThreeFThetaLogHarm}\,\mathrm{GeV}\right),
+    \label{eq:ch12_branchB_ftheta}
+  \end{equation}
+  which requires exact minimal coupling $\xi_\Theta \equiv 0$, predicts strictly vanishing primordial isocurvature ($\beta_{\mathrm{iso}} \equiv 0$), matches the minimal real-Higgs $SO(10)$ Pati--Salam intermediate scale $M_{\mathrm{PS}}(\Phi_{10_\mathbb{R}}) = 10^{\VTwoThreePsTenRLogMint}\,\mathrm{GeV}$ (Theorem~\ref{thm:ch12_so10}) within a factor of $\VTwoThreeFThetaMpsRatio\times$, and produces ultra-light compact miniclusters of characteristic mass $M_{\mathrm{mc}} = \VTwoThreeMiniclusterMsun\,M_\odot$ completely safe against every galactic microlensing bound (Fig.~\ref{fig:ch12_condensate_rg}(b)--(c)).
+\end{enumerate}
+\end{proposition}
+
+\begin{workedderivation}{Exact Integration of the Coupled One-Loop $O(2)$ Flow}
+Dividing the second equation of~\eqref{eq:ch12_o2_rge} by the first eliminates $\ln\mu$ directly:
+\[
+  \frac{d\xi}{d\lambda_4} \;=\; \frac{\lambda_4/(2\pi^2)}{5\lambda_4^2/(4\pi^2)}\left(\xi - \frac{1}{6}\right)
+  \;=\; \frac{2}{5\lambda_4}\left(\xi - \frac{1}{6}\right).
+\]
+Separating variables and integrating from $\mu_0 = \mu_{\mathrm{floor}}$ (where $\xi(\mu_0) = 0$) to $\mu = H_*$ gives
+\[
+  \ln\!\left|\frac{\xi(\mu) - 1/6}{-1/6}\right| \;=\; \frac{2}{5}\ln\!\left(\frac{\lambda_4(\mu)}{\lambda_4(\mu_0)}\right)
+  \;\Longrightarrow\;
+  \xi(\mu) \;=\; \frac{1}{6}\left[1 - \left(\frac{\lambda_4(\mu)}{\lambda_4(\mu_0)}\right)^{2/5}\right].
+\]
+Solving for the required coupling ratio at $\xi(H_*) = \VTwoThreeRgXiTarget$ yields $\lambda_4(H_*)/\lambda_4(\mu_{\mathrm{floor}}) = (1 - 6\xi(H_*))^{5/2} \approx 0.2898$. Substituting $\ln(\mu_{\mathrm{floor}}/H_*) \approx 12.874$ into $\lambda_4(\mu_{\mathrm{floor}})^{-1} = \lambda_4(H_*)^{-1} - \frac{5}{4\pi^2}\ln(\mu_{\mathrm{floor}}/H_*)$ immediately fixes $\lambda_4(\mu_{\mathrm{floor}}) = \VTwoThreeRgLamFloor$ and $\lambda_4(H_*) = \VTwoThreeRgLamHstar$ without any fine-tuning or Landau pole below the Planck scale.
+\end{workedderivation}
+
+\subsection{Seesaw Singlet $\Phi_R$ Higgs Criticality and ACT~DR6 High-$n_s$ Discrimination}
+\label{sec:ch12_mpc_act}
+
+Two remaining ultraviolet--early-universe boundaries close concurrently inside this inflationary framework:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \emph{Exact PDG~2024 Higgs Multiple-Point Criticality via the seesaw singlet $\Phi_R$:} Running the pure two-loop Standard Model trajectory from central PDG~2024 inputs $(m_t, m_H) = (172.69, 125.25)\,\mathrm{GeV}$~\cite{PDG2024} up to $\mu_{\mathrm{floor}} = M_{\mathrm{Pl}}/2$ gives $\lambda_H(\mu_{\mathrm{floor}}) = \VTwoLamFloor$ and $\beta_\lambda(\mu_{\mathrm{floor}}) = +\VTwoBetaLamFloor \approx 0$ ($\mu_{\mathrm{inst}} = \VTwoMuInst\,\mathrm{GeV}$, $m_t^{\mathrm{crit}} = \VTwoMtCrit\,\mathrm{GeV}$), while pure-SM Multiple-Point Criticality~\cite{FroggattNielsen1995} ($\lambda_H = \beta_\lambda = 0$) predicts $m_t^{\mathrm{MPC}} = \VTwoMtMpc\,\mathrm{GeV}$ ($\VTwoMtMpcPull\%$) and $m_H^{\mathrm{MPC}} = \VTwoMhMpc\,\mathrm{GeV}$ ($\VTwoMhMpcPull\%$ gap). Including the right-handed neutrino sector required by Sections~\ref{sec:ch12_so10_unification}--\ref{sec:ch12_voronoi_cp_flavor}, the seesaw Dirac Yukawa $y_\nu = 1/\sqrt{48}$ produces only a negligible vacuum shift ($\Delta\lambda_H = -2.04 \times 10^{-4}$), whereas integrating out the $B-L$ / Pati--Salam seesaw scalar singlet $\Phi_R$ ($\langle\Phi_R\rangle \sim \mu_{12}$) induces the standard positive tree-level portal threshold~\cite{EliasMiro2012}
+  \begin{equation}
+    \Delta\lambda_H \;=\; \frac{\lambda_{H\Phi}^2}{4\lambda_\Phi} \;=\; \VTwoTwoThrDeltaLam
+    \qquad \bigl(\lambda_{H\Phi} = \VTwoTwoThrLamHPhi\text{ at }\lambda_\Phi = 0.1\bigr).
+    \label{eq:ch12_singlet_mpc}
+  \end{equation}
+  Adding Eq.~\eqref{eq:ch12_singlet_mpc} above $\mu_{12}$ simultaneously eliminates electroweak vacuum metastability and restores exact Multiple-Point Criticality $\lambda_H(\mu_{\mathrm{floor}}) = 0$ at the \emph{exact} central PDG~2024 masses $(m_t, m_H) = (172.69, 125.25)\,\mathrm{GeV}$, closing the $4.17\%$ pure-SM gap cleanly.
+  \item \emph{ACT~DR6 high-$n_s$ discrimination (phase kination vs.\ cubic $R^3$):} Exact Liddle--Leach e-fold matching under standard minimal-$\xi_H$ gravitational reheating ($w = 0$, $T_{\mathrm{rh}} = \FTwoTrhGravXiZero\,\mathrm{GeV}$) yields $N_* = \VTwoTwoGravNStar$, $n_s = \VTwoTwoGravNs$, and $r = \VTwoTwoGravR$ ($+0.30\sigma$ vs.\ Planck~2018, $\VTwoTwoGravActPull\sigma$ vs.\ combined P-ACT-LB~\cite{ACTDR6}), while the ten-derivative UV operator $R\Box R$ in Eq.~\eqref{eq:ch12_master_action} contributes only $1.2 \times 10^{-27}$ during inflation. Should the blue ACT~DR6+BAO $n_s$ pull persist, two cleanly testable extensions arise: (a)~a brief post-inflationary phase-kination epoch ($w = 1$) ending at $T_{\mathrm{rh}}^{\mathrm{grav}}$ extends $N_*$ to $\VTwoTwoKinNStar$, lifting $n_s = \VTwoTwoKinNs$ ($\VTwoTwoKinActPull\sigma$ vs.\ ACT~DR6) while \emph{lowering} $r = \VTwoTwoKinR$ (reaching up to $n_s = \VTwoTwoKinBbnNs$, $r = \VTwoTwoKinBbnR$ at the BBN gravitational-wave ceiling $\Delta N_{\mathrm{eff}} \le 0.30 \implies T_{\mathrm{rh}}^{\min} = \VTwoTwoKinBbnTrh\,\mathrm{GeV}$); whereas (b)~a small cubic curvature operator $\gamma_3 R^3/(6M_{\mathrm{inf}}^4)$ ($\gamma_3 = -2.5 \times 10^{-5}$) yields $n_s = \VTwoTwoCubNs$ with an \emph{elevated} tensor-to-scalar ratio $r = \VTwoTwoCubR$. CMB-S4 ($\sigma_r = 0.0005$) separates phase kination from cubic $R^3$ curvature decisively at $\VTwoTwoCmbSFourSep\sigma$.
+\end{enumerate}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig23_condensate_rg_postinflation.png}
+  \caption[Dual microscopic closures of $\xi_\Theta = \VTwoThreeRgXiTarget$ and $\Omega_1/\Omega_b = 5.364$]{Microscopic closure of $\xi_\Theta = \VTwoThreeRgXiTarget$ and $\Omega_1/\Omega_b = 5.364$ (Proposition~\ref{prop:ch12_dual_condensate}): (a)~exact 1-loop $O(2)$ RG flow from strictly minimal UV coupling $\xi(\mu_{\mathrm{floor}}) \equiv 0$ to $\xi(H_*) = \VTwoThreeRgXiTarget$ at perturbative $\lambda_4(\mu_{\mathrm{floor}}) = \VTwoThreeRgLamFloor$ (Branch~A, $\beta_{\mathrm{iso}} = \VTwoThreeRgBetaIso$); (b)~exact Starobinsky reheating temperature history ($T_{\max} = \VTwoThreeRehTmax\,\mathrm{GeV} > f_\Theta = \VTwoThreeFThetaHarm\,\mathrm{GeV} > T_{\mathrm{rh}}$) enabling zero-$\xi$ post-inflationary symmetry breaking (Branch~B, $\beta_{\mathrm{iso}} \equiv 0$); (c)~complete energy-scale hierarchy linking $SO(10)$ $M_{\mathrm{PS}}$ to $f_\Theta$ within $\VTwoThreeFThetaMpsRatio\times$; (d)~binary CMB-S4/LiteBIRD discrimination ledger.}
+  \label{fig:ch12_condensate_rg}
+\end{figure}
+
+% ==============================================================================
+\section{Covariant Raychaudhuri 3D Halo--Void Screening and the $S_8$--$H_0$ Exclusion Theorem}
+\label{sec:ch12_raychaudhuri_screening}
+
+A decisive dynamical test of the single action Eq.~\eqref{eq:ch12_master_action} is whether its nonlinear infrared sector behaves covariantly across full time-dependent $(3+1)$D cosmological structure formation, merging galaxy clusters, high-redshift JWST halo collapse, and local supervoid outflows without introducing ad~hoc screening fields or blowing up large-scale clustering $S_8$.
+
+\subsection{Exact $(3+1)$D ADM Hyperbolicity and Time-Dependent 3D Bullet Cluster Lensing}
+\label{sec:ch12_adm_bullet}
+
+Evaluating the foliation four-acceleration $a_\mu = u^\nu \nabla_\nu u_\mu$ of $u_\mu = \partial_\mu\Theta / \sqrt{-g^{\alpha\beta}\partial_\alpha\Theta\partial_\beta\Theta}$ symbolically on a general non-static curved $(3+1)$D ADM metric $ds^2 = -\alpha(t,\mathbf{x})^2 c^2 dt^2 + \gamma(t,\mathbf{x})\delta_{ij} dx^i dx^j$ (in the unitary gauge $\Theta = c t$) yields exact zero residuals across all four components and $a_\mu a^\mu$ to all nonlinear orders:
+\begin{equation}
+  a_0 \;\equiv\; 0,
+  \qquad
+  a_i \;\equiv\; \partial_i \ln\alpha,
+  \qquad
+  Y \;=\; \frac{c^4}{a_0^2}\,\gamma^{ij}(\partial_i \ln\alpha)(\partial_j \ln\alpha).
+  \label{eq:ch12_adm_exact}
+\end{equation}
+Across arbitrary nonlinear density contrasts, the entropic $\cosh$-dust kinetic coefficient remains strictly positive ($K_{\mathrm{kin}}(\delta) = \mu_K^2\cosh(\delta/\delta_0) \ge \mu_K^2 > 0$), the scalar sound speed stays strictly subluminal ($0 < c_s^2/c^2 \le \FlCoshCsSqMax$, i.e.\ $c_s \le 299.8\,\mathrm{km\,s^{-1}} \ll c$), and gravitational waves travel at $c_T \equiv c$, establishing strong hyperbolicity without ghosts or superluminal shocks.
+
+Solving the full three-dimensional nonlinear QUMOND/Legendre Poisson equation $\nabla\cdot[\mu_D(|\nabla\Phi|/a_0)\nabla\Phi] = 4\pi G \rho_{\mathrm{tot}}$ on a $64^3$ spatial mesh ($L = 3{,}200\,\mathrm{kpc}$, $\Sigma_{\mathrm{crit}} = 2.7519 \times 10^9\,M_\odot\,\mathrm{kpc}^{-2}$) for the Bullet Cluster (1E~0657--56~\cite{Clowe2006}) cleanly separates baryons-only gravity from the full single-action dynamics:
+\begin{itemize}[leftmargin=1.8em,itemsep=3pt]
+  \item \emph{Baryons + $\mathcal{Q}_D$ without $\cosh$-dust (excluded):} produces $\kappa_{\max,\mathrm{bul}} = \VTwoBulKapBulA$ with the lensing convergence peak pinned to the shocked X-ray gas rather than the galaxies ($\Delta_{\kappa\text{-gal}} = \VTwoBulDGalA\,\mathrm{kpc}$).
+  \item \emph{Full Eq.~\eqref{eq:ch12_master_action} (baryons + collisionless $\cosh$-dust + $\mathcal{Q}_D$):} raises the convergence peaks to $\kappa_{\max,\mathrm{main}} = \VTwoBulKapMainB$ and $\kappa_{\max,\mathrm{bul}} = \VTwoBulKapBulB$ ($\VTwoBulBoost\times$ boost), separating the lensing peak by $\Delta_{\kappa\text{-}X} = \VTwoBulDXB\,\mathrm{kpc}$ from the shocked X-ray plasma and locking it within $\Delta_{\kappa\text{-gal}} = \VTwoBulDGalB\,\mathrm{kpc}$ of the collisionless galaxy centroids.
+  \item \emph{Time-dependent four-component merger audit:} Integrating the coupled dynamical trajectories of main and subcluster collisionless galaxies/$\cosh$-dust plus ram-pressure-stripped X-ray gas (pericenter speed $v_{\mathrm{pass}} = \VTwoTwoBulDynVpass\,\mathrm{km\,s^{-1}}$, reaching the observed $\VTwoTwoBulDynSep\,\mathrm{kpc}$ separation at $t_{\mathrm{obs}} = +\VTwoTwoBulDynTobs\,\mathrm{Gyr}$ post-passage) generates dynamical line-of-sight convergence offsets $\Delta_{\kappa\text{-}X} = \VTwoTwoBulDynDX\,\mathrm{kpc}$ and $\Delta_{\kappa\text{-gal}} = \VTwoTwoBulDynDGal\,\mathrm{kpc}$, while non-static foliation corrections stay bounded at $(v/c)^2 = \VTwoTwoBulNonStat$ ($0.030\%$), validating quasi-static 3D lensing quantitatively.
+\end{itemize}
+
+\subsection{Zero-New-Field Covariant Raychaudhuri Screening Law $\mathcal{I}_{\mathrm{cov}}$}
+\label{sec:ch12_icov_law}
+
+A $48^3$ three-dimensional cosmological Particle-Mesh $N$-body simulation ($110{,}592$ particles, $L = 128\,h^{-1}\,\mathrm{Mpc}$, evolved from $z = 50$ to $z = 0$) demonstrates that raw unscreened $\mathcal{Q}_D(Z)$ on $2.67\,h^{-1}\,\mathrm{Mpc}$ scales drives catastrophic void over-collapse, inflating $S_8$ to $\VTwoPmSUnscr$ compared to General Relativity $\Lambda$CDM ($S_8 = \VTwoPmSGR$). Similarly, integrating exact nonlinear spherical collapse for a massive JWST proto-halo ($M_h = 10^{10.5}\,M_\odot$, benchmarking JADES-GS-z14-0 at $z = 14.32$~\cite{Carniani2024} and GN-z11 at $z = 10.60$~\cite{Bunker2023}) rules out both unscreened dynamic $a_0(z) = c H(z)/(2\pi)$ (catastrophic Dark-Ages collapse at $z_{\mathrm{coll}} = \VTwoTwoJwstDynThree$ for $3\sigma$ peaks) and unscreened constant $a_0$ ($z_{\mathrm{coll}} = \VTwoTwoJwstUnscrThree$). Conversely, inside an expanding Keenan--Barger--Cowie (KBC) supervoid ($R_v = 300\,\mathrm{Mpc}$~\cite{Keenan2013}, Planck linear RMS $\sigma(300\,\mathrm{Mpc}) = \VTwoTwoSigThreeHund$), unscreened deep-MOND acceleration $\ddot{\delta} \propto \sqrt{|\delta|}$ is non-Lipschitz and triggers Peano non-uniqueness: even a negligible $10^{-5}\sigma$ seed spontaneously empties to $\delta_0 = \VTwoTwoPeanoZNine$ ($H_0^{\mathrm{loc}} = 77.79$) from $z_i = 9$ and $\delta_0 = \VTwoTwoPeanoZThous$ ($H_0^{\mathrm{loc}} = 87.28$) from $z_i = 1000$, proving a background expansion screen is mathematically mandatory.
+
+Crucially, screening the infrared acceleration invariant $Y$ inside expanding cosmological regions while automatically releasing it inside bound, virialized halos requires \emph{zero additional fields}. Directly from the existing unit timelike foliation $u_\mu = \partial_\mu\Theta / |\partial\Theta|$ of Eq.~\eqref{eq:ch12_master_action}, its covariant Raychaudhuri expansion scalar $\vartheta \equiv \nabla_\mu u^\mu$ satisfies two exact symbolic identities (zero algebraic residual): $\vartheta \equiv 3 H(t)$ identically in FLRW cosmology, and $\vartheta \equiv 0$ identically in every static or virialized bound spacetime. Forming the unique zero-parameter, manifestly covariant expansion-screened invariant yields
+\begin{equation}
+  \mathcal{I}_{\mathrm{cov}}
+  \;=\; Y + \left(\frac{2c\,\vartheta_+}{3a_0}\right)^2
+  \;=\; Y + \left(\frac{4\pi H_{\mathrm{loc},+}}{H_0}\right)^2,
+  \qquad
+  \vartheta_+ \;\equiv\; \max(\nabla_\mu u^\mu,\,0),
+  \label{eq:epilogue_icov}
+\end{equation}
+which automatically evaluates to $y_{\mathrm{bg}}(z=0) = 4\pi = \VTwoThreeFourPi$ in homogeneous expanding FLRW cosmology (preserving Planck CMB, BAO, and linear growth), remains strictly active inside expanding voids ($H_{\mathrm{loc}} = \dot{R}/R > H(z) > 0$), yet vanishes identically ($\mathcal{I}_{\mathrm{cov}} \equiv Y$) in the Solar System, in rotationally supported SPARC galaxies, and inside post-turnaround collapsing proto-halos ($\dot{R} \le 0$).
+
+\begin{workedderivation}{Exact Covariant Identities for $a_\mu$ and Raychaudhuri Expansion $\vartheta = \nabla_\mu u^\mu$}
+Consider the general non-static ADM metric in unitary foliation gauge $\Theta(t,\mathbf{x}) = c t$, with $ds^2 = -\alpha(t,\mathbf{x})^2 c^2 dt^2 + \gamma_{ij}(t,\mathbf{x}) dx^i dx^j$ (shift vector $N^i = 0$). Then $\partial_\mu \Theta = (c, \mathbf{0})$ and $-g^{\alpha\beta}\partial_\alpha\Theta\partial_\beta\Theta = \alpha^{-2}$, yielding the exact covariant and contravariant unit timelike vector components
+\[
+  u_\mu \;=\; (-\alpha,\, 0,\, 0,\, 0),
+  \qquad
+  u^\mu \;=\; (\alpha^{-1},\, 0,\, 0,\, 0).
+\]
+Computing the four-acceleration $a_\mu = u^\nu \nabla_\nu u_\mu = u^\nu(\partial_\nu u_\mu - \Gamma^\lambda_{\nu\mu} u_\lambda)$ directly from the Christoffel symbols $\Gamma^0_{00} = \partial_0 \ln\alpha$ and $\Gamma^0_{0i} = \partial_i \ln\alpha$ gives
+\[
+  a_0 \;=\; \alpha^{-1}\bigl(-\partial_0\alpha + \alpha\partial_0\ln\alpha\bigr) \;\equiv\; 0,
+  \qquad
+  a_i \;=\; -\alpha^{-1}\Gamma^0_{0i} u_0 \;=\; \partial_i\ln\alpha,
+\]
+establishing Eq.~\eqref{eq:ch12_adm_exact} to all nonlinear orders without weak-field approximation. Likewise, the covariant Raychaudhuri expansion scalar evaluates directly via the metric determinant $\sqrt{-g} = \alpha\sqrt{\gamma}$:
+\begin{equation}
+  \vartheta \;\equiv\; \nabla_\mu u^\mu \;=\; \frac{1}{\sqrt{-g}}\partial_\mu\!\left(\sqrt{-g}\,u^\mu\right)
+  \;=\; \frac{1}{\alpha\sqrt{\gamma}}\,\partial_t\bigl(\sqrt{\gamma}\bigr).
+  \label{eq:ch12_raych_proof}
+\end{equation}
+In homogeneous FLRW spacetime ($\alpha = 1$, $\sqrt{\gamma} = a(t)^3$), Eq.~\eqref{eq:ch12_raych_proof} reduces identically to $\vartheta = 3\dot{a}/a = 3H(t)$, whence $2c\vartheta_+/(3a_0) = 2c H/(c H_0 / (2\pi)) = 4\pi H/H_0$. Conversely, in any static or virialized bound geometry ($\partial_t \sqrt{\gamma} \equiv 0$, or inside a post-turnaround collapsing halo where $\partial_t\sqrt{\gamma} \le 0$), $\vartheta_+ \equiv \max(\vartheta, 0) \equiv 0$ identically, restoring the pure isolated-galaxy invariant $\mathcal{I}_{\mathrm{cov}} \equiv Y$ automatically with zero extra fields or free parameters.
+\end{workedderivation}
+
+In spherical collapse of $M_h = 10^{10.5}\,M_\odot$ early-galaxy halos, releasing the Raychaudhuri screen at turnaround ($\vartheta_+ = 0$ for $\dot{R} \le 0$) smoothly bridges linear $\Lambda$CDM evolution to isolated-halo $\mathcal{Q}_D$ attraction, accelerating collapse from GR $z_{\mathrm{coll}} = \VTwoThreeGrJwst$ ($3\sigma$, $\VTwoTwoJwstLcdmFourHalf$ at $4.5\sigma$) up to $z_{\mathrm{coll}} = \VTwoThreeLawOneJwst$ ($3\sigma$, matching GN-z11), $\VTwoTwoJwstHlocFour$ ($4\sigma$), and $\VTwoTwoJwstHlocFourHalf$ ($4.5\sigma$, exceeding JADES-GS-z14-0 and boosting Press--Schechter halo abundance by $\sim 13\times$).
+
+\subsection{Direct $32^3$ 3D Particle-Mesh Verification and the $S_8$--$H_0$ Exclusion Theorem}
+\label{sec:ch12_pm_exclusion}
+
+To test Eq.~\eqref{eq:epilogue_icov} rigorously in full three-dimensional nonlinear cosmology---and to settle whether any scale-independent screening law inside Eq.~\eqref{eq:ch12_master_action} can simultaneously reconcile $S_8 \le 0.85$ with the SH0ES local Hubble measurement $H_0^{\mathrm{SH0ES}} = 73.04 \pm 1.04\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$~\cite{Riess2022}---we implement local cell-by-cell Raychaudhuri expansion $\vartheta_{\mathrm{loc}}(\mathbf{x}) = 3H(t) + \frac{1}{a}\nabla\cdot\mathbf{v}_{\mathrm{pec}}(\mathbf{x})$ inside a $32^3$ nonlinear cosmological Particle-Mesh $N$-body solver ($L = 128\,h^{-1}\,\mathrm{Mpc}$, $z = 50 \to 0$) coupled directly with exact $2\sigma$ KBC supervoid and $3\sigma$ JWST collapse ODEs (Table~\ref{tab:ch12_pm_scan} and Fig.~\ref{fig:ch12_raychaudhuri_screen}).
+
+\begin{theorem}[Covariant Raychaudhuri Unification and 3D $S_8$--$H_0$ Exclusion Theorem]
+\label{thm:ch12_s8_h0}
+Evaluating Eq.~\eqref{eq:epilogue_icov} alongside systematic parameter scans across uniform screening ($y_0 \in [0.04, 4\pi]$) and late-time unscreening ($z < z_u \in [0.2, 5.0]$) in $32^3$ three-dimensional Particle-Mesh $N$-body cosmology proves two decisive theorems:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \emph{Zero-parameter multi-regime unification (Covariant Law~I):} The covariant Raychaudhuri invariant $\mathcal{I}_{\mathrm{cov}}$ simultaneously reproduces Cassini PPN screening and exact SPARC RAR ($\vartheta = 0$), achieves 3D Particle-Mesh clustering $S_8 = \VTwoThreeLawOneSEight$ ($P(k=0.25)/P_{\mathrm{GR}} = \VTwoThreeLawOnePkRat$), accelerates JWST $3\sigma$ early-galaxy collapse from GR $z = \VTwoThreeGrJwst$ to $z_{\mathrm{coll}} = \VTwoThreeLawOneJwst$, and predicts a $2\sigma$ KBC void local expansion rate $H_0^{\mathrm{loc}} = \VTwoThreeLawOneKbcHZero\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ ($3\sigma$ Hubble-screened void: $\VTwoTwoKbcScrHZero\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, $v_{\mathrm{out}} = \VTwoTwoKbcScrVout\,\mathrm{km\,s^{-1}}$), matching the JWST CCHP TRGB/JAGB measurement ($69.85 \pm 1.75\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$~\cite{Freedman2025}) within $< 1\sigma$ ($\VTwoTwoKbcScrTrgbSig\sigma$).
+  \item \emph{Strict 3D $N$-body exclusion of scale-independent SH0ES boosting:} No scale-independent modification of the screening floor can simultaneously satisfy $S_8 \le 0.85$ and boost a $2\sigma$ KBC void to SH0ES $H_0^{\mathrm{loc}} = 73.04\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$. While an isolated void embedded in a cosmic-web external field $g_{\mathrm{ext}} = 0.055\,a_0$~\cite{Haslbauer2020} grows a $\VTwoTwoKbcEfeShoesReq\sigma$ Planck fluctuation to $\delta_0 = \VTwoTwoKbcEfeDelta$ and $H_0^{\mathrm{loc}} = 73.04$ ($v_{\mathrm{out}} = \VTwoTwoKbcEfeVout\,\mathrm{km\,s^{-1}}$, matching CosmicFlows-4 bulk flows~\cite{Watkins2023}), applying that same scale-independent floor $y_0 = 0.055$ in full 3D Particle-Mesh clustering blows up $S_8$ to $\VTwoThreeEfePmSEight$ ($P/P_{\mathrm{GR}} = \VTwoThreeEfePmPkRat\times$). Even restricting unscreening strictly to late redshifts $z < z_u \in \{0.2, 0.5, 5.0\}$ drives $(H_0^{\mathrm{loc}}, S_8)$ along the excluded locus $(\VTwoThreeLateZeroTwoHZero, \VTwoThreeLateZeroTwoSEight)$, $(\VTwoThreeLateZeroFiveHZero, \VTwoThreeLateZeroFiveSEight)$, and $(\VTwoThreeLateFiveHZero, \VTwoThreeLateFiveSEight)$ ($P/P_{\mathrm{GR}} = \VTwoThreeLateFivePkRat\times$).
+\end{enumerate}
+Consequently, cosmology faces a crisp empirical fork by 2030: if JWST TRGB/JAGB ($\sim 68\text{--}70$) and Euclid $S_8 \approx 0.78\text{--}0.84$~\cite{Euclid2025} prevail, Eq.~\eqref{eq:epilogue_icov} closes $(3+1)$D structure formation completely with zero new fields; if SH0ES $73.04$ prevails alongside $S_8 \le 0.85$, an explicitly scale-dependent ($k < 0.02\,h\,\mathrm{Mpc}^{-1}$) supervoid operator is mathematically mandatory.
+\end{theorem}
+
+\begin{remark}[Physical Origin of the $S_8$--$H_0$ Exclusion Curve]
+Why does every scale-independent reduction of the screening floor simultaneously inflate $S_8$ well past $1$ before reaching $H_0^{\mathrm{loc}} = 73.04\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$? The reason is elementary dimensional scaling: at $z \lesssim 2$, a $300\,\mathrm{Mpc}$ KBC underdensity of amplitude $|\delta| \sim 0.05\text{--}0.20$ and an $8\,h^{-1}\,\mathrm{Mpc}$ cosmic-web void or filament both generate peculiar Newtonian accelerations in the identical deep-MOND band $g_N \sim 10^{-2}\text{--}10^{-1}\,a_0$. Any scale-independent drop in the background screen $y_{\mathrm{bg}}$ that activates $\nu_D(g_N/a_0) \gg 1$ on $R_v = 300\,\mathrm{Mpc}$ therefore activates the exact same nonlinear amplification across $k \sim 0.1\text{--}0.3\,h\,\mathrm{Mpc}^{-1}$, multiplying $P(k)$ by $\VTwoThreeLateFivePkRat\text{--}\VTwoThreeEfePmPkRat\times$. Only an explicitly infrared-filtered operator restricted to $k < 0.02\,h\,\mathrm{Mpc}^{-1}$ could ever unscreen a $300\,\mathrm{Mpc}$ supervoid without destroying $S_8$.
+\end{remark}
+
+\begin{table}[!htbp]
+\centering
+\caption[Direct $32^3$ 3D Particle-Mesh scan proving the $S_8$--$H_0$ exclusion theorem]{Direct $32^3$ 3D nonlinear cosmological Particle-Mesh $N$-body scan ($L = 128\,h^{-1}\,\mathrm{Mpc}$, $z = 50 \to 0$) coupled to $2\sigma$ KBC supervoid and $3\sigma$ JWST collapse ODEs (Theorem~\ref{thm:ch12_s8_h0}).}
+\label{tab:ch12_pm_scan}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xcccc@{}}
+\toprule
+3D Screening Law & 3D PM $S_8$ & $P(0.25)/P_{\mathrm{GR}}$ & JWST $z_{\mathrm{coll}}(3\sigma)$ & $2\sigma$ KBC $H_0^{\mathrm{loc}}$ [$\mathrm{km\,s^{-1}\,Mpc^{-1}}$] \\
+\midrule
+General Relativity ($\Lambda$CDM baseline) & $\VTwoPmSGR$ & $1.000$ & $\VTwoThreeGrJwst$ & $68.15$ \\
+Permanent Hubble screen ($y_{\mathrm{bg}} = 12 E(z)$) & $\VTwoThreePermSEight$ & $\VTwoPmPkScr$ & $\VTwoTwoJwstLcdmThree$ & $68.17$ \\
+\textbf{Covariant Law~I ($\mathcal{I}_{\mathrm{cov}}$, Eq.~\eqref{eq:epilogue_icov})} & $\mathbf{\VTwoThreeLawOneSEight}$ & $\mathbf{\VTwoThreeLawOnePkRat}$ & $\mathbf{\VTwoThreeLawOneJwst}$ & $\mathbf{\VTwoThreeLawOneKbcHZero}$ \textbf{(TRGB match)} \\
+\midrule
+Late unscreening ($z_u = 0.2$) & $\VTwoThreeLateZeroTwoSEight$ & $>1.1$ & $\VTwoThreeGrJwst$ & $\VTwoThreeLateZeroTwoHZero$ (excluded $S_8$) \\
+Late unscreening ($z_u = 0.5$) & $\VTwoThreeLateZeroFiveSEight$ & $>1.5$ & $\VTwoThreeGrJwst$ & $\VTwoThreeLateZeroFiveHZero$ (excluded $S_8$) \\
+Late unscreening ($z_u = 5.0$) & $\VTwoThreeLateFiveSEight$ & $\VTwoThreeLateFivePkRat$ & $>12$ & $\VTwoThreeLateFiveHZero$ (excluded $S_8$) \\
+Uniform cosmic-web EFE ($y_0 = 0.055$) & $\VTwoThreeEfePmSEight$ & $\VTwoThreeEfePmPkRat$ & $>15$ & $\VTwoThreeEfePmKbcHZero$ (excluded $S_8$) \\
+Uniform low screen ($y_0 = 0.040$) & $\VTwoThreeYZeroFourSEight$ & $>20$ & $>15$ & $\VTwoThreeYZeroFourHZero$ (excluded $S_8$) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig20_covariant_raychaudhuri_screening.png}
+  \caption[Covariant Raychaudhuri 3D screening law and $32^3$ Particle-Mesh $S_8$--$H_0$ exclusion]{Covariant Raychaudhuri 3D screening law $\mathcal{I}_{\mathrm{cov}}$ and $32^3$ 3D Particle-Mesh $S_8$ vs.\ KBC $H_0^{\mathrm{loc}}$ exclusion curve (Theorem~\ref{thm:ch12_s8_h0}): (a)~exact 3D PM $S_8$ vs.\ $2\sigma$ KBC void $H_0^{\mathrm{loc}}$ across uniform screening ($y_0 \in [0.04, 4\pi]$) and late-time unscreening ($z < z_u \in [0.2, 5.0]$), proving strict exclusion of simultaneous $S_8 \le 0.85$ and SH0ES $73.04$; (b)~3D PM power-spectrum ratio $P(k=0.25)/P_{\mathrm{GR}}$ vs.\ screening scale $y_{\mathrm{scr},0}$; (c)~multi-regime comparison proving only covariant Law~I ($\vartheta_+$) simultaneously hits $S_8 = \VTwoThreeLawOneSEight$ and JWST $z_{\mathrm{coll}} = \VTwoThreeLawOneJwst$; (d)~consolidated multi-sector closure ledger.}
+  \label{fig:ch12_raychaudhuri_screen}
+\end{figure}
+
+% ==============================================================================
+\section{Exact Euclidean $S^4$ Action, DESI~DR2 Bound, Coupled Weinberg Ceiling, and the Single Irreducible Global Infrared Constant $H_\infty$}
+\label{sec:ch12_ds4_horizon_synthesis}
+
+With all four microphysical and dynamical boundaries closed in Sections~\ref{sec:ch12_single_action_uv}--\ref{sec:ch12_raychaudhuri_screening}, precisely one global cosmological scale remains to be audited: the late-time dark-energy density $\rho_\Lambda$ and its redshift evolution confronted against precision baryon acoustic oscillations~\cite{DESIDR2} and global quantum-gravitational boundary principles~\cite{Weinberg1987,Weinberg1989,HartleHawking1983,Padmanabhan2012}.
+
+\subsection{Direct DESI~DR2 Running-Vacuum Bound and NEC Phantom Prohibition}
+\label{sec:ch12_desi_bound}
+
+Confronting dark-energy realizations directly against all 13 published DESI~DR2 (2025) BAO distance ratios ($D_V/r_d$ for BGS at $z = 0.295$; $D_M/r_d$ and $D_H/r_d$ across LRG1 $0.510$, LRG2 $0.706$, LRG3+ELG1 $0.934$, ELG2 $1.321$, QSO $1.484$, and Ly-$\alpha$ $2.330$~\cite{DESIDR2}) paired with Planck~2018 $100\,\theta_* = 1.04110 \pm 0.00031$~\cite{Planck2018} ($r_d = 147.09\,\mathrm{Mpc}$, $r_* = 144.43\,\mathrm{Mpc}$) establishes three sharp empirical constraints (Table~\ref{tab:ch12_desi_dr2}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \emph{Running-vacuum exclusions and $95\%$~CL bound:} For any running vacuum energy $\rho_\Lambda(H) = \rho_{\Lambda,0} + \frac{3\nu_{\mathrm{RVM}}}{8\pi G}(H^2 - H_0^2)$, instantaneous Hubble tracking ($\nu_{\mathrm{RVM}} = \Omega_\Lambda = 0.685$) is excluded at $\VTwoTwoDesiSigInst\sigma$, and promoting the infrared $\mathcal{Q}_D$ vacuum offset $\Omega_\Lambda^{\mathrm{IR}(D)} = \pi^2/45 = \FlOmLamIRD$ to track $H(z)^2$ is excluded at $\VTwoTwoDesiSigPi\sigma$ ($\chi^2 = \FFourRvmBareChiTwo$). Profiling $(\Omega_m, H_0)$ enforces the stringent $95\%$~CL bound
+  \begin{equation}
+    \nu_{\mathrm{RVM}} \;\in\; \bigl[\VTwoTwoDesiNuLow,\,\VTwoTwoDesiNuHi\bigr]
+    \qquad \Longleftrightarrow \qquad
+    |\nu_{\mathrm{RVM}}| \;\le\; \VTwoTwoDesiMaxAbsNu.
+    \label{eq:ch12_nu_rvm}
+  \end{equation}
+  \item \emph{Asymptotic de~Sitter event-horizon lock:} Because instantaneous $H(z)^2$ tracking is ruled out to better than $1\%$, the holographic vacuum term must anchor strictly to the constant asymptotic future de~Sitter event horizon $H_\infty = H_0\sqrt{\Omega_\Lambda} = \VTwoTwoHInfKm\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ ($L_\infty = c/H_\infty = \VTwoTwoLInfMpc\,\mathrm{Mpc}$, $\nu_{\mathrm{RVM}} \equiv 0$, $w \equiv -1$, $\chi^2 = \VTwoTwoDesiRigidChi/12\,\mathrm{dof}$), obeying the exact horizon--acceleration identity (relative error $\VTwoTwoLamRelErr$):
+  \begin{equation}
+    \Lambda \;=\; \frac{3 H_\infty^2}{c^2}
+    \;\equiv\; 12\pi^2 \Omega_\Lambda \left(\frac{a_0}{c^2}\right)^2
+    \;=\; \VTwoTwoLamDs\,\mathrm{m}^{-2}.
+    \label{eq:ch12_lambda_ds}
+  \end{equation}
+  \item \emph{NEC-obeying phase thawing vs.\ phantom-crossing exclusion:} Solving the canonical ghost-free thawing potential $V(\phi) = V_0 e^{-\lambda\phi/M_{\mathrm{Pl}}}$ ($\lambda = 0.90$, $c_s^2 = 1$, $w_\phi \ge -1$) yields $w_0 = \FFourThawWZero$, $w_a = \FFourThawWa$, and $\chi^2 = \FFourThawChiTwo$ ($\Delta\chi^2 = \FFourThawDchiTwo$ relative to rigid $\Lambda$CDM, compared to unconstrained phantom CPL at $\chi^2 = \FFourCplChiTwo$ with two extra parameters). Because every ghost-free single-field phase action obeys the Null Energy Condition strictly, genuine phantom crossing $w(z) < -1$ is strictly forbidden.
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\caption[Direct comparison of dark-energy models against all 13 DESI~DR2 BAO measurements + Planck $\theta_*$]{Direct statistical comparison of dark-energy realizations against all 13 published DESI~DR2 (2025) BAO distance ratios~\cite{DESIDR2} plus Planck~2018 $100\,\theta_*$~\cite{Planck2018}.}
+\label{tab:ch12_desi_dr2}
+{\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xccccc@{}}
+\toprule
+Dark-Energy Model & $\Omega_m$ & $H_0$ & $(w_0, w_a)$ or $\nu$ & $\chi^2_{\mathrm{tot}}$ & Comparison vs.\ $\Lambda$CDM \\
+\midrule
+Asymptotic $dS_4$ attractor ($w \equiv -1$) & $\FFourLcdmOm$ & $\FFourLcdmHZero$ & $(-1.000,\,0.000)$ & $\FFourLcdmChiTwo$ & $0.00$ (reference) \\
+Instantaneous $H(z)^2$ ($\nu = \Omega_\Lambda$) & --- & --- & $\nu = 0.685$ & $> 9 \times 10^6$ & Excluded ($\VTwoTwoDesiSigInst\sigma$) \\
+Bare running IR offset ($\nu = \pi^2/45$) & --- & --- & $\nu = 0.21932$ & $\FFourRvmBareChiTwo$ & Excluded ($\VTwoTwoDesiSigPi\sigma$) \\
+Free RVM ($95\%$~CL $[\VTwoTwoDesiNuLow, \VTwoTwoDesiNuHi]$) & $0.298$ & $68.9$ & $\nu = \FFourRvmFreeNu$ & $11.38$ & $+0.20$ \\
+NEC phase thawing ($\lambda = 0.90$, $w \ge -1$) & $\FFourThawOm$ & $\FFourThawHZero$ & $(\FFourThawWZero,\,\FFourThawWa)$ & $\FFourThawChiTwo$ & $\FFourThawDchiTwo$ \\
+Monotonic void backreaction & $0.2961$ & $69.08$ & $(\FFourVoidWZero,\,-0.006)$ & $\FFourVoidChiTwo$ & $-0.19$ \\
+Unconstrained phantom CPL $w_0 w_a$CDM & $0.3587$ & $63.12$ & $(\FFourCplWZero,\,\FFourCplWa)$ & $\FFourCplChiTwo$ & $\FFourCplDchiTwo$ (2 extra par.) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection{Exact Euclidean $S^4$ Action, Holographic Equipartition, and Coupled-UPD Weinberg Ceiling}
+\label{sec:ch12_s4_weinberg}
+
+Evaluating the complete ten-derivative gravitational action Eq.~\eqref{eq:ch12_master_action} on the exact Euclidean de~Sitter four-sphere $S^4$ of radius $L_\infty = c/H_\infty$ resolves the global status of $\Lambda$ with exact symbolic precision (Fig.~\ref{fig:ch12_ds4_horizon}).
+
+\begin{theorem}[Exact Euclidean $S^4$ On-Shell Action and Coupled-UPD Weinberg Structure Ceiling]
+\label{thm:ch12_s4_horizon}
+On the exact Euclidean four-sphere $S^4$ of constant sectional curvature $K_0 = 1/L_\infty^2 = \Lambda/3$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \emph{Exact vanishing of all higher-derivative UV polynomials:} Because $S^4$ is conformally flat ($C_{\mu\nu\rho\sigma} \equiv 0$) and has covariantly constant scalar curvature ($\nabla_\alpha R \equiv 0 \implies \Box^n R \equiv 0$ for all $n \ge 1$; full proof in Appendix~\ref{app:math_supplements}), both UV operators $C_{\mu\nu\rho\sigma}\mathcal{F}_{\mathrm{UV}}(\Box)C^{\mu\nu\rho\sigma} \equiv 0$ and $R\,\mathcal{F}_{\mathrm{UV}}(\Box)R \equiv 0$ vanish identically on-shell (zero symbolic residual). The exact Euclidean on-shell action reduces without ultraviolet corrections to minus the Gibbons--Hawking de~Sitter entropy:
+  \begin{equation}
+    I_E(S^4; \Lambda) \;=\; -\frac{c^3}{16\pi G}\int_{S^4} d^4x\,\sqrt{g_E}\,(R - 2\Lambda)
+    \;=\; -\frac{\pi c^3 L_\infty^2}{\hbar G}
+    \;\equiv\; -S_{dS} \;=\; -\VTwoThreeSdS,
+    \label{eq:ch12_s4_action}
+  \end{equation}
+  corresponding to $N_{\mathrm{cells}} = \VTwoThreeNCellsHor$ minimal contour phase cells tiling the asymptotic event horizon (Fig.~\ref{fig:ch12_ds4_horizon}(a)).
+  \item \emph{Wheeler--DeWitt UV subtraction, Padmanabhan equipartition, and CosMIn audit:} Flat-space Wheeler--DeWitt normalization subtracts the $10^{\VTwoTwoVacLogRatio}$ bulk UV zero-point loop hierarchy cleanly, while Padmanabhan's holographic equipartition ratio $N_{\mathrm{bulk}}/N_{\mathrm{surf}} = -(1 + 3w_{\mathrm{eff}})/2$~\cite{Padmanabhan2012} evolves monotonically from $-1$ (radiation domination) and $-0.5$ (matter domination) to $+\VTwoThreeEquipToday$ today and $+1.000$ in the asymptotic $dS_4$ horizon limit (Fig.~\ref{fig:ch12_ds4_horizon}(b)). Auditing the holographic CosMIn invariant at UPD's conformal inflation scale yields $I_c = \VTwoThreeCosminIc$ compared to $4\pi = 12.566$ ($+\VTwoThreeCosminDiffPct\%$ difference); however, because the exponential sensitivity obeys $d\ln\rho_\Lambda / d\ln I_c = 36\pi^2 = \VTwoThreeCosminSens$, that $3\%$ mismatch amplifies into a $\VTwoThreeCosminOvershoot\times$ overshoot, proving candidly that CosMIn cannot precision-fix $H_\infty$.
+  \item \emph{Coupled-UPD nonlinear Weinberg collapse ceiling:} No local bulk field equation can select a unique value of $H_\infty$. Integrating exact nonlinear spherical collapse of $10^{12}\,M_\odot$ Milky-Way-scale halos with UPD's coupled horizon--acceleration relation $a_0(\Lambda) \propto \sqrt{\Lambda}$ yields a strict Weinberg gravitational-collapse ceiling~\cite{Weinberg1987} (Fig.~\ref{fig:ch12_ds4_horizon}(c)--(d)):
+  \begin{equation}
+    \frac{\Lambda_{\max}}{\Lambda_{\mathrm{obs}}} \;=\;
+    \VTwoThreeWeinUpdOne\times\;(1\sigma),
+    \qquad
+    \VTwoThreeWeinUpdTwo\times\;(2\sigma),
+    \qquad
+    \VTwoThreeWeinUpdThree\times\;(3\sigma)
+    \label{eq:ch12_weinberg_upd}
+  \end{equation}
+  (compared to uncoupled $\Lambda$CDM bounds $\VTwoThreeWeinLcdOne\times / \VTwoThreeWeinLcdTwo\times / \VTwoThreeWeinLcdThree\times$). Combining flat-space WdW UV subtraction ($10^{\VTwoTwoVacLogRatio} \to 1$) with Hartle--Hawking no-boundary weighting $|\Psi_{\mathrm{HH}}|^2 = \exp(+S_{dS})$~\cite{HartleHawking1983}---which exponentially favors the smallest positive $\Lambda$ permitting causal galaxy assembly alongside finite de~Sitter scrambling time $t_{\mathrm{scram}} = \VTwoThreeTScramGyr\,\mathrm{Gyr}$---compresses the 123-order cosmological constant scale down to $1\text{--}2$ decades, leaving $H_\infty = H_0\sqrt{\Omega_\Lambda}$ as cosmology's \textbf{single irreducible global infrared boundary constant}.
+\end{enumerate}
+\end{theorem}
+
+\begin{workedderivation}{Coupled-UPD Nonlinear Spherical Collapse and Softening of the Weinberg Ceiling}
+For a spherical Milky-Way-scale overdensity of mass $M = 10^{12}\,M_\odot$ and physical shell radius $R(t)$ expanding against a positive cosmological constant $\Lambda > 0$, the exact coupled-UPD radial equation of motion combines the cosmological vacuum repulsion $\frac{1}{3}\Lambda c^2 R$ with the $\mathcal{Q}_D$-enhanced gravitational pull governed by the horizon-coupled acceleration scale $a_0(\Lambda) = c\sqrt{\Lambda / (12\pi^2 \Omega_\Lambda)}$:
+\begin{equation}
+  \ddot{R} \;=\; -g_N(R)\,\nu_D\!\left(\frac{\sqrt{g_N(R)^2 + g_{\mathrm{bg}}^2}}{a_0(\Lambda)}\right) + \frac{1}{3}\Lambda c^2 R,
+  \qquad
+  g_N(R) \;=\; \frac{G M}{R^2}.
+  \label{eq:ch12_weinberg_ode}
+\end{equation}
+Gravitational collapse occurs if and only if the shell reaches a turnaround point $\dot{R}(t_{\mathrm{ta}}) = 0$ with $\ddot{R}(t_{\mathrm{ta}}) < 0$ before vacuum repulsion dominates indefinitely. In uncoupled $\Lambda$CDM ($\nu_D \equiv 1$), balancing $-GM/R^2 + \frac{1}{3}\Lambda c^2 R = 0$ yields Weinberg's classic threshold $\Lambda_{\max}^{\Lambda\mathrm{CDM}} \propto \delta_{\mathrm{lin},i}^3$ ($\VTwoThreeWeinLcdOne\times / \VTwoThreeWeinLcdTwo\times / \VTwoThreeWeinLcdThree\times$ above $\Lambda_{\mathrm{obs}}$ for $1\sigma / 2\sigma / 3\sigma$ Milky-Way peaks). In coupled UPD, raising $\Lambda$ increases $a_0(\Lambda) \propto \sqrt{\Lambda}$, which slightly enhances the turnaround gravitational pull $\nu_D$ once the shell slows down, shifting the nonlinear collapse ceiling modestly upward by $+17\%$ to $\VTwoThreeWeinUpdOne\times$ ($1\sigma$), $\VTwoThreeWeinUpdTwo\times$ ($2\sigma$), and $\VTwoThreeWeinUpdThree\times$ ($3\sigma$). Weighted by the Hartle--Hawking measure $|\Psi_{\mathrm{HH}}(\Lambda)|^2 = \exp[+\pi c^3/(\hbar G \Lambda)]$, probability concentrates sharply toward the smallest positive $\Lambda$ permitting causal structure formation while remaining bounded above by Eq.~\eqref{eq:ch12_weinberg_upd}.
+\end{workedderivation}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig19_asymptotic_ds4_horizon.png}
+  \caption[Exact Euclidean $S^4$ action, Padmanabhan equipartition, and coupled-UPD Weinberg ceiling]{Global and topological status of the asymptotic $dS_4$ horizon constant $H_\infty$ (Theorem~\ref{thm:ch12_s4_horizon}): (a)~exact $S^4$ Euclidean on-shell action ($I_E \equiv -S_{dS} = -\VTwoThreeSdS$, identically vanishing UV polynomials) and cosmic entropy hierarchy; (b)~Padmanabhan holographic equipartition $N_{\mathrm{bulk}}/N_{\mathrm{surf}} \to +1$ and CosMIn sensitivity audit ($36\pi^2 = \VTwoThreeCosminSens$); (c)~exact nonlinear Milky-Way ($10^{12}\,M_\odot$) turnaround curves under coupled UPD $a_0(\Lambda) \propto \sqrt{\Lambda}$; (d)~Weinberg collapse ceiling ($\VTwoThreeWeinUpdOne\times / \VTwoThreeWeinUpdTwo\times / \VTwoThreeWeinUpdThree\times$) vs.\ $\Lambda$CDM narrowing $\Lambda$ to $1\text{--}2\,\mathrm{dex}$ above $\Lambda_{\mathrm{obs}}$.}
+  \label{fig:ch12_ds4_horizon}
+\end{figure}
+
+% ==============================================================================
+\subsection{Final Consolidated Provenance Synthesis}
+\label{sec:ch12_final_ledger}
+
+Table~\ref{tab:epilogue_v230_ledger} brings together the complete provenance ledger of the single-action consolidation across every ultraviolet, strong-field, cosmological, and Standard Model sector developed in this treatise.
+
+\begin{table}[!htbp]
+\centering
+\caption[Final Consolidated Single-Action Provenance Ledger]{Final Consolidated Single-Action Provenance Ledger across all ultraviolet, strong-field, Standard Model, and cosmological sectors: all four microphysical and dynamical boundaries are closed by explicit theorems and testable 2026--2035 experimental discriminators, leaving only the asymptotic de~Sitter horizon rate $H_\infty = H_0\sqrt{\Omega_\Lambda}$ as cosmology's single irreducible global infrared boundary constant.}
+\label{tab:epilogue_v230_ledger}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Sector / Boundary} & \textbf{Final Status} & \textbf{Established Derivation, Exclusion Theorem, or Irreducible Constant} \\
+\midrule
+Single-action linearization \& Symanzik $[2/4]$ closure & Closed analytically & Exact 4D factorization $(1 + s_{\min}^2 k^4)^2$ across spin-2 and $(\Phi,\Psi)$ ($\Psi \equiv \Phi$, $c_T \equiv c$, $R + T - B_T \equiv 0$); bare $\widehat{L}_1$ ghost excluded; unique 2+3-step $\widehat{L}_{\mathrm{imp}}$ + cell filter matches $G_{\mathrm{LW}}^{(2)}$ through $\mathcal{O}(k^8)$ ($\VTwoPropRmsOne\%$ RMS). \\
+\addlinespace[3pt]
+All-loop UV finiteness \& curved fakeons & Closed analytically & $\omega = 10 - 6L < 0$ for every $L \ge 2$ (verified $L = 1, 2, 3$); ghost-free radiative splitting $|\epsilon_4| < \VTwoTwoEpsFourCrit$; two-loop Anselmi fakeon heavy cuts $= 0.00$; regular BH core $\VTwoTwoCoreMarginR\times$ inside stability ceiling. \\
+\addlinespace[3pt]
+UV--IR prefactor $a_0^2/(8\pi G)$ \& $\cosh$-dust & Closed analytically & $\mathcal{A}_{\mathrm{req}} \equiv \frac{1}{24\pi^2}\mathcal{L}_{a_1}(dS_4)$ ($\FThreeRelErrCov$); $\FThreeSFourNmax$-mode $S^4$ sum; bulk $a_2$/BV and local $R(x)$ excluded; exact entropic Bose--$\cosh$ Legendre duality; SPARC $\FlRarRmsD\,\mathrm{dex}$, CAMB $\FlCambRmsTT\%$ RMS. \\
+\addlinespace[3pt]
+Spinning Closure~III-Kerr \& echoes & Closed analytically (ET/LISA test) & Pole-free rotating regular BH ($\kappa_- = \VTwoTwoKerrKapMinus$, $K(0,\theta) = 0$, GR exterior, Torres--Fayos NEC confined $r < \VTwoTwoKerrWecMaxR\,M$); Boltzmann $|R_{\mathrm{core}}|$ ($\VTwoTwoEckartErr$, superradiantly stable to $a_* = 0.998$); ET/LISA echo SNR $\VTwoTwoEchoSnrET / \VTwoTwoEchoSnrLISA$. \\
+\addlinespace[3pt]
+\textbf{Boundary~1:} Microscopic gauge Killing weights & Closed via $SO(10)$ (Hyper-K test) & $N_g^* = 3$ derived; pure SM $1:1:1$ ($\VTwoThreeSmSpreadPct\%$), non-Abelian NGFPs, and dim-5 $SU(5)\,\mathbf{24}/\mathbf{75}$ ($\tau_p = 10^{\VTwoThreeDimFiveSevFiveLogTaup}\,\mathrm{yr}$) excluded; $D$-broken $SO(10) \to \mathrm{PS}$ ($\Phi_{10_\mathbb{C}} + \mathbf{126}_\mathbb{C}$) yields $\alpha_{\mathrm{GUT}}^{-1} = \VTwoThreePsTenCAlphaGut$, $M_{\mathrm{GUT}} = 10^{\VTwoThreePsTenCLogMgut}\,\mathrm{GeV}$, $\tau_p = 10^{\VTwoThreePsTenCLogTaup}\,\mathrm{yr}$ (Hyper-K), and $A_1 = +\VTwoThreePsTenCAOne > 0$. \\
+\addlinespace[3pt]
+\textbf{Boundary~2:} Voronoi CP, Yukawas, leptogenesis \& DUNE & Closed via $|M|=3$ & Single 4-simplex $S_5$, light $1/r^2$, thermal $\mu_{12}$ ($10^{-1023}$), and locked $\operatorname{sign}(\sin\delta)$ excluded; $|M|=3$ ($\VTwoTwoMThreeOrthoErr$) + $e^{-Mr}$ ($\VTwoTwoHeavyInPdgPct\%$ PDG); Casimir roll $\operatorname{Re}\tau \to \pm\frac{1}{2}$ ($M_H = 6$, $J = \pm\VTwoThreeVorCornerJcp$, walls $10^{\VTwoThreeWallDilLog}$); $\theta \to N_1 N_1$ exact $\eta_B$; $SO(10)$ $\cos\delta > 0 = \VTwoThreeSoTenGenCosPos\%$ ($+\VTwoThreeSoTenGenCosZ\sigma$ DUNE/HK); LEGEND $m_{\beta\beta} = \VTwoTwoMbbMed\,\mathrm{meV}$. \\
+\addlinespace[3pt]
+\textbf{Boundary~3:} Origin of $\xi_\Theta$, $\Omega_1/\Omega_b$ \& Higgs MPC & Closed via $O(2)$ / $\Phi_R$ (CMB-S4 test) & Weyl amplification ($\VTwoThreeWeylAmp\times$) and shift-symmetry radiative running excluded; closed via Branch~A 1-loop $O(2)$ RG from $\xi = 0$ ($\lambda_4 = \VTwoThreeRgLamFloor$, $\beta_{\mathrm{iso}} = \VTwoThreeRgBetaIso$) or Branch~B zero-$\xi$ post-inflationary $f_\Theta = \VTwoThreeFThetaHarm\,\mathrm{GeV} \sim M_{\mathrm{PS}}$ ($\beta_{\mathrm{iso}} \equiv 0$); singlet $\Phi_R$ restores exact PDG Higgs MPC $(172.69, 125.25)\,\mathrm{GeV}$; ACT~DR6 kination vs.\ $R^3$ separated at $\VTwoTwoCmbSFourSep\sigma$. \\
+\addlinespace[3pt]
+\textbf{Boundary~4:} Covariant 3D halo--void screening & Closed via $\mathcal{I}_{\mathrm{cov}}$ (Euclid/TRGB test) & Zero-new-field Raychaudhuri $\mathcal{I}_{\mathrm{cov}} = Y + (2c\vartheta_+/(3a_0))^2$ unifies SPARC, 3D PM $S_8 = \VTwoThreeLawOneSEight$, JWST $z_{\mathrm{coll}} = \VTwoThreeLawOneJwst$, and TRGB $H_0^{\mathrm{loc}} = \VTwoThreeLawOneKbcHZero$; direct $32^3$ 3D $N$-body exclusion of scale-independent SH0ES boosting ($S_8 \ge \VTwoThreeLateFiveSEight$). \\
+\addlinespace[3pt]
+\textbf{Single Global IR Constant:} Asymptotic $dS_4$ rate $H_\infty$ & Single irreducible global IR constant & DESI~DR2 enforces $|\nu_{\mathrm{RVM}}| \le \VTwoTwoDesiMaxAbsNu$ (instantaneous $H^2$ and $\pi^2/45$ excluded); exact $S^4$ $I_E \equiv -S_{dS} = -\VTwoThreeSdS$; WdW removes $10^{\VTwoTwoVacLogRatio}$ UV loops; coupled-UPD Weinberg ceiling $\VTwoThreeWeinUpdOne\times / \VTwoThreeWeinUpdTwo\times$ + $e^{+S_{dS}}$ isolates $H_\infty = H_0\sqrt{\Omega_\Lambda}$ as cosmology's single irreducible global IR constant. \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{keyresult}{Culminating Synthesis of the Twelve-Chapter Treatise}
+Consolidating Unified Phase Dynamics into the single local covariant action $S_{\mathrm{UPD}}[e^a{}_\mu,\Theta,v_\mu,\psi]$ with constant Newton coupling $G$ closes all four microphysical and dynamical boundaries left open after Chapter~\ref{ch:objections_falsification}: microscopic gauge Killing weights ($D$-broken $SO(10) \to \mathrm{Pati\text{--}Salam}$ with $A_1 = +\VTwoThreePsTenCAOne > 0$), spontaneous hexagonal Voronoi CP violation and $SO(10)$ flavor/non-thermal leptogenesis, the dual CMB-S4-separable origins of $\xi_\Theta$ and $\Omega_1/\Omega_b$ paired with $\Phi_R$ Higgs Multiple-Point Criticality, and zero-new-field covariant Raychaudhuri three-dimensional halo--void screening alongside spinning regular Kerr black-hole echoes. Every closure carries explicit pre-registered 2026--2035 experimental kill-thresholds across Hyper-Kamiokande, DUNE, LEGEND-1000, CMB-S4, LiteBIRD, Gaia~DR4, Euclid, JWST TRGB, Einstein Telescope, LISA, and cryogenic $^{192}\mathrm{Os}$ / QGEM optomechanics. Across the entire gravitational and cosmological architecture, precisely \textbf{one} irreducible global infrared boundary constant remains open: the asymptotic future de~Sitter horizon rate $H_\infty = H_0\sqrt{\Omega_\Lambda}$.
+\end{keyresult}

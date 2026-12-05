@@ -714,8 +714,8 @@ def make_figure(res: dict) -> Path:
     ax.axhline(0.0, color="#1c2833", lw=1.0)
     ax.axhspan(-0.35, 0.0, color="#c0392b", alpha=0.06)
     ax.plot(g_arr, b1_norm, lw=2.3, color="#d35400", label=r"$U(1)_Y$: $\beta_{g_1}/g_1$ (IR-attractive FP $g_1^* = 0.60$)")
-    ax.plot(g_arr, b2_norm, lw=2.3, color="#1f4e79", label=r"$SU(2)_L$: $\beta_{g_2}/g_2 < 0$ (no pert. FP [NO-GO])")
-    ax.plot(g_arr, b3_norm, lw=2.3, color="#1b7a46", label=r"$SU(3)_c$: $\beta_{g_3}/g_3 < 0$ ($b_3<0, B_{33}<0$ [NO-GO])")
+    ax.plot(g_arr, b2_norm, lw=2.3, color="#1f4e79", label=r"$SU(2)_L$: $\beta_{g_2}/g_2 < 0$ (no pert. FP)")
+    ax.plot(g_arr, b3_norm, lw=2.3, color="#1b7a46", label=r"$SU(3)_c$: $\beta_{g_3}/g_3 < 0$ ($b_3<0, B_{33}<0$, excluded)")
     # Mark U(1)_Y fixed point
     g1_star_pt = float(brentq(lambda x: k1 * 4.1 * x**2 + k2 * x**2 * ((199.0/50.0)*x**2 + 2.5) - fg_ref, 0.1, 2.0))
     ax.scatter([g1_star_pt], [0.0], s=80, marker="*", color="#d35400", zorder=6)
@@ -764,8 +764,8 @@ def make_figure(res: dict) -> Path:
     ax.text(
         0.03, 0.96,
         f"Non-unification span: {cr['non_unification_span_decades']:.2f} decades\n"
-        "Single-group lattice crit. [NO-GO]: 4.4x to 6.8x too low\n"
-        r"Sakharov full SM $a_2$ [NO-GO]: $b_2, b_3 < 0$ (wrong sign)",
+        "Single-group lattice crit. (excluded): 4.4x to 6.8x too low\n"
+        r"Sakharov full SM $a_2$ (excluded): $b_2, b_3 < 0$ (wrong sign)",
         transform=ax.transAxes, ha="left", va="top", fontsize=7.2,
         bbox=dict(boxstyle="round,pad=0.26", fc="#fdfefe", ec="#2c3e50", alpha=0.95),
     )

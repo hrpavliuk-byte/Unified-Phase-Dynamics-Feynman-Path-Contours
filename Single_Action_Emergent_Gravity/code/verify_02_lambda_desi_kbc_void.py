@@ -673,7 +673,7 @@ def make_figure(res: dict) -> Path:
     sig_H2 = a7A["instantaneous_H2_tracking_nu0685"]["exclusion_sigma_vs_nu0"]
     ax.text(
         0.50, 0.44,
-        f"Strict [NO-GO] (off-scale):\n"
+        f"Strict exclusions (off-scale):\n"
         f"  Naive Model-D $\\nu=\\pi^2/45$: excluded at ${sig_pi:.0f}\\sigma$\n"
         f"  Instantaneous $\\rho_\\Lambda\\propto H(z)^2$: excluded at ${sig_H2:.0f}\\sigma$\n"
         r"$\Rightarrow \Lambda = 3 H_\infty^2/c^2 = 12\pi^2\Omega_\Lambda (a_0/c^2)^2$ (const!)",
@@ -709,7 +709,7 @@ def make_figure(res: dict) -> Path:
     p9 = a7B["peano_unscreened_nogo"]["z_i_9_seed_1e_5_sigma"]
     ax.text(
         0.97, 0.14,
-        f"Strict [NO-GO]s:\n"
+        f"Strict exclusions:\n"
         f"  Zero-EFE $g_{{\\mathrm{{ext}}}}=0$: Peano runaway ($\\delta={p9['delta_0_final']:.2f}$ at $10^{{-5}}\\sigma$!)\n"
         f"  Screened Eq. (1) needs ${ta['Hubble_screened_SH0ES_required_Planck_sigma']:.1f}\\sigma$ for SH0ES!\n"
         f"EFE $\\mathcal{{Q}}_D$ hits SH0ES at routine ${ta['EFE_SH0ES_required_Planck_sigma']:.2f}\\sigma$!",

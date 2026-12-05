@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 r"""
-Second Edition figure generator for Chapters 10-11 (Part V):
+Research Treatise figure generator for Chapters 10-11 (Part V):
   - figures/fig_ch10_ec1_optomechanics.png
   - figures/fig_ch10_bell_twoboundary.png
   - figures/fig_ch11_falsification_roadmap.png
@@ -61,7 +61,7 @@ def make_fig101_ec1(d: dict) -> None:
 
     fig, axes = plt.subplots(2, 2, figsize=(13.2, 9.0), dpi=240)
     fig.suptitle(
-        r"Chapter 10: Experimentum Crucis 1 — Seven-Bound Safety Audit, Meissner $^{192}\mathrm{Os}$/$^{208}\mathrm{Pb}$ SNR, $R^5$ Fingerprint & BMV Fork",
+        r"Chapter 10: Experimentum Crucis 1 — Seven-Bound Safety Audit, Meissner $^{192}\mathrm{Os}$/$^{208}\mathrm{Pb}$ SNR, $R^5$ Fingerprint & QGEM Fork",
         fontsize=11.0, fontweight="bold", color=NAVY, y=0.982,
     )
 
@@ -146,7 +146,7 @@ def make_fig101_ec1(d: dict) -> None:
     ax.legend(loc="upper left", framealpha=0.94)
     ax.text(
         0.52, 0.32,
-        "Tier-2 Laboratory TRL [OPEN]:\n"
+        "Tier-2 Laboratory TRL Gap:\n"
         r"Interferometry: $2.5\times 10^4$--$1.7\times 10^5$ amu" + "\n"
         r"Ground-state cooling: $10^8$--$10^9$ amu" + "\n"
         r"Target $^{192}\mathrm{Os}$: $6.26\times 10^{12}$ amu" + "\n"
@@ -155,14 +155,14 @@ def make_fig101_ec1(d: dict) -> None:
         bbox=dict(boxstyle="round,pad=0.30", fc="#F4F7FA", ec=NAVY, lw=0.8),
     )
 
-    # (d) 1,000-shot Bernoulli MC & Unitary vs Channel III BMV fork
+    # (d) 1,000-shot Bernoulli MC & Unitary vs Channel III QGEM fork
     ax = axes[1, 1]
     t_ms = np.linspace(0.0, 30.0, 200)
     g_env_os = bud["Os192"]["Gamma_env_total"]
     v_unit = 0.92 * np.exp(-g_env_os * t_ms * 1e-3)
     v_ch3 = 0.92 * np.exp(-(g_env_os + 100.0) * t_ms * 1e-3)
-    ax.plot(t_ms, v_unit, color=NAVY, lw=2.3, label="Core Unitary UPD (BMV +, no collapse)")
-    ax.plot(t_ms, v_ch3, color=GREEN, lw=2.2, label=r"Optional Channel III ($\tau_{\mathrm{DP}} = 10.0$ ms, BMV $-$)")
+    ax.plot(t_ms, v_unit, color=NAVY, lw=2.3, label="Core Unitary UPD (QGEM +, no collapse)")
+    ax.plot(t_ms, v_ch3, color=GREEN, lw=2.2, label=r"Optional Channel III ($\tau_{\mathrm{DP}} = 10.0$ ms, QGEM $-$)")
     ax.errorbar([15.0], [mc["V_unit"]], yerr=[mc["SE_unit"]], fmt="o", color=NAVY, ms=7.0, capsize=5, lw=2.0)
     ax.errorbar([15.0], [mc["V_ch3"]], yerr=[mc["SE_ch3"]], fmt="s", color=GREEN, ms=7.0, capsize=5, lw=2.0)
     ax.annotate("", xy=(15.0, mc["V_unit"] - 0.03), xytext=(15.0, mc["V_ch3"] + 0.04),
@@ -171,9 +171,9 @@ def make_fig101_ec1(d: dict) -> None:
         16.2, 0.34,
         f"1,000-shot Bernoulli MC:\n"
         f"${mc['z_sigma']:.1f}\\sigma$ separation at $t = 15$ ms\n\n"
-        f"Dual-$^{{192}}\\mathrm{{Os}}$ BMV Fork:\n"
-        f"$D = {bmv['D_um']:.2f}\\,\\mu$m, $t_{{\\mathrm{{BMV}},\\pi}} = {bmv['t_pi_s']:.3f}$ s\n"
-        f"$\\Gamma_{{\\mathrm{{DP}}}}/\\Omega_{{\\mathrm{{BMV}}}} = {bmv['ratio']:.1f}$",
+        f"Dual-$^{{192}}\\mathrm{{Os}}$ QGEM Fork:\n"
+        f"$D = {bmv['D_um']:.2f}\\,\\mu$m, $t_{{\\mathrm{{QGEM}},\\pi}} = {bmv['t_pi_s']:.3f}$ s\n"
+        f"$\\Gamma_{{\\mathrm{{DP}}}}/\\Omega_{{\\mathrm{{QGEM}}}} = {bmv['ratio']:.1f}$",
         fontsize=7.5,
         bbox=dict(boxstyle="round,pad=0.30", fc="#FFF8EB", ec=AMBER, alpha=0.96),
     )
@@ -201,7 +201,7 @@ def make_fig102_bell(d: dict) -> None:
 
     fig, axes = plt.subplots(2, 2, figsize=(13.2, 9.0), dpi=240)
     fig.suptitle(
-        r"Chapter 10: Local Two-Boundary Bell Correlations (MI-Relaxed), Cosmic Horizon/DPI Barrier, $^{192}\mathrm{Os}$ Cutoff & BMV Fork",
+        r"Chapter 10: Local Two-Boundary Bell Correlations (MI-Relaxed), Cosmic Horizon/DPI Barrier, $^{192}\mathrm{Os}$ Cutoff & QGEM Fork",
         fontsize=10.9, fontweight="bold", color=NAVY, y=0.982,
     )
 
@@ -214,7 +214,7 @@ def make_fig102_bell(d: dict) -> None:
     ax.plot(deltas_deg, E_qm, color="#1A202C", lw=2.8, label=r"Quantum singlet $-\cos 2\Delta$ ($S = 2\sqrt{2}$)")
     ax.plot(deltas_deg, E_qm, color=TEAL, lw=2.0, ls="--",
             label=rf"Local ($v \leq c_0$) 2-boundary $\rho_{{\mathrm{{2B}}}}$ (err {tb['max_E_err']:.2e})")
-    ax.plot(deltas_deg, E_lin, color=CRIMSON, lw=1.7, ls=":", label=r"Past-only local SI ($S \leq 2$, [NO-GO])")
+    ax.plot(deltas_deg, E_lin, color=CRIMSON, lw=1.7, ls=":", label=r"Past-only local SI ($S \leq 2$, excluded)")
     ax.text(
         0.98, 0.05,
         f"Local Two-Boundary Audit ($v \\leq c_0$):\n"
@@ -232,12 +232,12 @@ def make_fig102_bell(d: dict) -> None:
     ax.set_title(r"(a) Local ($v \leq c_0$) Two-Boundary Measure vs. Past-Only SI")
     ax.legend(loc="upper left", framealpha=0.95, fontsize=7.1)
 
-    # (b) Cosmic Bell Horizon Bounce vs Shannon DPI [NO-GO]
+    # (b) Cosmic Bell Horizon Bounce vs Shannon DPI Barrier
     ax = axes[0, 1]
     Nsc = np.geomspace(1.0, 1.0e10, 180)
     for eps_val, col, lbl in [
-        (1e-2, CRIMSON, r"Noisy plasma ($\epsilon_{\mathrm{loss}} = 10^{-2}$, [NO-GO])"),
-        (1e-6, AMBER, r"Weakly coupled ($\epsilon_{\mathrm{loss}} = 10^{-6}$, [NO-GO])"),
+        (1e-2, CRIMSON, r"Noisy plasma ($\epsilon_{\mathrm{loss}} = 10^{-2}$, excluded)"),
+        (1e-6, AMBER, r"Weakly coupled ($\epsilon_{\mathrm{loss}} = 10^{-6}$, excluded)"),
         (1e-10, PURPLE, r"Ultra-quiet ($\epsilon_{\mathrm{loss}} = 10^{-10}$)"),
         (0.0, GREEN, r"Two-boundary / Beltrami ($\epsilon_{\mathrm{loss}} \equiv 0$)"),
     ]:
@@ -248,8 +248,8 @@ def make_fig102_bell(d: dict) -> None:
         "Cosmic Bell Horizon & DPI Audit:\n"
         f"  Rauch+18 overlap: $z = {cb['z_common']:.2f}$ ({cb['lookback_Gyr']:.2f} Gyr)\n"
         f"  Opposite CMB deficit: {round(cb['cmb_deficit_Mpc']):,} Mpc\n"
-        f"  Vacuum-floor bounce [MODEL]: $N_{{\\min}} = {cb['N_min_efolds']:.1f}$ e-folds\n"
-        r"  DPI ($N_{\mathrm{scat}} = 10^{10}$): $\epsilon_{\max} = 3.07\times 10^{-10}$ [NO-GO]",
+        f"  Vacuum-floor bounce model: $N_{{\\min}} = {cb['N_min_efolds']:.1f}$ e-folds\n"
+        r"  DPI ($N_{\mathrm{scat}} = 10^{10}$): $\epsilon_{\max} = 3.07\times 10^{-10}$ (barrier)",
         transform=ax.transAxes, ha="center", va="bottom", fontsize=6.8,
         bbox=dict(boxstyle="round,pad=0.26", fc="#FFF8EB", ec=AMBER, alpha=0.96),
     )
@@ -293,10 +293,10 @@ def make_fig102_bell(d: dict) -> None:
     ax.set_title(r"(c) Macroscopic $^{192}\mathrm{Os}$ Bell Cutoff vs. Microscopic Immunity")
     ax.legend(loc="center right", bbox_to_anchor=(0.99, 0.44), framealpha=0.95, fontsize=6.9)
 
-    # (d) Exact Dual-192Os BMV Entanglement Fork
+    # (d) Exact Dual-192Os QGEM Entanglement Fork
     ax = axes[1, 1]
     t_grid = np.linspace(0.0, 0.75, 250)
-    omega_bmv = ec["bmv"]["Omega_rad_s"]
+    omega_qgem = ec["bmv"]["Omega_rad_s"]
     paulis = [
         np.array([[0.0, 1.0], [1.0, 0.0]], dtype=np.complex128),
         np.array([[0.0, -1.0j], [1.0j, 0.0]], dtype=np.complex128),
@@ -305,8 +305,8 @@ def make_fig102_bell(d: dict) -> None:
     sy = paulis[1]
     sysy = np.kron(sy, sy)
 
-    def bmv_metrics(t_val: float, g_arm: float) -> tuple[float, float]:
-        phases = np.array([0.0, 0.0, 0.0, omega_bmv * t_val])
+    def qgem_metrics(t_val: float, g_arm: float) -> tuple[float, float]:
+        phases = np.array([0.0, 0.0, 0.0, omega_qgem * t_val])
         rho = np.zeros((4, 4), dtype=np.complex128)
         for i in range(4):
             ia, ib = (i >> 1) & 1, i & 1
@@ -322,8 +322,8 @@ def make_fig102_bell(d: dict) -> None:
 
     su, cu, sc_, cc = [], [], [], []
     for tv in t_grid:
-        s1, c1 = bmv_metrics(float(tv), g_env_os)
-        s2, c2 = bmv_metrics(float(tv), g_dp_os + g_env_os)
+        s1, c1 = qgem_metrics(float(tv), g_env_os)
+        s2, c2 = qgem_metrics(float(tv), g_dp_os + g_env_os)
         su.append(s1); cu.append(c1); sc_.append(s2); cc.append(c2)
 
     ax.plot(t_grid, su, color=NAVY, lw=2.3, label=rf"Unitary UPD $S_{{\mathrm{{Hor}}}}(t)$ (peak {bmv['S_Hor_unit_max']:.3f})")
@@ -334,18 +334,18 @@ def make_fig102_bell(d: dict) -> None:
     ax.axvline(ec["bmv"]["t_pi_s"], color=SLATE, lw=1.1, ls=":")
     ax.text(
         0.97, 0.44,
-        f"Dual-$^{{192}}\\mathrm{{Os}}$ BMV Fork:\n"
-        f"$D = {ec['bmv']['D_um']:.2f}\\,\\mu$m, $t_{{\\mathrm{{BMV}},\\pi}} = {ec['bmv']['t_pi_s']:.3f}$ s\n"
-        f"$\\Gamma_{{\\mathrm{{DP}}}}/\\Omega_{{\\mathrm{{BMV}}}} = {ec['bmv']['ratio']:.1f}$\n"
+        f"Dual-$^{{192}}\\mathrm{{Os}}$ QGEM Fork:\n"
+        f"$D = {ec['bmv']['D_um']:.2f}\\,\\mu$m, $t_{{\\mathrm{{QGEM}},\\pi}} = {ec['bmv']['t_pi_s']:.3f}$ s\n"
+        f"$\\Gamma_{{\\mathrm{{DP}}}}/\\Omega_{{\\mathrm{{QGEM}}}} = {ec['bmv']['ratio']:.1f}$\n"
         r"Lindblad no-sig $\|\Delta\rho_A\|_1 = 1.14\times 10^{-16}$",
         transform=ax.transAxes, ha="right", va="center", fontsize=7.2,
         bbox=dict(boxstyle="round,pad=0.28", fc="#FFF8EB", ec=AMBER, alpha=0.96),
     )
     ax.set_xlim(0.0, 0.75)
     ax.set_ylim(-0.08, 2.78)
-    ax.set_xlabel(r"BMV interaction time $t$ [s]")
+    ax.set_xlabel(r"QGEM interaction time $t$ [s]")
     ax.set_ylabel(r"Horodecki CHSH $S_{\mathrm{Hor}}(t)$ & Concurrence $C(t)$")
-    ax.set_title("(d) Exact BMV Entanglement Fork: Unitary UPD vs. Channel III")
+    ax.set_title("(d) Exact QGEM Entanglement Fork: Unitary UPD vs. Channel III")
     ax.legend(loc="center left", bbox_to_anchor=(0.02, 0.48), framealpha=0.95, fontsize=6.9)
 
     fig.tight_layout(rect=[0.0, 0.0, 1.0, 0.955])
@@ -370,7 +370,7 @@ def make_fig111_roadmap() -> None:
         ("LEGEND-1000\n" + r"($0\nu\beta\beta$ Majorana $< 15$ meV)", 2029.0, 2035.0, PURPLE, "Tier 1: Majorana"),
         ("LiteBIRD\n" + r"($r \sim 3\text{--}4\times 10^{-3}$ tensor floor)".replace(r"\text{--}", "\u2013"), 2031.0, 2035.5, NAVY, "Tier 1: Inflation"),
         ("ET / LISA\n" + r"($c_T = c$, QNM & SGWB)", 2032.0, 2035.5, NAVY, "Tier 1: Grav. Waves"),
-        (r"Cryo-Meissner $^{192}\mathrm{Os}$" + "\n(EC1 & BMV fork, 7.6 dec. TRL)", 2030.0, 2035.5, AMBER, "Tier 2: Macro-Quantum"),
+        (r"Cryo-Meissner $^{192}\mathrm{Os}$" + "\n(EC1 & QGEM fork, 7.6 dec. TRL)", 2030.0, 2035.5, AMBER, "Tier 2: Macro-Quantum"),
     ]
     y = np.arange(len(programs))[::-1]
     for yi, (lbl, t0, t1, col, _) in zip(y, programs):
@@ -385,9 +385,9 @@ def make_fig111_roadmap() -> None:
     from matplotlib.patches import Patch
     handles = [
         Patch(facecolor=NAVY, edgecolor="k", label="Core Gravity / Inflation / GW"),
-        Patch(facecolor=TEAL, edgecolor="k", label="Model F Galactic / LSS / DESI"),
+        Patch(facecolor=TEAL, edgecolor="k", label=r"IR $\mathcal{Q}_D$ Galactic / LSS / DESI"),
         Patch(facecolor=PURPLE, edgecolor="k", label="Boundary SM / Neutrino / nEDM"),
-        Patch(facecolor=AMBER, edgecolor="k", label="Tier-2 Optional Channel III / BMV"),
+        Patch(facecolor=AMBER, edgecolor="k", label="Tier-2 Optional Channel III / QGEM"),
     ]
     ax1.legend(handles=handles, loc="lower left", fontsize=7.0, framealpha=0.95)
 
@@ -399,10 +399,10 @@ def make_fig111_roadmap() -> None:
     open_items = np.array([2, 3, 6, 5, 3])
     xp = np.arange(len(parts))
     w = 0.56
-    ax2.bar(xp, derived, w, color=GREEN, edgecolor="k", lw=0.6, label="[DERIVED] Closures")
-    ax2.bar(xp, nogo, w, bottom=derived, color=CRIMSON, edgecolor="k", lw=0.6, label="[NO-GO] Proven Barriers")
-    ax2.bar(xp, model_post, w, bottom=derived + nogo, color=AMBER, edgecolor="k", lw=0.6, label="[MODEL]/[POSTULATE]")
-    ax2.bar(xp, open_items, w, bottom=derived + nogo + model_post, color=SLATE, edgecolor="k", lw=0.6, label="[OPEN] Frontiers")
+    ax2.bar(xp, derived, w, color=GREEN, edgecolor="k", lw=0.6, label="Analytical Closures")
+    ax2.bar(xp, nogo, w, bottom=derived, color=CRIMSON, edgecolor="k", lw=0.6, label="Exclusion Theorems")
+    ax2.bar(xp, model_post, w, bottom=derived + nogo, color=AMBER, edgecolor="k", lw=0.6, label="Effective Closures")
+    ax2.bar(xp, open_items, w, bottom=derived + nogo + model_post, color=SLATE, edgecolor="k", lw=0.6, label="Open Boundaries")
     ax2.set_xticks(xp)
     ax2.set_xticklabels(parts, fontsize=7.8)
     ax2.set_ylim(0, 31)

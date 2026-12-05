@@ -1,11 +1,12 @@
 cff-version: 1.2.0
-message: "If you use the Second Edition monograph, formula library, datasets, or simulation suites, please cite its permanent Zenodo Concept DOI."
-title: "Unified Phase Dynamics of Feynman Path Contours: Foundations of Emergent Gravitation, Relativistic Quantum Clocks, Constructive Yang-Mills Spectral Analysis, Covariant Dark Sector, and Precision Observational Benchmarks (Second Edition)"
-version: "Second Edition"
-date-released: "2026-12-02"
+message: "If you use the Research Treatise, Single-Action consolidation, formula library, datasets, or verification suites, please cite its permanent Zenodo Concept DOI."
+title: "Unified Phase Dynamics of Feynman Path Contours: Emergent Gravitation, Relativistic Quantum Clocks, Non-Perturbative Gauge Dynamics, Covariant Cosmology, Compact Objects, and Single-Action Unification"
+version: "2.2.1"
+date-released: "2026-12-05"
 doi: "10.5281/zenodo.24747001"
 license: "CC-BY-4.0"
 repository-code: "https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours"
+url: "https://doi.org/10.5281/zenodo.24747001"
 authors:
   - family-names: "Pavliuk"
     given-names: "Hryhorii"
@@ -15,6 +16,7 @@ keywords:
   - Feynman path integral
   - holonomy
   - emergent gravity
+  - Anselmi fakeon unitarity
   - Yang-Mills mass gap
   - reflection positivity
   - modified gravity
@@ -26,14 +28,15 @@ keywords:
   - quantum gravity
 references:
   - type: article
-    title: "Covariant Model F Across All Scales: SPARC Galaxies, DESI DR2 Unimodular Diffusion, 3D Particle-Mesh Dynamics, CMB Lensing, and nuHDM Benchmark"
-    authors:
-      - family-names: "Pavliuk"
-        given-names: "Hryhorii"
-    doi: "10.5281/zenodo.24788213"
-  - type: article
     title: "Single-Action Emergent Gravity: All-Loop Fakeon Unitarity, Spinning Regular Kerr Black Holes, Covariant Raychaudhuri 3D Screening, dS4 Horizon Bounds, and SO(10) / Voronoi Standard Model Closures"
     authors:
       - family-names: "Pavliuk"
         given-names: "Hryhorii"
+    version: "2.3.2"
     doi: "10.5281/zenodo.24799502"
+  - type: article
+    title: "Covariant IR Q_D Phase Medium Across All Scales: SPARC Galaxies, DESI DR2 Unimodular Diffusion, 3D Particle-Mesh Dynamics, CMB Lensing, and nuHDM Benchmark"
+    authors:
+      - family-names: "Pavliuk"
+        given-names: "Hryhorii"
+    doi: "10.5281/zenodo.24788213"

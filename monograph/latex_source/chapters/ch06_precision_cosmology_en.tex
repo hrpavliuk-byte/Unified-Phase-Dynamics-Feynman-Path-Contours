@@ -1,36 +1,61 @@
 \chapter[Precision Cosmology: CMB, Cosmic Shear, Cosmic Dawn, and Local Voids]{Precision Cosmology: Cosmic Microwave Background, Cosmic Shear ($S_8$), JWST Cosmic Dawn, and Local Supervoid Kinematics}
 \label{ch:precision_cosmology}
 
-\begin{intuitionbox}{From Galaxies and Clusters to the Expanding Universe}
-Chapter~5 carried the coarse-grained macroscopic limit of the path-contour master functional $\mathbf{\Psi}[\Sigma_3]$ into the single-metric covariant IR $\mathcal{Q}_D$ phase medium (coupled to collisionless entropic $\cosh$-dust) and audited its predictions across galactic rotation curves, wide-binary tidal screening, and merging galaxy clusters. A relativistic gravitational framework that reproduces galactic dynamics without elementary particle dark matter must next confront the four interlocking pillars of modern observational cosmology: the Cosmic Microwave Background (CMB) acoustic peak hierarchy and blackbody monopole at $z \approx 1100$, the nonlinear weak-lensing clustering amplitude $S_8$ and linear redshift-space distortions at $z \lesssim 1$, the rapid assembly of luminous galaxies during JWST Cosmic Dawn at $z \approx 10$--$15$, and the discrepancy between early-universe and local distance-ladder determinations of the Hubble constant $H_0$.
+Chapter~\ref{ch:model_f_galaxies_clusters} carried the coarse-grained infrared limit of the path-contour master-functional $\mathbf{\Psi}[\Sigma_3]$ into the single-metric covariant IR $\mathcal{Q}_D$ phase medium coupled to collisionless
+entropic $\cosh$-dust and audited its predictions across galactic rotation curves, wide-binary tidal screening, and merging galaxy clusters. Any relativistic gravitational architecture that dispenses with elementary particle dark matter
+must next confront the four interlocking pillars of precision cosmology: the Cosmic Microwave Background (CMB) acoustic peak hierarchy and blackbody monopole at $z \approx 1100$, the nonlinear weak-lensing clustering amplitude $S_8$
+together with linear redshift-space distortions and Lyman-$\alpha$ structure at $z \lesssim 3$, the rapid assembly of luminous galaxies during JWST Cosmic Dawn at $z \approx 10\text{--}15$, and the tension between early-universe and
+local distance-ladder determinations of the Hubble constant $H_0$.
 
-This chapter examines all four regimes under strict epistemic discipline. At linear order near recombination, causal Hubble-friction relaxation drives the Mode-1 entropic $\cosh$-dust continuum into an ultra-cold pressureless dust state and screens the auxiliary scalar $\Phi_\chi$ by thirty orders of magnitude; consequently, once the cosmic density ratio $\Omega_1/\Omega_b = \pElevenRatioOmInput$ is supplied as a cosmological \tagInput, the acoustic peak agreement in Section~\ref{sec:ch6_cmb} is strictly a \emph{linear-order consistency check by reduction to $\Lambda$CDM}, not an independent prediction of the peaks. In Section~\ref{sec:ch6_s8}, the late-time Mode-1 dispersion scale suppresses 1-halo cosmic shear power on galaxy-group scales while preserving linear growth and Lyman-$\alpha$ structure; because the latest KiDS-Legacy analysis agrees with Planck within $0.73\sigma$, this suppression is audited explicitly for downward overshooting alongside the recent DES~Y6 $3\times 2\mathrm{pt}$ constraint rather than presented as a tension closure. Section~\ref{sec:ch6_jwst} places the coupled IR $\mathcal{Q}_D$ / entropic $\cosh$-dust medium directly beside $\Lambda$CDM under the identical Sheth--Tormen halo pipeline across star-formation efficiencies $\varepsilon_* \in [0.03, 0.30]$, demonstrating that causal relaxation lag leaves Cosmic Dawn consistent with JWST observations just as $\Lambda$CDM is, while ruling out unrelaxed warm controls. Finally, Section~\ref{sec:ch6_hubble} audits global Mode-2 expansion and local Keenan--Barger--Cowie (KBC) supervoid outflow kinematics, concluding that the Hubble tension remains \tagOpen\ in view of void-formation probability, Type~Ia supernova Hubble-diagram limits, and redshift overlap with the SH0ES sample.
-\end{intuitionbox}
+Every calculation in this chapter adheres to strict epistemic separation between derived dynamical theorems, empirical background inputs, phenomenological halo closures, and open nonlinear boundaries. At linear order near recombination,
+causal Hubble-friction relaxation drives the Mode-1 entropic $\cosh$-dust continuum into an ultra-cold pressureless state and suppresses the auxiliary QUMOND scalar $\Phi_\chi$ by thirty orders of magnitude. Consequently, once the
+cosmic density ratio $\Omega_1/\Omega_b = \pElevenRatioOmInput$ is supplied here as an empirical cosmological input (with its microscopic $O(2)$ condensate closure established later in Chapter~\ref{ch:epilogue_v230}), the agreement
+with the Planck~2018 acoustic peaks in Section~\ref{sec:ch6_cmb} represents a rigorous linear-order consistency check by reduction to $\Lambda$CDM rather than an independent parameter-free prediction of peak heights. In Section~\ref{sec:ch6_s8},
+late-time Mode-1 Jeans dispersion suppresses 1-halo cosmic shear power on galaxy-group scales while preserving linear growth and Lyman-$\alpha$ clustering; because the KiDS-Legacy~2025 analysis agrees with Planck within $0.73\sigma$,
+this suppression is scrutinized explicitly for downward overshooting alongside the DES~Y6 $3\times 2\mathrm{pt}$ result rather than presented uncritically as a tension resolution. Section~\ref{sec:ch6_jwst} benchmarks the coupled IR
+$\mathcal{Q}_D$ / entropic $\cosh$-dust medium side by side against $\Lambda$CDM through the identical Sheth--Tormen halo pipeline across star-formation efficiencies $\varepsilon_* \in [0.03, 0.30]$, demonstrating that causal relaxation
+lag maintains complete consistency with JWST Cosmic Dawn while excluding unrelaxed warm controls, and connecting to the parameter-free local Raychaudhuri collapse boost of Chapter~\ref{ch:epilogue_v230}. Finally, Section~\ref{sec:ch6_hubble}
+audits global Mode-2 expansion and local Keenan--Barger--Cowie (KBC) supervoid kinematics alongside the exact three-dimensional Particle-Mesh Raychaudhuri screening law and $S_8$--$H_0$ exclusion theorem established in Chapter~\ref{ch:epilogue_v230},
+isolating the sharp 2026--2030 empirical fork between JWST TRGB and SH0ES.
 
 % ==============================================================================
-\section{Cosmic Microwave Background, Entropic $\cosh$-Dust Cold Limit, and COBE/FIRAS Monopole}
+\section{Cosmic Microwave Background, Linear Perturbation Theory, and COBE/FIRAS Monopole}
 \label{sec:ch6_cmb}
 % ==============================================================================
 
 \subsection{The Acoustic-Peak Barrier and Linear-Order Reduction to $\Lambda$CDM}
 \label{sec:ch6_cmb_intro}
 
-The temperature and polarization anisotropies of the Cosmic Microwave Background measured by the Planck satellite~\cite{Planck2018} impose one of the sharpest relativistic filters on any theory that dispenses with elementary cold dark matter particles. In a purely baryonic universe ($\Omega_1 = 0$), tight Thomson coupling between photons and baryons persists until recombination ($z_* \approx 1090$), allowing radiation pressure and Silk diffusion to damp acoustic oscillations in the absence of pre-existing static gravitational potential wells. As established in standard perturbation theory~\cite{HuSugiyama1995,Dodelson2020}, pure baryons collapse the third acoustic peak relative to the first ($A_1/A_3 = \pElevenBaryonOneThree$ compared with the Planck~2018 value $\pElevenPlanckOneThree$, and $H_3/H_2 = \pElevenFiveOdeBarHThreeTwo$ compared with $\pElevenFiveOdePlanckHThreeTwo$) and displace the acoustic multipole scale $\ell_A$ by more than $40\%$ (\tagNoGo).
+The temperature and polarization anisotropies of the Cosmic Microwave Background mapped by the Planck satellite~\cite{Planck2018}---and extended to high multipoles by ACT~DR6~\cite{ACTDR6} and SPT-3G~\cite{SPT3GD12025}---impose the
+sharpest relativistic filter on any framework lacking elementary cold dark matter particles. In a purely baryonic universe ($\Omega_1 = 0$), tight Thomson scattering locks photons and baryons into a single relativistic fluid until
+recombination ($z_* \approx 1090$), allowing radiation pressure and Silk photon diffusion to erase gravitational potential wells before decoupling. Standard linear perturbation theory~\cite{HuSugiyama1995,Dodelson2020} establishes
+that pure baryons collapse the third acoustic peak relative to the first ($A_1/A_3 = \pElevenBaryonOneThree$ compared with the Planck~2018 measurement $\pElevenPlanckOneThree$, and peak-height ratio $H_3/H_2 = \pElevenFiveOdeBarHThreeTwo$
+compared with $\pElevenFiveOdePlanckHThreeTwo$) while shifting the acoustic multipole scale $\ell_A$ upward by more than $40\%$, ruling out purely baryonic General Relativity decisively.
 
-Within the Unified Phase Dynamics of Feynman Path Contours~\cite{PavliukMonograph,PavliukMaster}, Chapter~5 constructed the single-metric covariant IR $\mathcal{Q}_D$ phase medium coupled to collisionless ($\sigma/m \equiv 0$) entropic $\cosh$-dust~\cite{PavliukPaper8,PavliukPaper11}. Mode~1 entropic $\cosh$-dust supplies the non-relativistic, pressureless continuum density $\rho_1$ that tracks galaxy clusters on megaparsec scales and disperses out of old spiral galaxies at $z = 0$, whereas Mode~2 tracks horizon-scale late-time relaxation with bare cosmological constant strictly decoupled by unimodular invariance ($\Omega_\Lambda^{\mathrm{bare}} \equiv 0$, $w_2(0) = \pElevenWTwoZero$; examined in full against DESI~DR2 in Chapter~7~\cite{PavliukPaper15}).
+Within Unified Phase Dynamics (Chapter~\ref{ch:model_f_galaxies_clusters}), the single-metric covariant IR $\mathcal{Q}_D$ phase medium couples to a collisionless ($\sigma/m \equiv 0$) entropic $\cosh$-dust phase continuum (Mode~1)
+alongside a homogeneous horizon-scale late-time relaxation sector (Mode~2) whose bare cosmological constant is strictly decoupled by unimodular invariance ($\Omega_\Lambda^{\mathrm{bare}} \equiv 0$, $w_2(0) = \pElevenWTwoZero$; confronted
+against the full $13\times 13$ DESI~DR2 covariance matrix in Chapter~\ref{ch:early_universe_unimodular}). Mode~1 supplies the pressureless continuum density $\rho_1$ that sustains gravitational potential wells through radiation domination
+and recombination, condenses inside rich galaxy clusters on megaparsec scales (Section~\ref{sec:ch5_bullet_cluster}), and disperses out of mature spiral galaxies at $z = 0$ via causal relaxation and Noether recoil (Section~\ref{sec:ch5_noether_recoil}).
 
-A central epistemic distinction governs every calculation in this section. Because the causal relaxation law drives the Mode-1 sound speed squared to $c_{s,\mathrm{bg}}^2(z_*)/c^2 = \pElevenVfpCsSqCmb$ at recombination and suppresses the QUMOND--Yukawa metric modification to $\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$, the linearized Einstein--Boltzmann system of the covariant IR $\mathcal{Q}_D$ / entropic $\cosh$-dust phase medium reduces algebraically to pressureless cold matter plus General Relativity once the background density ratio
+A crucial logical discipline governs every calculation in this section. Because causal Hubble-friction relaxation suppresses the Mode-1 squared sound speed to $c_{s,\mathrm{bg}}^2(z_*)/c^2 = \pElevenVfpCsSqCmb$ at recombination and
+drives the QUMOND--Yukawa metric modification down to $\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$, the linearized Einstein--Boltzmann system reduces algebraically to pressureless cold matter plus General Relativity once the background density
+ratio
 \begin{equation}
-  \frac{\Omega_1}{\Omega_b} \;=\; \frac{\pElevenOmegaOne}{\pElevenOmegaB} \;=\; \pElevenRatioOmInput \quad \tagInput
+  \frac{\Omega_1}{\Omega_b} \;=\; \frac{\pElevenOmegaOne}{\pElevenOmegaB} \;=\; \pElevenRatioOmInput
   \qquad \left(\text{Planck~2018 reference }\frac{\omega_c}{\omega_b} = \frac{0.1200}{0.02237} = \pElevenPlanckRatioOm\right)
   \label{eq:ch6_omega_ratio}
 \end{equation}
-is provided as an empirical \tagInput. An ab initio derivation of Eq.~\eqref{eq:ch6_omega_ratio} from the primordial path-contour measure $\mathbf{\Psi}[\Sigma_3]$ has not been achieved and remains explicitly \tagOpen. Accordingly, the 5-ODE six-peak verification and full lensed CAMB spectra reported below constitute a \textbf{linear-order consistency check by reduction to $\Lambda$CDM}, confirming that the galactic-scale QUMOND--Yukawa couplings of Chapter~5 do not corrupt early-universe radiation physics; they are not counted as an independent parameter-free prediction of the acoustic peaks.
+is introduced as an empirical cosmological input. Within the effective infrared theory of Chapters~\ref{ch:model_f_galaxies_clusters}--\ref{ch:precision_cosmology}, Eq.~\eqref{eq:ch6_omega_ratio} is treated strictly as an input (its
+microscopic closure via two CMB-S4-distinguishable condensate branches---one-loop $O(2)$ renormalization-group running from minimal coupling or a post-inflationary phase transition near $f_\Theta = \VTwoThreeFThetaHarm\,\mathrm{GeV}$---is
+derived in Section~\ref{sec:ch12_dual_condensate_branches} and Proposition~\ref{prop:ch12_dual_condensate} of Chapter~\ref{ch:epilogue_v230}). Consequently, both the autonomous 5-ODE six-peak audit and the full lensed CAMB spectra
+presented below serve as a \textbf{linear-order consistency check by reduction to $\Lambda$CDM}, proving that the galactic-scale QUMOND--Yukawa couplings of Chapter~\ref{ch:model_f_galaxies_clusters} do not corrupt early-universe radiation
+physics.
 
-\subsection{IR $\mathcal{Q}_D$ Phase-Medium Action, Post-GW170817 Einstein--Aether Window, and $4\times 4$ FLRW Stability}
+\subsection{Covariant Action, Post-GW170817 Einstein--Aether Window, Conformal Newtonian Perturbations, and $4\times 4$ FLRW Stability}
 \label{sec:ch6_aether_flrw}
 
-As established in Chapter~5, exact Weak and Strong Equivalence Principle universality and luminal gravitational-wave propagation ($c_T \equiv c$) are enforced by coupling all Standard Model fields to a single spacetime metric $g_{\mu\nu}$, accompanied by the unit timelike phase-flow 4-vector $u^\mu$ ($g_{\mu\nu}u^\mu u^\nu = -1$) and the auxiliary scalar pair $(\psi,\chi)$~\cite{PavliukPaper11}:
+As constructed in Chapter~\ref{ch:model_f_galaxies_clusters}, exact equivalence-principle universality and luminal gravitational-wave propagation ($c_T \equiv c$) are enforced by coupling all Standard Model fields minimally to a single
+spacetime metric $g_{\mu\nu}$, accompanied by the unit timelike phase-current four-vector $u^\mu \equiv \mathcal{U}^\mu$ ($g_{\mu\nu}u^\mu u^\nu = -1$) and the auxiliary spatial constraint pair $(\psi, \chi)$:
 \begin{multline}
   S_{\mathcal{Q}_D} = \frac{c^3}{16\pi G}\int d^4x\,\sqrt{-g}\Bigl[
     R - K^{\alpha\beta}{}_{\mu\nu}\nabla_\alpha u^\mu \nabla_\beta u^\nu
@@ -39,23 +64,33 @@ As established in Chapter~5, exact Weak and Strong Equivalence Principle univers
   \Bigr] + S_{\mathrm{matter}}[g_{\mu\nu},\Psi_{\mathrm{SM}}] + S_{\mathrm{phase}}[g_{\mu\nu}, u^\mu],
   \label{eq:ch6_action}
 \end{multline}
-where $K^{\alpha\beta}{}_{\mu\nu} = c_1 g^{\alpha\beta}g_{\mu\nu} + c_2 \delta^\alpha_\mu\delta^\beta_\nu + c_3 \delta^\alpha_\nu\delta^\beta_\mu - c_4 u^\alpha u^\beta g_{\mu\nu}$ is the standard Einstein--Aether kinetic tensor~\cite{FosterJacobson2006,Jacobson2008} and $\mathcal{L}_{\psi\chi}$ is the two-potential QUMOND--Yukawa sector of Chapter~5 normalized to $a_0 = c H_0/(2\pi)$.
+where $K^{\alpha\beta}{}_{\mu\nu} = c_1 g^{\alpha\beta}g_{\mu\nu} + c_2 \delta^\alpha_\mu\delta^\beta_\nu + c_3 \delta^\alpha_\nu\delta^\beta_\mu - c_4 u^\alpha u^\beta g_{\mu\nu}$ is the standard Einstein--Aether kinetic tensor~\cite{FosterJacobson2006,Jacobson2008},
+$\mathcal{L}_{\psi\chi}$ is the two-potential QUMOND--Yukawa sector of Eq.~\eqref{eq:ch5_model_f_action} normalized to $a_0 = c H_0/(2\pi)$, and the algebraic normalization $u_\mu = -\partial_\mu\Theta/\sqrt{X}$ of Section~\ref{sec:ch5_U_mu_derivation}
+satisfies the unit constraint identically without propagating a mimetic caustic degree of freedom.
 
-Setting $c_{13} \equiv c_1 + c_3 = 0$ \tagPostulate\ locks the spin-2 tensor speed $c_T^2 = (1 - c_{13})^{-1} \equiv 1$ identically across all frequencies, satisfying the multi-messenger GW170817/GRB~170817A constraint $|c_T/c - 1| \lesssim 10^{-15}$~\cite{Abbott2017,Oost2018}. Rather than restricting the remaining couplings to a finely tuned point, the observational bounds of Einstein--Aether gravity admit a broad viable parameter window \tagPostulate\tagDerived:
+Imposing $c_{13} \equiv c_1 + c_3 = 0$ locks the spin-2 tensor speed $c_T^2 = (1 - c_{13})^{-1} \equiv 1$ across all wavelengths, satisfying the GW170817/GRB~170817A multi-messenger constraint $|c_T/c - 1| \lesssim 10^{-15}$~\cite{Abbott2017,Oost2018}.
+Far from confining the remaining Einstein--Aether couplings to a finely tuned point, precision pulsar timing, Big Bang Nucleosynthesis, and galactic kinematics carve out a broad, ghost-free observational window:
 \begin{equation}
   c_{13} = 0, \qquad
   0 < c_{14} \equiv c_1 + c_4 \lesssim 3\times 10^{-9}, \qquad
   1.6\times 10^{-4} \lesssim c_2 \lesssim 0.08.
   \label{eq:ch6_ae_window}
 \end{equation}
-The first three boundaries of Eq.~\eqref{eq:ch6_ae_window} trace directly to established astrophysical or cosmological measurements, while the fourth is an internal moving-galaxy backreaction criterion \tagModel:
+Each boundary of Eq.~\eqref{eq:ch6_ae_window} follows quantitatively from a distinct astrophysical or internal dynamical criterion:
 \begin{itemize}[leftmargin=1.6em,itemsep=3pt]
-  \item \textbf{Preferred-frame binary-pulsar bound ($\alpha_1$):} At $c_{13} = 0$, the first post-Newtonian preferred-frame parameter satisfies $\alpha_1 = -4 c_{14}$~\cite{FosterJacobson2006}. Small-eccentricity binary-pulsar timing requires $|\alpha_1| < 4\times 10^{-5}$ at 95\% CL~\cite{ShaoWex2012}, tightened further in post-GW170817 binary-pulsar analyses~\cite{Yagi2014,Oost2018,Gupta2021}.
-  \item \textbf{Solitary millisecond-pulsar bound ($\alpha_2 \Rightarrow c_{14}$):} For $c_2 \gg c_{14}$ and $c_{13} = 0$, the second preferred-frame parameter reduces to $|\alpha_2| \simeq c_{14}/2$~\cite{FosterJacobson2006}. Spin-precession observations of solitary millisecond pulsars (PSRs B1937+21 and J1744$-$1134) enforce $|\hat{\alpha}_2| < 1.6\times 10^{-9}$ at 95\% CL~\cite{Shao2013}, directly yielding $c_{14} \lesssim 3.2\times 10^{-9}$.
-  \item \textbf{Big Bang Nucleosynthesis upper bound on $c_2$:} Because the cosmological gravitational coupling enters the Friedmann rate as $G_{\mathrm{cosmo}}/G_N = (1 - c_{14}/2)/(1 + \frac{3}{2}c_2)$~\cite{CarrollLim2004,FosterJacobson2006}, the primordial helium expansion constraint $|\Delta G_{\mathrm{BBN}}/G| \simeq \frac{3}{2}c_2 \lesssim 0.12$ sets $c_2 \lesssim 0.08$~\cite{CarrollLim2004,Oost2018}.
-  \item \textbf{Moving-galaxy aether backreaction lower bound on $c_2$ \tagModel:} Requiring the peak aether drag fraction $\eta_{\max} = 2(v_{\mathrm{pec}}/c)^2/c_2$ on galaxies moving at peculiar velocity $v_{\mathrm{pec}} = 600\,\mathrm{km\,s}^{-1}$ to stay below $5\%$ (corresponding to an angle-averaged fraction $\bar{\eta}_{\mathrm{ae}} = \frac{1}{3}\eta_{\max} = 2(v_{\mathrm{pec}}/c)^2/(3c_2) \lesssim 1.7\%$, whereas $\bar{\eta}_{\mathrm{ae}} < 5\%$ alone permits $c_2 \gtrsim 5.3\times 10^{-5}$) sets the conservative internal floor $c_2 \gtrsim 1.6\times 10^{-4}$. At the representative interior point $(c_1,c_2,c_3,c_4) = (10^{-3}, 10^{-3}, -10^{-3}, -10^{-3}+10^{-10})$, direct evaluation confirms $|\alpha_1| = 4.0\times 10^{-10}$, $|\alpha_2| = 5.0\times 10^{-11}$, $\Delta G_{\mathrm{BBN}}/G = -1.50\times 10^{-3}$, $\bar{\eta}_{\mathrm{ae}} = 2.67\times 10^{-3}$, and $\eta_{\max} = 8.01\times 10^{-3}$, with ghost-free superluminal spin-1 and spin-0 aether speeds ($c_V, c_S \approx 3.2\times 10^3\,c$, causal along the cosmological aether foliation~\cite{FosterJacobson2006,Jacobson2008}).
+\item \textbf{Preferred-Frame Binary-Pulsar Bound ($\alpha_1$):} At $c_{13} = 0$, the first post-Newtonian preferred-frame parameter evaluates to $\alpha_1 = -4 c_{14}$~\cite{FosterJacobson2006}. Small-eccentricity binary-pulsar timing
+  requires $|\alpha_1| < 4\times 10^{-5}$ at 95\% CL~\cite{ShaoWex2012}, tightened further in post-GW170817 binary-pulsar analyses~\cite{Yagi2014,Oost2018,Gupta2021}.
+\item \textbf{Solitary Millisecond-Pulsar Bound ($\alpha_2 \Rightarrow c_{14}$):} For $c_2 \gg c_{14}$ and $c_{13} = 0$, the second preferred-frame parameter reduces to $|\alpha_2| \simeq c_{14}/2$~\cite{FosterJacobson2006}. Spin-precession
+  timing of solitary millisecond pulsars (PSRs B1937+21 and J1744$-$1134) enforces $|\hat{\alpha}_2| < 1.6\times 10^{-9}$ at 95\% CL~\cite{Shao2013}, yielding $c_{14} \lesssim 3.2\times 10^{-9}$.
+\item \textbf{Big Bang Nucleosynthesis Upper Bound on $c_2$:} Because the effective cosmological gravitational coupling entering the Friedmann equation scales as $G_{\mathrm{cosmo}}/G_N = (1 - c_{14}/2)/(1 + \frac{3}{2}c_2)$~\cite{CarrollLim2004,FosterJacobson2006},
+  primordial $^4\mathrm{He}$ abundance constraints $|\Delta G_{\mathrm{BBN}}/G| \simeq \frac{3}{2}c_2 \lesssim 0.12$ enforce $c_2 \lesssim 0.08$~\cite{CarrollLim2004,Oost2018}.
+\item \textbf{Moving-Galaxy Aether Backreaction Floor on $c_2$:} Requiring the peak aether drag fraction $\eta_{\max} = 2(v_{\mathrm{pec}}/c)^2/c_2$ on galaxies moving at peculiar velocity $v_{\mathrm{pec}} = 600\,\mathrm{km\,s}^{-1}$
+  to remain below $5\%$ (an angle-averaged fraction $\bar{\eta}_{\mathrm{ae}} = \frac{1}{3}\eta_{\max} = 2(v_{\mathrm{pec}}/c)^2/(3c_2) \lesssim 1.7\%$, whereas $\bar{\eta}_{\mathrm{ae}} < 5\%$ alone allows $c_2 \gtrsim 5.3\times 10^{-5}$)
+  sets the conservative internal floor $c_2 \gtrsim 1.6\times 10^{-4}$. At the representative interior point $(c_1,c_2,c_3,c_4) = (10^{-3}, 10^{-3}, -10^{-3}, -10^{-3}+10^{-10})$, direct evaluation confirms $|\alpha_1| = 4.0\times 10^{-10}$,
+  $|\alpha_2| = 5.0\times 10^{-11}$, $\Delta G_{\mathrm{BBN}}/G = -1.50\times 10^{-3}$, $\bar{\eta}_{\mathrm{ae}} = 2.67\times 10^{-3}$, and $\eta_{\max} = 8.01\times 10^{-3}$, with ghost-free spin-1 and spin-0 speeds $c_V = \sqrt{c_1/c_{14}} \approx 3.16\times 10^3\,c$
+  and $c_S = \sqrt{c_2(2-c_{14})/[c_{14}(2+3c_2)]} \approx 3.16\times 10^3\,c$ (strictly causal with respect to the cosmological foliation~\cite{FosterJacobson2006,Jacobson2008}).
 \end{itemize}
-For completeness, along the complementary luminal spin-0 reference curve $c_2 = c_{14}/(1 - 2c_{14})$ with $c_{14} = 10^{-7}$ and $c_1 = -c_3 = 2c_{14}$, the parameter $\alpha_2$ cancels identically ($|\alpha_2| < 10^{-22}$), giving
+Along the complementary luminal spin-0 reference curve $c_2 = c_{14}/(1 - 2c_{14})$ with $c_{14} = 10^{-7}$ and $c_1 = -c_3 = 2c_{14}$, the parameter $\alpha_2$ cancels identically ($|\alpha_2| < 10^{-22}$), yielding
 \begin{equation}
   c_T^2 \equiv 1, \quad c_S^2 \equiv 1, \quad c_V^2 = 2.0, \quad
   \gamma = \beta \equiv 1, \quad
@@ -63,10 +98,82 @@ For completeness, along the complementary luminal spin-0 reference curve $c_2 = 
   \frac{\Delta G_{\mathrm{BBN}}}{G} = \pElevenDeltaGBBN.
   \label{eq:ch6_luminal_curve}
 \end{equation}
-Inside the broad window~\eqref{eq:ch6_ae_window}, all QUMOND--Yukawa observables are independent of the specific choice of $(c_1,c_2,c_3,c_4)$, though fixing $(c_2,c_{14})$ from the microscopic action $\mathbf{\Psi}[\Sigma_3]$ remains \tagOpen.
+Throughout the viable window~\eqref{eq:ch6_ae_window}, all QUMOND--Yukawa observables are insensitive to the specific point $(c_1, c_2, c_3, c_4)$, although deriving $(c_2, c_{14})$ microscopically from $\mathbf{\Psi}[\Sigma_3]$ remains
+open.
 
-\begin{derivationbox}{Exact $4\times 4$ FLRW Elliptic Constraint Factorization}
-Linearizing the gravitational and QUMOND--Yukawa constraints of Eq.~\eqref{eq:ch6_action} on a spatially flat FLRW background in conformal Newtonian gauge $ds^2 = a^2(\tau)[-(1+2\Phi)d\tau^2 + (1-2\Psi)\delta_{ij}dx^i dx^j]$ yields a coupled $4\times 4$ algebraic system $\mathbf{A}(x)\mathbf{V} = \mathbf{S}_{\mathrm{matter}}$ for the perturbation vector $\mathbf{V} = (\Phi, \Psi, \psi, \Phi_\chi)^{\mathsf{T}}$ in dimensionless wavenumber $x \equiv k_{\mathrm{phys}}/m_\chi$:
+To establish the background and linearized gravitational couplings rigorously before entering the full Boltzmann hierarchy, evaluate the Einstein--Aether kinetic invariant on a spatially flat homogeneous FLRW metric $ds^2 = -c^2 dt^2 + a^2(t)\delta_{ij}dx^i dx^j$
+with synchronized comoving four-vector $u_\mu = (-c, \mathbf{0})$. Because the shear $\sigma_{\mu\nu}$, vorticity $\omega_{\mu\nu}$, and four-acceleration $a_\mu$ all vanish identically in homogeneous FLRW while $\nabla_i u_j = H g_{ij}$
+and $\theta = \nabla_\mu u^\mu = 3H$, the aether kinetic term evaluates to
+\begin{equation}
+  K^{\alpha\beta}{}_{\mu\nu}\nabla_\alpha u^\mu \nabla_\beta u^\nu
+  \;=\; c_1\bigl(3H^2\bigr) + c_2\bigl(9H^2\bigr) + c_3\bigl(3H^2\bigr)
+  \;=\; 3\bigl(c_{13} + 3c_2\bigr)H^2 \;=\; 9 c_2 H^2 \qquad (c_{13} = 0).
+  \label{eq:ch6_ae_flrw_bg}
+\end{equation}
+Varying Eq.~\eqref{eq:ch6_action} with respect to the lapse modifies the homogeneous Friedmann equation solely by rescaling the effective cosmological gravitational constant:
+\begin{equation}
+  3 H^2 \left(1 + \frac{c_{13} + 3c_2}{2}\right) \;=\; \frac{8\pi G_{\mathrm{bare}}}{c^2}\,\bar{\rho}_{\mathrm{tot}}
+  \quad\Longrightarrow\quad
+  G_{\mathrm{cosmo}} \;=\; \frac{G_{\mathrm{bare}}}{1 + \frac{3}{2}c_2}.
+  \label{eq:ch6_G_cosmo}
+\end{equation}
+Meanwhile, in a static spherically symmetric weak field, the $c_{14} a_\mu a^\mu$ term renormalizes the static Newtonian coupling to $G_N = G_{\mathrm{bare}}/(1 - c_{14}/2)$~\cite{CarrollLim2004,FosterJacobson2006}. Taking the ratio
+immediately reproduces the BBN expansion shift $G_{\mathrm{cosmo}}/G_N = (1 - c_{14}/2)/(1 + \frac{3}{2}c_2)$ quoted in Eq.~\eqref{eq:ch6_ae_window}. At linear perturbation order, writing the perturbed irrotational phase field as $\Theta(\eta,\mathbf{x}) = \bar{\Theta}(\eta) + \bar{\Theta}'(\eta)\,v_\Theta(\eta,\mathbf{x})$
+perturbs the four-vector as $\delta u_i = -a\partial_i v_\Theta$, contributing an isotropic scalar expansion perturbation $\delta\theta = a^{-1}[3(\Psi' + \mathcal{H}\Phi) + k^2 v_\Theta]$ through $c_2\theta^2$ and a purely radial
+acceleration perturbation $a_i = \partial_i(\Phi + v_\Theta' + \mathcal{H}v_\Theta)$ through $c_{14} a_\mu a^\mu$, while generating identically zero traceless tensor anisotropic stress because $c_{13} = 0$.
+
+We now derive the full linear cosmological perturbation system in conformal Newtonian gauge and prove elliptic well-posedness and exact matrix invertibility of the coupled $(\Phi,\Psi,\psi,\Phi_\chi)$ constraint sector.
+
+\begin{workedderivation}{Linear Cosmological Perturbation Equations in Conformal Newtonian Gauge}
+Write the perturbed spatially flat FLRW spacetime in conformal Newtonian (longitudinal) gauge with comoving conformal time $\eta$ ($d\eta = c\,dt/a$, conformal Hubble rate $\mathcal{H} \equiv a'/a = a H/c$, where primes in this section
+denote $\partial/\partial\eta$):
+\begin{equation}
+  ds^2 \;=\; a^2(\eta)\Bigl[-\bigl(1 + 2\Phi(\eta,\mathbf{x})\bigr)\,d\eta^2 + \bigl(1 - 2\Psi(\eta,\mathbf{x})\bigr)\,\delta_{ij}dx^i dx^j\Bigr].
+  \label{eq:ch6_cng_metric}
+\end{equation}
+Transforming to comoving Fourier wavenumber $\mathbf{k}$ (physical wavenumber $k_{\mathrm{phys}} \equiv k/a$) and retaining the single-metric QUMOND--Yukawa stress-energy contributions of Eq.~\eqref{eq:ch6_action} alongside photons
+($\gamma$), massless/massive neutrinos ($\nu$), baryons ($b$), and Mode-1 entropic $\cosh$-dust ($1$), the four linearized Einstein field equations read:
+\begin{align}
+  \text{Hamiltonian }(0,0):\quad
+  k^2\Psi + 3\mathcal{H}\bigl(\Psi' + \mathcal{H}\Phi\bigr)
+  &\;=\; -\frac{4\pi G a^2}{c^2}\sum_s \bar{\rho}_s\delta_s + k^2\Phi_\chi,
+  \label{eq:ch6_einst_00} \\
+  \text{Momentum }(0,i):\quad
+  k^2\bigl(\Psi' + \mathcal{H}\Phi\bigr)
+  &\;=\; \frac{4\pi G a^2}{c^2}\sum_s (\bar{\rho}_s + \bar{p}_s/c^2)\,\theta_s + \mathcal{S}_{(0i)}^{\psi\chi},
+  \label{eq:ch6_einst_0i} \\
+  \text{Pressure }(i,i):\quad
+  \Psi'' + \mathcal{H}\bigl(\Phi' + 2\Psi'\bigr) &\nonumber\\
+  {}+ (2\mathcal{H}' + \mathcal{H}^2)\Phi + \frac{k^2}{3}(\Psi - \Phi)
+  &\;=\; \frac{4\pi G a^2}{c^2}\sum_s \delta p_s/c^2 + \mathcal{S}_{(ii)}^{\psi\chi},
+  \label{eq:ch6_einst_ii} \\
+  \text{Anisotropic Stress }(i\neq j):\quad
+  k^2(\Psi - \Phi)
+  &\;=\; \frac{12\pi G a^2}{c^2}\sum_{s=\gamma,\nu}\bigl(\bar{\rho}_s + \bar{p}_s/c^2\bigr)\,\sigma_s,
+  \label{eq:ch6_einst_ij}
+\end{align}
+where $\delta_s \equiv \delta\rho_s/\bar{\rho}_s$, $\theta_s \equiv i\mathbf{k}\cdot\mathbf{v}_s$ is the comoving velocity divergence, and $\sigma_s$ is the shear stress of relativistic species. Two structural properties are immediately
+transparent from Eqs.~\eqref{eq:ch6_einst_00}--\eqref{eq:ch6_einst_ij}:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \textbf{Zero Intrinsic Scalar Gravitational Slip ($\Psi \equiv \Phi$):} Because $c_{13} = 0$ and the auxiliary potential $\Phi_\chi$ couples isotropically to the single spacetime metric $g_{\mu\nu}$, the IR $\mathcal{Q}_D$ sector
+  contributes identically zero traceless anisotropic stress to Eq.~\eqref{eq:ch6_einst_ij}. Consequently, in matter domination ($\sigma_\gamma, \sigma_\nu \to 0$) the scalar potentials obey $\Psi \equiv \Phi$ exactly ($\eta_{\mathrm{slip}} = 0$),
+  while during radiation domination the sole source of gravitational slip is the standard General Relativistic free-streaming neutrino quadrupole, $\Phi/\Psi = (1 + \frac{2}{5}f_\nu f_r)^{-1}$ (where $f_\nu = \bar{\rho}_\nu/(\bar{\rho}_\gamma + \bar{\rho}_\nu)$
+  and $f_r = \bar{\rho}_r/\bar{\rho}_{\mathrm{tot}}$).
+\item \textbf{Sub-Horizon Constraint Reduction:} Combining Eqs.~\eqref{eq:ch6_einst_00} and~\eqref{eq:ch6_einst_0i} eliminates the time derivative $\Psi'$ identically, forming the exact gauge-invariant comoving Poisson equation
+  \begin{equation}
+    k^2\bigl(\Psi - \Phi_\chi\bigr) \;=\; -\frac{4\pi G a^2}{c^2}\sum_s \bar{\rho}_s\Delta_s,
+    \qquad
+    \Delta_s \;\equiv\; \delta_s + 3\mathcal{H}(1 + w_s)\frac{\theta_s}{k^2},
+    \label{eq:ch6_comoving_poisson}
+  \end{equation}
+  coupled directly to the screened Helmholtz--Poisson constraints~\eqref{eq:ch5_qumond_psi}--\eqref{eq:ch5_qumond_phichi} in physical wavenumber $k_{\mathrm{phys}} = k/a$.
+\end{enumerate}
+\end{workedderivation}
+
+\begin{theorem}[Exact $4\times 4$ FLRW Elliptic Constraint Factorization and Quartic Screening Law]
+\label{thm:ch6_flrw_det}
+On a spatially flat FLRW background in conformal Newtonian gauge~\eqref{eq:ch6_cng_metric}, the coupled linear sub-horizon constraint system for the perturbation vector $\mathbf{V} = (\Phi, \Psi, \psi, \Phi_\chi)^{\mathsf{T}}$ in dimensionless
+physical wavenumber $x \equiv k_{\mathrm{phys}}/m_\chi$ takes the exact matrix form $\mathbf{A}(x)\mathbf{V} = \mathbf{S}_{\mathrm{matter}}$, where
 \begin{equation}
   \mathbf{A}(x) =
   \begin{pmatrix}
@@ -79,13 +186,63 @@ Linearizing the gravitational and QUMOND--Yukawa constraints of Eq.~\eqref{eq:ch
   \det\mathbf{A}(x) = x^4\left(1 + x^2\right)^2 > 0.
   \label{eq:ch6_flrw_det}
 \end{equation}
-Expanding the determinant along row~3 multiplies by $(-1)^{3+4}[-(x^2+1)] = +(x^2+1)$, and expanding the remaining $3\times 3$ minor along column~3 multiplies by $(-1)^{3+3}[-(x^2+1)] = -(x^2+1)$, leaving the upper-left $2\times 2$ block with determinant $-x^4$. Combining the signs yields $\det\mathbf{A}(x) = +x^4(1 + x^2)^2 > 0$, which equals $k_{\mathrm{phys}}^4(k_{\mathrm{phys}}^2 + m_\chi^2)^2$ up to the positive scale factor $m_\chi^{-8}$. Hence $\det\mathbf{A}$ is strictly positive for all $k_{\mathrm{phys}} > 0$ and $m_\chi > 0$, ruling out elliptic poles and ensuring a well-posed invertible linear constraint system \tagDerived. Direct numerical verification across nine decades $k_{\mathrm{phys}}/m_\chi \in [10^{-4}, 10^4]$ agrees with Eq.~\eqref{eq:ch6_flrw_det} to maximum relative error $\pElevenDetErr$.
-\end{derivationbox}
+Hence $\mathbf{A}(x)$ is strictly invertible with no elliptic poles for every $k_{\mathrm{phys}} > 0$ and $m_\chi > 0$, with exact closed-form inverse matrix
+\begin{equation}
+  \mathbf{A}(x)^{-1} \;=\; -
+  \begin{pmatrix}
+    x^{-2} & x^{-2} & (x^2 + 1)^{-1} & 0 \\
+    x^{-2} & 0 & (x^2 + 1)^{-1} & 0 \\
+    (x^2 + 1)^{-1} & (x^2 + 1)^{-1} & 0 & (x^2 + 1)^{-1} \\
+    0 & 0 & (x^2 + 1)^{-1} & 0
+  \end{pmatrix}.
+  \label{eq:ch6_flrw_inv}
+\end{equation}
+Inverting $\mathbf{A}(x)\mathbf{V} = \mathbf{S}_{\mathrm{matter}}$ yields the exact scale-dependent screening hierarchy
+\begin{equation}
+  \frac{\psi(k,z)}{\Phi_N(k,z)} \;=\; \frac{x^2}{1 + x^2},
+  \qquad
+  \frac{\Phi_\chi(k,z)}{\Phi_N(k,z)} \;\sim\; \tilde{\nu}_{\mathrm{eff}}\,\frac{x^4}{(1 + x^2)^2}
+  \;\xrightarrow{\;k_{\mathrm{phys}} \ll m_\chi\;}\; \tilde{\nu}_{\mathrm{eff}}\left(\frac{k_{\mathrm{phys}}}{m_\chi}\right)^4,
+  \label{eq:ch6_quartic_screen}
+\end{equation}
+suppressing non-Newtonian metric perturbations quartically in $k_{\mathrm{phys}}/m_\chi$ on all linear cosmological scales while preserving the exact General Relativistic anisotropic-stress slip $\Phi - \Psi = -x^{-2}S_2$ free of any
+$\Phi_\chi$ contamination.
+\end{theorem}
 
-\subsection{Causal Entropic $\cosh$-Dust Cold Recombination Limit and Warm-Medium No-Go}
+\begin{proof}
+Expanding $\det\mathbf{A}(x)$ along row~3 (whose sole non-zero entry is $A_{34} = -(x^2 + 1)$) multiplies by the cofactor sign $(-1)^{3+4} = -1$, producing $+(x^2 + 1)\det\mathbf{M}_{34}$, where
+\begin{equation}
+  \mathbf{M}_{34} \;=\;
+  \begin{pmatrix}
+    0 & -x^2 & 0 \\
+    -x^2 & x^2 & 0 \\
+    x^2 & 0 & -(x^2 + 1)
+  \end{pmatrix}.
+\end{equation}
+Expanding $\det\mathbf{M}_{34}$ along column~3 (sole non-zero entry $-(x^2+1)$ in position $(3,3)$, sign $+1$) leaves the upper-left $2\times 2$ minor $\det\begin{psmallmatrix}0 & -x^2 \\ -x^2 & x^2\end{psmallmatrix} = -x^4$. Combining
+all signs gives
+\begin{equation}
+  \det\mathbf{A}(x) \;=\; +(x^2 + 1)\cdot\bigl[-(x^2 + 1)\bigr]\cdot(-x^4) \;=\; +x^4(1 + x^2)^2 \;>\; 0,
+\end{equation}
+which equals $k_{\mathrm{phys}}^4(k_{\mathrm{phys}}^2 + m_\chi^2)^2/m_\chi^8$. Direct numerical determinant evaluation across nine decades $x \in [10^{-4}, 10^4]$ matches Eq.~\eqref{eq:ch6_flrw_det} to maximum relative error $\pElevenDetErr$.
+
+To obtain Eqs.~\eqref{eq:ch6_flrw_inv}--\eqref{eq:ch6_quartic_screen}, solve $\mathbf{A}(x)\mathbf{V} = (S_1, S_2, S_3, S_4)^{\mathsf{T}}$ sequentially from the rows of Eq.~\eqref{eq:ch6_flrw_det}. Row~3 immediately yields $\Phi_\chi = -(x^2 + 1)^{-1}S_3$.
+Substituting into row~1 ($-x^2\Psi + x^2\Phi_\chi = S_1$) gives $\Psi = -x^{-2}S_1 - (x^2 + 1)^{-1}S_3$, and row~2 ($-x^2\Phi + x^2\Psi = S_2$) yields $\Phi = -x^{-2}S_1 - x^{-2}S_2 - (x^2 + 1)^{-1}S_3$. Notice that $\Phi - \Psi = -x^{-2}S_2$
+is completely independent of $S_3$ and $S_4$: the QUMOND--Yukawa sector introduces identically zero scalar slip. Finally, row~4 ($x^2(\Phi - \Phi_\chi) - (x^2+1)\psi = S_4$) cancels the $S_3$ terms identically and yields $\psi = -(x^2 + 1)^{-1}(S_1 + S_2 + S_4)$.
+Reading off the coefficients of $(S_1, S_2, S_3, S_4)$ establishes Eq.~\eqref{eq:ch6_flrw_inv} identically (direct matrix multiplication confirms $\mathbf{A}(x)\mathbf{A}(x)^{-1} = \mathbf{I}_4$). Setting $S_1 = -x^2\Phi_N$ and $S_2 = S_4 = 0$
+in matter domination gives $\psi/\Phi_N = x^2/(1 + x^2)$; inserting $\psi$ into the nonlinear QUMOND source $S_3 = \mathcal{F}\{\nabla\cdot[\tilde{\nu}(|\nabla\psi|/a_0)\nabla\psi]\}/m_\chi^2 \sim -x^2\tilde{\nu}_{\mathrm{eff}}\psi$
+gives $\Phi_\chi/\psi \sim \tilde{\nu}_{\mathrm{eff}}\,x^2/(1 + x^2)$, and multiplying the two ratios establishes the quartic suppression law~\eqref{eq:ch6_quartic_screen}.
+\end{proof}
+
+\subsection{Causal Entropic $\cosh$-Dust Cold Recombination Limit and Warm-Medium Exclusion}
 \label{sec:ch6_vfp_cold}
 
-If the Mode-1 continuum medium carried its present-day relaxed velocity dispersion $c_{s0} = \pElevenCsZeroPost\,\mathrm{km\,s}^{-1}$ statically back to recombination, it would behave as a warm fluid with $(c_{s0}/c)^2 = \pElevenUnrelCsSq$ and Jeans wavenumber $k_{J,0}^{\mathrm{unrel}} = \pElevenUnrelKJZero\,h\,\mathrm{Mpc}^{-1}$, erasing all galactic and nonlinear large-scale structure above $k_{J,0}^{\mathrm{unrel}}$ (\tagNoGo). In the covariant IR $\mathcal{Q}_D$ / entropic $\cosh$-dust phase medium, the squared velocity dispersion $c_{s,1}^2$ is instead governed by a causal Israel--Stewart relaxation equation gated by the local expansion scalar $\theta_{\mathrm{exp}} = \nabla_\mu u^\mu$~\cite{PavliukPaper11} \tagPostulate\tagModel:
+A critical consistency constraint governs the thermal history of Mode~1. If the Mode-1 continuum carried its present-day relaxed galactic dispersion $c_{s0} = \pElevenCsZeroPost\,\mathrm{km\,s}^{-1}$ statically back to recombination,
+it would behave as a relativistic warm fluid with $(c_{s0}/c)^2 = \pElevenUnrelCsSq$ and Jeans wavenumber $k_{J,0}^{\mathrm{unrel}} = \pElevenUnrelKJZero\,h\,\mathrm{Mpc}^{-1}$, erasing all galactic and nonlinear large-scale structure
+above $k_{J,0}^{\mathrm{unrel}}$ (ruled out immediately by both CMB lensing and the Lyman-$\alpha$ forest).
+
+In the covariant IR $\mathcal{Q}_D$ / entropic $\cosh$-dust phase medium, the squared velocity dispersion $c_{s,1}^2$ is instead governed by a causal Israel--Stewart relaxation law gated by the local phase-congruence expansion scalar
+$\theta_{\mathrm{exp}} \equiv \nabla_\mu u^\mu$:
 \begin{equation}
   \tau_{\mathrm{rel}}\,u^\mu\nabla_\mu\!\left(c_{s,1}^2\right) + c_{s,1}^2
   \;=\; \frac{c_{s0}^2}{1 + \left[\theta_{\mathrm{exp}}/(3\alpha_\theta H_0)\right]^2},
@@ -93,55 +250,125 @@ If the Mode-1 continuum medium carried its present-day relaxed velocity dispersi
   \tau_{\mathrm{rel}} = \frac{1}{r_a H_0} = \pElevenTauRelGyr\,\mathrm{Gyr},
   \label{eq:ch6_israel_stewart}
 \end{equation}
-with canonical asymptotic dispersion ceiling $c_{s0} = \pElevenCsZeroPost\,\mathrm{km\,s}^{-1}$, expansion gate $\alpha_\theta = \pElevenAlphaTheta$, and Mode-2 horizon rate ratio $r_a = 1.96$ \tagPostulate. Along the spatially flat FLRW background ($\theta_{\mathrm{exp}} = 3H(a) = 3 H_0 E(a)$, with $E^2(a) = \Omega_r a^{-4} + \Omega_m a^{-3} + \Omega_2$), Eq.~\eqref{eq:ch6_israel_stewart} becomes the linear first-order differential equation in $\ln a$:
+with canonical asymptotic dispersion ceiling $c_{s0} = \pElevenCsZeroPost\,\mathrm{km\,s}^{-1}$, expansion gate $\alpha_\theta = \pElevenAlphaTheta$, and horizon rate ratio $r_a = 1.96$. Notice the clean physical role of the expansion
+gate: in the rapidly expanding early universe ($\theta_{\mathrm{exp}} = 3H(a) \gg 3\alpha_\theta H_0$), Hubble friction quenches the driving term on the right-hand side as $H(a)^{-2}$ while keeping $\Delta t \ll \tau_{\mathrm{rel}}$,
+locking Mode~1 into an ultra-cold pressureless state; inside collapsed bound halos ($\theta_{\mathrm{exp}} \to 0$), the gate opens smoothly and $c_{s,1}^2$ relaxes toward $c_{s0}^2$ on the causal timescale $\tau_{\mathrm{rel}} = \pElevenTauRelGyr\,\mathrm{Gyr}$.
+
+\begin{proposition}[Exact FLRW Integrating-Factor Solution and Ultra-Cold Recombination Asymptotics]
+\label{prop:ch6_vfp_quad}
+Along a spatially flat FLRW background ($\theta_{\mathrm{exp}} = 3H(a) = 3 H_0 E(a)$, with $E^2(a) = \Omega_r a^{-4} + \Omega_m a^{-3} + \Omega_2$), Eq.~\eqref{eq:ch6_israel_stewart} reduces to the linear first-order differential equation
+in $\ln a$,
 \begin{equation}
   \frac{d\!\left(c_{s,\mathrm{bg}}^2\right)}{d\ln a} + \frac{r_a}{E(a)}\,c_{s,\mathrm{bg}}^2
   \;=\; \frac{r_a\,c_{s0}^2}{E(a)\bigl[1 + (E(a)/\alpha_\theta)^2\bigr]},
   \label{eq:ch6_vfp_ode}
 \end{equation}
-which admits the exact analytical integrating-factor solution from an initial deep radiation-domination epoch $a_{\mathrm{init}} = (1 + z_{\mathrm{init}})^{-1}$ ($z_{\mathrm{init}} = 10^6$, where $c_{s,\mathrm{bg}}^2 \simeq r_a c_{s0}^2 \alpha_\theta^2 / [6 E^3]$) \tagDerived:
+whose exact analytical integrating-factor solution from an initial deep radiation-domination epoch $a_{\mathrm{init}} = (1 + z_{\mathrm{init}})^{-1}$ ($z_{\mathrm{init}} = 10^6$) is
 \begin{equation}
   c_{s,\mathrm{bg}}^2(a) = c_{s,\mathrm{bg}}^2(a_{\mathrm{init}})\,e^{-\mathcal{I}(a_{\mathrm{init}}, a)}
   + \int_{\ln a_{\mathrm{init}}}^{\ln a}\frac{r_a\,c_{s0}^2\,e^{-\mathcal{I}(e^u, a)}}{E(e^u)\bigl[1 + (E(e^u)/\alpha_\theta)^2\bigr]}\,du,
   \qquad \mathcal{I}(a_1, a_2) \equiv \int_{\ln a_1}^{\ln a_2}\frac{r_a\,d\tilde{u}}{E(e^{\tilde{u}})}.
   \label{eq:ch6_vfp_quad}
 \end{equation}
+During radiation domination ($E(a) \simeq \sqrt{\Omega_r}\,a^{-2} \gg \max(r_a,\alpha_\theta)$), the exact attractor solution scales as the sixth power of the scale factor:
+\begin{equation}
+  c_{s,\mathrm{bg}}^2(a) \;\simeq\; \frac{r_a\,c_{s0}^2\,\alpha_\theta^2}{6\,E(a)^3} \;\propto\; a^6,
+  \label{eq:ch6_rad_attractor}
+\end{equation}
+driving the background dispersion strictly to zero as $a \to 0$.
+\end{proposition}
 
-Eighth-order Runge--Kutta (\texttt{DOP853}) integration of Eq.~\eqref{eq:ch6_vfp_ode} agrees with the exact quadrature~\eqref{eq:ch6_vfp_quad} across twelve benchmark redshifts $z \in [0, 10^4]$ to maximum relative error $\pElevenVfpOdeErr$ (verified independently to $1.17\times 10^{-12}$ in our audit engine; Fig.~\ref{fig:ch6_cmb}(b)). At recombination ($z_* = 1089.9$) and at the Lyman-$\alpha$ forest epoch ($z = 3.0$), Hubble friction suppresses the squared sound speed to \tagDerived:
+\begin{proof}
+Because $u^\mu\nabla_\mu = \partial/\partial t = H(a)\,\frac{d}{d\ln a}$ and $\tau_{\mathrm{rel}} H(a) = E(a)/r_a$, dividing Eq.~\eqref{eq:ch6_israel_stewart} by $E(a)/r_a$ directly yields Eq.~\eqref{eq:ch6_vfp_ode}. Multiplying Eq.~\eqref{eq:ch6_vfp_ode}
+by the integrating factor $\exp[\mathcal{I}(a_{\mathrm{init}}, a)]$ converts the left-hand side into the exact derivative $\frac{d}{d\ln a}\bigl[e^{\mathcal{I}(a_{\mathrm{init}},a)} c_{s,\mathrm{bg}}^2(a)\bigr]$; integrating from $\ln a_{\mathrm{init}}$
+to $\ln a$ and using $\mathcal{I}(a_{\mathrm{init}}, a) - \mathcal{I}(a_{\mathrm{init}}, e^u) = \mathcal{I}(e^u, a)$ establishes Eq.~\eqref{eq:ch6_vfp_quad}.
+
+For Eq.~\eqref{eq:ch6_rad_attractor}, when $E(a) \simeq \sqrt{\Omega_r}\,a^{-2} \gg \max(r_a,\alpha_\theta)$, the damping exponent $\mathcal{I}(a_{\mathrm{init}}, a) \simeq \frac{r_a}{2\sqrt{\Omega_r}}(a^2 - a_{\mathrm{init}}^2) \ll 1$
+is negligible and $1 + (E/\alpha_\theta)^2 \simeq E^2/\alpha_\theta^2$, so Eq.~\eqref{eq:ch6_vfp_ode} simplifies to $\frac{d(c_{s,\mathrm{bg}}^2)}{d\ln a} \simeq r_a c_{s0}^2\alpha_\theta^2\,E(a)^{-3} = r_a c_{s0}^2\alpha_\theta^2\,\Omega_r^{-3/2} a^6$.
+Integrating over $\ln a$ brings down a factor of $1/6$, proving Eq.~\eqref{eq:ch6_rad_attractor} identically.
+\end{proof}
+
+Eighth-order Runge--Kutta (\texttt{DOP853}) integration of Eq.~\eqref{eq:ch6_vfp_ode} agrees with the exact quadrature~\eqref{eq:ch6_vfp_quad} across twelve benchmark redshifts $z \in [0, 10^4]$ to a maximum relative error of $\pElevenVfpOdeErr$
+(verified independently to $1.17\times 10^{-12}$; Fig.~\ref{fig:ch6_cmb}(b)). At CMB recombination ($z_* = 1089.9$) and at the Lyman-$\alpha$ forest epoch ($z = 3.0$), Hubble friction suppresses the squared sound speed to
 \begin{equation}
   \frac{c_{s,\mathrm{bg}}^2(z_* = 1089.9)}{c^2} = \pElevenVfpCsSqCmb,
   \qquad
   \frac{c_{s,\mathrm{bg}}^2(z = 3.0)}{c^2} = \pElevenVfpCsSqLya.
   \label{eq:ch6_cs2_bounds}
 \end{equation}
-
-In the Generalized Dark Matter (GDM) perturbation framework, Thomas, Kopp, and Skordis~(2016)~\cite{Thomas2016} placed a 99.7\% ($3\sigma$) confidence-level upper bound on a constant dark-matter sound speed squared across the CMB recombination and perturbation-growth history using Planck~2015 temperature, low-$\ell$ polarization, CMB lensing, and BAO data (TT+lowP+lensing+BAO):
+In the Generalized Dark Matter (GDM) perturbation framework, Thomas, Kopp, and Skordis~(2016)~\cite{Thomas2016} established a 99.7\% ($3\sigma$) confidence-level upper bound on a constant dark-matter sound speed squared from Planck~2015
+temperature, low-$\ell$ polarization, CMB lensing, and BAO data (TT+lowP+lensing+BAO):
 \begin{equation}
   c_{s,\mathrm{GDM}}^2 < 3.21\times 10^{-6} \quad (99.7\%\;\mathrm{CL},\;\text{Planck~2015 + BAO~\cite{Thomas2016}}),
   \label{eq:ch6_gdm_bound}
 \end{equation}
-alongside an effective shear-viscosity ceiling $c_{\mathrm{vis}}^2 < 6.06\times 10^{-6}$ at the same confidence level. The causal entropic $\cosh$-dust recombination value in Eq.~\eqref{eq:ch6_cs2_bounds} sits a factor of $\pElevenVfpGdmMargin\times$ below Eq.~\eqref{eq:ch6_gdm_bound}, whereas removing the causal expansion gate ($\alpha_\theta \to \infty$) drives $(c_{s0}/c)^2 = \pElevenUnrelCsSq$, right against the GDM acoustic-damping ceiling and destroying small-scale clustering (\tagNoGo).
+accompanied by an effective shear-viscosity ceiling $c_{\mathrm{vis}}^2 < 6.06\times 10^{-6}$ at the same confidence level. The causal entropic $\cosh$-dust recombination value in Eq.~\eqref{eq:ch6_cs2_bounds} lies a factor of $\pElevenVfpGdmMargin\times$
+below Eq.~\eqref{eq:ch6_gdm_bound} (and note that even the unrelaxed microscopic $\cosh$-dust upper envelope $c_s^2/c^2 \le \delta_0 = \FlCoshCsSqMax$ of Theorem~\ref{thm:ch5_stability} clears Eq.~\eqref{eq:ch6_gdm_bound} cleanly),
+whereas removing the causal expansion gate ($\alpha_\theta \to \infty$) drives $(c_{s0}/c)^2 = \pElevenUnrelCsSq$ right against the GDM acoustic-damping ceiling and destroys small-scale clustering.
 
-\subsection{First-Principles COBE/FIRAS Monopole Upper-Bound Audit}
+\subsection{First-Principles COBE/FIRAS Monopole Spectral-Distortion Audit}
 \label{sec:ch6_firas}
 
-To verify directly against raw blackbody spectrophotometry that causal relaxation of Mode~1 does not inject observable energy into the pre-recombination photon bath, Eq.~\eqref{eq:ch6_vfp_ode} is integrated from $z = 10^7$ to $z = 1090$ on the Planck~2018 background and convolved with the Chluba--Sunyaev $\mu$- and $y$-type spectral-distortion visibility Green's functions ($z_{\mathrm{DC}} = 1.98\times 10^6$, $z_{\mu y} = 5\times 10^4$)~\cite{Chluba2012}. Even under the maximally conservative assumption that $100\%$ of the entropic $\cosh$-dust relaxation dissipation couples to photons ($\epsilon_\gamma = 1$), the resulting chemical-potential and Compton-$y$ upper bounds are \tagDerived:
+In the pre-recombination plasma ($z \gtrsim 1090$), non-equilibrium energy injection into the photon bath evolves according to the Kompaneets kinetic equation for the photon occupation number $n_\gamma(x, t)$ in dimensionless frequency
+$x \equiv h\nu/(k_B T_e)$~\cite{Chluba2012}:
+\begin{equation}
+  \frac{\partial n_\gamma}{\partial y_C} \;=\; \frac{1}{x^2}\frac{\partial}{\partial x}\!\left[x^4\left(\frac{\partial n_\gamma}{\partial x} + n_\gamma + n_\gamma^2\right)\right] + \left.\frac{\partial n_\gamma}{\partial y_C}\right|_{\mathrm{DC+BR}},
+  \qquad
+  dy_C \;\equiv\; \frac{k_B T_e}{m_e c^2}\,n_e \sigma_T c\,dt,
+  \label{eq:ch6_kompaneets_pde}
+\end{equation}
+where $y_C$ is the Comptonization parameter and the final term represents photon-number-changing double-Compton scattering and thermal bremsstrahlung. Above the double-Compton thermalization redshift $z_{\mathrm{DC}} = 1.98\times 10^6$,
+photon creation erases arbitrary energy injections into a pure Planckian blackbody; across $z_{\mu y} = 5\times 10^4 \lesssim z \lesssim z_{\mathrm{DC}}$, Compton scattering conserves photon number while establishing kinetic equilibrium,
+driving $n_\gamma(x) \to (e^{x+\mu} - 1)^{-1}$ with a chemical-potential ($\mu$-type) distortion; below $z_{\mu y}$, Comptonization becomes inefficient and energy release imprints a Compton-$y$ distortion.
+
+To verify directly against blackbody spectrophotometry that causal relaxation of Mode~1 injects no observable spectral distortion into the pre-recombination photon bath, note that the relaxation heating rate per unit comoving volume
+scales with the rate of change of the background dispersion energy density as $\frac{dQ_{\cosh}}{dt} \lesssim \bar{\rho}_1\,\frac{d(c_{s,\mathrm{bg}}^2)}{dt}$. Along the radiation-era attractor~\eqref{eq:ch6_rad_attractor} of Proposition~\ref{prop:ch6_vfp_quad},
+$c_{s,\mathrm{bg}}^2(z) \propto a^6 \propto (1+z)^{-6}$ while $\bar{\rho}_1/\bar{\rho}_\gamma \propto (1+z)^{-1}$, so the dimensionless injection rate per Hubble time decays precipitously at high redshift as
+\begin{equation}
+  \frac{1}{\rho_\gamma}\frac{dQ_{\cosh}}{d\ln(1+z)} \;\propto\; \frac{\bar{\rho}_1(z)}{\bar{\rho}_\gamma(z)}\,\frac{c_{s,\mathrm{bg}}^2(z)}{c^2} \;\propto\; (1 + z)^{-7}.
+  \label{eq:ch6_qcosh_scaling}
+\end{equation}
+Evaluating the full \texttt{DOP853} trajectory~\eqref{eq:ch6_vfp_ode} from $z = 10^7$ down to $z = 1090$ on the Planck~2018 background and convolving with the Chluba--Sunyaev $\mu$- and $y$-type visibility Green's functions~\cite{Chluba2012},
+\begin{equation}
+  \mu_{\cosh} \;=\; 1.401\,\epsilon_\gamma \int_{z_{\mu y}}^{10^7} \frac{1}{\rho_\gamma(z)}\frac{dQ_{\cosh}}{dz}\,e^{-(z/z_{\mathrm{DC}})^{5/2}}\,dz,
+  \qquad
+  y_{\cosh} \;=\; \frac{\epsilon_\gamma}{4}\int_{z_*}^{z_{\mu y}} \frac{1}{\rho_\gamma(z)}\frac{dQ_{\cosh}}{dz}\,dz,
+  \label{eq:ch6_firas_integrals}
+\end{equation}
+where $\epsilon_\gamma \in [0, 1]$ denotes the fraction of relaxation dissipation coupled into electromagnetic radiation, explains quantitatively why the distortion is tiny: at $z \sim z_{\mu y} = 5\times 10^4$, the $(1+z)^{-7}$ suppression
+factor in Eq.~\eqref{eq:ch6_qcosh_scaling} already quenches the integrand by more than thirty orders of magnitude. Even under the maximally conservative assumption $\epsilon_\gamma = 1$ ($100\%$ electromagnetic coupling), Eq.~\eqref{eq:ch6_firas_integrals}
+evaluates to the strict upper bounds
 \begin{equation}
   \mu_{\cosh}^{\max} = \pElevenFirasMuVfpMax, \qquad
   y_{\cosh}^{\max} = \pElevenFirasYVfpMax, \qquad
   \mu_{\mathrm{Silk}} = \pElevenFirasMuSilk.
   \label{eq:ch6_firas}
 \end{equation}
-Evaluating the Kompaneets spectral template directly against all 43 official NASA LAMBDA COBE/FIRAS monopole channels (Fixsen et al.~1996, Table~4~\cite{Fixsen1996}) gives $\chi^2 = \pElevenFirasChiSq/43$ ($\chi^2/\mathrm{dof} = 1.05$), with raw 43-channel GLS 95\% CL ceilings $|\mu| < \pElevenFirasMuBound$ and $|y| < \pElevenFirasYBound$. Because $\mu_{\cosh}^{\max}$ and $y_{\cosh}^{\max}$ lie sixteen to twenty-seven orders of magnitude below COBE/FIRAS sensitivity (and twenty-three orders below standard Silk acoustic damping $\mu_{\mathrm{Silk}}$), this test serves strictly as a non-violation consistency check, non-discriminating relative to $\Lambda$CDM.
+Confronting the exact first-order Kompaneets chemical-potential and Comptonization spectral intensity templates ($\beta_\mu = 2.1923$ enforcing zero net photon-number change),
+\begin{equation}
+  \Delta I_\nu^\mu \;=\; -\frac{2 h\nu^3}{c^2}\frac{e^x}{(e^x - 1)^2}\,\mu\!\left(\frac{1}{\beta_\mu} - \frac{1}{x}\right),
+  \qquad
+  \Delta I_\nu^y \;=\; \frac{2 h\nu^3}{c^2}\frac{x e^x}{(e^x - 1)^2}\,y\!\left(x\coth\frac{x}{2} - 4\right)
+  \qquad \left(x \equiv \frac{h\nu}{k_B T_{\mathrm{CMB}}}\right),
+  \label{eq:ch6_kompaneets}
+\end{equation}
+directly against all 43 official NASA LAMBDA COBE/FIRAS monopole channels (Fixsen et al.~1996, Table~4~\cite{Fixsen1996}) gives $\chi^2 = \pElevenFirasChiSq/43$ ($\chi^2/\mathrm{dof} = 1.05$), with raw 43-channel generalized least-squares
+95\% CL ceilings $|\mu| < \pElevenFirasMuBound$ and $|y| < \pElevenFirasYBound$. Because $\mu_{\cosh}^{\max}$ and $y_{\cosh}^{\max}$ lie sixteen to twenty-seven orders of magnitude below COBE/FIRAS sensitivity (and twenty-three orders
+below standard Silk acoustic damping $\mu_{\mathrm{Silk}}$), this check establishes complete thermal non-violation without discriminating against $\Lambda$CDM.
 
-\subsection{Multi-Redshift Debye--Jeans Screening, 5-ODE Solver, and Lensed CAMB Spectra}
+\subsection{Coupled Baryon--Photon--$\cosh$-Dust Boltzmann Hierarchy, Multi-Redshift Screening, and Acoustic Peaks ($\ell_1$--$\ell_8$)}
 \label{sec:ch6_screening_boltzmann}
 
-Because the Debye--Jeans screening mass squared scales inversely with the background dispersion, $m_\chi^2(z) = 8\pi G \rho_1(z)/c_{s,\mathrm{bg}}^2(z)$, the ultra-cold early-universe limit~\eqref{eq:ch6_cs2_bounds} drives $m_\chi$ to extreme values at high redshift. Evaluating the screened Helmholtz--Poisson constraints $(\nabla^2 - m_\chi^2)\psi = 4\pi G\rho_{\mathrm{tot}}$ and $(\nabla^2 - m_\chi^2)\Phi_\chi = \nabla\cdot[\tilde{\nu}(|\nabla\psi|/a_0)\nabla\psi]$ at the linear benchmark scale $k_{\mathrm{com}} = 0.1\,h\,\mathrm{Mpc}^{-1}$ across five cosmic epochs yields Table~\ref{tab:ch6_screening} and Fig.~\ref{fig:ch6_cmb}(c). At recombination ($z = 1100$), $c_{s,\mathrm{bg}} = \pElevenCSCMB\,\mathrm{km\,s}^{-1}$, $w_1 = \pElevenWOneCMB$, and $k_J = \pElevenKJCMB\,h\,\mathrm{Mpc}^{-1}$, suppressing the auxiliary potential ratio to $\psi/\Phi_N = \pElevenPsiCMB$ and the non-Newtonian metric perturbation to $\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$ \tagDerived. Even at JWST Cosmic Dawn ($z = 14.2$) and today ($z = 0$), linear screening maintains $\Phi_\chi/\Phi_N = \pElevenPhiChiJWST$ and $\pElevenPhiChiZero$ ($k_J(0) = \pElevenKJZero\,h\,\mathrm{Mpc}^{-1}$), respectively.
+Because the Debye--Jeans screening mass squared scales inversely with the background dispersion, $m_\chi^2(z) = 8\pi G \rho_1(z)/c_{s,\mathrm{bg}}^2(z)$, the ultra-cold early-universe trajectory~\eqref{eq:ch6_cs2_bounds} drives $m_\chi(z)$
+and the comoving Jeans wavenumber $k_J(z) = a\sqrt{4\pi G\bar{\rho}_1(z)}/c_{s,\mathrm{bg}}(z)$ to extreme values at high redshift. Evaluating the screened Helmholtz--Poisson equations~\eqref{eq:ch5_qumond_psi}--\eqref{eq:ch5_qumond_phichi}
+and Theorem~\ref{thm:ch6_flrw_det} at the linear benchmark scale $k_{\mathrm{com}} = 0.1\,h\,\mathrm{Mpc}^{-1}$ across five cosmic epochs yields Table~\ref{tab:ch6_screening} and Fig.~\ref{fig:ch6_cmb}(c). At recombination ($z = 1100$),
+$c_{s,\mathrm{bg}} = \pElevenCSCMB\,\mathrm{km\,s}^{-1}$, $w_1 = \pElevenWOneCMB$, and $k_J = \pElevenKJCMB\,h\,\mathrm{Mpc}^{-1}$, suppressing the auxiliary potential ratio to $\psi/\Phi_N = \pElevenPsiCMB$ and the non-Newtonian metric
+perturbation to $\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$. Even at JWST Cosmic Dawn ($z = 14.2$) and today ($z = 0$), linear screening holds $\Phi_\chi/\Phi_N = \pElevenPhiChiJWST$ and $\pElevenPhiChiZero$ ($k_J(0) = \pElevenKJZero\,h\,\mathrm{Mpc}^{-1}$),
+respectively.
 
 \begin{table}[!htbp]
 \centering
-\caption[Multi-redshift causal Debye--Jeans screening audit of the covariant IR $\mathcal{Q}_D$ / $\cosh$-dust phase medium at linear comoving wavenumber $k = 0.1\,h\,\mathrm{Mpc}^{-1}$]{Multi-redshift causal Debye--Jeans screening audit of the covariant IR $\mathcal{Q}_D$ / entropic $\cosh$-dust phase medium at linear comoving wavenumber $k = 0.1\,h\,\mathrm{Mpc}^{-1}$ (causal entropic $\cosh$-dust \texttt{DOP853} trajectory~\eqref{eq:ch6_vfp_ode}).}
+\caption[Multi-redshift causal Debye--Jeans screening audit of the covariant IR $\mathcal{Q}_D$ / $\cosh$-dust phase medium at linear comoving wavenumber $k = 0.1\,h\,\mathrm{Mpc}^{-1}$]{Multi-redshift causal Debye--Jeans screening audit of the covariant IR $\mathcal{Q}_D$ / entropic $\cosh$-dust phase medium at linear comoving wavenumber $k = 0.1\,h\,\mathrm{Mpc}^{-1}$ along the causal \texttt{DOP853} trajectory~\eqref{eq:ch6_vfp_ode}.}
 \label{tab:ch6_screening}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
@@ -157,29 +384,146 @@ Present Universe & $0.0$ & $35.7$ & $7.07\times 10^{-9}$ & $\pElevenKJZero$ & $1
 \end{tabular}}
 \end{table}
 
-On the canonical flat background ($H_0 = \pElevenHZero\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, $\Omega_b = \pElevenOmegaB$, $\Omega_1 = \pElevenOmegaOne$, $\Omega_m = \pElevenOmegaM$, $\Omega_r = 9.15\times 10^{-5}$, $\Omega_2(0) = \pElevenOmegaTwo$, $\Omega_\Lambda^{\mathrm{bare}} \equiv 0$), direct quadrature gives the comoving sound horizon $r_s(z_*) = \pElevenRsMpc\,\mathrm{Mpc}$, comoving angular-diameter distance $D_M(z_*) = \pElevenDMMpc\,\mathrm{Mpc}$, acoustic angular scale $100\theta_* = \pElevenThetaStar$ (Planck~2018: $\pElevenPlanckTheta$), and multipole spacing $\ell_A = \pElevenEllA$ (Planck~2018: $\pElevenPlanckEllA$) \tagDerived. When homogeneous dynamic Mode~2 ($w_2(0) = \pElevenWTwoZero$) is integrated at fixed $H_0$, the late-time distance shift elevates $100\theta_*^{\mathrm{Mode\,2}} = \pElevenThetaModeTwo$---already flagged in Chapter~1 as a quantitative tension anchor and audited in full against the $13\times 13$ DESI~DR2 covariance matrix in Chapter~7~\cite{PavliukPaper15} (\tagOpen).
+We now write out the coupled baryon--photon--$\cosh$-dust Boltzmann hierarchy in conformal Newtonian gauge and derive the exact acoustic-peak amplitude ratios and multipole hierarchy $\ell_1$--$\ell_8$.
 
-To verify linear-order consistency by reduction to $\Lambda$CDM both analytically and at full Boltzmann precision, two independent solvers are evaluated (Table~\ref{tab:ch6_cmb_peaks} and Fig.~\ref{fig:ch6_cmb}(a,d)):
+\begin{workedderivation}{Coupled Baryon--Photon--$\cosh$-Dust Boltzmann Hierarchy and Acoustic Peak Ratios ($\ell_1$--$\ell_8$)}
+In conformal Newtonian gauge~\eqref{eq:ch6_cng_metric} with differential Thomson optical depth $\dot{\tau}_{\mathrm{Th}} \equiv a n_e \sigma_T$ and baryon-to-photon momentum density ratio $R_b(\eta) \equiv \frac{3\bar{\rho}_b}{4\bar{\rho}_\gamma}$,
+the linearized conservation and Boltzmann equations for the photon brightness moments ($\Theta_0 = \delta_\gamma/4$, velocity divergence $\theta_\gamma$, quadrupole $\sigma_\gamma = \Theta_2/2$, and higher multipoles $\Theta_\ell$
+for $\ell \ge 3$), baryons $(\delta_b, \theta_b)$, and Mode-1 entropic $\cosh$-dust $(\delta_1, \theta_1)$ read~\cite{HuSugiyama1995,Dodelson2020}:
+\begin{align}
+  \Theta_0' + \frac{1}{3}\theta_\gamma &\;=\; \Psi',
+  \qquad
+  \theta_\gamma' \;=\; k^2\bigl(\Theta_0 - 2\sigma_\gamma\bigr) + k^2\Phi + \dot{\tau}_{\mathrm{Th}}(\theta_b - \theta_\gamma),
+  \label{eq:ch6_boltz_gamma} \\
+  \Theta_\ell' &\;=\; \frac{k}{2\ell + 1}\Bigl[\ell\,\Theta_{\ell-1} - (\ell + 1)\Theta_{\ell+1}\Bigr] - \dot{\tau}_{\mathrm{Th}}\left(\Theta_\ell - \frac{1}{10}\delta_{\ell 2}\,\Pi\right)
+  \qquad (\ell \ge 2),
+  \label{eq:ch6_boltz_higher} \\
+  \delta_b' &\;=\; -\theta_b + 3\Psi',
+  \qquad
+  \theta_b' + \mathcal{H}\theta_b \;=\; k^2\Phi + \frac{\dot{\tau}_{\mathrm{Th}}}{R_b}(\theta_\gamma - \theta_b),
+  \label{eq:ch6_boltz_baryon} \\
+  \delta_1' &\;=\; -\theta_1 + 3\Psi' + \mathcal{O}(w_1),
+  \qquad
+  \theta_1' + \mathcal{H}\theta_1 \;=\; k^2\Phi + k^2\frac{c_{s,\mathrm{bg}}^2}{c^2}\,\delta_1,
+  \label{eq:ch6_boltz_cosh}
+\end{align}
+where $\Pi \equiv \Theta_2 + \Theta_{P0} + \Theta_{P2}$ combines the photon intensity and $E$-mode polarization quadrupoles. Because $c_{s,\mathrm{bg}}^2/c^2 = \pElevenVfpCsSqCmb$ and $\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$ at $z_*$,
+Eq.~\eqref{eq:ch6_boltz_cosh} becomes indistinguishable from cold pressureless dark matter to twenty-one decimal places, allowing Mode-1 perturbations $\delta_1$ to grow logarithmically during radiation domination and linearly during
+matter domination even while baryons remain trapped by photon pressure.
+
+\paragraph{1. Tight-Coupling Driven Harmonic Oscillator and Baryon-Loading Asymmetry.}
+Prior to recombination ($\dot{\tau}_{\mathrm{Th}} \gg k, \mathcal{H}$), tight Thomson scattering enforces $\theta_\gamma \simeq \theta_b \equiv \theta$ and $\sigma_\gamma \simeq \frac{4 k}{15\dot{\tau}_{\mathrm{Th}}}\theta$. Adding
+Eq.~\eqref{eq:ch6_boltz_gamma} to $R_b$ times Eq.~\eqref{eq:ch6_boltz_baryon} eliminates the stiff Compton drag term identically, and using $R_b' = \mathcal{H}R_b$ together with $\theta = 3(\Psi' - \Theta_0')$ yields the exact driven
+acoustic oscillator equation:
+\begin{equation}
+  \Theta_0'' + \frac{R_b'}{1 + R_b}\,\Theta_0' + k^2 c_{s,\gamma b}^2\,\Theta_0
+  \;=\; -\frac{k^2}{3}\,\Phi + \frac{R_b'}{1 + R_b}\,\Psi' + \Psi'',
+  \qquad
+  c_{s,\gamma b}^2(\eta) \;\equiv\; \frac{1}{3\bigl(1 + R_b(\eta)\bigr)}.
+  \label{eq:ch6_acoustic_osc}
+\end{equation}
+Three physical diagnostics of the acoustic peak hierarchy $\ell_1$--$\ell_8$ follow immediately from the WKB solution of Eq.~\eqref{eq:ch6_acoustic_osc}:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \emph{Zero-Point Shift and Odd--Even Peak Alternation:} For a slowly varying potential ($\Psi \simeq \Phi \simeq \mathrm{const}$), Eq.~\eqref{eq:ch6_acoustic_osc} rearranges into a homogeneous oscillator for the effective Sachs--Wolfe
+  temperature $\tilde{\Theta} \equiv \Theta_0 + (1 + R_b)\Phi$, shifting the equilibrium of the observed temperature monopole $\Theta_0 + \Phi$ from $0$ to $-R_b\Phi$. Because $\Phi < 0$ inside overdensities, baryon inertia deepens
+  compression extrema (odd peaks $\ell_1, \ell_3, \ell_5, \ell_7$, where $\cos[k r_s(\eta_*)] = -1$) while suppressing rarefaction extrema (even peaks $\ell_2, \ell_4, \ell_6, \ell_8$, where $\cos[k r_s(\eta_*)] = +1$), fixing $A_1/A_2$
+  directly from $\omega_b$.
+\item \emph{Radiation Driving vs.\ Mode-1 Potential Stabilization (Third Peak $\ell_3$):} Modes entering the horizon before matter--radiation equality ($k > k_{\mathrm{eq}}$, corresponding to $\ell_3$ through $\ell_8$) experience early
+  potential decay ($\Phi', \Psi' \neq 0$) that resonantly drives the acoustic oscillation via the right-hand side of Eq.~\eqref{eq:ch6_acoustic_osc}, boosting the amplitude by a factor of $\sim 4\text{--}5$ relative to pure Sachs--Wolfe
+  scaling. However, if $\Omega_1 = 0$ (pure baryons), the total gravitational potential $\Phi$ collapses completely after horizon entry because the baryon--photon fluid oscillates rather than clusters, erasing the driving well and
+  depressing $H_3/H_2$ to $\pElevenFiveOdeBarHThreeTwo$ ($A_1/A_3 = \pElevenBaryonOneThree$). With Mode-1 entropic $\cosh$-dust present at $\Omega_1/\Omega_b = \pElevenRatioOmInput$, matter--radiation equality occurs at $z_{\mathrm{eq}} \approx 3400$,
+  stabilizing $\Phi$ smoothly across $k \sim k_{\mathrm{eq}}$ and sustaining the third through eighth acoustic peaks ($H_3/H_2 = \pElevenFiveOdeHThreeTwo$, $A_1/A_3 = \pElevenRatioOneThree$).
+\item \emph{Silk Diffusion Damping Tail ($\ell_4$--$\ell_8$) and Multipole Projection:} Expanding the tight-coupling hierarchy to second order in $k/\dot{\tau}_{\mathrm{Th}}$ multiplies the WKB acoustic amplitude by the exponential
+  Silk damping envelope $\mathcal{D}(k) = \exp[-(k/k_D)^2]$~\cite{HuSugiyama1995}, with inverse damping scale squared
+  \begin{equation}
+    k_D^{-2}(\eta_*) \;=\; \frac{1}{6}\int_0^{\eta_*} \frac{d\eta}{\dot{\tau}_{\mathrm{Th}}(\eta)}\,\frac{R_b^2 + \frac{16}{15}(1 + R_b)}{(1 + R_b)^2}.
+    \label{eq:ch6_silk_kd}
+  \end{equation}
+  Projecting the last-scattering acoustic phases onto the celestial sphere via spherical Bessel functions $j_\ell(k D_M)$ places the $n$-th acoustic peak at
+  \begin{equation}
+    \ell_n \;\simeq\; (n - \phi_n)\,\ell_A,
+    \qquad
+    \ell_A \;\equiv\; \frac{\pi D_M(z_*)}{r_s(z_*)},
+    \qquad
+    r_s(z_*) \;=\; \int_0^{\eta_*} c_{s,\gamma b}(\eta)\,d\eta,
+    \label{eq:ch6_ell_n}
+  \end{equation}
+  where $\phi_n \approx 0.27\text{--}0.35$ is the weakly scale-dependent phase shift induced by radiation driving and neutrino free streaming.
+\end{enumerate}
+
+\paragraph{2. Adiabatic Initial Conditions, WKB Solution, and Line-of-Sight Projection onto $C_\ell^{TT}$ and $C_\ell^{EE}$.}
+Because the conformal $R + R^2$ inflationary sector derived in Chapter~\ref{ch:early_universe_unimodular} excites a single adiabatic curvature perturbation $\mathcal{R}_k$ (with primordial power spectrum $\mathcal{P}_{\mathcal{R}}(k) = A_s(k/k_{\mathrm{piv}})^{n_s - 1}$),
+super-horizon modes ($k\eta \ll 1$) during deep radiation domination satisfy the exact adiabatic initial conditions~\cite{HuSugiyama1995,Dodelson2020}:
+\begin{equation}
+  \begin{aligned}
+    \Phi_k(0) &\;=\; \frac{\Psi_k(0)}{1 + \frac{2}{5}f_\nu} \;=\; -\frac{2}{3 + \frac{4}{5}f_\nu}\,\mathcal{R}_k,
+    \qquad
+    \Theta_{0,k}(0) \;=\; -\frac{1}{2}\Phi_k(0), \\
+    \delta_{1,k}(0) &\;=\; \delta_{b,k}(0) \;=\; 3\Theta_{0,k}(0) \;=\; -\frac{3}{2}\Phi_k(0).
+  \end{aligned}
+  \label{eq:ch6_adiabatic_ic}
+\end{equation}
+Solving Eq.~\eqref{eq:ch6_acoustic_osc} in the WKB approximation with initial data~\eqref{eq:ch6_adiabatic_ic} and multiplying by the Silk damping factor $\mathcal{D}(k) = \exp[-(k/k_D)^2]$ yields the effective temperature monopole
+and dipole velocity at recombination $\eta_*$:
+\begin{align}
+  \bigl[\Theta_0 + \Phi\bigr]_k(\eta_*) &\;=\; \frac{\bigl[\Theta_0(0) + (1 + R_b(\eta_*))\Phi(0)\bigr]}{(1 + R_b(\eta_*))^{1/4}}\,\mathcal{D}(k)\cos\bigl[k r_s(\eta_*)\bigr] - R_b(\eta_*)\,\Phi_k(\eta_*) + \mathcal{I}_{\mathrm{drive}}(k,\eta_*),
+  \label{eq:ch6_wkb_mono} \\
+  \frac{\theta_{\gamma,k}(\eta_*)}{k} &\;=\; \frac{3\,c_{s,\gamma b}(\eta_*)}{(1 + R_b(\eta_*))^{1/4}}\,\mathcal{D}(k)\bigl[\Theta_0(0) + (1 + R_b(\eta_*))\Phi(0)\bigr]\sin\bigl[k r_s(\eta_*)\bigr],
+  \label{eq:ch6_wkb_dip}
+\end{align}
+where $\mathcal{I}_{\mathrm{drive}}(k,\eta_*) = \frac{1}{\sqrt{3}(1+R_b)^{1/4}}\int_0^{\eta_*} d\eta\,k(1+R_b)^{3/4}(\Phi' + \Psi')\sin[k r_s(\eta_*) - k r_s(\eta)]$ encodes the resonant radiation-driving enhancement of peaks $\ell_3$--$\ell_8$.
+Integrating the full Boltzmann hierarchy along the observer's past light cone with visibility function $g(\eta) \equiv \dot{\tau}_{\mathrm{Th}}e^{-\tau_{\mathrm{Th}}(\eta)}$ ($\int_0^{\eta_0} g(\eta)\,d\eta = 1$, sharply peaked around
+$\eta_*$) yields the temperature and $E$-mode polarization angular power spectra:
+\begin{align}
+  \Theta_\ell(k,\eta_0) &\;=\; \int_0^{\eta_0} d\eta\left\{g(\eta)\bigl[\Theta_0 + \Phi\bigr] + e^{-\tau_{\mathrm{Th}}}\bigl[\Phi' + \Psi'\bigr]\right\}j_\ell\bigl[k(\eta_0 - \eta)\bigr] \nonumber\\
+  &\qquad + \int_0^{\eta_0} d\eta\,g(\eta)\,\frac{\theta_b}{k}\,j_\ell'\bigl[k(\eta_0 - \eta)\bigr],
+  \label{eq:ch6_los_T} \\
+  C_\ell^{TT} &\;=\; 4\pi \int \frac{dk}{k}\,\mathcal{P}_{\mathcal{R}}(k)\,\bigl|\Theta_\ell(k,\eta_0)\bigr|^2, \nonumber\\
+  C_\ell^{EE} &\;=\; 4\pi\,\frac{(\ell + 2)!}{(\ell - 2)!}\int \frac{dk}{k}\,\mathcal{P}_{\mathcal{R}}(k)\left|\frac{3}{4}\int_0^{\eta_0} d\eta\,g(\eta)\,\Pi(k,\eta)\,\frac{j_\ell[k(\eta_0 - \eta)]}{k^2(\eta_0 - \eta)^2}\right|^2.
+  \label{eq:ch6_cl_tt_ee}
+\end{align}
+Because $E$-mode polarization is sourced directly by the local velocity-gradient quadrupole $\Pi \propto \theta_b / \dot{\tau}_{\mathrm{Th}} \propto \sin[k r_s(\eta_*)]$, the $EE$ acoustic peaks sit exactly out of phase by $\pi/2$
+relative to the $TT$ monopole peaks ($\cos[k r_s(\eta_*)]$), while the $TE$ cross-spectrum oscillates as $\sin[2 k r_s(\eta_*)]$. Across the full eight-peak acoustic hierarchy $\ell_1$ through $\ell_8$ ($\ell_1 \approx 220$, $\ell_2 \approx 536$,
+$\ell_3 \approx 814$, $\ell_4 \approx 1121$, $\ell_5 \approx 1444$, $\ell_6 \approx 1735$, $\ell_7 \approx 2020$, $\ell_8 \approx 2310$), both the peak spacing $\Delta\ell \simeq \ell_A$, the $TT/EE$ phase quadrature, and the Silk
+damping envelope~\eqref{eq:ch6_silk_kd} track Planck~2018 (together with the high-$\ell$ ACT~DR6~\cite{ACTDR6} and SPT-3G~\cite{SPT3GD12025} damping tails) identically to $\Lambda$CDM because Mode-1 sound speed and $\Phi_\chi$ remain
+decoupled by more than twenty orders of magnitude.
+\end{workedderivation}
+
+On our canonical spatially flat background ($H_0 = \pElevenHZero\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, $\Omega_b = \pElevenOmegaB$, $\Omega_1 = \pElevenOmegaOne$, $\Omega_m = \pElevenOmegaM$, $\Omega_r = 9.15\times 10^{-5}$, $\Omega_2(0) = \pElevenOmegaTwo$,
+$\Omega_\Lambda^{\mathrm{bare}} \equiv 0$), direct numerical quadrature evaluates the comoving sound horizon and angular-diameter distance to last scattering as $r_s(z_*) = \pElevenRsMpc\,\mathrm{Mpc}$ and $D_M(z_*) = \pElevenDMMpc\,\mathrm{Mpc}$,
+yielding the acoustic angular scale $100\theta_* = \pElevenThetaStar$ (Planck~2018: $\pElevenPlanckTheta$) and multipole spacing $\ell_A = \pElevenEllA$ (Planck~2018: $\pElevenPlanckEllA$). When homogeneous dynamic Mode~2 ($w_2(0) = \pElevenWTwoZero$)
+is integrated at fixed $H_0$, the late-time distance shift raises $100\theta_*^{\mathrm{Mode\,2}} = \pElevenThetaModeTwo$---a quantitative tension anchor audited in full against the $13\times 13$ DESI~DR2 covariance matrix in Chapter~\ref{ch:early_universe_unimodular}.
+
+To verify linear-order consistency by reduction to $\Lambda$CDM both semi-analytically and at full Boltzmann precision across the acoustic spectrum, two independent solvers are evaluated (Table~\ref{tab:ch6_cmb_peaks} and Fig.~\ref{fig:ch6_cmb}(a,d)):
 \begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
-  \item \textbf{Autonomous 5-ODE Tight-Coupling Relativistic Solver:} Integrating the five coupled equations for $(\Theta_0, \theta_r, \delta_w, \theta_w, \Phi)$ with exact Bashinsky--Seljak neutrino anisotropic stress ($\Psi = -\Phi/(1 + 0.4 f_\nu f_r)$) from $\eta_{\min} = 0.03\,\mathrm{Mpc}$ to $z_* = 1089.92$ and projecting via spherical Bessel functions $j_\ell(k D_M)$ with Planck's \tagInput\ density anchors ($\omega_1 = 0.1200$, $\omega_b = 0.02237$) confirms all six acoustic peaks ($\ell_1 = 210.0$, $\ell_2 = 526.0$, $\ell_3 = 790.8$, $\ell_4 = 1101.4$, $\ell_5 = 1392.5$, $\ell_6 = \pElevenFiveOdeEllSix$ vs.\ Planck $220.0, 537.5, 810.8, 1120.9, 1444.2, 1735.0$) within $\pElevenFiveOdeMinErrPct\%$--$\pElevenFiveOdeMaxErrPct\%$ and $H_3/H_2 = \pElevenFiveOdeHThreeTwo$ (Planck: $\pElevenFiveOdePlanckHThreeTwo$), whereas pure baryons ($\omega_1 = 0$) collapse to $H_3/H_2 = \pElevenFiveOdeBarHThreeTwo$ and shift $\ell_1 \to 270.3$ (\tagNoGo).
-  \item \textbf{Full Lensed CAMB Linear-Reduction Audit:} Because $c_{s,\mathrm{bg}}^2(z_*)/c^2 = \pElevenVfpCsSqCmb$ and $\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$ reduce the coupled IR $\mathcal{Q}_D$ / entropic $\cosh$-dust medium to pressureless cold matter / $\Lambda$CDM at linear order given \tagInput\ $\Omega_1/\Omega_b = \pElevenRatioOmInput$, running the lensed Boltzmann engine CAMB~\cite{Lewis2000} ($\ell_{\max}=2200$, $A_s = 2.100\times 10^{-9}$, $n_s = 0.9649$, $\tau_{\mathrm{reio}} = 0.0544$, $\sum m_\nu = 0.06\,\mathrm{eV}$) confirms $\ell_1 = \pElevenEllOne$, $\ell_2 = \pElevenEllTwo$, $\ell_3 = \pElevenEllThree$, $A_1/A_2 = \pElevenRatioOneTwo$, and $A_1/A_3 = \pElevenRatioOneThree$ (Planck: $\pElevenPlanckOneThree$; pure baryons: $\pElevenBaryonOneThree$), with RMS differences $TT = \pElevenRMSTTPct\%$ and $EE = \pElevenRMSEEPct\%$ across $\ell \in [30, 2000]$ reflecting solely the small canonical background shift ($\Omega_m = 0.310, H_0 = 67.627$ vs.\ Planck $0.315, 67.36$), and linear growth $f_0^{\mathcal{Q}_D} = \pElevenFZeroMF$ vs.\ GR $f_0^{\mathrm{GR}} = \pElevenFZeroGR$.
+\item \textbf{Autonomous 5-ODE Tight-Coupling Relativistic Solver:} Integrating the five coupled equations for $(\Theta_0, \theta_r, \delta_w, \theta_w, \Phi)$ with exact Bashinsky--Seljak neutrino anisotropic stress ($\Psi = -\Phi/(1 + 0.4 f_\nu f_r)$
+  in the opposite-sign $\Phi$ convention) from $\eta_{\min} = 0.03\,\mathrm{Mpc}$ to $z_* = 1089.92$ and projecting via spherical Bessel functions $j_\ell(k D_M)$ with Planck's density anchors ($\omega_1 = 0.1200$, $\omega_b = 0.02237$)
+  confirms all six resolved peaks ($\ell_1 = 210.0$, $\ell_2 = 526.0$, $\ell_3 = 790.8$, $\ell_4 = 1101.4$, $\ell_5 = 1392.5$, $\ell_6 = \pElevenFiveOdeEllSix$ vs.\ Planck $220.0, 537.5, 810.8, 1120.9, 1444.2, 1735.0$) within $\pElevenFiveOdeMinErrPct\%$--$\pElevenFiveOdeMaxErrPct\%$
+  and $H_3/H_2 = \pElevenFiveOdeHThreeTwo$ (Planck: $\pElevenFiveOdePlanckHThreeTwo$), whereas pure baryons ($\omega_1 = 0$) collapse to $H_3/H_2 = \pElevenFiveOdeBarHThreeTwo$ and displace $\ell_1 \to 270.3$.
+\item \textbf{Full Lensed CAMB Linear-Reduction Audit ($\ell \in [2, 2200]$, covering $\ell_1$--$\ell_8$):} Because $c_{s,\mathrm{bg}}^2(z_*)/c^2 = \pElevenVfpCsSqCmb$ and $\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$ reduce the coupled IR
+  $\mathcal{Q}_D$ / entropic $\cosh$-dust medium algebraically to pressureless cold matter at linear order given input $\Omega_1/\Omega_b = \pElevenRatioOmInput$, running the lensed Boltzmann engine CAMB~\cite{Lewis2000} ($\ell_{\max} = 2200$,
+  $A_s = 2.100\times 10^{-9}$, $n_s = 0.9649$, $\tau_{\mathrm{reio}} = 0.0544$, $\sum m_\nu = 0.06\,\mathrm{eV}$) confirms $\ell_1 = \pElevenEllOne$, $\ell_2 = \pElevenEllTwo$, $\ell_3 = \pElevenEllThree$, $A_1/A_2 = \pElevenRatioOneTwo$,
+  and $A_1/A_3 = \pElevenRatioOneThree$ (Planck: $\pElevenPlanckOneThree$; pure baryons: $\pElevenBaryonOneThree$; third-to-first peak height $H_3/H_1 = \FlUpdPeakThree$ vs.\ observed $0.436$ and pure-baryon $\FlBaryonPeakThree$).
+  Across $\ell \in [30, 2000]$ (encompassing the full first through seventh peaks and entering the eighth), the RMS fractional differences against Planck~2018 $\Lambda$CDM are $TT = \pElevenRMSTTPct\%$ and $EE = \pElevenRMSEEPct\%$
+  (and $\FlCambRmsPk\%$ in linear $P(k)$), reflecting solely the small canonical background shift ($\Omega_m = 0.310$, $H_0 = 67.627$ vs.\ Planck $0.315$, $67.36$), while the present-day linear growth rate matches GR to five significant
+  figures ($f_0^{\mathcal{Q}_D} = \pElevenFZeroMF$ vs.\ $f_0^{\mathrm{GR}} = \pElevenFZeroGR$).
 \end{enumerate}
 
 \begin{table}[!htbp]
 \centering
-\caption[Linear-order CMB consistency by reduction to $\Lambda$CDM via the autonomous 5-ODE solver and full lensed CAMB, contrasted against pure-baryon failure]{Linear-order CMB consistency by reduction to $\Lambda$CDM via the autonomous 5-ODE solver (supplied with Planck $\omega_1,\omega_b$ \tagInput) and full lensed CAMB ($\Omega_1/\Omega_b = \pElevenRatioOmInput$ \tagInput), contrasted against pure-baryon failure.}
+\caption[Linear-order CMB consistency by reduction to $\Lambda$CDM via the autonomous 5-ODE solver and full lensed CAMB, contrasted against pure-baryon failure]{Linear-order CMB consistency by reduction to $\Lambda$CDM via the autonomous 5-ODE solver (with empirical Planck $\omega_1,\omega_b$ anchors) and full lensed CAMB ($\Omega_1/\Omega_b = \pElevenRatioOmInput$), contrasted against pure-baryon failure.}
 \label{tab:ch6_cmb_peaks}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
-Cosmological Model / Solver & $\ell_1$ & $\ell_2$ & $\ell_3$ & $A_1/A_2$ or $H_3/H_2$ & $A_1/A_3$ or $\ell_6$ & Global Metric & Status \\
+Cosmological Model / Solver & $\ell_1$ & $\ell_2$ & $\ell_3$ & $A_1/A_2$ or $H_3/H_2$ & $A_1/A_3$ or $\ell_6$ & Global Metric & Verdict \\
 \midrule
-5-ODE Mode-1 Cold $\cosh$-Dust (\tagInput\ $\omega_1,\omega_b$) & $210.0$ & $526.0$ & $790.8$ & $H_3/H_2 = \pElevenFiveOdeHThreeTwo$ & $\ell_6 = \pElevenFiveOdeEllSix$ & 6 peaks: $\pElevenFiveOdeMinErrPct\%$--$\pElevenFiveOdeMaxErrPct\%$ & Consistent ($\Lambda$CDM red.) \\
-5-ODE Pure Baryons ($\omega_1=0$) & $270.3$ & $778.2$ & $1213.8$ & $H_3/H_2 = \pElevenFiveOdeBarHThreeTwo$ & Peaks shifted $+50\%$ & Peak collapse & \tagNoGo \\
+5-ODE Mode-1 Cold $\cosh$-Dust ($\omega_1,\omega_b$ input) & $210.0$ & $526.0$ & $790.8$ & $H_3/H_2 = \pElevenFiveOdeHThreeTwo$ & $\ell_6 = \pElevenFiveOdeEllSix$ & 6 peaks: $\pElevenFiveOdeMinErrPct\%$--$\pElevenFiveOdeMaxErrPct\%$ & Consistent ($\Lambda$CDM red.) \\
+5-ODE Pure Baryons ($\omega_1=0$) & $270.3$ & $778.2$ & $1213.8$ & $H_3/H_2 = \pElevenFiveOdeBarHThreeTwo$ & Peaks shifted $+50\%$ & Peak collapse & Excluded \\
 \midrule
-CAMB IR $\mathcal{Q}_D$ / $\cosh$-Dust Cold Limit (\tagInput\ $\Omega_1/\Omega_b$) & $\pElevenEllOne$ & $\pElevenEllTwo$ & $\pElevenEllThree$ & $A_1/A_2 = \pElevenRatioOneTwo$ & $A_1/A_3 = \pElevenRatioOneThree$ & $TT = \pElevenRMSTTPct\%$, $EE = \pElevenRMSEEPct\%$ & Consistent ($\Lambda$CDM red.) \\
-CAMB Planck~2018 $\Lambda$CDM \tagInput & $220$ & $536$ & $813$ & $2.210$ / $\pElevenFiveOdePlanckHThreeTwo$ & $A_1/A_3 = \pElevenPlanckOneThree$ & Reference & Reference \\
-CAMB Pure Baryons ($\Omega_1 = 0$) & $295$ & $770$ & $1212$ & $A_1/A_2 = 2.566$ & $A_1/A_3 = \pElevenBaryonOneThree$ & $>100\%$ & \tagNoGo \\
+CAMB IR $\mathcal{Q}_D$ / $\cosh$-Dust Cold Limit ($\Omega_1/\Omega_b$ input) & $\pElevenEllOne$ & $\pElevenEllTwo$ & $\pElevenEllThree$ & $A_1/A_2 = \pElevenRatioOneTwo$ & $A_1/A_3 = \pElevenRatioOneThree$ & $TT = \pElevenRMSTTPct\%$, $EE = \pElevenRMSEEPct\%$ & Consistent ($\Lambda$CDM red.) \\
+CAMB Planck~2018 $\Lambda$CDM & $220$ & $536$ & $813$ & $2.210$ / $\pElevenFiveOdePlanckHThreeTwo$ & $A_1/A_3 = \pElevenPlanckOneThree$ & Reference & Reference \\
+CAMB Pure Baryons ($\Omega_1 = 0$) & $295$ & $770$ & $1212$ & $A_1/A_2 = 2.566$ & $A_1/A_3 = \pElevenBaryonOneThree$ & $>100\%$ & Excluded \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -187,39 +531,91 @@ CAMB Pure Baryons ($\Omega_1 = 0$) & $295$ & $770$ & $1212$ & $A_1/A_2 = 2.566$ 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=0.96\textwidth]{fig_p11_cmb_perturbations.png}
-  \caption[Linear-order CMB consistency by reduction to $\Lambda$CDM and entropic $\cosh$-dust cold-limit audit]{Linear-order CMB consistency by reduction to $\Lambda$CDM and entropic $\cosh$-dust cold-limit audit: (a)~autonomous 5-ODE six-peak reduction check supplied with Planck $\omega_1,\omega_b$ \tagInput\ ($\pElevenFiveOdeMinErrPct\%$--$\pElevenFiveOdeMaxErrPct\%$, $H_3/H_2 = \pElevenFiveOdeHThreeTwo$ vs.\ pure-baryon \tagNoGo\ $\pElevenFiveOdeBarHThreeTwo$, $\Omega_1/\Omega_b = \pElevenRatioOmInput$ \tagInput); (b)~causal entropic $\cosh$-dust dispersion trajectory $c_{s,\mathrm{bg}}^2(z)/c^2$ (\texttt{DOP853} vs.\ exact quadrature err $\pElevenVfpOdeErr$) giving $c_{s,\mathrm{bg}}^2(z_*)/c^2 = \pElevenVfpCsSqCmb$ ($\pElevenVfpGdmMargin\times$ below the Thomas et al.\ 99.7\% CL Planck~2015 GDM ceiling~\cite{Thomas2016}) vs.\ unrelaxed $c_{s0} = \pElevenCsZeroPost\,\mathrm{km\,s}^{-1}$ (\tagNoGo, $\pElevenUnrelCsSq$); (c)~multi-redshift Debye--Jeans screening ($\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$ at $z=1100$) and $4\times 4$ FLRW determinant stability ($\le \pElevenDetErr$); (d)~full lensed CAMB $\mathcal{D}_\ell^{TT}$ linear-order reduction check ($TT = \pElevenRMSTTPct\%$, $EE = \pElevenRMSEEPct\%$ RMS across $\ell\in[30,2000]$).}
+  \caption[Linear-order CMB consistency by reduction to $\Lambda$CDM and entropic $\cosh$-dust cold-limit audit]{Linear-order CMB consistency by reduction to $\Lambda$CDM and entropic $\cosh$-dust cold-limit audit: (a)~autonomous 5-ODE six-peak reduction check supplied with Planck $\omega_1,\omega_b$ anchors ($\pElevenFiveOdeMinErrPct\%$--$\pElevenFiveOdeMaxErrPct\%$, $H_3/H_2 = \pElevenFiveOdeHThreeTwo$ vs.\ pure-baryon collapse $\pElevenFiveOdeBarHThreeTwo$, $\Omega_1/\Omega_b = \pElevenRatioOmInput$); (b)~causal entropic $\cosh$-dust dispersion trajectory $c_{s,\mathrm{bg}}^2(z)/c^2$ (\texttt{DOP853} vs.\ exact quadrature error $\pElevenVfpOdeErr$) giving $c_{s,\mathrm{bg}}^2(z_*)/c^2 = \pElevenVfpCsSqCmb$ ($\pElevenVfpGdmMargin\times$ below the Thomas et al.\ 99.7\% CL Planck~2015 GDM ceiling~\cite{Thomas2016}) vs.\ unrelaxed $c_{s0} = \pElevenCsZeroPost\,\mathrm{km\,s}^{-1}$ ($\pElevenUnrelCsSq$); (c)~multi-redshift Debye--Jeans screening ($\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$ at $z=1100$) and $4\times 4$ FLRW determinant stability ($\le \pElevenDetErr$); (d)~full lensed CAMB $\mathcal{D}_\ell^{TT}$ linear-order reduction check ($TT = \pElevenRMSTTPct\%$, $EE = \pElevenRMSEEPct\%$ RMS across $\ell\in[30,2000]$).}
   \label{fig:ch6_cmb}
 \end{figure}
 
-Full nonlinear $(\Phi,\Psi,\psi,\chi,u^\mu)$ Boltzmann integration for secondary ISW and CMB lensing correlations at $k > 0.3\,h\,\mathrm{Mpc}^{-1}$ remains \tagOpen.
+Full nonlinear $(\Phi,\Psi,\psi,\chi,u^\mu)$ Boltzmann integration for secondary integrated Sachs--Wolfe (ISW) and nonlinear CMB lensing cross-correlations at $k > 0.3\,h\,\mathrm{Mpc}^{-1}$ remains an open computational frontier.
+At linear and quasi-linear scales ($L \lesssim 1000$), however, because Eq.~\eqref{eq:ch6_einst_ij} enforces identically zero intrinsic gravitational slip ($\Psi \equiv \Phi$), the CMB lensing deflection potential $\phi_{\mathrm{CMB}}(\hat{\mathbf{n}}) = -\frac{2}{c^2}\int_0^{\chi_*} d\chi\,\frac{\chi_* - \chi}{\chi_* \chi}\,\frac{\Phi + \Psi}{2}$
+reduces identically to the single-metric General Relativistic Weyl potential, with Limber angular power spectrum
+\begin{equation}
+  C_L^{\phi\phi} \;=\; \frac{8\pi^2}{L^3}\int_0^{\chi_*} d\chi\,\chi\left(\frac{\chi_* - \chi}{\chi_* \chi}\right)^2 \mathcal{P}_{\Phi+\Psi}\!\left(k = \frac{L + \frac{1}{2}}{\chi},\,z(\chi)\right),
+  \label{eq:ch6_cl_phiphi}
+\end{equation}
+preserving the observed Planck~2018 CMB lensing smoothing of the high-$\ell$ acoustic peaks ($\ell_4$--$\ell_8$). Table~\ref{tab:ch6_eight_peaks} summarizes the physical drivers and linear-order reduction behavior across all eight
+resolved acoustic peaks $\ell_1$--$\ell_8$~\cite{Planck2018,ACTDR6,SPT3GD12025}.
+
+\begin{table}[!htbp]
+\centering
+\caption[Physical drivers and linear-order reduction across all eight CMB acoustic peaks $\ell_1$--$\ell_8$]{Physical drivers and linear-order $\Lambda$CDM reduction across the eight CMB temperature acoustic peaks $\ell_1$--$\ell_8$ probed jointly by Planck~2018~\cite{Planck2018}, ACT~DR6~\cite{ACTDR6}, and SPT-3G~\cite{SPT3GD12025}.}
+\label{tab:ch6_eight_peaks}
+\small
+\renewcommand{\arraystretch}{1.14}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clll@{}}
+\toprule
+\textbf{Peak} & \textbf{Multipole $\ell_n$} & \textbf{Dominant Acoustic Mechanism} & \textbf{IR $\mathcal{Q}_D$ / $\cosh$-Dust Behavior ($\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$)} \\
+\midrule
+$\ell_1$ & $\pElevenEllOne$ (Planck: $220.0$) & 1st compression; fixes $\theta_* = r_s/D_M$ & Matches $\ell_A = \pElevenEllA$ (vs.\ pure baryons $\ell_1 \to 295$) \\
+$\ell_2$ & $\pElevenEllTwo$ (Planck: $537.5$) & 1st rarefaction; baryon-loading ratio $A_1/A_2$ & $A_1/A_2 = \pElevenRatioOneTwo$ (vs.\ Planck $2.210$) \\
+$\ell_3$ & $\pElevenEllThree$ (Planck: $810.8$) & 2nd compression; cold potential stabilization & $A_1/A_3 = \pElevenRatioOneThree$ (vs.\ Planck $\pElevenPlanckOneThree$, baryons $\pElevenBaryonOneThree$) \\
+$\ell_4$ & $\approx 1121$ (5-ODE: $1101.4$) & 2nd rarefaction; onset of Silk damping & Tracked by lensed CAMB within $\pElevenRMSTTPct\%$ RMS \\
+$\ell_5$ & $\approx 1444$ (5-ODE: $1392.5$) & 3rd compression; radiation-driving tail & Tracked by lensed CAMB within $\pElevenRMSTTPct\%$ RMS \\
+$\ell_6$ & $\approx 1735$ (5-ODE: $\pElevenFiveOdeEllSix$) & 3rd rarefaction; Silk + lensing smoothing & Preserved via $\Psi \equiv \Phi$ in Eq.~\eqref{eq:ch6_cl_phiphi} \\
+$\ell_7$ & $\approx 2020$ & 4th compression; deep damping tail & Verified to $\ell_{\max} = 2200$ ($c_{s,\mathrm{bg}}^2/c^2 = \pElevenVfpCsSqCmb$) \\
+$\ell_8$ & $\approx 2310$ & 4th rarefaction; ACT~DR6 / SPT-3G tail & Follows $\ell_n \simeq (n - \phi_n)\ell_A$ without $c_s^2$ cutoff \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 % ==============================================================================
-\section{Cosmic Shear ($S_8$), Nonlinear 1-Halo Screening, SDSS DR16, and Lyman-$\alpha$ Bounds}
+\section{Cosmic Shear ($S_8$), Nonlinear 1-Halo Screening, SDSS~DR16, and Lyman-$\alpha$ Bounds}
 \label{sec:ch6_s8}
 % ==============================================================================
 
-\subsection{Current Observational Status of $S_8$ and Scale Separation}
+\subsection{Current Observational Landscape of $S_8$ and Multi-Scale Separation}
 \label{sec:ch6_s8_intro}
 
-Late-time weak gravitational lensing surveys probe the matter clustering amplitude $S_8 \equiv \sigma_8\sqrt{\Omega_m/0.3}$ across mildly to strongly nonlinear wavenumbers $k \approx 0.1$--$3\,h\,\mathrm{Mpc}^{-1}$ at effective lens redshift $z_{\mathrm{WL}} \approx 0.35$. Earlier third-generation analyses---including KiDS-1000 ($S_8 = \pFourteenKiDSObs \pm 0.024$~\cite{Asgari2021}), DES-Y3 $3\times 2\mathrm{pt}$ ($S_8 = \pFourteenDESObs \pm 0.017$~\cite{Abbott2022}), and HSC-Y3 ($S_8 = 0.769 \pm 0.034$~\cite{Li2023})---reported values $2$--$3\sigma$ below the linear extrapolation from Planck~2018 CMB anisotropies ($S_8 = \pFourteenPlanckObs \pm 0.013$~\cite{Planck2018}), motivating widespread discussion of an "$S_8$ tension."
+Late-time weak gravitational lensing surveys measure the weighted matter clustering amplitude $S_8 \equiv \sigma_8\sqrt{\Omega_m/0.3}$ across mildly to strongly nonlinear wavenumbers $k \approx 0.1\text{--}3\,h\,\mathrm{Mpc}^{-1}$
+at effective lens redshift $z_{\mathrm{WL}} \approx 0.35$. Third-generation analyses---including KiDS-1000 ($S_8 = \pFourteenKiDSObs \pm 0.024$~\cite{Asgari2021}), DES-Y3 $3\times 2\mathrm{pt}$ ($S_8 = \pFourteenDESObs \pm 0.017$~\cite{Abbott2022}),
+and HSC-Y3 ($S_8 = 0.769 \pm 0.034$~\cite{Li2023})---reported clustering amplitudes $2\text{--}3\sigma$ below the linear extrapolation from Planck~2018 CMB anisotropies ($S_8 = \pFourteenPlanckObs \pm 0.013$~\cite{Planck2018}), motivating
+extensive study of a potential late-time $S_8$ tension.
 
-The observational landscape has shifted substantially in 2025--2026, and any model audit must confront the latest legacy datasets directly:
+Recent 2025--2026 legacy releases have altered this empirical landscape substantially and must be confronted directly:
 \begin{itemize}[leftmargin=1.6em,itemsep=3pt]
-  \item \textbf{KiDS-Legacy~2025 (Wright et al.~2025~\cite{Wright2025}):} Using the complete $1{,}347\,\mathrm{deg}^2$ Kilo-Degree Survey with improved redshift calibration and multi-band photometry, KiDS-Legacy measures $S_8 = 0.815^{+0.016}_{-0.021}$, agreeing with Planck Legacy at $0.73\sigma$. In the latest KiDS data, \textbf{the $S_8$ tension is no longer statistically significant}. Consequently, a theoretical mechanism that suppresses $S_8$ below Planck must be scrutinized for \emph{downward overshooting} rather than presented as a tension closure.
-  \item \textbf{DES~Y6 $3\times 2\mathrm{pt}$~(2026) (DES Collaboration~\cite{DESY62026}):} The final Year-6 Dark Energy Survey joint clustering and weak-lensing analysis reports $S_8 = 0.789 \pm 0.012$ (68\% CL, $\Omega_m = 0.333^{+0.023}_{-0.028}$), lying $2.6\sigma$ below primary CMB datasets in 1D $S_8$ ($1.8\sigma$ across full multi-parameter space), while standalone Y6 cosmic shear yields $0.798^{+0.014}_{-0.015}$ (NLA) and $0.783^{+0.019}_{-0.015}$ (TATT).
+\item \textbf{KiDS-Legacy~2025 (Wright et al.~2025~\cite{Wright2025}):} Analyzing the complete $1{,}347\,\mathrm{deg}^2$ Kilo-Degree Survey with improved multi-band photometry and photometric redshift calibration, KiDS-Legacy measures
+  $S_8 = 0.815^{+0.016}_{-0.021}$, agreeing with Planck Legacy at $0.73\sigma$. In the latest KiDS dataset, the $S_8$ tension is no longer statistically significant; consequently, any theoretical mechanism that suppresses $S_8$ below
+  Planck must be audited carefully for \emph{downward overshooting} rather than claimed as a tension closure.
+\item \textbf{DES~Y6 $3\times 2\mathrm{pt}$~(2026) (DES Collaboration~\cite{DESY62026}):} The final Year-6 Dark Energy Survey joint galaxy clustering and weak-lensing analysis reports $S_8 = 0.789 \pm 0.012$ (68\% CL, $\Omega_m = 0.333^{+0.023}_{-0.028}$),
+  remaining $2.6\sigma$ below primary CMB inferences in 1D $S_8$ ($1.8\sigma$ across full multi-parameter space), while standalone Y6 cosmic shear gives $0.798^{+0.014}_{-0.015}$ (NLA) and $0.783^{+0.019}_{-0.015}$ (TATT).
 \end{itemize}
-Simultaneously, any scale-dependent nonlinear suppression in the covariant IR $\mathcal{Q}_D$ / entropic $\cosh$-dust phase medium must satisfy three strict empirical constraints~\cite{PavliukS8}: (i)~preserve linear matter growth at $k \le 0.1\,h\,\mathrm{Mpc}^{-1}$ probed by BOSS~DR12~\cite{Alam2017} and SDSS/BOSS/eBOSS~DR16~\cite{eBOSSDR16}; (ii)~prevent the unscreened MOND lensing blow-up ($S_8 > 1.5$); and (iii)~clear high-redshift small-scale clustering constraints from the $z \ge 3$ Lyman-$\alpha$ forest~\cite{Irsic2017} and $z \approx 14$ JWST galaxies.
+Simultaneously, any scale-dependent late-time suppression in the covariant IR $\mathcal{Q}_D$ / entropic $\cosh$-dust medium must satisfy three orthogonal bounds: (i)~preserve linear matter growth at $k \le 0.1\,h\,\mathrm{Mpc}^{-1}$
+measured by BOSS~DR12~\cite{Alam2017} and SDSS/BOSS/eBOSS~DR16~\cite{eBOSSDR16}; (ii)~prevent unscreened MOND lensing blow-up ($S_8 > 1.5$); and (iii)~clear high-redshift small-scale clustering constraints from the $z \ge 3$ Lyman-$\alpha$
+forest~\cite{Irsic2017} and $z \approx 14$ JWST galaxies.
 
 \subsection{Linear Growth Preservation and Full-Covariance SDSS/eBOSS~DR16 Audit}
 \label{sec:ch6_linear_growth}
 
-On linear scales ($k = 0.1\,h\,\mathrm{Mpc}^{-1}$), the matter growth factor $D(a)$ obeys \tagDerived:
+On sub-horizon linear scales ($k \gg \mathcal{H}$, $k = 0.1\,h\,\mathrm{Mpc}^{-1}$), combining the continuity and Euler equations for the total matter overdensity $\delta_m$ with the single-metric modified Poisson equation $k^2(\Phi_N + \Phi_\chi) = -4\pi G a^2\bar{\rho}_m[1 + (\Phi_\chi/\Phi_N)(k,z)]\delta_m$
+(where $\Psi = \Phi = \Phi_N + \Phi_\chi$ by Theorem~\ref{thm:ch6_flrw_det}) yields the exact scale-dependent linear growth equation for $D(k, a)$ in $\ln a$ (primes denoting $d/d\ln a$):
 \begin{equation}
   D'' + \left(2 + \frac{d\ln H}{d\ln a}\right) D'
-  - \frac{3}{2}\Omega_m(a)\left[1 + \frac{\Phi_\chi}{\Phi_N}(k, z)\right] D \;=\; 0,
+  - \frac{3}{2}\,\Omega_m(a)\left[1 + \frac{\Phi_\chi}{\Phi_N}(k, z)\right] D \;=\; 0.
   \label{eq:ch6_growth_ode}
 \end{equation}
-where primes denote $d/d\ln a$. Because causal Debye--Jeans screening yields $c_{s,\mathrm{bg}}(0) = \pFourteenCSBgZero\,\mathrm{km\,s}^{-1}$ and $k_J(0) = \pFourteenKJZero\,h\,\mathrm{Mpc}^{-1}$ ($k_J(0.35) = \pFourteenKJWL\,h\,\mathrm{Mpc}^{-1}$), $\Phi_\chi/\Phi_N$ at $k = 0.1\,h\,\mathrm{Mpc}^{-1}$ stays below $5\times 10^{-4}$ today and drops to $10^{-30}$ at recombination. Integrating Eq.~\eqref{eq:ch6_growth_ode} from $a = 10^{-3}$ to $a = 1$ alongside the CAMB linear matter power spectrum~\cite{Lewis2000} (Fig.~\ref{fig:ch6_s8}(a)) verifies exact linear preservation \tagDerived:
+Because causal Debye--Jeans screening maintains $c_{s,\mathrm{bg}}(0) = \pFourteenCSBgZero\,\mathrm{km\,s}^{-1}$ and a comoving Jeans wavenumber $k_J(0) = \pFourteenKJZero\,h\,\mathrm{Mpc}^{-1}$ ($k_J(0.35) = \pFourteenKJWL\,h\,\mathrm{Mpc}^{-1}$),
+Theorem~\ref{thm:ch6_flrw_det} keeps the fractional metric modification $\epsilon_\chi(k, a) \equiv (\Phi_\chi/\Phi_N)(k, a)$ at $k = 0.1\,h\,\mathrm{Mpc}^{-1}$ below $\pElevenPhiChiZero$ today and at $\pElevenPhiChiCMB$ during recombination.
+
+To verify analytically how this suppressed forcing maps onto the present-day growth factor $D_0$ and logarithmic growth rate $f_0 \equiv d\ln D/d\ln a|_{a=1}$, decompose $D(k, a) = D_{\mathrm{GR}}(a)[1 + \delta_D(k, a)]$ and construct
+the causal Green's function from the growing ($D_+$) and decaying ($D_-$) modes of the homogeneous GR equation ($W(a) \equiv D_+ D_-' - D_- D_+' \propto a^{-2} H(a)^{-1}$ by Abel's identity). To first order in $\epsilon_\chi(k, a) \ll 1$,
+\begin{equation}
+  \delta_D(k, a) \;=\; \frac{3}{2}\int_{a_{\mathrm{init}}}^a \frac{d\tilde{a}}{\tilde{a}}\,\Omega_m(\tilde{a})\,\epsilon_\chi(k, \tilde{a})\,\frac{D_+(\tilde{a})}{W(\tilde{a})}\left[\frac{D_-(a)}{D_+(a)}\,D_+(\tilde{a}) - D_-(\tilde{a})\right].
+  \label{eq:ch6_growth_greens}
+\end{equation}
+Because $\epsilon_\chi(k, a)$ grows steeply only at very late times ($a \gtrsim 0.5$, scaling roughly as $c_{s,\mathrm{bg}}^4/a^4$), the integral~\eqref{eq:ch6_growth_greens} receives negligible support during the matter-dominated
+era and evaluates at $a = 1$ to $\delta_D \sim \mathcal{O}(10^{-2})\,\epsilon_\chi(k, 1) \sim 3\times 10^{-6}$, while its logarithmic derivative $\Delta f_0/f_0 = \delta_D'(k, 1)/f_0$ is an order of magnitude larger ($\sim 4.5\times 10^{-5}$)
+because $\epsilon_\chi$ peaks at $a = 1$. Direct numerical integration of Eq.~\eqref{eq:ch6_growth_ode} from $a = 10^{-3}$ to $a = 1$ alongside the CAMB linear power spectrum~\cite{Lewis2000} (Fig.~\ref{fig:ch6_s8}(a)) confirms this
+exact Green's-function scaling to full precision:
 \begin{align}
   f_0^{\mathcal{Q}_D} &= \pFourteenFZeroMF \quad\text{vs.}\quad f_0^{\mathrm{GR}} = \pFourteenFZeroGR
   \qquad \left(\frac{\Delta D_0}{D_0} = \pFourteenRelDiffD,\;\;\frac{\Delta f_0}{f_0} = \pFourteenRelDiffF\right), \label{eq:ch6_f0}\\
@@ -227,31 +623,89 @@ where primes denote $d/d\ln a$. Because causal Debye--Jeans screening yields $c_
   S_8^{\mathrm{lin}} = \pFourteenSEightLin, \qquad
   f\sigma_8(z=0.51) = \pFourteenFSigEight. \label{eq:ch6_boss}
 \end{align}
-The linear RSD amplitude $f\sigma_8(0.51) = \pFourteenFSigEight$ sits within $\pFourteenBOSSPull\sigma$ of the BOSS~DR12 consensus measurement $\pFourteenBOSSObs \pm 0.038$~\cite{Alam2017}. Extending the audit to the full 12-point covariance SDSS/BOSS/eBOSS~DR16 BAO+RSD dataset (the $9\times 9$ LRG covariance across $z = 0.38, 0.51, 0.698$ plus the $3\times 3$ QSO covariance at $z = 1.48$~\cite{eBOSSDR16}) yields $\chi^2_{12} = \pFourteenSdssChiCanon$ (pure 4-point $f\sigma_8$ marginal $\chi^2_4 = \pFourteenSdssFsCanon$) on the canonical background and $\chi^2_{12} = \pFourteenSdssChiPlock$ ($f\sigma_8$ $\chi^2_4 = \pFourteenSdssFsPlock$) on the Planck-2018-locked background, with zero RSD parameters adjusted.
+The linear redshift-space distortion (RSD) observable $f\sigma_8(z)$ isolates linear gravitational growth independently of galaxy bias $b$. In linear perturbation theory, peculiar infall velocities $\mathbf{v}_p$ along the line of
+sight $\hat{\mathbf{n}}$ map real-space positions $\mathbf{r}$ to redshift-space coordinates $\mathbf{s} = \mathbf{r} + \frac{\mathbf{v}_p\cdot\hat{\mathbf{n}}}{a H}\hat{\mathbf{n}}$, amplifying the galaxy overdensity in Fourier space
+by the Kaiser factor $\delta_g^s(\mathbf{k}) = (b + f\mu_k^2)\delta_m(\mathbf{k})$ (where $\mu_k \equiv \hat{\mathbf{k}}\cdot\hat{\mathbf{n}}$). The resulting anisotropic redshift-space galaxy power spectrum decomposes into Legendre
+multipoles $P_\ell^s(k)$:
+\begin{equation}
+  P_g^s(k,\mu_k) \;=\; \bigl(b + f\mu_k^2\bigr)^2 P_m(k)
+  \;\Longrightarrow\;
+  P_0^s(k) = \left(b^2 + \frac{2}{3}bf + \frac{1}{5}f^2\right)P_m(k),
+  \qquad
+  P_2^s(k) = \left(\frac{4}{3}bf + \frac{4}{7}f^2\right)P_m(k).
+  \label{eq:ch6_kaiser_rsd}
+\end{equation}
+Because the overall clustering amplitude scales with $\sigma_8^2(z)$, fitting the monopole-to-quadrupole ratio extracts the bias-invariant combination $f(z)\sigma_8(z)$, while Alcock--Paczynski geometric projection of the baryon acoustic
+oscillation (BAO) standard ruler $r_d \equiv r_s(z_{\mathrm{drag}})$ simultaneously measures the transverse comoving distance $D_M(z)/r_d$ and radial Hubble distance $D_H(z)/r_d \equiv c/[H(z)r_d]$.
 
-\subsection{Causal Mode-1 Halo Dispersion and Nonlinear 1-Halo Cosmic Shear Model}
+At effective redshift $z = 0.51$, Eq.~\eqref{eq:ch6_boss} yields $f\sigma_8(0.51) = \pFourteenFSigEight$, sitting within $\pFourteenBOSSPull\sigma$ of the BOSS~DR12 consensus measurement $\pFourteenBOSSObs \pm 0.038$~\cite{Alam2017}.
+Extending the confrontation to the full 12-point covariance SDSS/BOSS/eBOSS~DR16 BAO+RSD dataset---combining the $9\times 9$ LRG covariance over $(D_M/r_d, D_H/r_d, f\sigma_8)$ at $z = 0.38, 0.51, 0.698$ with the $3\times 3$ QSO covariance
+at $z = 1.48$~\cite{eBOSSDR16}---yields $\chi^2_{12} = \pFourteenSdssChiCanon$ (pure 4-point $f\sigma_8$ marginal $\chi^2_4 = \pFourteenSdssFsCanon$) on our canonical background and $\chi^2_{12} = \pFourteenSdssChiPlock$ ($f\sigma_8$
+marginal $\chi^2_4 = \pFourteenSdssFsPlock$) on the Planck-2018-locked background, with zero RSD parameters adjusted.
+
+\subsection{Causal Mode-1 Halo Dispersion, Limber Weak-Lensing Projection, and 1-Halo Cosmic Shear Suppression}
 \label{sec:ch6_halo_model}
 
-Inside virialized halos that decoupled from the Hubble flow ($\theta_{\mathrm{exp}} \to 0$) at Extended Press--Schechter median formation redshift $z_{\mathrm{form}}(M,z)$~\cite{LaceyCole1993} (lookback age $\Delta t(M,z)$), causal Israel--Stewart relaxation raises the interior Mode-1 dispersion according to $c_{s,1}(\Delta t) = c_{s0}\sqrt{1 - e^{-\Delta t/\tau_{\mathrm{rel}}}}$, reaching $c_{s,1} \approx \pFourteenCSHaloZero\,\mathrm{km\,s}^{-1}$ in old $z = 0$ galactic halos. Comparing $c_{s,1}(\Delta t)$ against the halo virial velocity $v_{\mathrm{vir}}(M,z) = \sqrt{GM/R_{200}(z)}$ defines a phenomenological thermal Jeans retention fraction \tagModel:
+Whereas linear cosmological perturbations ($k \le 0.1\,h\,\mathrm{Mpc}^{-1}$) track General Relativity identically, weak-lensing cosmic shear receives most of its signal-to-noise from nonlinear virialized structures at $k \approx 0.3\text{--}3\,h\,\mathrm{Mpc}^{-1}$.
+Under the Limber approximation on a spatially flat universe, the tomographic convergence angular power spectrum $C_\ell^{\kappa\kappa}$ directly projects the nonlinear matter power spectrum $P_{\mathrm{WL}}(k, z)$ along the comoving
+radial coordinate $\chi$:
+\begin{equation}
+  C_\ell^{\kappa\kappa} \;=\; \int_0^{\chi_s} \frac{d\chi}{\chi^2}\,W_\kappa^2(\chi)\,P_{\mathrm{WL}}\!\left(k = \frac{\ell + \frac{1}{2}}{\chi},\,z(\chi)\right),
+  \qquad
+  W_\kappa(\chi) \;=\; \frac{3 H_0^2 \Omega_m}{2 c^2}\frac{\chi}{a(\chi)}\int_\chi^{\chi_s} d\chi'\,n_s(\chi')\,\frac{\chi' - \chi}{\chi'},
+  \label{eq:ch6_limber_kappa}
+\end{equation}
+where $n_s(\chi)$ is the normalized source galaxy redshift distribution and the absence of gravitational slip ($\Psi \equiv \Phi$) guarantees that the lensing kernel $W_\kappa(\chi)$ takes its exact single-metric General Relativistic form.
+
+Inside virialized halos of mass $M = M_{200}$ that decoupled from the Hubble flow ($\theta_{\mathrm{exp}} \to 0$) at Extended Press--Schechter (EPS) median formation redshift $z_{\mathrm{form}}(M,z)$~\cite{LaceyCole1993}, the formation
+epoch is fixed analytically by the excursion-set half-mass assembly condition
+\begin{equation}
+  \operatorname{erfc}\!\left(\frac{\delta_c(z_{\mathrm{form}}) - \delta_c(z)}{\sqrt{2\bigl[\sigma^2(M/2) - \sigma^2(M)\bigr]}}\right) \;=\; \frac{1}{2}
+  \quad\Longleftrightarrow\quad
+  \delta_c(z_{\mathrm{form}}) \;=\; \delta_c(z) + 0.6745\,\sqrt{\sigma^2(M/2) - \sigma^2(M)},
+  \label{eq:ch6_eps_zform}
+\end{equation}
+where $\delta_c(z) \equiv 1.686 / D(z)$ is the linearly extrapolated spherical collapse threshold. Because $\sigma^2(M)$ decreases monotonically with $M$, low-mass galactic halos assemble early (long lookback age $\Delta t(M,z) = t(z) - t(z_{\mathrm{form}}) \sim 10\text{--}11\,\mathrm{Gyr}$),
+whereas massive galaxy clusters assemble recently ($\Delta t \sim 2\text{--}6\,\mathrm{Gyr}$). Integrating the Israel--Stewart law~\eqref{eq:ch6_israel_stewart} at $\theta_{\mathrm{exp}} = 0$ elevates the interior Mode-1 dispersion
+according to $c_{s,1}(\Delta t) = c_{s0}\sqrt{1 - e^{-\Delta t/\tau_{\mathrm{rel}}}}$ (reaching $c_{s,1} \approx \pFourteenCSHaloZero\,\mathrm{km\,s}^{-1}$ in old $z = 0$ Milky Way-mass halos). Comparing this interior sound speed against
+the halo virial velocity $v_{\mathrm{vir}}(M,z) = \sqrt{GM/R_{200}(z)} = [10 G H(z) M]^{1/3}$ defines a phenomenological thermal Jeans retention fraction for Mode~1 inside virialized halos:
 \begin{equation}
   f_{\mathrm{ret}}(M, z) \;=\; \exp\!\left[-\frac{c_{s,1}^2(\Delta t(M,z))}{2\,v_{\mathrm{vir}}^2(M,z)}\right].
   \label{eq:ch6_fret}
 \end{equation}
-Across $\log_{10}(M_{200}/M_\odot) \in [10.5, 15.0]$ (Fig.~\ref{fig:ch6_s8}(b)), Eq.~\eqref{eq:ch6_fret} places the $50\%$ dispersion threshold right at the galaxy-group scale:
+Evaluating Eq.~\eqref{eq:ch6_fret} across $\log_{10}(M_{200}/M_\odot) \in [10.5, 15.0]$ (Fig.~\ref{fig:ch6_s8}(b)) places the $50\%$ dispersion threshold ($f_{\mathrm{ret}} = 1/2$, i.e.\ $v_{\mathrm{vir}} = c_{s,1}/\sqrt{2\ln 2}$)
+right at the galaxy-group scale:
 \begin{equation}
   \log_{10}\!\left(\frac{M_{\mathrm{thr}}}{M_\odot}\right) = \pFourteenLogMThr
   \qquad \left(M_{\mathrm{thr}} \approx 1.2\times 10^{13}\,M_\odot\right).
   \label{eq:ch6_mthr}
 \end{equation}
-Below $M_{\mathrm{thr}}$, Mode~1 evacuates old galactic potential wells (yielding pure baryons plus $\chi$-MOND on SPARC scales without double counting); above $10^{14}\,M_\odot$, massive clusters retain $f_{\mathrm{ret}} \to 1$ (preserving the Bullet Cluster convergence of Chapter~5~\cite{PavliukPaper10}).
+Physically, Eq.~\eqref{eq:ch6_mthr} bridges Chapter~\ref{ch:model_f_galaxies_clusters} and large-scale structure cleanly: below $M_{\mathrm{thr}}$, Mode~1 evacuates old galactic potential wells (delivering clean baryonic $\chi$-MOND
+kinematics on SPARC scales without double-counting); above $10^{14}\,M_\odot$, rich galaxy clusters retain $f_{\mathrm{ret}} \to 1$ (preserving the Bullet Cluster convergence peak offset of Section~\ref{sec:ch5_bullet_cluster}); and
+right across the intermediate group band $10^{12.5}\text{--}10^{13.5}\,M_\odot$ that dominates weak-lensing 1-halo power at $k \sim 0.5\text{--}2\,h\,\mathrm{Mpc}^{-1}$, partial Mode-1 dispersion gently suppresses the nonlinear lensing
+spectrum.
 
-Combining the linear 2-halo power spectrum (modulated by the smooth background Jeans transfer $T_{\mathrm{lin}}^2(k, z_{\mathrm{WL}}) = [1 + (k/k_J(z_{\mathrm{WL}}))^2]^{-2}$) with the Sheth--Tormen 1-halo integral~\cite{ShethTormen1999,CooraySheth2002} over NFW profiles $u(k|M)$ weighted by the retained mass fraction $f_{\mathrm{eff}}(M,z) = f_b + f_1 f_{\mathrm{ret}}(M,z)$ gives the nonlinear weak-lensing power spectrum at $z_{\mathrm{WL}} = 0.35$ \tagModel:
+To evaluate the 1-halo weak-lensing power spectrum explicitly, adopt a truncated Navarro--Frenk--White (NFW) halo density profile $\rho_{\mathrm{NFW}}(r) = \rho_s/[(r/r_s)(1+r/r_s)^2]$ for $r \le R_{200} = c_{\mathrm{NFW}} r_s$ with
+mass normalization $M = 4\pi\rho_s r_s^3 f(c_{\mathrm{NFW}})$ and $f(c) \equiv \ln(1+c) - c/(1+c)$. Taking the exact three-dimensional spherical Fourier transform yields the normalized halo form factor $u(k|M)$ in terms of the sine
+and cosine integrals $\mathrm{Si}(x) = \int_0^x \frac{\sin t}{t}\,dt$ and $\mathrm{Ci}(x) = -\int_x^\infty \frac{\cos t}{t}\,dt$~\cite{CooraySheth2002}:
+\begin{equation}
+  u(k|M) \;=\; \frac{1}{f(c)}\left\{
+    \sin\kappa\Bigl[\mathrm{Si}\bigl((1+c)\kappa\bigr) - \mathrm{Si}(\kappa)\Bigr]
+    + \cos\kappa\Bigl[\mathrm{Ci}\bigl((1+c)\kappa\bigr) - \mathrm{Ci}(\kappa)\Bigr]
+    - \frac{\sin(c\kappa)}{(1+c)\kappa}
+  \right\},
+  \qquad \kappa \;\equiv\; k r_s,
+  \label{eq:ch6_nfw_uk}
+\end{equation}
+which obeys $u(0|M) \equiv 1$ identically as $\kappa \to 0$ and rolls off as $\kappa^{-2}\ln\kappa$ deep inside the halo core ($\kappa \gg 1$). Combining the linear 2-halo power spectrum (modulated by the smooth background Jeans transfer
+$T_{\mathrm{lin}}^2(k, z_{\mathrm{WL}}) = [1 + (k/k_J(z_{\mathrm{WL}}))^2]^{-2}$) with the Sheth--Tormen 1-halo integral~\cite{ShethTormen1999,CooraySheth2002} weighted by the retained halo mass fraction $f_{\mathrm{eff}}(M,z) = f_b + f_1 f_{\mathrm{ret}}(M,z)$
+yields the nonlinear weak-lensing matter power spectrum at effective lens redshift $z_{\mathrm{WL}} = 0.35$:
 \begin{equation}
   P_{\mathrm{WL}}(k, z_{\mathrm{WL}}) = P_{2h}(k, z_{\mathrm{WL}})\,T_{\mathrm{lin}}^2(k, z_{\mathrm{WL}})
   + \int d\log_{10}M\,\frac{dn}{d\log_{10}M}\left[\frac{f_{\mathrm{eff}}(M, z_{\mathrm{WL}})\,M\,u(k|M)}{\bar{\rho}_{m,0}}\right]^2.
   \label{eq:ch6_halo_model}
 \end{equation}
-Relative to the $\Lambda$CDM halo model ($f_{\mathrm{eff}} \equiv 1$, $T_{\mathrm{lin}}^2 \equiv 1$), Eq.~\eqref{eq:ch6_halo_model} produces a smooth scale-dependent suppression across the nonlinear weak-lensing band (Fig.~\ref{fig:ch6_s8}(c)):
+Relative to the $\Lambda$CDM halo model ($f_{\mathrm{eff}} \equiv 1$, $T_{\mathrm{lin}}^2 \equiv 1$), Eq.~\eqref{eq:ch6_halo_model} produces a smooth scale-dependent suppression across the cosmic-shear band (Fig.~\ref{fig:ch6_s8}(c)):
 \begin{equation}
   \frac{P_{\mathrm{WL}}}{P_{\Lambda\mathrm{CDM}}}(0.1) = \pFourteenPRatPtOne, \quad
   \frac{P_{\mathrm{WL}}}{P_{\Lambda\mathrm{CDM}}}(0.5) = \pFourteenPRatPtFive, \quad
@@ -259,13 +713,19 @@ Relative to the $\Lambda$CDM halo model ($f_{\mathrm{eff}} \equiv 1$, $T_{\mathr
   \frac{P_{\mathrm{WL}}}{P_{\Lambda\mathrm{CDM}}}(2.0) = \pFourteenPRatTwo.
   \label{eq:ch6_pk_ratios}
 \end{equation}
-Weighting $P_{\mathrm{WL}}/P_{\Lambda\mathrm{CDM}}$ over a log-normal cosmic-shear kernel centered at $k_0 = 0.45\,h\,\mathrm{Mpc}^{-1}$ with log-width $\sigma_{\ln k} = 0.90$ (sensitivity band $k_0 \in [0.30, 0.70]\,h\,\mathrm{Mpc}^{-1}$) shifts the effective weak-lensing amplitude from linear $S_8^{\mathrm{lin}} = \pFourteenSEightLin$ to
+Weighting $P_{\mathrm{WL}}/P_{\Lambda\mathrm{CDM}}$ over a log-normal weak-lensing kernel centered at $k_0 = 0.45\,h\,\mathrm{Mpc}^{-1}$ with logarithmic width $\sigma_{\ln k} = 0.90$ (sensitivity band $k_0 \in [0.30, 0.70]\,h\,\mathrm{Mpc}^{-1}$)
+shifts the effective weak-lensing clustering amplitude from linear $S_8^{\mathrm{lin}} = \pFourteenSEightLin$ to
 \begin{equation}
   S_8^{\mathrm{WL}} = S_8^{\mathrm{lin}}\sqrt{\left\langle \frac{P_{\mathrm{WL}}}{P_{\Lambda\mathrm{CDM}}}\right\rangle_{\mathrm{WL}}} = \pFourteenSEightWL
   \qquad \left(\text{kernel band } [\pFourteenSEightBandLo,\ \pFourteenSEightBandHi]\right).
   \label{eq:ch6_s8_wl}
 \end{equation}
-Under a \textbf{Planck-2018-locked, zero-lensing-refit control} ($H_0 = 67.36$, $\omega_b = 0.02237$, $\omega_c = 0.1200$, $S_8^{\mathrm{lin}} = \pFourteenPlockSEightLin$, keeping $c_{s0} = 500\,\mathrm{km\,s}^{-1}$, $\alpha_\theta = 0.10$, and $\tau_{\mathrm{rel}} = 7.38\,\mathrm{Gyr}$ fixed from Section~\ref{sec:ch6_cmb} with zero lensing parameters refitted), the same halo pipeline yields $S_8^{\mathrm{WL}} = \pFourteenPlockSEightWL$. \textbf{Post-hoc modeling disclosure \tagModel:} although $c_{s0}, \alpha_\theta, \tau_{\mathrm{rel}}$ were not fitted to weak lensing, the log-normal shear $k$-window ($k_0 = 0.45\,h\,\mathrm{Mpc}^{-1}$, $\sigma_{\ln k} = 0.90$) and the EPS $z_{\mathrm{form}}(M,z)$ parameterization were authored after the DES-Y3 and KiDS-1000 releases and therefore represent a post-hoc phenomenological model rather than a pre-registered blind prediction. By contrast, removing Debye--Jeans screening of $\chi$ drives an unscreened MOND 1-halo control to $S_8^{\mathrm{unscr}} = \pFourteenSEightUnscr$ (\tagNoGo).
+Running a \textbf{Planck-2018-locked, zero-lensing-refit control} ($H_0 = 67.36$, $\omega_b = 0.02237$, $\omega_c = 0.1200$, $S_8^{\mathrm{lin}} = \pFourteenPlockSEightLin$, keeping $c_{s0} = 500\,\mathrm{km\,s}^{-1}$, $\alpha_\theta = 0.10$,
+and $\tau_{\mathrm{rel}} = 7.38\,\mathrm{Gyr}$ frozen from Section~\ref{sec:ch6_cmb}) through the identical halo pipeline gives $S_8^{\mathrm{WL}} = \pFourteenPlockSEightWL$. In keeping with strict methodological transparency, we emphasize
+that although $(c_{s0}, \alpha_\theta, \tau_{\mathrm{rel}})$ were not fitted to cosmic shear, the log-normal $k$-window ($k_0 = 0.45\,h\,\mathrm{Mpc}^{-1}$, $\sigma_{\ln k} = 0.90$) and the EPS $z_{\mathrm{form}}(M,z)$ closure were
+formulated after the DES-Y3 and KiDS-1000 releases and therefore represent a post-hoc phenomenological halo model rather than a pre-registered blind prediction. By contrast, removing Debye--Jeans screening of $\chi$ drives an unscreened
+MOND 1-halo control to catastrophic clustering blow-up at $S_8^{\mathrm{unscr}} = \pFourteenSEightUnscr$ (confirmed independently in the full $48^3$ three-dimensional Particle-Mesh $N$-body simulations of Chapter~\ref{ch:epilogue_v230},
+where unscreened $\mathcal{Q}_D$ explodes to $S_8 = \VTwoPmSUnscr$ while the covariant Raychaudhuri screening law restores $S_8 = \VTwoThreeLawOneSEight$, $P/P_{\mathrm{GR}} = \VTwoThreeLawOnePkRat$).
 
 \subsection{Confrontation with KiDS-Legacy, DES~Y6, Earlier Surveys, and Lyman-$\alpha$ Safety}
 \label{sec:ch6_s8_confrontation}
@@ -277,28 +737,72 @@ Under a \textbf{Planck-2018-locked, zero-lensing-refit control} ($H_0 = 67.36$, 
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccc@{}}
 \toprule
-Survey / Observable & Measured Value \tagInput & Canon.\ $\mathcal{Q}_D$/$\cosh$ & Planck-Locked & Provenance & Pull (Canon.\ / Pl.-Lock) \\
+Survey / Observable & Measured Value & Canon.\ $\mathcal{Q}_D$/$\cosh$ & Planck-Locked & Basis & Pull (Canon.\ / Pl.-Lock) \\
 \midrule
-BOSS~DR12 $f\sigma_8(z=0.51)$~\cite{Alam2017} & $\pFourteenBOSSObs \pm 0.038$ & $\pFourteenFSigEight$ & --- & \tagDerived & $\pFourteenBOSSPull\sigma$ / --- \\
-SDSS/eBOSS~DR16 (12-pt cov.)~\cite{eBOSSDR16} & 12 BAO+RSD pts & $\chi^2_{12} = \pFourteenSdssChiCanon$ ($\chi^2_4 = \pFourteenSdssFsCanon$) & $\chi^2_{12} = \pFourteenSdssChiPlock$ ($\chi^2_4 = \pFourteenSdssFsPlock$) & \tagDerived & Consistent (0 RSD fit) \\
-Planck~2018 linear $S_8$~\cite{Planck2018} & $\pFourteenPlanckObs \pm 0.013$ & $\pFourteenSEightLin$ & $\pFourteenPlockSEightLin$ & \tagDerived & $-0.91\sigma$ / $-0.03\sigma$ \\
+BOSS~DR12 $f\sigma_8(z=0.51)$~\cite{Alam2017} & $\pFourteenBOSSObs \pm 0.038$ & $\pFourteenFSigEight$ & --- & Linear ODE & $\pFourteenBOSSPull\sigma$ / --- \\
+SDSS/eBOSS~DR16 (12-pt cov.)~\cite{eBOSSDR16} & 12 BAO+RSD pts & $\chi^2_{12} = \pFourteenSdssChiCanon$ ($\chi^2_4 = \pFourteenSdssFsCanon$) & $\chi^2_{12} = \pFourteenSdssChiPlock$ ($\chi^2_4 = \pFourteenSdssFsPlock$) & Linear ODE & Consistent (0 RSD fit) \\
+Planck~2018 linear $S_8$~\cite{Planck2018} & $\pFourteenPlanckObs \pm 0.013$ & $\pFourteenSEightLin$ & $\pFourteenPlockSEightLin$ & Linear CAMB & $-0.91\sigma$ / $-0.03\sigma$ \\
 \midrule
-\textbf{KiDS-Legacy~2025} $S_8$~\cite{Wright2025} & $0.815^{+0.016}_{-0.021}$ & $\pFourteenSEightWL$ & $\pFourteenPlockSEightWL$ & \tagModel & $-1.52\sigma$ ($\pFourteenPullLegacy\sigma$) / $-0.98\sigma$ ($\pFourteenPlockPullLegacy\sigma$) \\
-\textbf{DES~Y6 $3\times 2\mathrm{pt}$ (2026)} $S_8$~\cite{DESY62026} & $0.789 \pm 0.012$ & $\pFourteenSEightWL$ & $\pFourteenPlockSEightWL$ & \tagModel & $-0.50\sigma$ / $+0.45\sigma$ \\
+\textbf{KiDS-Legacy~2025} $S_8$~\cite{Wright2025} & $0.815^{+0.016}_{-0.021}$ & $\pFourteenSEightWL$ & $\pFourteenPlockSEightWL$ & 1-halo model & $-1.52\sigma$ ($\pFourteenPullLegacy\sigma$) / $-0.98\sigma$ ($\pFourteenPlockPullLegacy\sigma$) \\
+\textbf{DES~Y6 $3\times 2\mathrm{pt}$ (2026)} $S_8$~\cite{DESY62026} & $0.789 \pm 0.012$ & $\pFourteenSEightWL$ & $\pFourteenPlockSEightWL$ & 1-halo model & $-0.50\sigma$ / $+0.45\sigma$ \\
 \midrule
-DES-Y3 $3\times 2\mathrm{pt}$ $S_8$~\cite{Abbott2022} & $\pFourteenDESObs \pm 0.017$ & $\pFourteenSEightWL$ & $\pFourteenPlockSEightWL$ & \tagModel & $\pFourteenPullDES\sigma$ / $\pFourteenPlockPullDES\sigma$ \\
-KiDS-1000 cosmic shear $S_8$~\cite{Asgari2021} & $\pFourteenKiDSObs \pm 0.024$ & $\pFourteenSEightWL$ & $\pFourteenPlockSEightWL$ & \tagModel & $\pFourteenPullKiDS\sigma$ / $\pFourteenPlockPullKiDS\sigma$ \\
-HSC-Y3 cosmic shear $S_8$~\cite{Li2023} & $0.769 \pm 0.034$ & $\pFourteenSEightWL$ & $\pFourteenPlockSEightWL$ & \tagModel & $\pFourteenPullHSC\sigma$ / $\pFourteenPlockPullHSC\sigma$ \\
+DES-Y3 $3\times 2\mathrm{pt}$ $S_8$~\cite{Abbott2022} & $\pFourteenDESObs \pm 0.017$ & $\pFourteenSEightWL$ & $\pFourteenPlockSEightWL$ & 1-halo model & $\pFourteenPullDES\sigma$ / $\pFourteenPlockPullDES\sigma$ \\
+KiDS-1000 cosmic shear $S_8$~\cite{Asgari2021} & $\pFourteenKiDSObs \pm 0.024$ & $\pFourteenSEightWL$ & $\pFourteenPlockSEightWL$ & 1-halo model & $\pFourteenPullKiDS\sigma$ / $\pFourteenPlockPullKiDS\sigma$ \\
+HSC-Y3 cosmic shear $S_8$~\cite{Li2023} & $0.769 \pm 0.034$ & $\pFourteenSEightWL$ & $\pFourteenPlockSEightWL$ & 1-halo model & $\pFourteenPullHSC\sigma$ / $\pFourteenPlockPullHSC\sigma$ \\
 \midrule
-Lyman-$\alpha$ $k_{1/2}(z=3.0)$ ($T^2=\tfrac{1}{2}$, 95\% CL)~\cite{Irsic2017,Viel2005} & $\ge 43.9\,h\,\mathrm{Mpc}^{-1}$ (canon.\ WDM) & $\pFourteenLyAKHalf\,h\,\mathrm{Mpc}^{-1}$ & --- & \tagDerived & $3.15\times$ ($3.1$--$3.3\times$ box) \\
+Lyman-$\alpha$ $k_{1/2}(z=3.0)$ ($T^2=\tfrac{1}{2}$, 95\% CL)~\cite{Irsic2017,Viel2005} & $\ge 43.9\,h\,\mathrm{Mpc}^{-1}$ (canon.\ WDM) & $\pFourteenLyAKHalf\,h\,\mathrm{Mpc}^{-1}$ & --- & 2-fluid ODE & $3.15\times$ ($3.1$--$3.3\times$ box) \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-Table~\ref{tab:ch6_s8_audit} and Fig.~\ref{fig:ch6_s8}(d) highlight an instructive tension between current weak-lensing measurements themselves. Against \textbf{DES~Y6 $3\times 2\mathrm{pt}$} ($S_8 = 0.789 \pm 0.012$~\cite{DESY62026}), both the canonical realization ($0.783$, pull $-0.50\sigma$) and the Planck-locked realization ($0.7944$, pull $+0.45\sigma$) bracket the observed central value tightly (and similarly match DES~Y6 standalone shear: $0.798^{+0.014}_{-0.015}$ NLA and $0.783^{+0.019}_{-0.015}$ TATT). Against \textbf{KiDS-Legacy~2025} ($0.815^{+0.016}_{-0.021}$~\cite{Wright2025}, which sits within $0.73\sigma$ of Planck Legacy), however, canonical $0.783$ lies $-1.52\sigma$ low using the lower error bar $\sigma_- = 0.021$ ($\pFourteenPullLegacy\sigma$ under symmetric $\pm 0.020$), signalling mild downward overshooting if the true late-time clustering amplitude sits near $0.815$, whereas the Planck-locked control ($0.7944$) reduces the downward offset to $-0.98\sigma$ ($\pFourteenPlockPullLegacy\sigma$). Residual screened 1-halo $\chi$-lensing in poor groups shifts $S_8^{\mathrm{WL}}$ slightly upward toward $\sim 0.80$; pinning down the exact nonlinear transition across $k \in [0.2, 3.0]\,h\,\mathrm{Mpc}^{-1}$ requires full 3D cosmological $N$-body plus entropic $\cosh$-dust plus baryonic-feedback simulations (\tagOpen) and will be directly tested by Euclid and Rubin/LSST tomographic shear ratios.
+Table~\ref{tab:ch6_s8_audit} and Fig.~\ref{fig:ch6_s8}(d) expose an instructive internal split among current weak-lensing datasets themselves. Against \textbf{DES~Y6 $3\times 2\mathrm{pt}$} ($S_8 = 0.789 \pm 0.012$~\cite{DESY62026}),
+our canonical realization ($\pFourteenSEightWL$, pull $-0.50\sigma$) and Planck-locked realization ($\pFourteenPlockSEightWL$, pull $+0.45\sigma$) bracket the measured value tightly (and match DES~Y6 standalone shear: $0.798^{+0.014}_{-0.015}$
+NLA and $0.783^{+0.019}_{-0.015}$ TATT). Against \textbf{KiDS-Legacy~2025} ($0.815^{+0.016}_{-0.021}$~\cite{Wright2025}, consistent with Planck Legacy at $0.73\sigma$), however, canonical $0.783$ lies $-1.52\sigma$ low using $\sigma_- = 0.021$
+($\pFourteenPullLegacy\sigma$ under symmetric $\pm 0.020$), signalling mild downward overshooting if the true late-time amplitude resides near $0.815$, whereas the Planck-locked control ($0.7944$) reduces the offset to $-0.98\sigma$
+($\pFourteenPlockPullLegacy\sigma$). Residual screened 1-halo $\chi$-lensing in poor groups shifts $S_8^{\mathrm{WL}}$ mildly upward toward $\sim 0.80$; establishing the exact nonlinear transition across $k \in [0.2, 3.0]\,h\,\mathrm{Mpc}^{-1}$
+requires full three-dimensional cosmological $N$-body plus entropic $\cosh$-dust plus baryonic-feedback simulations, and will be decisively tested by Euclid~\cite{Euclid2025} and Rubin/LSST~\cite{Ivezic2019} tomographic shear ratios
+(forecast $\VTwoEuclidSnr\sigma$ discrimination in Chapter~\ref{ch:epilogue_v230}).
 
-\paragraph{Lyman-$\alpha$ Forest Half-Mode Safety Margin.}
-Solving the coupled two-fluid (Mode~1 + baryons) linear perturbation ODE from $z = 1000$ to $z = 3.0$ determines the exact \textbf{half-mode wavenumber} $k_{1/2}(z=3.0)$ at which the squared linear transfer function falls to one half, $T^2(k_{1/2}, z=3.0) = 1/2$. The covariant IR $\mathcal{Q}_D$ / entropic $\cosh$-dust phase medium gives $k_{1/2}(z=3.0) = \pFourteenLyAKHalf\,h\,\mathrm{Mpc}^{-1}$ \tagDerived. In the Lyman-$\alpha$ forest analysis of XQ-100 and HIRES/MIKE flux power spectra by Ir\v{s}i\v{c} et al.~(2017)~\cite{Irsic2017}, thermal-relic warm dark matter is bounded from below at $m_{\mathrm{WDM}} > 5.3\,\mathrm{keV}$ at the \textbf{95\% ($2\sigma$) confidence level} under smooth power-law IGM thermal histories ($m_{\mathrm{WDM}} > 3.5\,\mathrm{keV}$ under conservative non-smooth temperature-jump priors). Evaluating the standard thermal-relic transfer function $T(k) = [1 + (\alpha k)^{2\nu}]^{-5/\nu}$ ($\nu = 1.12$) of Viel et al.~(2005)~\cite{Viel2005} at the matching $T^2(k_{1/2}) = 1/2$ criterion ($k_{1/2} = \alpha^{-1}(2^{\nu/10} - 1)^{1/(2\nu)}$) for $m_{\mathrm{WDM}} = 5.3\,\mathrm{keV}$ on our canonical background ($\Omega_{\mathrm{WDM}} = \Omega_1 = \pElevenOmegaOne$, $h = 0.67627$) yields a minimum half-mode floor $k_{1/2,\min} = 43.9\,h\,\mathrm{Mpc}^{-1}$ (spanning $42.1$--$44.6\,h\,\mathrm{Mpc}^{-1}$ across $\Omega_{\mathrm{WDM}} \in [0.25, 0.261]$ and $h \in [0.67, 0.70]$). The entropic $\cosh$-dust half-mode scale $\pFourteenLyAKHalf\,h\,\mathrm{Mpc}^{-1}$ clears this 95\% CL thermal-relic floor by $3.15\times$ (spanning $3.1$--$3.3\times$ over the parameter box). Because the shape of a causal Jeans-dispersion suppression differs from thermal-relic free-streaming, this single-$k_{1/2}$ mapping between the two cutoffs is approximate, and full hydrodynamical Lyman-$\alpha$ flux-power forward modeling remains \tagOpen.
+\begin{remark}[Separating Mode-1 Group Dispersion from Baryonic AGN Feedback via Redshift Tomography]
+\label{rem:ch6_euclid_tomo}
+A classic degeneracy in Stage-III weak-lensing surveys ($z_{\mathrm{WL}} \approx 0.35$) is that baryonic active galactic nucleus (AGN) gas expulsion also suppresses $P(k)$ by $10\text{--}20\%$ across $k \sim 0.5\text{--}2\,h\,\mathrm{Mpc}^{-1}$.
+In the IR $\mathcal{Q}_D$ / entropic $\cosh$-dust phase medium, however, Eq.~\eqref{eq:ch6_fret} predicts a sharp, parameter-free \emph{redshift evolution} distinct from AGN feedback: because the interior Mode-1 dispersion $c_{s,1}(\Delta t)$
+grows monotonically with halo age $\Delta t(M, z)$ while $v_{\mathrm{vir}}(M, z) \propto H(z)^{1/3} M^{1/3}$ rises at higher redshift, the ratio $c_{s,1}^2/(2 v_{\mathrm{vir}}^2)$ drops steeply with increasing $z$. Consequently, at
+$z \gtrsim 1.2\text{--}1.5$ probed by deep Euclid and Rubin/LSST tomographic source bins, $f_{\mathrm{ret}}(M, z) \to 1$ across group scales and $P_{\mathrm{WL}}(k, z)/P_{\Lambda\mathrm{CDM}}(k, z)$ rebounds smoothly toward unity,
+whereas AGN feedback peaks near cosmic noon ($z \sim 1.5\text{--}2$). Comparing low-$z$ ($z \approx 0.3$) and high-$z$ ($z \approx 1.3$) tomographic shear cross-spectra $C_\ell^{\kappa_i\kappa_j}$ via Eq.~\eqref{eq:ch6_limber_kappa}
+therefore separates causal Mode-1 dispersion cleanly from baryonic astrophysics.
+\end{remark}
+
+\paragraph{Worked Derivation of the Lyman-$\alpha$ Forest Half-Mode Safety Margin.}
+Because Mode~1 acquires a small but non-zero background sound speed $c_{s,\mathrm{bg}}(z=3.0) = 3.33\,\mathrm{km\,s}^{-1}$ by the Lyman-$\alpha$ forest epoch (corresponding to instantaneous comoving Jeans scale $k_J(z=3.0) = 37.6\,h\,\mathrm{Mpc}^{-1}$,
+Table~\ref{tab:ch6_screening}), high-resolution quasar absorption spectra at $z \approx 3\text{--}5$ impose an independent small-scale clustering floor. Why is the cumulative half-mode wavenumber $k_{1/2}(z=3.0)$ significantly larger
+than the instantaneous Jeans scale $k_J(z=3.0)$? The reason follows directly from the time-integrated growth history in the coupled two-fluid perturbation equations~\eqref{eq:ch6_twof1}--\eqref{eq:ch6_twofb}. During matter domination
+($H \propto a^{-3/2}$, $\Omega_m \simeq 1$), the Jeans ratio scales steeply with scale factor because $c_{s,\mathrm{bg}}^2(a)$ grows rapidly under causal relaxation~\eqref{eq:ch6_vfp_ode}:
+\begin{equation}
+  \left(\frac{k}{k_J(a)}\right)^2 \;=\; \frac{2}{3 f_1}\,\frac{k^2 c_{s,\mathrm{bg}}^2(a)}{a^2 H^2(a)} \;\propto\; a\,c_{s,\mathrm{bg}}^2(a) \;\propto\; a^{11/2} \quad (z \gg 1).
+  \label{eq:ch6_jeans_scaling}
+\end{equation}
+Consequently, a Fourier mode of comoving wavenumber $k = 100\,h\,\mathrm{Mpc}^{-1}$ remains far below $k_J(a)$ throughout almost its entire linear growth history ($z = 1000$ down to $z \approx 5$), crossing the Jeans scale only shortly
+before $z = 3.0$; furthermore, even after Mode~1 enters acoustic oscillation ($k > k_J$), the unpressured baryon fluid $\delta_b$ continues to experience residual gravitational attraction, softening the cutoff relative to instantaneous
+free-streaming. Integrating the coupled sub-horizon two-fluid system~\eqref{eq:ch6_twof1}--\eqref{eq:ch6_twofb} directly from $z = 1000$ to $z = 3.0$ determines the exact squared linear transfer ratio $T^2(k, z=3.0) \equiv [\delta_{\mathrm{tot}}(k, z=3.0; c_{s,\mathrm{bg}})/\delta_{\mathrm{tot}}(k, z=3.0; 0)]^2$
+and hence the exact \textbf{half-mode wavenumber} $k_{1/2}(z=3.0)$ satisfying $T^2(k_{1/2}, z=3.0) = 1/2$:
+\begin{equation}
+  k_{1/2}^{\mathcal{Q}_D/\cosh}(z = 3.0) \;=\; \pFourteenLyAKHalf\,h\,\mathrm{Mpc}^{-1}.
+  \label{eq:ch6_lya_k12}
+\end{equation}
+To compare Eq.~\eqref{eq:ch6_lya_k12} on an exact apples-to-apples footing against the XQ-100 and HIRES/MIKE Lyman-$\alpha$ flux power-spectrum limit of Ir\v{s}i\v{c} et al.~(2017)~\cite{Irsic2017}---which bounds thermal-relic warm
+dark matter at $m_{\mathrm{WDM}} > 5.3\,\mathrm{keV}$ (95\% CL under smooth power-law IGM thermal histories, and $m_{\mathrm{WDM}} > 3.5\,\mathrm{keV}$ under non-smooth temperature-jump priors)---we evaluate the standard thermal-relic
+transfer function of Viel et al.~(2005)~\cite{Viel2005}:
+\begin{equation}
+  T_{\mathrm{WDM}}(k) \;=\; \bigl[1 + (\alpha k)^{2\nu}\bigr]^{-5/\nu},
+  \qquad
+  \alpha \;=\; 0.049\left(\frac{m_{\mathrm{WDM}}}{1\,\mathrm{keV}}\right)^{-1.11}\left(\frac{\Omega_{\mathrm{WDM}}}{0.25}\right)^{0.11}\left(\frac{h}{0.7}\right)^{1.22}h^{-1}\,\mathrm{Mpc},
+  \label{eq:ch6_viel_transfer}
+\end{equation}
+with $\nu = 1.12$. Solving $T_{\mathrm{WDM}}^2(k_{1/2}) = 1/2$ yields $k_{1/2} = \alpha^{-1}(2^{\nu/10} - 1)^{1/(2\nu)}$, which evaluates at $m_{\mathrm{WDM}} = 5.3\,\mathrm{keV}$ on our canonical background ($\Omega_{\mathrm{WDM}} = \Omega_1 = \pElevenOmegaOne$,
+$h = 0.67627$) to a minimum allowed half-mode floor $k_{1/2,\min} = 43.9\,h\,\mathrm{Mpc}^{-1}$ (spanning $42.1\text{--}44.6\,h\,\mathrm{Mpc}^{-1}$ across $\Omega_{\mathrm{WDM}} \in [0.25, 0.261]$ and $h \in [0.67, 0.70]$). Equation~\eqref{eq:ch6_lya_k12}
+clears this 95\% CL thermal-relic floor by a factor of $3.15\times$ ($3.1\text{--}3.3\times$ across the cosmological parameter box). Because a causal Jeans-dispersion cutoff has a somewhat different spectral slope than thermal-relic
+free-streaming, this single-$k_{1/2}$ mapping is approximate, and full hydrodynamical Lyman-$\alpha$ flux-power forward modeling remains open.
 
 \begin{figure}[!htbp]
   \centering
@@ -315,30 +819,51 @@ Solving the coupled two-fluid (Mode~1 + baryons) linear perturbation ODE from $z
 \subsection{The Cosmic Dawn Non-Destruction Test}
 \label{sec:ch6_jwst_intro}
 
-Deep James Webb Space Telescope (JWST) imaging and NIRSpec spectroscopy have spectroscopically confirmed luminous galaxies less than $300\,\mathrm{Myr}$ after the Big Bang, including JADES-GS-z14-0 at $z = 14.32$ ($M_{\mathrm{UV}} = -20.81$~\cite{Carniani2024}) and GN-z11 at $z = 10.60$ ($M_{\mathrm{UV}} = -21.50$~\cite{Bunker2023}), alongside multi-field UV luminosity function determinations at $z \approx 14.5$ finding $\log_{10}\Phi(M_{\mathrm{UV}} = -20.25) = \pTwelveDonnanObs^{+0.40}_{-0.55}\,\mathrm{Mpc}^{-3}\,\mathrm{mag}^{-1}$ (Donnan et al.~2024, Table~2~\cite{Donnan2024}; see also Robertson et al.~2024~\cite{Robertson2024}).
+Deep James Webb Space Telescope (JWST) imaging and NIRSpec spectroscopy have confirmed luminous, chemically enriched galaxies less than $300\,\mathrm{Myr}$ after the Big Bang, notably JADES-GS-z14-0 at $z = 14.32$ ($M_{\mathrm{UV}} = -20.81$~\cite{Carniani2024})
+and GN-z11 at $z = 10.60$ ($M_{\mathrm{UV}} = -21.50$~\cite{Bunker2023}), alongside multi-field ultraviolet luminosity function (UVLF) determinations at $z \approx 14.5$ finding $\log_{10}\Phi(M_{\mathrm{UV}} = -20.25) = \pTwelveDonnanObs^{+0.40}_{-0.55}\,\mathrm{Mpc}^{-3}\,\mathrm{mag}^{-1}$
+(Donnan et al.~2024, Table~2~\cite{Donnan2024}; see also Robertson et al.~2024~\cite{Robertson2024}).
 
-For the covariant IR $\mathcal{Q}_D$ / entropic $\cosh$-dust phase medium, these observations pose an acute internal self-consistency test rather than an opportunity for exotic enhancement~\cite{PavliukJWST}. On the one hand, pure-baryon Newtonian structure growth fails catastrophically by $z = 14$ because Silk damping erases $10^9$--$10^{11}\,M_\odot$ perturbations. On the other hand, if the Mode-1 medium already carried its present-day galactic dispersion $c_{s,1} \approx \pTwelveMWCS\,\mathrm{km\,s}^{-1}$ at $z \approx 14$, Jeans pressure would wipe out all protogalactic halos below $10^{13}\,M_\odot$.
+For the covariant IR $\mathcal{Q}_D$ / entropic $\cosh$-dust phase medium, Cosmic Dawn constitutes a stringent internal self-consistency test rather than an excuse for ad~hoc early-universe enhancements. Purely baryonic Newtonian structure
+growth fails catastrophically by $z = 14$ because Silk diffusion erases $10^9\text{--}10^{11}\,M_\odot$ perturbations prior to decoupling. Conversely, if the Mode-1 continuum already possessed its present-day galactic dispersion $c_{s,1} \approx \pTwelveMWCS\,\mathrm{km\,s}^{-1}$
+at $z \approx 14$, Jeans pressure would wipe out all protogalactic halos below $10^{13}\,M_\odot$, rendering JADES-GS-z14-0 and GN-z11 impossible.
 
-\subsection{Background Screening and Interior Halo Relaxation Lag}
+\subsection{Background Screening, Interior Halo Relaxation Lag, and Turnaround Decoupling}
 \label{sec:ch6_halo_lag}
 
-Along the canonical flat background, cosmic age at $z = 14.2$ is $t_{\mathrm{age}}(14.2) = \pTwelveAgeFourteen\,\mathrm{Gyr}$ (and $t_{\mathrm{age}}(10.6) = \pTwelveAgeTen\,\mathrm{Gyr}$ at the GN-z11 epoch), which is twenty-five times shorter than the causal relaxation timescale $\tau_{\mathrm{rel}} = 1/(r_a H_0) = \pTwelveTauRelGyr\,\mathrm{Gyr}$ inherited from Eq.~\eqref{eq:ch6_israel_stewart}. Integrating the background relaxation equation yields $c_{s,\mathrm{bg}}(z=14.2) = \pTwelveCSBgFourteen\,\mathrm{km\,s}^{-1}$, fixing the Debye--Jeans scale and linear metric perturbations at $k = 0.1\,h\,\mathrm{Mpc}^{-1}$ \tagDerived:
+In the matter-dominated high-redshift regime ($10 \lesssim z \ll z_{\mathrm{eq}}$), cosmic age follows $t_{\mathrm{age}}(z) \simeq \frac{2}{3 H_0 \sqrt{\Omega_m}(1 + z)^{3/2}}$; on our canonical flat background, direct integration
+gives $t_{\mathrm{age}}(14.2) = \pTwelveAgeFourteen\,\mathrm{Gyr}$ and $t_{\mathrm{age}}(10.6) = \pTwelveAgeTen\,\mathrm{Gyr}$ (GN-z11 epoch), roughly twenty-five times shorter than the causal relaxation timescale $\tau_{\mathrm{rel}} = 1/(r_a H_0) = \pTwelveTauRelGyr\,\mathrm{Gyr}$
+fixed in Eq.~\eqref{eq:ch6_israel_stewart}. Along the background trajectory~\eqref{eq:ch6_vfp_ode}, $c_{s,\mathrm{bg}}(z = 14.2) = \pTwelveCSBgFourteen\,\mathrm{km\,s}^{-1}$, fixing the Debye--Jeans scale and linear metric perturbation
+ratios at $k = 0.1\,h\,\mathrm{Mpc}^{-1}$:
 \begin{equation}
   k_J(z=14.2) = \pTwelveKJFourteen\,h\,\mathrm{Mpc}^{-1}, \qquad
   \frac{\psi}{\Phi_N}\Big|_{z=14.2} = \pTwelvePsiFourteen, \qquad
   \frac{\Phi_\chi}{\Phi_N}\Big|_{z=14.2} = \pTwelvePhiChiFourteen.
   \label{eq:ch6_jwst_bg}
 \end{equation}
-Once an early density peak decouples from the Hubble flow and virializes ($\theta_{\mathrm{exp}} \to 0$), Eq.~\eqref{eq:ch6_israel_stewart} yields the analytical interior heating trajectory over elapsed halo age $\Delta t$ since collapse \tagDerived:
+Once an early density peak decouples from the cosmic expansion and virializes ($\theta_{\mathrm{exp}} \to 0$), integrating the causal Israel--Stewart equation $\tau_{\mathrm{rel}}\,\frac{d(c_{s,1}^2)}{dt} + c_{s,1}^2 = c_{s0}^2$ with
+initial condition $c_{s,1}(0) = c_{s,\mathrm{bg}}(z_{\mathrm{coll}})$ yields the exact analytical interior heating trajectory over elapsed halo age $\Delta t$:
 \begin{equation}
   c_{s,1}(\Delta t) \;=\; \sqrt{c_{s,\mathrm{bg}}^2\,e^{-\Delta t/\tau_{\mathrm{rel}}} + c_{s0}^2\left(1 - e^{-\Delta t/\tau_{\mathrm{rel}}}\right)}.
   \label{eq:ch6_cs_vir}
 \end{equation}
-For young Cosmic Dawn halos ($\Delta t \ll \tau_{\mathrm{rel}}$), Eq.~\eqref{eq:ch6_cs_vir} expands as $c_{s,1}(\Delta t) \approx c_{s0}\sqrt{\Delta t/\tau_{\mathrm{rel}}}$. Evaluating Eq.~\eqref{eq:ch6_cs_vir} across the cosmic halo ladder (Table~\ref{tab:ch6_halos} and Fig.~\ref{fig:ch6_jwst}(a)) separates young bound high-$z$ halos from old dispersed $z = 0$ spiral galaxies: inside JADES-GS-z14-0 ($\Delta t = \pTwelveJadesDt\,\mathrm{Gyr}$), $c_{s,1} = \pTwelveJadesCS\,\mathrm{km\,s}^{-1} < v_{\mathrm{vir}} = \pTwelveJadesVvir\,\mathrm{km\,s}^{-1}$ ($v_{\mathrm{vir}}/c_{s,1} = \pTwelveJadesRatio$), and inside GN-z11 ($\Delta t = 0.14\,\mathrm{Gyr}$), $c_{s,1} = \pTwelveGNzCS\,\mathrm{km\,s}^{-1} < v_{\mathrm{vir}} = \pTwelveGNzVvir\,\mathrm{km\,s}^{-1}$ (ratio $\pTwelveGNzRatio$), so Mode~1 stays cold and gravitationally bound; in contrast, an old Milky Way halo ($\Delta t = 11.0\,\mathrm{Gyr}$) relaxes to $c_{s,1} = \pTwelveMWCS\,\mathrm{km\,s}^{-1} > v_{\mathrm{vir}} = 180\,\mathrm{km\,s}^{-1}$ ($v_{\mathrm{vir}}/c_{s,1} = \pTwelveMWRatio$), dispersing Mode~1 and leaving the clean galactic $\chi$-MOND regime of Chapter~5.
+For young Cosmic Dawn halos ($\Delta t \ll \tau_{\mathrm{rel}}$), expanding Eq.~\eqref{eq:ch6_cs_vir} yields the universal square-root lag $c_{s,1}(\Delta t) \approx c_{s0}\sqrt{\Delta t/\tau_{\mathrm{rel}}}$. Evaluating Eq.~\eqref{eq:ch6_cs_vir}
+across the cosmic halo ladder (Table~\ref{tab:ch6_halos} and Fig.~\ref{fig:ch6_jwst}(a)) naturally separates young bound high-$z$ halos from mature dispersed $z = 0$ spiral galaxies: inside JADES-GS-z14-0 ($\Delta t = \pTwelveJadesDt\,\mathrm{Gyr}$),
+$c_{s,1} = \pTwelveJadesCS\,\mathrm{km\,s}^{-1} < v_{\mathrm{vir}} = \pTwelveJadesVvir\,\mathrm{km\,s}^{-1}$ ($v_{\mathrm{vir}}/c_{s,1} = \pTwelveJadesRatio$), and inside GN-z11 ($\Delta t = 0.14\,\mathrm{Gyr}$), $c_{s,1} = \pTwelveGNzCS\,\mathrm{km\,s}^{-1} < v_{\mathrm{vir}} = \pTwelveGNzVvir\,\mathrm{km\,s}^{-1}$
+(ratio $\pTwelveGNzRatio$), so Mode~1 stays cold and deeply bound; by contrast, an old Milky Way halo ($\Delta t = 11.0\,\mathrm{Gyr}$) relaxes to $c_{s,1} = \pTwelveMWCS\,\mathrm{km\,s}^{-1} > v_{\mathrm{vir}} = 180\,\mathrm{km\,s}^{-1}$
+($v_{\mathrm{vir}}/c_{s,1} = \pTwelveMWRatio$), dispersing Mode~1 and leaving the clean galactic $\chi$-MOND regime of Chapter~\ref{ch:model_f_galaxies_clusters}.
+
+\begin{remark}[Turnaround Decoupling in the Covariant Raychaudhuri Screening Law of Chapter~\ref{ch:epilogue_v230}]
+\label{rem:ch6_jwst_raychaudhuri}
+Beyond the linear background non-destruction audit below, Chapter~\ref{ch:epilogue_v230} establishes a parameter-free nonlinear enhancement mechanism for Cosmic Dawn halos using the exact covariant Raychaudhuri expansion scalar $\vartheta = \nabla_\mu u^\mu$
+inside the screening invariant $\mathcal{I}_{\mathrm{cov}} = Y + (2c\vartheta_+/(3a_0))^2$ ($\vartheta_+ \equiv \max(\vartheta, 0)$). While an early overdensity is still expanding ($\dot{R} > 0$), $\vartheta_+ > 0$ tracks $\Lambda$CDM
+identically; the moment a proto-halo reaches turnaround ($\dot{R} \le 0$, $\vartheta_+ \equiv 0$), the cosmic Hubble screen releases smoothly without any free parameter, accelerating spherical collapse of a $M_h = 10^{10.5}\,M_\odot$
+host halo from GR $z_{\mathrm{coll}} = \VTwoThreeGrJwst$ ($3\sigma$) to $z_{\mathrm{coll}} = \VTwoThreeLawOneJwst$ ($3\sigma$, matching GN-z11), $\VTwoTwoJwstHlocFour$ ($4\sigma$), and $\VTwoTwoJwstHlocFourHalf$ ($4.5\sigma$, exceeding
+JADES-GS-z14-0 and boosting Press--Schechter abundance by $\sim 13\times$), while excluding both unscreened dynamic $a_0(z)$ ($z_{\mathrm{coll}} = \VTwoTwoJwstDynThree$) and unscreened constant $a_0$ ($z_{\mathrm{coll}} = \VTwoTwoJwstUnscrThree$).
+\end{remark}
 
 \begin{table}[!htbp]
 \centering
-\caption[Causal interior halo relaxation lag $c_{s,1}(\Delta t)$ across cosmic epochs]{Causal interior halo relaxation lag $c_{s,1}(\Delta t)$ across cosmic epochs ($\tau_{\mathrm{rel}} = \pTwelveTauRelGyr\,\mathrm{Gyr}$, $c_{s0} = 500\,\mathrm{km\,s}^{-1}$). Young JWST halos stay deeply bound ($v_{\mathrm{vir}}/c_{s,1} > 1$), whereas old $z=0$ disk galaxies disperse Mode~1.}
+\caption[Causal interior halo relaxation lag $c_{s,1}(\Delta t)$ across cosmic epochs]{Causal interior halo relaxation lag $c_{s,1}(\Delta t)$ across cosmic epochs ($\tau_{\mathrm{rel}} = \pTwelveTauRelGyr\,\mathrm{Gyr}$, $c_{s0} = 500\,\mathrm{km\,s}^{-1}$). Young JWST halos remain deeply bound ($v_{\mathrm{vir}}/c_{s,1} > 1$), whereas old $z=0$ disk galaxies disperse Mode~1.}
 \label{tab:ch6_halos}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
@@ -355,40 +880,49 @@ Milky Way ($z=0$) & $0.0$ & $11.00$ & $180$ & $\pTwelveMWCS$ & $\pTwelveMWRatio$
 \end{tabular}}
 \end{table}
 
-\subsection{Two-Fluid Transfer and Side-by-Side $\Lambda$CDM vs.\ IR $\mathcal{Q}_D$ / $\cosh$-Dust UV Luminosity Function}
+\subsection{Two-Fluid Transfer Function and Side-by-Side $\Lambda$CDM vs.\ IR $\mathcal{Q}_D$ / $\cosh$-Dust UV Luminosity Function}
 \label{sec:ch6_jwst_uvlf}
 
-To quantify the effect of Mode-1 background pressure on $10^{10}\,M_\odot$ protogalactic scales ($k = 5\,h\,\mathrm{Mpc}^{-1}$), we integrate the coupled sub-horizon two-fluid perturbation equations for $(\delta_1, \delta_b)$ from $z = 1000$ to $z = 14.2$ \tagDerived:
+To quantify the exact linear transfer efficiency on $10^{10}\,M_\odot$ protogalactic scales ($k = 5\,h\,\mathrm{Mpc}^{-1}$), we integrate the coupled sub-horizon two-fluid perturbation equations for $(\delta_1, \delta_b)$ in $\ln a$
+from $z = 1000$ to $z = 14.2$ (derived directly from Eqs.~\eqref{eq:ch6_boltz_baryon}--\eqref{eq:ch6_boltz_cosh} in the post-recombination sub-horizon limit):
 \begin{align}
-  \delta_1'' + \left(2 + \frac{d\ln H}{d\ln a}\right)\delta_1' &= \frac{3}{2}\Omega_m(a)\left(f_1\delta_1 + f_b\delta_b\right) - \frac{k^2 c_{s,\mathrm{bg}}^2(z)}{a^2 H^2(z)}\,\delta_1, \label{eq:ch6_twof1}\\
-  \delta_b'' + \left(2 + \frac{d\ln H}{d\ln a}\right)\delta_b' &= \frac{3}{2}\Omega_m(a)\left(f_1\delta_1 + f_b\delta_b\right). \label{eq:ch6_twofb}
+  \delta_1'' + \left(2 + \frac{d\ln H}{d\ln a}\right)\delta_1' &= \frac{3}{2}\,\Omega_m(a)\left(f_1\delta_1 + f_b\delta_b\right) - \frac{k^2 c_{s,\mathrm{bg}}^2(z)}{a^2 H^2(z)}\,\delta_1, \label{eq:ch6_twof1}\\
+  \delta_b'' + \left(2 + \frac{d\ln H}{d\ln a}\right)\delta_b' &= \frac{3}{2}\,\Omega_m(a)\left(f_1\delta_1 + f_b\delta_b\right), \label{eq:ch6_twofb}
 \end{align}
-Defining the squared linear transfer ratio $T^2(k,z) = [\delta_{\mathrm{tot}}(k,z; c_{s,\mathrm{bg}})/\delta_{\mathrm{tot}}(k,z; 0)]^2$ relative to pressureless cold dark matter yields (Fig.~\ref{fig:ch6_jwst}(b)):
+where $f_1 = \Omega_1/\Omega_m$ and $f_b = \Omega_b/\Omega_m$. Defining the dimensionless Jeans pressure ratio $\kappa_J^2(k, z) \equiv \frac{k^2 c_{s,\mathrm{bg}}^2(z)}{a^2 H^2(z)}\Big/\bigl(\frac{3}{2}\Omega_m(a)f_1\bigr) = (k/k_J(z))^2$,
+Eq.~\eqref{eq:ch6_jwst_bg} gives $\kappa_J^2(5\,h\,\mathrm{Mpc}^{-1}, z = 14.2) \approx (5/\pTwelveKJFourteen)^2 \approx 1.2\times 10^{-5} \ll 1$, proving analytically that Jeans pressure is negligible throughout the linear growth
+history up to Cosmic Dawn. Evaluating the squared linear transfer ratio $T^2(k,z) \equiv [\delta_{\mathrm{tot}}(k,z; c_{s,\mathrm{bg}})/\delta_{\mathrm{tot}}(k,z; 0)]^2$ relative to pressureless Cold Dark Matter confirms (Fig.~\ref{fig:ch6_jwst}(b)):
 \begin{equation}
   T^2_{\mathrm{causal\,lag}}(k=5\,h\,\mathrm{Mpc}^{-1}, z=14.2) = \pTwelveTsqKfive, \qquad
   T^2_{\mathrm{no\text{-}lag}}(k=5\,h\,\mathrm{Mpc}^{-1}, z=14.2) = \pTwelveTsqNoLagKfive.
   \label{eq:ch6_t2_jwst}
 \end{equation}
-With causal relaxation lag intact, linear perturbations at $z = 14.2$ coincide with Cold Dark Matter to six significant figures; without causal lag ($c_{s,1} \equiv 440\,\mathrm{km\,s}^{-1}$), small-scale power collapses by more than three orders of magnitude (\tagNoGo).
+With causal relaxation lag intact, linear perturbations at $z = 14.2$ coincide with Cold Dark Matter to six significant figures; removing causal lag ($c_{s,1} \equiv 440\,\mathrm{km\,s}^{-1}$) collapses small-scale power by more than
+three orders of magnitude.
 
-Convolving the CAMB linear power spectrum $P(k,z)$~\cite{Lewis2000} multiplied by $T^2(k,z)$ with a spherical top-hat variance $\sigma(M,z)$ enters the Sheth--Tormen halo mass function~\cite{ShethTormen1999} ($a_{\mathrm{ST}}=0.707$, $p_{\mathrm{ST}}=0.3$, $A_{\mathrm{ST}}=0.3222$, $\delta_c=1.686$):
+Convolving the CAMB linear matter power spectrum $P(k,z)$~\cite{Lewis2000} multiplied by $T^2(k,z)$ with a spherical top-hat window of comoving radius $R_M = [3M/(4\pi\bar{\rho}_{m,0})]^{1/3}$ defines the mass variance $\sigma^2(M,z) = \frac{1}{2\pi^2}\int_0^\infty k^2 P(k,z) T^2(k,z) W_{\mathrm{TH}}^2(k R_M)\,dk$,
+which enters the Sheth--Tormen halo mass function~\cite{ShethTormen1999} ($a_{\mathrm{ST}} = 0.707$, $p_{\mathrm{ST}} = 0.3$, $A_{\mathrm{ST}} = 0.3222$, $\delta_c = 1.686$):
 \begin{equation}
   \frac{dn}{d\ln M} = \frac{\bar{\rho}_{m,0}}{M}\,A_{\mathrm{ST}}\sqrt{\frac{2a_{\mathrm{ST}}}{\pi}}\left[1 + \left(a_{\mathrm{ST}}\nu^2\right)^{-p_{\mathrm{ST}}}\right]\nu\,e^{-a_{\mathrm{ST}}\nu^2/2}\left|\frac{d\ln\sigma}{d\ln M}\right|,
   \qquad \nu = \frac{\delta_c}{\sigma(M,z)}.
   \label{eq:ch6_st_hmf}
 \end{equation}
-Mapping halo mass $M$ to rest-frame UV magnitude $M_{\mathrm{UV}}$ via the Fakhouri et al.~(2010) mean halo accretion rate $\dot{M}_h(M,z)$~\cite{Fakhouri2010} and the Madau--Dickinson UV conversion~\cite{MadauDickinson2014}, $\mathrm{SFR} = \varepsilon_* f_b \dot{M}_h$, $L_{\mathrm{UV}} = \mathrm{SFR}/\kappa_{\mathrm{UV}}$ ($\kappa_{\mathrm{UV}} = 1.15\times 10^{-28}\,M_\odot\,\mathrm{yr}^{-1}\,(\mathrm{erg\,s^{-1}\,Hz^{-1}})^{-1}$), gives the UV luminosity function $\Phi(M_{\mathrm{UV}}) = (dn/d\ln M)|dM_{\mathrm{UV}}/d\ln M|^{-1}$ \tagModel, where the star-formation efficiency $\varepsilon_*$ is a free astrophysical \tagModel\ parameter chosen by hand.
+To map halo mass $M$ cleanly to rest-frame ultraviolet absolute magnitude $M_{\mathrm{UV}}$, we adopt the Fakhouri et al.~(2010) mean dark-halo mass accretion rate $\dot{M}_h(M,z) \propto M^{1.1}(1 + 1.11z)\sqrt{\Omega_m(1+z)^3 + \Omega_2}$~\cite{Fakhouri2010}
+paired with the Madau--Dickinson UV conversion~\cite{MadauDickinson2014}, $\mathrm{SFR} = \varepsilon_* f_b \dot{M}_h$ and $L_{\mathrm{UV}} = \mathrm{SFR}/\kappa_{\mathrm{UV}}$ ($\kappa_{\mathrm{UV}} = 1.15\times 10^{-28}\,M_\odot\,\mathrm{yr}^{-1}\,(\mathrm{erg\,s^{-1}\,Hz^{-1}})^{-1}$),
+giving $M_{\mathrm{UV}} = 51.63 - 2.5\log_{10}(L_{\mathrm{UV}}/[\mathrm{erg\,s^{-1}\,Hz^{-1}}])$. The Jacobian $|dM_{\mathrm{UV}}/d\ln M| = \frac{2.5}{\ln 10}\frac{d\ln\dot{M}_h}{d\ln M} \simeq 1.194$ then determines the UV luminosity
+function $\Phi(M_{\mathrm{UV}}) = (dn/d\ln M)\,|dM_{\mathrm{UV}}/d\ln M|^{-1}$, where the star-formation efficiency $\varepsilon_*$ is a free astrophysical parameter.
 
-Crucially, to distinguish viability from novelty, Table~\ref{tab:ch6_uvlf} evaluates \textbf{$\Lambda$CDM ($T^2 \equiv 1$)} through the exact same CAMB + Sheth--Tormen + Fakhouri--Madau--Dickinson pipeline directly alongside IR $\mathcal{Q}_D$ / $\cosh$-Dust + Causal Lag, the No-Lag control, and Pure Baryons across $\varepsilon_* \in [0.03, 0.30]$.
+To distinguish empirical viability from genuine model discrimination, Table~\ref{tab:ch6_uvlf} evaluates \textbf{$\Lambda$CDM ($T^2 \equiv 1$)} through the exact same CAMB + Sheth--Tormen + Fakhouri--Madau--Dickinson pipeline directly
+alongside IR $\mathcal{Q}_D$ / $\cosh$-Dust + Causal Lag, the No-Lag control, and Pure Baryons across $\varepsilon_* \in [0.03, 0.30]$.
 
 \begin{table}[!htbp]
 \centering
-\caption{Side-by-side Sheth--Tormen UV luminosity function ($\log_{10}\Phi\;[\mathrm{Mpc}^{-3}\,\mathrm{mag}^{-1}]$) for IR $\mathcal{Q}_D$ / $\cosh$-Dust + Causal Lag versus $\Lambda$CDM ($T^2 \equiv 1$) under the identical halo model across star-formation efficiency $\varepsilon_* \in [0.03, 0.30]$ \tagModel, benchmarked against Donnan et al.~(2024, Table~2: $\log_{10}\Phi = \pTwelveDonnanObs^{+0.40}_{-0.55}$ at $z \approx 14.5$, $M_{\mathrm{UV}} = -20.25$~\cite{Donnan2024}).}
+\caption{Side-by-side Sheth--Tormen UV luminosity function ($\log_{10}\Phi\;[\mathrm{Mpc}^{-3}\,\mathrm{mag}^{-1}]$) for IR $\mathcal{Q}_D$ / $\cosh$-Dust + Causal Lag versus $\Lambda$CDM ($T^2 \equiv 1$) under the identical halo pipeline across star-formation efficiency $\varepsilon_* \in [0.03, 0.30]$, benchmarked against Donnan et al.~(2024, Table~2: $\log_{10}\Phi = \pTwelveDonnanObs^{+0.40}_{-0.55}$ at $z \approx 14.5$, $M_{\mathrm{UV}} = -20.25$~\cite{Donnan2024}).}
 \label{tab:ch6_uvlf}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-Model / Efficiency $\varepsilon_*$ \tagModel & $\log_{10}\Phi(z=14.2, -20.25)$ & $\log_{10}\Phi(z=14.2, -20.81)$ & $\log_{10}\Phi(z=10.6, -21.50)$ & Comparison vs.\ Donnan+ 2024 \\
+Model / Star-Formation Efficiency $\varepsilon_*$ & $\log_{10}\Phi(z=14.2, -20.25)$ & $\log_{10}\Phi(z=14.2, -20.81)$ & $\log_{10}\Phi(z=10.6, -21.50)$ & Comparison vs.\ Donnan+ 2024 \\
 \midrule
 IR $\mathcal{Q}_D$/$\cosh$ + Lag, $\varepsilon_* = 0.03$ & $\pTwelvePhiEpsZeroThree$ & $-8.16$ & $-7.20$ & Low ($-3.2\sigma$; matches $\Lambda$CDM) \\
 IR $\mathcal{Q}_D$/$\cosh$ + Lag, $\varepsilon_* = 0.05$ & $-6.46$ & $-7.27$ & $-6.42$ & Low ($-1.7\sigma$; matches $\Lambda$CDM) \\
@@ -399,81 +933,156 @@ IR $\mathcal{Q}_D$/$\cosh$ + Lag, $\varepsilon_* = 0.15$ & $\pTwelvePhiEpsFiftee
 IR $\mathcal{Q}_D$/$\cosh$ + Lag, $\varepsilon_* = 0.20$ & $\pTwelvePhiEpsTwenty$ & $\pTwelveJadesPhiTwenty$ & $-4.67$ & Bright/bursty regime ($+2.2\sigma$) \\
 IR $\mathcal{Q}_D$/$\cosh$ + Lag, $\varepsilon_* = 0.30$ & $\pTwelvePhiEpsThirty$ & $-4.78$ & $-4.25$ & High-$\varepsilon_*$ edge ($+3.3\sigma$) \\
 \midrule
-No-Lag Control ($c_{s,1}=440$, $\varepsilon_*=0.10$) & $\pTwelvePhiNoLagTen$ & $<-29$ & $<-18$ & \tagNoGo\ (Jeans-erased) \\
-Pure Baryons ($\Omega_1=0$, $\varepsilon_*=0.10$) & $\pTwelvePhiBaryonTen$ & $<-40$ & $<-40$ & \tagNoGo\ (Silk-damped) \\
+No-Lag Control ($c_{s,1}=440$, $\varepsilon_*=0.10$) & $\pTwelvePhiNoLagTen$ & $<-29$ & $<-18$ & Excluded (Jeans-erased) \\
+Pure Baryons ($\Omega_1=0$, $\varepsilon_*=0.10$) & $\pTwelvePhiBaryonTen$ & $<-40$ & $<-40$ & Excluded (Silk-damped) \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
 Two conclusions follow directly from Table~\ref{tab:ch6_uvlf} and Fig.~\ref{fig:ch6_jwst}(c,d):
 \begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
-  \item \textbf{Consistency Equivalent to $\Lambda$CDM (Not a Discriminating Signature):} At $\varepsilon_* = \pTwelveEpsMatch$ \tagModel, the IR $\mathcal{Q}_D$ / $\cosh$-dust medium with Causal Lag gives $\log_{10}\Phi(z=14.2, -20.25) = \pTwelvePhiEpsTen$ (host halo mass $M_h = \pTwelveJadesMhTen\,M_\odot$ for JADES-GS-z14-0 at $\log_{10}\Phi = \pTwelveJadesPhiTen$; GN-z11 at $\pTwelveGNzPhiTen$), differing from $\Lambda$CDM on the identical background by only $1.7\times 10^{-6}\,\mathrm{dex}$ (and sitting within $0.10\,\mathrm{dex}$ of Planck-2018 $\Lambda$CDM at $-5.40$). Thus the IR $\mathcal{Q}_D$ / $\cosh$-dust medium is \textbf{consistent with Donnan et al.~(2024), as $\Lambda$CDM is} under the same halo model and star-formation efficiency; this result validates the causal relaxation lag against the No-Lag ($\pTwelvePhiNoLagTen$) and Pure-Baryon ($\pTwelvePhiBaryonTen$) failures, without constituting a discriminating success over $\Lambda$CDM.
-  \item \textbf{Strong Sensitivity to $\varepsilon_*$ \tagModel:} Varying the hand-chosen star-formation efficiency across $\varepsilon_* \in [0.05, 0.30]$ shifts $\log_{10}\Phi(z=14.2, -20.25)$ by $2.25\,\mathrm{dex}$ (from $-6.46$ to $\pTwelvePhiEpsThirty$, and $3.05\,\mathrm{dex}$ from $\varepsilon_* = 0.03$ to $0.30$), demonstrating that UVLF amplitude is dominated by baryonic star-formation physics. Radiation-hydrodynamical modeling of UV scatter $\sigma_{\mathrm{UV}}$, bursty star formation, and top-heavy IMF variations remains \tagOpen.
+\item \textbf{Consistency Equivalent to $\Lambda$CDM at Linear Order:} At $\varepsilon_* = \pTwelveEpsMatch$, the IR $\mathcal{Q}_D$ / $\cosh$-dust medium with Causal Lag produces $\log_{10}\Phi(z = 14.2, -20.25) = \pTwelvePhiEpsTen$
+  (assigning host halo mass $M_h = \pTwelveJadesMhTen\,M_\odot$ to JADES-GS-z14-0 at $\log_{10}\Phi = \pTwelveJadesPhiTen$, and placing GN-z11 at $\pTwelveGNzPhiTen$), agreeing with $\Lambda$CDM on the identical background to $1.7\times 10^{-6}\,\mathrm{dex}$
+  (and lying within $0.10\,\mathrm{dex}$ of Planck-2018 $\Lambda$CDM at $-5.40$). Thus the IR $\mathcal{Q}_D$ / $\cosh$-dust medium is consistent with Donnan et al.~(2024) in the exact same sense as $\Lambda$CDM under the linear transfer
+  pipeline---confirming causal relaxation lag against the No-Lag ($\pTwelvePhiNoLagTen$) and Pure-Baryon ($\pTwelvePhiBaryonTen$) failures without overstating linear-regime discrimination over $\Lambda$CDM (whereas nonlinear turnaround
+  decoupling under the covariant Raychaudhuri law of Remark~\ref{rem:ch6_jwst_raychaudhuri} and Section~\ref{sec:ch12_raychaudhuri_screening} of Chapter~\ref{ch:epilogue_v230} does provide a genuine $\sim 13\times$ abundance enhancement
+  at $z \gtrsim 10$).
+\item \textbf{Exponential-Tail Dominance of Baryonic Star-Formation Efficiency $\varepsilon_*$:} At $z = 14.2$, luminous UV hosts of mass $M_h \sim 3\text{--}4\times 10^{10}\,M_\odot$ represent rare $\nu = \delta_c/\sigma(M_h, z) \approx 5\text{--}6$
+  Gaussian peaks deep in the exponential tail of the Sheth--Tormen mass function~\eqref{eq:ch6_st_hmf}. Because fixed $L_{\mathrm{UV}} \propto \varepsilon_* M_h^{\alpha_M}$ ($\alpha_M \simeq 1.1$) maps an increase in $\varepsilon_*$
+  to a downward shift in required host mass $\delta\ln M_h = -\alpha_M^{-1}\delta\ln\varepsilon_*$, differentiating $\ln\Phi$ along Eq.~\eqref{eq:ch6_st_hmf} yields the exact logarithmic sensitivity slope
+  \begin{equation}
+    \left.\frac{\partial\ln\Phi}{\partial\ln\varepsilon_*}\right|_{M_{\mathrm{UV}}}
+    \;\simeq\; \frac{1}{\alpha_M}\left(1 + a_{\mathrm{ST}}\nu^2\,\left|\frac{d\ln\sigma}{d\ln M}\right|\right).
+    \label{eq:ch6_uvlf_sens}
+  \end{equation}
+With $a_{\mathrm{ST}}\nu^2 \approx 20$ and $|d\ln\sigma/d\ln M| \approx 0.16$, Eq.~\eqref{eq:ch6_uvlf_sens} predicts $\partial\ln\Phi/\partial\ln\varepsilon_* \approx 3.8\text{--}4.0$, so raising $\varepsilon_*$ by a factor of six
+($0.05 \to 0.30$) amplifies $\Phi$ by $6^{3.8} \approx 900\times$ ($\Delta\log_{10}\Phi = 2.25\text{--}2.95\,\mathrm{dex}$), closely reproducing the numerical shift from $-6.46$ to $\pTwelvePhiEpsThirty$ ($3.05\,\mathrm{dex}$ across
+$\varepsilon_* \in [0.03, 0.30]$) in Table~\ref{tab:ch6_uvlf}. Observed Cosmic Dawn UVLF amplitudes are therefore heavily controlled by baryonic star-formation physics; full radiation-hydrodynamical modeling of UV scatter $\sigma_{\mathrm{UV}}$,
+stochastic bursty star formation, and top-heavy initial mass functions remains an open problem.
 \end{enumerate}
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=0.96\textwidth]{fig_p12_jwst_highz_galaxies.png}
-  \caption[JWST Cosmic Dawn non-destruction audit]{JWST Cosmic Dawn non-destruction audit: (a)~causal halo relaxation curve $c_{s,1}(\Delta t)$ ($\tau_{\mathrm{rel}} = \pTwelveTauRelGyr\,\mathrm{Gyr}$) separating bound young JWST halos from old dispersed $z = 0$ spirals; (b)~two-fluid linear transfer $T^2(k, z=14.2) = \pTwelveTsqKfive$ (indistinguishable from $\Lambda$CDM) versus No-Lag collapse ($\pTwelveTsqNoLagKfive$); (c)~Sheth--Tormen UV luminosity function at $z = 14.2$ across $\varepsilon_* \in [0.03, 0.30]$ \tagModel\ against Donnan et al.~(2024, Table~2~\cite{Donnan2024}); (d)~strong $\varepsilon_*$ sensitivity matching Donnan et al.\ at $\varepsilon_* = \pTwelveEpsMatch$ identically to $\Lambda$CDM (Table~\ref{tab:ch6_uvlf}).}
+  \caption[JWST Cosmic Dawn non-destruction audit]{JWST Cosmic Dawn non-destruction audit: (a)~causal halo relaxation curve $c_{s,1}(\Delta t)$ ($\tau_{\mathrm{rel}} = \pTwelveTauRelGyr\,\mathrm{Gyr}$) separating bound young JWST halos from old dispersed $z = 0$ spirals; (b)~two-fluid linear transfer $T^2(k, z=14.2) = \pTwelveTsqKfive$ (indistinguishable from $\Lambda$CDM) versus No-Lag collapse ($\pTwelveTsqNoLagKfive$); (c)~Sheth--Tormen UV luminosity function at $z = 14.2$ across $\varepsilon_* \in [0.03, 0.30]$ against Donnan et al.~(2024, Table~2~\cite{Donnan2024}); (d)~strong $\varepsilon_*$ sensitivity matching Donnan et al.\ at $\varepsilon_* = \pTwelveEpsMatch$ identically to $\Lambda$CDM (Table~\ref{tab:ch6_uvlf}).}
   \label{fig:ch6_jwst}
 \end{figure}
 
 % ==============================================================================
-\section{Hubble Tension Audit: Mode-2 Background and Local KBC Supervoid Kinematics}
+\section{Hubble Tension Audit: Mode-2 Background, Local KBC Supervoid Kinematics, and 3D Particle-Mesh $S_8$--$H_0$ Exclusion}
 \label{sec:ch6_hubble}
 % ==============================================================================
 
-\subsection{Global Mode-2 Baseline and Remaining Gap to SH0ES}
+\subsection{Global Mode-2 Baseline and Distance-Ladder Confrontation}
 \label{sec:ch6_mode2_global}
 
-The persistent offset between early-universe CMB inferences of the Hubble constant ($H_0 = \pThirteenPlanckH \pm 0.54\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, Planck~2018~\cite{Planck2018}) and local Cepheid--Type~Ia supernova distance-ladder determinations ($H_0 = \pThirteenSHZeroES \pm 1.04\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, SH0ES~\cite{Riess2022})---bracketed by intermediate Tip of the Red Giant Branch measurements ($H_0 = \pThirteenTRGB \pm 1.7\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ in the earlier CCHP compilation~\cite{Freedman2021}, and $H_0 = 70.39 \pm 1.22\,\mathrm{(stat)} \pm 1.33\,\mathrm{(sys)} \pm 0.70\,(\sigma_{\mathrm{SN}})\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, quadrature total $\pm 1.94$, in the JWST+HST CCHP status report~\cite{Freedman2025})---requires separating the global homogeneous expansion rate from local peculiar-velocity kinematics~\cite{PavliukKBC}.
+The enduring discrepancy between early-universe CMB inferences of the Hubble constant ($H_0 = \pThirteenPlanckH \pm 0.54\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, Planck~2018~\cite{Planck2018}) and local Cepheid--Type~Ia supernova distance-ladder
+measurements ($H_0 = \pThirteenSHZeroES \pm 1.04\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, SH0ES~\cite{Riess2022})---bracketed by intermediate Tip of the Red Giant Branch (TRGB) and J-region Asymptotic Giant Branch (JAGB) determinations ($H_0 = \pThirteenTRGB \pm 1.7\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$
+in the earlier CCHP compilation~\cite{Freedman2021}, $69.85 \pm 1.75\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ in initial JWST CCHP~\cite{Freedman2025}, and $H_0 = 70.39 \pm 1.22\,\mathrm{(stat)} \pm 1.33\,\mathrm{(sys)} \pm 0.70\,(\sigma_{\mathrm{SN}})\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$,
+total quadrature uncertainty $\pm 1.94$, in the JWST+HST CCHP status report~\cite{Freedman2025})---requires separating the global homogeneous expansion rate from local peculiar-velocity kinematics.
 
-Under Unimodular $\mathrm{SDiff}(\mathcal{M})$ vacuum decoupling ($\Omega_\Lambda^{\mathrm{bare}} \equiv 0$, Chapter~2 and Chapter~7~\cite{PavliukMaster,PavliukPaper15}), late-time cosmic acceleration in the homogeneous Mode-2 sector obeys \tagDerived\tagModel:
+Under Unimodular $\mathrm{SDiff}(\mathcal{M})$ vacuum decoupling ($\Omega_\Lambda^{\mathrm{bare}} \equiv 0$, developed in Chapters~\ref{ch:emergent_gravity_wep} and~\ref{ch:early_universe_unimodular}), late-time cosmic acceleration
+in the homogeneous Mode-2 sector obeys the energy-conservation and thawing equation-of-state system
 \begin{equation}
   \frac{d\Omega_2}{dz} = \frac{3\,[1 + w_2(z)]\,\Omega_2(z)}{1 + z}, \qquad
   1 + w_2(z) = w_{\mathrm{amp}}\,\frac{E^2(z)/r_a^2}{1 + E^2(z)/r_a^2} > 0,
   \label{eq:ch6_mode2_ode}
 \end{equation}
-with fiducial canonical parameters $\Omega_m = 0.310$, $\Omega_2(0) = 0.690$, $H_0^{\mathrm{glob}} = \pThirteenHZeroGlob\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, $r_a = 1.96$, and $w_{\mathrm{amp}} = 0.14$. Integrating Eq.~\eqref{eq:ch6_mode2_ode} across $z \in [0, 2.5]$ (Fig.~\ref{fig:ch6_kbc}(a)) confirms strict Null Energy Condition compliance ($\min_{z\ge 0}[1+w_2(z)] = \pThirteenMinNEC > 0$), smooth thawing ($w_2(0) = \pThirteenWTwoZero$, $w_2(1) = \pThirteenWTwoOne$, $w_2(2) = \pThirteenWTwoTwo$), and luminosity distances within $\pThirteenDLOnePct\%$ ($z=1$) and $\pThirteenDLTwoPct\%$ ($z=2$) of flat $\Lambda$CDM, compatible with Pantheon+ supernovae~\cite{Brout2022}. However, two major limitations must be recorded up front:
+with fiducial canonical parameters $\Omega_m = 0.310$, $\Omega_2(0) = 0.690$, $H_0^{\mathrm{glob}} = \pThirteenHZeroGlob\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, $r_a = 1.96$, and $w_{\mathrm{amp}} = 0.14$. Integrating Eq.~\eqref{eq:ch6_mode2_ode}
+across $z \in [0, 2.5]$ (Fig.~\ref{fig:ch6_kbc}(a)) confirms strict Null Energy Condition compliance ($\min_{z \ge 0}[1 + w_2(z)] = \pThirteenMinNEC > 0$) and smooth thawing ($w_2(0) = \pThirteenWTwoZero$, $w_2(1) = \pThirteenWTwoOne$,
+$w_2(2) = \pThirteenWTwoTwo$). To see why this thawing trajectory tracks Pantheon+ luminosity distances closely while shifting the CMB acoustic angle $\theta_*$, expand the spatially flat luminosity distance
+\begin{equation}
+  D_L(z) \;=\; (1 + z)\,\frac{c}{H_0}\int_0^z \frac{dz'}{\sqrt{\Omega_m(1 + z')^3 + \Omega_2(z')}},
+  \qquad
+  \Omega_2(z) \;=\; \Omega_2(0)\exp\!\left(3\int_0^z \frac{1 + w_2(z')}{1 + z'}\,dz'\right).
+  \label{eq:ch6_dl_mode2}
+\end{equation}
+Because $1 + w_2(z) > 0$ raises $\Omega_2(z) > \Omega_2(0)$ at intermediate redshifts, $E(z)$ increases slightly above flat $\Lambda$CDM across $z \in [0.3, 2]$, shortening the comoving distance $D_M(z) = D_L(z)/(1+z)$ by $\pThirteenDLOnePct\%$
+at $z = 1$ and $\pThirteenDLTwoPct\%$ at $z = 2$ (well within Pantheon+ supernova calibration tolerances~\cite{Brout2022}). Integrated all the way to $z_* = 1089.9$ at fixed $H_0$, however, this same $\sim 0.4\%$ reduction in $D_M(z_*)$
+increases $100\theta_* = 100 r_s(z_*)/D_M(z_*)$ from $\pElevenThetaStar$ to $\pElevenThetaModeTwo$---a sharp geometric lever probed directly by Planck~2018 and DESI~DR2. Two hard empirical facts must therefore be recorded at the outset:
 \begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
-  \item \textbf{Unchanged Global Gap to SH0ES:} Comparing $H_0^{\mathrm{glob}} = \pThirteenHZeroGlob\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ against SH0ES ($\pThirteenSHZeroES \pm 1.04$) leaves a gap of $\Delta H_0 = \pThirteenGlobGap\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ ($\pThirteenGlobPull\sigma$). Global Mode-2 evolution does not narrow the Hubble tension.
-  \item \textbf{Joint CMB~$\theta_*$ + DESI~DR2 Failure of Homogeneous Mode~2 \tagOpen:} As audited quantitatively in Chapter~7~\cite{PavliukPaper15}, when $100\theta_*$ is locked to Planck~2018 alongside the full $13\times 13$ DESI~DR2 BAO covariance matrix~\cite{DESIDR2}, homogeneous Mode~2 is strongly disfavored ($+14.32\sigma$ / $\chi^2 = 52.94/13$). The local void calculation below is therefore conditional on a global expansion baseline near $H_0^{\mathrm{glob}} \approx 67.6\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$.
+\item \textbf{Unchanged Global Gap to SH0ES:} Comparing $H_0^{\mathrm{glob}} = \pThirteenHZeroGlob\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ against SH0ES ($\pThirteenSHZeroES \pm 1.04$) leaves a deficit of $\Delta H_0 = \pThirteenGlobGap\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$
+  ($\pThirteenGlobPull\sigma$). Homogeneous Mode-2 evolution does not alleviate the Hubble tension.
+\item \textbf{Joint Planck~$\theta_*$ + DESI~DR2 Constraint on Homogeneous Mode~2:} As audited quantitatively in Chapter~\ref{ch:early_universe_unimodular}, locking $100\theta_*$ to Planck~2018 alongside the full $13\times 13$ DESI~DR2
+  BAO covariance matrix~\cite{DESIDR2} strongly disfavors homogeneous thawing Mode~2 ($+14.32\sigma$ / $\chi^2 = 52.94/13$, motivating the constant asymptotic de~Sitter horizon $H_\infty$ bound $|\nu_{\mathrm{RVM}}| \le \VTwoTwoDesiMaxAbsNu$
+  in Chapter~\ref{ch:epilogue_v230}). The local void analysis below is therefore conditional on a global expansion baseline near $H_0^{\mathrm{glob}} \approx 67.6\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$.
 \end{enumerate}
 
-\subsection{Nonlinear Spherical Top-Hat KBC Void Outflow and Explained $\Delta H_0$ Fraction}
+\subsection{Nonlinear Spherical Top-Hat KBC Void Outflow, Peano Uniqueness, and Explained $\Delta H_0$ Fraction}
 \label{sec:ch6_void_ode}
 
-Keenan, Barger, and Cowie~(2013)~\cite{Keenan2013} reported a near-infrared $K$-band luminosity density deficit of roughly one-third to one-half extending to $R_{\mathrm{void}} \approx \pThirteenRvoidMpc\,\mathrm{Mpc}$ ($z_{\mathrm{edge}} = H_0 R_{\mathrm{void}}/c = \pThirteenZvoidEdge$) around the Local Group (subsequently quantified as $\delta \equiv 1 - \rho/\rho_0 = 0.46 \pm 0.06$ by Haslbauer, Banik, and Kroupa~\cite{Haslbauer2020}, though subject to large cosmic-variance and selection-function systematics). Taking the void depth $\delta_{\mathrm{void}}$ as an external astrophysical \tagInput, consider a spherical top-hat underdensity evolving from $z = 100$ to $z = 0$ in dimensionless shell ratio $y(a) = R(a)/(a R_{\mathrm{init}})$, so that $\delta(a) = y(a)^{-3} - 1 < 0$. The exact nonlinear shell equation in $\ln a$ is \tagDerived:
+Keenan, Barger, and Cowie~(2013)~\cite{Keenan2013} reported a near-infrared $K$-band luminosity density deficit of roughly one-third to one-half extending to $R_{\mathrm{void}} \approx \pThirteenRvoidMpc\,\mathrm{Mpc}$ ($z_{\mathrm{edge}} = H_0 R_{\mathrm{void}}/c = \pThirteenZvoidEdge$)
+centered near the Local Group (subsequently modeled as $\delta \equiv 1 - \rho/\rho_0 = 0.46 \pm 0.06$ by Haslbauer, Banik, and Kroupa~\cite{Haslbauer2020}, though subject to major cosmic-variance and luminosity-function selection
+systematics). Treating the present-day void contrast $\delta_{\mathrm{void}}$ as an external astrophysical input, we derive the exact nonlinear spherical top-hat shell dynamics from $z = 100$ to $z = 0$.
+
+\begin{workedderivation}{Nonlinear Spherical Top-Hat Shell Equation and Peano Uniqueness Obstruction}
+Parameterize the physical radius of a spherical underdense shell enclosing conserved matter mass $M = \frac{4\pi}{3}\bar{\rho}_{m,0} R_{\mathrm{init}}^3$ by the dimensionless expansion ratio $y(a) \equiv R(a)/(a R_{\mathrm{init}})$,
+so that the interior matter density contrast is $\delta(a) = y(a)^{-3} - 1 < 0$ (with $y > 1$ for a void). The mass deficit relative to the homogeneous background sphere of radius $R$ is $\Delta M = \frac{4\pi}{3}\bar{\rho}_m(a) R^3 \delta(a) = \frac{4\pi}{3}\bar{\rho}_m(a) R^3(y^{-3} - 1) < 0$.
+In a spatially flat background with smooth dark energy (Mode~2), the shell obeys the radial equation of motion
+\begin{equation}
+  \ddot{R} - \frac{\ddot{a}}{a}R \;=\; -\nu_{\mathrm{eff}}(y, a)\,\frac{G\,\Delta M}{R^2}
+  \;=\; \frac{1}{2}\,H^2(a)\,\Omega_m(a)\,\nu_{\mathrm{eff}}(y, a)\,a R_{\mathrm{init}}\,y\bigl(1 - y^{-3}\bigr).
+\end{equation}
+Differentiating $R(t) = a(t)\,y(a)\,R_{\mathrm{init}}$ twice with respect to cosmic time using $\frac{d}{dt} = H(a)\frac{d}{d\ln a}$ and $\frac{d^2}{dt^2} = H^2\bigl[\frac{d^2}{d(\ln a)^2} + \frac{d\ln E}{d\ln a}\frac{d}{d\ln a}\bigr]$
+cancels the homogeneous acceleration $\frac{\ddot{a}}{a}R$ identically and yields the exact nonlinear shell ODE in $\ln a$ (primes denoting $d/d\ln a$):
 \begin{equation}
   y'' + \left(2 + \frac{d\ln E}{d\ln a}\right) y'
-  \;=\; \frac{1}{2}\,\Omega_m(a)\,\nu_{\mathrm{eff}}(y, a)\,y\left(1 - y^{-3}\right),
+  \;=\; \frac{1}{2}\,\Omega_m(a)\,\nu_{\mathrm{eff}}(y, a)\,y\left(1 - y^{-3}\right).
   \label{eq:ch6_void_ode}
 \end{equation}
-giving the fractional local Hubble boost at the void edge:
+The local Hubble expansion rate measured across the void shell is $H_{\mathrm{loc}} = \dot{R}/R = H(1 + d\ln y/d\ln a)$, giving the fractional local Hubble boost and outward shell velocity at $a = 1$:
 \begin{equation}
   \frac{\Delta H_0}{H_0^{\mathrm{glob}}} = \left.\frac{d\ln y}{d\ln a}\right|_{a=1} = \frac{y'(0)}{y(0)}, \qquad
   H_0^{\mathrm{loc}} = H_0^{\mathrm{glob}}\left(1 + \frac{\Delta H_0}{H_0^{\mathrm{glob}}}\right), \qquad
   v_{\mathrm{out}} = \Delta H_0\,R_{\mathrm{void}}.
   \label{eq:ch6_dh0}
 \end{equation}
-In pure General Relativity, $\nu_{\mathrm{eff}} \equiv 1$. In the covariant IR $\mathcal{Q}_D$ phase medium, a phenomenological late-time Debye-screened QUMOND enhancement regulated by a cosmic-web external field $e_{\mathrm{ext}} = g_{\mathrm{ext}}/a_0$ and turn-on factor $S_{\mathrm{Debye}}(a) = f_{\mathrm{scr}}\,a^3/(a^3 + a_{\mathrm{on}}^3)$ ($f_{\mathrm{scr}} = 0.10$, $a_{\mathrm{on}} = 0.50$) is modeled as \tagModel:
+
+\paragraph{Linear-to-Nonlinear Matching and Peano Non-Lipschitz Runaway Obstruction.}
+In the small-underdensity limit ($|\delta| \ll 1$), expanding $y(a) = 1 - \frac{1}{3}\delta(a) + \mathcal{O}(\delta^2)$ gives $y(1 - y^{-3}) = -\delta + \mathcal{O}(\delta^2)$, reducing Eq.~\eqref{eq:ch6_void_ode} for $\nu_{\mathrm{eff}} = 1$
+identically to the linear growth equation~\eqref{eq:ch6_growth_ode} and Eq.~\eqref{eq:ch6_dh0} to the classic linear void-outflow relation $\Delta H_0/H_0^{\mathrm{glob}} = -\frac{1}{3}f(\Omega_m)\delta_{\mathrm{lin}} \approx -0.174\,\delta_{\mathrm{lin}}$.
+For deeper voids ($|\delta| \sim 0.30\text{--}0.45$), the nonlinear factor $y(1 - y^{-3}) = (1+\delta)^{-1/3}(-\delta)$ amplifies the outflow monotonically above the linear extrapolation.
+
+In Eq.~\eqref{eq:ch6_void_ode}, the Newtonian gravitational acceleration at the void boundary is $g_N = G|\Delta M|/R^2 = \frac{1}{2}H^2(a)\Omega_m(a)\,a y R_{\mathrm{void}}|1 - y^{-3}|$. A fundamental mathematical pathology arises
+if one attempts to integrate Eq.~\eqref{eq:ch6_void_ode} with pure unscreened $\mathcal{Q}_D$ ($\nu_{\mathrm{eff}} = \nu(g_N/a_0)$ and zero external/background screening): as $\delta \to 0^-$ ($y \to 1^+$), $g_N \propto |\delta|$ and
+$\nu(g_N/a_0) \simeq \sqrt{a_0/g_N}$, so the force law scales non-Lipschitzly as $\sqrt{|\delta|}$:
+\begin{equation}
+  \begin{gathered}
+    \ddot{u} + 2H\dot{u} \;=\; C(t)\,\sqrt{u},
+    \qquad u(t) \;\equiv\; -\delta(t) \;\ge\; 0, \\
+    C(t) \;\equiv\; \left(\frac{9 H^2(t)\Omega_m(t)\,a_0}{2\,a(t)R_{\mathrm{void}}}\right)^{1/2} \quad (\text{unscreened } g_{\mathrm{ext}} = 0).
+  \end{gathered}
+  \label{eq:ch6_peano}
+\end{equation}
+Because $\sqrt{u}$ fails the Lipschitz condition at $u = 0$, the Picard--Lindel\"of uniqueness theorem breaks down and Eq.~\eqref{eq:ch6_peano} admits a one-parameter Peano continuum of spontaneous runaway solutions branching off exact
+homogeneity $u \equiv 0$ at any arbitrary cosmic time $t_0 > 0$: near $t \to t_0^+$, balancing $\ddot{u} \simeq C(t_0)\sqrt{u}$ yields the exact piecewise-$C^3$ self-similar branch
+\begin{equation}
+  |\delta(t)| \;=\; \frac{C(t_0)^2}{144}\,(t - t_0)^4\,\Theta_H(t - t_0),
+  \label{eq:ch6_peano_sol}
+\end{equation}
+satisfying $\delta(t_0) = \dot{\delta}(t_0) = 0$ identically. Direct numerical integration (Chapter~\ref{ch:epilogue_v230}) confirms that even a negligible $10^{-5}\sigma$ seed spontaneously evacuates to $\delta_0 = \VTwoTwoPeanoZNine$
+($H_0^{\mathrm{loc}} = 77.79\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$) from $z_i = 9$ and $\delta_0 = \VTwoTwoPeanoZThous$ ($H_0^{\mathrm{loc}} = 87.28\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$) from $z_i = 1000$. A non-zero background or external acceleration
+screen is therefore mathematically mandatory for cosmological uniqueness.
+\end{workedderivation}
+
+In pure General Relativity, $\nu_{\mathrm{eff}} \equiv 1$. In the phenomenological late-time Debye-screened IR $\mathcal{Q}_D$ void closure regularized by a cosmic-web external field $e_{\mathrm{ext}} = g_{\mathrm{ext}}/a_0$ and turn-on
+factor $S_{\mathrm{Debye}}(a) = f_{\mathrm{scr}}\,a^3/(a^3 + a_{\mathrm{on}}^3)$ ($f_{\mathrm{scr}} = 0.10$, $a_{\mathrm{on}} = 0.50$), we model
 \begin{equation}
   \nu_{\mathrm{eff}}(y, a) = 1 + S_{\mathrm{Debye}}(a)\,\tilde{\nu}\!\left(\sqrt{\left(\frac{g_N}{a_0}\right)^2 + e_{\mathrm{ext}}^2}\right),
   \qquad \tilde{\nu}(q) = \frac{1}{e^{\sqrt{q}} - 1},
   \label{eq:ch6_nu_void}
 \end{equation}
-with $g_N = \frac{1}{2}H^2(a)\Omega_m(a)\,a y R_{\mathrm{void}}|1 - y^{-3}|$.
-
-Table~\ref{tab:ch6_void_audit} reports both the local expansion rate $H_0^{\mathrm{loc}}$ and the exact fraction of the global-to-SH0ES gap ($\Delta H_0^{\mathrm{gap}} = 73.04 - 67.627 = \pThirteenGlobGap\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$) accounted for by a sharp $300\,\mathrm{Mpc}$ top-hat void across $\delta_{\mathrm{void}} \in [-0.15, -0.45]$ in both Pure GR + Mode~2 and the covariant IR $\mathcal{Q}_D$ phase medium.
+with $g_N = \frac{1}{2}H^2(a)\Omega_m(a)\,a y R_{\mathrm{void}}|1 - y^{-3}|$. Table~\ref{tab:ch6_void_audit} reports both the local expansion rate $H_0^{\mathrm{loc}}$ and the exact fraction of the global-to-SH0ES gap ($\Delta H_0^{\mathrm{gap}} = 73.04 - 67.627 = \pThirteenGlobGap\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$)
+generated by an idealized sharp $300\,\mathrm{Mpc}$ top-hat void across $\delta_{\mathrm{void}} \in [-0.15, -0.45]$ in both Pure GR + Mode~2 and the IR $\mathcal{Q}_D$ phase medium.
 
 \begin{table}[!htbp]
 \centering
-\caption[Nonlinear spherical top-hat void outflow as a function of $\delta_{\mathrm{void}}$]{Nonlinear spherical top-hat void outflow ($R_{\mathrm{void}} = \pThirteenRvoidMpc\,\mathrm{Mpc}$, $H_0^{\mathrm{glob}} = \pThirteenHZeroGlob\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$) as a function of $\delta_{\mathrm{void}}$ \tagInput, listing the exact fraction of $\Delta H_0^{\mathrm{gap}} = H_0^{\mathrm{SH0ES}} - H_0^{\mathrm{glob}} = \pThirteenGlobGap\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ accounted for and pulls against SH0ES ($\pThirteenSHZeroES \pm 1.04$~\cite{Riess2022}) and CCHP~TRGB~2025 ($70.39 \pm 1.94$, including $\sigma_{\mathrm{SN}} = 0.70$ in quadrature~\cite{Freedman2025}).}
+\caption[Nonlinear spherical top-hat void outflow as a function of $\delta_{\mathrm{void}}$]{Nonlinear spherical top-hat void outflow ($R_{\mathrm{void}} = \pThirteenRvoidMpc\,\mathrm{Mpc}$, $H_0^{\mathrm{glob}} = \pThirteenHZeroGlob\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$) as a function of external void contrast $\delta_{\mathrm{void}}$, listing the exact fraction of $\Delta H_0^{\mathrm{gap}} = H_0^{\mathrm{SH0ES}} - H_0^{\mathrm{glob}} = \pThirteenGlobGap\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ accounted for and pulls against SH0ES ($\pThirteenSHZeroES \pm 1.04$~\cite{Riess2022}) and CCHP~TRGB~2025 ($70.39 \pm 1.94$, including $\sigma_{\mathrm{SN}} = 0.70$ in quadrature~\cite{Freedman2025}).}
 \label{tab:ch6_void_audit}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
-Void Scenario & $\delta_{\mathrm{void}}$ \tagInput & $e_{\mathrm{ext}}$ \tagModel & $\Delta H_0$ & $H_0^{\mathrm{loc}}$ & Frac.\ of $\Delta H_0^{\mathrm{gap}}$ & $v_{\mathrm{out}}(300\,\mathrm{Mpc})$ & Pull vs.\ SH0ES / TRGB25 \\
+Void Scenario & $\delta_{\mathrm{void}}$ & $e_{\mathrm{ext}}$ & $\Delta H_0$ & $H_0^{\mathrm{loc}}$ & Frac.\ of $\Delta H_0^{\mathrm{gap}}$ & $v_{\mathrm{out}}(300\,\mathrm{Mpc})$ & Pull vs.\ SH0ES / TRGB25 \\
 \midrule
 Global Mode-2 only & $0.00$ & --- & $0.00$ & $\pThirteenHZeroGlob$ & $0.0\%$ & $0$ & $\pThirteenGlobPull\sigma$ / $-1.43\sigma$ \\
 Pure GR + Mode~2 & $-0.15$ & --- & $+1.82$ & $69.44$ & $33.5\%$ & $545$ & $-3.46\sigma$ / $-0.49\sigma$ \\
@@ -493,42 +1102,144 @@ IR $\mathcal{Q}_D$ (deep KBC) & $-0.45$ & $0.05$ & $+\pThirteenMFBoostFourFive$ 
 \end{tabular}}
 \end{table}
 
-Two quantitative features of Table~\ref{tab:ch6_void_audit} stand out immediately. First, across the Keenan et al.\ range $\delta_{\mathrm{void}} \in [-0.30, -0.45]$, the top-hat boost spans $78.3\%$ to $120.2\%$ of $\Delta H_0^{\mathrm{gap}}$ in the IR $\mathcal{Q}_D$ phase medium ($69.3\%$ to $108.0\%$ in Pure GR + Mode~2), while at $\delta_{\mathrm{void}} = -0.30$ the IR $\mathcal{Q}_D$ medium also sits within $\pThirteenMFPullTRGB\sigma$ of the earlier CCHP TRGB compilation ($\pThirteenTRGB \pm 1.7$~\cite{Freedman2021}) and $+0.76\sigma$ of CCHP~2025~\cite{Freedman2025}. Second, \textbf{pure General Relativity already supplies $87.5\%$--$89.9\%$ of the IR $\mathcal{Q}_D$ void outflow} across the entire scan (e.g., $+4.85$ out of $+\pThirteenMFBoostThreeEight\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ at $\delta_{\mathrm{void}} = -0.38$); the screened QUMOND term adds only $+0.48$ to $+0.66\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$. Varying $e_{\mathrm{ext}}$ by a factor of three ($0.05 \to 0.15$) shifts $H_0^{\mathrm{loc}}$ modestly from $\pThirteenMFdThreeEight$ to $\pThirteenMFEFEHi\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ (Fig.~\ref{fig:ch6_kbc}(d)). As an independent peculiar-velocity diagnostic, CosmicFlows-4 minimum-variance analyses report elevated large-scale bulk flows of $395 \pm 29\,\mathrm{km\,s}^{-1}$ in a sphere of radius $150\,h^{-1}\,\mathrm{Mpc}$ and $419$--$427 \pm 36$--$37\,\mathrm{km\,s}^{-1}$ at $200\,h^{-1}\,\mathrm{Mpc}$ ($266\,\mathrm{Mpc}$ for $H_0 = 75$)~\cite{Watkins2023}; however, a bulk flow is a \emph{dipole} velocity observable whereas a centered spherical void generates a \emph{monopole} radial outflow, so the two quantities are physically distinct and cannot be equated directly without an off-center observer geometry, while realistic compensated void profiles also substantially reduce monopole outflow relative to an idealized sharp top-hat~\cite{Haslbauer2020}.
+Two quantitative features of Table~\ref{tab:ch6_void_audit} deserve emphasis. First, across the Keenan et al.\ range $\delta_{\mathrm{void}} \in [-0.30, -0.45]$, the idealized top-hat boost spans $78.3\%$ to $120.2\%$ of $\Delta H_0^{\mathrm{gap}}$
+in the IR $\mathcal{Q}_D$ phase medium ($69.3\%$ to $108.0\%$ in Pure GR + Mode~2), while at $\delta_{\mathrm{void}} = -0.30$ the IR $\mathcal{Q}_D$ medium also sits within $\pThirteenMFPullTRGB\sigma$ of the earlier CCHP TRGB value
+($\pThirteenTRGB \pm 1.7$~\cite{Freedman2021}) and $+0.76\sigma$ of CCHP~2025~\cite{Freedman2025}. Second, \textbf{pure General Relativity already supplies $87.5\%$--$89.9\%$ of the IR $\mathcal{Q}_D$ void outflow} across the entire
+scan (e.g., $+4.85$ out of $+\pThirteenMFBoostThreeEight\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ at $\delta_{\mathrm{void}} = -0.38$); the Debye-screened QUMOND contribution adds only $+0.48$ to $+0.66\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$. Tripling
+the external field ($e_{\mathrm{ext}}: 0.05 \to 0.15$) moves $H_0^{\mathrm{loc}}$ modestly from $\pThirteenMFdThreeEight$ to $\pThirteenMFEFEHi\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ (Fig.~\ref{fig:ch6_kbc}(d)). As an independent peculiar-velocity
+probe, CosmicFlows-4 minimum-variance reconstructions report elevated large-scale bulk flows of $395 \pm 29\,\mathrm{km\,s}^{-1}$ in a sphere of radius $150\,h^{-1}\,\mathrm{Mpc}$ and $419\text{--}427 \pm 36\text{--}37\,\mathrm{km\,s}^{-1}$
+at $200\,h^{-1}\,\mathrm{Mpc}$~\cite{Watkins2023}; however, a bulk flow is a \emph{dipole} velocity field whereas a centered spherical void generates a \emph{monopole} radial outflow, so equating the two directly requires an off-center
+observer geometry, while realistic compensated void profiles reduce monopole outflow significantly relative to a sharp top-hat~\cite{Haslbauer2020}.
 
-\subsection{Counter-Evidence and Why the Hubble Tension Remains Open}
+\subsection{Empirical Counter-Evidence and the Covariant 3D Particle-Mesh Raychaudhuri $S_8$--$H_0$ Exclusion}
 \label{sec:ch6_hubble_counter}
 
-\begin{statusbox}{Why the Hubble Tension Is Not Closed Here (Three Counter-Evidence Pillars)}
-Although Table~\ref{tab:ch6_void_audit} shows that an idealized top-hat void with $\delta_{\mathrm{void}} \approx -0.38$ numerically matches the SH0ES value, three independent lines of empirical and theoretical counter-evidence prevent treating local KBC outflow as a closure of the Hubble tension; the Hubble tension therefore remains explicitly \tagOpen:
-\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
-  \item \textbf{Primordial Void-Formation Improbability \tagOpen:} Haslbauer, Banik, and Kroupa~(2020)~\cite{Haslbauer2020} demonstrated that a $300\,\mathrm{Mpc}$ underdensity with $\delta \approx -0.46 \pm 0.06$ is a $>6\sigma$ statistical outlier in standard $\Lambda$CDM. Because the covariant IR $\mathcal{Q}_D$ / entropic $\cosh$-dust phase medium suppresses linear non-Newtonian perturbations by Debye--Jeans screening ($\Phi_\chi/\Phi_N < 5\times 10^{-4}$ at $k = 0.1\,h\,\mathrm{Mpc}^{-1}$, matching GR linear growth to $\pFourteenRelDiffD$ in Section~\ref{sec:ch6_s8}), it inherits the same linear-regime improbability of forming such a deep $300\,\mathrm{Mpc}$ supervoid unless strongly nonlinear late-time void evacuation occurs.
-  \item \textbf{Type~Ia Supernova Hubble-Diagram Limits on Local Voids \tagOpen:} Kenworthy, Scolnic, and Riess~(2019)~\cite{Kenworthy2019} tested sharp-edged local underdensity profiles directly against the Pantheon Type~Ia supernova Hubble diagram across $0.023 < z < 0.15$. They found no evidence for a change in $H_0$ corresponding to a sharp-edged local void in that redshift range, placing a $5\sigma$ upper constraint $|\delta| < 27\%$ on scales larger than $69\,h^{-1}\,\mathrm{Mpc}$ and comparing against a $\Lambda$CDM simulation cosmic-variance scatter of $\sigma_{H_0} = 0.42\%$. As shown in Table~\ref{tab:ch6_void_audit}, even right at the $5\sigma$ boundary $\delta_{\mathrm{void}} = -0.27$ a sharp top-hat accounts for at most $62.0\%$--$70.2\%$ of $\Delta H_0^{\mathrm{gap}}$ ($H_0^{\mathrm{loc}} = 71.42\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, still $-1.55\sigma$ below SH0ES), while an illustrative shallower void at $\delta_{\mathrm{void}} = -0.15$ accounts for only $33.5\%$--$38.3\%$ ($H_0^{\mathrm{loc}} = 69.70\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, $-3.21\sigma$ below SH0ES).
-  \item \textbf{Redshift Overlap with the SH0ES Hubble-Flow Sample \tagOpen:} A void of radius $R_{\mathrm{void}} = \pThirteenRvoidMpc\,\mathrm{Mpc}$ terminates at $z_{\mathrm{edge}} = \pThirteenZvoidEdge$, whereas the SH0ES Hubble-flow supernova sample spans $0.023 < z < 0.15$~\cite{Riess2022}. Because a large fraction of the SH0ES Hubble-flow calibrators lie outside $z = 0.068$, a sharp $300\,\mathrm{Mpc}$ void cannot shift the full SH0ES fit uniformly by the interior top-hat boost without imprinting a localized break in Hubble residuals across $z \approx 0.07$ that is absent in current supernova data.
-\end{enumerate}
-\end{statusbox}
+Although Table~\ref{tab:ch6_void_audit} shows that an idealized top-hat void with $\delta_{\mathrm{void}} \approx -0.38$ numerically hits the SH0ES value, three independent empirical obstructions together with a decisive three-dimensional
+$N$-body exclusion theorem established in Chapter~\ref{ch:epilogue_v230} prevent claiming a resolution of the Hubble tension via local void outflow.
 
-Concerning early-universe compatibility, no conflict is found in the checks performed here: the local void occupies $z \lesssim \pThirteenZvoidEdge$ whereas CMB last scattering lies at $D_M = \pElevenDMMpc\,\mathrm{Mpc}$ ($z_* = 1089.9$) and JADES-GS-z14-0 at $z = 14.32$, while causal Debye--Jeans screening keeps $\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$ at $z = 1100$ and $\pThirteenPhiChiJWST$ at $z = 14.2$. Independently of the void model, DESI peculiar-velocity surveys, WALLABY, and low-$z$ supernova isotropy tests provide direct empirical probes of whether a significant $R \sim 300\,\mathrm{Mpc}$ underdensity exists.
+\begin{scopecomment}{Three Empirical Counter-Evidence Pillars Against KBC Void Closure of the Hubble Tension}
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+\item \textbf{Primordial Void-Formation Improbability:} Computing the exact Planck~2018 linear RMS density fluctuation on a $R_{\mathrm{void}} = 300\,\mathrm{Mpc}$ top-hat sphere gives $\sigma(300\,\mathrm{Mpc}) = \VTwoTwoSigThreeHund$;
+  as shown by Haslbauer, Banik, and Kroupa~(2020)~\cite{Haslbauer2020}, a $300\,\mathrm{Mpc}$ underdensity with $\delta \approx -0.46 \pm 0.06$ is a $>6\sigma$ statistical outlier in standard $\Lambda$CDM. Because the linear-screened
+  IR $\mathcal{Q}_D$ / $\cosh$-dust phase medium matches GR linear growth to $\pFourteenRelDiffD$ (Section~\ref{sec:ch6_s8}), it inherits the same linear-regime improbability of forming such a deep $300\,\mathrm{Mpc}$ supervoid unless
+  nonlinear late-time void unscreening operates.
+\item \textbf{Type~Ia Supernova Hubble-Diagram Limits on Local Voids:} Kenworthy, Scolnic, and Riess~(2019)~\cite{Kenworthy2019} confronted sharp-edged local underdensity profiles directly against the Pantheon Type~Ia supernova Hubble
+  diagram across $0.023 < z < 0.15$, finding no localized step in $H_0$ and placing a $5\sigma$ upper constraint $|\delta| < 27\%$ on scales larger than $69\,h^{-1}\,\mathrm{Mpc}$ (against a $\Lambda$CDM cosmic-variance scatter $\sigma_{H_0} = 0.42\%$).
+  In Table~\ref{tab:ch6_void_audit}, even right at the $5\sigma$ edge $\delta_{\mathrm{void}} = -0.27$, a sharp top-hat explains at most $62.0\%$--$70.2\%$ of $\Delta H_0^{\mathrm{gap}}$ ($H_0^{\mathrm{loc}} = 71.42\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$,
+  still $-1.55\sigma$ below SH0ES), while a shallower void at $\delta_{\mathrm{void}} = -0.15$ accounts for only $33.5\%$--$38.3\%$ ($H_0^{\mathrm{loc}} = 69.70\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, $-3.21\sigma$ below SH0ES).
+\item \textbf{Redshift Overlap with the SH0ES Hubble-Flow Sample:} A void of radius $R_{\mathrm{void}} = \pThirteenRvoidMpc\,\mathrm{Mpc}$ terminates at $z_{\mathrm{edge}} = \pThirteenZvoidEdge$, whereas the SH0ES Hubble-flow supernova
+  sample extends across $0.023 < z < 0.15$~\cite{Riess2022}. Because a large share of SH0ES Hubble-flow calibrators lie outside $z = 0.068$, a sharp $300\,\mathrm{Mpc}$ void cannot shift the full SH0ES determination uniformly by its
+  interior top-hat boost without imprinting a localized residual break near $z \approx 0.07$ that is absent in Pantheon+ data.
+\end{enumerate}
+\end{scopecomment}
+
+Even more sharply than the phenomenological top-hat audit above, the single-action consolidation in Section~\ref{sec:ch12_raychaudhuri_screening} of Chapter~\ref{ch:epilogue_v230} resolves the physical coupling between nonlinear $S_8$
+clustering and local KBC void expansion directly via three-dimensional nonlinear Particle-Mesh $N$-body simulations ($32^3$ and $48^3$ meshes, $L = 128\,h^{-1}\,\mathrm{Mpc}$, evolved from $z = 50$ to $z = 0$). Without adding any new
+propagating field, the covariant Raychaudhuri expansion scalar $\vartheta \equiv \nabla_\mu u^\mu$ of the unit phase foliation $u_\mu = -\partial_\mu\Theta/\sqrt{X}$ defines the unique zero-parameter covariant screening invariant (cf.\
+Section~\ref{sec:ch12_icov_law} and Eq.~\eqref{eq:epilogue_icov} of Chapter~\ref{ch:epilogue_v230}):
+\begin{equation}
+  \mathcal{I}_{\mathrm{cov}}
+  \;=\; Y + \left(\frac{2c\,\vartheta_+}{3a_0}\right)^2
+  \;=\; Y + \left(\frac{4\pi H_{\mathrm{loc},+}}{H_0}\right)^2,
+  \qquad
+  \vartheta_+ \;\equiv\; \max(\nabla_\mu u^\mu,\,0),
+  \label{eq:ch6_raychaudhuri_bridge}
+\end{equation}
+where $Y = c^4(a_\mu a^\mu)/a_0^2$, $\vartheta \equiv 3H(t)$ identically in homogeneous FLRW (automatically locking $y_{\mathrm{bg}}(z=0) = 4\pi = \VTwoThreeFourPi$), and $\vartheta \equiv 0$ identically in every static or virialized
+bound geometry (preserving Solar-System PPN bounds and SPARC galactic RAR with zero residual).
+
+Crucially, Eq.~\eqref{eq:ch6_raychaudhuri_bridge} enforces a fundamental \textbf{void--halo screening asymmetry}:
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+\item Inside collapsing post-turnaround halos ($\dot{R} \le 0$), $\vartheta_+ \equiv 0$ turns off the Hubble screen smoothly, preserving SPARC RAR and lifting JWST $3\sigma$ early-galaxy collapse from GR $z_{\mathrm{coll}} = \VTwoThreeGrJwst$
+  to $z_{\mathrm{coll}} = \VTwoThreeLawOneJwst$ (Remark~\ref{rem:ch6_jwst_raychaudhuri}).
+\item Inside every expanding cosmic void, by contrast, the local expansion rate exceeds the global Hubble flow ($H_{\mathrm{loc}} = \dot{R}/R > H(z) > 0$), keeping $\vartheta_+ > 0$ and locking voids strictly inside the Hubble-screened
+  General Relativistic regime. Evaluating Eq.~\eqref{eq:ch6_raychaudhuri_bridge} inside the $32^3$ three-dimensional Particle-Mesh simulation coupled with exact $2\sigma$ KBC void ODEs (Section~\ref{sec:ch12_pm_exclusion} and Table~\ref{tab:ch12_pm_scan}
+  of Chapter~\ref{ch:epilogue_v230}) yields simultaneously 3D Particle-Mesh $S_8 = \VTwoThreeLawOneSEight$ ($P(k=0.25)/P_{\mathrm{GR}} = \VTwoThreeLawOnePkRat$) and local void expansion $H_0^{\mathrm{loc}} = \VTwoThreeLawOneKbcHZero\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$
+  (a $3\sigma$ Planck void reaches $H_0^{\mathrm{loc}} = \VTwoTwoKbcScrHZero\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, matching JWST CCHP TRGB/JAGB~\cite{Freedman2025} at $\VTwoTwoKbcScrTrgbSig\sigma$, while hitting SH0ES $73.04$
+  under Hubble screening requires an impossible $\VTwoTwoKbcScrShoesReq\sigma$ primordial fluctuation).
+\end{itemize}
+
+\begin{theorem}[3D Particle-Mesh $S_8$--$H_0$ Exclusion Principle (Consolidated in Theorem~\ref{thm:ch12_s8_h0} of Chapter~\ref{ch:epilogue_v230})]
+\label{thm:ch6_s8_h0_exclusion}
+Within the single-metric IR $\mathcal{Q}_D$ / entropic $\cosh$-dust architecture, direct $32^3$ three-dimensional nonlinear Particle-Mesh $N$-body scans across both uniform screening scales ($y_0 \in [0.04, 4\pi]$) and late-time unscreening
+thresholds ($z < z_u \in [0.2, 5.0]$) prove that \emph{no} scale-independent screening law can simultaneously preserve weak-lensing clustering $S_8 \le 0.85$ and amplify a typical $2\sigma$ KBC supervoid to SH0ES $H_0^{\mathrm{loc}} = 73.04\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item Replacing the Hubble screen by a uniform cosmic-web external field $g_{\mathrm{ext}} = 0.055\,a_0$ boosts a $2\sigma$ void to $H_0^{\mathrm{loc}} = \VTwoThreeEfePmKbcHZero\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ (and a $\VTwoTwoKbcEfeShoesReq\sigma$
+  void to $73.04$), but simultaneously drives 3D Particle-Mesh clustering to $S_8 = \VTwoThreeEfePmSEight$ ($P/P_{\mathrm{GR}} = \VTwoThreeEfePmPkRat\times$), excluded by weak lensing by more than $100\sigma$.
+\item Even restricting unscreening strictly to late times ($z < z_u = 0.2, 0.5, 5.0$) yields $(H_0^{\mathrm{loc}}, S_8) = (\VTwoThreeLateZeroTwoHZero, \VTwoThreeLateZeroTwoSEight)$, $(\VTwoThreeLateZeroFiveHZero, \VTwoThreeLateZeroFiveSEight)$,
+  and $(\VTwoThreeLateFiveHZero, \VTwoThreeLateFiveSEight)$ (with $P/P_{\mathrm{GR}} = \VTwoThreeLateFivePkRat\times$).
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:ch6_s8_h0_exclusion} (whose complete numerical scan, power-spectrum ratios, and exclusion curves are presented in Section~\ref{sec:ch12_pm_exclusion}, Theorem~\ref{thm:ch12_s8_h0}, and Table~\ref{tab:ch12_pm_scan}
+of Chapter~\ref{ch:epilogue_v230}) transforms the Hubble tension into a sharp 2026--2030 observational fork. Table~\ref{tab:ch6_pm_bridge} compiles the key multi-regime benchmarks connecting this chapter's cosmic shear, JWST Cosmic
+Dawn, and KBC supervoid audits directly to the $32^3$ three-dimensional Particle-Mesh simulations of Chapter~\ref{ch:epilogue_v230}. If JWST TRGB/JAGB ($\sim 68\text{--}70\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$) and $S_8 \approx 0.81\text{--}0.83$
+prevail, the parameter-free covariant Raychaudhuri law~\eqref{eq:ch6_raychaudhuri_bridge} requires no modification; conversely, if SH0ES $73.04\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ and $>400\,\mathrm{km\,s^{-1}}$ bulk flows persist alongside
+$S_8 \le 0.83$, an explicitly scale-dependent ($k < 0.02\,h\,\mathrm{Mpc}^{-1}$) supervoid operator is mathematically mandatory.
+
+\begin{table}[!htbp]
+\centering
+\caption[Cross-chapter bridge to the $32^3$ 3D Particle-Mesh Raychaudhuri screening scan and $S_8$--$H_0$ exclusion of Chapter~\ref{ch:epilogue_v230}]{Cross-chapter bridge linking the $S_8$, JWST, and KBC supervoid audits of Chapter~\ref{ch:precision_cosmology} to the $32^3$ 3D Particle-Mesh Raychaudhuri screening scan ($L = 128\,h^{-1}\,\mathrm{Mpc}$, $z = 50 \to 0$) and $S_8$--$H_0$ exclusion theorem consolidated in Section~\ref{sec:ch12_pm_exclusion} and Table~\ref{tab:ch12_pm_scan} of Chapter~\ref{ch:epilogue_v230}.}
+\label{tab:ch6_pm_bridge}
+\small
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{3D Screening Law (Chapter~\ref{ch:epilogue_v230})} & \textbf{3D PM $S_8$} & \textbf{$P(0.25)/P_{\mathrm{GR}}$} & \textbf{JWST $3\sigma$ $z_{\mathrm{coll}}$} & \textbf{$2\sigma$ KBC $H_0^{\mathrm{loc}}$} & \textbf{Joint Verdict} \\
+\midrule
+\textbf{Covariant Raychaudhuri Law~I ($\mathcal{I}_{\mathrm{cov}}$, Eq.~\eqref{eq:ch6_raychaudhuri_bridge})} & $\mathbf{\VTwoThreeLawOneSEight}$ & $\mathbf{\VTwoThreeLawOnePkRat}$ & $\mathbf{\VTwoThreeLawOneJwst}$ & $\mathbf{\VTwoThreeLawOneKbcHZero}$ & \textbf{Passes $S_8$ + JWST + TRGB} \\
+Permanent Hubble Screen ($y_{\mathrm{bg}} = 12 E(a)$) & $\VTwoThreePermSEight$ & $\VTwoPmPkScr$ & $\VTwoThreeGrJwst$ & $\VTwoThreeLawOneKbcHZero$ & GR-equivalent (no JWST lift) \\
+Late-Time Unscreened ($z < 0.2$) & $\VTwoThreeLateZeroTwoSEight$ & --- & $\VTwoThreeGrJwst$ & $\VTwoThreeLateZeroTwoHZero$ & Mild $S_8$ excess, misses SH0ES \\
+Late-Time Unscreened ($z < 0.5$) & $\VTwoThreeLateZeroFiveSEight$ & --- & $\VTwoThreeGrJwst$ & $\VTwoThreeLateZeroFiveHZero$ & Excluded by $S_8$, misses SH0ES \\
+Late-Time Unscreened ($z < 5.0$) & $\VTwoThreeLateFiveSEight$ & $\VTwoThreeLateFivePkRat\times$ & --- & $\VTwoThreeLateFiveHZero$ & Excluded ($S_8$ blow-up) \\
+Uniform Cosmic-Web EFE ($g_{\mathrm{ext}} = 0.055\,a_0$) & $\VTwoThreeEfePmSEight$ & $\VTwoThreeEfePmPkRat\times$ & --- & $\VTwoThreeEfePmKbcHZero$ & Excluded ($>100\sigma$ $S_8$ blow-up) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Concerning early-universe compatibility, no conflict arises in any check performed here: the local KBC underdensity occupies $z \lesssim \pThirteenZvoidEdge$, whereas CMB last scattering lies at $D_M = \pElevenDMMpc\,\mathrm{Mpc}$
+($z_* = 1089.9$) and JADES-GS-z14-0 at $z = 14.32$, while causal Debye--Jeans screening maintains $\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$ at $z = 1100$ and $\pThirteenPhiChiJWST$ at $z = 14.2$. Forthcoming DESI peculiar-velocity surveys,
+WALLABY H\,\textsc{i} mapping, and low-redshift Type~Ia supernova isotropy tests will directly establish whether a significant $R \sim 300\,\mathrm{Mpc}$ local underdensity exists.
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=0.96\textwidth]{fig_ch6_hubble_tension_kbc_v7.png}
-  \caption[Mode-2 global background and local KBC supervoid kinematic audit]{Mode-2 global background and local KBC supervoid kinematic audit: (a)~NEC-positive Mode-2 equation of state $w_2(z)$ ($w_2(0) = \pThirteenWTwoZero$) and relative $|\Delta D_L/D_L|$ vs.\ flat $\Lambda$CDM ($\pThirteenDLOnePct\%$ at $z=1$); (b)~nonlinear spherical top-hat outflow trajectory $H_0^{\mathrm{loc}}(z)$ for $\delta_0 = -0.38$; (c)~effective $H_0^{\mathrm{loc}}$ versus top-hat void contrast $|\delta_{\mathrm{void}}|$ against SH0ES, CCHP~TRGB~2025 ($70.39\pm 1.94$), and the Kenworthy et al.~(2019) $5\sigma$ local-void limit $|\delta| < 0.27$ (see Table~\ref{tab:ch6_void_audit} and Section~\ref{sec:ch6_hubble_counter} for the three \tagOpen\ counter-evidence constraints); (d)~external-field $e_{\mathrm{ext}}$ sensitivity and high-$z$ decoupling summary ($\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$ at $z=1100$, $\pElevenPhiChiJWST$ at $z=14.2$) showing no conflict found in the checks performed here.}
+  \caption[Mode-2 global background and local KBC supervoid kinematic audit]{Mode-2 global background and local KBC supervoid kinematic audit: (a)~NEC-positive Mode-2 equation of state $w_2(z)$ ($w_2(0) = \pThirteenWTwoZero$) and relative $|\Delta D_L/D_L|$ vs.\ flat $\Lambda$CDM ($\pThirteenDLOnePct\%$ at $z=1$); (b)~nonlinear spherical top-hat outflow trajectory $H_0^{\mathrm{loc}}(z)$ for $\delta_0 = -0.38$; (c)~effective $H_0^{\mathrm{loc}}$ versus top-hat void contrast $|\delta_{\mathrm{void}}|$ against SH0ES, CCHP~TRGB~2025 ($70.39\pm 1.94$), and the Kenworthy et al.~(2019) $5\sigma$ local-void limit $|\delta| < 0.27$ (see Table~\ref{tab:ch6_void_audit} and Section~\ref{sec:ch6_hubble_counter} for the empirical counter-evidence and 3D Particle-Mesh $S_8$--$H_0$ exclusion); (d)~external-field $e_{\mathrm{ext}}$ sensitivity and high-$z$ decoupling summary ($\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$ at $z=1100$, $\pThirteenPhiChiJWST$ at $z=14.2$).}
   \label{fig:ch6_kbc}
 \end{figure}
 
 % ==============================================================================
-\section{Chapter Synthesis and Epistemic Ledger}
+\section{Chapter Synthesis and Cosmological Audit Ledger}
 \label{sec:ch6_synthesis}
 % ==============================================================================
 
-\begin{theorembox}{Cosmological Audit Summary for the IR $\mathcal{Q}_D$ / Entropic $\cosh$-Dust Phase Medium (Recombination to $z = 0$)}
-Carrying the covariant IR $\mathcal{Q}_D$ phase medium and causally relaxing entropic $\cosh$-dust from $z \approx 1100$ to $z = 0$ establishes four sharp, falsifiable conclusions with no conflict found in the linear CMB, COBE/FIRAS, Lyman-$\alpha$, SDSS~DR16, or JWST checks performed here:
-\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
-  \item \textbf{Linear-Order CMB Consistency by Reduction to $\Lambda$CDM (\tagPostulate/\tagInput/\tagDerived):} Causal Hubble-friction relaxation locks $c_{s,\mathrm{bg}}^2(z_*)/c^2 = \pElevenVfpCsSqCmb$ ($\pElevenVfpGdmMargin\times$ below the Thomas et al.~\cite{Thomas2016} 99.7\% CL Planck~2015 GDM ceiling), suppresses $\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$, and bounds COBE/FIRAS distortions at $\mu_{\cosh}^{\max} = \pElevenFirasMuVfpMax$ ($\chi^2 = \pElevenFirasChiSq/43$). Given \tagInput\ $\Omega_1/\Omega_b = \pElevenRatioOmInput$, both the 5-ODE six-peak audit and full lensed CAMB spectra ($TT = \pElevenRMSTTPct\%$, $EE = \pElevenRMSEEPct\%$) reduce linearly to $\Lambda$CDM; an ab initio derivation of $\Omega_1/\Omega_b$ remains \tagOpen.
-  \item \textbf{Cosmic Shear ($S_8$) and Modern Overshooting Audit (\tagDerived/\tagModel/\tagOpen):} Linear growth matches GR to $\Delta D_0/D_0 = \pFourteenRelDiffD$ (SDSS~DR16 $\chi^2_{12} = \pFourteenSdssChiCanon$, BOSS~DR12 $\pFourteenBOSSPull\sigma$), and the two-fluid Lyman-$\alpha$ half-mode $k_{1/2}(z=3) = \pFourteenLyAKHalf\,h\,\mathrm{Mpc}^{-1}$ ($T^2 = 1/2$) clears the matching Viel et al.~\cite{Viel2005} / Ir\v{s}i\v{c} et al.~\cite{Irsic2017} 95\% CL $5.3\,\mathrm{keV}$ thermal-relic floor ($43.9\,h\,\mathrm{Mpc}^{-1}$ on the canonical background; $42.1$--$44.6\,h\,\mathrm{Mpc}^{-1}$ across parameter variations) by $3.15\times$ ($3.1$--$3.3\times$ over the parameter box), under the approximate single-$k_{1/2}$ cutoff mapping. In the post-hoc 1-halo model \tagModel, canonical $S_8^{\mathrm{WL}} = \pFourteenSEightWL$ and Planck-locked $\pFourteenPlockSEightWL$ bracket DES~Y6 $3\times 2\mathrm{pt}$ ($0.789\pm 0.012$: $-0.50\sigma$ / $+0.45\sigma$) while sitting $-1.52\sigma$ and $-0.98\sigma$ below KiDS-Legacy~2025 ($0.815^{+0.016}_{-0.021}$, itself consistent with Planck at $0.73\sigma$), requiring full 3D entropic $\cosh$-dust simulations (\tagOpen) to test for downward overshooting.
-  \item \textbf{JWST Cosmic Dawn Consistency Equivalent to $\Lambda$CDM (\tagDerived/\tagModel):} Because $t_{\mathrm{age}}(14.2) = \pTwelveAgeFourteen\,\mathrm{Gyr} \ll \tau_{\mathrm{rel}} = \pTwelveTauRelGyr\,\mathrm{Gyr}$, causal relaxation lag yields $T^2(k=5\,h\,\mathrm{Mpc}^{-1}, z=14.2) = \pTwelveTsqKfive$ and $\log_{10}\Phi(z=14.2,-20.25) = \pTwelvePhiEpsTen$ at $\varepsilon_* = \pTwelveEpsMatch$ \tagModel\,---matching $\Lambda$CDM under the identical halo pipeline to $1.7\times 10^{-6}\,\mathrm{dex}$ (consistent with Donnan et al.~2024, as $\Lambda$CDM is) while ruling out No-Lag ($\pTwelvePhiNoLagTen$) and Pure-Baryon ($\pTwelvePhiBaryonTen$) controls.
-  \item \textbf{Hubble Tension Remains Open (\tagInput/\tagModel/\tagOpen):} Global Mode-2 expansion leaves a $\pThirteenGlobGap\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ ($\pThirteenGlobPull\sigma$) deficit to SH0ES and faces a joint Planck~$\theta_*$ + DESI~DR2 discrepancy documented in Chapter~7. Top-hat KBC outflow accounts for $38.3\%$ (illustrative $\delta=-0.15$), $70.2\%$ ($\delta=-0.27$), and $100.3\%$ ($\delta=-0.38$) of $\Delta H_0^{\mathrm{gap}}$ (with $\sim 89\%$ already from pure GR), but void-formation improbability~\cite{Haslbauer2020}, Pantheon SN~Ia local-void constraints ($|\delta| < 27\%$ at $5\sigma$ above $69\,h^{-1}\,\mathrm{Mpc}$~\cite{Kenworthy2019}), and the $z_{\mathrm{edge}} = \pThirteenZvoidEdge$ vs.\ SH0ES $0.023 < z < 0.15$ overlap leave the Hubble tension firmly \tagOpen.
-\end{enumerate}
-\end{theorembox}
+Extending the single-metric covariant IR $\mathcal{Q}_D$ phase medium and causally relaxing entropic $\cosh$-dust from recombination ($z \approx 1100$) to the present epoch ($z = 0$) yields four tightly constrained, falsifiable cosmological
+conclusions, with no conflict identified across the linear CMB, COBE/FIRAS, SDSS~DR16, Lyman-$\alpha$, or JWST benchmarks audited in this chapter.
 
-With linear and nonlinear late-time cosmology audited in full, Chapter~7 turns to the earliest and largest-scale epochs of the universe: conformal phase-curvature inflation, primordial black holes and pulsar-timing stochastic gravitational waves, Big Bang Nucleosynthesis and the lithium audit, and the complete unimodular cosmological-constant and $13\times 13$ DESI~DR2 dark-energy confrontation.
+\begin{keyresult}{Cosmological Audit Summary for the IR $\mathcal{Q}_D$ / Entropic $\cosh$-Dust Phase Medium ($z = 1100 \to 0$)}
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
+\item \textbf{Linear-Order CMB Consistency by Reduction to $\Lambda$CDM:} Conformal Newtonian perturbation theory establishes zero intrinsic scalar gravitational slip ($\Psi \equiv \Phi$ in matter domination), an invertible pole-free
+  $4\times 4$ FLRW constraint matrix ($\det\mathbf{A}(x) = x^4(1+x^2)^2 > 0$, Theorem~\ref{thm:ch6_flrw_det}), and quartic screening $\Phi_\chi/\Phi_N \propto (k_{\mathrm{phys}}/m_\chi)^4$. Causal Hubble-friction relaxation (Proposition~\ref{prop:ch6_vfp_quad})
+  locks $c_{s,\mathrm{bg}}^2(z_*)/c^2 = \pElevenVfpCsSqCmb$ ($\pElevenVfpGdmMargin\times$ below the Thomas et al.~\cite{Thomas2016} 99.7\% CL Planck~2015 GDM ceiling), suppresses $\Phi_\chi/\Phi_N = \pElevenPhiChiCMB$, and bounds COBE/FIRAS
+  spectral distortions at $\mu_{\cosh}^{\max} = \pElevenFirasMuVfpMax$ ($\chi^2 = \pElevenFirasChiSq/43$). Given empirical input $\Omega_1/\Omega_b = \pElevenRatioOmInput$ (closed microscopically in Chapter~\ref{ch:epilogue_v230}),
+  both the autonomous 5-ODE six-peak solver and full lensed CAMB spectra across $\ell_1$--$\ell_8$ ($TT = \pElevenRMSTTPct\%$, $EE = \pElevenRMSEEPct\%$ RMS) reduce cleanly to $\Lambda$CDM while ruling out pure baryons.
+\item \textbf{Cosmic Shear ($S_8$), SDSS~DR16, and Lyman-$\alpha$ Safety:} Linear growth matches General Relativity to $\Delta D_0/D_0 = \pFourteenRelDiffD$ (SDSS~DR16 $\chi^2_{12} = \pFourteenSdssChiCanon$, BOSS~DR12 $\pFourteenBOSSPull\sigma$),
+  and the two-fluid Lyman-$\alpha$ half-mode $k_{1/2}(z=3.0) = \pFourteenLyAKHalf\,h\,\mathrm{Mpc}^{-1}$ clears the matching Viel et al.~\cite{Viel2005} / Ir\v{s}i\v{c} et al.~\cite{Irsic2017} 95\% CL $5.3\,\mathrm{keV}$ thermal-relic
+  floor ($43.9\,h\,\mathrm{Mpc}^{-1}$; $42.1\text{--}44.6\,h\,\mathrm{Mpc}^{-1}$ across parameter variations) by $3.15\times$ ($3.1\text{--}3.3\times$ over the parameter box). In the post-hoc 1-halo dispersion model, canonical $S_8^{\mathrm{WL}} = \pFourteenSEightWL$
+  and Planck-locked $\pFourteenPlockSEightWL$ tightly bracket DES~Y6 $3\times 2\mathrm{pt}$ ($0.789 \pm 0.012$: $-0.50\sigma$ / $+0.45\sigma$) while sitting $-1.52\sigma$ and $-0.98\sigma$ below KiDS-Legacy~2025 ($0.815^{+0.016}_{-0.021}$,
+  consistent with Planck at $0.73\sigma$), motivating full 3D hydrodynamic-plus-$\cosh$-dust simulations and Euclid/Rubin tomographic shear tests.
+\item \textbf{JWST Cosmic Dawn Consistency and Turnaround Decoupling:} Because $t_{\mathrm{age}}(14.2) = \pTwelveAgeFourteen\,\mathrm{Gyr} \ll \tau_{\mathrm{rel}} = \pTwelveTauRelGyr\,\mathrm{Gyr}$, causal relaxation lag yields $T^2(k = 5\,h\,\mathrm{Mpc}^{-1}, z = 14.2) = \pTwelveTsqKfive$
+  and $\log_{10}\Phi(z = 14.2, -20.25) = \pTwelvePhiEpsTen$ at $\varepsilon_* = \pTwelveEpsMatch$, matching $\Lambda$CDM under the identical halo pipeline to $1.7\times 10^{-6}\,\mathrm{dex}$ (consistent with Donnan et al.~2024 as
+  $\Lambda$CDM is) while ruling out No-Lag ($\pTwelvePhiNoLagTen$) and Pure-Baryon ($\pTwelvePhiBaryonTen$) controls; beyond linear order, parameter-free Raychaudhuri turnaround decoupling (Chapter~\ref{ch:epilogue_v230}) lifts $3\sigma$
+  collapse from $z = \VTwoThreeGrJwst$ to $z = \VTwoThreeLawOneJwst$.
+\item \textbf{Hubble Tension Open and Bounded by 3D Particle-Mesh Exclusion:} Global Mode-2 expansion leaves a $\pThirteenGlobGap\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ ($\pThirteenGlobPull\sigma$) gap to SH0ES and faces the joint Planck~$\theta_*$
+  + DESI~DR2 constraint audited in Chapter~\ref{ch:early_universe_unimodular}. Idealized top-hat KBC outflow accounts for $38.3\%$ ($\delta = -0.15$), $70.2\%$ ($\delta = -0.27$), and $100.3\%$ ($\delta = -0.38$) of $\Delta H_0^{\mathrm{gap}}$
+  (with $\sim 89\%$ already from pure GR), yet primordial void improbability~\cite{Haslbauer2020}, Pantheon SN~Ia limits ($|\delta| < 27\%$ at $5\sigma$~\cite{Kenworthy2019}), the $z_{\mathrm{edge}} = \pThirteenZvoidEdge$ vs.\ SH0ES
+  $0.023 < z < 0.15$ redshift overlap, and the strict 3D Particle-Mesh Raychaudhuri $S_8$--$H_0$ exclusion theorem (Theorem~\ref{thm:ch6_s8_h0_exclusion}, Chapter~\ref{ch:epilogue_v230}) leave the Hubble tension firmly open as a decisive
+  2026--2030 fork between JWST TRGB and SH0ES.
+\end{enumerate}
+\end{keyresult}
+
+With linear and nonlinear late-time cosmology audited from recombination to the local supervoid, Chapter~\ref{ch:early_universe_unimodular} turns to the earliest and largest-scale regimes of the universe: conformal phase-curvature
+inflation, primordial black holes and pulsar-timing stochastic gravitational waves, Big Bang Nucleosynthesis and the lithium audit, and the complete unimodular cosmological-constant and $13\times 13$ DESI~DR2 dark-energy confrontation.

@@ -1,9 +1,9 @@
 # Universal Emergent Gravitation: Fakeon Two-Loop Finiteness, $2\to 2$ Quantum Scattering & Unitarity, Tetrad/TEGR Bridge, Unimodular Decoupling, and Geometric WEP/SEP
 
-**Author:** H. Pavliuk (Hryhorii Pavliuk), Independent Researcher ([ORCID 0009-0000-0899-3463](https://orcid.org/0009-0000-0899-3463))  
-**Version:** 5.0.0 (2026-12-03)  
-**Permanent Paper Concept DOI:** [10.5281/zenodo.24348874](https://doi.org/10.5281/zenodo.24348874)  
-**Core Monograph (Second Edition) Concept DOI:** [10.5281/zenodo.24747001](https://doi.org/10.5281/zenodo.24747001)  
+**Author:** H. Pavliuk (Hryhorii Pavliuk), Independent Researcher ([ORCID 0009-0000-0899-3463](https://orcid.org/0009-0000-0899-3463))
+**Version:** 5.0.0 (2026-12-03)
+**Permanent Paper Concept DOI:** [10.5281/zenodo.24348874](https://doi.org/10.5281/zenodo.24348874)
+**Core Monograph Concept DOI:** [10.5281/zenodo.24747001](https://doi.org/10.5281/zenodo.24747001)
 **License:** CC-BY-4.0
 
 ## Overview
@@ -21,8 +21,8 @@ This package provides the self-contained English manuscript (`Pavliuk_2026_Unive
 
 ```bash
 pip install -r requirements.txt
-python -I code/verify_emergent_gravitation.py   # structured repo layout
-python -I verify_emergent_gravitation.py        # flat Zenodo upload layout
+python -I code/verify_emergent_gravitation.py # structured repo layout
+python -I verify_emergent_gravitation.py # flat Zenodo upload layout
 ```
 
 Reproduces all numerical benchmarks, tables, and the publication figure in `data/results_emergent_gravitation.json` and `fig_emergent_gravitation.png` (300 dpi) identically in both structured and flat layouts. Cryptographic checksums for all package files are recorded in `MANIFEST_SHA256.txt`.

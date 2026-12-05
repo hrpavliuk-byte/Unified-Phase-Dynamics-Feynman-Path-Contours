@@ -795,16 +795,16 @@ def make_figure(res: dict) -> Path:
     ax.set_ylim(-1.1, 3.2)
     ax.set_xlabel(r"Matching scale $\log_{10}(\mu / \mathrm{GeV})$")
     ax.set_ylabel(r"Coupling difference ratio $(\alpha_2^{-1}-\alpha_1^{-1})/(\alpha_3^{-1}-\alpha_1^{-1})$")
-    ax.set_title(r"(d) Single-Step Planck Dim-5 Operators: Both $\mathbf{24}$ & $\mathbf{75}$ No-Go")
+    ax.set_title(r"(d) Single-Step Planck Dim-5 Operators: Both $\mathbf{24}$ & $\mathbf{75}$ Excluded")
     ax.grid(True, alpha=0.25)
     ax.legend(loc="upper right", fontsize=6.5, framealpha=0.95)
     ax.text(
         0.03, 0.05,
         "Gauge unification synthesis:\n"
-        r"  Pure SM $1:1:1$ trace $\Rightarrow$ [NO-GO] at $\mu_{\mathrm{floor}}$" + "\n"
-        r"  Single-step $SU(5)$ dim-5 ($\mathbf{24}, \mathbf{75}$) $\Rightarrow$ Super-K [NO-GO]" + "\n"
-        rf"  UNIQUE survivor: $D$-broken $SO(10)\to\mathrm{{PS}}$" + "\n"
-        rf"    ($M_{{\mathrm{{GUT}}}}=10^{{{ch1['log10_M_GUT_GeV']:.2f}}}$, Hyper-K!, $\mathbf{{126}}_C \Rightarrow A_1>0$)",
+        r"  Pure SM $1:1:1$ trace at $\mu_{\mathrm{floor}}$ (excluded)" + "\n"
+        r"  Single-step $SU(5)$ dim-5 ($\mathbf{24}, \mathbf{75}$) vs. Super-K (excluded)" + "\n"
+        rf"  Unique survivor: $D$-broken $SO(10)\to\mathrm{{PS}}$" + "\n"
+        rf"    ($M_{{\mathrm{{GUT}}}}=10^{{{ch1['log10_M_GUT_GeV']:.2f}}}$ GeV, Hyper-K, $\mathbf{{126}}_C \Rightarrow A_1>0$)",
         transform=ax.transAxes, ha="left", va="bottom", fontsize=6.6,
         bbox=dict(boxstyle="round,pad=0.26", fc="#fdfefe", ec="#1b7a46", alpha=0.95),
     )

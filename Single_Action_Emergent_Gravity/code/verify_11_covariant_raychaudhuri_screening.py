@@ -589,9 +589,9 @@ def make_figure(res: dict) -> Path:
     )
     ax.text(
         0.97, 0.14,
-        "Strict 3D N-body [NO-GO]:\n"
-        "  NO scale-independent screen hits BOTH\n"
-        r"  $S_8 \leq 0.85$ AND SH0ES $73.04$ simultaneously!",
+        "Strict 3D N-body exclusion:\n"
+        "  No scale-independent screen hits both\n"
+        r"  $S_8 \leq 0.85$ and SH0ES $73.04$ simultaneously.",
         transform=ax.transAxes, ha="right", va="bottom", fontsize=6.6,
         bbox=dict(boxstyle="round,pad=0.28", fc="#fdfefe", ec="#c0392b", alpha=0.96),
     )
@@ -651,31 +651,47 @@ def make_figure(res: dict) -> Path:
     # (d) Complete Synthesis Card for Covariant Law I & All 5 Fundamental Boundaries
     ax = axes[1, 1]
     ax.axis("off")
-    card = (
-        "COVARIANT LAW I & MULTI-SECTOR CLOSURE SUMMARY\n"
-        "==========================================================\n\n"
-        "UNIQUE ZERO-NEW-FIELD COVARIANT SCREENING INVARIANT:\n"
-        "  I_cov = Y + (2 c theta_+ / (3 a_0))^2,  theta_+ = max(div u, 0)\n"
-        "  • Bound/virialized (Cassini, SPARC, halos): theta <= 0 -> exact Y!\n"
-        f"  • Linear 3D PM cosmology: theta = 3 H(z) -> S_8 = {law1['S_8_calibrated']:.3f}!\n"
-        f"  • JWST early halos: turnaround theta <= 0 -> z_coll = {law1['JWST_z_coll_3sigma']:.2f} (GN-z11)!\n"
-        f"  • KBC supervoid: theta > 3 H -> H_0 = {law1['H0_loc_2sigma_KBC']:.2f} (JWST TRGB match!)\n\n"
-        "FIVE FORMER OPEN BOUNDARIES CLOSED / DELIMITED:\n"
-        "  1. Killing weights -> SO(10)->PS (10^15.61 GeV, Hyper-K!)\n"
-        "  2. Voronoi Re(tau) -> Dynamic roll to +/-1/2 (M_H=6 -> CP!),\n"
-        "      SO(10) cos(delta_PMNS) > 0 bias = 85.0% (DUNE/Hyper-K!)\n"
-        "  3. xi_Theta=0.0651 -> 1-loop RG from xi=0 (beta_iso=2e-3)\n"
-        "      OR post-inf f_Theta ~ M_PS (xi=0, beta_iso=0) [CMB-S4!]\n"
-        "  4. H_inf (Lambda)  -> S^4 I_E=-S_dS + Weinberg 14-114x;\n"
-        "      1 irreducible global IR boundary constant of cosmology.\n"
-        "  5. Screening fork  -> Covariant Law I (TRGB) vs. scale-dep.\n"
-        "      k < 0.02 h/Mpc void operator if SH0ES 73.04 prevails."
+    ax.set_title(r"(d) Covariant Law I & Multi-Sector Closure Summary")
+
+    from matplotlib.patches import FancyBboxPatch
+    card_box = FancyBboxPatch(
+        (0.02, 0.02), 0.96, 0.94,
+        boxstyle="round,pad=0.015,rounding_size=0.025",
+        transform=ax.transAxes, facecolor="#f8f9fa", edgecolor="#1b7a46",
+        linewidth=1.35, clip_on=False, zorder=0,
     )
-    ax.text(
-        0.02, 0.96, card, transform=ax.transAxes,
-        ha="left", va="top", fontsize=7.4, family="monospace",
-        bbox=dict(boxstyle="round,pad=0.55", fc="#f8f9f9", ec="#1b7a46", lw=1.4),
-    )
+    ax.add_patch(card_box)
+
+    s8_l1 = law1["S_8_calibrated"]
+    z_l1 = law1["JWST_z_coll_3sigma"]
+    h0_l1 = law1["H0_loc_2sigma_KBC"]
+
+    lines = [
+        (0.928, r"Unique Zero-New-Field Covariant Screening Invariant", True, "#1b7a46", 8.5),
+        (0.862, r"$\mathcal{I}_{\mathrm{cov}} = Y + (2 c \vartheta_+ / (3 a_0))^2,\quad \vartheta_+ = \max(\nabla_\mu u^\mu, 0)$", False, "#1f4e79", 8.2),
+        (0.798, r"• Bound / virialized (Cassini, SPARC, halos): $\vartheta \leq 0 \Rightarrow \mathcal{I}_{\mathrm{cov}} = Y$", False, "#1c2833", 7.6),
+        (0.742, rf"• Linear 3D PM cosmology: $\vartheta = 3H(z) \Rightarrow S_8 = {s8_l1:.3f}$", False, "#1c2833", 7.6),
+        (0.686, rf"• JWST early halos: turnaround $\vartheta \leq 0 \Rightarrow z_{{\mathrm{{coll}}}} = {z_l1:.2f}$ (GN-z11)", False, "#1c2833", 7.6),
+        (0.630, rf"• KBC supervoid: $\vartheta > 3H \Rightarrow H_0^{{\mathrm{{loc}}}} = {h0_l1:.2f}$ (JWST TRGB match)", False, "#1c2833", 7.6),
+        (0.545, r"Five Former Open Boundaries Closed / Delimited", True, "#1f4e79", 8.5),
+        (0.480, r"1. Killing weights: $SO(10) \to \mathrm{PS}$ ($10^{15.61}$ GeV; Hyper-K testable)", False, "#1c2833", 7.6),
+        (0.422, r"2. Voronoi $\mathrm{Re}(\tau)$: dynamic roll to $\pm 1/2$ ($M_H = 6 \Rightarrow$ CP);", False, "#1c2833", 7.6),
+        (0.368, r"    $SO(10)$ $\cos(\delta_{\mathrm{PMNS}}) > 0$ bias $= 85.0\%$ (DUNE / Hyper-K)", False, "#1c2833", 7.6),
+        (0.308, r"3. $\xi_\Theta = 0.0651$: 1-loop RG from $\xi = 0$ ($\beta_{\mathrm{iso}} = 2\times 10^{-3}$)", False, "#1c2833", 7.6),
+        (0.252, r"    or post-inflationary $f_\Theta \sim M_{\mathrm{PS}}$ ($\xi_\Theta = 0$, $\beta_{\mathrm{iso}} = 0$; CMB-S4)", False, "#1c2833", 7.6),
+        (0.192, r"4. $H_\infty$ ($\Lambda$): $S^4$ action $I_E = -S_{dS}$ + Weinberg $14$–$114\times$;", False, "#1c2833", 7.6),
+        (0.138, r"    one irreducible global IR boundary constant of cosmology", False, "#1c2833", 7.6),
+        (0.080, r"5. Screening fork: Covariant Law I (TRGB) vs. scale-dependent", False, "#1c2833", 7.6),
+        (0.026, r"    $k < 0.02\,h\,\mathrm{Mpc}^{-1}$ void operator if SH0ES $73.04$ prevails", False, "#1c2833", 7.6),
+    ]
+    for y_pos, txt, is_bold, col, fsz in lines:
+        ax.text(
+            0.045, y_pos, txt, transform=ax.transAxes,
+            ha="left", va="center", fontsize=fsz,
+            fontweight="bold" if is_bold else "normal",
+            color=col, zorder=2,
+        )
+    ax.plot([0.04, 0.96], [0.588, 0.588], transform=ax.transAxes, color="#d5dbdb", lw=0.9, zorder=1)
 
     fig.tight_layout(rect=[0.0, 0.0, 1.0, 0.955])
     out_png = FIG_OUT_DIR / "fig20_covariant_raychaudhuri_screening.png"

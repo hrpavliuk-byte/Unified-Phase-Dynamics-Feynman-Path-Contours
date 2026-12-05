@@ -713,7 +713,7 @@ def make_figure(uv: Dict[str, Any], ir: Dict[str, Any], cos: Dict[str, Any]) -> 
     ell = np.asarray(cos["_ell_plot"])
     ax.plot(ell, cos["_tt_pl"], "--", lw=1.4, color="#2c3e50", label="Planck 2018 Ref")
     ax.plot(ell, cos["_tt_upd"], "-", lw=1.6, color="#1f618d", label=rf"UPD $\cosh$-dust (RMS {cos['rms_tt_pct']:.2f}%)")
-    ax.plot(ell, cos["_tt_bar"], ":", lw=1.3, color="#c0392b", label="Pure Baryons [NO-GO]")
+    ax.plot(ell, cos["_tt_bar"], ":", lw=1.3, color="#c0392b", label="Pure Baryons (excluded)")
     ax.set_xlim(2, 2000)
     ax.set_ylim(0, 6300)
     ax.set_xlabel(r"Multipole $\ell$")
@@ -723,7 +723,7 @@ def make_figure(uv: Dict[str, Any], ir: Dict[str, Any], cos: Dict[str, Any]) -> 
     ax.legend(frameon=False, fontsize=7.5, loc="upper right")
     axins = ax.inset_axes([0.52, 0.36, 0.44, 0.34])
     zp = np.asarray(cos["_z_plot"]) + 1.0
-    axins.loglog(zp, cos["_cs2_quad"], "--", color="#c0392b", lw=1.2, label="Quad [NO-GO]")
+    axins.loglog(zp, cos["_cs2_quad"], "--", color="#c0392b", lw=1.2, label="Quad (excluded)")
     axins.loglog(zp, cos["_cs2_cosh"], "-", color="#145a32", lw=1.5, label=r"$\cosh$-dust")
     axins.axhline(GDM_CS2_BOUND, color="#7d6608", ls=":", lw=1.0)
     axins.axvline(1090.9, color="gray", ls=":", lw=0.8)

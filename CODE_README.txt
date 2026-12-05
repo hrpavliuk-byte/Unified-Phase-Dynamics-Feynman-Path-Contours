@@ -1,8 +1,9 @@
-Unified Phase Dynamics of Feynman Path Contours (Second Edition)
+Unified Phase Dynamics of Feynman Path Contours — Research Treatise (v2.2.1)
 Formula Library, Datasets and Numerical Computation Suites
-==============================================================
+===========================================================================
 
 Author:  Hryhorii Pavliuk (H. Pavliuk), Independent Researcher, ORCID 0009-0000-0899-3463
+DOI:     https://doi.org/10.5281/zenodo.24747001
 License: Creative Commons Attribution 4.0 International (CC-BY-4.0)
 
 Contents

@@ -1,0 +1,148 @@
+% ==============================================================================
+% TREATISE PREAMBLE — COMPREHENSIVE ACADEMIC MONOGRAPH (ENGLISH MASTER)
+% Classic textbook/treatise typography (Cambridge / Princeton physics style).
+% Zero inline epistemic badges, zero report-banner clutter, zero version tags.
+% ==============================================================================
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}[Ligatures=TeX]
+\setsansfont{Arial}[Ligatures=TeX]
+\setmonofont{Consolas}[Scale=0.88]
+
+\usepackage[a4paper,left=2.3cm,right=2.3cm,top=2.5cm,bottom=2.6cm,headheight=22pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array,multirow,tabularx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{etoolbox}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+
+\graphicspath{{figures/}}
+
+% --- Restrained Academic Palette (Classic Navy, Muted Gold, Charcoal Slate) ---
+\definecolor{updNavy}{HTML}{122C4F}
+\definecolor{updGold}{HTML}{9E7018}
+\definecolor{updSlate}{HTML}{4A596A}
+\definecolor{updTeal}{HTML}{145A4A}
+\definecolor{updBoxBg}{HTML}{F7F8FA}
+\definecolor{updRule}{HTML}{D0D7E2}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=updNavy,
+  citecolor=updTeal,
+  urlcolor=updNavy,
+  pdftitle={Unified Phase Dynamics of Feynman Path Contours},
+  pdfauthor={Hryhorii Pavliuk}
+}
+
+% --- Classic Book Typography & Equation Sizing ---
+\setlength{\parskip}{0.38em}
+\setlength{\parindent}{1.4em}
+\renewcommand{\baselinestretch}{1.15}
+\tolerance=2000
+\emergencystretch=4.5em
+\AtBeginEnvironment{equation}{\small}
+\AtBeginEnvironment{align}{\small}
+\AtBeginEnvironment{multline}{\small}
+\AtBeginEnvironment{gather}{\small}
+
+% Keep headings together with following text
+\let\updOrigSection\section
+\renewcommand{\section}{\Needspace{10\baselineskip}\updOrigSection}
+\let\updOrigSubsection\subsection
+\renewcommand{\subsection}{\Needspace{6\baselineskip}\updOrigSubsection}
+
+% --- Part, Chapter & Section Styling ---
+\titleformat{\part}[display]
+  {\centering\normalfont\bfseries\color{updNavy}}
+  {\Large\scshape\color{updGold}\partname~\thepart\\[0.6em]{\color{updGold}\rule{0.35\textwidth}{1.2pt}}}
+  {0.8em}
+  {\Huge}
+  [\vspace{0.8em}{\color{updGold}\rule{0.35\textwidth}{1.2pt}}]
+\assignpagestyle{\part}{empty}
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{updNavy}}
+  {\filleft\Large\scshape\color{updGold} Chapter~\thechapter}
+  {0.6ex}
+  {\Huge\filright}
+  [\vspace{0.6ex}{\color{updGold}\titlerule[1.2pt]}]
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{updNavy}}
+  {\thesection}{0.7em}{}
+  [\vspace{0.2ex}{\color{updRule}\titlerule[0.6pt]}]
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{updSlate}}
+  {\thesubsection}{0.6em}{}
+
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\color{updNavy}}
+  {\thesubsubsection}{0.5em}{}
+
+% --- Running Headers & Footers ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape\color{updSlate}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{updSlate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{updGold}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\small\color{updSlate}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% --- Understated Academic Left-Rule Environments (NO report banners / NO badges) ---
+\newtcolorbox{keyresult}[1]{
+  breakable, enhanced,
+  colback=updBoxBg, colframe=updNavy,
+  boxrule=0pt, leftrule=2.4pt, arc=0pt,
+  left=10pt, right=8pt, top=6pt, bottom=6pt,
+  before skip=9pt, after skip=9pt,
+  title={\textbf{\color{updNavy}#1}},
+  colbacktitle=updBoxBg, coltitle=updNavy,
+  attach title to upper={\par\vspace{3pt}}
+}
+
+\newtcolorbox{workedderivation}[1]{
+  breakable, enhanced,
+  colback=white, colframe=updTeal,
+  boxrule=0pt, leftrule=1.8pt, arc=0pt,
+  left=10pt, right=6pt, top=5pt, bottom=5pt,
+  before skip=8pt, after skip=8pt,
+  title={\textit{\textbf{\color{updTeal}Derivation: #1}}},
+  colbacktitle=white, coltitle=updTeal,
+  attach title to upper={\par\vspace{3pt}}
+}
+
+\newtcolorbox{scopecomment}[1]{
+  breakable, enhanced,
+  colback=updBoxBg, colframe=updSlate,
+  boxrule=0pt, leftrule=1.8pt, arc=0pt,
+  left=10pt, right=8pt, top=6pt, bottom=6pt,
+  before skip=9pt, after skip=9pt,
+  title={\textbf{\color{updSlate}#1}},
+  colbacktitle=updBoxBg, coltitle=updSlate,
+  attach title to upper={\par\vspace{3pt}}
+}
+
+% --- Classic amsthm Theorem Environments ---
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}

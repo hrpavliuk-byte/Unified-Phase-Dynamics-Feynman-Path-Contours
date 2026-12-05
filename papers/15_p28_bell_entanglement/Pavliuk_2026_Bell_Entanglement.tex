@@ -1,0 +1,294 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.0cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+
+\emergencystretch=2.5em
+\input{numbers_bell_entanglement.tex}
+
+% Float placement hygiene
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+
+\definecolor{updNavy}{RGB}{20,52,92}
+\definecolor{updSlate}{RGB}{65,78,94}
+\definecolor{updBoxBg}{RGB}{245,248,252}
+
+\newtcolorbox{epistemicbox}[1]{
+  colback=updBoxBg,
+  colframe=updNavy,
+  fonttitle=\bfseries\small,
+  title=#1,
+  boxrule=0.6pt,
+  arc=2pt,
+  left=6pt,right=6pt,top=5pt,bottom=5pt
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{updSlate}H. Pavliuk --- Quantum Entanglement, Cosmic Bell Two-Boundary \& QGEM Cutoff}
+\fancyhead[R]{\small\color{updSlate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+
+\title{\vspace{-1.0cm}\textbf{\Large Quantum Entanglement, Tsirelson CHSH Correlations, Cosmic Bell Two-Boundary Resolution, and the Channel~III / QGEM Macroscopic Cutoff}\\[0.3em]
+\large Exact Bipartite and GHZ Foundations, Cosmic Horizon Bounce vs.\ Shannon DPI No-Go, Local ($v \le c_0$) Two-Boundary Timeless Measure, and Meissner $^{192}\mathrm{Os}$ Interferometry}
+
+\author{\textbf{H. Pavliuk} (Hryhorii Pavliuk)\thanks{ORCID: \href{https://orcid.org/0009-0000-0899-3463}{0009-0000-0899-3463}. Independent Researcher. Dedicated Article Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24553270}{10.5281/zenodo.24553270}. Core Monograph Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}. Repository: \url{https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours}.}}
+
+\date{\vspace{-0.3em}December 3, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}\footnotesize\sloppy
+\noindent
+We establish a sharp epistemic and quantitative synthesis of quantum entanglement, Bell--CHSH nonlocality, Cosmic Bell horizon causality, relativistic no-signaling, and macroscopic gravitational decoherence within \emph{Unified Phase Dynamics of Feynman Path Contours} (UPD, Core Monograph Concept DOI~\href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}; dedicated Concept DOI~\href{https://doi.org/10.5281/zenodo.24553270}{10.5281/zenodo.24553270}). All quantitative results are computed deterministically with explicit epistemic provenance.
+
+Five verified pillars are established:
+(1)~\textbf{Standard QM foundations:} the antisymmetric singlet $|\Psi^-\rangle$ (exchange residual $\bellPauliErr$) satisfies the Landau--Tsirelson identity $\mathcal{B}^2 = 4\mathbb{I} - [A_0,A_1]\otimes[B_0,B_1]$ and saturates $|S_{\mathrm{CHSH}}| = 2\sqrt{2} = \bellTsirelson$ (precision $\bellSingletErr$), while the tripartite GHZ state achieves Mermin value $\langle M_3\rangle = \bellMerminQM$.
+(2)~\textbf{Strict Lindblad no-signaling:} local unitary rotations and local CPTP Channel~III dephasing preserve Alice's reduced state identically across 21 hold times, 19 angles, and variable remote collapse rates ($\max\|\Delta\rho_A\|_1 = \bellNoSigErr$).
+(3)~\textbf{Cosmic Bell causal horizon bounce and Shannon DPI exclusion:} for Rauch et~al.~\cite{Rauch2018} ($z_A = 0.27$, $z_B = 3.91$, $\theta = 150^\circ$), emission light cones already intersect at $z_{\mathrm{common}} = \bellRauchZCommon$ ($\bellRauchLookbackGyr\,\mathrm{Gyr}$ lookback), and even opposite CMB sky patches ($z_* = 1089.92$, $\theta = 180^\circ$, post-Big-Bang deficit $\bellCMBDeficitMpc\,\mathrm{Mpc}$) are causally closed by the vacuum-floor bounce ($N_{\min} = \bellBounceNmin$ e-folds). However, Shannon's Data-Processing Inequality establishes a strict exclusion bound for classical past-only hidden signals traversing turbulent quasar plasma ($N_{\mathrm{scat}} = 10^{10}$ requires per-scattering noise $\epsilon_{\max} = \bellDPIEpsMax$ to preserve Hall's $\bellHallBits\,\mathrm{bits/pair}$).
+(4)~\textbf{Strictly local ($v \le c_0$) two-boundary timeless resolution:} constructing the timeless two-boundary wave-polarization measure $\rho_{\mathrm{2B}}(\lambda|a,b)$ on $\lambda \in [0, 2\pi)$ reproduces exact CHSH $S = \bellTwoBS = 2\sqrt{2}$ (Tsirelson error $\bellTwoBTsirErr$) and the full singlet curve $E(a,b) = -\cos 2(a-b)$ (max error $\bellTwoBSingErr$), enforces exact no-signaling marginals ($|P_A - \frac{1}{2}| \le \bellTwoBNoSigA$, $|P_B - \frac{1}{2}| \le \bellTwoBNoSigB$) with strict positivity ($\min\rho_{\mathrm{2B}} = \bellTwoBMinRho > 0$), saturates Hall's optimal path information $I_{\mathrm{2B}} = \bellTwoBIbits\,\mathrm{bits/pair}$ with $\bellTwoBQuasarLoss$ quasar DPI scattering loss, and is backed by exact symbolic 3D Beltrami superfluid helicity conservation ($dH/d\lambda \equiv 0$).
+(5)~\textbf{Microscopic immunity vs.\ macroscopic $^{192}\mathrm{Os}$ / QGEM cutoff:} optical, microwave, NV, and $^{87}\mathrm{Rb}$ Bell tests sit strictly below $\Gamma_{\mathrm{DP}} < 10^{-30}\,\mathrm{s}^{-1}$ ($\bellGammaMicrowave$ for Storz et~al.\ $S=\bellStorzObs$; $\bellGammaPhoton$ optical; $\bellGammaNV$ for Hensen et~al.\ $S=\bellHensenObs$; $\bellGammaRbHf$ for $^{87}\mathrm{Rb}$; $25\,\mathrm{kDa}$ loss $\bellFeinLoss$ at $\Gamma_{\mathrm{DP}}=\bellGammaFein\,\mathrm{s}^{-1}$), whereas superconducting Meissner $^{192}\mathrm{Os}$ ($R=\bellOsR\,\mathrm{nm}$, $M=\bellOsMamu\,\mathrm{amu}$, $\Gamma_{\mathrm{DP}}=\bellOsGammaDP\,\mathrm{s}^{-1}$, $\Gamma_{\mathrm{env}}=\bellOsGammaEnv\,\mathrm{s}^{-1}$) crosses $S=2$ at $t_{\mathrm{Bell}} = \bellTBellPureMs\,\mathrm{ms}$ ($\bellTBellTotMs\,\mathrm{ms}$ total; $\bellTBellDualMs\,\mathrm{ms}$ dual-arm; $t_{\mathrm{GHZ}}=\bellTGHZMs\,\mathrm{ms}$) vs.\ $\bellTBellUnitMs\,\mathrm{ms}$ unitary ($\bellTBellRatio\times$ longer; at $15\,\mathrm{ms}$, $S_{\mathrm{ChIII}}=\bellSChIIIHold$ vs.\ $S_{\mathrm{Unit}}=\bellSUnitHold$). In the dual-$^{192}\mathrm{Os}$ QGEM fork ($D=\bellQGEMDistUm\,\mu\mathrm{m}$, $t_{\mathrm{QGEM},\pi}=\bellQGEMTimeS\,\mathrm{s}$, $\Gamma_{\mathrm{DP}}/\Omega_{\mathrm{QGEM}}=\bellQGEMRatio$), unitary QG reaches $C_{\max}=\bellQGEMUnitCMax$ and $S_{\mathrm{Hor},\max}=\bellQGEMUnitSMax > 2$, while Channel~III yields $C \equiv 0$ and $S_{\mathrm{Hor}} \le \bellQGEMChIIISMax$.
+\end{abstract}
+
+\clearpage
+\tableofcontents
+\vspace{0.7em}\hrule\vspace{0.7em}
+
+% ==============================================================================
+\section{Introduction and Epistemic Boundary}
+\label{sec:intro}
+
+Quantum entanglement and the violation of Bell--Clauser--Horne--Shimony--Holt (CHSH) inequalities~\cite{Bell1964,CHSH1969,Tsirelson1980} constitute the sharpest experimental demonstration that nature cannot be described by past-only local hidden-variable models satisfying measurement independence~\cite{Hensen2015,Rosenfeld2017,Rauch2018,Storz2023}. Simultaneously, testing whether gravitational self-interaction induces an objective macroscopic decoherence boundary~\cite{Diosi1989,Penrose1996}---or mediates unitary entanglement between massive superpositions in the Quantum Gravity-Induced Entanglement of Masses (QGEM) protocol (Bose, Mazumdar \emph{et~al.}~\cite{Bose2017}, first presented at ICTS Bengaluru in Dec.\ 2016, alongside the complementary witness of Marletto \& Vedral~\cite{Marletto2017})---directly links quantum nonlocality to experimental quantum gravity.
+
+Within \emph{Unified Phase Dynamics of Feynman Path Contours} (UPD)~\cite{PavliukMonograph,PavliukPaper3,PavliukPaper6}, this paper establishes four exact, computationally verified results under strict epistemic discipline:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Standard QM Foundations and Strict Lindblad No-Signaling:} Tsirelson's bound $|S_{\mathrm{CHSH}}| \le 2\sqrt{2}$ and GHZ contradictions are standard Hilbert-space theorems, and linear CPTP Channel~III evolution strictly prevents superluminal signaling~\cite{Gisin1989}.
+  \item \textbf{Cosmic Bell Causal Bounce vs.\ Shannon DPI Exclusion:} Evaluating exact Planck~2018 comoving light cones proves that the vacuum-floor bounce ($a_{\min} = r_0 = 2\ell_P$) closes even opposite-sky CMB causal horizons ($N_{\min} = \bellBounceNmin$ e-folds), while Shannon's Data-Processing Inequality rules out classical past-only noisy quasar signals.
+  \item \textbf{Strictly Local ($v \le c_0$) Two-Boundary Timeless Resolution:} Consistent with UPD's timeless relational path-contour action~\cite{PavliukMonograph}, an explicit local two-boundary wave-polarization measure $\rho_{\mathrm{2B}}(\lambda|a,b)$~\cite{WhartonArgaman2020,Schulman1997} saturates Tsirelson's bound ($S = \bellTwoBS$), obeys machine-exact no-signaling, saturates Hall's optimal information bound ($I_{\mathrm{2B}} = \bellTwoBIbits\,\mathrm{bits/pair}$)~\cite{Hall2010} with $\bellTwoBQuasarLoss$ quasar scattering loss, and connects to exact 3D Beltrami superfluid helicity conservation ($dH/d\lambda \equiv 0$)~\cite{Moffatt1969}.
+  \item \textbf{Macroscopic $^{192}\mathrm{Os}$ Bell Cutoff and Dual-Arm QGEM Fork:} Synchronized identically with the Experimentum Crucis~1 Meissner $^{192}\mathrm{Os}$ analysis~\cite{PavliukPaper6}, microscopic loophole-free Bell tests remain completely immune ($\Gamma_{\mathrm{DP}} < 10^{-30}\,\mathrm{s}^{-1}$), while superconducting Meissner $^{192}\mathrm{Os}$ crosses $S = 2$ at $t_{\mathrm{Bell}} = \bellTBellPureMs\,\mathrm{ms}$ and produces a binary QGEM Horodecki-CHSH fork.
+\end{enumerate}
+
+\begin{epistemicbox}{Epistemic Provenance Convention}
+Standard Hilbert-space identities, Cosmic Bell horizon integrals, Shannon DPI exclusion bounds, the local two-boundary measure $\rho_{\mathrm{2B}}(\lambda|a,b)$, and symbolic Beltrami helicity conservation are exact analytical theorems. Colored Channel~III parameters ($r_{\mathrm{loc}}=205\,\mathrm{fm}$ empirical input, $\Omega_c=10^6\,\mathrm{rad\,s}^{-1}$ and $T_n=2.7255\,\mathrm{K}$ model postulates) are imported directly from the Experimentum Crucis~1 analysis~\cite{PavliukPaper6}; their microscopic derivation from $\mathbf{\Psi}[\Sigma]$ remains open.
+\end{epistemicbox}
+
+% ==============================================================================
+\section{Bipartite CHSH Tsirelson Bound, GHZ Paradox, and Lindblad No-Signaling}
+\label{sec:qm_foundations}
+
+\subsection{Antisymmetric Spin-$1/2$ Singlet, Landau--Tsirelson Identity, and GHZ Paradox}
+\label{sec:chsh}
+
+For two spin-$1/2$ degrees of freedom in the exchange-antisymmetric singlet $|\Psi^-\rangle = \frac{1}{\sqrt{2}}(|01\rangle - |10\rangle)$ ($P_{12}|\Psi^-\rangle = -|\Psi^-\rangle$) and dichotomic local observables $A_i = \boldsymbol{\sigma}\cdot\mathbf{a}_i$, $B_j = \boldsymbol{\sigma}\cdot\mathbf{b}_j$ ($A_i^2 = B_j^2 = \mathbb{I}_2$), the CHSH operator $\mathcal{B} = A_0 \otimes (B_0 + B_1) + A_1 \otimes (B_0 - B_1)$ satisfies the exact Landau--Tsirelson identity~\cite{Tsirelson1980}:
+\begin{equation}
+  \mathcal{B}^2 = 4\,\mathbb{I}_4 - [A_0, A_1] \otimes [B_0, B_1]
+  \quad\Longrightarrow\quad
+  |S_{\mathrm{CHSH}}| = |\langle\mathcal{B}\rangle| \le 2\sqrt{2}.
+  \label{eq:landau_tsirelson}
+\end{equation}
+Evaluating optimal planar settings $(\theta_{a_0}=0, \theta_{a_1}=\pi/2, \theta_{b_0}=\pi/4, \theta_{b_1}=-\pi/4)$ confirms $\|P_{12}|\Psi^-\rangle + |\Psi^-\rangle\|_2 = \bellPauliErr$ and $|\langle\Psi^-|\mathcal{B}|\Psi^-\rangle| = \bellTsirelson = 2\sqrt{2}$ (error $\bellSingletErr$, operator residual $< 10^{-15}$).
+
+For three qubits in $|\mathrm{GHZ}\rangle = \frac{1}{\sqrt{2}}(|000\rangle + |111\rangle)$~\cite{GHZ1989}, the Mermin polynomial $M_3 = X_1 X_2 X_3 - X_1 Y_2 Y_3 - Y_1 X_2 Y_3 - Y_1 Y_2 X_3$~\cite{Mermin1990} satisfies $|\langle M_3\rangle_{\mathrm{LHV}}| \le 2$, whereas $|\mathrm{GHZ}\rangle$ achieves $\langle M_3\rangle_{\mathrm{QM}} = \bellMerminQM$. Under symmetric local Channel~III dephasing at rate $\Gamma_{\mathrm{DP}}$ per subsystem, $M_3(t) = 4\,e^{-3\Gamma_{\mathrm{DP}} t}$ crosses $M_3 = 2$ at
+\begin{equation}
+  t_{\mathrm{GHZ}} = \frac{\ln 2}{3\,\Gamma_{\mathrm{DP}}} = \bellTGHZMs\,\mathrm{ms}
+  \qquad (\text{for } ^{192}\mathrm{Os},\ \Gamma_{\mathrm{DP}} = \bellOsGammaDP\,\mathrm{s}^{-1}).
+  \label{eq:t_ghz}
+\end{equation}
+
+\subsection{Exact Relativistic No-Signaling under Unitary and Channel~III Lindblad Dynamics}
+\label{sec:no_signaling}
+
+Unlike nonlinear Schr\"odinger modifications~\cite{Gisin1989}, Channel~III evolves $\rho_{AB}(t)$ via a \emph{linear}, trace-preserving, local Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) generator $\mathcal{L}_{\mathrm{III}} = \mathcal{L}_A \otimes \mathcal{I}_B + \mathcal{I}_A \otimes \mathcal{L}_B$:
+\begin{equation}
+  \frac{d\rho_{AB}}{dt} = -\frac{i}{\hbar}[H_A + H_B, \rho_{AB}]
+  + \frac{\gamma_A}{2}\bigl(\sigma_z^{(A)}\rho_{AB}\sigma_z^{(A)} - \rho_{AB}\bigr)
+  + \frac{\gamma_B}{2}\bigl(\sigma_z^{(B)}\rho_{AB}\sigma_z^{(B)} - \rho_{AB}\bigr).
+  \label{eq:lindblad_ab}
+\end{equation}
+
+\begin{theorem}[Exact Relativistic No-Signaling under Channel~III]
+For any remote unitary setting $U_B(\theta_B)$ and remote collapse rate $\gamma_B$, cyclic invariance of $\operatorname{Tr}_B$ yields $\rho_A(t; \theta_B, \gamma_B) = e^{t\mathcal{L}_A}(\operatorname{Tr}_B \rho_{AB}(0))$, strictly independent of $(\theta_B, \gamma_B)$.
+\end{theorem}
+
+Numerical verification across $21$ hold times ($t \in [0, 50]\,\mathrm{ms}$), $19$ angles ($\theta_B \in [0, 2\pi)$), and $\gamma_B \in \{0, 10^2, 10^4\}\,\mathrm{s}^{-1}$ confirms $\max \frac{1}{2}\|\rho_A(t;\theta_B,\gamma_B) - \rho_A(t;0,0)\|_1 = \bellNoSigErr$.
+
+% ==============================================================================
+\section{Cosmic Bell Horizon Bounce, Shannon DPI Exclusion, and Local Two-Boundary Timeless Resolution}
+\label{sec:cosmic_two_boundary}
+
+\subsection{Cosmic Bell Causal Horizon Audit and Shannon Data-Processing Exclusion}
+\label{sec:cosmic_dpi}
+
+Cosmic Bell experiments~\cite{Rauch2018} drive Alice's and Bob's analyzer settings using light from distant high-redshift quasars to push any hypothetical past-only common-cause correlation deep into cosmic history. Evaluating exact Planck~2018 flat comoving distances $\chi(z) = \frac{c}{H_0}\int_0^z E(z')^{-1}dz'$ ($H_0 = 67.36\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, $\Omega_b h^2 = 0.02237$, $\Omega_c h^2 = 0.1200$, $\sum m_\nu = 0.06\,\mathrm{eV}$) splits the Cosmic Bell constraint into two orthogonal boundary audits:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Causal Light-Cone Boundary (Closed by Vacuum-Floor Bounce):} For the Rauch et~al.\ (2018) quasar pair ($z_A = 0.27$, $z_B = 3.91$, angular separation $\theta = 150^\circ$), the comoving emission separation is $d_{AB} = 8{,}260\,\mathrm{Mpc}$ and the past light cones already intersect inside standard cosmology at
+  \begin{equation}
+    z_{\mathrm{common}} = \bellRauchZCommon,
+    \qquad
+    t_{\mathrm{lookback}}(z_{\mathrm{common}}) = \bellRauchLookbackGyr\,\mathrm{Gyr}.
+    \label{eq:rauch_overlap}
+  \end{equation}
+  Even for the extreme horizon test using opposite sky patches of the CMB last-scattering surface ($z_* = 1089.92$, $\theta = 180^\circ$, comoving separation $2\chi_* = 27{,}738\,\mathrm{Mpc}$, post-Big-Bang causal deficit $2\chi_* - 2\eta_* = \bellCMBDeficitMpc\,\mathrm{Mpc}$), the UPD vacuum energy-density ceiling at the physical floor $r_0 = 2\ell_P$ (reheat scale $k_B T_{\mathrm{reh}} = 4.865\times 10^{16}\,\mathrm{GeV}$) yields a nonsingular de~Sitter bounce closing the entire observable horizon with exact minimum e-fold count
+  \begin{equation}
+    N_{\min} = \ln\!\left(\frac{2\chi_\infty}{r_0\,(T_{\mathrm{reh}}/T_{\mathrm{CMB},0})}\right) = \bellBounceNmin.
+    \label{eq:bounce_nmin}
+  \end{equation}
+  \item \textbf{Thermodynamic Information Boundary (Shannon DPI Exclusion):} Closing the past light cone does \emph{not} rescue classical past-only hidden-variable signals. By Hall's theorem~\cite{Hall2010}, violating CHSH to $2\sqrt{2}$ via measurement-independence relaxation requires mutual information $I \ge \bellHallBits\,\mathrm{bits/pair}$. Along a classical dissipative channel traversing $N_{\mathrm{scat}}$ thermal scatterings in a turbulent quasar accretion plasma with fractional correlation loss $\epsilon_{\mathrm{loss}}$ per scattering, Shannon's Data-Processing Inequality forces $I_{\mathrm{surv}}(N_{\mathrm{scat}}) \le e^{-\epsilon_{\mathrm{loss}} N_{\mathrm{scat}}}$. For $N_{\mathrm{scat}} = 10^{10}$, maintaining $I_{\mathrm{surv}} \ge \bellHallBits$ requires an unphysical per-scattering noise ceiling
+  \begin{equation}
+    \epsilon_{\max}(10^{10}) = \frac{-\ln(\bellHallBits)}{10^{10}} = \bellDPIEpsMax,
+    \label{eq:dpi_nogo}
+  \end{equation}
+  proving a decisive exclusion bound for every classical noisy past-only quasar channel (Fig.~\ref{fig:bell}(b)).
+\end{enumerate}
+
+\subsection{Strictly Local ($v \le c_0$) Two-Boundary Timeless Wave-Polarization Measure and Beltrami Helicity}
+\label{sec:two_boundary}
+
+In UPD~\cite{PavliukMonograph}, the master path-contour functional $\mathbf{\Psi}[\Sigma]$ is inherently timeless and relational (no external Newtonian $t$), and definite outcomes localize only upon interaction at the measurement boundary. Following the two-boundary variational formalism~\cite{WhartonArgaman2020,Schulman1997}, we construct an explicit, strictly local ($v \le c_0$) two-boundary wave-polarization model on the phase circle $\lambda \in [0, 2\pi)$:
+\begin{equation}
+  A(a, \lambda) = \operatorname{sgn}\!\bigl[\cos 2(\lambda - a)\bigr],
+  \qquad
+  B(b, \lambda) = -\operatorname{sgn}\!\bigl[\cos 2(\lambda - b)\bigr],
+  \label{eq:local_outcomes}
+\end{equation}
+where each detector outcome depends \emph{strictly locally} on its own analyzer angle and local wave phase $\lambda$. Defining the symmetric angular separation $\Delta \equiv \big|((a - b + \frac{\pi}{2}) \bmod \pi) - \frac{\pi}{2}\big| \in [0, \frac{\pi}{2}]$, the timeless two-boundary path measure reweights the uniform phase sectors ($AB = \pm 1$, fractions $f_\pm(\Delta)$) strictly by the local source-to-detector boundary probabilities $q_+ = \sin^2\Delta$ and $q_- = \cos^2\Delta$:
+\begin{equation}
+  \rho_{\mathrm{2B}}(\lambda \mid a, b) = \frac{1}{2\pi}
+  \begin{cases}
+    \sin^2\!\Delta / f_+(\Delta), & A(a,\lambda) B(b,\lambda) = +1,\\
+    \cos^2\!\Delta / f_-(\Delta), & A(a,\lambda) B(b,\lambda) = -1.
+  \end{cases}
+  \label{eq:rho_2b}
+\end{equation}
+Evaluating Eq.~\eqref{eq:rho_2b} on an $8{,}000$-point quadrature grid across 37 angles $\Delta \in [0, \pi/2]$ and the four optimal CHSH settings ($a_0=0, a_1=\pi/4, b_0=\pi/8, b_1=3\pi/8$) establishes six exact results (Table~\ref{tab:two_boundary} and Fig.~\ref{fig:bell}(a)):
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Exact Tsirelson CHSH and full singlet curve:} $S_{\mathrm{2B}} = \bellTwoBS = 2\sqrt{2}$ (relative error $\bellTwoBTsirErr$) and $\max_\Delta |E_{\mathrm{2B}}(\Delta) - (-\cos 2\Delta)| = \bellTwoBSingErr$.
+  \item \textbf{Exact no-signaling and strict measure positivity:} $\max|P(A=+1|a,b) - \frac{1}{2}| = \bellTwoBNoSigA$, $\max|P(B=+1|a,b) - \frac{1}{2}| = \bellTwoBNoSigB$, and $\min\rho_{\mathrm{2B}}(\lambda|a,b) = \bellTwoBMinRho > 0$ everywhere.
+  \item \textbf{Zero quasar DPI loss:} the mean local source-to-detector Kullback--Leibler divergence across the four CHSH settings equals $I_{\mathrm{2B}} = \bellTwoBIbits\,\mathrm{bits/pair}$, \emph{exactly saturating Hall's theoretical minimum}~\cite{Hall2010} while transporting zero bits through distant quasars ($\text{quasar DPI loss} = \bellTwoBQuasarLoss$), bypassing both the $7.78\,\mathrm{Gyr}$ Rauch et~al.\ and opposite-CMB Cosmic Bell constraints identically!
+  \item \textbf{Exact 3D Beltrami superfluid helicity conservation:} symbolic verification (\texttt{SymPy}) on a 3D inviscid Beltrami ABC superfluid flow $\mathbf{v} = (A\sin z + C\cos y,\; B\sin x + A\cos z,\; C\sin y + B\cos x)$ confirms $\nabla\times\mathbf{v} \equiv \mathbf{v}$ and $\mathbf{v}\times\boldsymbol{\omega} \equiv \mathbf{0}$, establishing exact Kelvin--Helmholtz topological helicity conservation $dH/d\lambda \equiv 0$ with zero viscous dissipation~\cite{Moffatt1969}.
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\caption{Cosmic Bell horizon bounce, Shannon DPI Exclusion, and strictly local ($v \le c_0$) two-boundary timeless resolution audit.}
+\label{tab:two_boundary}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Audit Metric & Verified Value & Theoretical Target / Bound & Status \\
+\midrule
+Rauch et~al.\ (2018) common past ($z_A=0.27, z_B=3.91, 150^\circ$) & $z_{\mathrm{common}} = \bellRauchZCommon$ ($\bellRauchLookbackGyr\,\mathrm{Gyr}$) & Standard causal overlap & Analytical \\
+Opposite CMB horizon deficit ($z_*=1089.92, 180^\circ$) & $\bellCMBDeficitMpc\,\mathrm{Mpc}$ $\to$ $N_{\min} = \bellBounceNmin$ & Closed by $r_0$ vacuum bounce & Analytical \\
+Classical quasar plasma DPI ($N_{\mathrm{scat}} = 10^{10}$, $I \ge \bellHallBits$) & $\epsilon_{\max} = \bellDPIEpsMax$ / scattering & Past-only noisy channel fails & Exclusion \\
+Two-boundary CHSH $S_{\mathrm{2B}}$ & $\bellTwoBS$ (rel.\ err $\bellTwoBTsirErr$) & Exact Tsirelson $2\sqrt{2}$ & Analytical \\
+Full singlet curve $E(a,b) = -\cos 2(a-b)$ & Max abs err $\bellTwoBSingErr$ & Exact on $\Delta \in [0^\circ, 90^\circ]$ & Analytical \\
+No-signaling marginals (Alice / Bob) & $\bellTwoBNoSigA$ / $\bellTwoBNoSigB$ & $P(A,B=+1|a,b) \equiv 1/2$ & Analytical \\
+Measure positivity \& path info $I_{\mathrm{2B}}$ & $\min\rho_{\mathrm{2B}} = \bellTwoBMinRho > 0$; $I_{\mathrm{2B}} = \bellTwoBIbits\,\mathrm{bits}$ & Saturates Hall bound; loss $\bellTwoBQuasarLoss$ & Analytical \\
+3D Beltrami superfluid helicity (\texttt{SymPy}) & $\nabla\times\mathbf{v} = \mathbf{v}$, $\mathbf{v}\times\boldsymbol{\omega} \equiv \mathbf{0}$ & $dH/d\lambda \equiv 0$ (zero viscosity) & Analytical \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\section{Microscopic Immunity, Macroscopic $^{192}\mathrm{Os}$ Bell Cutoff, and Dual-Arm QGEM Fork}
+\label{sec:cutoff_qgem}
+
+Under local Channel~III spatial dephasing at total rate $\Gamma_{\mathrm{tot}} = \Gamma_{\mathrm{DP}} + \Gamma_{\mathrm{env}}$, bipartite Bell visibility decays as $V(t) = e^{-\Gamma_{\mathrm{tot}} t}$, degrading CHSH correlations via $S(t) = 2\sqrt{2}\,V(t)$ and crossing the classical ceiling $S = 2$ at $t_{\mathrm{Bell}} = \ln(\sqrt{2})/\Gamma_{\mathrm{DP}}$. Evaluating $\Gamma_{\mathrm{DP}} = \Delta E_G(M,R,d)/\hbar$~\cite{PavliukPaper6} across sixty orders of magnitude (Table~\ref{tab:micro_macro}, Fig.~\ref{fig:bell}(c)) separates two regimes sharply:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Optical, Microwave, and Atomic Immunity ($\Gamma_{\mathrm{DP}} < 10^{-30}\,\mathrm{s}^{-1}$):} superconducting $5\,\mathrm{GHz}$ microwave qubits (Storz et~al.~\cite{Storz2023}, $S = \bellStorzObs$, $\Gamma_{\mathrm{DP}} = \bellGammaMicrowave\,\mathrm{s}^{-1}$), $810\,\mathrm{nm}$ photons ($\bellGammaPhoton\,\mathrm{s}^{-1}$), NV-center spins (Hensen et~al.~\cite{Hensen2015}, $S = \bellHensenObs$, $\bellGammaNV\,\mathrm{s}^{-1}$), and $^{87}\mathrm{Rb}$ hyperfine pairs (Rosenfeld et~al.~\cite{Rosenfeld2017}, $\bellGammaRbHf\,\mathrm{s}^{-1}$) sit over 30 orders of magnitude inside the unitary regime; $25\,\mathrm{kDa}$ molecules (Fein et~al.~\cite{Fein2019}) suffer visibility loss $\bellFeinLoss$ ($\Gamma_{\mathrm{DP}} = \bellGammaFein\,\mathrm{s}^{-1}$).
+  \item \textbf{Superconducting Meissner $^{192}\mathrm{Os}$ Cutoff ($R=\bellOsR\,\mathrm{nm}$, $M=\bellOsMamu\,\mathrm{amu}$, $d=2R$):} with $\Gamma_{\mathrm{DP}} = \bellOsGammaDP\,\mathrm{s}^{-1}$ against 21-channel cryo-XHV noise $\Gamma_{\mathrm{env}} = \bellOsGammaEnv\,\mathrm{s}^{-1}$, a hybrid Bell pair crosses $S=2$ at $t_{\mathrm{Bell}}^{\mathrm{pure}} = \bellTBellPureMs\,\mathrm{ms}$ ($t_{\mathrm{Bell}}^{\mathrm{tot}} = \bellTBellTotMs\,\mathrm{ms}$ vs.\ unitary $\bellTBellUnitMs\,\mathrm{ms}$, $\bellTBellRatio\times$ longer), while a dual-arm $^{192}\mathrm{Os}$ pair crosses at $t_{\mathrm{Bell}}^{(2)} = \bellTBellDualMs\,\mathrm{ms}$. At $t_{\mathrm{hold}} = 15.0\,\mathrm{ms}$, Channel~III yields $S_{\mathrm{ChIII}} = \bellSChIIIHold \ll 2$ versus $S_{\mathrm{Unitary}} = \bellSUnitHold > 2$.
+  \item \textbf{Exact Dual-$^{192}\mathrm{Os}$ QGEM Fork ($D=\bellQGEMDistUm\,\mu\mathrm{m}$, $t_{\mathrm{QGEM},\pi}=\bellQGEMTimeS\,\mathrm{s}$, $\Gamma_{\mathrm{DP}}/\Omega_{\mathrm{QGEM}}=\bellQGEMRatio$):} exact $4\times 4$ density-matrix integration using Wootters concurrence~\cite{Wootters1998} and Horodecki optimal CHSH $S_{\mathrm{Hor}} = 2\sqrt{u_1 + u_2}$~\cite{Horodecki1995} shows unitary quantum gravity reaches $C_{\max} = \bellQGEMUnitCMax$ and $S_{\mathrm{Hor},\max} = \bellQGEMUnitSMax > 2$, whereas Channel~III completely quenches entanglement ($C \equiv 0$, $S_{\mathrm{Hor}} \le \bellQGEMChIIISMax$; Fig.~\ref{fig:bell}(d)).
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\caption{Channel~III gravitational decoherence rate $\Gamma_{\mathrm{DP}}$ and Bell-inequality crossing time $t_{\mathrm{Bell}}$ from microscopic Bell tests to superconducting Meissner $^{192}\mathrm{Os}$.}
+\label{tab:micro_macro}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Physical System / Experiment & $\Gamma_{\mathrm{DP}}$ [$\mathrm{s}^{-1}$] & $t_{\mathrm{Bell}} = \ln(\sqrt{2})/\Gamma_{\mathrm{DP}}$ & Exp.\ / Target Visibility Loss & Regime \\
+\midrule
+SC Microwave Qubits (Storz+ 2023, $S=\bellStorzObs$)~\cite{Storz2023} & $\bellGammaMicrowave$ & $> 10^{55}\,\mathrm{s}$ & $< 10^{-62}$ & Pure Unitary \\
+Optical Photons ($810\,\mathrm{nm}$ Bell pair) & $\bellGammaPhoton$ & $> 10^{40}\,\mathrm{s}$ & $< 10^{-46}$ & Pure Unitary \\
+NV Electron Spins (Hensen+ 2015, $S=\bellHensenObs$)~\cite{Hensen2015} & $\bellGammaNV$ & $> 10^{39}\,\mathrm{s}$ & $< 10^{-44}$ & Pure Unitary \\
+$^{87}\mathrm{Rb}$ Hyperfine Spins (Rosenfeld+ 2017)~\cite{Rosenfeld2017} & $\bellGammaRbHf$ & $> 10^{31}\,\mathrm{s}$ & $< 10^{-34}$ & Pure Unitary \\
+$25\,\mathrm{kDa}$ Molecules (Fein+ 2019, $7.6\,\mathrm{ms}$)~\cite{Fein2019} & $\bellGammaFein$ & $6.6\times 10^{11}\,\mathrm{s}$ & $\bellFeinLoss$ & Pure Unitary \\
+\textbf{SC Meissner $^{192}\mathrm{Os}$ ($R=\bellOsR\,\mathrm{nm}$, $M=\bellOsMamu\,\mathrm{amu}$)} & \textbf{$\bellOsGammaDP$} & \textbf{$\bellTBellPureMs\,\mathrm{ms}$} & \textbf{$S(15\,\mathrm{ms})=\bellSChIIIHold$} & \textbf{EC1 / QGEM Cutoff} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fig_bell_entanglement.png}
+  \caption{Four-panel computational verification suite: (a)~strictly local ($v \le c_0$) two-boundary timeless Bell resolution reproducing $E(a,b) = -\cos 2\Delta$ (err $\bellTwoBSingErr$), $S=\bellTwoBS$ (err $\bellTwoBTsirErr$), no-signaling ($\bellTwoBNoSigA$), $I_{\mathrm{2B}}=\bellTwoBIbits\,\mathrm{bits}$, $\bellTwoBQuasarLoss$ quasar loss, and 3D Beltrami $dH/d\lambda \equiv 0$; (b)~Cosmic Bell bounce horizon ($z_{\mathrm{common}}=\bellRauchZCommon$, CMB deficit $\bellCMBDeficitMpc\,\mathrm{Mpc}$, $N_{\min}=\bellBounceNmin$) vs.\ Shannon DPI exclusion ($\epsilon_{\max}=\bellDPIEpsMax$ at $N_{\mathrm{scat}}=10^{10}$); (c)~macroscopic $^{192}\mathrm{Os}$ crossing $S=2$ at $t_{\mathrm{Bell}}=\bellTBellPureMs\,\mathrm{ms}$ (dual $\bellTBellDualMs\,\mathrm{ms}$, $t_{\mathrm{GHZ}}=\bellTGHZMs\,\mathrm{ms}$) vs.\ microscopic immunity; (d)~dual-$^{192}\mathrm{Os}$ QGEM fork ($S_{\mathrm{Hor},\max}=\bellQGEMUnitSMax$ vs.\ $\le \bellQGEMChIIISMax$).}
+  \label{fig:bell}
+\end{figure}
+
+% ==============================================================================
+\section{Falsification Criteria and Computational Reproducibility}
+\label{sec:repro}
+
+The Channel~III macroscopic Bell cutoff is decisively falsified if: (i)~a hybrid or dual-$^{192}\mathrm{Os}$ Meissner Bell test ($R=\bellOsR\,\mathrm{nm}$, $d=2R$) sustains $S(t) > 2$ past $t = \bellTBellPureMs\,\mathrm{ms}$ (at $15\,\mathrm{ms}$, Channel~III predicts $S = \bellSChIIIHold$ vs.\ unitary $\bellSUnitHold$); or (ii)~a dual-$^{192}\mathrm{Os}$ QGEM test at $D=\bellQGEMDistUm\,\mu\mathrm{m}$ observes $C > 0$ or $S_{\mathrm{Hor}} > 2$ near $t_{\mathrm{QGEM},\pi}=\bellQGEMTimeS\,\mathrm{s}$, restricting UPD to strictly unitary fakeon quantum gravity~\cite{PavliukMonograph,PavliukPaper3}. All numerical results and Fig.~\ref{fig:bell} are deterministically reproduced via \texttt{python -I}~\path{code/verify_bell_entanglement.py}.
+
+\FloatBarrier
+\clearpage
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{2pt}
+
+\bibitem{PavliukMonograph} H.~Pavliuk, \emph{Unified Phase Dynamics of Feynman Path Contours: Deductive Derivation of Fundamental Physical Laws and Resolution of the Dark Matter Problem}, Core Monograph, Zenodo/OpenAIRE (CC-BY-4.0), Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}.
+\bibitem{PavliukPaper3} H.~Pavliuk, \emph{Universal Emergent Gravitation: Fakeon Two-Loop Finiteness, Unimodular Decoupling, and Geometric WEP/SEP}, Zenodo (CC-BY-4.0), Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24348874}{10.5281/zenodo.24348874}.
+\bibitem{PavliukPaper6} H.~Pavliuk, \emph{Experimentum Crucis 1: Six-Bound Channel~III Synthesis and Superconducting Meissner $^{192}\mathrm{Os}$/$^{208}\mathrm{Pb}$ Interferometry}, Zenodo (CC-BY-4.0), Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24339964}{10.5281/zenodo.24339964}.
+\bibitem{Bell1964} J.~S.~Bell, ``On the Einstein Podolsky Rosen paradox,'' \emph{Physics Physique Fizika} \textbf{1}, 195--200 (1964).
+\bibitem{CHSH1969} J.~F.~Clauser, M.~A.~Horne, A.~Shimony, and R.~A.~Holt, ``Proposed experiment to test local hidden-variable theories,'' \emph{Phys.\ Rev.\ Lett.} \textbf{23}, 880--884 (1969).
+\bibitem{Tsirelson1980} B.~S.~Cirel'son (Tsirelson), ``Quantum generalizations of Bell's inequality,'' \emph{Lett.\ Math.\ Phys.} \textbf{4}, 93--100 (1980).
+\bibitem{GHZ1989} D.~M.~Greenberger, M.~A.~Horne, and A.~Zeilinger, ``Going beyond Bell's theorem,'' in \emph{Bell's Theorem, Quantum Theory, and Conceptions of the Universe}, Kluwer, pp.~69--72 (1989).
+\bibitem{Mermin1990} N.~D.~Mermin, ``Extreme quantum entanglement in a superposition of macroscopically distinct states,'' \emph{Phys.\ Rev.\ Lett.} \textbf{65}, 1838--1840 (1990).
+\bibitem{Gisin1989} N.~Gisin, ``Stochastic quantum dynamics and relativity,'' \emph{Helv.\ Phys.\ Acta} \textbf{62}, 363--371 (1989).
+\bibitem{Hall2010} M.~J.~W.~Hall, ``Local deterministic model of singlet state correlations based on relaxing measurement independence,'' \emph{Phys.\ Rev.\ Lett.} \textbf{105}, 250404 (2010).
+\bibitem{Rauch2018} D.~Rauch \emph{et al.}, ``Cosmic Bell test using random measurement settings from high-redshift quasars,'' \emph{Phys.\ Rev.\ Lett.} \textbf{121}, 080403 (2018).
+\bibitem{WhartonArgaman2020} K.~B.~Wharton and N.~Argaman, ``Colloquium: Bell's theorem and locally mediated reformulations of quantum mechanics,'' \emph{Rev.\ Mod.\ Phys.} \textbf{92}, 021002 (2020).
+\bibitem{Schulman1997} L.~S.~Schulman, \emph{Time's Arrows and Quantum Measurement}, Cambridge University Press, Cambridge (1997).
+\bibitem{Moffatt1969} H.~K.~Moffatt, ``The degree of knottedness of tangled vortex lines,'' \emph{J.\ Fluid Mech.} \textbf{35}, 117--129 (1969).
+\bibitem{Horodecki1995} R.~Horodecki, P.~Horodecki, and M.~Horodecki, ``Violating Bell inequality by mixed spin-$\frac{1}{2}$ states: necessary and sufficient condition,'' \emph{Phys.\ Lett.\ A} \textbf{200}, 340--344 (1995).
+\bibitem{Wootters1998} W.~K.~Wootters, ``Entanglement of formation of an arbitrary state of two qubits,'' \emph{Phys.\ Rev.\ Lett.} \textbf{80}, 2245--2248 (1998).
+\bibitem{Hensen2015} B.~Hensen \emph{et al.}, ``Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres,'' \emph{Nature} \textbf{526}, 682--686 (2015).
+\bibitem{Rosenfeld2017} W.~Rosenfeld \emph{et al.}, ``Event-ready Bell test using entangled atoms simultaneously closing detection and locality loopholes,'' \emph{Phys.\ Rev.\ Lett.} \textbf{119}, 010402 (2017).
+\bibitem{Storz2023} S.~Storz \emph{et al.}, ``Loophole-free Bell inequality violation with superconducting circuits,'' \emph{Nature} \textbf{617}, 265--270 (2023).
+\bibitem{Fein2019} Y.~Y.~Fein \emph{et al.}, ``Quantum superposition of molecules beyond 25 kDa,'' \emph{Nature Phys.} \textbf{15}, 1242--1245 (2019).
+\bibitem{Diosi1989} L.~Di\'osi, ``Models for universal reduction of macroscopic quantum fluctuations,'' \emph{Phys.\ Rev.\ A} \textbf{40}, 1165--1174 (1989).
+\bibitem{Penrose1996} R.~Penrose, ``On gravity's role in quantum state reduction,'' \emph{Gen.\ Rel.\ Grav.} \textbf{28}, 581--600 (1996).
+\bibitem{Bose2017} S.~Bose, A.~Mazumdar \emph{et al.}, ``Spin entanglement witness for quantum gravity,'' \emph{Phys.\ Rev.\ Lett.} \textbf{119}, 240401 (2017) [first presented at ICTS Bengaluru, Dec.\ 2016].
+\bibitem{Marletto2017} C.~Marletto and V.~Vedral, ``Gravitationally induced entanglement between two massive particles is sufficient evidence of quantum effects in gravity,'' \emph{Phys.\ Rev.\ Lett.} \textbf{119}, 240402 (2017).
+
+\end{thebibliography}
+
+\end{document}

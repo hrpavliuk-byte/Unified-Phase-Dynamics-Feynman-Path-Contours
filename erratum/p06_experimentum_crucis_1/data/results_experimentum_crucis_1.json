@@ -1,0 +1,209 @@
+{
+  "paper": "Pavliuk_2026_Experimentum_Crucis_1",
+  "version": "5.0.0",
+  "concept_doi": "10.5281/zenodo.24339964",
+  "seven_empirical_bounds": {
+    "parameters": {
+      "r_loc_m": 2.05e-13,
+      "Omega_c_rad_s": 1000000.0,
+      "T_n_K": 2.7255
+    },
+    "bounds": {
+      "Donadi2021_HPGe_Lorentzian_margin": 1.2628412794110008e+23,
+      "XENONnT_keV_Lorentzian_margin": 218218973082220.84,
+      "EarthHeat_Davies2010_colored_margin": 481890018618.9964,
+      "Fadel2023_sapphire_cat_margin": 3306.4516129032263,
+      "LISAPathfinder_Armano2018_margin": 116.4313046039364,
+      "Vinante2020_cantilever_margin": 29162686.123465132,
+      "dDP_friction_2024_margin": 454249999999.99994
+    },
+    "markovian_diagnostics": {
+      "r0_donadi_m": 5.4e-11,
+      "donadi_markov_excess": 18277622.205133405,
+      "r0_xenonnt_m": 4.5e-10,
+      "omega_kev_rad_s": 1.5192674488095104e+18,
+      "xenonnt_markov_excess": 10577327665.007761,
+      "earth_markov_W_per_kg": 1.1523525670679027e-07,
+      "earth_markov_excess": 14642.34519781325,
+      "s_aa_lpf_3d_m2_s4_Hz": 2.600331594925409e-32,
+      "s_aa_lpf_lim_m2_s4_Hz": 3.0276000000000003e-30,
+      "omega_c_max_earth_lorentz_rad_s": 694182986408.4803,
+      "omega_c_max_xenonnt_lorentz_rad_s": 14772236563304.178
+    },
+    "ALL_7_BOUNDS_PASSED": true
+  },
+  "legacy_erratum_audit": {
+    "legacy_M_kg": 5.204e-18,
+    "legacy_M_amu_exact": 3133922052.5870166,
+    "legacy_R_nm": 81.10103500607626,
+    "legacy_N_Si_atoms": 112018096.36474481,
+    "legacy_tau_uniform_sphere_s": 3943.129242415013,
+    "legacy_tau_incoherent_nuclear_s": 1116494.696295688,
+    "unitary_core_DeltaC_81nm": 4.765134999522276e-38,
+    "Si28_asymptotic_R_um": 1.0670741497274634,
+    "Si28_asymptotic_M_kg": 1.185337147622555e-14,
+    "Si28_asymptotic_M_amu": 7138267153506.758,
+    "Si28_touching_R_um": 1.1885329883285574,
+    "Si28_touching_M_kg": 1.6379167292947906e-14,
+    "Si28_touching_M_amu": 9863765100380.75
+  },
+  "budgets_21ch": {
+    "Os192_1e16": {
+      "material": "192Os (SC, Tc=0.66K)",
+      "rho": 22590.0,
+      "R_nm": 478.97466609386004,
+      "d_nm": 957.9493321877201,
+      "M_kg": 1.039782419666959e-14,
+      "M_amu": 6261716093171.733,
+      "tau_DP_ms": 10.000000000000044,
+      "Gamma_DP": 99.99999999999956,
+      "channels_s_inv": {
+        "ch01_gas_He4_collisions": 0.37967111210627796,
+        "ch02_bb_scattering": 2.1935538423125517e-32,
+        "ch03_bb_emission": 5.432121391518468e-21,
+        "ch04_bb_absorption": 5.432121391518468e-21,
+        "ch05_optical_recoil": 0.0,
+        "ch06_magnetic_flux_johnson": 2e-05,
+        "ch07_cosmic_muons": 7.207339159653388e-11,
+        "ch08_to_21_seismic_patch_casimir_floor": 8e-05,
+        "ch_redshift_horizontal_null": 0.0
+      },
+      "Gamma_env_total": 0.37977111217835136,
+      "tau_env_s": 2.6331649984224486,
+      "SNR": 263.31649984224373
+    },
+    "Pb208_1e16": {
+      "material": "208Pb (SC, Tc=7.19K)",
+      "rho": 11340.0,
+      "R_nm": 631.0064723177336,
+      "d_nm": 1262.0129446354672,
+      "M_kg": 1.1934469131621432e-14,
+      "M_amu": 7187105303133.633,
+      "tau_DP_ms": 10.000000000000044,
+      "Gamma_DP": 99.99999999999956,
+      "channels_s_inv": {
+        "ch01_gas_He4_collisions": 0.6589464088384017,
+        "ch02_bb_scattering": 1.9902996347090657e-31,
+        "ch03_bb_emission": 2.1556379427252144e-20,
+        "ch04_bb_absorption": 2.1556379427252144e-20,
+        "ch05_optical_recoil": 0.0,
+        "ch06_magnetic_flux_johnson": 2e-05,
+        "ch07_cosmic_muons": 1.2508853334105042e-10,
+        "ch08_to_21_seismic_patch_casimir_floor": 8e-05,
+        "ch_redshift_horizontal_null": 0.0
+      },
+      "Gamma_env_total": 0.6590464089634902,
+      "tau_env_s": 1.517343826473073,
+      "SNR": 151.73438264730663
+    },
+    "Si28_1e14": {
+      "material": "28Si (legacy 1e-14)",
+      "rho": 2329.0,
+      "R_nm": 1188.5329883285574,
+      "d_nm": 2377.065976657115,
+      "M_kg": 1.6379167292947906e-14,
+      "M_amu": 9863765100380.75,
+      "tau_DP_ms": 10.000000000000044,
+      "Gamma_DP": 99.99999999999956,
+      "channels_s_inv": {
+        "ch01_gas_He4_collisions": 233.77870486126267,
+        "ch02_bb_scattering": 3.153100944053466e-29,
+        "ch03_bb_emission": 5.110494807061754e-19,
+        "ch04_bb_absorption": 5.110494807061754e-19,
+        "ch05_optical_recoil": 0.01,
+        "ch06_magnetic_flux_johnson": 1e-06,
+        "ch07_cosmic_muons": 4.4378472854895116e-10,
+        "ch08_to_21_seismic_patch_casimir_floor": 0.001,
+        "ch_redshift_horizontal_null": 0.0
+      },
+      "Gamma_env_total": 233.78970586170647,
+      "tau_env_s": 0.004277348296043153,
+      "SNR": 0.4277348296043134
+    },
+    "Si28_1e16": {
+      "material": "28Si (cryo 1e-16)",
+      "rho": 2329.0,
+      "R_nm": 1188.5329883285574,
+      "d_nm": 2377.065976657115,
+      "M_kg": 1.6379167292947906e-14,
+      "M_amu": 9863765100380.75,
+      "tau_DP_ms": 10.000000000000044,
+      "Gamma_DP": 99.99999999999956,
+      "channels_s_inv": {
+        "ch01_gas_He4_collisions": 2.3377870486126264,
+        "ch02_bb_scattering": 3.153100944053466e-29,
+        "ch03_bb_emission": 5.110494807061754e-19,
+        "ch04_bb_absorption": 5.110494807061754e-19,
+        "ch05_optical_recoil": 0.01,
+        "ch06_magnetic_flux_johnson": 1e-06,
+        "ch07_cosmic_muons": 4.4378472854895116e-10,
+        "ch08_to_21_seismic_patch_casimir_floor": 0.001,
+        "ch_redshift_horizontal_null": 0.0
+      },
+      "Gamma_env_total": 2.3487880490564113,
+      "tau_env_s": 0.42575148506981475,
+      "SNR": 42.57514850698129
+    }
+  },
+  "internal_phonon_freezing_192Os": {
+    "c_L_m_s": 5480.0,
+    "nu_1_GHz": 5.720553077149739,
+    "hbar_omega_over_kBT_10mK": 27.454324714512914,
+    "n_thermal_10mK": 1.193268763421186e-12
+  },
+  "fingerprint_and_1000shot_mc": {
+    "three_point_scan_192Os": [
+      {
+        "R_nm": 300.0,
+        "M_amu": 1538577960009.4138,
+        "Gamma_DP": 9.63925694244411,
+        "tau_DP_ms": 103.7424363694202,
+        "Gamma_env": 0.14904467366392454,
+        "SNR": 64.67360896223184
+      },
+      {
+        "R_nm": 479.0,
+        "M_amu": 6262709728929.146,
+        "Gamma_DP": 100.026448774846,
+        "tau_DP_ms": 9.997355821868119,
+        "Gamma_env": 0.3798112763347166,
+        "SNR": 263.35829136019544
+      },
+      {
+        "R_nm": 650.0,
+        "M_amu": 15649332306206.857,
+        "Gamma_DP": 460.26088322156625,
+        "tau_DP_ms": 2.1726808348355933,
+        "Gamma_env": 0.699312495811201,
+        "SNR": 658.1619604661355
+      }
+    ],
+    "scaling_slope_Gamma_DP_vs_R": 5.0,
+    "scaling_slope_Gamma_env_vs_R": 1.9993169114699902,
+    "mc_1000_shots": {
+      "t_hold_ms": 15.0,
+      "n_shots": 1000,
+      "V_true_Channel_III": 0.2040325967919703,
+      "V_true_Unitary_GR": 0.9147735066316294,
+      "V_measured_Channel_III": 0.18599999999999994,
+      "V_measured_Unitary_GR": 0.9259999999999999,
+      "SE_Channel_III": 0.031070951063654297,
+      "SE_Unitary_GR": 0.011938341593370502,
+      "detection_significance_sigma": 22.23186776745494
+    }
+  },
+  "qgem_discriminator": {
+    "D_qgem_um": 10.95794933218772,
+    "Omega_QGEM_rad_s": 6.244320924001,
+    "t_QGEM_pi_s": 0.5031119783601452,
+    "ratio_Gamma_DP_over_Omega_QGEM": 16.014551656951888
+  },
+  "trl_hierarchy": {
+    "arndt_interferometry_record_amu": 170000.0,
+    "vienna_eth_cooling_range_amu": [
+      100000000.0,
+      1000000000.0
+    ],
+    "mass_gap_decades_Os192_vs_Arndt": 7.566244451394152
+  }
+}

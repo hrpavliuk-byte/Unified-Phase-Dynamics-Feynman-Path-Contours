@@ -491,7 +491,7 @@ def make_figure(res: dict) -> Path:
     ax.text(
         0.50, 0.08,
         f"$\\tau_1 = 0$ is UNSTABLE $\\Rightarrow$ rolls to $\\tau_1 = \\pm\\frac{{1}}{{2}}$!\n"
-        f"Exact $\\mathbb{{Z}}_2^{{\\mathrm{{CP}}}}$ twin degeneracy ($1.4\\times 10^{{-15}}$) [NO-GO]\n"
+        f"Exact $\\mathbb{{Z}}_2^{{\\mathrm{{CP}}}}$ twin degeneracy ($1.4\\times 10^{{-15}}$, no CP-even bias)\n"
         f"Inflation ($M_{{\\mathrm{{GUT}}}}/H_{{\\mathrm{{inf}}}}=255$) dilutes walls by $10^{{-74}}$;\n"
         r"observed $J_{\mathrm{CP}}^{\mathrm{CKM}} > 0$ fixes our Hubble vacuum!",
         transform=ax.transAxes, ha="center", va="bottom", fontsize=6.6,
