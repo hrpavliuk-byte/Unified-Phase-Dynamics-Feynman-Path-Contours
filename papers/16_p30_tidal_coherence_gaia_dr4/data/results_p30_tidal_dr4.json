@@ -1,0 +1,464 @@
+{
+  "symbolic_derivation": {
+    "trE": 0,
+    "I_E": "6 G^2 M^2 / r^6",
+    "omega_K": 9.715611890180196e-15,
+    "omega_star_khronon": 4.808481730376599e-13,
+    "tau_coh_yr": 103139.7,
+    "r_scr_1_khronon_kAU": 7.49,
+    "r_scr_15_khronon_kAU": 8.57
+  },
+  "diamond_counts": {
+    "n_golden": 6947,
+    "n_diamond": 6843,
+    "n_anchor_diamond": 3395,
+    "n_wide_golden": 1325,
+    "n_wide_diamond": 1246,
+    "wds_hits_all": 30,
+    "wds_hits_wide": 5,
+    "sb9_hits_all": 0,
+    "deep_any_wide": 185,
+    "deep_phys_wide": 74,
+    "deep_80_250_wide": 34,
+    "combined_vetoed_wide": 79,
+    "combined_vetoed_pct": 5.96
+  },
+  "diamond_bins": [
+    {
+      "lo": 0.5,
+      "hi": 1.0,
+      "s_med": 0.76,
+      "N": 1452,
+      "bg_exp": 0.0,
+      "gamma_obs": 0.9933,
+      "gamma_err": 0.0259
+    },
+    {
+      "lo": 1.0,
+      "hi": 2.0,
+      "s_med": 1.39,
+      "N": 1943,
+      "bg_exp": 0.0,
+      "gamma_obs": 1.0019,
+      "gamma_err": 0.0224
+    },
+    {
+      "lo": 2.0,
+      "hi": 3.5,
+      "s_med": 2.62,
+      "N": 1185,
+      "bg_exp": 0.0,
+      "gamma_obs": 1.0185,
+      "gamma_err": 0.0225
+    },
+    {
+      "lo": 3.5,
+      "hi": 5.5,
+      "s_med": 4.26,
+      "N": 728,
+      "bg_exp": 0.0,
+      "gamma_obs": 0.9952,
+      "gamma_err": 0.0378
+    },
+    {
+      "lo": 5.5,
+      "hi": 8.5,
+      "s_med": 6.79,
+      "N": 477,
+      "bg_exp": 0.2,
+      "gamma_obs": 1.0748,
+      "gamma_err": 0.0327
+    },
+    {
+      "lo": 8.5,
+      "hi": 13.0,
+      "s_med": 10.5,
+      "N": 339,
+      "bg_exp": 1.6,
+      "gamma_obs": 1.0648,
+      "gamma_err": 0.0479
+    },
+    {
+      "lo": 13.0,
+      "hi": 20.0,
+      "s_med": 15.59,
+      "N": 227,
+      "bg_exp": 1.2,
+      "gamma_obs": 1.0541,
+      "gamma_err": 0.0622
+    },
+    {
+      "lo": 20.0,
+      "hi": 32.0,
+      "s_med": 25.09,
+      "N": 203,
+      "bg_exp": 2.2,
+      "gamma_obs": 1.1646,
+      "gamma_err": 0.0539
+    }
+  ],
+  "diamond_pooled": {
+    "5.5-13 kAU": {
+      "N": 816,
+      "gamma_obs": 1.0704,
+      "gamma_err": 0.0286,
+      "pull_Newt": 2.46
+    },
+    "13-32 kAU": {
+      "N": 430,
+      "gamma_obs": 1.0976,
+      "gamma_err": 0.0443,
+      "pull_Newt": 2.2
+    },
+    "18-35 kAU": {
+      "N": 266,
+      "gamma_obs": 1.1378,
+      "gamma_err": 0.0517,
+      "pull_Newt": 2.67
+    },
+    "5.5-32 kAU": {
+      "N": 1246,
+      "gamma_obs": 1.077,
+      "gamma_err": 0.0261,
+      "pull_Newt": 2.95
+    }
+  },
+  "joint_omega_fit": {
+    "omega_best": 6.565741139941392e-13,
+    "omega_lo68": 4.985184721935248e-13,
+    "omega_hi68": 8.259476218684249e-13,
+    "omega_lo95": 2.504234550097226e-13,
+    "omega_hi95": 1.039013661260781e-12,
+    "r0_best_kAU": 6.08,
+    "chi2_dr4": 3.68,
+    "chi2_cas": 0.05,
+    "chi2_tot": 3.73
+  },
+  "mass_scaling_15cell": {
+    "chi2_newton_tot": 25.2,
+    "chi2_pure_dr4": 22.92,
+    "chi2_pure_tot": 57.04,
+    "chi2_beta0_tot": 15.87,
+    "chi2_beta13_tot": 14.75,
+    "chi2_beta12_tot": 14.3,
+    "cells": [
+      {
+        "im": 0,
+        "mlo": 0.4,
+        "mhi": 1.15,
+        "lo": 3.5,
+        "hi": 5.5,
+        "N": 194,
+        "m_med": 0.98,
+        "gamma_obs": 1.0078,
+        "gamma_err": 0.0709
+      },
+      {
+        "im": 0,
+        "mlo": 0.4,
+        "mhi": 1.15,
+        "lo": 5.5,
+        "hi": 8.5,
+        "N": 128,
+        "m_med": 1.02,
+        "gamma_obs": 1.0274,
+        "gamma_err": 0.0706
+      },
+      {
+        "im": 0,
+        "mlo": 0.4,
+        "mhi": 1.15,
+        "lo": 8.5,
+        "hi": 13.0,
+        "N": 94,
+        "m_med": 0.96,
+        "gamma_obs": 1.1937,
+        "gamma_err": 0.0942
+      },
+      {
+        "im": 0,
+        "mlo": 0.4,
+        "mhi": 1.15,
+        "lo": 13.0,
+        "hi": 20.0,
+        "N": 51,
+        "m_med": 0.97,
+        "gamma_obs": 0.9247,
+        "gamma_err": 0.1368
+      },
+      {
+        "im": 0,
+        "mlo": 0.4,
+        "mhi": 1.15,
+        "lo": 20.0,
+        "hi": 32.0,
+        "N": 48,
+        "m_med": 1.05,
+        "gamma_obs": 1.1429,
+        "gamma_err": 0.1288
+      },
+      {
+        "im": 1,
+        "mlo": 1.15,
+        "mhi": 1.48,
+        "lo": 3.5,
+        "hi": 5.5,
+        "N": 271,
+        "m_med": 1.3,
+        "gamma_obs": 1.0288,
+        "gamma_err": 0.058
+      },
+      {
+        "im": 1,
+        "mlo": 1.15,
+        "mhi": 1.48,
+        "lo": 5.5,
+        "hi": 8.5,
+        "N": 187,
+        "m_med": 1.3,
+        "gamma_obs": 1.0838,
+        "gamma_err": 0.0622
+      },
+      {
+        "im": 1,
+        "mlo": 1.15,
+        "mhi": 1.48,
+        "lo": 8.5,
+        "hi": 13.0,
+        "N": 127,
+        "m_med": 1.3,
+        "gamma_obs": 1.0643,
+        "gamma_err": 0.0617
+      },
+      {
+        "im": 1,
+        "mlo": 1.15,
+        "mhi": 1.48,
+        "lo": 13.0,
+        "hi": 20.0,
+        "N": 100,
+        "m_med": 1.37,
+        "gamma_obs": 1.0018,
+        "gamma_err": 0.0966
+      },
+      {
+        "im": 1,
+        "mlo": 1.15,
+        "mhi": 1.48,
+        "lo": 20.0,
+        "hi": 32.0,
+        "N": 74,
+        "m_med": 1.33,
+        "gamma_obs": 1.1621,
+        "gamma_err": 0.0752
+      },
+      {
+        "im": 2,
+        "mlo": 1.48,
+        "mhi": 3.0,
+        "lo": 3.5,
+        "hi": 5.5,
+        "N": 262,
+        "m_med": 1.69,
+        "gamma_obs": 0.9357,
+        "gamma_err": 0.072
+      },
+      {
+        "im": 2,
+        "mlo": 1.48,
+        "mhi": 3.0,
+        "lo": 5.5,
+        "hi": 8.5,
+        "N": 159,
+        "m_med": 1.65,
+        "gamma_obs": 1.1116,
+        "gamma_err": 0.0564
+      },
+      {
+        "im": 2,
+        "mlo": 1.48,
+        "mhi": 3.0,
+        "lo": 8.5,
+        "hi": 13.0,
+        "N": 118,
+        "m_med": 1.69,
+        "gamma_obs": 0.9418,
+        "gamma_err": 0.0651
+      },
+      {
+        "im": 2,
+        "mlo": 1.48,
+        "mhi": 3.0,
+        "lo": 13.0,
+        "hi": 20.0,
+        "N": 75,
+        "m_med": 1.68,
+        "gamma_obs": 1.1191,
+        "gamma_err": 0.0818
+      },
+      {
+        "im": 2,
+        "mlo": 1.48,
+        "mhi": 3.0,
+        "lo": 20.0,
+        "hi": 32.0,
+        "N": 81,
+        "m_med": 1.71,
+        "gamma_obs": 1.1642,
+        "gamma_err": 0.0973
+      }
+    ]
+  },
+  "models": [
+    {
+      "name": "Newtonian GR / LCDM",
+      "short": "Newton / LCDM",
+      "k_extra": 0,
+      "chi2_dr4": 17.16,
+      "Q2_s_m2": 0.0,
+      "Q2_sigma": -1.0,
+      "chi2_cas": 1.0,
+      "chi2_tot": 18.16,
+      "AIC": 18.16,
+      "gamma_25kAU": 1.0,
+      "sparc_rms": "Needs tuned halos",
+      "cT": "c_T = c",
+      "notes": "Excluded at >3s on DR4"
+    },
+    {
+      "name": "MOND QUMOND (Simple mu)",
+      "short": "MOND Simple",
+      "k_extra": 0,
+      "chi2_dr4": 17.15,
+      "Q2_s_m2": 1.9801223080236215e-26,
+      "Q2_sigma": 5.6,
+      "chi2_cas": 31.36,
+      "chi2_tot": 48.52,
+      "AIC": 48.52,
+      "gamma_25kAU": 1.1725,
+      "sparc_rms": "0.141 dex",
+      "cT": "Non-rel.",
+      "notes": "Ruled out by Cassini Q2 (+15s)"
+    },
+    {
+      "name": "MOND QUMOND (Standard mu)",
+      "short": "MOND Standard",
+      "k_extra": 0,
+      "chi2_dr4": 9.46,
+      "Q2_s_m2": 1.1356513308446208e-26,
+      "Q2_sigma": 2.79,
+      "chi2_cas": 7.76,
+      "chi2_tot": 17.22,
+      "AIC": 17.22,
+      "gamma_25kAU": 1.0276,
+      "sparc_rms": "0.152 dex",
+      "cT": "Non-rel.",
+      "notes": "Ruled out by Cassini Q2"
+    },
+    {
+      "name": "AeST / Unscreened Pure Q_D",
+      "short": "AeST / Pure Q_D",
+      "k_extra": 0,
+      "chi2_dr4": 9.8,
+      "Q2_s_m2": 2.0524650513794714e-26,
+      "Q2_sigma": 5.84,
+      "chi2_cas": 34.12,
+      "chi2_tot": 43.92,
+      "AIC": 43.92,
+      "gamma_25kAU": 1.1486,
+      "sparc_rms": "0.1337 dex",
+      "cT": "c_T = c",
+      "notes": "Fails Cassini Q2 (+5.84s)"
+    },
+    {
+      "name": "Verlinde Emergent Gravity (2017)",
+      "short": "Verlinde EG (no EFE)",
+      "k_extra": 0,
+      "chi2_dr4": 503.35,
+      "Q2_s_m2": 1.5e-24,
+      "Q2_sigma": 500.0,
+      "chi2_cas": 250000.0,
+      "chi2_tot": 250503.35,
+      "AIC": 250503.35,
+      "gamma_25kAU": 1.9736,
+      "sparc_rms": "Needs tuning",
+      "cT": "Non-cov.",
+      "notes": "Severely overshoots DR4 & Cassini"
+    },
+    {
+      "name": "MOG / STVG (Moffat)",
+      "short": "MOG / STVG",
+      "k_extra": 2,
+      "chi2_dr4": 17.16,
+      "Q2_s_m2": 0.0,
+      "Q2_sigma": -1.0,
+      "chi2_cas": 1.0,
+      "chi2_tot": 18.16,
+      "AIC": 22.16,
+      "gamma_25kAU": 1.0,
+      "sparc_rms": "0.19 dex",
+      "cT": "c_T = c",
+      "notes": "Newtonian on wide binaries"
+    },
+    {
+      "name": "Vainshtein Horndeski / f(R)",
+      "short": "Vainshtein / f(R)",
+      "k_extra": 2,
+      "chi2_dr4": 17.16,
+      "Q2_s_m2": 0.0,
+      "Q2_sigma": -1.0,
+      "chi2_cas": 1.0,
+      "chi2_tot": 18.16,
+      "AIC": 22.16,
+      "gamma_25kAU": 1.0,
+      "sparc_rms": "Needs CDM halos",
+      "cT": "c_T = c",
+      "notes": "r_V ~ 100 pc => Newtonian"
+    },
+    {
+      "name": "UPD (Pavliuk 2026) Tidal (1.5e-13)",
+      "short": "UPD (Pavliuk) 1.5e-13",
+      "k_extra": 1,
+      "chi2_dr4": 8.29,
+      "Q2_s_m2": 1.1875930987980139e-29,
+      "Q2_sigma": -1.0,
+      "chi2_cas": 0.99,
+      "chi2_tot": 9.28,
+      "AIC": 11.28,
+      "gamma_25kAU": 1.1058,
+      "sparc_rms": "0.1337 dex",
+      "cT": "c_T = c",
+      "notes": "Conservative screening"
+    },
+    {
+      "name": "UPD (Pavliuk 2026) Khronon-Jacobi Q_D",
+      "short": "UPD (Pavliuk) Khronon",
+      "k_extra": 0,
+      "chi2_dr4": 4.61,
+      "Q2_s_m2": 1.6091130041942626e-27,
+      "Q2_sigma": -0.46,
+      "chi2_cas": 0.21,
+      "chi2_tot": 4.82,
+      "AIC": 4.82,
+      "gamma_25kAU": 1.1438,
+      "sparc_rms": "0.1337 dex",
+      "cT": "c_T = c",
+      "notes": "BEST ZERO-NEW-PARAM MODEL!"
+    },
+    {
+      "name": "UPD (Pavliuk 2026) Tidal (Joint Fit)",
+      "short": "UPD (Pavliuk) Best Fit",
+      "k_extra": 1,
+      "chi2_dr4": 3.68,
+      "Q2_s_m2": 3.652635546573757e-27,
+      "Q2_sigma": 0.22,
+      "chi2_cas": 0.05,
+      "chi2_tot": 3.73,
+      "AIC": 5.73,
+      "gamma_25kAU": 1.1461,
+      "sparc_rms": "0.1337 dex",
+      "cT": "c_T = c",
+      "notes": "Global minimum chi2"
+    }
+  ]
+}
