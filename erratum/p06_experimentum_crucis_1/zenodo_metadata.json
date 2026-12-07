@@ -1,10 +1,10 @@
 {
   "metadata": {
-    "title": "Experimentum Crucis 1: Seven-Bound Channel III Synthesis, Legacy Erratum Audit, Superconducting Meissner 192Os/208Pb Interferometry, and Tier-1 vs. Tier-2 Unitary Experimental Hierarchy",
+    "title": "Experimentum Crucis 1: Cryogenic Meissner-Trap Flux Dynamics, Seven-Bound Empirical Safety Audit, Surface-Spin Echo, and the Unshielded R = 8 um 208Pb Zero-Field Free-Fall QGEM Regime",
     "upload_type": "publication",
     "publication_type": "article",
-    "version": "5.0.0",
-    "publication_date": "2026-12-03",
+    "version": "6.0.0",
+    "publication_date": "2026-12-07",
     "language": "eng",
     "license": "cc-by-4.0",
     "access_right": "open",
@@ -18,14 +18,15 @@
     "keywords": [
       "Unified Phase Dynamics",
       "Experimentum Crucis 1",
-      "XENONnT Bound",
-      "Gravitational Decoherence",
-      "Colored Dissipative Diosi-Penrose",
-      "Superconducting Meissner Levitation",
-      "192Os Microsphere Interferometry",
-      "QGEM Entanglement Fork"
+      "Cryogenic Meissner Levitation",
+      "QGEM Gravitational Entanglement",
+      "Surface Unpaired-Spin Dephasing",
+      "Anderson-Kim Flux Creep",
+      "SQUID Displacement Sensitivity",
+      "XENONnT Collapse Bound",
+      "208Pb Zero-Field Free-Fall Interferometry"
     ],
-    "description": "Unified Phase Dynamics (5.0.0) edition of Experimentum Crucis 1 establishing the core strictly unitary Master-Functional baseline (zero 10 ms spontaneous collapse, Delta C = 4.77e-38 for 81.1 nm 28Si, positive QGEM entanglement), upgrading the empirical safety audit to seven primary bounds by adding XENONnT (R_0 > 4.5e-10 m: Markovian white noise at 205 fm excluded by 1.06e10x, colored Omega_c = 10^6 rad/s passes by 2.18e14x; 7/7 PASS, min LISA Pathfinder 116.4x), documenting the explicit legacy 81.1 nm 28Si erratum (3.134e9 amu, tau_sphere = 3943 s, tau_nuc = 1.12e6 s vs 1.067/1.189 um microsphere), 21-channel cryo-XHV Meissner 192Os (SNR 263.3:1) and 208Pb (151.7:1) noise budgets, R^5.000 vs R^1.999 fingerprint, 1,000-shot MC (22.2 sigma), QGEM fork, and honest 2025-2026 TRL positioning Tier-1 astrophysical tests (DESI/Euclid/LSST, Gaia DR4, clusters/JWST) ahead of the Tier-2 EC1+QGEM laboratory discriminator.",
+    "description": "Version 6.0.0 edition of Experimentum Crucis 1 (Permanent Concept DOI 10.5281/zenodo.24339964, superseding Versions 1.0-5.0) within Unified Phase Dynamics (Core Treatise v2.3.0, Concept DOI 10.5281/zenodo.24747001). Unifies: (1) the core strictly unitary Master Functional baseline governed by the double-quartic Anselmi-Piva fakeon propagator (zero spontaneous collapse, positive QGEM entanglement) versus the optional colored, dissipative non-Markovian gravitational-collapse extension (r_loc = 205 fm, Omega_c = 10^6 rad/s, T_n = 2.7255 K); (2) a seven-bound empirical safety audit ruling out Markovian white-noise collapse at 205 fm by 1.83e7x (Gran Sasso HPGe), 1.06e10x (XENONnT keV X-rays, R_0 > 0.45 nm), and 1.46e4x (Earth heat) while clearing 7/7 bounds in the colored dissipative model down to LISA Pathfinder (116.4x), together with formal retirement of the legacy 81.1 nm 28Si mass erratum (3.134e9 amu, tau_sphere = 3943 s) and Version 5.0.0 static sub-micron 192Os/208Pb traps; (3) four millikelvin solid-state Meissner-trap noise models (Anderson-Kim flux creep, 1/f flux-driven heating, paramagnetic surface unpaired-spin dephasing under B_op < (2/3) B_c vs. exact zero-field Hahn-echo ln(2) variance, and single-turn SQUID scaling); (4) two electromagnetic no-go constraints ruling out uniform free-fall bias fields (B_res <= 1.41 nT required) and collinear conducting Faraday plates (picometer stability required); and (5) the resulting unshielded zero-field free-fall QGEM regime with two Type-I 208Pb spheres (R = 8.0 um, D = 200 um, d = 16 um, no plate), achieving differential Casimir-Polder ratio 0.27 < 1, t_pi = 0.130 ms (drop 0.083 um), optional collapse contrast 4,268x, and entanglement visibility V_QGEM = 87.2% at G_stray = 1e-6 T/m (94.6% at 1e-7 T/m), conditional on undemonstrated coherent splitting and interferometric witness readout.",
     "related_identifiers": [
       {
         "identifier": "10.5281/zenodo.24339964",
@@ -38,12 +39,7 @@
         "scheme": "doi"
       },
       {
-        "identifier": "10.5281/zenodo.24348874",
-        "relation": "references",
-        "scheme": "doi"
-      },
-      {
-        "identifier": "10.5281/zenodo.24338193",
+        "identifier": "10.5281/zenodo.24799502",
         "relation": "references",
         "scheme": "doi"
       },
@@ -53,12 +49,7 @@
         "scheme": "doi"
       },
       {
-        "identifier": "10.5281/zenodo.24293793",
-        "relation": "references",
-        "scheme": "doi"
-      },
-      {
-        "identifier": "10.5281/zenodo.24553270",
+        "identifier": "10.5281/zenodo.24885830",
         "relation": "references",
         "scheme": "doi"
       },

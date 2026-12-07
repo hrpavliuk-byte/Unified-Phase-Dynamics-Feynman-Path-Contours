@@ -1,321 +1,608 @@
 \documentclass[11pt,a4paper]{article}
-
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=1.95cm,headheight=14pt]{geometry}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.05cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,bm}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{xcolor}
-\usepackage{tcolorbox}
-\usepackage{float}
-\usepackage[section]{placeins}
-\usepackage{enumitem}
-\usepackage{fancyhdr}
-\usepackage[hyphens]{url}
-\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{hyperref}
+\usepackage[most]{tcolorbox}
+\usepackage{microtype}
+\usepackage{caption}
+\emergencystretch=2em
 
-\emergencystretch=2.5em
-\input{numbers_experimentum_crucis_1.tex}
+\definecolor{updblue}{RGB}{0,75,135}
+\definecolor{updteal}{RGB}{0,120,120}
+\definecolor{updbg}{RGB}{245,248,252}
 
-\renewcommand{\topfraction}{0.92}
-\renewcommand{\bottomfraction}{0.85}
-\renewcommand{\textfraction}{0.08}
-\renewcommand{\floatpagefraction}{0.75}
-\setcounter{topnumber}{4}
-\setcounter{bottomnumber}{3}
-\setcounter{totalnumber}{6}
-
-\definecolor{updNavy}{RGB}{20,52,92}
-\definecolor{updSlate}{RGB}{65,78,94}
-\definecolor{updBoxBg}{RGB}{245,248,252}
-
-\newtcolorbox{epistemicbox}[1]{
-  colback=updBoxBg,
-  colframe=updNavy,
-  fonttitle=\bfseries\small,
-  title=#1,
-  boxrule=0.6pt,
-  arc=2pt,
-  left=6pt,right=6pt,top=5pt,bottom=5pt
+\hypersetup{
+  colorlinks=true,
+  linkcolor=updblue,
+  citecolor=updteal,
+  urlcolor=updblue,
+  pdftitle={Experimentum Crucis 1: Cryogenic Meissner-Trap Flux Dynamics, Seven-Bound Empirical Safety Audit, Surface-Spin Echo, and the Unshielded 8 um 208Pb Zero-Field Free-Fall QGEM Regime of Unified Phase Dynamics},
+  pdfauthor={Hryhorii Pavliuk}
 }
 
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{remark}[theorem]{Remark}
+\input{numbers_experimentum_crucis_1.tex}
 
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{updSlate}H. Pavliuk --- Experimentum Crucis 1: Seven-Bound Audit \& Meissner Interferometry}
-\fancyhead[R]{\small\color{updSlate}\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
+\title{\vspace{-1.0cm}\textbf{\Large Experimentum Crucis 1: Cryogenic Meissner-Trap Flux Dynamics,\\
+Seven-Bound Empirical Safety Audit, Surface-Spin Echo,\\
+and the Unshielded $R = 8\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$ Zero-Field Free-Fall QGEM Regime}}
 
+\author{\textbf{Hryhorii Pavliuk}\thanks{Independent Researcher. ORCID: \href{https://orcid.org/0009-0000-0899-3463}{0009-0000-0899-3463}. Contact: \texttt{hrpavliuk@gmail.com}. Repository: \url{https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours}.}}
 
-\title{\vspace{-1.0cm}\textbf{\Large Experimentum Crucis 1: Seven-Bound Channel III Synthesis,\\
-Legacy Erratum Audit, Superconducting Meissner $^{192}\mathrm{Os}$/$^{208}\mathrm{Pb}$\\
-Interferometry, and Tier-1 vs.\ Tier-2 Unitary Experimental Hierarchy}}
-
-\author{\textbf{H. Pavliuk} (Hryhorii Pavliuk)\thanks{ORCID: \href{https://orcid.org/0009-0000-0899-3463}{0009-0000-0899-3463}. Independent Researcher. Dedicated Article Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24339964}{10.5281/zenodo.24339964}. Core Monograph Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}. Repository: \url{https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours}.}}
-
-\date{\vspace{-0.3em}December 3, 2026}
+\date{Version 6.0.0 (December 2026) \\[0.25em]
+\small Permanent Article Concept DOI: \href{https://doi.org/10.5281/zenodo.24339964}{\texttt{10.5281/zenodo.24339964}} (supersedes Versions 1.0--5.0) \\
+Core Research Treatise Concept DOI: \href{https://doi.org/10.5281/zenodo.24747001}{\texttt{10.5281/zenodo.24747001}} (Version 2.3.0)}
 
 \begin{document}
 \maketitle
-\thispagestyle{empty}
 
-\begin{abstract}\small
-\noindent
-Within \emph{Unified Phase Dynamics of Feynman Path Contours} (UPD, Concept DOI~\href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}), the \textbf{core strictly unitary Master Functional} ($\Delta C = GM/(Rc^2) = \ecLegDeltaC$ for an $\ecLegRnm\,\mathrm{nm}$ sphere) predicts \textbf{zero $10\,\mathrm{ms}$ spontaneous collapse} and \textbf{positive Quantum Gravity-Induced Entanglement of Masses (QGEM) gravitational entanglement}. Here we present a unified synthesis for \emph{Experimentum Crucis~1} (EC1, Concept DOI~\href{https://doi.org/10.5281/zenodo.24339964}{10.5281/zenodo.24339964}) as the long-term \textbf{Tier-2 laboratory discriminator} between strictly unitary quantum gravity and optional non-Markovian Channel~III collapse.
-
-Four decisive advances structure the analysis:
-(1)~\textbf{Seven-Bound Empirical Safety Audit (Adding XENONnT):} at $r_{\mathrm{loc}}=\ecRLocFm\,\mathrm{fm}$, Markovian white-noise collapse is ruled out by Gran Sasso HPGe by $\ecDonadiMarkovEx\times$ and by \textbf{XENONnT} ($R_0 > \ecXenonRZeroNm\,\mathrm{nm}$, $\omega_{\mathrm{keV}}=\ecXenonOmegaKeV\,\mathrm{rad\,s}^{-1}$) by $\mathbf{\ecXenonMarkovEx\times}$; endowing optional Channel~III with a colored non-Markovian Lorentzian cutoff ($\Omega_c=\ecOmegaC\,\mathrm{rad\,s}^{-1}$, $T_n=\ecTN\,\mathrm{K}$) clears all seven bounds simultaneously---HPGe ($\ecMarginDonadi\times$), XENONnT ($\ecMarginXenon\times$), Earth heat ($\ecMarginEarth\times$), dDP friction ($\ecMarginFriction\times$), Vinante cantilever ($\ecMarginVinante\times$), Fadel sapphire cat ($\ecMarginFadel\times$), and LISA Pathfinder ($\ecMarginLISA\times$, 7/7 PASS);
-(2)~\textbf{Explicit Legacy Erratum Audit:} for a legacy $\ecLegRnm\,\mathrm{nm}$ $^{28}\mathrm{Si}$ sphere ($M = 5.204\times 10^{-18}\,\mathrm{kg} = \ecLegMamu\,\mathrm{amu}$, $N_{\mathrm{Si}}=\ecLegNSi$, retiring the $1000\times$ unit typo), honest uniform-sphere self-energy gives $\tau_{\mathrm{sphere}}=\ecLegTauSphere\,\mathrm{s}$ and incoherent nuclear summing gives $\tau_{\mathrm{nuc}}=\ecLegTauNuc\,\mathrm{s}$; reaching $\tau_{\mathrm{DP}}=10.0\,\mathrm{ms}$ in $^{28}\mathrm{Si}$ genuinely requires a microsphere ($R=\ecSiAsymRUm\,\mu\mathrm{m}$, $M=\ecSiAsymMamu\,\mathrm{amu}$ at $d\gg 2R$; $R=\ecSiTouchRUm\,\mu\mathrm{m}=\ecSiR\,\mathrm{nm}$, $M=\ecSiMamu\,\mathrm{amu}$ at $d=2R$);
-(3)~\textbf{21-Channel Cryo-XHV Meissner Upgrade \& Orthogonal Discriminators:} compacting to zero-laser superconducting $^{192}\mathrm{Os}$ ($R=\ecOsR\,\mathrm{nm}$, $d=\ecOsD\,\mathrm{nm}$, $M=\ecOsMamu\,\mathrm{amu}$, $\Gamma_{\mathrm{gas}}=\ecOsGas\,\mathrm{s}^{-1}$, $\tau_{\mathrm{env}}=\ecOsTauEnv\,\mathrm{s}$) achieves $\mathrm{SNR}=\ecOsSNR:1$ ($^{208}\mathrm{Pb}$: $R=\ecPbR\,\mathrm{nm}$, $M=\ecPbMamu\,\mathrm{amu}$, $\tau_{\mathrm{env}}=\ecPbTauEnv\,\mathrm{s}$, $\mathrm{SNR}=\ecPbSNR:1$) versus $^{28}\mathrm{Si}$ ($\ecSiSNRLegacy:1$ at $10^{-14}\,\mathrm{mbar}$, $\ecSiSNRCryo:1$ at $10^{-16}\,\mathrm{mbar}$), backed by the $R^{\ecSlopeDP}$ vs.\ $R^{\ecSlopeEnv}$ radius scan ($\tau_{\mathrm{DP}}=\ecScanLowTau\,\mathrm{ms}$ to $\ecScanHighTau\,\mathrm{ms}$), 1,000-shot Bernoulli MC at $t_{\mathrm{hold}}=\ecMCHoldMs\,\mathrm{ms}$ ($V_{\mathrm{ChIII}}=\ecMCVChIII$ vs.\ $V_{\mathrm{Unitary}}=\ecMCVUnit$, $\ecMCSigma\sigma$), and QGEM fork ($D=\ecQGEMDistUm\,\mu\mathrm{m}$, $t_{\mathrm{QGEM},\pi}=\ecQGEMTimeS\,\mathrm{s}$, $\Gamma_{\mathrm{DP}}/\Omega_{\mathrm{QGEM}}=\ecQGEMRatio$); and
-(4)~\textbf{Honest 2025--2026 TRL \& Tier-1 vs.\ Tier-2 Hierarchy:} current matter-wave interferometry ($\sim\ecTrlArndtAmu\,\mathrm{amu}$) lies $\ecTrlGapDecades$ decades below $6.26\times 10^{12}\,\mathrm{amu}$, establishing DESI/Euclid/LSST, Gaia DR4 wide binaries, and galaxy clusters/JWST as \textbf{Tier-1 (2026--2030)} tests of the core unitary theory and EC1+QGEM as the \textbf{Tier-2} laboratory discriminator.
+\begin{abstract}
+\noindent Can millikelvin Meissner-levitated superconducting spheres test Quantum Gravity-Induced Entanglement of Masses (QGEM), and which empirical, solid-state, and electromagnetic constraints govern such an experiment? This Version~6.0.0 edition of \emph{Experimentum Crucis~1} unifies three analyses within Unified Phase Dynamics (UPD). First, we distinguish the strictly unitary path-contour master functional $\mathbf{\Psi}[\Sigma]$---which predicts zero spontaneous collapse and positive gravitational entanglement---from an optional colored, dissipative gravitational-collapse extension ($r_{\mathrm{loc}} = \ecRLocFm\,\mathrm{fm}$, $\Omega_c = \ecOmegaC\,\mathrm{rad\,s}^{-1}$, $T_n = \ecTN\,\mathrm{K}$). A seven-bound empirical safety audit confirms that Markovian white-noise collapse at $\ecRLocFm\,\mathrm{fm}$ is excluded by $\ecDonadiMarkovEx\times$ (Gran Sasso HPGe) and $\ecXenonMarkovEx\times$ (XENONnT keV X-rays), whereas the colored dissipative extension clears all seven bounds down to LISA Pathfinder ($\ecMarginLISA\times$). We also record the formal retirement of two earlier laboratory benchmarks: an $81.1\,\mathrm{nm}$ $^{28}\mathrm{Si}$ estimate affected by a $10^3\times$ mass-unit erratum, and the Version~5.0.0 static sub-micron $^{192}\mathrm{Os}$/$^{208}\mathrm{Pb}$ traps excluded once paramagnetic surface unpaired electron spins are included. Second, we model four millikelvin solid-state bottlenecks---Anderson--Kim vortex flux creep, $1/f$ flux-driven center-of-mass heating, $1/f$ dephasing from surface unpaired spins under the spherical demagnetization bound $B_{\mathrm{op}} < \frac{2}{3}B_c$, and single-turn SQUID pickup scaling---showing that flux noise in a $0.43\,\mathrm{mg}$ trap exceeds any optional gravitational heating by more than five orders of magnitude and that static magnetic traps destroy micron-scale superpositions instantaneously, making free-fall release mandatory. Third, two electromagnetic no-go constraints restrict free-fall geometry: a uniform bias field induces diamagnetic dipole--dipole coupling $\sim 10^{13}\times$ stronger than gravity, requiring $B_{\mathrm{res}} \le \ecFlagBres\,\mathrm{nT}$, while a collinear conducting Faraday plate introduces branch-asymmetric sphere--plate phases requiring picometer plate stability. Removing both the bias field and the shield plate identifies an unshielded, zero-field free-fall regime with two Type-I $^{208}\mathrm{Pb}$ spheres ($R = 8.0\,\mu\mathrm{m}$, spacing $D = 200\,\mu\mathrm{m}$, splitting $d = 16\,\mu\mathrm{m}$), yielding differential Casimir--Polder phase ratio $\Delta\phi_{\mathrm{CP}}/\Delta\phi_{\mathrm{grav}} = \ecFlagCpPhase < 1$, time to maximal entanglement $t_\pi = \ecFlagTpi\,\mathrm{ms}$ (vertical drop $\ecFlagDrop\,\mu\mathrm{m}$), collapse contrast $\Gamma_{\mathrm{coll}} t_\pi = \ecFlagFork\times$, and entanglement visibility $V_{\mathrm{QGEM}} = \ecFlagVis\%$ at stray gradient $G_{\mathrm{stray}} = 10^{-6}\,\mathrm{T/m}$ ($\ecFlagVisGPB\%$ at $10^{-7}\,\mathrm{T/m}$). These visibilities are conditional on coherent $d = 16\,\mu\mathrm{m}$ splitting and interferometric witness readout, neither of which has yet been demonstrated.
 \end{abstract}
 
 \clearpage
 \tableofcontents
-\vspace{0.7em}\hrule\vspace{0.7em}
 
 % ==============================================================================
-\section{Introduction, Core Unitary Baseline, and Legacy Erratum Audit}
-\label{sec:intro}
-
-In the \emph{Unified Phase Dynamics of Feynman Path Contours} (UPD), gauge and gravitational degrees of freedom propagate on a single principal bundle $\mathcal{G}=U(1)_Y\times SU(2)_L\times SU(3)_c\times \mathrm{Spin}(3,1)$ governed by the path-contour master functional $\mathbf{\Psi}[\Sigma]$~\cite{PavliukMonograph,PavliukPaper3}. Ultraviolet finiteness and perturbative $S$-matrix unitarity are established via the double quartic Lee--Wick / Anselmi fakeon propagator $G_{\mathrm{LW}}^{(2)}(k)=[k^2(1+s_{\min}^2 k^4)^2]^{-1}$~\cite{PavliukMonograph,PavliukPaper3}. Crucially, the \textbf{core strictly unitary Master Functional predicts zero spontaneous $10\,\mathrm{ms}$ collapse} and \textbf{positive Quantum Gravity-Induced Entanglement of Masses (QGEM; Bose, Mazumdar \emph{et~al.}~\cite{Bose2017}, first presented at ICTS Bengaluru in Dec.\ 2016, alongside the complementary witness of Marletto \& Vedral~\cite{Marletto2017})}: for a laboratory nanosphere of radius $R=\ecLegRnm\,\mathrm{nm}$ and mass $M = 5.204\times 10^{-18}\,\mathrm{kg}$, the gravitational compactness perturbation is
-\begin{equation}
-  \Delta C \;=\; \frac{G M}{R c^2} \;=\; \ecLegDeltaC \;\ll\; 1,
-  \label{eq:delta_c_unitary}
-\end{equation}
-confirming that strictly unitary UPD introduces no macroscopic wave-function collapse. \emph{Experimentum Crucis~1} (EC1) therefore serves specifically as a decisive binary discriminator between this core unitary quantum-gravity sector and an optional, phenomenological infrared extension---designated \textbf{Channel~III}---encoding colored dissipative Di\'osi--Penrose phase relaxation~\cite{Diosi1989,Penrose1996,Bassi2013}.
-
-\subsection{Explicit Legacy Erratum Audit}
-\label{sec:erratum}
-
-To maintain complete transparency, we explicitly audit and permanently retire two errors present in earlier formulations:
-\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item \textbf{Unit-Conversion Erratum ($1000\times$ mass discrepancy):} Early drafts equated $M = 5.204\times 10^{-18}\,\mathrm{kg}$ to $3.134\times 10^{12}\,\mathrm{amu}$. Direct division by $u = 1.66054\times 10^{-27}\,\mathrm{kg}$ proves $5.204\times 10^{-18}\,\mathrm{kg} = \ecLegMamu\,\mathrm{amu}$ ($R = \ecLegRnm\,\mathrm{nm}$ in $^{28}\mathrm{Si}$, containing $N_{\mathrm{Si}} = \ecLegNSi$ atoms; $3.134\times 10^{12}\,\mathrm{amu}$ actually equals $5.204\times 10^{-15}\,\mathrm{kg}$ and $R = 810.9\,\mathrm{nm}$).
-  \item \textbf{Point-Mass Extrapolation Erratum:} Substituting the nuclear scale $r_{\mathrm{loc}} = \ecRLocFm\,\mathrm{fm}$ into the macroscopic sphere formula $\frac{6}{5}GM^2/(\hbar R)$ is unphysical. Evaluated honestly for the $\ecLegRnm\,\mathrm{nm}$ $^{28}\mathrm{Si}$ nanosphere, the exact uniform-sphere gravitational self-energy ($d\gg 2R$, $f=6/5$) yields $\tau_{\mathrm{sphere}} = \mathbf{\ecLegTauSphere\,\mathrm{s}}$ (not $10\,\mathrm{ms}$), while the incoherent sum over $N_{\mathrm{Si}}$ individual $^{28}\mathrm{Si}$ nuclei ($\Delta E_{G,\mathrm{nuc}} = N_{\mathrm{Si}}\frac{6}{5}Gm_{\mathrm{Si}}^2/r_{\mathrm{loc}} \propto M^1$) gives $\tau_{\mathrm{nuc}} = \mathbf{\ecLegTauNuc\,\mathrm{s}}$.
-\end{enumerate}
-Consequently, achieving $\tau_{\mathrm{DP}} = 10.0\,\mathrm{ms}$ in $^{28}\mathrm{Si}$ genuinely requires a \textbf{microsphere} rather than an $81\,\mathrm{nm}$ nanosphere: $R = \ecSiAsymRUm\,\mu\mathrm{m}$ ($M = \ecSiAsymMamu\,\mathrm{amu}$) at asymptotic separation ($d \gg 2R$, $f = 6/5$), and $R = \ecSiTouchRUm\,\mu\mathrm{m} = \ecSiR\,\mathrm{nm}$ ($M = \ecSiMamu\,\mathrm{amu}$) at touching separation ($d = 2R$, $f = 7/10$).
-
-\begin{epistemicbox}{Scope and Parameter Convention}
-In optional Channel~III, $r_{\mathrm{loc}}=\ecRLocFm\,\mathrm{fm}$ is an external input (lattice zero-point nuclear localization), while $(\Omega_c, T_n)$ are $+2$ free parameters whose microscopic derivation from $\mathbf{\Psi}[\Sigma]$ remains open.
-\end{epistemicbox}
-
+\clearpage
+\section{Introduction: Edition 6.0.0 Scope and Notation}
 % ==============================================================================
-\section{Colored Dissipative 3D Local-Density Channel III Formalism}
-\label{sec:formalism}
 
-For a homogeneous sphere of mass $M$, density $\rho$, and radius $R$ in a horizontal spatial superposition ($\mathbf{d}\perp\mathbf{g}$) of center-of-mass separation $d = 2R\xi$, the exact 3D gravitational self-energy difference is:
-\begin{equation}
-  \Delta E_G(M,R,d) \;=\; \frac{G M^2}{R}\,f(\xi),
-  \qquad
-  f(\xi) \;=\; \begin{cases}
-    2\xi^2 - \dfrac{3}{2}\xi^3 + \dfrac{1}{5}\xi^5, & 0 \le \xi \le 1, \\[0.5em]
-    \dfrac{6}{5} - \dfrac{1}{2\xi}, & \xi > 1.
-  \end{cases}
-  \label{eq:delta_eg}
-\end{equation}
-At touching separation $d = 2R$ ($\xi=1$, $f(1)=7/10$), substituting $M = \frac{4}{3}\pi R^3\rho$ gives the fifth-power radius law and density scaling:
-\begin{equation}
-  \Gamma_{\mathrm{DP}}(R) \;=\; \frac{56\pi^2}{45}\,\frac{G}{\hbar}\,\rho^2\,R^5,
-  \qquad
-  R_{\mathrm{crit}}(\rho) \propto \rho^{-2/5},
-  \qquad
-  \mathrm{SNR}(\rho) \;=\; \frac{\Gamma_{\mathrm{DP}}}{\Gamma_{\mathrm{gas}}} \propto \frac{1}{R_{\mathrm{crit}}^2} \propto \rho^{4/5}.
-  \label{eq:rcrit_snr}
-\end{equation}
-In the microscopic regime $d \ll r_{\mathrm{loc}} = \ecRLocFm\,\mathrm{fm}$, optional Channel~III equips the noise kernel with a causal Lorentzian bandwidth $\Omega_c$ and bath temperature $T_n$:
-\begin{equation}
-  S_{\mathrm{III}}(\omega) \;=\; \frac{1}{1 + (\omega/\Omega_c)^2},
-  \qquad
-  \Omega_c \;=\; \ecOmegaC\,\mathrm{rad\,s}^{-1},
-  \qquad
-  T_n \;=\; \ecTN\,\mathrm{K},
-  \label{eq:colored_kernel}
-\end{equation}
-leaving macroscopic interferometry ($\omega \sim 10^2\,\mathrm{rad\,s}^{-1} \ll \Omega_c$) unchanged to $<10^{-8}$ while suppressing keV--MeV spontaneous radiation and secular heating.
+Cryogenic superconducting levitation suspends diamagnetic or Type-I superconducting microparticles inside a dilution refrigerator at $T \sim 10\text{--}15\,\mathrm{mK}$ via the Meissner effect, eliminating the laser-absorption recoil that limits room-temperature optical traps~\cite{RomeroIsart2012,Bose2017,Marletto2017}. Recent millikelvin experiments by Fuchs \textit{et al.}~\cite{Fuchs2024} demonstrated levitation of a $0.43\,\mathrm{mg}$ permanent magnet over a superconducting lead cavity at $f_0 \sim 27\text{--}100\,\mathrm{Hz}$ and measured attonewton gravitational forces with a superconducting quantum interference device (SQUID).
 
-% ==============================================================================
-\section{Simultaneous Seven-Experiment Empirical Bound Audit (Including XENONnT)}
-\label{sec:seven_bounds}
+Moving from classical force sensing to macroscopic quantum interferometry exposes four solid-state bottlenecks omitted from idealized vacuum and blackbody budgets: (i)~trap-frequency drift from trapped-vortex flux creep~\cite{AndersonKim1964}, (ii)~super-thermal center-of-mass motion driven by $1/f$ flux noise, (iii)~$1/f$ dephasing from paramagnetic surface unpaired electron spins~\cite{Sendelbach2008}, and (iv)~displacement-sensitivity scaling of a single-turn SQUID pickup loop. Including these mechanisms supersedes the static sub-micron $^{192}\mathrm{Os}$/$^{208}\mathrm{Pb}$ trap configurations examined in earlier versions (Versions~1.0--5.0) of this article and shifts the viable laboratory target to an unshielded, zero-field free-fall regime using $R = 8.0\,\mu\mathrm{m}$ Type-I $^{208}\mathrm{Pb}$ spheres.
 
-Extending the six-bound analysis, we simultaneously evaluate \textbf{seven} primary empirical constraints at $(r_{\mathrm{loc}}=\ecRLocFm\,\mathrm{fm}, \Omega_c=\ecOmegaC\,\mathrm{rad\,s}^{-1}, T_n=\ecTN\,\mathrm{K})$:
-\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item \textbf{Gran Sasso HPGe X-Rays (Donadi et al., 2021~\cite{Donadi2021}):} $R_0 > 5.4\times 10^{-11}\,\mathrm{m}$ ($E_\gamma\sim 1\,\mathrm{MeV}$) excludes white-noise Markovian collapse at $205\,\mathrm{fm}$ by $(5.4\times 10^{-11}/2.05\times 10^{-13})^3 = \ecDonadiMarkovEx\times$; Lorentzian coloring restores a margin of $\mathbf{\ecMarginDonadi\times}$.
-  \item \textbf{XENONnT keV X-Ray Bound (NEW 7th Bound~\cite{Aprile2022}):} Liquid-xenon electronic-recoil searches at $E_\gamma \sim 1\,\mathrm{keV}$ ($\omega_{\mathrm{keV}} = E_\gamma/\hbar = \ecXenonOmegaKeV\,\mathrm{rad\,s}^{-1}$) tighten the Markovian bound to $R_0 > \ecXenonRZeroNm\,\mathrm{nm}$ ($4.5\times 10^{-10}\,\mathrm{m}$), \textbf{ruling out white-noise Markovian collapse at $205\,\mathrm{fm}$ by $(4.5\times 10^{-10}/2.05\times 10^{-13})^3 = \ecXenonMarkovEx\times$} (10 orders of magnitude!). Under the colored kernel ($\Omega_c=\ecOmegaC\,\mathrm{rad\,s}^{-1}$), the Lorentzian roll-off $(\omega_{\mathrm{keV}}/\Omega_c)^2 / (\ecXenonMarkovEx)$ still passes XENONnT by a margin of $\mathbf{\ecMarginXenon\times}$.
-  \item \textbf{Earth Geothermal Heating (Davies \& Davies, 2010~\cite{Davies2010}):} Markovian heating exceeds $7.87\times 10^{-12}\,\mathrm{W\,kg}^{-1}$ by $1.46\times 10^4\times$; dissipative cooling ($T_n=\ecTN\,\mathrm{K}\ll T_\oplus$) and Debye-phonon coloring leave a margin of $\mathbf{\ecMarginEarth\times}$.
-  \item \textbf{Dissipative DP Friction Floor (2024):} $T_n=\ecTN\,\mathrm{K} \gg 6\times 10^{-12}\,\mathrm{K}$ clears the floor by $\mathbf{\ecMarginFriction\times}$.
-  \item \textbf{Cryogenic Cantilever (Vinante et al., 2020~\cite{Vinante2020}):} 3D incoherent nuclear force-noise PSD passes $10^{-35}\,\mathrm{N}^2\,\mathrm{Hz}^{-1}$ by $\mathbf{\ecMarginVinante\times}$.
-  \item \textbf{Sapphire Acoustic Cat (Fadel et al., 2023~\cite{Fadel2023}):} $r_{\mathrm{loc}}=\ecRLocFm\,\mathrm{fm}$ clears $R_0 \ge 6.2\times 10^{-17}\,\mathrm{m}$ by $\mathbf{\ecMarginFadel\times}$.
-  \item \textbf{LISA Pathfinder (Armano et al., 2018~\cite{Armano2018}; Helou et al., 2017~\cite{Helou2017}):} Free-fall acceleration PSD at $1$--$10\,\mathrm{mHz}$ sets the tightest low-frequency bound and passes by $\mathbf{\ecMarginLISA\times}$ (7/7 PASS, Table~\ref{tab:seven_bounds} and Fig.~\ref{fig:ec1}(a)).
-\end{enumerate}
+At the same time, this Version~6.0.0 edition preserves in a concise, self-contained form the seven-bound empirical safety audit of the optional gravitational-collapse extension (including Gran Sasso HPGe~\cite{Donadi2021} and XENONnT~\cite{Aprile2022}) and the formal retirement record of both the earlier $81.1\,\mathrm{nm}$ silicon benchmark and the Version~5.0.0 static magnetic traps (Section~\ref{sec:seven_bounds_audit}). Table~\ref{tab:glossary} defines every theory-specific symbol and acronym used below, and Appendix~\ref{app:derivations} collects step-by-step derivations of the primary analytical formulas.
 
-\begin{table}[!htbp]
+\begin{table}[htbp]
 \centering
-\caption{Simultaneous seven-experiment empirical safety audit for optional colored dissipative Channel~III at $r_{\mathrm{loc}}=\ecRLocFm\,\mathrm{fm}$, $\Omega_c=\ecOmegaC\,\mathrm{rad\,s}^{-1}$, $T_n=\ecTN\,\mathrm{K}$. All 7/7 bounds pass simultaneously.}
+\caption{\textbf{Glossary of key symbols, acronyms, and theory-specific terms used in this article.}}
+\label{tab:glossary}
+\vspace{0.1cm}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.4cm} p{12.3cm} @{}}
+\toprule
+\textbf{Term / Symbol} & \textbf{Definition and physical meaning} \\
+\midrule
+UPD & Unified Phase Dynamics: a path-integral framework unifying gravitation, gauge fields, and infrared dark-sector phenomenology in a single action~\cite{Pavliuk2026Monograph,Pavliuk2026SingleAction}. \\
+Master Functional $\mathbf{\Psi}[\Sigma]$ & The path integral over spacetime metric $g_{\mu\nu}$, gauge fields $\mathcal{A}$, and matter fields $(\psi,\varphi)$ with fixed boundary geometry $\Sigma$, generating quantum transition amplitudes (Section~\ref{sec:unitary_lab}). \\
+Fakeon (Anselmi--Piva) & Purely virtual quantization of the double-quartic UV propagator $G_{\mathrm{LW}}^{(2)}(k) = [k^2(1 + s_{\min}^2 k^4)^2]^{-1}$ ($s_{\min} = \ell_P^2/48$, $M_{\mathrm{UV}} = \sqrt{48}\,M_{\mathrm{Pl}}$), removing physical Ostrogradsky ghosts to preserve $S$-matrix unitarity~\cite{Pavliuk2026Monograph,Pavliuk2026SingleAction}. \\
+Optional collapse extension & An optional open-system extension introducing colored (frequency-cutoff) dissipative non-Markovian gravitational self-decoherence with parameters $(r_{\mathrm{loc}} = \ecRLocFm\,\mathrm{fm},\,\Omega_c = \ecOmegaC\,\mathrm{rad\,s}^{-1},\,T_n = \ecTN\,\mathrm{K})$, tested against the unitary core (Section~\ref{sec:seven_bounds_audit}). \\
+Khronon, $\mathcal{Q}_D$, $\omega_*^{\mathrm{Khronon}}$ & Infrared phase-current sector of UPD that enhances gravity at low accelerations ($a_N \lesssim a_0 = cH_0/(2\pi)$) only when the local Weyl tidal frequency $\Omega_{\mathrm{tid}}$ falls below $\omega_*^{\mathrm{Khronon}} = 4.81\times 10^{-13}\,\mathrm{s}^{-1}$~\cite{Pavliuk2026TidalCoherence}; $\mathcal{Q}_D \to 1$ denotes complete screening on Earth. \\
+QGEM & Quantum Gravity-Induced Entanglement of Masses: gravitational entanglement generated between two spatially superposed masses~\cite{Bose2017,Marletto2017}. \\
+Concurrence $\mathcal{C}(t)$ & Standard two-qubit entanglement measure $\mathcal{C} \in [0, 1]$ ($\mathcal{C} = 0$: separable state; $\mathcal{C} = 1$: maximally entangled Bell state). \\
+$t_\pi$, $V_{\mathrm{QGEM}}$ & Time $t_\pi = \pi/\omega_{\mathrm{QGEM}}$ for the gravitational phase to reach $\pi$ (maximal entanglement), and two-sphere environmental survival factor $V_{\mathrm{QGEM}} = \mathcal{C}(t_\pi)$ at $t = t_\pi$. \\
+Collapse contrast $\Gamma_{\mathrm{coll}} t_\pi$ & Ratio of entanglement time $t_\pi$ to optional collapse time $\tau_{\mathrm{coll}} = \Gamma_{\mathrm{coll}}^{-1}$, measuring how strongly unitary evolution and optional collapse separate at $t_\pi$. \\
+$x_{\mathrm{zpf}}$ & Quantum zero-point displacement fluctuation $x_{\mathrm{zpf}} = \sqrt{\hbar/(2 M \omega_0)}$ of a harmonic oscillator of mass $M$ and angular frequency $\omega_0 = 2\pi f_0$. \\
+FC / ZFC & Field-cooled (cooled through superconducting $T_c$ in an applied field, trapping vortices) vs.\ zero-field-cooled (cooled in zero field to expel flux cleanly). \\
+$\kappa$, $\eta_v$, $S$ & Trap-frequency exponent ($\omega_0 \propto B^\kappa$: $\kappa = 1/2$ for a fixed permanent dipole, $\kappa = 1$ for an induced diamagnet), pinned-flux fraction $\eta_v$, and Anderson--Kim logarithmic creep rate $S$. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\section{Seven-Bound Empirical Safety Audit and Retirement of Earlier Benchmarks}
+\label{sec:seven_bounds_audit}
+% ==============================================================================
+
+\subsection{Core Unitary Sector vs.\ Optional Gravitational-Collapse Extension}
+
+Maintaining a clear boundary between unconditional predictions of Unified Phase Dynamics and optional stochastic extensions requires separating two distinct hypotheses~\cite{Pavliuk2026Monograph}:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Core unitary UPD:} Graviton propagation in $\mathbf{\Psi}[\Sigma]$ is governed by the double-quartic Anselmi--Piva fakeon propagator $G_{\mathrm{LW}}^{(2)}(k) = [k^2(1 + s_{\min}^2 k^4)^2]^{-1}$ ($s_{\min} = \ell_P^2/48$, $M_{\mathrm{UV}} = \sqrt{48}\,M_{\mathrm{Pl}}$), which satisfies optical-theorem unitarity with zero physical ghost states and zero stochastic state-reduction terms. For a body of mass $M$ and radius $R$, gravitational self-coupling enters only through the dimensionless compactness $\Delta C \equiv G_N M / (R c^2)$, which equals $\ecLegDeltaC$ for an $81.1\,\mathrm{nm}$ silicon sphere and $\ecFlagDeltaC$ for an $8.0\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$ sphere. Core unitary UPD therefore predicts zero spontaneous spatial collapse ($\Gamma_{\mathrm{collapse}}^{\mathrm{core}} \equiv 0$), zero anomalous heating ($\Delta T_{\mathrm{heating}}^{\mathrm{core}} \equiv 0$), and positive gravitational entanglement in QGEM~\cite{Bose2017,Marletto2017}.
+  \item \textbf{Optional gravitational-collapse extension:} Phenomenological Di\'osi--Penrose (DP) gravitational dephasing~\cite{Diosi1989,Penrose1996,Bassi2013} enters only as an optional colored, dissipative non-Markovian extension~\cite{Smirne2015} characterized by three microscopic parameters: nuclear-scale mass-smearing length $r_{\mathrm{loc}} = \ecRLocFm\,\mathrm{fm}$, Lorentzian spectral cutoff $\Omega_c = \ecOmegaC\,\mathrm{rad\,s}^{-1}$, and equilibrium bath temperature $T_n = \ecTN\,\mathrm{K}$.
+\end{enumerate}
+Observing QGEM entanglement---or excluding spontaneous collapse---falsifies the optional extension while leaving the core unitary master functional intact; conversely, observing a universal $\rho^2 R^5$ spatial-collapse rate with absent QGEM entanglement would falsify unitary graviton mediation at mesoscopic masses.
+
+\subsection{Exclusion of Markovian White Noise and Seven-Bound Colored Safety Audit}
+
+In standard Markovian (white-noise) DP collapse~\cite{Diosi1989,Bassi2013}, a flat noise spectrum $S_{\mathrm{Markov}}(\omega) \equiv 1$ drives continuous nuclear momentum diffusion, generating both spontaneous bremsstrahlung X-ray emission ($\Gamma_{\mathrm{rad}} \propto R_0^{-3}$~\cite{Donadi2021}) and bulk heating $P_{\mathrm{heat}}^{\mathrm{Markov}}(r_{\mathrm{loc}}) = \hbar G_N / (4\sqrt{\pi}\,r_{\mathrm{loc}}^3) = \ecEarthMarkovWkg\,\mathrm{W\,kg}^{-1}$. At $r_{\mathrm{loc}} = \ecRLocFm\,\mathrm{fm}$, Markovian white noise is ruled out simultaneously by three measurements:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \emph{Gran Sasso HPGe detector}~\cite{Donadi2021} ($E_\gamma \sim 1\,\mathrm{MeV}$, $R_0 > 5.4\times 10^{-11}\,\mathrm{m}$): excess $\bigl[5.4\times 10^{-11}/(\ecRLocFm\times 10^{-15})\bigr]^3 = \ecDonadiMarkovEx\times$.
+  \item \emph{XENONnT low-energy electronic recoils}~\cite{Aprile2022} (supported by Majorana Demonstrator~\cite{Arnquist2022}; $E_\gamma \sim 1\,\mathrm{keV}$, $\omega_{\mathrm{keV}} = \ecXenonOmegaKeV\,\mathrm{rad\,s}^{-1}$, $R_0 > \ecXenonRZeroNm\,\mathrm{nm}$): excess $\ecXenonMarkovEx\times$.
+  \item \emph{Earth geothermal heat flow}~\cite{Davies2010} ($P_{\mathrm{Earth}} = 7.87\times 10^{-12}\,\mathrm{W\,kg}^{-1}$): excess $\ecEarthMarkovEx\times$.
+\end{itemize}
+
+Replacing white noise by an Ornstein--Uhlenbeck memory kernel yields a Lorentzian spectrum $S(\omega) = [1 + (\omega/\Omega_c)^2]^{-1}$ ($\Omega_c = \ecOmegaC\,\mathrm{rad\,s}^{-1}$) coupled to a dissipative bath at $T_n = \ecTN\,\mathrm{K}$~\cite{Smirne2015}. At interferometric frequencies ($\omega \sim 10^2\text{--}10^4\,\mathrm{rad\,s}^{-1} \ll \Omega_c$), $S(\omega) \simeq 1$ leaves macroscopic collapse unaltered, whereas at nuclear recoil, lattice Debye ($\omega_D \approx 8.4\times 10^{13}\,\mathrm{rad\,s}^{-1}$), and X-ray frequencies ($\omega \gg \Omega_c$), stochastic excitation is suppressed by $(\Omega_c/\omega)^2$. Table~\ref{tab:seven_bounds} summarizes the resulting seven-bound audit: high-frequency bounds impose upper ceilings $\Omega_c < \ecOmegaCMaxXenon\,\mathrm{rad\,s}^{-1}$ (XENONnT) and $\Omega_c < \ecOmegaCMaxEarth\,\mathrm{rad\,s}^{-1}$ (Earth heat), while low-frequency force-noise tests ($S_{FF}^{\mathrm{3D}} = \frac{1}{3}\frac{G_N \hbar}{\sqrt{\pi}\,r_{\mathrm{loc}}^3} m_{\mathrm{nuc}} M_{\mathrm{test}}$) constrain $r_{\mathrm{loc}}$ directly without assistance from $\Omega_c$. All seven bounds are cleared, with LISA Pathfinder free-fall accelerometry ($\ecMarginLISA\times$) providing the tightest existing constraint.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Seven-bound empirical safety audit of the optional colored, dissipative gravitational-collapse extension} at $(r_{\mathrm{loc}}, \Omega_c, T_n) = (\ecRLocFm\,\mathrm{fm},\,\ecOmegaC\,\mathrm{rad\,s}^{-1},\,\ecTN\,\mathrm{K})$. Core unitary UPD predicts zero excess across all seven experiments.}
 \label{tab:seven_bounds}
+\vspace{0.1cm}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llccc@{}}
 \toprule
-Experiment / Bound & Markovian Status ($205\,\mathrm{fm}$) & Colored Suppression Mechanism & Colored Margin & Verdict \\
+\textbf{\#} & \textbf{Experimental Bound} & \textbf{Observable / Limit} & \textbf{Safety Margin} & \textbf{Status} \\
 \midrule
-Donadi et al.\ (2021) HPGe~\cite{Donadi2021} & \textbf{EXCLUDED} ($\ecDonadiMarkovEx\times$) & Lorentzian $(\Omega_c/\omega_{\mathrm{MeV}})^2$ & $\ecMarginDonadi\times$ & PASS \\
-\textbf{XENONnT keV X-rays~\cite{Aprile2022}} & \textbf{EXCLUDED} ($\mathbf{\ecXenonMarkovEx\times}$) & Lorentzian $(\Omega_c/\omega_{\mathrm{keV}})^2$ & $\mathbf{\ecMarginXenon\times}$ & \textbf{PASS} \\
-Earth Geothermal Heat~\cite{Davies2010} & \textbf{EXCLUDED} ($1.46\times 10^4\times$) & Debye coloring + dDP cooling & $\ecMarginEarth\times$ & PASS \\
-dDP Friction Floor (2024) & N/A (dissipative) & $T_n=\ecTN\,\mathrm{K}\gg 6\times 10^{-12}\,\mathrm{K}$ & $\ecMarginFriction\times$ & PASS \\
-Vinante et al.\ (2020) Cantilever~\cite{Vinante2020} & Safe & Incoherent 3D $r_{\mathrm{loc}}^{-3}$ PSD & $\ecMarginVinante\times$ & PASS \\
-Fadel et al.\ (2023) Sapphire Cat~\cite{Fadel2023} & Safe & Local smearing $r_{\mathrm{loc}}/R_{0,\min}$ & $\ecMarginFadel\times$ & PASS \\
-LISA Pathfinder~\cite{Armano2018} & Safe & 3D acceleration PSD ($1$--$10\,\mathrm{mHz}$) & $\ecMarginLISA\times$ & PASS \\
+1 & Gran Sasso HPGe X-rays~\cite{Donadi2021} & $R_0 > 5.4\times 10^{-11}\,\mathrm{m}$ (Markov excl.\ $\ecDonadiMarkovEx\times$) & $\ecMarginDonadi\times$ & Cleared (colored) \\
+2 & XENONnT keV X-rays~\cite{Aprile2022} & $R_0 > \ecXenonRZeroNm\,\mathrm{nm}$ (Markov excl.\ $\ecXenonMarkovEx\times$) & $\ecMarginXenon\times$ & Cleared (colored) \\
+3 & Earth geothermal heat~\cite{Davies2010} & $P_{\mathrm{heat}} < 7.87\times 10^{-12}\,\mathrm{W\,kg}^{-1}$ (Markov excl.\ $\ecEarthMarkovEx\times$) & $\ecMarginEarth\times$ & Cleared (colored) \\
+4 & Dissipative collapse friction~\cite{Smirne2015} & $T_n > 6\times 10^{-12}\,\mathrm{K}$ ($R_0 < 10^{-8}\,\mathrm{m}$) & $\ecMarginFriction\times$ & Cleared (dissipative) \\
+5 & Cryogenic cantilever~\cite{Vinante2020} & $S_{FF} \le 10^{-35}\,\mathrm{N}^2\,\mathrm{Hz}^{-1}$ at $10\,\mathrm{mK}$ & $\ecMarginVinante\times$ & Cleared (low-$\omega$) \\
+6 & Sapphire mechanical cat~\cite{Bild2023} & $16.2\,\mu\mathrm{g}$ cat ($R_0 \ge 6.2\times 10^{-17}\,\mathrm{m}$) & $\ecMarginFadel\times$ & Cleared (low-$\omega$) \\
+7 & LISA Pathfinder~\cite{Armano2018,Helou2017} & $S_{aa}^{1/2} \le 1.74\times 10^{-15}\,\mathrm{m\,s}^{-2}\,\mathrm{Hz}^{-1/2}$ & $\ecMarginLISA\times$ & Tightest bound \\
 \bottomrule
 \end{tabular}}
 \end{table}
+
+\subsection{3D Self-Energy Scaling and Retirement of Earlier Benchmarks}
+
+For a homogeneous sphere of mass $M = \frac{4}{3}\pi R^3 \rho$ placed in a horizontal spatial superposition of separation $d = 2R\xi$, the exact closed-form gravitational self-energy difference (Appendix~\ref{app:derivations}) yields the optional collapse rate
+\begin{equation}
+  \Gamma_{\mathrm{coll}} = \frac{\Delta E_G}{\hbar} = \frac{G_N M^2}{\hbar R}\,f(\xi)
+  = \frac{16\pi^2}{9\hbar}\,f(\xi)\,G_N \rho^2 R^5,
+  \qquad
+  f(\xi) =
+  \begin{cases}
+    2\xi^2 - \tfrac{3}{2}\xi^3 + \tfrac{1}{5}\xi^5, & \xi \le 1,\\
+    \tfrac{6}{5} - \tfrac{1}{2\xi}, & \xi > 1,
+  \end{cases}
+  \label{eq:dp_scaling}
+\end{equation}
+with $f(1) = 7/10$ at touching separation ($d = 2R$) and $f(\infty) = 6/5$ for $d \gg 2R$. For the $R = 8.0\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$ sphere ($d = 16\,\mu\mathrm{m}$) derived in Section~\ref{sec:em_nogo_regime}, Eq.~\eqref{eq:dp_scaling} gives $\Gamma_{\mathrm{coll}} = \ecFlagGammaColl\,\mathrm{s}^{-1}$ ($\tau_{\mathrm{coll}} = \ecFlagTauCollUs\,\mu\mathrm{s}$).
+
+Two earlier laboratory benchmarks from prior versions of this study are formally retired:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Retired $81.1\,\mathrm{nm}$ $^{28}\mathrm{Si}$ optical benchmark (arithmetic erratum):} Early estimates quoted an $R = \ecLegRnm\,\mathrm{nm}$ $^{28}\mathrm{Si}$ sphere ($M = 5.204\times 10^{-18}\,\mathrm{kg}$) as having mass $3.134\times 10^{12}\,\mathrm{amu}$ and $\tau_{\mathrm{coll}} \approx 10\,\mathrm{ms}$. Exact conversion gives $M = \ecLegMamu\,\mathrm{amu}$ ($N_{\mathrm{Si}} = \ecLegNSi$ atoms)---a $10^3\times$ unit erratum. Evaluated via Eq.~\eqref{eq:dp_scaling}, an $81.1\,\mathrm{nm}$ $^{28}\mathrm{Si}$ sphere has uniform-sphere time $\tau_{\mathrm{sphere}} = \ecLegTauSphere\,\mathrm{s}$ and incoherent nuclear sum $\tau_{\mathrm{nuc}} = \ecLegTauNuc\,\mathrm{s}$. Reaching $\tau_{\mathrm{coll}} = 10.0\,\mathrm{ms}$ in $^{28}\mathrm{Si}$ instead requires $R = \ecSiAsymRUm\,\mu\mathrm{m}$ ($M = \ecSiAsymMamu\,\mathrm{amu}$, $d \gg 2R$) or $R = \ecSiTouchRUm\,\mu\mathrm{m}$ ($M = \ecSiTouchMamu\,\mathrm{amu}$, $d = 2R$), where optical recoil and residual gas at $10^{-14}\,\mathrm{mbar}$ reduce the idealized signal-to-noise ratio to $\ecSiSNRLegacy:1$.
+  \item \textbf{Retired Version~5.0.0 static sub-micron $^{192}\mathrm{Os}$/$^{208}\mathrm{Pb}$ Meissner traps (physical exclusion):} Version~5.0.0 evaluated static magnetic levitation of $R = \ecRetOsR\,\mathrm{nm}$ $^{192}\mathrm{Os}$ ($M = \ecRetOsMamu\,\mathrm{amu}$) and $R = 631.0\,\mathrm{nm}$ $^{208}\mathrm{Pb}$ spheres using an idealized vacuum-and-blackbody budget ($\Gamma_{\mathrm{gas}} \approx \ecRetOsGas\,\mathrm{s}^{-1}$ for $^{192}\mathrm{Os}$), omitting paramagnetic unpaired electron spins on real superconducting surfaces. As proved in Section~\ref{sec:surface_spins}, enforcing the spherical demagnetization bound $B_{\mathrm{op}} < \frac{2}{3}B_c$ forces static surface-spin dephasing rates of $\ecSpinOsStat\,\mathrm{s}^{-1}$ ($^{192}\mathrm{Os}$) and $\ecSpinPbStat\,\mathrm{s}^{-1}$ ($^{208}\mathrm{Pb}$), while collinear Casimir--Polder phase exceeds gravity by $>10^6\times$ (Section~\ref{sec:em_nogo_regime}). Static sub-micron traps are therefore retired in favor of zero-field free fall at $R = 8.0\,\mu\mathrm{m}$.
+\end{enumerate}
 
 % ==============================================================================
-\section{21-Channel Cryo-XHV Budget and Three Orthogonal Discriminators}
-\label{sec:budget_disc}
+\section{Solid-State Cryogenic Meissner-Trap Noise Models}
+\label{sec:solid_state}
+% ==============================================================================
 
-Passive zero-laser superconducting Meissner levitation~\cite{RomeroIsart2012} of type-I $^{192}\mathrm{Os}$ ($\rho=22590\,\mathrm{kg\,m}^{-3}$, $T_c=0.66\,\mathrm{K}$) or $^{208}\mathrm{Pb}$ ($\rho=11340\,\mathrm{kg\,m}^{-3}$, $T_c=7.19\,\mathrm{K}$) at $T=10\,\mathrm{mK}$ and $P=10^{-16}\,\mathrm{mbar}$ eliminates optical recoil ($\Gamma_{\mathrm{optical}}\equiv 0$), freezes internal acoustic phonons ($\hbar\omega_1/k_B T = 27.5$), nulls gravitational redshift ($\mathbf{d}\perp\mathbf{g}$), and leverages $\mathrm{SNR}\propto\rho^{4/5}$ across all 21 noise channels~\cite{Schlosshauer2007,RomeroIsart2011} (Table~\ref{tab:materials}, Fig.~\ref{fig:ec1}(b)).
+\subsection{Anderson--Kim Flux Creep and Trap-Frequency Drift}
 
-\begin{table}[!htbp]
-\centering
-\caption{Complete 21-channel cryo-XHV noise budget at $\tau_{\mathrm{DP}}=10.0\,\mathrm{ms}$ ($T=10\,\mathrm{mK}$, $d=2R$) plus legacy $^{28}\mathrm{Si}$ erratum comparison.}
-\label{tab:materials}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lcccccc@{}}
-\toprule
-Platform ($P$ [mbar]) & Radius $R$ [nm] & Mass $M$ [amu] & $\Gamma_{\mathrm{gas}}$ [$\mathrm{s}^{-1}$] & $\Gamma_{\mathrm{other}}$ [$\mathrm{s}^{-1}$] & $\tau_{\mathrm{env}}$ [s] & $\mathrm{SNR}=\Gamma_{\mathrm{DP}}/\Gamma_{\mathrm{env}}$ \\
-\midrule
-Legacy Erratum $^{28}\mathrm{Si}$ ($d\gg 2R$) & $\ecLegRnm$ & $\ecLegMamu$ & \multicolumn{4}{c}{Honest $\tau_{\mathrm{sphere}}=\ecLegTauSphere\,\mathrm{s}$; incoherent nuclear $\tau_{\mathrm{nuc}}=\ecLegTauNuc\,\mathrm{s}$} \\
-Legacy $^{28}\mathrm{Si}$ ($10^{-14}$, $d=2R$) & $\ecSiR$ & $\ecSiMamu$ & $233.78$ & $1.10\times 10^{-2}$ & $0.0043$ & $\ecSiSNRLegacy: 1$ (fail) \\
-Cryo $^{28}\mathrm{Si}$ ($10^{-16}$, $d=2R$) & $\ecSiR$ & $\ecSiMamu$ & $2.338$ & $1.10\times 10^{-2}$ & $0.43$ & $\ecSiSNRCryo: 1$ \\
-SC Meissner $^{208}\mathrm{Pb}$ ($10^{-16}$, $d=2R$) & $\ecPbR$ & $\ecPbMamu$ & $0.659$ & $1.00\times 10^{-4}$ & $\ecPbTauEnv$ & $\ecPbSNR: 1$ \\
-\textbf{SC Meissner $^{192}\mathrm{Os}$ ($10^{-16}$, $d=2R$)} & \textbf{$\ecOsR$} & \textbf{$\ecOsMamu$} & \textbf{$\ecOsGas$} & \textbf{$1.00\times 10^{-4}$} & \textbf{$\ecOsTauEnv$} & \textbf{$\ecOsSNR: 1$} \\
-\bottomrule
-\end{tabular}}
-\end{table}
+A superconducting magnetic trap confines a levitated particle of magnetic moment $\bm{\mu}$ with spring constant $k_m = M \omega_0^2$. Two physical classes occur: for a fixed permanent ferromagnetic dipole ($\mu = \mathrm{const}$, such as the $0.43\,\mathrm{mg}$ NdFeB magnet in the Fuchs \textit{et al.}~\cite{Fuchs2024} setup), $k_m \propto B_0$ so $\omega_0 \propto B_0^{1/2}$ ($\kappa = 1/2$); for an induced diamagnetic Meissner sphere ($\mu \propto B_0$), $k_m \propto B_0^2$ so $\omega_0 \propto B_0$ ($\kappa = 1$). When Abrikosov vortices are trapped in a Type-II coil, dirty wall, or field-cooled (FC) superconductor, the persistent current relaxes logarithmically via thermally activated Anderson--Kim creep and low-temperature quantum vortex tunneling~\cite{AndersonKim1964}:
+\begin{equation}
+  J(t) = J_0 \left[ 1 - S \ln\!\left(1 + \frac{t}{t_0}\right) \right], \qquad
+  S = \frac{k_B T_{\mathrm{eff}}^{\mathrm{creep}}}{U_p},
+\end{equation}
+where $U_p$ is the pinning barrier, $t_0 \sim 10\,\mathrm{s}$ is the attempt-time scale, and at $T \le 20\,\mathrm{mK}$ quantum tunneling saturates $S \sim 10^{-3}\text{--}10^{-2}$. If a fraction $\eta_v$ of the trapping field is carried by pinned flux, differentiating $\omega_0 \propto B^\kappa$ gives the trap-frequency drift:
+\begin{equation}
+  \frac{\delta f_0(t)}{f_0} = -\kappa\,\eta_v S \ln\!\left(1 + \frac{t}{t_0}\right) - \sum_k \delta_k\,\Theta(t - t_k), \qquad \kappa \in \left\{\frac{1}{2},\,1\right\},
+  \label{eq:flux_creep}
+\end{equation}
+where the step sum models discrete vortex depinning jumps at times $t_k$.
 
-Three orthogonal discriminators remove systematic ambiguity (Fig.~\ref{fig:ec1}(c,d)):
-(1)~\textbf{Three-point $^{192}\mathrm{Os}$ radius fingerprint} ($R\in\{300, 479, 650\}\,\mathrm{nm}$, $d=2R$, shifting $\tau_{\mathrm{DP}}$ from $\ecScanLowTau\,\mathrm{ms}$ to $\ecScanHighTau\,\mathrm{ms}$) cleanly separates $\Gamma_{\mathrm{DP}}\propto R^{\ecSlopeDP}$ from $\Gamma_{\mathrm{env}}\propto R^{\ecSlopeEnv}$;
-(2)~\textbf{1,000-shot Bernoulli visibility MC} at $t_{\mathrm{hold}}=\ecMCHoldMs\,\mathrm{ms}$ ($V_0=0.92$, $3\%$ jitter, seed \texttt{20261129}) yields $V_{\mathrm{ChIII}}=\ecMCVChIII$ versus $V_{\mathrm{Unitary}}=\ecMCVUnit$ ($\mathbf{\ecMCSigma\sigma}$ separation); and
-(3)~\textbf{QGEM gravitational entanglement fork}~\cite{Bose2017,Marletto2017,PavliukPaper28} for two $^{192}\mathrm{Os}$ spheres ($R=\ecOsR\,\mathrm{nm}$, $d=\ecOsD\,\mathrm{nm}$) at $D=\ecQGEMDistUm\,\mu\mathrm{m}$ gives $t_{\mathrm{QGEM},\pi}=\ecQGEMTimeS\,\mathrm{s}$ and $\Gamma_{\mathrm{DP}}/\Omega_{\mathrm{QGEM}}=\ecQGEMRatio$: observing intact QGEM entanglement confirms the core unitary Master Functional and decisively falsifies optional Channel~III.
+To illustrate the scale of this mechanism at $f_0 = 100\,\mathrm{Hz}$ over $24\,\mathrm{h}$, Fig.~\ref{fig:leiden_flux}(a) evaluates three representative parameter sets: heavy vortex trapping with jumps ($\kappa = 1/2$, $\eta_v = 0.15$, $S = 0.008$) yields $|\delta f_0(24\,\mathrm{h})| = \ecDriftHi\,\mathrm{mHz}$; moderate creep ($\kappa = 1/2$, $\eta_v = 0.03$, $S = 0.004$) yields $\ecDriftMod\,\mathrm{mHz}$; and a clean zero-field-cooled (ZFC) Type-I Meissner sphere ($\kappa = 1$, $\eta_v = 10^{-4}$, $S = 0.002$) reduces drift to $\ecDriftZfc\,\mu\mathrm{Hz}$. Comparing $\delta f_0(t)$ versus $\ln t$ after FC and ZFC cooldowns provides a direct experimental test of vortex creep.
 
-\begin{figure}[!htbp]
+\subsection{Super-Thermal Motion from $1/f$ Flux Noise}
+
+Magnetic-flux fluctuations in coils and superconducting walls typically follow a one-sided $1/f^\alpha$ power spectral density (PSD) $S_\Phi(f) = A_\Phi^2 / f^\alpha$ ($\alpha \approx 0.8\text{--}1.0$, illustrative amplitude $A_\Phi = 3\text{--}300\,\mu\Phi_0/\sqrt{\mathrm{Hz}}$ at $1\,\mathrm{Hz}$). Through the force-to-flux transduction coefficient $\chi_F = |\partial F_z / \partial \Phi|$ (illustrative value $\chi_F = 1.2\times 10^3\,\mathrm{N/Wb}$ for a millimeter-scale $M = 0.43\,\mathrm{mg}$ trap~\cite{Fuchs2024}), flux noise produces a one-sided force PSD $S_{FF}^{(1),\mathrm{flux}}(f_0) = \chi_F^2 S_\Phi(f_0)$. By harmonic-oscillator equipartition $\langle x^2 \rangle = S_{FF}^{(1)}(f_0) / (4 M^2 \gamma_m \omega_0^2)$ with $\gamma_m = \omega_0/Q$:
+\begin{equation}
+  T_{\mathrm{eff}}(Q, f_0) = T_{\mathrm{env}} + \frac{Q}{4 k_B M \omega_0}\,S_{FF}^{(1),\mathrm{flux}}(f_0)
+  = T_{\mathrm{env}} + \frac{Q \chi_F^2 A_\Phi^2}{4 k_B M (2\pi) f_0^{1+\alpha}},
+  \label{eq:teff_flux}
+\end{equation}
+which reproduces the thermal fluctuation--dissipation theorem $S_{FF}^{(1),\mathrm{th}} = 4 k_B T_{\mathrm{env}} M \gamma_m$. Thus $T_{\mathrm{eff}} - T_{\mathrm{env}} \propto Q / f_0^2$ (for $\alpha = 1$), so higher mechanical $Q$ amplifies excess motion whenever $1/f$ flux noise is present, and a $27\,\mathrm{Hz}$ trap heats $13.7\times$ faster than a $100\,\mathrm{Hz}$ trap at the same $A_\Phi$.
+
+Figure~\ref{fig:leiden_flux}(b) shows illustrative curves for $M = 0.43\,\mathrm{mg}$ and bath temperature $T_{\mathrm{env}} = 15\,\mathrm{mK}$ at $Q = 10^6$: choosing $A_\Phi = 300\,\mu\Phi_0/\sqrt{\mathrm{Hz}}$ at $100\,\mathrm{Hz}$ yields $T_{\mathrm{eff}} = \ecTeffHi\,\mathrm{mK}$, and $80\,\mu\Phi_0/\sqrt{\mathrm{Hz}}$ at $27\,\mathrm{Hz}$ yields $T_{\mathrm{eff}} = \ecTeffLowF\,\mathrm{mK}$. By comparison, the unitary core of UPD gives $\Delta T_{\mathrm{heating}}^{\mathrm{core}} \equiv 0$, and even the optional colored gravitational-collapse extension (Section~\ref{sec:seven_bounds_audit}, one-sided 1D force PSD $S_{FF}^{(1)} = \frac{1}{3}\frac{G_N \hbar}{\sqrt{\pi}\,r_{\mathrm{loc}}^3} m_A M$~\cite{Donadi2021} with $r_{\mathrm{loc}} = \ecRLocFm\,\mathrm{fm}$ and conservative $A = 144$ for Nd; average $A = 65$ gives $0.48\,\mu\mathrm{K}$) yields at most $\Delta T_{\mathrm{coll}} = \ecDtCollUk\,\mu\mathrm{K}$---more than five orders of magnitude below typical millikelvin flux-driven heating.
+
+\subsection{Surface Unpaired-Spin $1/f$ Dephasing: Static Traps vs.\ Zero-Field Hahn Echo}
+\label{sec:surface_spins}
+
+Real metallic and superconducting surfaces carry an areal density $\sigma_s \approx 10^{17}\,\mathrm{m}^{-2}$ of unpaired electron spins ($N_s = 4\pi R^2 \sigma_s$, magnetic moment $\mu_B$) from native oxides and adsorbed $\mathrm{O}_2$/OH~\cite{Sendelbach2008}. Because a single spin-$1/2$ has variance $\mu_B^2$, normalizing a $1/f$ spectrum across ten frequency decades ($\int_{f_{\min}}^{f_{\max}} df/f = \ln 10^{10} \approx 23$) with thermal Zeeman polarization factor $\operatorname{sech}^2(\mu_B B / k_B T_{\mathrm{int}})$ yields the Sendelbach one-sided magnetic-moment PSD $S_{\mu\mu}(f) = A_\mu^2(B)/f$, with $A_\mu^2(B) = \frac{N_s \mu_B^2}{23}\operatorname{sech}^2(\mu_B B / k_B T_{\mathrm{int}})$.
+
+As derived in Appendix~\ref{app:derivations}, the demagnetization factor of a superconducting sphere amplifies the equatorial surface field to $B_{\mathrm{eq}} = \frac{3}{2} B_{\mathrm{op}}$, so maintaining the pure Type-I Meissner state requires $B_{\mathrm{op}} < \frac{2}{3} B_c$, while static levitation against gravity $g$ requires the minimum field gradient $G_B^{\mathrm{stat}} = \frac{2}{3}\mu_0 \rho g / B_{\mathrm{op}}$:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Static $^{192}\mathrm{Os}$ (excluded):} $B_c = 7.0\,\mathrm{mT}$ gives $\frac{2}{3}B_c = 4.67\,\mathrm{mT}$; at safe $B_{\mathrm{op}} = 4.0\,\mathrm{mT}$ ($R = 479\,\mathrm{nm}$, $d = 2R$), levitation requires $G_B^{\mathrm{stat}} = \ecLegOsGstat\,\mathrm{T/m}$, giving static dephasing rate $\Gamma_{\mathrm{spin}}^{\mathrm{stat}} = (G_B^{\mathrm{stat}} d)^2 S_{\mu\mu}(100\,\mathrm{Hz})/(2\hbar^2) = \ecSpinOsStat\,\mathrm{s}^{-1}$.
+  \item \textbf{Static Type-I $^{208}\mathrm{Pb}$ (excluded):} $B_c = 80.3\,\mathrm{mT}$ gives $\frac{2}{3}B_c = 53.5\,\mathrm{mT}$; at $B_{\mathrm{op}} = 50.0\,\mathrm{mT}$ ($R = 631\,\mathrm{nm}$, $d = 2R$), $G_B^{\mathrm{stat}} = \ecLegPbGstat\,\mathrm{T/m}$ lowers spin dephasing by $\ecSpinRatio\times$ to $\ecSpinPbStat\,\mathrm{s}^{-1}$, which still destroys micron-scale superpositions immediately.
+  \item \textbf{Zero-field ($B_{\mathrm{ff}} = 0$) $1/f$ Hahn-echo variance in free fall:} Section~\ref{sec:em_nogo_regime} shows that free fall must occur in zero magnetic field ($B_{\mathrm{ff}} = 0$, $\operatorname{sech}^2(0) = 1$). Under a symmetric Hahn-echo filter $|Y(\omega)|^2 = 16\sin^4(\omega t/4)/\omega^2$, substituting $x = \pi f t / 2$ evaluates the integral analytically ($\int_0^\infty x^{-3}\sin^4 x\,dx = \ln 2$, exact):
+  \begin{equation}
+    \langle \Delta\phi_{\mathrm{spin}}^2(t) \rangle_1
+    = \left(\frac{G_{\mathrm{stray}}\,d}{\hbar}\right)^2 \int_0^\infty df\,\frac{A_\mu^2(0)}{f}\,\frac{16\sin^4(\pi f t/2)}{(2\pi f)^2}
+    = \left(\frac{G_{\mathrm{stray}}\,d}{\hbar}\right)^2 A_\mu^2(0)\,(\ln 2)\,t^2.
+    \label{eq:spin_echo_exact}
+  \end{equation}
+  Defining the equivalent exponential single-sphere rate at $t_\pi$ by $\Gamma_{\mathrm{spin}}^{\mathrm{eff}} \equiv \langle\Delta\phi_{\mathrm{spin}}^2(t_\pi)\rangle_1 / (2 t_\pi)$ (Appendix~\ref{app:derivations}), an $R = 8.0\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$ sphere ($d = 16\,\mu\mathrm{m}$, $t_\pi = \ecFlagTpi\,\mathrm{ms}$) in $G_{\mathrm{stray}} = 10^{-6}\,\mathrm{T/m}$ has $\Gamma_{\mathrm{spin}}^{\mathrm{eff}} = \ecFlagSpinEff\,\mathrm{s}^{-1}$, dropping to $\ecFlagSpinEffGPB\,\mathrm{s}^{-1}$ at $G_{\mathrm{stray}} = 10^{-7}\,\mathrm{T/m}$~\cite{Muhlfelder2000,Everitt2011}.
+\end{itemize}
+
+\subsection{Single-Turn SQUID Displacement Sensitivity}
+
+A Meissner sphere of radius $R$ in field $B_{\mathrm{op}}$ acquires an induced dipole moment $m = -(2\pi/\mu_0) R^3 B_{\mathrm{op}}$ (Appendix~\ref{app:derivations}). On the axis of a single-turn circular pickup loop of radius $a_{\mathrm{loop}}$ at axial distance $z$, the coupled flux is $\Phi(z) = (\mu_0 m / 2)\,a_{\mathrm{loop}}^2 / (a_{\mathrm{loop}}^2 + z^2)^{3/2}$. Its spatial gradient reaches an exact analytical maximum at $z = a_{\mathrm{loop}}/2$ with constant $C_{\mathrm{loop}} = \frac{3}{2}\cdot\frac{16}{25\sqrt{5}} = 0.429325$, yielding (for $S_\Phi^{1/2} = 1\,\mu\Phi_0/\sqrt{\mathrm{Hz}}$):
+\begin{equation}
+  S_{xx}^{1/2} = \frac{S_\Phi^{1/2}}{0.429325 \cdot 2\pi R^3 B_{\mathrm{op}} / a_{\mathrm{loop}}^2} \propto \frac{a_{\mathrm{loop}}^2}{R^3 B_{\mathrm{op}}}.
+  \label{eq:squid_scaling}
+\end{equation}
+For an $a_{\mathrm{loop}} = 100\,\mu\mathrm{m}$ single-turn coil (Fig.~\ref{fig:leiden_flux}(d)), retired sub-micron $^{192}\mathrm{Os}$ ($479\,\mathrm{nm}$, $4\,\mathrm{mT}$) yields $S_{xx}^{1/2} = \ecLegOsSxHun\,\mathrm{nm}/\sqrt{\mathrm{Hz}}$, retired sub-micron $^{208}\mathrm{Pb}$ ($631\,\mathrm{nm}$, $50\,\mathrm{mT}$) yields $\ecLegPbSxHun\,\mathrm{nm}/\sqrt{\mathrm{Hz}}$ ($\ecSquidRatioPb\times$ better), and $R = 8.0\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$ reaches $\ecFlagSxHun\,\mathrm{nm}/\sqrt{\mathrm{Hz}}$ ($0.3\,\mathrm{pm}/\sqrt{\mathrm{Hz}}$, a $\ecSquidRatioPbEight\times$ improvement over $^{192}\mathrm{Os}$).
+
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.95\textwidth]{fig_experimentum_crucis_1.png}
-  \caption{Verification suite for \emph{Experimentum Crucis~1}: (a)~seven-experiment empirical audit adding XENONnT ($\ecMarginXenon\times$, Markovian excluded by $\ecXenonMarkovEx\times$, min.\ $\ecMarginLISA\times$ LISA Pathfinder); (b)~21-channel SNR upgrade from legacy $^{28}\mathrm{Si}$ ($\ecSiSNRLegacy:1$) to $^{208}\mathrm{Pb}$ ($\ecPbSNR:1$) and $^{192}\mathrm{Os}$ ($\ecOsSNR:1$) with $\ecLegRnm\,\mathrm{nm}$ erratum box; (c)~three-point radius fingerprint ($R^{\ecSlopeDP}$ vs.\ $R^{\ecSlopeEnv}$) and 2025--2026 TRL mass gap ($\ecTrlGapDecades$ decades); (d)~1,000-shot visibility MC ($\ecMCSigma\sigma$ at $\ecMCHoldMs\,\mathrm{ms}$) and core-unitary vs.\ Channel~III QGEM fork ($\Gamma_{\mathrm{DP}}/\Omega_{\mathrm{QGEM}}=\ecQGEMRatio$).}
-  \label{fig:ec1}
+  \includegraphics[width=\textwidth]{fig_meissner_flux_dynamics.png}
+  \caption{\textbf{Modelled solid-state budget of four millikelvin Meissner-trap noise mechanisms.} (a)~Illustrative Anderson--Kim flux creep ($\kappa = 1/2$ ferromagnetic dipole with jumps vs.\ $\kappa = 1$ ZFC Meissner sphere at $f_0 = 100\,\mathrm{Hz}$). (b)~Illustrative $T_{\mathrm{eff}}(Q, f_0)$ for a $0.43\,\mathrm{mg}$ particle under $1/f$ flux noise versus the $15\,\mathrm{mK}$ bath, zero unitary UPD heating, and the $\ecDtCollUk\,\mu\mathrm{K}$ optional collapse heating level. (c)~Surface unpaired-spin dephasing ($\sigma_s = 10^{17}\,\mathrm{m}^{-2}$, Sendelbach normalization, pure Meissner bounds $\frac{2}{3}B_c$ marked vertically): static traps fail, whereas zero-field ($B_{\mathrm{ff}} = 0$) Hahn-echo free fall ($\ln 2$ integral) lowers $\Gamma_{\mathrm{spin}}^{\mathrm{eff}}$ to $\ecFlagSpinEff\,\mathrm{s}^{-1}$ ($10^{-6}\,\mathrm{T/m}$) or $\ecFlagSpinEffGPB\,\mathrm{s}^{-1}$ ($10^{-7}\,\mathrm{T/m}$). (d)~Single-turn SQUID scaling showing a $\ecSquidRatioPbEight\times$ improvement at $R = 8.0\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$.}
+  \label{fig:leiden_flux}
 \end{figure}
 
 % ==============================================================================
-\section{Honest 2025--2026 Experimental TRL and Tier-1 vs.\ Tier-2 Priority Hierarchy}
-\label{sec:trl_hierarchy}
+\section{Laboratory Predictions of the Core Unitary Master Functional $\mathbf{\Psi}[\Sigma]$}
+\label{sec:unitary_lab}
+% ==============================================================================
 
-Scientific honesty requires distinguishing immediately testable predictions of the \textbf{core strictly unitary Master Functional} from long-term macroscopic quantum-superposition frontiers:
-\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
-  \item \textbf{Current Laboratory TRL Baseline (2025--2026 benchmark):} The world record for coherent matter-wave interferometry (Arndt group~\cite{Fein2019}) stands near $M \sim \ecTrlArndtAmu\,\mathrm{amu}$---$\mathbf{\ecTrlGapDecades}$ \textbf{orders of magnitude} below the $M=\ecOsMamu\,\mathrm{amu}$ $^{192}\mathrm{Os}$ target. Optomechanical levitation experiments (Vienna / ETH Zurich~\cite{Delic2020}) have achieved motional ground-state cooling of $10^8$--$10^9\,\mathrm{amu}$ nanospheres, but spatial superpositions with $\Delta x \gtrsim R$ held for $10\,\mathrm{ms}$ remain a multi-decade engineering frontier.
-  \item \textbf{Tier-1 Decisive Tests of the Core Unitary Theory (Active 2026--2030):} Because the core Master Functional predicts zero $10\,\mathrm{ms}$ collapse and positive QGEM entanglement, the immediate, decisive empirical tests of UPD are astrophysical and cosmological (Table~\ref{tab:tier_hierarchy}): \textbf{DESI DR2/DR3 + Euclid + LSST} (the companion cosmological-constant relaxation study~\cite{PavliukPaper15}: unimodular $\Omega_\Lambda^{\mathrm{bare}} \equiv 0$, homogeneous Mode-2 vs.\ external 1-parameter Buchert--Wiltshire-inspired effective FLRW $w(z)$ benchmark $w_0=-0.823$, $\Delta\chi^2=-19.84$ on full $13\times 13$ DESI~DR2 cov), \textbf{Gaia DR4 wide binaries} (the companion wide-binary tidal-screening study~\cite{PavliukPaper9}: local tidal screening $R_{\mathrm{scr}} = 16.28\,\mathrm{kAU}\,(M/M_\odot)^{1/3}$), and \textbf{galaxy clusters / JWST / Rubin LSST} (the companion cluster-lensing analysis and Core Monograph Ch.~3~\cite{PavliukPaper10,PavliukMonograph}: causal IR phase-medium cluster core $c_{s0}=500\,\mathrm{km/s}$, EPS-derived $c_{s,1}=265.8\,\mathrm{km/s}$, $\sigma/m\equiv 0$).
-  \item \textbf{Tier-2 Long-Term Laboratory Discriminator (EC1 + QGEM):} Once macroscopic superconducting interferometry bridges the $\ecTrlGapDecades$-decade mass gap, EC1 + QGEM will cleanly arbitrate between \textbf{Unitary Quantum Gravity} (positive QGEM entanglement at $t_{\mathrm{QGEM},\pi}=\ecQGEMTimeS\,\mathrm{s}$, visibility $V(\ecMCHoldMs\,\mathrm{ms})>0.80$) and optional non-Markovian \textbf{Channel~III} ($R^{\ecSlopeDP}$ collapse, zero QGEM entanglement).
-\end{itemize}
+In Unified Phase Dynamics~\cite{Pavliuk2026Monograph,Pavliuk2026SingleAction}, quantum amplitudes are generated by the path-contour Master Functional
+\begin{equation}
+  \mathbf{\Psi}[\Sigma] = \int_{\partial\mathcal{M}=\Sigma} \mathcal{D}g\,\mathcal{D}\mathcal{A}\,\mathcal{D}\psi\,\mathcal{D}\varphi\;
+  \exp\!\left(\frac{i}{\hbar}\,S_{\mathrm{UPD}}[g,\mathcal{A},\psi,\varphi]\right),
+  \label{eq:master_functional}
+\end{equation}
+where $S_{\mathrm{UPD}}$ combines the Einstein--Hilbert action, the double-quartic higher-derivative ultraviolet regulator yielding the propagator $G_{\mathrm{LW}}^{(2)}(k) = [k^2(1 + s_{\min}^2 k^4)^2]^{-1}$ ($s_{\min} = \ell_P^2/48$, $M_{\mathrm{UV}} = \sqrt{48}\,M_{\mathrm{Pl}}$) quantized with the Anselmi--Piva fakeon prescription (removing physical Ostrogradsky ghosts to preserve $S$-matrix unitarity), Standard Model gauge--fermion holonomies, and the infrared Khronon phase-current sector $\mathcal{Q}_D(a_N/a_0)$~\cite{Pavliuk2026SingleAction,Pavliuk2026TidalCoherence}.
 
-\begin{table}[!htbp]
+\subsection{Unitary Core Postulate and Terrestrial UV/IR Screening}
+
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Unitary evolution:} Because the core action in Eq.~\eqref{eq:master_functional} is real and Lorentzian with purely virtual fakeon UV poles, isolated systems evolve unitarily:
+  \begin{equation}
+    \Gamma_{\mathrm{collapse}}^{\mathrm{core}} \equiv 0, \qquad
+    \Delta T_{\mathrm{heating}}^{\mathrm{core}} \equiv 0, \qquad
+    \delta f_0^{\mathrm{core}}(t) \equiv 0.
+    \label{eq:exact_unitarity}
+  \end{equation}
+  For $R = 8.0\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$ ($M = \ecFlagMkg\,\mathrm{kg}$), the gravitational compactness is $\Delta C = G_N M / (R c^2) = \ecFlagDeltaC$. Non-unitary gravitational collapse does not follow from Eq.~\eqref{eq:master_functional}; it enters solely as the optional open-system alternative audited in Section~\ref{sec:seven_bounds_audit}.
+  \item \textbf{UV contour suppression:} At laboratory radius $R \gg \ell_P = 1.616 \times 10^{-35}\,\mathrm{m}$, the double-quartic fakeon regulator shifts the Newtonian potential by $\delta V_{\mathrm{UV}}/V_N \sim (s_{\min}/R^2)^2 = \ecFlagUvCorrDq$ (conservatively bounded by $(\ell_P/R)^4 = \ecFlagUvCorr$) at $R = 8.0\,\mu\mathrm{m}$, which is unobservable.
+  \item \textbf{IR Khronon and Weyl tidal screening on Earth:} In the galactic low-acceleration regime ($a_N \lesssim a_0 = cH_0/(2\pi) = 1.046 \times 10^{-10}\,\mathrm{m\,s}^{-2}$ for canonical $H_0 = 67.63\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$), UPD enhances gravity only when the local Weyl tidal frequency falls below $\omega_*^{\mathrm{Khronon}} = 4.81\times 10^{-13}\,\mathrm{s}^{-1}$~\cite{Pavliuk2026TidalCoherence,Pavliuk2026GaiaDR4}. On Earth's surface, $g_\oplus/a_0 \approx 9.4 \times 10^{10}$ and $\Omega_{\mathrm{tid},\oplus} = \sqrt{2 G_N M_\oplus/R_\oplus^3} \approx 1.76\times 10^{-3}\,\mathrm{s}^{-1} \gg \omega_*^{\mathrm{Khronon}}$ exceed the IR threshold by $10\text{--}11$ orders of magnitude, giving $\mathcal{Q}_D - 1 < 10^{-20}$.
+\end{enumerate}
+Under these conditions, the terrestrial laboratory limit of the unitary UPD core reduces to linearized quantum General Relativity (quantum spin-2 graviton mediation with $c_T = c$).
+
+\subsection{Collinear QGEM Phase, Quantum Gas Diffraction, and Differential Casimir--Polder Ratio}
+
+For two microspheres separated by equilibrium distance $D$ and each placed in a collinear superposition of width $d$, quantum gravitational mediation evolves the four branch pairs $\{|LL\rangle, |LR\rangle, |RL\rangle, |RR\rangle\}$~\cite{Bose2017,Marletto2017} with relative entangling phase (derived step by step in Appendix~\ref{app:derivations}):
+\begin{equation}
+  \Delta\phi_{\mathrm{grav}}(t) = \frac{G_N M^2}{\hbar}\left(\frac{1}{D - d} + \frac{1}{D + d} - \frac{2}{D}\right) t
+  = \frac{2 G_N M^2 d^2}{\hbar D(D^2 - d^2)}\,t \equiv \omega_{\mathrm{QGEM}}\,t.
+  \label{eq:qgem_phase}
+\end{equation}
+Maximal Bell entanglement ($\Delta\phi_{\mathrm{grav}} = \pi$) occurs at $t_\pi = \pi/\omega_{\mathrm{QGEM}}$ after a free-fall drop $z_{\mathrm{drop}} = \frac{1}{2}g t_\pi^2$.
+
+At cryogenic vacuum $P = 10^{-16}\,\mathrm{mbar}$ and $T = 10\,\mathrm{mK}$ ($^4\mathrm{He}$ thermal wavelength $\lambda_{\mathrm{th}} = 2.46\,\mathrm{nm}$, giving $k_{\mathrm{th}} R \approx 3{,}250 \gg 1$ at $R = 8.0\,\mu\mathrm{m}$), quantum hard-sphere diffraction doubles the total collision cross section to $2\pi R^2$ (extinction paradox), yielding $\Gamma_{\mathrm{gas}}^{(1)} = 2 \cdot 4\pi R^2 P / \sqrt{2\pi m_{\mathrm{He}} k_B T} = \ecFlagGasOne\,\mathrm{s}^{-1}$ per sphere, whereas Rayleigh blackbody scattering at $10\,\mathrm{mK}$ is $\sim 10^{-23}\,\mathrm{s}^{-1}$ (we keep a conservative floor $\Gamma_{\mathrm{BB}} = 10^{-4}\,\mathrm{s}^{-1}$). Combining two-sphere gas/BB decay with the zero-field Hahn-echo variance~\eqref{eq:spin_echo_exact} gives the gravitational entanglement concurrence:
+\begin{equation}
+  \mathcal{C}(t) = \left|\sin\!\left(\frac{\omega_{\mathrm{QGEM}}\,t}{2}\right)\right|
+  \exp\!\Bigl(-2(\Gamma_{\mathrm{gas}}^{(1)} + \Gamma_{\mathrm{BB}})\,t - \langle\Delta\phi_{\mathrm{spin}}^2(t)\rangle_1\Bigr).
+  \label{eq:concurrence}
+\end{equation}
+For two perfectly conducting spheres, the retarded Feinberg--Sucher / Boyer Casimir--Polder potential is $U_{\mathrm{CP}}(r) = -\frac{143}{16\pi}\hbar c R^6 / r^7$ (Appendix~\ref{app:derivations}). Comparing closest-approach energies $U_{\mathrm{CP}}(D-d)/U_{\mathrm{grav}}(D-d)$ underestimates electromagnetic phase contamination by $14\text{--}22\times$ because $r^{-7}$ varies much more steeply across $D \pm d$ than $r^{-1}$. The relevant figure of merit is therefore the \emph{differential entangling phase ratio}:
+\begin{equation}
+  \frac{\Delta\phi_{\mathrm{CP}}}{\Delta\phi_{\mathrm{grav}}}
+  = \frac{143\,\hbar c\,R^6}{16\pi\,G_N M^2}\;
+  \frac{(D - d)^{-7} + (D + d)^{-7} - 2 D^{-7}}{(D - d)^{-1} + (D + d)^{-1} - 2 D^{-1}}.
+  \label{eq:cp_phase_ratio}
+\end{equation}
+Unshielded (zero-plate) QGEM requires $\Delta\phi_{\mathrm{CP}} / \Delta\phi_{\mathrm{grav}} < 1$.
+
+% ==============================================================================
+\section{Electromagnetic No-Go Constraints and the Unshielded $R = 8.0\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$ Regime}
+\label{sec:em_nogo_regime}
+% ==============================================================================
+
+\subsection{Two Electromagnetic No-Go Constraints}
+
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Exclusion of uniform magnetic bias fields during free fall:} In a uniform field $B_0$, each Meissner sphere carries $m = -2\pi R^3 B_0 / \mu_0$, generating pair energy $U_{\mathrm{mag}}(r) = (\mu_0 m^2 / 4\pi r^3)(1 - 3\cos^2\theta)$. Evaluating the collinear entangling combination $U_{\mathrm{mag}}(D-d) + U_{\mathrm{mag}}(D+d) - 2 U_{\mathrm{mag}}(D)$ at $B_0 = 50\,\mathrm{mT}$ (axial orientation) gives $\Delta\phi_{\mathrm{mag}} / \Delta\phi_{\mathrm{grav}} = \ecCaseAMagRatio$ at $R = 5\,\mu\mathrm{m}, D = 80\,\mu\mathrm{m}$ and $\ecFlagMagRatio$ at $R = 8.0\,\mu\mathrm{m}, D = 200\,\mu\mathrm{m}$ (half as large for perpendicular $B_0$). Because $\Delta\phi_{\mathrm{mag}} \propto B_0^2$, any static bias field during free fall is ruled out. Keeping magnetic entanglement below $1\%$ of gravity requires an absolute residual DC field:
+  \begin{equation}
+    B_{\mathrm{res}} \le \ecFlagBres\,\mathrm{nT} \quad (R = 8.0\,\mu\mathrm{m},\, D = 200\,\mu\mathrm{m}), \qquad
+    B_{\mathrm{res}} \le \ecCaseABres\,\mathrm{nT} \quad (R = 5.0\,\mu\mathrm{m},\, D = 80\,\mu\mathrm{m}).
+    \label{eq:bres_bound}
+  \end{equation}
+  Expanding superconducting lead-bag shields built for the Gravity Probe~B flight dewar achieved ambient DC fields below $10^{-7}\,\mathrm{G} = 10^{-11}\,\mathrm{T} = 10\,\mathrm{pT} = 0.01\,\mathrm{nT}$~\cite{Muhlfelder2000,Everitt2011}---about two orders of magnitude ($\sim 140\times$) below Eq.~\eqref{eq:bres_bound}.
+  \item \textbf{Inconsistency of a collinear Faraday plate:} Inserting a conducting plate at $D/2$ between two collinearly split $R = 5.0\,\mu\mathrm{m}$ spheres ($D = 80\,\mu\mathrm{m}$, $d = 10\,\mu\mathrm{m}$) puts the two branches of each sphere at asymmetric distances $z_1 = 35\,\mu\mathrm{m}$ and $z_2 = 45\,\mu\mathrm{m}$ from the plate. Even in the electric-dipole (E1) retarded Casimir--Polder lower bound $U_{\mathrm{sp}}(z) = -\frac{3}{8\pi}\hbar c R^3 / z^4$, the branch-dependent phase is $\Delta\phi_{\mathrm{sp}} = \ecCaseAPlateDphi\,\mathrm{rad}$ over $t_\pi = \ecCaseATpi\,\mathrm{ms}$, with differential plate-translation sensitivity $\ecCaseAPlateSens\,\mathrm{rad/nm}$---requiring $\ecCaseAPlateTolPm\,\mathrm{pm}$ shot-to-shot plate stability for $0.1\,\mathrm{rad}$ phase control. Parallel splitting removes this asymmetry but doubles $t_\pi$ to $\ecCaseATpiPar\,\mathrm{ms}$ while retaining plate gravity and patch potentials.
+\end{enumerate}
+
+\subsection{The Unshielded Zero-Field Regime: $R = 8.0\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$ at $D = 200\,\mu\mathrm{m}$}
+
+Tables~\ref{tab:geom} and~\ref{tab:budget} split the parameter comparison into geometry/timing and environmental budget across seven cryogenic architectures (see also Fig.~\ref{fig:qgem_sweetspot}). Removing both the bias field and the Faraday plate identifies the self-consistent \textbf{unshielded zero-field regime}: two Type-I $^{208}\mathrm{Pb}$ spheres of radius $R = 8.0\,\mu\mathrm{m}$ ($M = \ecFlagMkg\,\mathrm{kg} = \ecFlagMamu\,\mathrm{amu}$), collinear splitting $d = 16\,\mu\mathrm{m}$, and spacing $D = 200\,\mu\mathrm{m}$ in $B_{\mathrm{res}} \le \ecFlagBres\,\mathrm{nT}$. Without any plate, $\Delta\phi_{\mathrm{CP}}/\Delta\phi_{\mathrm{grav}} = \ecFlagCpPhase < 1$, maximal entanglement develops in $t_\pi = \ecFlagTpi\,\mathrm{ms}$ (drop $\ecFlagDrop\,\mu\mathrm{m}$), and visibility reaches $V_{\mathrm{QGEM}} = \ecFlagVis\%$ at $G_{\mathrm{stray}} = 10^{-6}\,\mathrm{T/m}$ ($\ecFlagVisGPB\%$ at $10^{-7}\,\mathrm{T/m}$), conditional on undemonstrated coherent splitting and readout.
+
+\begin{table}[htbp]
 \centering
-\caption{Experimental priority hierarchy: immediate Tier-1 astrophysical/cosmological tests of the core unitary theory vs.\ long-term Tier-2 laboratory EC1 + QGEM discriminator.}
-\label{tab:tier_hierarchy}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}llll@{}}
+\caption{\textbf{Geometry and free-fall timing across cryogenic QGEM architectures.} $R$: sphere radius; $d$: collinear superposition width; $D$: equilibrium center-to-center spacing; $t_\pi$: time for gravitational phase to reach $\pi$; Drop: vertical free-fall distance $\frac{1}{2}g t_\pi^2$. In rows~1--2, the $0.43\,\mathrm{mg}$ mass scale of Fuchs \textit{et al.}~\cite{Fuchs2024} at $100\,\mathrm{Hz}$ is benchmarked at equivalent-$^{208}\mathrm{Pb}$ radius $R = 209\,\mu\mathrm{m}$ with $x_{\mathrm{zpf}} = \ecLeiXzpf\,\mathrm{m}$; a $10\,x_{\mathrm{zpf}}$ split yields $\omega_{\mathrm{QGEM}} \sim 10^{-23}\,\mathrm{rad\,s}^{-1}$ ($t_\pi$ exceeds the age of the Universe, marked $\infty$).}
+\label{tab:geom}
+\vspace{0.1cm}
+\resizebox{0.94\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
 \toprule
-Priority Tier & Observatory / Experiment & Quantitative UPD Prediction & Reference \\
+\textbf{Architecture (Zero-Field Free Fall)} & $R$ [$\mu\mathrm{m}$] & $d$ [$\mu\mathrm{m}$] & $D$ [$\mu\mathrm{m}$] & $t_\pi$ [ms] & Drop [$\mu\mathrm{m}$] \\
 \midrule
-\textbf{Tier 1 (2026--2030)} & DESI DR2/DR3 + Euclid + LSST & $\Omega_\Lambda^{\mathrm{bare}}\equiv 0$, ext.\ 1p $w(z)$ $w_0=-0.823$, $\Delta\chi^2=-19.84$ & Dark-energy relaxation~\cite{PavliukPaper15} \\
-\textbf{Tier 1 (2026--2030)} & Gaia DR4 Wide Binaries & Local tidal screening $R_{\mathrm{scr}} = 16.28\,\mathrm{kAU}\,(M/M_\odot)^{1/3}$ & Wide-binary screening~\cite{PavliukPaper9} \\
-\textbf{Tier 1 (2026--2030)} & Clusters + JWST + Rubin LSST & $c_{s0}=500\,\mathrm{km/s}$, $c_{s,1}=265.8\,\mathrm{km/s}$, $\sigma/m\equiv 0$ & Cluster lensing \& Mono.\ Ch.~3~\cite{PavliukPaper10,PavliukMonograph} \\
-\textbf{Tier 2 (Long-Term)} & Meissner $^{192}\mathrm{Os}$ EC1 + QGEM & Core Unitary (QGEM $+$, $\Delta C=\ecLegDeltaC$) vs.\ Ch.\ III ($R^{\ecSlopeDP}$) & This work \& entanglement~\cite{PavliukPaper28} \\
+$0.43\,\mathrm{mg}$ scale, Fuchs \textit{et al.}~\cite{Fuchs2024} ($10\,x_{\mathrm{zpf}}$) & $209$ & $\ecLeiTenXzpfUm$ & $1000$ & $\infty$ & $\infty$ \\
+$0.43\,\mathrm{mg}$ scale, Fuchs \textit{et al.}~\cite{Fuchs2024} ($10\,\mathrm{nm}$, $10^{-18}\,\mathrm{mbar}$) & $209$ & $0.010$ & $1000$ & $\ecLeiTpi$ & $0.088$ \\
+Sub-micron $^{192}\mathrm{Os}$ ($B_{\mathrm{op}} = 4\,\mathrm{mT}$, retired) & $0.479$ & $0.958$ & $10.96$ & $32{,}669$ & $5.2\times 10^9$ \\
+Sub-micron $^{208}\mathrm{Pb}$ ($B_{\mathrm{op}} = 50\,\mathrm{mT}$, retired) & $0.631$ & $1.262$ & $12.0$ & $18{,}698$ & $1.7\times 10^9$ \\
+Excluded plate case ($R = 5\,\mu\mathrm{m}$, plate) & $5.0$ & $10.0$ & $80.0$ & $\ecCaseATpi$ & $\ecCaseADrop$ \\
+\midrule
+\textbf{Optimal unshielded $^{208}\mathrm{Pb}$ (no plate)} & $\mathbf{8.0}$ & $\mathbf{16.0}$ & $\mathbf{200.0}$ & $\mathbf{\ecFlagTpi}$ & $\mathbf{\ecFlagDrop}$ \\
+Larger unshielded $^{208}\mathrm{Pb}$ (no plate) & $10.0$ & $20.0$ & $240.0$ & $\ecVarTenTpi$ & $\ecVarTenDrop$ \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-\paragraph{Computational Reproducibility.}
-Running \texttt{python -I}~\path{code/verify_experimentum_crucis_1.py} reproduces all numerical results, tables, and Fig.~\ref{fig:ec1} identically in both structured (\path{code/}+\path{data/}) and flat layouts.
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Decoherence, electromagnetic, and readout budget at $t_\pi$ ($B_{\mathrm{ff}} = 0$, $P = 10^{-16}\,\mathrm{mbar}$, $T = 10\,\mathrm{mK}$, $2\pi R^2$ gas diffraction, $\ln 2$ Hahn echo, $G_{\mathrm{stray}} = 10^{-6}\,\mathrm{T/m}$ unless noted).} $V_{\mathrm{QGEM}}$: two-sphere visibility (conditional on coherent splitting); $\Delta\phi_{\mathrm{CP}}/\Delta\phi_{\mathrm{grav}}$: differential Casimir--Polder phase ratio (Eq.~\ref{eq:cp_phase_ratio}); $B_{\mathrm{res}}^{\max}$: residual DC field keeping magnetic entanglement $<1\%$ of gravity; $S_{xx}^{1/2}$: single-turn $100\,\mu\mathrm{m}$ SQUID noise floor; $\Gamma_{\mathrm{coll}} t_\pi$: contrast against the optional gravitational-collapse extension.}
+\label{tab:budget}
+\vspace{0.1cm}
+\resizebox{0.97\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Architecture (Zero-Field Free Fall)} & $V_{\mathrm{QGEM}}$ [\%] & $\Delta\phi_{\mathrm{CP}}/\Delta\phi_{\mathrm{grav}}$ & $B_{\mathrm{res}}^{\max}$ [nT] & $S_{xx}^{1/2}$ [$\mathrm{nm}/\sqrt{\mathrm{Hz}}$] & $\Gamma_{\mathrm{coll}} t_\pi$ \\
+\midrule
+$0.43\,\mathrm{mg}$ scale, Fuchs \textit{et al.}~\cite{Fuchs2024} ($10\,x_{\mathrm{zpf}}$) & $0.0$ & --- & --- & $<10^{-5}$ & $\infty$ \\
+$0.43\,\mathrm{mg}$ scale, Fuchs \textit{et al.}~\cite{Fuchs2024} ($10\,\mathrm{nm}$, $10^{-18}\,\mathrm{mbar}$) & $\ecLeiVis$ & $\ecLeiCpPhase$ & $7.09$ & $<10^{-5}$ & $87$ \\
+Sub-micron $^{192}\mathrm{Os}$ ($B_{\mathrm{op}} = 4\,\mathrm{mT}$, retired) & $0.0$ & $2.56\times 10^6$ & $0.15$ & $\ecLegOsSxHun$ & $3{,}268$ \\
+Sub-micron $^{208}\mathrm{Pb}$ ($B_{\mathrm{op}} = 50\,\mathrm{mT}$, retired) & $0.0$ & $6.02\times 10^6$ & $0.08$ & $\ecLegPbSxHun$ & $1{,}870$ \\
+Excluded plate case ($5\,\mu\mathrm{m}$, plate) & $\ecCaseAVis^\dagger$ & $\ecCaseACpPhase$ & $\ecCaseABres$ & $\ecCaseASxHun$ & $1{,}108$ \\
+\midrule
+\textbf{Optimal $^{208}\mathrm{Pb}$ ($8\,\mu\mathrm{m}$, $10^{-6}\,\mathrm{T/m}$)} & $\mathbf{\ecFlagVis}$ & $\mathbf{\ecFlagCpPhase}$ & $\mathbf{\ecFlagBres}$ & $\mathbf{\ecFlagSxHun}$ & $\mathbf{\ecFlagFork}$ \\
+Optimal $^{208}\mathrm{Pb}$ (GP-B shield, $10^{-7}\,\mathrm{T/m}$) & $\ecFlagVisGPB$ & $\ecFlagCpPhase$ & $\ecFlagBres$ & $\ecFlagSxHun$ & $\ecFlagFork$ \\
+Optimal $^{208}\mathrm{Pb}$ stress ($3\times 10^{-6}\,\mathrm{T/m}$) & $\ecFlagVisHiStray$ & $\ecFlagCpPhase$ & $\ecFlagBres$ & $\ecFlagSxHun$ & $\ecFlagFork$ \\
+Larger unshielded $^{208}\mathrm{Pb}$ ($10\,\mu\mathrm{m}$, no plate) & $\ecVarTenVis$ & $\ecVarTenCpPhase$ & $\ecVarTenBres$ & $\ecVarTenSxHun$ & $6{,}350$ \\
+\bottomrule
+\multicolumn{6}{@{}l@{}}{\footnotesize $^\dagger$Omits sphere--plate phase ($\ecCaseAPlateDphi\,\mathrm{rad}$, $\ecCaseAPlateTolPm\,\mathrm{pm}$ tolerance); excluded in collinear geometry (Section~\ref{sec:em_nogo_regime}).}
+\end{tabular}}
+\end{table}
 
-\FloatBarrier
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_meissner_qgem_sweetspot.png}
+  \caption{\textbf{Zero-field ($B_{\mathrm{ff}} = 0$) free-fall QGEM map and model discriminator.} (a)~Two-sphere visibility with $\ln 2$ Hahn-echo spin dephasing ($G_{\mathrm{stray}} = 10^{-6}\,\mathrm{T/m}$) and $2\pi R^2$ gas diffraction ($P = 10^{-16}\,\mathrm{mbar}$, $T = 10\,\mathrm{mK}$). Yellow dashed curve: $\Delta\phi_{\mathrm{CP}}/\Delta\phi_{\mathrm{grav}} = 1$ (Eq.~\ref{eq:cp_phase_ratio}); white dotted curves: $t_\pi = 0.1, 1, 10\,\mathrm{ms}$. Gold star: optimal unshielded regime ($R = 8.0\,\mu\mathrm{m}$, $D = 200\,\mu\mathrm{m}$, no plate, $V = \ecFlagVis\%$, $\Delta\phi_{\mathrm{CP}}/\Delta\phi_{\mathrm{grav}} = \ecFlagCpPhase$); cyan diamond: $R = 10\,\mu\mathrm{m}$, $D = 240\,\mu\mathrm{m}$; red cross: excluded plate case ($5\,\mu\mathrm{m}, 80\,\mu\mathrm{m}$); white circle: retired sub-micron $631\,\mathrm{nm}$ target. (b)~Concurrence $\mathcal{C}(t)$ at $R = 8.0\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$ comparing unitary UPD ($G_{\mathrm{stray}} = 10^{-7}, 10^{-6}, 3\times 10^{-6}\,\mathrm{T/m}$) against the optional gravitational-collapse extension ($\tau_{\mathrm{coll}} = \ecFlagTauCollUs\,\mu\mathrm{s} \Rightarrow 0$) and Semiclassical Gravity ($\Delta\phi \equiv 0$).}
+  \label{fig:qgem_sweetspot}
+\end{figure}
+
+% ==============================================================================
+\section{Multi-Model Experimental Discriminator Matrix}
+\label{sec:discriminator}
+% ==============================================================================
+
+Table~\ref{tab:discriminator} compares five competing theoretical frameworks across the unshielded $R = 8.0\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$ laboratory test, underground X-ray detectors, spaceborne force-noise limits, and Gaia~DR4 wide-binary kinematics.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Five-model discriminator for the unshielded $R = 8.0\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$ regime ($d = 16\,\mu\mathrm{m}$, $D = 200\,\mu\mathrm{m}$, $B_{\mathrm{ff}} = 0$, $B_{\mathrm{res}} \le \ecFlagBres\,\mathrm{nT}$, $t_\pi = \ecFlagTpi\,\mathrm{ms}$, $G_{\mathrm{stray}} = 10^{-6}\,\mathrm{T/m}$, conditional on coherent splitting and readout).} Columns: (1)~Core Unitary UPD ($\mathbf{\Psi}[\Sigma]$~\cite{Pavliuk2026Monograph,Pavliuk2026SingleAction}); (2)~Semiclassical / Schr\"odinger--Newton gravity (classical metric sourced by $\langle \hat{T}_{\mu\nu}\rangle$); (3)~Optional gravitational-collapse extension (colored dissipative collapse with $r_{\mathrm{loc}} = \ecRLocFm\,\mathrm{fm}$, Section~\ref{sec:seven_bounds_audit}); (4)~Continuous Spontaneous Localization (CSL, standard Adler/GRW parameter range $\lambda \sim 10^{-16}\,\mathrm{s}^{-1}$, $r_C = 10^{-7}\,\mathrm{m}$~\cite{Carlesso2022}); (5)~Markovian Di\'osi--Penrose white-noise collapse~\cite{Donadi2021}.}
+\label{tab:discriminator}
+\vspace{0.15cm}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.8cm} ccccc @{}}
+\toprule
+\textbf{Observable / Test} & \textbf{Unitary UPD $\mathbf{\Psi}[\Sigma]$} & \textbf{Semiclassical / S--N} & \textbf{Optional collapse} & \textbf{CSL~\cite{Carlesso2022}} & \textbf{Markovian DP~\cite{Donadi2021}} \\
+\midrule
+QGEM $\mathcal{C}(t_\pi)$ ($8\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$) & $\ecFlagVis\%$ ($\ecFlagVisGPB\%$ at $10^{-7}$) & $0$ ($\Delta\phi \equiv 0$) & $0$ ($\tau = \ecFlagTauCollUs\,\mu\mathrm{s}$) & Suppressed (vs.\ $r_C$) & $0$ ($\tau = \ecFlagTauCollUs\,\mu\mathrm{s}$) \\[0.10cm]
+Single-sphere $V_1(t_\pi)$ & $\ecFlagVisOne\%$ & $\ecFlagVisOne\%$ & $0$ & Partial decay & $0$ \\[0.10cm]
+Heating $\Delta T$ ($0.43\,\mathrm{mg}$, $Q=10^6$) & $0\,\mathrm{K}$ & $0\,\mathrm{K}$ & $\ecDtCollUk\,\mu\mathrm{K}$ & $\lesssim 10^{-4}\,\mathrm{K}$~\cite{Carlesso2022} & $>1\,\mathrm{mK}$ ($R_0 \ll \mathrm{pm}$)~\cite{Donadi2021} \\[0.10cm]
+HPGe / XENONnT~\cite{Donadi2021,Aprile2022} & Pass ($0$ X-rays) & Pass & Pass (UV cutoff) & Constrained~\cite{Carlesso2022} & Excluded ($R_0 < 0.45\,\mathrm{nm}$) \\[0.10cm]
+LISA Pathfinder~\cite{Armano2018} & Pass ($0$ excess) & Pass & Pass ($\ecMarginLISA\times$) & Constrained~\cite{Carlesso2022} & Constrained~\cite{Donadi2021} \\[0.10cm]
+Gaia~DR4 binaries~\cite{Pavliuk2026Monograph,Pavliuk2026GaiaDR4,Pavliuk2026TidalCoherence} & Consistent ($\Omega_{\mathrm{tid}}$)$^\ddagger$ & Newtonian only$^\ddagger$ & Consistent (same IR)$^\ddagger$ & Newtonian only$^\ddagger$ & Newtonian only$^\ddagger$ \\
+\bottomrule
+\end{tabular}}
+\par\vspace{0.12cm}
+\begin{minipage}{\textwidth}\footnotesize
+$^\ddagger$RV-perspective corrected live Gaia~DR4 pooled wide-binary anomaly is $+2.57\sigma$ (Golden) / $+2.51\sigma$ (Diamond), consistent with $\Omega_{\mathrm{tid}}$ screening; pure Newtonian gravity ($p \approx 0.06\text{--}0.10$) is not yet excluded at $>3\sigma$~\cite{Pavliuk2026Monograph}.
+\end{minipage}
+\end{table}
+
+Three clean experimental separations follow: (i)~unitary UPD versus semiclassical gravity share $V_1 = \ecFlagVisOne\%$ and zero heating, yet only quantized metric mediation produces $\mathcal{C}(t_\pi) = \ecFlagVis\%$; (ii)~unitary UPD versus the optional collapse extension or Markovian DP separate even in single-sphere visibility ($V_1 = \ecFlagVisOne\%$ versus $e^{-4268} \approx 0$); and (iii)~unitary UPD emits zero spontaneous X-rays in Gran Sasso HPGe~\cite{Donadi2021} and XENONnT~\cite{Aprile2022}.
+
+% ==============================================================================
+\section{Experimental Progression, Witness Readout Protocol, and Open Engineering Frontiers}
+\label{sec:roadmap}
+% ==============================================================================
+
+\subsection{Three-Step Millikelvin Progression and Technology-Readiness Horizon}
+
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Near-term diagnostics (existing hardware):} Measure $\delta f_0(t)$ over $24\text{--}72\,\mathrm{h}$ and $T_{\mathrm{eff}}(Q, f_0)$ across $27\text{--}100\,\mathrm{Hz}$, comparing FC and ZFC Type-I Pb cavities to verify $\ln(1 + t/t_0)$ drift suppression and $Q / f_0^{1+\alpha}$ scaling down to the $15\,\mathrm{mK}$ dilution bath.
+  \item \textbf{Mid-term zero-field free-fall release ($R = 8.0\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$):} Levitate ZFC Type-I $^{208}\mathrm{Pb}$ spheres ($R = 8.0\,\mu\mathrm{m}$, $B_{\mathrm{op}} = 50\,\mathrm{mT} < \frac{2}{3}B_c$) read out by a $100\,\mu\mathrm{m}$ single-turn loop ($S_{xx}^{1/2} = \ecFlagSxHun\,\mathrm{nm}/\sqrt{\mathrm{Hz}}$), switch off the trap inside a Pb-bag shield ($B_{\mathrm{res}} \le \ecFlagBres\,\mathrm{nT}$, $G_{\mathrm{stray}} \le 10^{-6}\,\mathrm{T/m}$~\cite{Muhlfelder2000}), and recapture after $t_{\mathrm{ff}} = 0.2\text{--}0.5\,\mathrm{ms}$ (drop $< 1.3\,\mu\mathrm{m}$).
+  \item \textbf{Long-term dual-sphere QGEM interferometry:} Prepare two $8.0\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$ spheres at $D = 200\,\mu\mathrm{m}$ (zero plate) in collinear superpositions $d = 16\,\mu\mathrm{m}$, drift in zero field for $t_\pi = \ecFlagTpi\,\mathrm{ms}$, recombine, and measure the entanglement witness $\mathcal{W}$.
+\end{enumerate}
+
+Coherent spatial interferometry at $R = 8.0\,\mu\mathrm{m}$ ($M = \ecFlagMamu\,\mathrm{amu}$) lies $\ecTrlGapPbEight$ orders of magnitude above current $\sim \ecTrlArndtAmu\,\mathrm{amu}$ macromolecular matter-wave interference records~\cite{Fein2019} (while motional ground-state cooling has reached $10^8\text{--}10^9\,\mathrm{amu}$~\cite{Delic2020}). Macroscopic zero-field QGEM therefore belongs to a long-horizon (2030+) laboratory program, whereas immediate 2026--2030 empirical tests of UPD's core gravitational and cosmological sectors come from astronomical surveys---Gaia~DR4 wide-binary tidal screening, Euclid/Rubin~LSST weak lensing, LiteBIRD primordial $B$-modes, and DESI expansion histories~\cite{Pavliuk2026Monograph}.
+
+\subsection{Entanglement-Witness Readout Protocol and Shot-Count Estimate}
+
+Because a Type-I $^{208}\mathrm{Pb}$ microsphere carries no internal spin-$1/2$ qubit, the logical basis $\{|L\rangle, |R\rangle\}$ represents center-of-mass which-path states rather than an internal spin, so the Pauli correlators in $\mathcal{W} = |\langle X_1 Z_2 \rangle - \langle Y_1 Y_2 \rangle|$ (separable bound $\mathcal{W}_{\mathrm{sep}} \le 1$, ideal Bell value $2$) cannot be measured directly on the sphere alone. Two concrete readout protocols can map $\{|L\rangle, |R\rangle\}$ onto measurable observables:
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Flux-qubit ancilla mapping (preferred):} The same superconducting flux qubit (or non-linear Josephson coupler) used to generate the state-dependent splitting pulse is re-coupled during the recombination step to coherently reverse the path--qubit entanglement, mapping the relative phase of $\{|L\rangle, |R\rangle\}$ onto the qubit eigenstates $\{|0\rangle, |1\rangle\}$. Single-qubit microwave rotations ($\pi/2$ pulses around $x$ or $y$) then select the $X$, $Y$, or $Z$ basis before standard dispersive microwave resonator readout of each ancilla qubit.
+  \item \textbf{Interferometric spatial recombination + SQUID readout:} Alternatively, applying a symmetric recombination potential converts the relative phase between $|L\rangle$ and $|R\rangle$ into two spatially separated output ports (or momentum peaks) detected via the $100\,\mu\mathrm{m}$ SQUID pickup loop ($S_{xx}^{1/2} = 0.3\,\mathrm{pm}/\sqrt{\mathrm{Hz}}$).
+\end{enumerate}
+\textbf{Required shot count and readout systematics:} At $V_{\mathrm{QGEM}} = 0.872$, the expected witness value is $\mathcal{W} = 2 V_{\mathrm{QGEM}} = \ecFlagWExp$, exceeding the separable threshold $\mathcal{W}_{\mathrm{sep}} = 1$ by $\Delta\mathcal{W} = \ecFlagDeltaW$. Measuring both correlators with $N_{\mathrm{tot}} = 2 N_{\mathrm{corr}}$ total runs yields projection-noise variance $\sigma_{\mathcal{W}}^2 = 4(1 - V_{\mathrm{QGEM}}^2)/N_{\mathrm{tot}}$ (bounded conservatively by $4/N_{\mathrm{tot}}$). Establishing $\mathcal{W} > 1$ at $5\sigma$ therefore requires $N_{\mathrm{tot}} \approx \ecFlagNShotsIdeal$ ideal runs (or $\le \ecFlagNShotsCons$ runs conservatively; $\sim 300$ runs at per-qubit readout fidelity $F_r = 0.95$). Primary readout systematics include imperfect path overlap at recombination (requiring alignment below the thermal wavepacket width), ancilla $T_1/T_2$ decay during the $\sim 30\,\mu\mathrm{s}$ coupling windows, and stray inductive crosstalk between the two ancilla couplers. Like coherent splitting itself, high-fidelity macroscopic path-to-qubit mapping remains an open, undemonstrated engineering challenge.
+
+\subsection{Quantitative Coherent-Splitting Frontier}
+
+Coherently separating the two branches of an $M = \ecFlagMkg\,\mathrm{kg}$ ($R = 8.0\,\mu\mathrm{m}$) sphere by $d = 16\,\mu\mathrm{m}$ (displacing each branch by $d/2 = 8.0\,\mu\mathrm{m}$) within a bang-bang pulse of duration $t_{\mathrm{split}} = t_\pi / 4 = \ecFlagTsplitUs\,\mu\mathrm{s}$ requires branch-dependent acceleration $a_{\mathrm{split}} = 2 d / t_{\mathrm{split}}^2 = \ecFlagAsplit\,\mathrm{m\,s}^{-2}$, corresponding to force $F_{\mathrm{split}} = M a_{\mathrm{split}} = \ecFlagFsplit\,\mathrm{N}$ (equivalent to a magnetic gradient of $\ecFlagGradMuB\,\mathrm{T/m}$ on a single Bohr magneton $\mu_B$). Splitting and recombination also extend the total protocol duration beyond $t_\pi$ to $t_{\mathrm{tot}} = t_\pi + 2 t_{\mathrm{split}} = 1.5\,t_\pi$, adding modest gas and spin decoherence during the ramp stages. Achieving this force differential and subsequent readout mapping without internal heating or stray magnetic coupling---via collective superconducting-current coupling to a flux qubit or non-linear Josephson potential---remains the primary undemonstrated engineering frontier.
+
+% ==============================================================================
 \clearpage
+\appendix
+\section{Step-by-Step Derivations of Key Formulas}
+\label{app:derivations}
+% ==============================================================================
 
+\subsection{Induced Dipole Moment and Meissner Levitation Balance}
+
+A perfectly diamagnetic (Type-I Meissner) sphere of radius $R$ and volume $V = \frac{4}{3}\pi R^3$ placed in a uniform external field $\mathbf{B}_0$ expels flux completely ($\mathbf{B}_{\mathrm{in}} = 0$). Solving $\nabla^2 \Phi_m = 0$ outside the sphere with vanishing normal field at $r = R$ gives the scalar magnetic potential $\Phi_m(r,\theta) = -B_0 r \cos\theta (1 + \frac{R^3}{2 r^3})/\mu_0$, corresponding to an equatorial surface field $B_{\mathrm{eq}} = \frac{3}{2}B_0$ (hence pure Meissner expulsion requires $B_0 < \frac{2}{3}B_c$) and an induced magnetic dipole moment
+\begin{equation}
+  \mathbf{m} = -\frac{2\pi R^3}{\mu_0}\,\mathbf{B}_0 = -\frac{3}{2}\,\frac{V}{\mu_0}\,\mathbf{B}_0.
+\end{equation}
+The magnetostatic potential energy of an induced diamagnetic dipole is $U_m = -\frac{1}{2}\mathbf{m}\cdot\mathbf{B} = +\frac{3}{4}\frac{V}{\mu_0} B^2$, producing an upward force $F_z = -\partial U_m/\partial z = \frac{3}{2}\frac{V}{\mu_0} B |\nabla B|$. Balancing against weight $M g = \rho V g$ yields the minimum static levitation gradient
+\begin{equation}
+  G_B^{\mathrm{stat}} = |\nabla B| = \frac{2}{3}\,\frac{\mu_0 \rho g}{B_{\mathrm{op}}}.
+\end{equation}
+
+\subsection{Closed-Form 3D Uniform-Sphere Self-Energy (Eq.~\ref{eq:dp_scaling})}
+
+For a uniform sphere of density $\rho$ displaced by $\mathbf{d}$ ($\xi = d/(2R)$), expanding $\Delta E_G = \frac{G_N}{2}\iint |\mathbf{r}-\mathbf{r}'|^{-1}[\rho_1(\mathbf{r})-\rho_2(\mathbf{r})][\rho_1(\mathbf{r}')-\rho_2(\mathbf{r}')]\,d^3r\,d^3r'$ yields $\Delta E_G = G_N(I_{11} - I_{12}(d))$ with $I_{11} = \frac{6}{5}M^2/R$. For separated spheres ($\xi > 1$), Newton's shell theorem gives $I_{12}(d) = M^2/d = M^2/(2R\xi)$, hence $f(\xi) = \frac{6}{5} - \frac{1}{2\xi}$. For overlapping spheres ($0 \le \xi \le 1$), Parseval's identity with spherical form factor $\tilde{\rho}_1(k) = 3M(\sin kR - kR\cos kR)/(kR)^3$ gives
+\begin{equation}
+  \Delta E_G = \frac{G_N M^2}{R}\cdot\frac{18}{\pi}\int_0^\infty \frac{(\sin x - x\cos x)^2}{x^6}\left(1 - \frac{\sin(2\xi x)}{2\xi x}\right) dx
+  = \frac{G_N M^2}{R}\left(2\xi^2 - \frac{3}{2}\xi^3 + \frac{1}{5}\xi^5\right),
+\end{equation}
+matching $f(1) = 7/10$, $f'(1) = 1/2$, $f''(1) = -1$, and $f'''(1) = 3$ continuously across $\xi = 1$.
+
+\subsection{Collinear Four-Branch QGEM Entangling Phase (Eq.~\ref{eq:qgem_phase})}
+
+Consider two spheres of mass $M$ whose centers oscillate along the $x$-axis around equilibrium positions $x_1 = 0$ and $x_2 = D$, each split symmetrically by $\pm d/2$ into $|L\rangle$ and $|R\rangle$. The four branch center-to-center separations are $r_{LL} = r_{RR} = D$, $r_{LR} = D + d$, and $r_{RL} = D - d$. Under gravitational evolution $e^{-i U(r) t/\hbar}$ with $U(r) = -G_N M^2/r$, the joint state evolves as
+\begin{equation}
+  |\Psi(t)\rangle = \frac{e^{i \phi_0}}{2}\Bigl(|LL\rangle + e^{i(\phi_{LR} - \phi_0)}|LR\rangle + e^{i(\phi_{RL} - \phi_0)}|RL\rangle + |RR\rangle\Bigr),
+\end{equation}
+where $\phi_0 = G_N M^2 t / (\hbar D)$ is the common phase of both $|LL\rangle$ and $|RR\rangle$. Factoring single-sphere local phases leaves the invariant two-qubit entangling phase $\Delta\phi_{\mathrm{grav}}(t) = (\phi_{RL} - \phi_0) + (\phi_{LR} - \phi_0)$:
+\begin{equation}
+  \Delta\phi_{\mathrm{grav}}(t) = \frac{G_N M^2}{\hbar}\left(\frac{1}{D - d} + \frac{1}{D + d} - \frac{2}{D}\right) t
+  = \frac{2 G_N M^2 d^2}{\hbar D(D^2 - d^2)}\,t,
+\end{equation}
+where the $-2/D$ term arises directly from subtracting $\phi_0$ on the two equal-distance branches $|LL\rangle$ and $|RR\rangle$.
+
+\subsection{Retarded Casimir--Polder Coefficient $143/(16\pi)$ and Differential Phase Ratio (Eq.~\ref{eq:cp_phase_ratio})}
+
+In the retarded long-range limit ($r \gg R$), the Feinberg--Sucher potential between two small spheres of static electric polarizability $\alpha_E$ and magnetic polarizability $\alpha_M$ (in Gaussian units) is
+\begin{equation}
+  U_{\mathrm{CP}}(r) = -\frac{\hbar c}{4\pi r^7}\Bigl[23(\alpha_E^2 + \alpha_M^2) - 14\,\alpha_E \alpha_M\Bigr].
+\end{equation}
+For a perfectly conducting (or Type-I superconducting) sphere, $\alpha_E = R^3$ and $\alpha_M = -\frac{1}{2}R^3$. Substituting these values yields $23(1 + \frac{1}{4}) - 14(-\frac{1}{2}) = \frac{115}{4} + 7 = \frac{143}{4}$, hence $U_{\mathrm{CP}}(r) = -\frac{143}{16\pi}\frac{\hbar c R^6}{r^7}$. Applying the identical four-branch entangling combination $(D-d)^{-7} + (D+d)^{-7} - 2 D^{-7}$ gives Eq.~\eqref{eq:cp_phase_ratio}; because $(D-d)^{-7}$ amplifies the closest-branch contribution much more strongly than $(D-d)^{-1}$, the differential phase ratio exceeds the closest-approach energy ratio $U_{\mathrm{CP}}(D-d)/U_{\mathrm{grav}}(D-d)$ by a factor of $14\text{--}22\times$.
+
+\subsection{Effective Spin-Dephasing Rate $\Gamma_{\mathrm{spin}}^{\mathrm{eff}}$}
+
+For Gaussian phase noise of variance $\langle\Delta\phi^2(t)\rangle_1$ per sphere, the single-sphere off-diagonal density-matrix coherence decays as $\exp[-\frac{1}{2}\langle\Delta\phi^2(t)\rangle_1]$, so two independent spheres contribute a combined decay factor $\exp[-\langle\Delta\phi^2(t)\rangle_1]$ in Eq.~\eqref{eq:concurrence}. To compare non-Markovian $t^2$ decay directly with Markovian exponential rates $\Gamma_{\mathrm{gas}}^{(1)}$ at the target time $t_\pi$, we define the equivalent single-sphere exponential rate $\Gamma_{\mathrm{spin}}^{\mathrm{eff}} \equiv \langle\Delta\phi_{\mathrm{spin}}^2(t_\pi)\rangle_1 / (2 t_\pi)$, so that $\exp(-2\Gamma_{\mathrm{spin}}^{\mathrm{eff}} t_\pi) = \exp(-\langle\Delta\phi_{\mathrm{spin}}^2(t_\pi)\rangle_1)$.
+
+% ==============================================================================
+\clearpage
 \begin{thebibliography}{99}
-\small\setlength{\itemsep}{2pt}
 
-\bibitem{PavliukMonograph}
-H.~Pavliuk, \emph{Unified Phase Dynamics of Feynman Path Contours: Deductive Derivation of Fundamental Physical Laws and Resolution of the Dark Matter Problem}, Core Monograph, Zenodo/OpenAIRE (CC-BY-4.0), Concept DOI: \href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}.
-
-\bibitem{PavliukPaper3}
-H.~Pavliuk, \emph{Universal Emergent Gravitation: Fakeon Two-Loop Finiteness, Unimodular Decoupling, and Geometric WEP/SEP}, Zenodo (CC-BY-4.0), Concept DOI: \href{https://doi.org/10.5281/zenodo.24348874}{10.5281/zenodo.24348874}.
-
-\bibitem{PavliukPaper9}
-H.~Pavliuk, \emph{Gaia DR3 Wide Binaries, Galactic External Field Effect, and Local Tidal Screening in the Covariant IR $\mathcal{Q}_D$ Phase Medium}, Zenodo (CC-BY-4.0), Concept DOI: \href{https://doi.org/10.5281/zenodo.24496118}{10.5281/zenodo.24496118}.
-
-\bibitem{PavliukPaper10}
-H.~Pavliuk, \emph{Relativistic Gravitational Lensing and Merging Clusters: Bullet Cluster and El Gordo in the IR $\mathcal{Q}_D$ Phase Medium}, Zenodo (CC-BY-4.0), Concept DOI: \href{https://doi.org/10.5281/zenodo.24293793}{10.5281/zenodo.24293793}.
-
-\bibitem{PavliukPaper15}
-H.~Pavliuk, \emph{Cosmological Constant Problem: Exact Unimodular $\mathrm{SDiff}(M)$ Vacuum Decoupling and NEC-Positive Mode-2 Relaxation}, Zenodo (CC-BY-4.0), Concept DOI: \href{https://doi.org/10.5281/zenodo.24338193}{10.5281/zenodo.24338193}.
-
-\bibitem{PavliukPaper28}
-H.~Pavliuk, \emph{Quantum Entanglement, Tsirelson CHSH Correlations, No-Signaling, and the Channel~III / QGEM Macroscopic Cutoff}, Zenodo (CC-BY-4.0), Concept DOI: \href{https://doi.org/10.5281/zenodo.24553270}{10.5281/zenodo.24553270}.
-
-\bibitem{Diosi1989}
-L.~Di\'osi, ``Models for universal reduction of macroscopic quantum fluctuations,'' \emph{Phys.\ Rev.\ A} \textbf{40}, 1165--1174 (1989).
-
-\bibitem{Penrose1996}
-R.~Penrose, ``On gravity's role in quantum state reduction,'' \emph{Gen.\ Rel.\ Grav.} \textbf{28}, 581--600 (1996).
-
-\bibitem{Bassi2013}
-A.~Bassi, K.~Lochan, S.~Satin, T.~P.~Singh, and H.~Ulbricht, ``Models of wave-function collapse, underlying theories, and experimental tests,'' \emph{Rev.\ Mod.\ Phys.} \textbf{85}, 471--527 (2013).
-
-\bibitem{Donadi2021}
-S.~Donadi \emph{et al.}, ``Underground test of gravity-related wave function collapse,'' \emph{Nature Phys.} \textbf{17}, 74--78 (2021).
-
-\bibitem{Aprile2022}
-E.~Aprile \emph{et al.} (XENON Collaboration), ``Search for New Physics in Electronic Recoil Data from XENONnT,'' \emph{Phys.\ Rev.\ Lett.} \textbf{129}, 161805 (2022).
-
-\bibitem{Davies2010}
-J.~H.~Davies and D.~R.~Davies, ``Earth's surface heat flux,'' \emph{Solid Earth} \textbf{1}, 5--24 (2010).
-
-\bibitem{Vinante2020}
-A.~Vinante \emph{et al.}, ``Narrowing the parameter space of collapse models with ultracold layered force sensors,'' \emph{Phys.\ Rev.\ Lett.} \textbf{125}, 100404 (2020).
-
-\bibitem{Fadel2023}
-M.~Fadel \emph{et al.}, ``Schr\"odinger cat states of a 16-microgram mechanical oscillator,'' \emph{Science} \textbf{380}, 274--278 (2023).
-
-\bibitem{Armano2018}
-M.~Armano \emph{et al.} (LISA Pathfinder Collaboration), ``Beyond the required LISA free-fall performance: New LISA Pathfinder results down to $20\,\mu\mathrm{Hz}$,'' \emph{Phys.\ Rev.\ Lett.} \textbf{120}, 061101 (2018).
-
-\bibitem{Helou2017}
-B.~Helou, B.~J.~J.~Slagmolen, D.~E.~McClelland, and Y.~Chen, ``LISA pathfinder appreciably constrains collapse models,'' \emph{Phys.\ Rev.\ D} \textbf{95}, 084054 (2017).
-
-\bibitem{Schlosshauer2007}
-M.~Schlosshauer, \emph{Decoherence and the Quantum-to-Classical Transition}, Springer, Berlin (2007).
-
-\bibitem{RomeroIsart2011}
-O.~Romero-Isart, ``Quantum superposition of massive objects and collapse models,'' \emph{Phys.\ Rev.\ A} \textbf{84}, 052121 (2011).
-
-\bibitem{RomeroIsart2012}
-O.~Romero-Isart, L.~Clemente, C.~Navau, A.~Sanchez, and J.~I.~Cirac, ``Quantum magnetomechanics with levitating superconducting microspheres,'' \emph{Phys.\ Rev.\ Lett.} \textbf{109}, 147205 (2012).
+\bibitem{Fuchs2024}
+T.~M.~Fuchs, D.~G.~Uitenbroek, J.~Plugge, N.~van~Halteren, J.-P.~van~Soest, A.~Vinante, H.~Ulbricht, and T.~H.~Oosterkamp,
+``Measuring gravity with milligram levitated masses,''
+\textit{Science Advances} \textbf{10}, eadk2949 (2024), DOI: \href{https://doi.org/10.1126/sciadv.adk2949}{10.1126/sciadv.adk2949}.
 
 \bibitem{Bose2017}
-S.~Bose, A.~Mazumdar \emph{et al.}, ``Spin entanglement witness for quantum gravity,'' \emph{Phys.\ Rev.\ Lett.} \textbf{119}, 240401 (2017) [first presented at ICTS Bengaluru, Dec.\ 2016].
+S.~Bose, A.~Mazumdar, G.~W.~Morley, H.~Ulbricht, M.~Toro\v{s}, M.~Paternostro, A.~A.~Geraci, P.~F.~Barker, M.~S.~Kim, and G.~Milburn,
+``Spin Entanglement Witness for Quantum Gravity,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{119}, 240401 (2017), DOI: \href{https://doi.org/10.1103/PhysRevLett.119.240401}{10.1103/PhysRevLett.119.240401}.
 
 \bibitem{Marletto2017}
-C.~Marletto and V.~Vedral, ``Gravitationally induced entanglement between two massive particles is sufficient evidence of quantum effects in gravity,'' \emph{Phys.\ Rev.\ Lett.} \textbf{119}, 240402 (2017).
+C.~Marletto and V.~Vedral,
+``Gravitationally Induced Entanglement between Two Massive Particles is Sufficient Evidence of Quantum Effects in Gravity,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{119}, 240402 (2017), DOI: \href{https://doi.org/10.1103/PhysRevLett.119.240402}{10.1103/PhysRevLett.119.240402}.
+
+\bibitem{RomeroIsart2012}
+O.~Romero-Isart, L.~Clemente, C.~Navau, A.~Sanchez, and J.~I.~Cirac,
+``Quantum Magnetomechanics with Levitating Superconducting Microspheres,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{109}, 147205 (2012), DOI: \href{https://doi.org/10.1103/PhysRevLett.109.147205}{10.1103/PhysRevLett.109.147205}.
+
+\bibitem{AndersonKim1964}
+P.~W.~Anderson and Y.~B.~Kim,
+``Hard Superconductivity: Theory of the Motion of Abrikosov Flux Lines,''
+\textit{Rev.\ Mod.\ Phys.} \textbf{36}, 39 (1964), DOI: \href{https://doi.org/10.1103/RevModPhys.36.39}{10.1103/RevModPhys.36.39}.
+
+\bibitem{Sendelbach2008}
+S.~Sendelbach, D.~Hover, A.~Kittel, M.~M\"uck, J.~M.~Martinis, and R.~McDermott,
+``Magnetism in SQUIDs at Millikelvin Temperatures,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{100}, 227006 (2008), DOI: \href{https://doi.org/10.1103/PhysRevLett.100.227006}{10.1103/PhysRevLett.100.227006}.
+
+\bibitem{Muhlfelder2000}
+B.~Muhlfelder, D.~O.~Murray, J.~Mester, M.~Taber, and J.~M.~Lockhart,
+``Ultralow magnetic fields and Gravity Probe B gyroscope readout,''
+\textit{Adv.\ Space Res.} \textbf{25}, 1185--1188 (2000), DOI: \href{https://doi.org/10.1016/S0273-1177(99)00984-9}{10.1016/S0273-1177(99)00984-9}.
+
+\bibitem{Everitt2011}
+C.~W.~F.~Everitt \textit{et al.},
+``Gravity Probe B: Final Results of a Space Experiment to Test General Relativity,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{106}, 221101 (2011), DOI: \href{https://doi.org/10.1103/PhysRevLett.106.221101}{10.1103/PhysRevLett.106.221101}.
+
+\bibitem{Diosi1989}
+L.~Di\'osi,
+``Models for universal reduction of macroscopic quantum fluctuations,''
+\textit{Phys.\ Rev.\ A} \textbf{40}, 1165--1174 (1989), DOI: \href{https://doi.org/10.1103/PhysRevA.40.1165}{10.1103/PhysRevA.40.1165}.
+
+\bibitem{Penrose1996}
+R.~Penrose,
+``On Gravity's Role in Quantum State Reduction,''
+\textit{Gen.\ Relativ.\ Gravit.} \textbf{28}, 581--600 (1996), DOI: \href{https://doi.org/10.1007/BF02105068}{10.1007/BF02105068}.
+
+\bibitem{Bassi2013}
+A.~Bassi, K.~Lochan, S.~Satin, T.~P.~Singh, and H.~Ulbricht,
+``Models of wave-function collapse, underlying theories, and experimental tests,''
+\textit{Rev.\ Mod.\ Phys.} \textbf{85}, 471--527 (2013), DOI: \href{https://doi.org/10.1103/RevModPhys.85.471}{10.1103/RevModPhys.85.471}.
+
+\bibitem{Smirne2015}
+A.~Smirne and A.~Bassi,
+``Dissipative Continuous Spontaneous Localization (CSL) model,''
+\textit{Sci.\ Rep.} \textbf{5}, 12518 (2015), DOI: \href{https://doi.org/10.1038/srep12518}{10.1038/srep12518}.
+
+\bibitem{Davies2010}
+J.~H.~Davies and D.~R.~Davies,
+``Earth's surface heat flux,''
+\textit{Solid Earth} \textbf{1}, 5--24 (2010), DOI: \href{https://doi.org/10.5194/se-1-5-2010}{10.5194/se-1-5-2010}.
+
+\bibitem{Donadi2021}
+S.~Donadi, K.~Piscicchia, C.~Curceanu, L.~Di\'osi, M.~Laubenstein, and A.~Bassi,
+``Underground test of gravity-related wave function collapse,''
+\textit{Nature Physics} \textbf{17}, 74--78 (2021), DOI: \href{https://doi.org/10.1038/s41567-020-1008-4}{10.1038/s41567-020-1008-4}.
+
+\bibitem{Carlesso2022}
+M.~Carlesso, S.~Donadi, L.~Ferialdi, M.~Paternostro, H.~Ulbricht, and A.~Bassi,
+``Present status and future challenges of non-interferometric tests of collapse models,''
+\textit{Nature Physics} \textbf{18}, 243--250 (2022), DOI: \href{https://doi.org/10.1038/s41567-021-01489-5}{10.1038/s41567-021-01489-5}.
+
+\bibitem{Aprile2022}
+E.~Aprile \textit{et al.} (XENON Collaboration),
+``Search for New Physics in Electronic Recoil Data from XENONnT,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{129}, 161805 (2022), DOI: \href{https://doi.org/10.1103/PhysRevLett.129.161805}{10.1103/PhysRevLett.129.161805}.
+
+\bibitem{Arnquist2022}
+I.~J.~Arnquist \textit{et al.} (Majorana Collaboration),
+``Search for Spontaneous Radiation from Wave Function Collapse in the Majorana Demonstrator,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{129}, 080401 (2022), DOI: \href{https://doi.org/10.1103/PhysRevLett.129.080401}{10.1103/PhysRevLett.129.080401}.
+
+\bibitem{Vinante2020}
+A.~Vinante, M.~Carlesso, A.~Bassi, A.~Chiasera, S.~Varas, P.~Falferi, B.~Margesin, R.~Mezzena, and H.~Ulbricht,
+``Narrowing the Parameter Space of Collapse Models with Ultracold Layered Force Sensors,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{125}, 100404 (2020), DOI: \href{https://doi.org/10.1103/PhysRevLett.125.100404}{10.1103/PhysRevLett.125.100404}.
+
+\bibitem{Bild2023}
+M.~Bild, M.~Fadel, Y.~Yang, U.~von~L\"upke, P.~Martin, A.~Bruno, and Y.~Chu,
+``Schr\"odinger cat states of a 16-microgram mechanical oscillator,''
+\textit{Science} \textbf{380}, 274--278 (2023), DOI: \href{https://doi.org/10.1126/science.adf7553}{10.1126/science.adf7553}.
+
+\bibitem{Armano2018}
+M.~Armano \textit{et al.} (LISA Pathfinder Collaboration),
+``Beyond the Required LISA Free-Fall Performance: New LISA Pathfinder Results down to $20\,\mu\mathrm{Hz}$,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{120}, 061101 (2018), DOI: \href{https://doi.org/10.1103/PhysRevLett.120.061101}{10.1103/PhysRevLett.120.061101}.
+
+\bibitem{Helou2017}
+B.~Helou, B.~J.~J.~Slagmolen, D.~E.~McClelland, and Y.~Chen,
+``LISA Pathfinder appreciably constrains collapse models,''
+\textit{Phys.\ Rev.\ D} \textbf{95}, 084054 (2017), DOI: \href{https://doi.org/10.1103/PhysRevD.95.084054}{10.1103/PhysRevD.95.084054}.
 
 \bibitem{Fein2019}
-Y.~Y.~Fein \emph{et al.}, ``Quantum superposition of molecules beyond 25 kDa,'' \emph{Nature Phys.} \textbf{15}, 1242--1245 (2019).
+Y.~Y.~Fein, P.~Geyer, P.~Zwick, F.~Kia\l{}ka, S.~Pedalino, M.~Mayor, S.~Gerlich, and M.~Arndt,
+``Quantum superposition of molecules beyond 25 kDa,''
+\textit{Nature Physics} \textbf{15}, 1242--1245 (2019), DOI: \href{https://doi.org/10.1038/s41567-019-0663-9}{10.1038/s41567-019-0663-9}.
 
 \bibitem{Delic2020}
-U.~Deli\'c \emph{et al.}, ``Cooling of a levitated nanoparticle to the motional quantum ground state,'' \emph{Science} \textbf{367}, 892--895 (2020).
+U.~Deli\'c, M.~Reisenbauer, K.~Dare, D.~Grass, V.~Vuleti\'c, N.~Kiesel, and M.~Aspelmeyer,
+``Cooling of a levitated nanoparticle to the motional quantum ground state,''
+\textit{Science} \textbf{367}, 892--895 (2020), DOI: \href{https://doi.org/10.1126/science.aba3993}{10.1126/science.aba3993}.
+
+\bibitem{Pavliuk2026Monograph}
+H.~Pavliuk,
+\textit{Unified Phase Dynamics of Feynman Path Contours: Emergent Gravitation, Relativistic Quantum Clocks, Non-Perturbative Gauge Dynamics, Covariant Cosmology, Compact Objects, and Single-Action Unification},
+Zenodo Research Treatise (Version~2.3.0), Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001} (2026).
+
+\bibitem{Pavliuk2026SingleAction}
+H.~Pavliuk,
+``Single-Action Consolidation of Unified Phase Dynamics,''
+Zenodo, Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24799502}{10.5281/zenodo.24799502} (2026).
+
+\bibitem{Pavliuk2026GaiaDR4}
+H.~Pavliuk,
+``All-Sky 360-Degree Live ESA Gaia DR4 Wide-Binary Test ($<250\,\mathrm{pc}$) of Unified Phase Dynamics,''
+Zenodo, Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24496118}{10.5281/zenodo.24496118} (2026).
+
+\bibitem{Pavliuk2026TidalCoherence}
+H.~Pavliuk,
+``First-Principles Weyl Tidal Coherence Scale, Deep Gaia DR4 Diamond Catalog, and Ten-Model Gravity Comparison,''
+Zenodo, Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24885830}{10.5281/zenodo.24885830} (2026).
 
 \end{thebibliography}
-
 \end{document}

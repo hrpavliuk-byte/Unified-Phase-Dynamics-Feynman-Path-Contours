@@ -1,25 +1,27 @@
-# Experimentum Crucis 1: Seven-Bound Channel III Synthesis, Legacy Erratum Audit, Superconducting Meissner $^{192}\mathrm{Os}$/$^{208}\mathrm{Pb}$ Interferometry, and Tier-1 vs. Tier-2 Hierarchy
+# Experimentum Crucis 1: Cryogenic Meissner-Trap Flux Dynamics, Seven-Bound Empirical Safety Audit, Surface-Spin Echo, and the Unshielded $R = 8\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$ Zero-Field Free-Fall QGEM Regime
 
-**Author:** H. Pavliuk (Hryhorii Pavliuk, ORCID: `0009-0000-0899-3463`), Independent Researcher
-**Dedicated Permanent Concept DOI:** [`10.5281/zenodo.24339964`](https://doi.org/10.5281/zenodo.24339964)
-**Core Monograph Permanent Concept DOI:** [10.5281/zenodo.24747001](https://doi.org/10.5281/zenodo.24747001)
-**Edition:** Unified Phase Dynamics Programme (`5.0.0`)
-**Repository:** [https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours](https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours)
+**Author:** H. Pavliuk (Hryhorii Pavliuk, ORCID: `0009-0000-0899-3463`), Independent Researcher  
+**Permanent Article Concept DOI:** [`10.5281/zenodo.24339964`](https://doi.org/10.5281/zenodo.24339964) (Version `6.0.0`, supersedes Versions `1.0`--`5.0`)  
+**Core Research Treatise Concept DOI:** [`10.5281/zenodo.24747001`](https://doi.org/10.5281/zenodo.24747001) (Version `2.3.0`)  
+**Repository:** [https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours](https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours)  
 **License:** CC-BY-4.0
 
 ---
 
-## Summary of Unified Phase Dynamics (`5.0.0`) Results
+## Summary of Version `6.0.0` Results
 
-- **Core Unitary Master-Functional Baseline:** Strictly unitary UPD ($\Delta C = GM/(Rc^2) = 4.77 \times 10^{-38}$ for an $81.1\,\mathrm{nm}$ sphere) predicts **zero $10\,\mathrm{ms}$ spontaneous collapse** and **positive QGEM (Quantum Gravity-Induced Entanglement of Masses) gravitational entanglement**. EC1 + QGEM serves as the long-term **Tier-2** discriminator against optional non-Markovian Channel III.
-- **Simultaneous Seven-Experiment Empirical Audit (Adding XENONnT):**
-  - Markovian white-noise collapse at $r_{\mathrm{loc}}=205\,\mathrm{fm}$ is **excluded by $1.83 \times 10^7\times$** (Gran Sasso HPGe) and **$1.06 \times 10^{10}\times$** (XENONnT keV X-rays, $R_0 > 0.45\,\mathrm{nm}$, $\omega_{\mathrm{keV}} = 1.52 \times 10^{18}\,\mathrm{rad\,s}^{-1}$).
-  - Colored non-Markovian dissipative Channel III ($\Omega_c = 10^6\,\mathrm{rad\,s}^{-1}$, $T_n = 2.7255\,\mathrm{K}$) passes all **7/7** bounds: HPGe ($1.26 \times 10^{23}\times$), **XENONnT ($2.18 \times 10^{14}\times$)**, Earth heating ($4.82 \times 10^{11}\times$), dDP friction ($4.54 \times 10^{11}\times$), Vinante cantilever ($2.92 \times 10^7\times$), Fadel sapphire cat ($3.31 \times 10^3\times$), and LISA Pathfinder ($116.4\times$).
-- **Explicit Legacy Erratum Audit:** For an $81.1\,\mathrm{nm}$ $^{28}\mathrm{Si}$ sphere ($5.204 \times 10^{-18}\,\mathrm{kg} = 3.134 \times 10^9\,\mathrm{amu}$, $N_{\mathrm{Si}} = 1.12 \times 10^8$), honest uniform-sphere self-energy gives $\tau_{\mathrm{sphere}} = 3943\,\mathrm{s}$ and incoherent nuclear summing gives $\tau_{\mathrm{nuc}} = 1.12 \times 10^6\,\mathrm{s}$; reaching $\tau_{\mathrm{DP}} = 10.0\,\mathrm{ms}$ in $^{28}\mathrm{Si}$ requires a microsphere ($R = 1.067\,\mu\mathrm{m}$, $7.14 \times 10^{12}\,\mathrm{amu}$ at $d \gg 2R$; $R = 1.189\,\mu\mathrm{m}$, $9.86 \times 10^{12}\,\mathrm{amu}$ at $d = 2R$).
-- **21-Channel Cryo-XHV Noise Budgets & Orthogonal Discriminators ($10\,\mathrm{mK}$, $10^{-16}\,\mathrm{mbar}$):**
-  - SC Meissner $^{192}\mathrm{Os}$ ($R = 479.0\,\mathrm{nm}$, $6.26 \times 10^{12}\,\mathrm{amu}$, $\tau_{\mathrm{env}} = 2.63\,\mathrm{s}$): **$\mathrm{SNR} = 263.3:1$**; SC $^{208}\mathrm{Pb}$ ($R = 631.0\,\mathrm{nm}$, $7.19 \times 10^{12}\,\mathrm{amu}$, $\tau_{\mathrm{env}} = 1.52\,\mathrm{s}$): **$\mathrm{SNR} = 151.7:1$**; $^{28}\mathrm{Si}$: $0.43:1$ at $10^{-14}\,\mathrm{mbar}$ (fail), $42.6:1$ at $10^{-16}\,\mathrm{mbar}$.
-  - Radius fingerprint: $\Gamma_{\mathrm{DP}} \propto R^{5.000}$ vs. $\Gamma_{\mathrm{env}} \propto R^{1.999}$; 1,000-shot MC ($15.0\,\mathrm{ms}$): **$22.2\sigma$**; QGEM fork ($D = 10.96\,\mu\mathrm{m}$): $t_{\mathrm{QGEM},\pi} = 0.503\,\mathrm{s}$, $\Gamma_{\mathrm{DP}}/\Omega_{\mathrm{QGEM}} = 16.0$.
-- **2025--2026 TRL & Tier-1 vs. Tier-2 Hierarchy:** Current interferometry ($1.7 \times 10^5\,\mathrm{amu}$) lies $7.6$ decades below $6.26 \times 10^{12}\,\mathrm{amu}$, establishing DESI/Euclid/LSST (``), Gaia DR4 wide binaries (``), and galaxy clusters/JWST (``, Core Monograph Ch. 3) as **Tier-1 (2026--2030)** tests of the core unitary theory and EC1+QGEM as the **Tier-2** laboratory discriminator.
+- **Core Unitary Master Functional vs. Optional Collapse Extension:** Core unitary Unified Phase Dynamics (UPD), governed by the double-quartic Anselmi--Piva fakeon propagator $G_{\mathrm{LW}}^{(2)}(k) = [k^2(1 + s_{\min}^2 k^4)^2]^{-1}$ ($s_{\min} = \ell_P^2/48$, $M_{\mathrm{UV}} = \sqrt{48}\,M_{\mathrm{Pl}}$), predicts zero spontaneous spatial collapse ($\Gamma_{\mathrm{collapse}}^{\mathrm{core}} \equiv 0$), zero anomalous heating, and positive gravitational entanglement in QGEM. On Earth, both UV corrections ($(s_{\min}/R^2)^2 = 7.23\times 10^{-123}$ at $R = 8.0\,\mu\mathrm{m}$) and IR Khronon tidal enhancements ($\mathcal{Q}_D - 1 < 10^{-20}$) are completely screened.
+- **Seven-Bound Empirical Safety Audit (Gran Sasso HPGe + XENONnT + Five Bounds):**
+  - Markovian white-noise gravitational collapse at $r_{\mathrm{loc}} = 205\,\mathrm{fm}$ is excluded by $1.83\times 10^7\times$ (Gran Sasso HPGe), $1.06\times 10^{10}\times$ (XENONnT keV X-rays, $R_0 > 0.45\,\mathrm{nm}$), and $1.46\times 10^4\times$ (Earth geothermal heat flux).
+  - The optional colored, dissipative non-Markovian collapse extension ($\Omega_c = 10^6\,\mathrm{rad\,s}^{-1}$, $T_n = 2.7255\,\mathrm{K}$) clears all 7/7 empirical bounds: HPGe ($1.26\times 10^{23}\times$), XENONnT ($2.18\times 10^{14}\times$), Earth heat ($4.82\times 10^{11}\times$), dissipative friction ($4.54\times 10^{11}\times$), Vinante cryogenic cantilever ($2.92\times 10^7\times$), Bild/Fadel sapphire cat ($3.31\times 10^3\times$), and LISA Pathfinder ($116.4\times$, tightest existing constraint).
+- **Formal Retirement of Earlier Benchmarks:**
+  - *Retired $81.1\,\mathrm{nm}$ $^{28}\mathrm{Si}$ erratum:* $M = 5.204\times 10^{-18}\,\mathrm{kg} = 3.134\times 10^9\,\mathrm{amu}$ ($N_{\mathrm{Si}} = 1.12\times 10^8$, retiring the earlier $10^3\times$ amu typo), giving $\tau_{\mathrm{sphere}} = 3943\,\mathrm{s}$ and $\tau_{\mathrm{nuc}} = 1.12\times 10^6\,\mathrm{s}$; reaching $\tau_{\mathrm{coll}} = 10.0\,\mathrm{ms}$ in $^{28}\mathrm{Si}$ requires $R = 1.067\,\mu\mathrm{m}$ ($d \gg 2R$) or $1.189\,\mu\mathrm{m}$ ($d = 2R$).
+  - *Retired Version `5.0.0` static sub-micron $^{192}\mathrm{Os}$/$^{208}\mathrm{Pb}$ traps:* Enforcing spherical demagnetization $B_{\mathrm{op}} < \frac{2}{3}B_c$ couples paramagnetic surface unpaired electron spins ($\sigma_s \approx 10^{17}\,\mathrm{m}^{-2}$) to the static levitation gradient, yielding $\Gamma_{\mathrm{spin}}^{\mathrm{stat}} = 8.92\times 10^{14}\,\mathrm{s}^{-1}$ ($^{192}\mathrm{Os}$) and $2.25\times 10^{10}\,\mathrm{s}^{-1}$ ($^{208}\mathrm{Pb}$), while collinear Casimir--Polder phase exceeds gravity by $>10^6\times$. Static magnetic-trap interferometry is physically excluded, making free-fall trap release mandatory.
+- **Four Solid-State Noise Channels & Two Electromagnetic No-Go Constraints:**
+  - Anderson--Kim vortex flux creep, $1/f$ flux-driven heating (exceeding optional collapse heating by $>10^5\times$ in a $0.43\,\mathrm{mg}$ trap), surface-spin $1/f$ dephasing with exact zero-field Hahn-echo $\ln 2$ variance, and single-turn SQUID scaling ($0.3\,\mathrm{pm}/\sqrt{\mathrm{Hz}}$ at $R = 8.0\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$).
+  - Uniform magnetic bias fields induce diamagnetic dipole--dipole coupling $\sim 10^{13}\times$ larger than gravity, enforcing $B_{\mathrm{res}} \le 1.41\,\mathrm{nT}$ (achievable inside expanding Pb-bag shields such as Gravity Probe B at $\le 0.01\,\mathrm{nT}$). A collinear conducting Faraday plate induces branch-asymmetric sphere--plate phases requiring picometer plate stability.
+- **Unshielded Zero-Field Free-Fall QGEM Regime ($R = 8.0\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$):**
+  - Two Type-I $^{208}\mathrm{Pb}$ spheres ($R = 8.0\,\mu\mathrm{m}$, $M = 2.43\times 10^{-11}\,\mathrm{kg} = 1.46\times 10^{16}\,\mathrm{amu}$, spacing $D = 200\,\mu\mathrm{m}$, splitting $d = 16\,\mu\mathrm{m}$, no plate, $B_{\mathrm{ff}} = 0$, $P = 10^{-16}\,\mathrm{mbar}$, $T = 10\,\mathrm{mK}$): differential Casimir--Polder ratio $\Delta\phi_{\mathrm{CP}}/\Delta\phi_{\mathrm{grav}} = 0.27 < 1$, $t_\pi = 0.130\,\mathrm{ms}$ (vertical drop $0.083\,\mu\mathrm{m}$), optional collapse contrast $\Gamma_{\mathrm{coll}} t_\pi = 4{,}268\times$, and two-sphere visibility $V_{\mathrm{QGEM}} = 87.2\%$ at $G_{\mathrm{stray}} = 10^{-6}\,\mathrm{T/m}$ ($94.6\%$ at $10^{-7}\,\mathrm{T/m}$), conditional on undemonstrated coherent splitting and interferometric witness readout.
 
 ## Reproduction
 
@@ -27,6 +29,6 @@
 python -I code/verify_experimentum_crucis_1.py
 ```
 
-Reproduces all numerical benchmarks, tables, and `fig_experimentum_crucis_1.png` (300 dpi) in both structured (`code/`+`data/`) and flat layouts.
+Reproduces all 104 numerical macros (`numbers_experimentum_crucis_1.tex`), the full machine-readable output (`data/results_experimentum_crucis_1.json`), and both publication figures (`fig_meissner_flux_dynamics.png`, `fig_meissner_qgem_sweetspot.png`) in both structured (`code/` + `data/`) and flat layouts.
 
-Cryptographic checksums for all package files are recorded in `MANIFEST_SHA256.txt`.
+Cryptographic SHA-256 checksums for all package files are recorded in `MANIFEST_SHA256.txt`.
