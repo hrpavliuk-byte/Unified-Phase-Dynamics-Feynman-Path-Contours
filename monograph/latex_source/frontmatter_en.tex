@@ -89,9 +89,9 @@ The twelve chapters and two technical appendices are grouped into five parts:
 \begin{description}[leftmargin=1.4em,itemsep=4pt,style=nextline]
   \item[\textbf{Part~I. Foundations and Emergent Gravitation (Chapters~1--2)}] Introduces the holonomy master-functional $\mathbf{\Psi}[\Sigma]$, derives relational internal time from Baierlein--Sharp--Wheeler reparametrization invariance, analyzes Osterwalder--Schrader reflection positivity for ultraviolet regulators, establishes purely virtual fakeon unitarity, derives induced General Relativity through the teleparallel equivalent, and evaluates classical and one-loop bounds on the weak and strong equivalence principles.
   \item[\textbf{Part~II. Non-Perturbative Strong Interactions and Quantum Hadron Structure (Chapters~3--4)}] Formulates four-dimensional $SU(3)_c$ gauge dynamics on foliated Voronoi--Delaunay complexes, derives reflection positivity and Nambu--Goto wave-ring spectral bounds for glueballs alongside finite-volume Monte Carlo and 156-qubit quantum-hardware audits, and extends confining three-quark Y-junction dynamics to nucleon electroweak observables and dense neutron-star equations of state.
-  \item[\textbf{Part~III. Dark-Matter-Free Astrophysics and Precision Cosmology (Chapters~5--7)}] Develops the covariant infrared $\mathcal{Q}_D$ phase medium coupled to collisionless entropic $\cosh$-dust and confronts it with SPARC galaxy rotation curves, Gaia~DR3 wide binaries, single-metric gravitational lensing of merging clusters (Bullet Cluster and El~Gordo), Planck~2018 CMB acoustic peaks, FIRAS spectral bounds, cosmic shear ($S_8$), JWST high-redshift galaxies, local supervoid outflow, induced $R+R^2$ primordial inflation, Big Bang nucleosynthesis, and unimodular dark-energy bounds against DESI~DR2.
-  \item[\textbf{Part~IV. Compact Objects and Quantum Flavor Structure (Chapters~8--9)}] Constructs the smooth $C^\infty$ degenerate regular black-hole geometry (Closure~III-SE) and its rotating Kerr extension (Closure~III-Kerr) with vanishing inner surface gravity ($\kappa_- = 0$), analyzes Hawking evaporation, unitary Page-curve recovery, quasinormal modes, and echo reflectivity bounds, and investigates Standard Model charge quantization, flavor textures, axion-free Strong CP cancellation, leptogenesis, neutrino mass bounds, and the muon anomalous magnetic moment $g-2$.
-  \item[\textbf{Part~V. Laboratory Tests, Critical Evaluation, and Single-Action Consolidation (Chapters~10--12) and Appendices~A--B}] Evaluates cryogenic superconducting Meissner optomechanics ($^{192}\mathrm{Os}$ and $^{208}\mathrm{Pb}$), the binary contrast with QGEM gravitationally induced entanglement (Bose, Mazumdar et al.; Marletto and Vedral), underground seven-bound consistency audits (including Gran Sasso HPGe and XENONnT), and strictly local two-boundary Bell correlations; addresses eight major theoretical and observational objections alongside the 2026--2035 falsification matrix; and consolidates all microphysical, strong-field, and cosmological boundary closures within one local covariant single-action formulation in Chapter~12, followed by full mathematical proofs and computational provenance in Appendices~\ref{app:math_supplements} and~\ref{app:reproducibility_errata}.
+  \item[\textbf{Part~III. Dark-Matter-Free Astrophysics and Precision Cosmology (Chapters~5--7)}] Develops the covariant infrared $\mathcal{Q}_D$ phase medium coupled to collisionless entropic $\cosh$-dust and confronts it with SPARC galaxy rotation curves, the live December~2026 ESA Gaia~DR4 all-sky wide-binary catalog and Weyl tidal-coherence model comparison, single-metric gravitational lensing of merging clusters (Bullet Cluster and El~Gordo), Planck~2018 CMB acoustic peaks, FIRAS spectral bounds, cosmic shear ($S_8$), JWST high-redshift galaxies, local supervoid outflow, induced $R+R^2$ primordial inflation, Big Bang nucleosynthesis, and unimodular dark-energy bounds against DESI~DR2.
+  \item[\textbf{Part~IV. Compact Objects and Quantum Flavor Structure (Chapters~8--9)}] Constructs the smooth $C^\infty$ degenerate regular black-hole geometry and its rotating regular Kerr-core extension with vanishing inner surface gravity ($\kappa_- = 0$), analyzes Hawking evaporation, unitary Page-curve recovery, quasinormal modes, and echo reflectivity bounds, and investigates Standard Model charge quantization, flavor textures, axion-free Strong CP cancellation, leptogenesis, neutrino mass bounds, and the muon anomalous magnetic moment $g-2$.
+  \item[\textbf{Part~V. Laboratory Tests, Critical Evaluation, and Single-Action Consolidation (Chapters~10--12) and Appendices~A--B}] Evaluates millikelvin superconducting Meissner-trap flux dynamics, surface unpaired-spin $1/f$ dephasing, electromagnetic no-go constraints, and the unshielded zero-field free-fall $R = 8.0\,\mu\mathrm{m}$ Type-I $^{208}\mathrm{Pb}$ QGEM regime (Bose, Mazumdar et al.; Marletto and Vedral) alongside underground seven-bound consistency audits (including Gran Sasso HPGe and XENONnT) and local two-boundary Bell correlations; addresses eight major theoretical and observational objections alongside the 2026--2035 falsification matrix; and consolidates all microphysical, strong-field, and cosmological boundary closures within one local covariant single-action formulation in Chapter~12, followed by full mathematical proofs and computational provenance in Appendices~\ref{app:math_supplements} and~\ref{app:reproducibility_errata}.
 \end{description}
 
 \clearpage
@@ -100,4 +100,63 @@ The twelve chapters and two technical appendices are grouped into five parts:
 \listoffigures
 \clearpage
 \listoftables
+\clearpage
+
+% --- Notation and Abbreviations ---
+\chapter*{Notation and Abbreviations}
+\addcontentsline{toc}{chapter}{Notation and Abbreviations}
+\markboth{Notation and Abbreviations}{Notation and Abbreviations}
+
+This glossary collects recurring symbols, physical scales, acronyms, observational surveys, and competing gravitational frameworks used across Chapters~1--12 and Appendices~A--B.
+
+\begin{table}[!htbp]
+\centering
+{\bfseries\color{updNavy} Core Symbols and Physical Scales}\\[0.4em]
+{\small\renewcommand{\arraystretch}{1.10}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition and Role in the Treatise} \\
+\midrule
+$\mathbf{\Psi}[\Sigma]$ & Gauge-invariant Feynman path-contour holonomy master-functional over $\mathcal{G} = U(1)_Y \times SU(2)_L \times SU(3)_c \times \mathrm{Spin}(3,1)$. \\
+$r_0 = 2\ell_P$ & Primary non-perturbative ultraviolet vacuum-depletion scale ($\ell_P = \sqrt{\hbar G/c^3}$; energy floor $\mu_{\mathrm{floor}} = M_{\mathrm{Pl}}/2$). \\
+$s_{\min},\; M_{\mathrm{UV}}$ & Continuum contour area scale $s_{\min} = \ell_P^2 / N_G$ and double-quartic fakeon pole scale $M_{\mathrm{UV}} = \hbar c / \sqrt{s_{\min}} = \sqrt{N_G}\,M_{\mathrm{Pl}}$. \\
+$A_1,\; A_0$ & One-loop Seeley--DeWitt spin-weighted matter supertraces: $A_1 = \sum_s (1 - 6\xi_s) + N_{\mathrm{Weyl}} - 4 N_v$ ($A_1^{\mathrm{SM}} = +1$ at $\xi_H = 0$, $15$ light Weyl states per generation) and $A_0 = N_s - 2 N_{\mathrm{Weyl}} + 2 N_v$ ($-62$ in the SM). \\
+$N_G$ & Induced-gravity loop-channel multiplicity $N_G = 12\pi / (A_1^{\mathrm{tot}} I_1) = 48$ at $A_1^{\mathrm{tot}}(M_{\mathrm{UV}}) = +1$ and $I_1 = \pi/4$. \\
+$F_{\mathrm{LW}}^{(2)},\; \mathrm{LW}$ & Rational double-quartic Lee--Wick / Anselmi fakeon propagator regulator $F_{\mathrm{LW}}^{(2)}(k^2) = (1 + s_{\min}^2 k^4)^{-2}$. \\
+$\mathcal{Q}_D$ & Covariant infrared Planck--Debye phase-medium response functional governing weak-acceleration galactic dynamics ($a_0 = c H_0 / (2\pi)$). \\
+$\Theta,\; \mathcal{U}_\mu$ & Covariant Khronon phase scalar $\Theta$ (timelike hypersurface-orthogonal clock field) and unit four-velocity $\mathcal{U}_\mu = -\nabla_\mu \Theta / \sqrt{-g^{\alpha\beta}\nabla_\alpha\Theta\nabla_\beta\Theta}$. \\
+$\omega_*^{\mathrm{Khronon}},\; R_{\mathrm{scr}}$ & Weyl tidal-coherence angular frequency threshold ($4.81\times 10^{-13}\,\mathrm{s}^{-1}$) and stellar screening radius $R_{\mathrm{scr}}(M_*) \propto M_*^{1/3}$. \\
+$H_\infty,\; \Lambda_{\mathrm{int}}$ & Asymptotic future de~Sitter horizon rate $H_\infty = H_0\sqrt{\Omega_\Lambda}$ and classical unimodular integration constant $\Lambda_{\mathrm{int}} = 3 H_\infty^2 / c^2$. \\
+$100\theta_*$ & Acoustic angular scale of the Cosmic Microwave Background at recombination ($100\,r_s(z_*)/D_M(z_*)$). \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+{\bfseries\color{updNavy} Acronyms, Observational Samples, and Competing Frameworks}\\[0.4em]
+{\small\renewcommand{\arraystretch}{1.10}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Acronym / Term} & \textbf{Meaning} \\
+\midrule
+UPD & Unified Phase Dynamics of Feynman Path Contours (the framework developed in this treatise). \\
+SM, GR, GUT, RG & Standard Model; General Relativity; Grand Unified Theory (e.g., $SO(10)$); Renormalization Group. \\
+OS2, TEGR, PPN, WEP & Osterwalder--Schrader reflection positivity; Teleparallel Equivalent of GR; Parametrized Post-Newtonian formalism; Weak Equivalence Principle. \\
+$\mathrm{SDiff}(\mathcal{M})$ & Volume-preserving spacetime diffeomorphisms (unimodular gravity symmetry). \\
+CMB, BAO, BBN, RAR & Cosmic Microwave Background; Baryon Acoustic Oscillations; Big Bang Nucleosynthesis; Radial Acceleration Relation. \\
+SPARC & Spitzer Photometry and Accurate Rotation Curves catalog ($175$ galaxies overall; this treatise benchmarks the $153$-galaxy, $2{,}693$-point RAR subset of McGaugh, Lelli \& Schombert~2016 and the $123$-galaxy BTFR subset). \\
+EFE & External Field Effect (suppression of modified-gravity boosts by an ambient gravitational field). \\
+QUMOND & Quasi-linear formulation of Modified Newtonian Dynamics (MOND). \\
+AeST & Aether-Scalar-Tensor relativistic MOND theory (Skordis \& Z{\l}o\'snik). \\
+MOG / STVG & Modified Gravity / Scalar--Tensor--Vector Gravity (Moffat). \\
+Khronon & Hypersurface-orthogonal unit-timelike phase-clock field ($\Theta$, $\mathcal{U}_\mu$) sourcing both infrared $\mathcal{Q}_D$ polarization and entropic $\cosh$-dust. \\
+NSS, WDS, SB9 & ESA Gaia DR4 Non-Single-Star orbital/acceleration catalogs; Washington Double Star speckle/AO catalog; Ninth Catalogue of Spectroscopic Binary Orbits. \\
+Golden / Diamond samples & Live Dec.~2026 ESA Gaia~DR4 wide-binary catalogs ($<250\,\mathrm{pc}$): Golden ($6{,}947$ binaries after DR4 NSS/acceleration purging) and Diamond ($6{,}843$ binaries after additional WDS, SB9, and deep $G < 21$ DR4 companion vetting). \\
+P-ACT-LB, CMB-SPA & Combined Planck + ACT~DR6 + DESI~BAO + lensing dataset (P-ACT-LB); combined SPT-3G + Planck + ACT~DR6 CMB dataset (CMB-SPA). \\
+QGEM & Quantum Gravity-Induced Entanglement of Masses (macroscopic free-fall interferometric test of gravitational entanglement). \\
+CSL, DP & Continuous Spontaneous Localization; Di\'osi--Penrose gravitational wave-function collapse benchmark. \\
+\bottomrule
+\end{tabularx}}
+\end{table}
 \clearpage
