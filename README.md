@@ -6,16 +6,16 @@
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 **Author:** H. Pavliuk (Hryhorii Pavliuk, Independent Researcher)  
-**Research Treatise Permanent Concept DOI:** [`10.5281/zenodo.24747001`](https://doi.org/10.5281/zenodo.24747001) (`v2.3.0`)  
-**Compiled Treatise PDF:** [`monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours.pdf`](monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours.pdf) (398 pages, 5 parts, 12 chapters, 2 appendices, 39 figures, 369 references)  
+**Research Treatise Permanent Concept DOI:** [`10.5281/zenodo.24747001`](https://doi.org/10.5281/zenodo.24747001) (`v2.4.0`)  
+**Compiled Treatise PDF:** [`monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours.pdf`](monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours.pdf) (402 pages, 5 parts, 11 chapters, 2 appendices, 39 figures, 380 references)  
 **Single-Action Flagship Consolidation (`v2.3.2`):** [`Single_Action_Emergent_Gravity/Pavliuk_2026_Single_Action_Emergent_Gravity.pdf`](Single_Action_Emergent_Gravity/Pavliuk_2026_Single_Action_Emergent_Gravity.pdf) (43 pages, 23 figures, 14 verification suites — Concept DOI [`10.5281/zenodo.24799502`](https://doi.org/10.5281/zenodo.24799502))  
 **Official Research Portal:** [https://hrpavliuk-byte.github.io/Unified-Phase-Dynamics-Feynman-Path-Contours/](https://hrpavliuk-byte.github.io/Unified-Phase-Dynamics-Feynman-Path-Contours/)
 
 ## Repository Layout (All Sources Unpacked)
-- [`monograph/`](monograph/) — Complete 377-page Research Treatise PDF (`v2.3.0`) and unpacked [`latex_source/`](monograph/latex_source/) (`Unified_Phase_Dynamics_Treatise_EN.tex`, 12 chapters, 2 appendices, 6 programmatic macro ledgers, 360 alphabetized references, and 37 figures).
+- [`monograph/`](monograph/) — Complete 402-page Research Treatise PDF (`v2.4.0`) and unpacked [`latex_source/`](monograph/latex_source/) (`Unified_Phase_Dynamics_Treatise_EN.tex`, 11 consolidated chapters, 2 appendices, 12 programmatic macro ledgers, 380 alphabetized references, and 39 figures).
 - [`Single_Action_Emergent_Gravity/`](Single_Action_Emergent_Gravity/) — Flagship single-action consolidation paper (`v2.3.2`, Concept DOI [`10.5281/zenodo.24799502`](https://doi.org/10.5281/zenodo.24799502)), complete LaTeX source, 23 figures, 14 verification scripts, and JSON datasets.
 - [`Universal_Emergent_Gravitation/`](Universal_Emergent_Gravitation/) — Standalone emergent gravitation paper (`v5.2.0`, Concept DOI [`10.5281/zenodo.24348874`](https://doi.org/10.5281/zenodo.24348874)), LaTeX source, figures, verification code, and data.
-- [`verification/`](verification/) — Consolidated treatise verification scripts and JSON outputs (double-quartic UV threshold matching, live ESA Gaia DR4 radial-velocity-perspective-corrected and full-covariance wide-binary analysis).
+- [`verification/`](verification/) — Consolidated treatise verification scripts and JSON outputs (`verify_foundational_theorems.py` generating 122 programmatic macros, 3D particle-mesh shear convergence, quarkyonic Y-junction TOV audit, double-quartic UV threshold matching, live ESA Gaia DR4 radial-velocity-perspective-corrected and full-covariance wide-binary analysis, and automated Concept DOI verifier `verify_zenodo_concept_dois.py`).
 - [`formula_library/`](formula_library/) — Importable NumPy/SciPy formula library ([`upd_formulas.py`](formula_library/upd_formulas.py)), unit test suite ([`test_formulas.py`](formula_library/test_formulas.py)), Markdown reference ([`FORMULAS_REFERENCE.md`](formula_library/FORMULAS_REFERENCE.md), `EQ-01`–`EQ-18`), and JSON equation catalog ([`formulas_catalog.json`](formula_library/formulas_catalog.json)).
 - [`simulations/`](simulations/) — Self-contained deterministic Python computation suites and figure generators for Chapters 1–11.
 - [`data/`](data/) — Portable observational/hardware input JSON datasets (`sparc_175_dataset.json`, Gaia DR3, CMB, lensing, IBM Quantum $SU(3)$, nuclear/hadronic data), TeX numerical tables, and [`reference_outputs/`](data/reference_outputs/).
@@ -28,7 +28,7 @@ pip install -r requirements.txt
 python -I formula_library/test_formulas.py
 python -I run_all.py --quick --figures
 ```
-To compile the 398-page Research Treatise from source:
+To compile the 402-page Research Treatise from source:
 ```bash
 cd monograph/latex_source
 tectonic Unified_Phase_Dynamics_Treatise_EN.tex
@@ -43,7 +43,7 @@ To include the full ~10-minute 4D $SU(3)$ lattice heat-bath Monte Carlo sweep in
 ## Companion Publications (Permanent Zenodo Concept DOIs)
 | # | Topic | Local PDF | Permanent Concept DOI |
 |---:|---|---|---|
-| 00 | **Research Treatise (`v2.3.0`, 398 pp., 12 Chapters, 39 Figures)** | [PDF](monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours.pdf) | [`10.5281/zenodo.24747001`](https://doi.org/10.5281/zenodo.24747001) |
+| 00 | **Research Treatise (`v2.4.0`, 402 pp., 11 Chapters, 39 Figures)** | [PDF](monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours.pdf) | [`10.5281/zenodo.24747001`](https://doi.org/10.5281/zenodo.24747001) |
 | SA | **Single-Action Emergent Gravity (`v2.3.2`, 43 pp., 23 Figures, 14 Verifiers)** | [PDF](Single_Action_Emergent_Gravity/Pavliuk_2026_Single_Action_Emergent_Gravity.pdf) | [`10.5281/zenodo.24799502`](https://doi.org/10.5281/zenodo.24799502) |
 | 01 | Universal Emergent Gravitation, Fakeon 2-Loop Finiteness & WEP/SEP (`v5.2.0`) | [PDF](Universal_Emergent_Gravitation/Pavliuk_2026_Universal_Emergent_Gravitation.pdf) | [`10.5281/zenodo.24348874`](https://doi.org/10.5281/zenodo.24348874) |
 | 02 | Constructive Loop-Space Measure & 4D SU(3) Mass Spectrum on R^4 (`v5.0.0`) | [PDF](papers/05_p02_yang_mills_r4/Pavliuk_2026_Yang_Mills_R4.pdf) | [`10.5281/zenodo.24315867`](https://doi.org/10.5281/zenodo.24315867) |

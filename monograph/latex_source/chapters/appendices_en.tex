@@ -5,7 +5,7 @@
 \chapter[Mathematical Supplements]{Mathematical Supplements}
 \label{app:math_supplements}
 
-This appendix collects six self-contained mathematical derivations and proofs referenced across Chapters~\ref{ch:foundations_time} through~\ref{ch:single_action_consolidation}, enabling every key algebraic identity, spectral integral, geometric variation, and numerical engine of this treatise to be verified directly from first principles.
+This appendix collects six self-contained mathematical derivations and proofs referenced across Chapters~\ref{ch:foundations_time} through~\ref{ch:objections_falsification}, enabling every key algebraic identity, spectral integral, geometric variation, and numerical engine of this treatise to be verified directly from first principles.
 
 % ==============================================================================
 \section{K\"all\'en--Lehmann Positivity, Fakeon Dispersion Integral, and Regulator Moments}
@@ -24,14 +24,14 @@ In the ultraviolet-regularized path-contour functional of Chapters~\ref{ch:found
   \int_0^\infty \frac{dx}{(1 + x^2)^2} \;=\; \frac{\pi}{4}.
   \label{eq:app_moments}
 \end{equation}
-For the double quartic cell filter $F_{\mathrm{cell}}(k_E^2)^2 = (1 + s_{\min}^2 k_E^4)^{-2}$ employed throughout the single-action consolidation of Chapter~\ref{ch:single_action_consolidation}, changing variables to $x = s_{\min} k_E^2$ ($dx = 2 s_{\min} k_E\,dk_E$, $d^4 k_E / (2\pi)^4 = \frac{1}{16\pi^2 s_{\min}^2}\,x\,dx$) reduces the quartic and quadratic loop moments to closed-form rational and $\pi$-multiples:
+For the double quartic cell filter $F_{\mathrm{cell}}(k_E^2)^2 = (1 + s_{\min}^2 k_E^4)^{-2}$ employed throughout the single-action formulation of Section~\ref{sec:sa_single_action_uv}, changing variables to $x = s_{\min} k_E^2$ ($dx = 2 s_{\min} k_E\,dk_E$, $d^4 k_E / (2\pi)^4 = \frac{1}{16\pi^2 s_{\min}^2}\,x\,dx$) reduces the quartic and quadratic loop moments to closed-form rational and $\pi$-multiples:
 \begin{align}
   I_0^{\mathrm{LW2}} &\;\equiv\; \int_0^\infty \frac{x\,dx}{(1 + x^2)^2}
   \;=\; \left[-\frac{1}{2(1 + x^2)}\right]_0^\infty \;=\; \frac{1}{2}, \label{eq:app_i0_lw2}\\
   I_1^{\mathrm{LW2}} &\;\equiv\; \int_0^\infty \frac{dx}{(1 + x^2)^2}
   \;=\; \int_0^{\pi/2} \cos^2\theta\,d\theta \;=\; \frac{\pi}{4}. \label{eq:app_i1_lw2}
 \end{align}
-The ratio $I_1^{\mathrm{LW2}} = \pi/4$ fixes the low-energy Standard Model induced Einstein--Hilbert channel budget $N_G = 12\pi / (A_1^{\mathrm{SM}} I_1^{\mathrm{LW2}}) = 48$ at $A_1^{\mathrm{SM}} = +1$~\cite{Sakharov1968,Visser2002} (retained above heavy seesaw and GUT thresholds under the one-parameter ultraviolet heavy-sector matching condition analyzed in Chapter~\ref{ch:single_action_consolidation}), while $I_0^{\mathrm{LW2}} = 1/2$ enters the bare Standard Model zero-point energy audit of Chapter~\ref{ch:early_universe_unimodular}.
+The ratio $I_1^{\mathrm{LW2}} = \pi/4$ fixes the low-energy Standard Model induced Einstein--Hilbert channel budget $N_G = 12\pi / (A_1^{\mathrm{SM}} I_1^{\mathrm{LW2}}) = 48$ at $A_1^{\mathrm{SM}} = +1$~\cite{Sakharov1968,Visser2002} (retained above heavy seesaw and GUT thresholds under the one-parameter ultraviolet heavy-sector matching condition analyzed in Section~\ref{sec:sa_so10_closure}), while $I_0^{\mathrm{LW2}} = 1/2$ enters the bare Standard Model zero-point energy audit of Chapter~\ref{ch:early_universe_unimodular}.
 
 \subsection{K\"all\'en--Lehmann Positivity Obstruction and Partial-Fraction Structure}
 
@@ -57,7 +57,7 @@ To see explicitly how the Anselmi fakeon prescription~\cite{AnselmiPiva2018,Anse
   - \frac{i M^2}{2}\left(\frac{1}{(p^2 - i M^2)^2} - \frac{1}{(p^2 + i M^2)^2}\right).
   \label{eq:app_pf_lw2}
 \end{equation}
-Under one-loop radiative splitting $\epsilon_4 \neq 0$ (Theorem~\ref{thm:ch12_all_loop}, $|\epsilon_4| < 16\sqrt{3}/9$), the double complex-conjugate poles at $p^2 = \pm i M^2$ split into four \emph{simple} complex-conjugate poles $\{m_1^2, m_1^{*2}, m_2^2, m_2^{*2}\}$, simplifying Eq.~\eqref{eq:app_pf_lw2} into a sum of simple poles whose residues satisfy the three super-convergence sum rules
+Under one-loop radiative splitting $\epsilon_4 \neq 0$ (Theorem~\ref{thm:sa_all_loop}, $|\epsilon_4| < 16\sqrt{3}/9$), the double complex-conjugate poles at $p^2 = \pm i M^2$ split into four \emph{simple} complex-conjugate poles $\{m_1^2, m_1^{*2}, m_2^2, m_2^{*2}\}$, simplifying Eq.~\eqref{eq:app_pf_lw2} into a sum of simple poles whose residues satisfy the three super-convergence sum rules
 \begin{equation}
   1 + \sum_{a=1}^{2}\bigl(R_a + R_a^*\bigr) \;=\; 0,
   \qquad
@@ -72,7 +72,7 @@ guaranteeing $p^{-10}$ falloff at large momentum and complete ultraviolet finite
   \qquad (k = 1, 2, 3),
   \label{eq:app_cauchy_sum}
 \end{equation}
-whose $k = 1, 2, 3$ identities are precisely the three super-convergence sum rules~\eqref{eq:app_superconv} (verified numerically at $\epsilon_4 = 0.15$ to $\le 1.1 \times 10^{-14}$ in Section~\ref{sec:ch12_all_loop_fakeon}).
+whose $k = 1, 2, 3$ identities are precisely the three super-convergence sum rules~\eqref{eq:app_superconv} (verified numerically at $\epsilon_4 = 0.15$ to $\le 1.1 \times 10^{-14}$ in Section~\ref{sec:sa_all_loop_fakeon}).
 
 \subsection{Fakeon Average Prescription and Dispersion Cancellation of Heavy Cuts}
 
@@ -179,7 +179,7 @@ Specializing to a minimally coupled scalar ($E = 0$, $\Omega_{\mu\nu} = 0$) on t
   V_{S^4} \;=\; \frac{8\pi^2}{3}L^4.
   \label{eq:app_s4_curv}
 \end{equation}
-Contracting Eq.~\eqref{eq:app_s4_curv} gives $R_{\mu\nu\rho\sigma}^2 = 24/L^4$, $R_{\mu\nu}^2 = 36/L^4$, $R^2 = 144/L^4$, and $\Box R = 0$. Substituting into Eqs.~\eqref{eq:app_sd_a0a1}--\eqref{eq:app_sd_a2} determines the exact $S^4$ Seeley--DeWitt densities used in Chapter~\ref{ch:single_action_consolidation}:
+Contracting Eq.~\eqref{eq:app_s4_curv} gives $R_{\mu\nu\rho\sigma}^2 = 24/L^4$, $R_{\mu\nu}^2 = 36/L^4$, $R^2 = 144/L^4$, and $\Box R = 0$. Substituting into Eqs.~\eqref{eq:app_sd_a0a1}--\eqref{eq:app_sd_a2} determines the exact $S^4$ Seeley--DeWitt densities used in Section~\ref{sec:sa_heat_kernel_cosh}:
 \begin{equation}
   a_0 \;=\; 1,
   \qquad
@@ -194,13 +194,13 @@ For any smooth regulator function $f(s_{\min}\Delta) = \int_0^\infty \tilde{f}(t
   \;=\; \frac{1}{16\pi^2}\left[\frac{a_0 I_0^{\mathrm{LW2}}}{s_{\min}^2} + \frac{a_1 I_1^{\mathrm{LW2}}}{s_{\min}} + a_2 F_{\mathrm{cell}}(0)^2 + \mathcal{O}\!\left(s_{\min} L^{-6}\right)\right],
   \label{eq:app_s4_trace}
 \end{equation}
-which matches direct numerical summation over the spherical harmonic spectrum $\lambda_n = n(n+3)/L^2$ with degeneracies $d_n = \frac{1}{6}(n+1)(n+2)(2n+3)$ across $n = 0, \dots, \FThreeSFourNmax$ to relative precision $\FThreeSFourErrTot$ (Section~\ref{sec:ch12_heat_kernel_cosh}). Summing the $a_1$ coefficient over $N_s$ real scalars with curvature coupling $\xi$, $N_{\mathrm{Weyl}}$ Weyl fermions (whose squared Dirac operator obeys $-\not\!\nabla^2 = -\nabla^2 + \frac{1}{4}R$), and $N_v$ gauge bosons (subtracting two Faddeev--Popov ghosts per vector) reproduces the universal induced-gravity supertrace $A_1 = N_s(1 - 6\xi) + N_{\mathrm{Weyl}} - 4 N_v$~\cite{Sakharov1968,Visser2002}.
+which matches direct numerical summation over the spherical harmonic spectrum $\lambda_n = n(n+3)/L^2$ with degeneracies $d_n = \frac{1}{6}(n+1)(n+2)(2n+3)$ across $n = 0, \dots, \FThreeSFourNmax$ to relative precision $\FThreeSFourErrTot$ (Section~\ref{sec:sa_heat_kernel_cosh}). Summing the $a_1$ coefficient over $N_s$ real scalars with curvature coupling $\xi$, $N_{\mathrm{Weyl}}$ Weyl fermions (whose squared Dirac operator obeys $-\not\!\nabla^2 = -\nabla^2 + \frac{1}{4}R$), and $N_v$ gauge bosons (subtracting two Faddeev--Popov ghosts per vector) reproduces the universal induced-gravity supertrace $A_1 = N_s(1 - 6\xi) + N_{\mathrm{Weyl}} - 4 N_v$~\cite{Sakharov1968,Visser2002}.
 
 \subsection{On-Shell Vanishing Theorem for $C\mathcal{F}_{\mathrm{UV}}(\Box)C$ and $R\mathcal{F}_{\mathrm{UV}}(\Box)R$ on $S^4$}
 
 \begin{theorem}[On-Shell Vanishing of Higher-Derivative UV Polynomials on $S^4$]
 \label{thm:app_s4_vanish}
-Let $(S^4, g_E)$ be the Euclidean four-sphere of radius $L_\infty = \sqrt{3/\Lambda}$, and let $\mathcal{F}_{\mathrm{UV}}(\Box) = \sum_{n=1}^N c_n \Box^n$ be any purely derivative polynomial operator with zero constant term ($\mathcal{F}_{\mathrm{UV}}(0) = 0$), including specifically Eq.~\eqref{eq:ch12_uv_op} ($\mathcal{F}_{\mathrm{UV}}(\Box) = s_{\min}^2\Box + \frac{1}{2}s_{\min}^4\Box^3$). Then both higher-derivative curvature invariants in the master action Eq.~\eqref{eq:ch12_master_action} vanish identically pointwise on $S^4$:
+Let $(S^4, g_E)$ be the Euclidean four-sphere of radius $L_\infty = \sqrt{3/\Lambda}$, and let $\mathcal{F}_{\mathrm{UV}}(\Box) = \sum_{n=1}^N c_n \Box^n$ be any purely derivative polynomial operator with zero constant term ($\mathcal{F}_{\mathrm{UV}}(0) = 0$), including specifically Eq.~\eqref{eq:sa_uv_op} ($\mathcal{F}_{\mathrm{UV}}(\Box) = s_{\min}^2\Box + \frac{1}{2}s_{\min}^4\Box^3$). Then both higher-derivative curvature invariants in the master action Eq.~\eqref{eq:sa_master_action} vanish identically pointwise on $S^4$:
 \begin{equation}
   C_{\mu\nu\rho\sigma}\,\mathcal{F}_{\mathrm{UV}}(\Box)\,C^{\mu\nu\rho\sigma} \;\equiv\; 0,
   \qquad
@@ -338,132 +338,24 @@ Three specialized mathematical engines recur across Parts~IV and~V (Chapters~\re
 \end{enumerate}
 
 % ==============================================================================
-\chapter[Computational Reproducibility, Archival Provenance, and Retired Errata]{Computational Reproducibility, Archival Provenance, and Retired Errata}
+\chapter[Computational Reproducibility and Archival Scope]{Computational Reproducibility and Archival Scope}
 \label{app:reproducibility_errata}
 
 % ==============================================================================
-\section{Deterministic Verification Suites and Complete Twelve-Chapter Archival Map}
+\section{Deterministic Verification Suites and Complete Eleven-Chapter Archival Map}
 \label{app:sec_repro}
 
-Every analytical identity, numerical table entry, statistical pull, and figure across Chapters~\ref{ch:foundations_time} through~\ref{ch:single_action_consolidation} is backed by standalone, deterministic Python (\texttt{NumPy}/\texttt{SciPy}/\texttt{SymPy}/\texttt{CAMB}) verification scripts archived permanently in the public repository:
+Every analytical identity, numerical table entry, statistical pull, and figure across Chapters~\ref{ch:foundations_time} through~\ref{ch:objections_falsification} is backed by standalone, deterministic Python (\texttt{NumPy}/\texttt{SciPy}/\texttt{SymPy}/\texttt{CAMB}) verification scripts archived permanently in the public repository:
 \begin{center}
   \href{https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours}{\texttt{https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours}}
 \end{center}
-All numerical constants cited in the text are imported programmatically from auto-generated \LaTeX{} macro ledgers synchronized directly to verified JSON computation outputs, eliminating transcription drift between code and prose. Random Monte Carlo ensembles (including four-dimensional Poisson--Delaunay triangulations, $10^4$-draw Froggatt--Nielsen flavor distributions, $2.8 \times 10^5$-draw seesaw CP scans, $32^3$/$48^3$ cosmological Particle-Mesh realizations, and 1,000-shot interferometric Bernoulli simulations) execute under explicit fixed seeds for bit-for-bit reproducibility.
-
-Table~\ref{tab:app_provenance} maps all twelve chapters of this treatise to their corresponding numerical verification suites and permanent Zenodo Concept DOIs (every Concept DOI permanently points to the latest archival version without version-drift links).
-
-\begin{table}[!htbp]
-\centering
-\caption[Complete twelve-chapter computational provenance and permanent archival Concept DOIs]{Complete twelve-chapter computational reproducibility map pairing each chapter with its deterministic Python verification suite and permanent Zenodo Concept DOI(s).}
-\label{tab:app_provenance}
-{\scriptsize
-\begin{tabularx}{\textwidth}{@{}c >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X c@{}}
-\toprule
-Ch. & Scope & Deterministic Verification Suite (Python / NumPy / SciPy) & Permanent Concept DOI(s) \\
-\midrule
-\ref{ch:foundations_time}--\ref{ch:emergent_gravity_wep} & Master functional, relational clocks, fakeon QG, TEGR \& WEP/SEP &
-  BSW/Page--Wootters clocks, OS2 Hankel audit, fakeon contour, $2\to 2$ scattering, 5-experiment WEP/SEP suite &
-  \href{https://doi.org/10.5281/zenodo.24406587}{10.5281/zenodo.24406587}, \href{https://doi.org/10.5281/zenodo.24348874}{24348874}, \href{https://doi.org/10.5281/zenodo.24408030}{24408030} \\
-\addlinespace[2.5pt]
-\ref{ch:yang_mills_hardware}--\ref{ch:hadronic} & 4D $SU(3)_c$ mass gap, Voronoi complexes, hadrons, NS EOS \& QPU &
-  Loop-space $SU(3)$, $4^4/6^4$ MC crossover, 4D/3D Voronoi, 3-quark Y-junction, TOV/NICER EOS \& 156-qubit QPU suite &
-  \href{https://doi.org/10.5281/zenodo.24315867}{10.5281/zenodo.24315867}, \href{https://doi.org/10.5281/zenodo.24500936}{24500936}, \href{https://doi.org/10.5281/zenodo.24561412}{24561412} \\
-\addlinespace[2.5pt]
-\ref{ch:model_f_galaxies_clusters} & IR $\mathcal{Q}_D$ medium, SPARC 175, live Gaia~DR4 wide binaries \& lensing &
-  SPARC 175/BTFR zero-parameter audit, live Dec.~2026 ESA Gaia~DR4 all-sky $<250\,\mathrm{pc}$ blind test~\cite{Pavliuk2026GaiaDR4}, WDS+SB9+deep DR4 Diamond catalog \& 10-model Weyl tidal coherence benchmark~\cite{Pavliuk2026TidalCoherence}, KiDS-1000 \& Bullet/El~Gordo 2D lensing suite &
-  \href{https://doi.org/10.5281/zenodo.24293023}{10.5281/zenodo.24293023}, \href{https://doi.org/10.5281/zenodo.24496118}{24496118}, \href{https://doi.org/10.5281/zenodo.24885830}{24885830}, \href{https://doi.org/10.5281/zenodo.24293793}{24293793} \\
-\addlinespace[2.5pt]
-\ref{ch:precision_cosmology} & CMB acoustic peaks, FIRAS, $S_8$ shear, JWST \& KBC voids &
-  Entropic $\cosh$-dust 5-ODE \& CAMB CMB spectra, 43-channel FIRAS, 1-halo $S_8$, Sheth--Tormen JWST \& KBC ODE suite &
-  \href{https://doi.org/10.5281/zenodo.24301701}{10.5281/zenodo.24301701}, \href{https://doi.org/10.5281/zenodo.24334556}{24334556}, \href{https://doi.org/10.5281/zenodo.24311501}{24311501}, \href{https://doi.org/10.5281/zenodo.24314423}{24314423} \\
-\addlinespace[2.5pt]
-\ref{ch:early_universe_unimodular} & Inflation, PBH/NANOGrav, BBN/$^7\mathrm{Li}$ \& unimodular DESI~DR2 &
-  RK45 plateau inflation, singularity-split Kohri--Terada SIGW, tight-tolerance Radau BBN \& $13\times 13$ DESI~DR2 suite &
-  \href{https://doi.org/10.5281/zenodo.24338709}{10.5281/zenodo.24338709}, \href{https://doi.org/10.5281/zenodo.24338193}{24338193} \\
-\addlinespace[2.5pt]
-\ref{ch:regular_black_holes_qnm} & Regular black holes, triple-root core, Page curve \& QNM echoes &
-  Smooth extremal (triple-root) shooting, Page greybody evolution, 10th-order jet WKB3+Pad\'e \& FFT comb suite &
-  \href{https://doi.org/10.5281/zenodo.24312841}{10.5281/zenodo.24312841} \\
-\addlinespace[2.5pt]
-\ref{ch:standard_model_flavor} & SM charge, 2L Higgs RG, flavor, Strong CP, baryogenesis, $\nu$ \& $g-2$ &
-  6-anomaly solver, DOP853 2L SM RGE, 3D Slater/Hopfion, $4\times 4$ Nelson--Barr SVD, Radau leptogenesis \& WP25 $g-2$ suite &
-  \href{https://doi.org/10.5281/zenodo.24445777}{10.5281/zenodo.24445777} \\
-\addlinespace[2.5pt]
-\ref{ch:ec1_bell} & Macroscopic optomechanics, zero-field $^{208}\mathrm{Pb}$ QGEM \& Bell tests &
-  7-bound optional collapse safety audit, millikelvin Meissner-trap flux/surface-spin audit, unshielded zero-field free-fall $R = 8.0\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$ QGEM suite~\cite{Pavliuk2026MeissnerQGEM} \& local two-boundary $\rho_{\mathrm{2B}}$ Bell suite &
-  \href{https://doi.org/10.5281/zenodo.24339964}{10.5281/zenodo.24339964}, \href{https://doi.org/10.5281/zenodo.24553270}{24553270}, \cite{Pavliuk2026MeissnerQGEM} \\
-\addlinespace[2.5pt]
-\ref{ch:objections_falsification} & Adversarial objections, provenance synthesis \& falsification matrix &
-  Unified cross-chapter audit and 2026--2035 facility kill-threshold synthesis across Chapters~\ref{ch:foundations_time}--\ref{ch:ec1_bell} &
-  \href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001} \\
-\addlinespace[2.5pt]
-\ref{ch:single_action_consolidation} & Single-action consolidation, all-loop QG, Kerr, $SO(10)$, Voronoi CP, $\mathcal{I}_{\mathrm{cov}}$ \& $dS_4$ &
-  Symanzik 4D Delaunay, 3-loop fakeon, regular spinning Kerr-core Eckart, 2L $SO(10)$ chains, $|M|=3$ Casimir CP, $O(2)$ RG, $32^3$ 3D PM \& $S^4$ Weinberg suite &
-  \href{https://doi.org/10.5281/zenodo.24799502}{10.5281/zenodo.24799502} \\
-\bottomrule
-\end{tabularx}}
-\end{table}
-
-% ==============================================================================
-\section{Transparent Record of Retired Legacy Errata and Methodological Corrections}
-\label{app:sec_errata}
-
-Scientific integrity requires preserving an explicit audit trail whenever earlier preliminary estimates, numerical tolerances, or toy metrics are superseded by sharper derivations or higher-precision computations. Eight specific errata and methodological retirements were identified, verified, and corrected during the assembly of this treatise (summarized in Table~\ref{tab:app_errata}):
-
-\begin{enumerate}[leftmargin=1.8em,itemsep=3.5pt]
-  \item \textbf{Silicon-Nanosphere Mass-Scaling Erratum and Static Magnetic-Trap Retirement (Chapter~\ref{ch:ec1_bell}):} Early accounts quoted an $R = \ecLegRnm\,\mathrm{nm}$ $^{28}\mathrm{Si}$ nanosphere ($M = 5.204 \times 10^{-18}\,\mathrm{kg}$) as having mass $3.134 \times 10^{12}\,\mathrm{amu}$ and gravitational collapse time $\tau_{\mathrm{DP}} \approx 10\,\mathrm{ms}$. Direct unit conversion exposed an earlier silicon-nanosphere mass-conversion erratum of $10^3\times$: the true mass is $M = \ecLegMamu\,\mathrm{amu}$ ($N_{\mathrm{Si}} = \ecLegNSi$ atoms), yielding $\tau_{\mathrm{sphere}} = \ecLegTauSphere\,\mathrm{s}$ (over one hour), while reaching $\tau_{\mathrm{DP}} = 10.0\,\mathrm{ms}$ in $^{28}\mathrm{Si}$ requires $R = \ecSiTouchRUm\,\mu\mathrm{m}$ (gas-swamped optically at $\mathrm{SNR} = \ecSiSNRLegacy:1$). Subsequent millikelvin solid-state and electromagnetic auditing~\cite{Pavliuk2026MeissnerQGEM} also retired earlier sub-micron static superconducting magnetic-trap benchmarks: $1/f$ surface unpaired-spin dephasing~\cite{Sendelbach2008} ($\sim \pThOneSpinOsStat\,\mathrm{s}^{-1}$ in static traps) rules out micron-scale superpositions in any static magnetic trap, sub-micron targets suffer a $\sim 10^6\times$ differential Casimir--Polder phase excess, uniform free-fall bias fields induce magnetic dipole coupling $\sim \pThOneFlagMagRatio\times$ above gravity, and collinear Faraday plates require $\pThOneCaseAPlateTolPm\,\mathrm{pm}$ positional stability. Both earlier prototypes are formally retired and replaced by the audited unshielded (zero-plate), zero-field free-fall Type-I $^{208}\mathrm{Pb}$ QGEM regime ($R = 8.0\,\mu\mathrm{m}$, $M = \pThOneFlagMkg\,\mathrm{kg} = \pThOneFlagMamu\,\mathrm{amu}$, $D = 200\,\mu\mathrm{m}$, $d = 16\,\mu\mathrm{m}$, $B_{\mathrm{res}} \le \pThOneFlagBres\,\mathrm{nT}$, $t_\pi = \pThOneFlagTpi\,\mathrm{ms}$, $\Delta\phi_{\mathrm{CP}}/\Delta\phi_{\mathrm{grav}} = \pThOneFlagCpPhase$, $V_{\mathrm{QGEM}} = \pThOneFlagVis\%$ at $10^{-6}\,\mathrm{T/m}$ or $\pThOneFlagVisGPB\%$ at $10^{-7}\,\mathrm{T/m}$, explicitly conditional on undemonstrated coherent splitting and witness readout~\cite{Pavliuk2026MeissnerQGEM}).
-
-  \item \textbf{BBN Differential ODE Tolerance Sign Correction and Luminal Drag Exclusion (Chapter~\ref{ch:early_universe_unimodular}):} Early BBN integrations using loose solver tolerances ($\mathrm{rtol} = 10^{-7}$) produced an unphysical positive helium shift $\Delta Y_p = +4.9 \times 10^{-8}$ at $\Delta G/G = -2.00 \times 10^{-7}$ caused by ODE truncation noise. Tightening \texttt{Radau} tolerances to $\mathrm{rtol} = 10^{-12}$, $\mathrm{atol} = 10^{-18}$ restored physical agreement with $N_{\mathrm{eff}}$-equivalent scaling ($\Delta Y_p = -1.75 \times 10^{-8}$, slope $\partial Y_p/\partial\ln G = +0.0877$). Simultaneously, because moving-galaxy drag excludes $c_2 < 5.3 \times 10^{-5}$, the luminal spin-0 curve was retired in favor of the canonical broad-window point ($\Delta G/G = -1.50 \times 10^{-3}$, $\Delta Y_p = -1.31 \times 10^{-4}$ calibrated against \textsc{PRIMAT}~\cite{Pitrou2018}), and subsequently superseded in Chapter~\ref{ch:single_action_consolidation} by the vector-free single khronon action.
-
-  \item \textbf{Kohri--Terada SIGW Resonance Quadrature Refinement (Chapter~\ref{ch:early_universe_unimodular}):} An earlier 44-node quadrature of the radiation-era Kohri--Terada transfer kernel $I_{\mathrm{RD}}^2(u,v)$ suffered node-proximity inflation near the integrable logarithmic resonance $t_{\mathrm{res}} = \sqrt{3} - 1$, yielding $\Omega_{\mathrm{GW}}h^2(10\,\mathrm{nHz}) = 2.28 \times 10^{-9}$ (peak $6.21 \times 10^{-9}$). Singularity-split two-dimensional Gauss--Legendre quadrature refined these six-digit converged values to $1.39 \times 10^{-9}$ (peak $2.97 \times 10^{-9}$), while retaining the standard astrophysical SMBHB attribution of the NANOGrav~15-year signal~\cite{Agazie2023}.
-
-  \item \textbf{Crustless Neutron-Star Pressure-Floor Artifact (Chapter~\ref{ch:hadronic}):} Early dense-matter TOV integrations that lacked an explicit low-density nuclear crust terminated on an artificial numerical pressure floor, biasing $1.4\,M_\odot$ radii and tidal deformabilities ($R_{1.4} = \pNineteenLegCrustR\,\mathrm{km}$, $\Lambda_{1.4} = \pNineteenLegCrustLam$ when attached naively to an uncalibrated core). Matching continuously onto a physical SLy/chiral nuclear crust eliminated the artifact cleanly, yielding $M_{\max} = \pNineteenMMaxUpd\,M_\odot$, $R_{1.4} = \pNineteenROneFourUpd\,\mathrm{km}$, and $\Lambda_{1.4} = \pNineteenLamOneFourUpd$.
-
-  \item \textbf{QCD String-Tension Convention Harmonization (Chapters~\ref{ch:yang_mills_hardware}--\ref{ch:hadronic}):} Earlier calculations mixed the older $\sqrt{\sigma} = 440.0\,\mathrm{MeV}$ convention with the modern lattice Sommer scale $r_0 = 0.472\,\mathrm{fm}$ ($\sqrt{\sigma} = 475.6\,\mathrm{MeV}$). All pure-gauge and hadronic outputs are now harmonized and cross-checked across both conventions ($\Delta_{0^{++}} = \PtwoDeltaSomGeV\,\mathrm{GeV}$ at Sommer vs.\ $\PtwoDeltaLegGeV\,\mathrm{GeV}$ at $440\,\mathrm{MeV}$).
-
-  \item \textbf{Retirement of Homogeneous Horizon-Relaxation and Running-Vacuum Dark Energy (Chapters~\ref{ch:early_universe_unimodular} and~\ref{ch:single_action_consolidation}):} Confrontation with Planck~$100\theta_* = 1.04110 \pm 0.00031$~\cite{Planck2018} and the official full-covariance $13 \times 13$ DESI~DR2 BAO dataset~\cite{DESIDR2} excluded the homogeneous horizon-relaxation sector ($\chi^2_{13} = \pFifteenModeTwoLockDesiChi$, $>4.1\sigma$), instantaneous $H(z)^2$ tracking ($\chi^2 > 9 \times 10^6$), and bare IR offset tracking $\nu_{\mathrm{RVM}} = \pi^2/45$ ($\chi^2 = \FFourRvmBareChiTwo$). All three evolving-$\Lambda$ prototypes are retired in favor of the constant asymptotic future de~Sitter event horizon $H_\infty = H_0\sqrt{\Omega_\Lambda}$ ($|\nu_{\mathrm{RVM}}| \le \VTwoTwoDesiMaxAbsNu$).
-
-  \item \textbf{Retirement of Exponential-Throat Metrics and Non-Degenerate Hayward Interiors (Chapters~\ref{ch:regular_black_holes_qnm} and~\ref{ch:single_action_consolidation}):} Naive horizonless exponential wormhole throats violate the Null Energy Condition universally ($G_{00} + G_{11} = \QnmExpNecThroat < 0$) and produce unphysical $\QnmExpEchoMs\,\mathrm{ms}$ prompt echoes, while standard Hayward cores~\cite{Hayward2006} violate DEC beyond $R > \BhHayDecFail R_*$ and suffer exponential Poisson--Israel mass inflation ($\kappa_- \sim c^2/\ell_c$). Both are superseded by the smooth $C^\infty$ extremal (triple-root) static regular-core metric and the pole-free regular spinning Kerr core ($\kappa_- = \VTwoTwoKerrKapMinus$).
-
-  \item \textbf{Retirement of Single-Simplex Yukawas, Thermal $\mu_{12}$ Leptogenesis, and Minimal Pre-Inflationary $\xi_\Theta$ (Chapter~\ref{ch:single_action_consolidation}):} Single 4-simplex disorder ($m_3/m_1 \sim 13\text{--}18$), thermal leptogenesis at $M_1 = \mu_{12}$ ($10^{-1023}$ Boltzmann suppression), pure-SM $1:1:1$ gauge matching ($\VTwoThreeSmSpreadPct\%$ spread), dimension-5 $SU(5)\,\mathbf{24}/\mathbf{75}$ unification (Super-K excluded), and Weyl-amplified minimal-$\xi_\Theta$ misalignment ($\VTwoThreeWeylAmp\times$ amplification) are all formally retired and replaced by the verified single-action realizations of Chapter~\ref{ch:single_action_consolidation}.
-
-  \item \textbf{Correction of Radial-Velocity Perspective Unit Factor, Background Pair De-Duplication, and Shared-Anchor Covariance in Gaia~DR4 Wide Binaries (Chapter~\ref{ch:model_f_galaxies_clusters}):} Earlier pre-consolidation Gaia~DR4 scripts divided the systemic radial-velocity perspective terms ($\Delta\mu_{\alpha,\mathrm{persp}}$, $\Delta\mu_{\delta,\mathrm{persp}}$) by an extraneous factor of $10^3$ (effectively suppressing the perspective correction), counted mirror-image shifted background pairs twice across symmetric right-ascension offsets, and treated wide-binary separation bins as statistically independent despite sharing the inner Newtonian anchor normalization error ($\approx 1.4\%$), which inflated the pooled Golden/Diamond pulls to $+3.25\sigma$/$+2.95\sigma$ and Newtonian five-bin $\chi^2$ to $19.17$/$17.16$. Removing the extraneous factor (verified against full three-dimensional tangent-plane space-velocity projection to median relative error $5.0 \times 10^{-10}$, max $4.9 \times 10^{-5}$ across all $6{,}947$ pairs), restricting shifted chance-pair searches to unordered index pairs $i < j$ ($22$ shifted matches, $\drFourNBgSky$ expected chance pairs per sky), and evaluating the full shared-anchor covariance matrix reduces the pooled $5.5\text{--}32\,\mathrm{kAU}$ excess to $\drFourGoldPullAllNewt\sigma$ (Golden) / $\pThirtyDiamPullAll\sigma$ (Diamond) and Newtonian $\chi^2_{\mathrm{cov}}$ to $10.65$ ($p = 0.059$) / $\pThirtyChiNewtDr$ ($p = 0.101$, not yet excluded at $>3\sigma$), while Khronon--Jacobi tidal screening maintains the lowest joint AIC ($\mathrm{AIC}_{\mathrm{cov}} = \pThirtyAicKh$) and enters the $68\%$ best-fit $\omega_*$ confidence interval within $0.48\sigma$.
-\end{enumerate}
-
-\begin{table}[!htbp]
-\centering
-\caption[Summary audit of retired preliminary errata and methodological replacements]{Summary audit of retired preliminary estimates, numerical artifacts, and excluded models replaced during consolidation of this treatise.}
-\label{tab:app_errata}
-{\scriptsize
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm} c >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X@{}}
-\toprule
-Erratum / Retired Item & Ch. & Superseded Preliminary Value / Model & Verified Consolidated Replacement \\
-\midrule
-$^{28}\mathrm{Si}$ mass erratum \& static magnetic traps & \ref{ch:ec1_bell} & $R = \ecLegRnm\,\mathrm{nm}$ $^{28}\mathrm{Si}$ ($10^3\times$ amu error); static sub-micron superconducting traps (surface-spin dephasing $\sim \pThOneSpinOsStat\,\mathrm{s}^{-1}$, CP excess $\sim 10^6\times$) & True $^{28}\mathrm{Si}$ mass $\ecLegMamu\,\mathrm{amu}$; replaced by unshielded zero-field free-fall $R = 8.0\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$ QGEM ($D = 200\,\mu\mathrm{m}$, $d = 16\,\mu\mathrm{m}$, $B_{\mathrm{res}} \le \pThOneFlagBres\,\mathrm{nT}$, $t_\pi = \pThOneFlagTpi\,\mathrm{ms}$, $V = \pThOneFlagVis\%$--$\pThOneFlagVisGPB\%$, conditional on splitting/readout~\cite{Pavliuk2026MeissnerQGEM}) \\
-\addlinespace[2pt]
-BBN loose-ODE sign \& drag curve & \ref{ch:early_universe_unimodular} & Loose $\mathrm{rtol}=10^{-7}$ artifact $\Delta Y_p = +4.9 \times 10^{-8}$; drag-excluded luminal curve & Tight $\mathrm{rtol}=10^{-12}$ $\Delta Y_p = -1.75 \times 10^{-8}$; broad-window $\Delta Y_p = -1.31 \times 10^{-4}$ / single khronon action \\
-\addlinespace[2pt]
-Kohri--Terada SIGW quadrature & \ref{ch:early_universe_unimodular} & Unconverged 44-node $2.28 \times 10^{-9}$ (peak $6.21 \times 10^{-9}$) & Singularity-split $1.39 \times 10^{-9}$ (peak $2.97 \times 10^{-9}$); astrophysical SMBHB attribution \\
-\addlinespace[2pt]
-Crustless NS EOS floor & \ref{ch:hadronic} & Artificial low-density pressure floor ($R_{1.4} = \pNineteenLegCrustR\,\mathrm{km}$, $\Lambda_{1.4} = \pNineteenLegCrustLam$) & Continuous crust-matched causal EOS ($M_{\max} = \pNineteenMMaxUpd\,M_\odot$, $R_{1.4} = \pNineteenROneFourUpd\,\mathrm{km}$, $\Lambda_{1.4} = \pNineteenLamOneFourUpd$) \\
-\addlinespace[2pt]
-QCD scale mixing & \ref{ch:yang_mills_hardware}--\ref{ch:hadronic} & Mixed $440\,\mathrm{MeV}$ and Sommer $\sqrt{\sigma}$ conventions & Explicitly tracked side by side ($\Delta_{0^{++}} = \PtwoDeltaSomGeV\,\mathrm{GeV}$ Sommer vs.\ $\PtwoDeltaLegGeV\,\mathrm{GeV}$ at $440\,\mathrm{MeV}$) \\
-\addlinespace[2pt]
-Horizon-relaxation \& running-$\Lambda$ DE & \ref{ch:early_universe_unimodular}, \ref{ch:single_action_consolidation} & Homogeneous horizon relaxation ($\chi^2_{13} = \pFifteenModeTwoLockDesiChi$) \& $\nu_{\mathrm{RVM}} = \pi^2/45$ ($\chi^2 = \FFourRvmBareChiTwo$) & Constant asymptotic $dS_4$ event horizon $H_\infty = H_0\sqrt{\Omega_\Lambda}$ ($|\nu_{\mathrm{RVM}}| \le \VTwoTwoDesiMaxAbsNu$, $w \equiv -1$) \\
-\addlinespace[2pt]
-Exp.-throat \& Hayward cores & \ref{ch:regular_black_holes_qnm}, \ref{ch:single_action_consolidation} & NEC-violating exp.\ throat ($\QnmExpNecThroat$) \& DEC-violating/mass-inflating Hayward & Smooth extremal (triple-root) static regular core \& pole-free regular spinning Kerr core ($\kappa_- = \VTwoTwoKerrKapMinus$) \\
-\addlinespace[2pt]
-Pre-consolidation SM/IR prototypes & \ref{ch:single_action_consolidation} & Single-simplex $S_5$, thermal $\mu_{12}$ lepto ($10^{-1023}$), dim-5 $SU(5)$, Weyl-amp.\ $\xi_\Theta=0$ & $|M|=3$ modular-boundary Voronoi CP, $\theta \to N_1 N_1$, $D$-broken $SO(10) \to \mathrm{PS}$, $O(2)$ RG / post-inf $f_\Theta \sim M_{\mathrm{PS}}$ \\
-\bottomrule
-\end{tabularx}}
-\end{table}
+All numerical constants cited in the text are imported programmatically from auto-generated \LaTeX{} macro ledgers synchronized directly to verified JSON computation outputs, eliminating transcription drift between code and prose. Random Monte Carlo ensembles (including four-dimensional Poisson--Delaunay triangulations, $10^4$-draw Froggatt--Nielsen flavor distributions, $2.8 \times 10^5$-draw seesaw CP scans, $32^3$/$48^3$/$64^3$/$128^3$ cosmological Particle-Mesh realizations, and 1,000-shot interferometric Bernoulli simulations) execute under explicit fixed seeds for bit-for-bit reproducibility.
 
 % ==============================================================================
 \section{Scope of the Consolidated Treatise}
 \label{app:sec_first_ed}
 
-This twelve-chapter treatise (Permanent Monograph Concept DOI \href{https://doi.org/10.5281/zenodo.24747001}{\texttt{10.5281/zenodo.24747001}}, harmonized with the Single-Action Consolidation Concept DOI \href{https://doi.org/10.5281/zenodo.24799502}{\texttt{10.5281/zenodo.24799502}}) synthesizes six unified theoretical and computational developments into a single deductive structure:
+This eleven-chapter treatise (Consolidated Treatise Concept DOI \href{https://doi.org/10.5281/zenodo.24747001}{\texttt{10.5281/zenodo.24747001}}, harmonized with the Single-Action Consolidation Concept DOI \href{https://doi.org/10.5281/zenodo.24799502}{\texttt{10.5281/zenodo.24799502}}) synthesizes six unified theoretical and computational developments into a single deductive structure:
 \begin{enumerate}[leftmargin=1.8em,itemsep=2.5pt]
   \item the local covariant single-metric action $S_{\mathrm{UPD}}[e^a{}_\mu,\Theta,v_\mu,\psi]$ unifying Symanzik $[2/4]$ four-dimensional Voronoi--Delaunay quantum gravity, all-loop ultraviolet super-renormalizability ($\omega = 10 - 6L < 0$ for $L \ge 2$), curved-background Anselmi fakeon unitarity, $\Psi \equiv \Phi$ and $c_T \equiv c$, and covariant $S^4/dS_4$ heat-kernel UV--IR normalization;
   \item four-dimensional foliated Voronoi--Delaunay $SU(3)_c$ gauge dynamics, finite-volume crossover Monte Carlo audits, three-quark Y-junction nucleon structure, crust-matched neutron-star equations of state, and truncated 156-qubit quantum-hardware benchmarks;

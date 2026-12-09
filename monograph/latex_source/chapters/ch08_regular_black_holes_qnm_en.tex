@@ -3,7 +3,7 @@
 
 Classical General Relativity predicts through the Penrose--Hawking singularity theorems that sufficiently massive gravitational collapse terminates in a spacetime curvature singularity, epitomized in the static vacuum Schwarzschild geometry by the divergence of the Kretschmann invariant $K \equiv R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma} = 12 r_g^2 / r^6 \to \infty$ as $r \to 0$. Replacing the central singularity with a regular de~Sitter core---a program initiated by Bardeen~\cite{Bardeen1968}, developed within ghost-free non-local gravity~\cite{BiswasMazumdarSiegel2006,BiswasGerwickKoivistoMazumdar2012}, and formalized in dynamical collapse scenarios by Hayward~\cite{Hayward2006}---removes the divergence at the origin, yet immediately reveals two deeper geometric and physical pathologies. First, standard regular metrics such as the Hayward spacetime violate the Dominant Energy Condition (DEC) everywhere outside a compact core radius, implying superluminal effective energy transport in the exterior transition zone. Second, for every macroscopic mass $M \gg M_P$, standard regular black holes possess a non-degenerate inner Cauchy horizon with enormous surface gravity $\kappa_- \sim c^2/\ell_c$, triggering exponential Poisson--Israel mass inflation on Planckian timescales~\cite{PoissonIsrael1990,CarballoRubio2018,Bonanno2021}.
 
-This chapter constructs and audits a complete hierarchy of regular black-hole geometries anchored to the ultraviolet scale of Unified Phase Dynamics (UPD). Starting from closed-form curvature invariants and anisotropic-fluid energy conditions for the Hayward benchmark, we construct the $C^\infty$ \textbf{smooth extremal (triple-root) core} geometry satisfying global WEC, NEC, and DEC everywhere while enforcing $\kappa_- \equiv 0$, extend the construction to rotating astrophysical black holes through the entire pole-free \textbf{regular spinning Kerr core} family (consolidated in $(3+1)$D nonlinear evolution in Chapter~\ref{ch:single_action_consolidation}), derive regular black-hole thermodynamics and greybody Hawking evaporation to the unitary Page-curve turnover, and develop linearized perturbation theory, Regge--Wheeler/Zerilli isospectrality, quasinormal spectroscopy, and Boltzmann core reflectivity for gravitational-wave echoes testable by the Einstein Telescope~\cite{Maggiore2020} and LISA~\cite{LISA2017}.
+This chapter constructs and audits a complete hierarchy of regular black-hole geometries anchored to the ultraviolet scale of Unified Phase Dynamics (UPD). Starting from closed-form curvature invariants and anisotropic-fluid energy conditions for the Hayward benchmark, we construct the $C^\infty$ \textbf{smooth extremal (triple-root) core} geometry satisfying global WEC, NEC, and DEC everywhere while enforcing $\kappa_- \equiv 0$, extend the construction to rotating astrophysical black holes through the entire pole-free \textbf{regular spinning Kerr core} family (consolidated in $(3+1)$D nonlinear evolution in Section~\ref{sec:sa_kerr_regular_bh}), derive regular black-hole thermodynamics and greybody Hawking evaporation to the unitary Page-curve turnover, and develop linearized perturbation theory, Regge--Wheeler/Zerilli isospectrality, quasinormal spectroscopy, and Boltzmann core reflectivity for gravitational-wave echoes testable by the Einstein Telescope~\cite{Maggiore2020} and LISA~\cite{LISA2017}.
 
 % ==============================================================================
 \section{Ultraviolet de~Sitter Cores, the Hayward Benchmark, and Energy-Condition Audit}
@@ -314,8 +314,40 @@ Integrating Eq.~\eqref{eq:ch8_iiise_ansatz} numerically on a $60{,}001$-node log
 
 In the linear Poisson--Israel diagnostic~\eqref{eq:ch8_mass_inflation} evaluated at dimensionless advanced Eddington time $v c/r_0 = 25$ (starting from an initial perturbation density $\rho_{\mathrm{in},0}/\varepsilon_0 = 10^{-6}$), the non-degenerate smooth regular-core inner horizon ($\kappa_- = 0.9415\,c^2/r_0$) amplifies infalling radiation exponentially to $\rho_{\mathrm{unb}}/\varepsilon_0 = \BhMiUnbounded$ (saturating at $1.00$ only if capped by a phenomenological logistic ceiling), whereas the smooth extremal (triple-root) core eliminates the exponential blueshift channel identically ($e^{2\kappa_- v} = \BhMiSatRatio$), leaving only an illustrative bounded inverse-power Price tail ($\rho/\varepsilon_0 = \BhMiCseRho$, Fig.~\ref{fig:ch8_regular_bh}(c)).
 
+\begin{proposition}[Nonlinear Barrab\`es--Israel--Ori Cross-Flow Stability and Codimension-2 Splitting]
+\label{prop:ch8_nonlinear_ori_stability}
+Consider nonlinear spherical null-shell cross-flow accretion governed by the exact Barrab\`es--Israel--Ori junction equations $dr/dv = \frac{1}{2}f(r; M_+(v))$ and $dM_-/dv = [f(r; M_-(v))/f(r; M_+(v))]\,dM_+/dv$ under an ingoing Price tail $dM_+/dv = \alpha v^{-p}$ ($p = 6$ for $\ell = 0$ scalar radiation, $p = 12$ for $\ell = 2$ gravitational waves):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Exact polynomial blueshift and finite nonlinear saturation for dynamically locked triple roots:} Along a triple-root inner horizon $f(r) \simeq -\alpha_3(r - R_-)^3$ ($\alpha_3 \equiv -f'''(R_-)/6 > 0$), $r(v) - R_- \simeq (\alpha_3 v)^{-1/2}$ and the blueshift factor grows only algebraically as $|f(r(v))|^{-1} \sim \sqrt{\alpha_3}\,v^{3/2}$. The cross-flow mass integral $\int^\infty v^{3/2 - p}\,dv$ therefore converges for every physical Price tail $p > 5/2$. Direct nonlinear integration confirms that while a non-degenerate Hayward core ($\kappa_- = 0.71$, $p = 6$) explodes to $M_- = 10^{10}$ by $v = \FtBhHayBlowupV$, a dynamically adapting triple-root core ($\kappa_- \equiv 0$) remains strictly saturated out to $v = 10^5$ with fractional mass increment $\Delta M_-/M_0 = \FtBhTrAdaptDmSix$ ($p = 6$) and $\FtBhTrAdaptDmTwelve$ ($p = 12$; Table~\ref{tab:ch8_ori_stability}).
+  \item \emph{Exact codimension-2 root-splitting law under rigid uncompensated accretion:} If the core stress tensor is held \emph{rigid} rather than dynamically adapting $R_-(M)$, any finite uncompensated positive mass perturbation $\delta m > 0$ shifts the real root inward to $r_-^{\mathrm{new}} = R_- - (2\delta m/(\alpha_3 R_-))^{1/3}$ and induces a small nonzero inner surface gravity
+  \begin{equation}
+    \kappa_-^{\mathrm{ind}}(\delta m) \;=\; \frac{3}{2}\,\alpha_3^{1/3}\!\left(\frac{2\,\delta m}{R_-}\right)^{\!2/3} \;>\; 0,
+    \label{eq:ch8_codim2_split}
+  \end{equation}
+  verified directly on the $t_{\mathrm{out}} = 3.0$ smooth extremal core ($\kappa_-^{\mathrm{ind}} = \FtBhSplitKapSix$ at $\delta m/R_- = 10^{-6}$, extending the mass-inflation timescale by $\FtBhSplitDelaySix\times$ over the non-degenerate core, and $\kappa_-^{\mathrm{ind}} = \FtBhSplitKapFour$ at $\delta m/R_- = 10^{-4}$, extending it by $\FtBhSplitDelayFour\times$). Permanent all-time elimination of inner-horizon instability therefore requires dynamical feedback locking $R_-(M)$ inside the non-perturbative core~\cite{CarballoRubio2022}.
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[!htbp]
+\centering
+\caption[Nonlinear Barrab\`es--Israel--Ori cross-flow mass-inflation audit]{Exact nonlinear Barrab\`es--Israel--Ori cross-flow integration contrasting non-degenerate Hayward exponential blowup against the dynamically adapting triple-root core ($\kappa_- \equiv 0$) and rigid codimension-2 perturbation splitting (Proposition~\ref{prop:ch8_nonlinear_ori_stability}).}
+\label{tab:ch8_ori_stability}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xcccc@{}}
+\toprule
+Interior Geometry / Accretion Regime & Tail $p$ & Horizon $\kappa_-$ & Final $v$ & Outcome ($\Delta M_-/M_0$ or delay) \\
+\midrule
+Hayward non-degenerate core & $6$ & $0.7097$ & $\FtBhHayBlowupV$ & Exponential blowup ($M_- = 10^{10}$) \\
+\textbf{Adapting triple-root core ($\kappa_- \equiv 0$)} & $\mathbf{6}$ & $\mathbf{0}$ & $\mathbf{10^5}$ & \textbf{Finite saturation ($\FtBhTrAdaptDmSix$)} \\
+\textbf{Adapting triple-root core ($\kappa_- \equiv 0$)} & $\mathbf{12}$ & $\mathbf{0}$ & $\mathbf{10^5}$ & \textbf{Finite saturation ($\FtBhTrAdaptDmTwelve$)} \\
+Rigid triple-root ($\delta m/R_- = 10^{-6}$) & $6$ & $\FtBhSplitKapSix$ & --- & Delayed $\FtBhSplitDelaySix\times$ (codim-2 split) \\
+Rigid triple-root ($\delta m/R_- = 10^{-4}$) & $6$ & $\FtBhSplitKapFour$ & --- & Delayed $\FtBhSplitDelayFour\times$ (codim-2 split) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
 \begin{scopecomment}{Scope and Open Dynamical Boundaries of the Smooth Extremal Core}
-Theorem~\ref{thm:ch8_closure_iiise} establishes constructively at the metric level that central curvature regularity ($K \le K_0$), global WEC+NEC+DEC compliance ($s \in [0, 4]$), and elimination of \emph{exponential} Poisson--Israel mass inflation ($\kappa_- \equiv 0$) are mutually compatible inside a $C^\infty$ geometry. Two deeper theoretical challenges remain open: first, deriving the smooth extremal (triple-root) core profile dynamically as a non-perturbative saddle point of the UPD master-functional $\mathbf{\Psi}[\Sigma]$ rather than specifying the slope function $p(t)$ constructively; and second, establishing full nonlinear coupled $(1+1)$D PDE stability against late-time polynomial perturbations and gravitational-collapse backreaction at a degenerate $\kappa_- = 0$ Cauchy horizon~\cite{CarballoRubio2022}.
+Theorem~\ref{thm:ch8_closure_iiise} and Proposition~\ref{prop:ch8_nonlinear_ori_stability} establish constructively that central curvature regularity ($K \le K_0$), global WEC+NEC+DEC compliance ($s \in [0, 4]$), and finite nonlinear Barrab\`es--Israel--Ori saturation under all physical Price tails ($p > 5/2$) are mutually compatible whenever the triple-root horizon adapts dynamically ($\kappa_-(M) \equiv 0$). Two deeper theoretical challenges remain open: deriving the smooth extremal core and its dynamical radius-adaptation law $R_-(M)$ directly as a non-perturbative saddle point of $\mathbf{\Psi}[\Sigma]$ rather than specifying $p(t)$ constructively, and carrying out full $(3+1)$D dynamical collapse evolutions from the ten-derivative field equations~\cite{CarballoRubio2022}.
 \end{scopecomment}
 
 \begin{table}[!htbp]
@@ -381,13 +413,13 @@ supplemented by the odd-crossing requirement $\Delta'''(r_-) = -2[3a^2/r_-^3 + r
 \end{equation}
 which shows immediately why a naive $m(r) \propto r^3$ regularization suffers a directional discontinuity at $(r, \theta) = (0, \pi/2)$ (finite along $\theta = \pi/2$ yet vanishing as $r^6/a^{12} \to 0$ along $\theta \neq \pi/2$), whereas requiring $m(r) \sim c_4 r^4$ forces every term in Eq.~\eqref{eq:ch8_kerr_eq_K} to vanish as $\mathcal{O}(r^2)$ and guarantees a single-valued $K(0, \theta) \equiv 0$ along all approach directions.
 
-To ensure that the Kretschmann invariant $K(r, \theta)$ is not merely finite but single-valued and direction-independent across the entire equatorial disk $r = 0$ (eliminating the conical / directional ambiguity that plagues naive $m(r) \propto r^3$ Kerr regularizations as $(r,\theta) \to (0, \pi/2)$), $m(r)$ must vanish at least as $\mathcal{O}(r^4)$ at the origin. This is achieved constructively by the pole-free entire $C^\infty$ \textbf{regular spinning Kerr core} mass profile consolidated in Chapter~\ref{ch:single_action_consolidation}:
+To ensure that the Kretschmann invariant $K(r, \theta)$ is not merely finite but single-valued and direction-independent across the entire equatorial disk $r = 0$ (eliminating the conical / directional ambiguity that plagues naive $m(r) \propto r^3$ Kerr regularizations as $(r,\theta) \to (0, \pi/2)$), $m(r)$ must vanish at least as $\mathcal{O}(r^4)$ at the origin. This is achieved constructively by the pole-free entire $C^\infty$ \textbf{regular spinning Kerr core} mass profile consolidated in Section~\ref{sec:sa_kerr_regular_bh}:
 \begin{equation}
   m(r) = 1 - \exp\!\left[-\left(\frac{r}{w}\right)^4\right]
   \left[1 + A\left(\frac{r}{w}\right)^4 + B\left(\frac{r}{w}\right)^6 + C\left(\frac{r}{w}\right)^8\right],
   \label{eq:ch8_kerr_mass}
 \end{equation}
-whose small-radius expansion begins at $m(r) = c_4 r^4 + \mathcal{O}(r^6)$ with $c_4 = (1 - A)/w^4$. Solving the linear system~\eqref{eq:ch8_kerr_triple_conds} for $(A, B, C)$ at the representative LIGO--Virgo merger remnant spin $a_* = 0.68$ yields a completely smooth, pole-free spinning black hole with the following verified properties (detailed alongside $(3+1)$D nonlinear simulations in Chapter~\ref{ch:single_action_consolidation}):
+whose small-radius expansion begins at $m(r) = c_4 r^4 + \mathcal{O}(r^6)$ with $c_4 = (1 - A)/w^4$. Solving the linear system~\eqref{eq:ch8_kerr_triple_conds} for $(A, B, C)$ at the representative LIGO--Virgo merger remnant spin $a_* = 0.68$ yields a completely smooth, pole-free spinning black hole with the following verified properties (detailed alongside $(3+1)$D nonlinear simulations in Section~\ref{sec:sa_kerr_regular_bh}):
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
   \item \textbf{Spinning triple root and GR exterior:} The outer event horizon sits at $r_+ = \VTwoTwoKerrRPlus\,M$---matching classical Kerr $1 + \sqrt{1 - a_*^2}$ with zero deviation ($|m(r_+) - 1| = 0.00$ to machine precision)---while the inner Cauchy horizon sits at $r_- = \VTwoTwoKerrRMinus\,M$ with numerical residuals $\kappa_- = \VTwoTwoKerrKapMinus$ and $|\Delta''(r_-)| = \VTwoTwoKerrDppMinus$, eliminating exponential mass inflation identically.
   \item \textbf{Single-valued vanishing core curvature:} Because $m(r) \sim c_4 r^4$ suppresses every $\Sigma^{-6}$ term in the Kerr Kretschmann scalar, $K(0, \theta) \equiv 0$ identically along every polar angle $\theta \in [0, \pi]$, curing the ring singularity completely.
@@ -669,7 +701,7 @@ Placing the reflective surface at a microscopic \emph{proper radial distance} $\
 
 Evaluating Eq.~\eqref{eq:ch8_kerr_echo} across four astrophysical black-hole systems demonstrates a striking logarithmic insensitivity to the precise microscopic ultraviolet cutoff (Table~\ref{tab:ch8_echo_catalog}):
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt]
-  \item \textbf{GW150914 ($62\,M_\odot, \chi=0.67, z=0.09$):} The non-spinning coordinate-offset benchmark yields $\Delta t_{\mathrm{coord}} = \QnmGwOneFiveDtCoordMs\,\mathrm{ms}$. Proper-distance Kerr placement via Eq.~\eqref{eq:ch8_kerr_echo} yields $\Delta t_{\mathrm{det}}(\ell_0) = \QnmGwOneFiveDtKerrMs\,\mathrm{ms}$ ($\Delta f = \QnmGwOneFiveDfHz\,\mathrm{Hz}$) versus $\Delta t_{\mathrm{det}}(r_0) = \QnmGwOneFiveDtKerrRZeroMs\,\mathrm{ms}$---a logarithmic shift of only $\QnmLogShiftPct\%$ across a $13.86\times$ change in cutoff scale ($\ell_0$ versus $r_0 = 2\ell_P$). Synthesizing an exploratory six-echo template ($\mathcal{R} = 0.25$) and taking its Fast Fourier Transform recovers a comb spacing $\Delta f_{\mathrm{FFT}} = \QnmFftMeasDf\,\mathrm{Hz}$, matching $1/\Delta t_{\mathrm{det}}$ to $\QnmFftRelErrPct\%$ (Fig.~\ref{fig:ch8_qnm_echoes}(c,d)). In the source-frame coordinate-offset cavity convention ($r_0 = 2\ell_P$) used for $(1+1)$D wave evolution in Chapter~\ref{ch:single_action_consolidation}, the corresponding source-frame Kerr echo delays are $\VTwoEchoGWOneFive\,\mathrm{ms}$ for GW150914 ($\Delta f = \VTwoEchoFreqOneFive\,\mathrm{Hz}$), $\VTwoEchoGWTwoFive\,\mathrm{ms}$ for GW250114, and $\VTwoEchoGWOneNine\,\mathrm{ms}$ for GW190521.
+  \item \textbf{GW150914 ($62\,M_\odot, \chi=0.67, z=0.09$):} The non-spinning coordinate-offset benchmark yields $\Delta t_{\mathrm{coord}} = \QnmGwOneFiveDtCoordMs\,\mathrm{ms}$. Proper-distance Kerr placement via Eq.~\eqref{eq:ch8_kerr_echo} yields $\Delta t_{\mathrm{det}}(\ell_0) = \QnmGwOneFiveDtKerrMs\,\mathrm{ms}$ ($\Delta f = \QnmGwOneFiveDfHz\,\mathrm{Hz}$) versus $\Delta t_{\mathrm{det}}(r_0) = \QnmGwOneFiveDtKerrRZeroMs\,\mathrm{ms}$---a logarithmic shift of only $\QnmLogShiftPct\%$ across a $13.86\times$ change in cutoff scale ($\ell_0$ versus $r_0 = 2\ell_P$). Synthesizing an exploratory six-echo template ($\mathcal{R} = 0.25$) and taking its Fast Fourier Transform recovers a comb spacing $\Delta f_{\mathrm{FFT}} = \QnmFftMeasDf\,\mathrm{Hz}$, matching $1/\Delta t_{\mathrm{det}}$ to $\QnmFftRelErrPct\%$ (Fig.~\ref{fig:ch8_qnm_echoes}(c,d)). In the source-frame coordinate-offset cavity convention ($r_0 = 2\ell_P$) used for $(1+1)$D wave evolution in Section~\ref{sec:sa_kerr_regular_bh}, the corresponding source-frame Kerr echo delays are $\VTwoEchoGWOneFive\,\mathrm{ms}$ for GW150914 ($\Delta f = \VTwoEchoFreqOneFive\,\mathrm{Hz}$), $\VTwoEchoGWTwoFive\,\mathrm{ms}$ for GW250114, and $\VTwoEchoGWOneNine\,\mathrm{ms}$ for GW190521.
   \item \textbf{Supermassive black holes ($\chi = 0$ proper-distance benchmark at $\ell_0$):} Sagittarius~A* yields $\Delta t_{\mathrm{prop}} = \QnmSgrADtPropHr\,\mathrm{hr}$ and M87* yields $\Delta t_{\mathrm{prop}} = \QnmMEightSevenDtPropYr\,\mathrm{yr}$.
 \end{itemize}
 
@@ -701,7 +733,7 @@ The arrival times in Table~\ref{tab:ch8_echo_catalog} are purely kinematic cavit
   \end{equation}
   Purely local perturbative scattering therefore produces no detectable echoes, in complete agreement with existing null searches across LIGO--Virgo O1--O3 data~\cite{Uchikata2019,Tsang2020,Abbott2021}.
 
-  \item \textbf{Non-local horizon-redshift Boltzmann core reflectivity:} By contrast, as a wave packet approaches the near-horizon refractive transition generated by the non-local ultraviolet operator $\mathcal{F}_{\mathrm{UV}}(\Box)$ (Chapter~\ref{ch:single_action_consolidation}), gravitational blueshift compresses its local proper frequency exponentially across the horizon-redshift scale $L_\kappa = c^2/(2\kappa_+)$. In tortoise coordinates $r_*$, a smooth refractive step transition of characteristic width $a_{\mathrm{Eck}} = c/(2\kappa_+)$ between the exterior wave number $k_1 = (\omega - m\Omega_H)/c$ and a strongly refractive ultraviolet core ($|k_2| \gg |k_1|$) is governed by the exactly solvable asymmetric Eckart scattering potential $U_{\mathrm{Eck}}(r_*) = U_0 / [1 + \exp(r_*/a_{\mathrm{Eck}})]$, whose closed-form quantum-mechanical reflection amplitude is
+  \item \textbf{Non-local horizon-redshift Boltzmann core reflectivity:} By contrast, as a wave packet approaches the near-horizon refractive transition generated by the non-local ultraviolet operator $\mathcal{F}_{\mathrm{UV}}(\Box)$ (Section~\ref{sec:sa_kerr_regular_bh}), gravitational blueshift compresses its local proper frequency exponentially across the horizon-redshift scale $L_\kappa = c^2/(2\kappa_+)$. In tortoise coordinates $r_*$, a smooth refractive step transition of characteristic width $a_{\mathrm{Eck}} = c/(2\kappa_+)$ between the exterior wave number $k_1 = (\omega - m\Omega_H)/c$ and a strongly refractive ultraviolet core ($|k_2| \gg |k_1|$) is governed by the exactly solvable asymmetric Eckart scattering potential $U_{\mathrm{Eck}}(r_*) = U_0 / [1 + \exp(r_*/a_{\mathrm{Eck}})]$, whose closed-form quantum-mechanical reflection amplitude is
   \begin{equation}
     \left|R_{\mathrm{Eck}}(\omega)\right|
     = \left|\frac{\sinh\!\bigl[\pi a_{\mathrm{Eck}}(k_2 - k_1)\bigr]}{\sinh\!\bigl[\pi a_{\mathrm{Eck}}(k_2 + k_1)\bigr]}\right|
@@ -734,7 +766,7 @@ The arrival times in Table~\ref{tab:ch8_echo_catalog} are purely kinematic cavit
   \end{itemize}
 \end{enumerate}
 
-Direct $(1+1)$D time-domain cavity evolution of the regular spinning Kerr core Boltzmann reflectivity~\eqref{eq:ch8_boltzmann_rcore} at $a_* = 0.68$ (presented in detail alongside full waveform diagnostics in Chapter~\ref{ch:single_action_consolidation}) produces an echo-to-ringdown signal-to-noise ratio of $0.121$. Scaling to astrophysical ringdown loudnesses yields a multi-detector forecast:
+Direct $(1+1)$D time-domain cavity evolution of the regular spinning Kerr core Boltzmann reflectivity~\eqref{eq:ch8_boltzmann_rcore} at $a_* = 0.68$ (presented in detail alongside full waveform diagnostics in Section~\ref{sec:sa_kerr_regular_bh}) produces an echo-to-ringdown signal-to-noise ratio of $0.121$. Scaling to astrophysical ringdown loudnesses yields a multi-detector forecast:
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt]
   \item \textbf{LIGO--Virgo O1--O3 (GW150914):} Predicted echo $\mathrm{SNR} = \VTwoTwoEchoSnrOOne$, sitting cleanly below the detection threshold and explaining existing O1--O3 null searches~\cite{Uchikata2019,Tsang2020,Abbott2021}.
   \item \textbf{LIGO O4 high-SNR mergers (e.g.\ GW250114):} Marginal reach $\mathrm{SNR} = \VTwoTwoEchoSnrOFour$, entering the threshold of stacked sub-threshold searches.
@@ -746,6 +778,76 @@ The contrast between Eq.~\eqref{eq:ch8_rpert_supp} ($\mathcal{R}_{\mathrm{pert}}
 \end{scopecomment}
 
 % ==============================================================================
+% ==============================================================================
+\section{Regular Spinning Degenerate Kerr Black Holes and Boltzmann Echoes}
+\label{sec:sa_kerr_regular_bh}
+
+Astrophysical black holes formed in binary mergers are rapidly rotating Kerr remnants rather than static Schwarzschild objects. Extending the static triple-root smooth extremal core geometry constructed earlier in this chapter ($\kappa_- = \VTwoKappaMinus$, $|f''(R_-)| = \VTwoFppMinus$, Leaver~\cite{Leaver1985} fundamental QNM validation to $\VTwoSchwErrRe\%$ in $\omega_R$ and $\VTwoSchwErrIm\%$ in $\omega_I$, Planck-core prompt ringdown shift $\delta f/f \sim \VTwoShiftGW$) to arbitrary dimensionless spin $a_* = a/M = J/M^2$ requires preserving four simultaneous properties: complete elimination of the Kerr ring singularity, triple-root vanishing of the inner-horizon surface gravity ($\kappa_- \equiv 0$) to suppress exponential Poisson--Israel mass inflation~\cite{PoissonIsrael1990,CarballoRubio2022}, an exterior metric indistinguishable from vacuum Kerr, and a microphysical, superradiantly stable derivation of near-horizon gravitational-wave echo reflectivity.
+
+Working in Boyer--Lindquist coordinates $(t, r, \theta, \varphi)$ with $\Sigma(r,\theta) = r^2 + a^2\cos^2\theta$ and horizon polynomial $\Delta(r) = r^2 - 2M m(r) r + a^2$, we construct the entire pole-free $C^\infty$ \textbf{regular spinning Kerr core} mass profile ($M = 1$ units):
+\begin{equation}
+  m(r) \;=\; 1 - e^{-(r/w)^4}\left[1 + A\left(\frac{r}{w}\right)^4 + B\left(\frac{r}{w}\right)^6 + C\left(\frac{r}{w}\right)^8\right],
+  \label{eq:sa_kerr_mass}
+\end{equation}
+where the small-$r$ Taylor cancellation of $r^0$ guarantees $m(r) = c_4 r^4 + \mathcal{O}(r^6)$ as $r \to 0$ (ensuring a finite, single-valued vanishing Kretschmann invariant $K(0,\theta) = 0$ along every polar approach angle $\theta$, removing the directional discontinuity that plagues $m(r) \sim r^3$ Kerr extensions), while the super-exponential Gaussian-quartic tail $e^{-(r/w)^4}$ forces $|m(r_+) - 1| = 0.00$ to machine precision at the outer event horizon $r_+$.
+
+\begin{result}[Regular Spinning Degenerate Kerr Core and Boltzmann Core Reflectivity]
+\label{thm:sa_kerr_echo}
+At representative LIGO/Virgo merger remnant spin $a_* = 0.68$, solving the triple-root inner-horizon system $\Delta(r_-) = \Delta'(r_-) = \Delta''(r_-) = 0$ for Eq.~\eqref{eq:sa_kerr_mass} subject to monotonicity $m(r) \in [0, 1]$ establishes four quantitative findings (Fig.~\ref{fig:sa_kerr_bh}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \emph{Triple-root inner horizon and GR exterior:} The entire pole-free geometry reproduces the classical Kerr outer horizon identically at $r_+ = \VTwoTwoKerrRPlus\,M$ ($|m(r_+) - 1| = 0.00$), places a triple-root degenerate inner Cauchy horizon at $r_- = \VTwoTwoKerrRMinus\,M$ with vanishing surface gravity $\kappa_- = \VTwoTwoKerrKapMinus$ and $|\Delta''(r_-)| = \VTwoTwoKerrDppMinus$ (eliminating exponential Poisson--Israel mass inflation), attains single-valued vanishing core curvature $K(0,\theta) = 0$ along all polar angles, and satisfies the Weak and Null Energy Conditions everywhere outside the event horizon ($r \ge r_+$).
+  \item \emph{Torres--Fayos core confinement:} Symbolic expansion of the orthonormal Carter stress-energy tensor along the symmetry axis ($\theta = 0$) confirms the Torres--Fayos theorem~\cite{TorresFayos2017} for regular rotating cores,
+  \begin{equation}
+    \rho + p_\perp \;\sim\; -\frac{20 c_4 r^3}{a^2} \;<\; 0 \qquad (r \to 0),
+    \label{eq:sa_torres_fayos}
+  \end{equation}
+  while confining this quantum-core NEC violation deep inside the interior ($r < \VTwoTwoKerrWecMaxR\,M < r_+$, Fig.~\ref{fig:sa_kerr_bh}(b)).
+  \item \emph{Microphysical Boltzmann reflectivity and Teukolsky superradiant stability:} A smooth non-local $\mathcal{F}_{\mathrm{UV}}(\Box)$ refractive transition acting across the near-horizon redshift width $1/(2\kappa_+)$ behaves as an asymmetric Eckart scattering barrier whose 1D RK4 transfer-matrix reflection amplitude reproduces Boltzmann reflectivity~\cite{Oshita2020} to relative error $\VTwoTwoEckartErr$:
+  \begin{equation}
+    \bigl|R_{\mathrm{core}}(\omega, a_*)\bigr|
+    \;=\; \exp\!\left(-\frac{\pi |\omega - m\Omega_H|}{\kappa_+}\right),
+    \qquad
+    \Omega_H \;=\; \frac{a_*}{2 r_+},
+    \qquad
+    \kappa_+ \;=\; \frac{r_+ - r_{-,{\mathrm{GR}}}}{2(r_+^2 + a^2)}.
+    \label{eq:sa_boltzmann_rcore}
+  \end{equation}
+  Rotation amplifies the fundamental $\ell = m = 2$ quasinormal-mode reflectivity by a factor of $\VTwoTwoRcoreBoost\times$, from $|R_{\mathrm{core}}(0)| = \VTwoTwoRcoreZero$ ($a_* = 0$) to $|R_{\mathrm{core}}(0.68)| = \VTwoTwoRcoreSixEight$ and $|R_{\mathrm{core}}(0.90)| = \VTwoTwoRcoreNineZero$. Crucially, whereas any constant spin-independent reflectivity $|R_{\mathrm{core}}| > \VTwoTwoSrConstLimit$ triggers a Teukolsky ergoregion superradiant instability at $a_* = 0.998$, the frequency-dependent Boltzmann law~\eqref{eq:sa_boltzmann_rcore} automatically damps superradiant amplification and remains stable up to the Thorne spin ceiling $a_* = 0.998$, satisfying $\max |R_{\mathrm{Boltz}}|\cdot |R_{\mathrm{BH}}| = \VTwoTwoSrProdMax < 1$ (Fig.~\ref{fig:sa_kerr_bh}(c)).
+  \item \emph{Multi-detector echo SNR forecast:} Direct $(1+1)$D Teukolsky-cavity time-domain evolution at $a_* = 0.68$ yields an echo-to-ringdown amplitude SNR ratio of $0.121$, predicting echo SNR $\VTwoTwoEchoSnrOOne$ for LIGO~O1--O3 (GW150914---consistent with existing null echo searches~\cite{Uchikata2019,Tsang2020,Abbott2021}), $\VTwoTwoEchoSnrOFour$ for LIGO~O4 (GW250114), $\VTwoTwoEchoSnrET$ for Einstein Telescope~\cite{Maggiore2020}, and $\VTwoTwoEchoSnrLISA$ for LISA~\cite{LISA2017} (Fig.~\ref{fig:sa_kerr_bh}(d)), at Kerr cavity delays $\Delta t_{\mathrm{echo}} = \VTwoEchoGWOneFive\,\mathrm{ms}$ (GW150914), $\VTwoEchoGWTwoFive\,\mathrm{ms}$ (GW250114), and $\VTwoEchoGWOneNine\,\mathrm{ms}$ (GW190521).
+\end{enumerate}
+\end{result}
+
+\begin{workedderivation}{Regular Spinning Kerr Core Triple-Root Matching and Eckart--Boltzmann Scattering}
+Setting $x \equiv (r/w)^2$, the entire mass profile Eq.~\eqref{eq:sa_kerr_mass} takes the form $m(r) = 1 - e^{-x^2}(1 + A x^2 + B x^3 + C x^4)$. Expanding around $x = 0$ gives
+\[
+  m(r) \;=\; (1 - A) x^2 - B x^3 + \left(A - C - \frac{1}{2}\right) x^4 + \mathcal{O}(x^5),
+\]
+so $m(r) = c_4 r^4 + \mathcal{O}(r^6)$ with $c_4 = (1 - A)/w^4$ automatically cancels $r^0, r^1, r^2, r^3$ identically whenever $A < 1$ and $B = 0$ (or keeps $c_4 > 0$ finite for general smooth profiles). For Boyer--Lindquist $\Delta(r) = r^2 - 2M m(r) r + a^2$, enforcing the triple-root degenerate inner horizon at $r = r_-$ reduces to three linear algebraic conditions on $(m(r_-), m'(r_-), m''(r_-))$:
+\begin{align}
+  \Delta(r_-) = 0 &\;\implies\; m(r_-) \;=\; \frac{r_-^2 + a^2}{2 M r_-}, \nonumber\\
+  \Delta'(r_-) = 0 &\;\implies\; m'(r_-) \;=\; \frac{r_-^2 - a^2}{2 M r_-^2}, \nonumber\\
+  \Delta''(r_-) = 0 &\;\implies\; m''(r_-) \;=\; \frac{a^2}{M r_-^3}.
+\end{align}
+At fixed spin $a_* = 0.68$ ($M = 1$) and width $w$, these three equations determine $(A, B, C)$ uniquely as linear combinations of $e^{(r_-/w)^4}$ without introducing any rational denominator poles anywhere in $r \in [0, \infty)$.
+
+Near the outer horizon $r_+$, tortoise coordinate $dr_* = (r^2 + a^2)/\Delta(r)\,dr$ maps the near-horizon refractive transition of $\mathcal{F}_{\mathrm{UV}}(\Box)$ onto a smooth asymmetric Eckart-type dispersion barrier of width $\Delta r_* \sim (2\kappa_+)^{-1}$, governed by the effective wave equation
+\[
+  \frac{d^2\Psi}{dr_*^2} + \left[\tilde{\omega}^2 - \frac{V_{\mathrm{ref}}}{1 + e^{-2\kappa_+(r_* - r_*^0)}}\right]\Psi \;=\; 0,
+  \qquad
+  \tilde{\omega} \;\equiv\; \omega - m\Omega_H.
+\]
+In the high-barrier WKB/Eckart limit ($V_{\mathrm{ref}} \gg \tilde{\omega}^2$), solving the Gauss hypergeometric connection formulas across the exponential ramp yields the universal reflection modulus $|R_{\mathrm{core}}(\omega, a_*)| = \exp(-\pi|\tilde{\omega}|/\kappa_+)$ (verified to relative error $\VTwoTwoEckartErr$ against direct 1D RK4 transfer-matrix integration). Crucially, for superradiant modes $0 < \omega < m\Omega_H$ where the horizon barrier transmits negative energy, $|\tilde{\omega}|$ remains positive and exponentially suppresses $|R_{\mathrm{core}}|$ away from the marginal threshold $\omega = m\Omega_H$, bounding the cavity round-trip amplification factor below unity ($\max |R_{\mathrm{Boltz}}|\cdot |R_{\mathrm{BH}}| = \VTwoTwoSrProdMax < 1$) through $a_* = 0.998$.
+\end{workedderivation}
+
+During the inspiral phase prior to merger, Eq.~\eqref{eq:sa_master_action} likewise guarantees complete observational coincidence with vacuum General Relativity. For a $60\,M_\odot$ binary black hole at the innermost stable circular orbit ($r = 6GM/c^2$, $f_{\mathrm{ISCO}} = 73.3\,\mathrm{Hz}$), the infrared $\mathcal{Q}_D$ sector is exponentially screened by $10^{-7.13 \times 10^9} \equiv 0$, scalar dipole radiation into the entropic $\cosh$-dust field is suppressed by $(\mu_K r_s)^2 = \VTwoTwoBbhDipole$ ($34.5$ orders of magnitude), and ultraviolet fakeon dispersion shifts phase evolution by only $(f_{\mathrm{ISCO}}/M_{\mathrm{UV}})^4 = \VTwoTwoBbhUvShift$ ($165.8$ orders of magnitude), confirming LIGO--Virgo--KAGRA inspiral fidelity to better than $34$ decades.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig12_kerr_regular_bh_rcore.png}
+  \caption[Regular spinning degenerate Kerr black hole and Boltzmann core echoes]{Regular spinning degenerate Kerr black hole and Boltzmann core echoes (Result~\ref{thm:sa_kerr_echo}): (a)~entire pole-free regular spinning Kerr core metric at $a_* = 0.68$ displaying the triple-root inner horizon ($\kappa_- = \VTwoTwoKerrKapMinus$) and GR-identical exterior ($r_+ = \VTwoTwoKerrRPlus\,M$); (b)~single-valued Kretschmann regularity ($K(0,\theta) = 0$) and Torres--Fayos NEC confinement inside $r < \VTwoTwoKerrWecMaxR\,M$; (c)~non-local $\mathcal{F}_{\mathrm{UV}}(\Box)$ Boltzmann reflectivity $|R_{\mathrm{core}}(\omega,a_*)|$ vs.\ 1D Eckart transfer matrix ($\VTwoTwoEckartErr$) and superradiant stability through $a_* = 0.998$; (d)~$(1+1)$D echo waveforms and SNR forecasts for LIGO~O1--O4, Einstein Telescope ($\VTwoTwoEchoSnrET$), and LISA ($\VTwoTwoEchoSnrLISA$).}
+  \label{fig:sa_kerr_bh}
+\end{figure}
+
 \section{Chapter Synthesis: Strong-Field Horizons and Regular Interiors}
 \label{sec:ch8_synthesis}
 
@@ -754,7 +856,7 @@ Chapter~\ref{ch:regular_black_holes_qnm} establishes a mathematically rigorous h
 \begin{keyresult}{Summary of Regular Black-Hole Metrics and Strong-Field Predictions}
 \begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
   \item \textbf{Curvature Regularity and Energy-Condition Audit:} Closed-form curvature invariants~\eqref{eq:ch8_inv_R}--\eqref{eq:ch8_inv_K} and Proposition~\ref{prop:ch8_energy_conds} show that standard Hayward cores cap $K(0) = 24/\ell_c^4$ but violate the Dominant Energy Condition for $R > \BhHayDecFail R_*$ and suffer Planck-timescale exponential mass inflation ($\tau_{\mathrm{MI}} = \BhTauMILZero\,\mathrm{s}$ at $\ell_0$).
-  \item \textbf{Smooth Extremal (Triple-Root) and Regular Spinning Kerr Cores:} Theorem~\ref{thm:ch8_closure_iiise} constructs the explicit $C^\infty$ smooth extremal (triple-root) core spacetime satisfying $f(R_-) = f'(R_-) = f''(R_-) = 0$, $f'''(R_-) < 0$, $\kappa_- = \BhCseKappaMinus$ (analytical zero), global WEC+NEC+DEC ($s \in [\BhCseSMin, \BhCseSMax]$), and bounded Kretschmann ratio $K_{\max}/K(0) = \BhCseKMaxRatio$. Extending to spinning black holes via the pole-free regular spinning Kerr core ($m(r) \sim c_4 r^4$, Chapter~\ref{ch:single_action_consolidation}) yields $K(0,\theta) \equiv 0$, $\kappa_- = \VTwoTwoKerrKapMinus$ at $a_* = 0.68$, classical GR exterior ($r_+ = \VTwoTwoKerrRPlus\,M$), and Torres--Fayos NEC confinement inside $r < \VTwoTwoKerrWecMaxR\,M$.
+  \item \textbf{Smooth Extremal (Triple-Root) and Regular Spinning Kerr Cores:} Theorem~\ref{thm:ch8_closure_iiise} constructs the explicit $C^\infty$ smooth extremal (triple-root) core spacetime satisfying $f(R_-) = f'(R_-) = f''(R_-) = 0$, $f'''(R_-) < 0$, $\kappa_- = \BhCseKappaMinus$ (analytical zero), global WEC+NEC+DEC ($s \in [\BhCseSMin, \BhCseSMax]$), and bounded Kretschmann ratio $K_{\max}/K(0) = \BhCseKMaxRatio$. Extending to spinning black holes via the pole-free regular spinning Kerr core ($m(r) \sim c_4 r^4$, Section~\ref{sec:sa_kerr_regular_bh}) yields $K(0,\theta) \equiv 0$, $\kappa_- = \VTwoTwoKerrKapMinus$ at $a_* = 0.68$, classical GR exterior ($r_+ = \VTwoTwoKerrRPlus\,M$), and Torres--Fayos NEC confinement inside $r < \VTwoTwoKerrWecMaxR\,M$.
   \item \textbf{Thermodynamics and Unitary Page Turnover:} Regular interiors undergo a positive-heat-capacity thermodynamic turnover at $T_{\max}$ and quench smoothly to zero-temperature extremal remnants ($M_{\mathrm{crit}} = \BhMCritLZeroMP\,M_P$ at $\ell_0$). Macroscopic black holes obey standard Hawking thermodynamics and reach the Page~2013 greybody turnover at $\tau_{\mathrm{Page}}^{\mathrm{grey}} = \BhTauPageGrey$ ($S_{\mathrm{rad}}/S_0 = 0.5975$), while deriving the microscopic holonomy-overlap entanglement island directly from $\mathbf{\Psi}[\Sigma]$ remains open.
   \item \textbf{Quasinormal Spectroscopy, Exponential-Throat Exclusion, and Echo Forecasts:} Jet WKB3 + Pad\'e~$[2/1]$ reproduces Leaver's continued-fraction Schwarzschild spectrum to $\QnmPadeZeroErrPct\%$ and confirms Chandrasekhar axial--polar isospectrality (Proposition~\ref{prop:ch8_isospectral}) to $\QnmIsoSpecDiffPct\%$, while showing that astrophysical prompt ringdown shifts ($|\delta\omega_R/\omega_R| = \QnmGwOneFiveShift$ for GW150914) and EHT shadow shifts ($\QnmCseSgrAShadow$ for Sgr~A*) are GR-indistinguishable. Naive exponential-throat metrics are ruled out by universal NEC violation ($-2e^{-2} = \QnmExpNecThroat$) and unphysical prompt echoes ($\QnmExpEchoMs\,\mathrm{ms}$). Whereas local perturbative scattering yields $\mathcal{R}_{\mathrm{pert}} = \QnmUVReflSupp$, non-local horizon-redshift Boltzmann reflectivity~\eqref{eq:ch8_boltzmann_rcore} stays superradiantly stable up to $a_* = 0.998$ ($\max|R_{\mathrm{Boltz}}||R_{\mathrm{BH}}| = \VTwoTwoSrProdMax < 1$), explains LIGO~O1--O3 non-detections ($\mathrm{SNR} = \VTwoTwoEchoSnrOOne$), and predicts high-SNR falsifiable echo tests for Einstein Telescope ($\mathrm{SNR} = \VTwoTwoEchoSnrET$) and LISA ($\mathrm{SNR} = \VTwoTwoEchoSnrLISA$).
 \end{enumerate}

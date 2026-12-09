@@ -9,13 +9,13 @@ local distance-ladder determinations of the Hubble constant $H_0$.
 
 Every calculation in this chapter adheres to clear epistemic separation between derived dynamical theorems, empirical background inputs, phenomenological halo prescriptions, and open nonlinear boundaries. At linear order near recombination,
 causal Hubble-friction relaxation drives the entropic $\cosh$-dust sector into an ultra-cold pressureless state and suppresses the auxiliary QUMOND scalar $\Phi_\chi$ by thirty orders of magnitude. Consequently, once the
-cosmic density ratio $\Omega_1/\Omega_b = \pElevenRatioOmInput$ is supplied here as an empirical cosmological input (with its microscopic $O(2)$ condensate derivation established later in Chapter~\ref{ch:epilogue_v230}), the agreement
+cosmic density ratio $\Omega_1/\Omega_b = \pElevenRatioOmInput$ is supplied here as an empirical cosmological input (with its microscopic $O(2)$ condensate derivation established in Section~\ref{sec:sa_condensate_mpc}), the agreement
 with the Planck~2018 acoustic peaks in Section~\ref{sec:ch6_cmb} represents a linear-order consistency check by reduction to $\Lambda$CDM rather than an independent parameter-free prediction of peak heights. In Section~\ref{sec:ch6_s8},
 late-time Jeans dispersion of the pressureless phase-dust component suppresses 1-halo cosmic shear power on galaxy-group scales while preserving linear growth and Lyman-$\alpha$ clustering; because the KiDS-Legacy~2025 analysis agrees with Planck within $0.73\sigma$,
 this suppression is scrutinized explicitly for downward overshooting alongside the DES~Y6 $3\times 2\mathrm{pt}$ result rather than presented uncritically as eliminating a tension. Section~\ref{sec:ch6_jwst} benchmarks the coupled IR
 $\mathcal{Q}_D$ / entropic $\cosh$-dust medium side by side against $\Lambda$CDM through the identical Sheth--Tormen halo pipeline across star-formation efficiencies $\varepsilon_* \in [0.03, 0.30]$, demonstrating that causal relaxation
-lag maintains complete consistency with JWST Cosmic Dawn while excluding unrelaxed warm controls, and connecting to the parameter-free local Raychaudhuri collapse boost of Chapter~\ref{ch:epilogue_v230}. Finally, Section~\ref{sec:ch6_hubble}
-audits global expansion of the homogeneous horizon-relaxation sector and local Keenan--Barger--Cowie (KBC) supervoid kinematics alongside the three-dimensional Particle-Mesh Raychaudhuri screening law and $S_8$--$H_0$ exclusion principle established in Chapter~\ref{ch:epilogue_v230},
+lag maintains complete consistency with JWST Cosmic Dawn while excluding unrelaxed warm controls, and connecting to the parameter-free local Raychaudhuri collapse boost of Section~\ref{sec:sa_raychaudhuri_screening}. Finally, Section~\ref{sec:ch6_hubble}
+audits global expansion of the homogeneous horizon-relaxation sector and local Keenan--Barger--Cowie (KBC) supervoid kinematics alongside the three-dimensional Particle-Mesh Raychaudhuri screening law and $S_8$--$H_0$ exclusion principle established in Section~\ref{sec:sa_raychaudhuri_screening},
 isolating the sharp 2026--2030 empirical fork between JWST TRGB and SH0ES.
 
 % ==============================================================================
@@ -45,7 +45,7 @@ ratio
   \qquad \left(\text{Planck~2018 reference }\frac{\omega_c}{\omega_b} = \frac{0.1200}{0.02237} = \pElevenPlanckRatioOm\right)
   \label{eq:ch6_omega_ratio}
 \end{equation}
-is introduced as an empirical cosmological input. Within the effective infrared theory of Chapters~\ref{ch:model_f_galaxies_clusters}--\ref{ch:precision_cosmology}, Eq.~\eqref{eq:ch6_omega_ratio} is treated as an input evaluated at the canonical background ratio $\Omega_1/\Omega_b = \pElevenOmegaOne/\pElevenOmegaB = \pElevenRatioOmInput$ (whereas Chapter~\ref{ch:epilogue_v230} quotes Planck~2018's $\omega_c/\omega_b = \pElevenPlanckRatioOm$ when presenting the microscopic derivation via two CMB-S4-distinguishable condensate branches---one-loop $O(2)$ renormalization-group running from minimal coupling or a post-inflationary phase transition near $f_\Theta = \VTwoThreeFThetaHarm\,\mathrm{GeV}$---in Section~\ref{sec:ch12_dual_condensate_branches} and Proposition~\ref{prop:ch12_dual_condensate}). Consequently, both the autonomous 5-ODE six-peak cross-check and the full lensed CAMB spectra
+is introduced as an empirical cosmological input. Within the effective infrared theory of Chapters~\ref{ch:model_f_galaxies_clusters}--\ref{ch:precision_cosmology}, Eq.~\eqref{eq:ch6_omega_ratio} is treated as an input evaluated at the canonical background ratio $\Omega_1/\Omega_b = \pElevenOmegaOne/\pElevenOmegaB = \pElevenRatioOmInput$ (whereas Section~\ref{sec:sa_condensate_mpc} quotes Planck~2018's $\omega_c/\omega_b = \pElevenPlanckRatioOm$ when presenting the microscopic derivation via two CMB-S4-distinguishable condensate branches---one-loop $O(2)$ renormalization-group running from minimal coupling or a post-inflationary phase transition near $f_\Theta = \VTwoThreeFThetaHarm\,\mathrm{GeV}$---in Section~\ref{sec:sa_dual_condensate_branches} and Proposition~\ref{prop:sa_dual_condensate}). Consequently, both the autonomous 5-ODE six-peak cross-check and the full lensed CAMB spectra
 presented below serve as a \textbf{linear-order consistency check by reduction to $\Lambda$CDM}, verifying that the galactic-scale QUMOND--Yukawa couplings of Chapter~\ref{ch:model_f_galaxies_clusters} do not corrupt early-universe radiation
 physics.
 
@@ -721,7 +721,7 @@ Running a \textbf{Planck-2018-locked, zero-lensing-refit control} ($H_0 = 67.36$
 and $\tau_{\mathrm{rel}} = 7.38\,\mathrm{Gyr}$ frozen from Section~\ref{sec:ch6_cmb}) through the identical halo pipeline gives $S_8^{\mathrm{WL}} = \pFourteenPlockSEightWL$. In keeping with methodological transparency, we emphasize
 that although $(c_{s0}, \alpha_\theta, \tau_{\mathrm{rel}})$ were not fitted to cosmic shear, the log-normal $k$-window ($k_0 = 0.45\,h\,\mathrm{Mpc}^{-1}$, $\sigma_{\ln k} = 0.90$) and the EPS $z_{\mathrm{form}}(M,z)$ prescription were
 formulated after the DES-Y3 and KiDS-1000 releases and therefore represent a post-hoc phenomenological halo model rather than a pre-registered blind prediction. By contrast, removing Debye--Jeans screening of $\chi$ drives an unscreened
-MOND 1-halo control to catastrophic clustering blow-up at $S_8^{\mathrm{unscr}} = \pFourteenSEightUnscr$ (confirmed independently in the full $48^3$ three-dimensional Particle-Mesh $N$-body simulations of Chapter~\ref{ch:epilogue_v230},
+MOND 1-halo control to catastrophic clustering blow-up at $S_8^{\mathrm{unscr}} = \pFourteenSEightUnscr$ (confirmed independently in the full $48^3$ three-dimensional Particle-Mesh $N$-body simulations of Section~\ref{sec:sa_raychaudhuri_screening},
 where unscreened $\mathcal{Q}_D$ explodes to $S_8 = \VTwoPmSUnscr$ while the covariant Raychaudhuri screening law restores $S_8 = \VTwoThreeLawOneSEight$, $P/P_{\mathrm{GR}} = \VTwoThreeLawOnePkRat$).
 
 \subsection{Confrontation with KiDS-Legacy, DES~Y6, Earlier Surveys, and Lyman-$\alpha$ Safety}
@@ -758,7 +758,7 @@ NLA and $0.783^{+0.019}_{-0.015}$ TATT). Against \textbf{KiDS-Legacy~2025} ($0.8
 ($\pFourteenPullLegacy\sigma$ under symmetric $\pm 0.020$), signalling mild downward overshooting if the true late-time amplitude resides near $0.815$, whereas the Planck-locked control ($0.7944$) reduces the offset to $-0.98\sigma$
 ($\pFourteenPlockPullLegacy\sigma$). Residual screened 1-halo $\chi$-lensing in poor groups shifts $S_8^{\mathrm{WL}}$ mildly upward toward $\sim 0.80$; establishing the full nonlinear transition across $k \in [0.2, 3.0]\,h\,\mathrm{Mpc}^{-1}$
 requires full three-dimensional cosmological $N$-body plus entropic $\cosh$-dust plus baryonic-feedback simulations, and will be tested directly by Euclid~\cite{Euclid2025} and Rubin/LSST~\cite{Ivezic2019} tomographic shear ratios
-(forecast $\VTwoEuclidSnr\sigma$ discrimination in Chapter~\ref{ch:epilogue_v230}).
+(forecast $\VTwoEuclidSnr\sigma$ discrimination in Section~\ref{sec:sa_pm_exclusion}).
 
 \begin{remark}[Separating Phase-Dust Group Dispersion from Baryonic AGN Feedback via Redshift Tomography]
 \label{rem:ch6_euclid_tomo}
@@ -849,13 +849,13 @@ $c_{s,1} = \pTwelveJadesCS\,\mathrm{km\,s}^{-1} < v_{\mathrm{vir}} = \pTwelveJad
 (ratio $\pTwelveGNzRatio$), so the entropic $\cosh$-dust sector stays cold and deeply bound; by contrast, an old Milky Way halo ($\Delta t = 11.0\,\mathrm{Gyr}$) relaxes to $c_{s,1} = \pTwelveMWCS\,\mathrm{km\,s}^{-1} > v_{\mathrm{vir}} = 180\,\mathrm{km\,s}^{-1}$
 ($v_{\mathrm{vir}}/c_{s,1} = \pTwelveMWRatio$), dispersing the pressureless phase-dust component and leaving the clean galactic $\chi$-MOND regime of Chapter~\ref{ch:model_f_galaxies_clusters}.
 
-\begin{remark}[Turnaround Decoupling in the Covariant Raychaudhuri Screening Law of Chapter~\ref{ch:epilogue_v230}]
+\begin{remark}[Turnaround Decoupling in the Covariant Raychaudhuri Screening Law of Section~\ref{sec:sa_icov_law}]
 \label{rem:ch6_jwst_raychaudhuri}
-Beyond the linear background non-destruction audit below, Chapter~\ref{ch:epilogue_v230} establishes a parameter-free nonlinear enhancement mechanism for Cosmic Dawn halos using the covariant Raychaudhuri expansion scalar $\vartheta = \nabla_\mu u^\mu$
+Beyond the linear background non-destruction audit below, Section~\ref{sec:sa_icov_law} establishes a parameter-free nonlinear enhancement mechanism for Cosmic Dawn halos using the covariant Raychaudhuri expansion scalar $\vartheta = \nabla_\mu u^\mu$
 inside the screening invariant $\mathcal{I}_{\mathrm{cov}} = Y + (2c\vartheta_+/(3a_0))^2$ ($\vartheta_+ \equiv \max(\vartheta, 0)$). While an early overdensity is still expanding ($\dot{R} > 0$), $\vartheta_+ > 0$ tracks $\Lambda$CDM
 identically; the moment a proto-halo reaches turnaround ($\dot{R} \le 0$, $\vartheta_+ \equiv 0$), the cosmic Hubble screen releases smoothly without any free parameter, accelerating spherical collapse of a $M_h = 10^{10.5}\,M_\odot$
 host halo from GR $z_{\mathrm{coll}} = \VTwoThreeGrJwst$ ($3\sigma$) to $z_{\mathrm{coll}} = \VTwoThreeLawOneJwst$ ($3\sigma$, matching GN-z11), $\VTwoTwoJwstHlocFour$ ($4\sigma$), and $\VTwoTwoJwstHlocFourHalf$ ($4.5\sigma$, exceeding
-JADES-GS-z14-0 and boosting Press--Schechter abundance by $\sim 13\times$), while excluding both unscreened dynamic $a_0(z)$ ($z_{\mathrm{coll}} = \VTwoTwoJwstDynThree$) and unscreened constant $a_0$ ($z_{\mathrm{coll}} = \VTwoTwoJwstUnscrThree$).
+JADES-GS-z14-0 and boosting Press--Schechter abundance by $\sim 13\times$), while excluding both unscreened dynamic $a_0(z)$ ($z_{\mathrm{coll}} = \VTwoTwoJwstDynThree$) and unscreened constant $a_0$ ($z_{\mathrm{coll}} = \VTwoTwoJwstUnscrThree$). As audited in Remark~\ref{rem:ch6_pm_convergence} under the full Raychaudhuri shear upgrade $\mathcal{I}_{\mathrm{cov}}^{\mathrm{Raych}}$ ($\vartheta_+^2 + 6\sigma^2$), this turnaround boost persists for nearly spherical peaks ($e \to 0$) whereas generic triaxial Doroshkevich collapse develops strong nonlinear shear and reverts cleanly to the General Relativistic $\cosh$-dust baseline of Table~\ref{tab:ch6_uvlf}.
 \end{remark}
 
 \begin{table}[!htbp]
@@ -942,7 +942,7 @@ Two conclusions follow directly from Table~\ref{tab:ch6_uvlf} and Fig.~\ref{fig:
   (assigning host halo mass $M_h = \pTwelveJadesMhTen\,M_\odot$ to JADES-GS-z14-0 at $\log_{10}\Phi = \pTwelveJadesPhiTen$, and placing GN-z11 at $\pTwelveGNzPhiTen$), agreeing with $\Lambda$CDM on the identical background to $1.7\times 10^{-6}\,\mathrm{dex}$
   (and lying within $0.10\,\mathrm{dex}$ of Planck-2018 $\Lambda$CDM at $-5.40$). Thus the IR $\mathcal{Q}_D$ / $\cosh$-dust medium is consistent with Donnan et al.~(2024) in the same sense as $\Lambda$CDM under the linear transfer
   pipeline---confirming causal relaxation lag against the No-Lag ($\pTwelvePhiNoLagTen$) and Pure-Baryon ($\pTwelvePhiBaryonTen$) failures without overstating linear-regime discrimination over $\Lambda$CDM (whereas nonlinear turnaround
-  decoupling under the covariant Raychaudhuri law of Remark~\ref{rem:ch6_jwst_raychaudhuri} and Section~\ref{sec:ch12_raychaudhuri_screening} of Chapter~\ref{ch:epilogue_v230} does provide a genuine $\sim 13\times$ abundance enhancement
+  decoupling under the covariant Raychaudhuri law of Remark~\ref{rem:ch6_jwst_raychaudhuri} and Section~\ref{sec:sa_raychaudhuri_screening} does provide a genuine $\sim 13\times$ abundance enhancement
   at $z \gtrsim 10$).
 \item \textbf{Exponential-Tail Dominance of Baryonic Star-Formation Efficiency $\varepsilon_*$:} At $z = 14.2$, luminous UV hosts of mass $M_h \sim 3\text{--}4\times 10^{10}\,M_\odot$ represent rare $\nu = \delta_c/\sigma(M_h, z) \approx 5\text{--}6$
   Gaussian peaks deep in the exponential tail of the Sheth--Tormen mass function~\eqref{eq:ch6_st_hmf}. Because fixed $L_{\mathrm{UV}} \propto \varepsilon_* M_h^{\alpha_M}$ ($\alpha_M \simeq 1.1$) maps an increase in $\varepsilon_*$
@@ -1001,8 +1001,7 @@ increases $100\theta_* = 100 r_s(z_*)/D_M(z_*)$ from $\pElevenThetaStar$ to $\pE
 \item \textbf{Unchanged Global Gap to SH0ES:} Comparing $H_0^{\mathrm{glob}} = \pThirteenHZeroGlob\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ against SH0ES ($\pThirteenSHZeroES \pm 1.04$) leaves a deficit of $\Delta H_0 = \pThirteenGlobGap\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$
   ($\pThirteenGlobPull\sigma$). Homogeneous evolution of the horizon-relaxation sector does not alleviate the Hubble tension.
 \item \textbf{Joint Planck~$\theta_*$ + DESI~DR2 Constraint on the Evolving Horizon-Relaxation Sector:} As audited quantitatively in Chapter~\ref{ch:early_universe_unimodular}, locking $100\theta_*$ to Planck~2018 alongside the full $13\times 13$ DESI~DR2
-  BAO covariance matrix~\cite{DESIDR2} strongly disfavors homogeneous thawing horizon relaxation ($+14.32\sigma$ / $\chi^2 = 52.94/13$, motivating the constant asymptotic de~Sitter horizon $H_\infty$ bound $|\nu_{\mathrm{RVM}}| \le \VTwoTwoDesiMaxAbsNu$
-  in Chapter~\ref{ch:epilogue_v230}). The local void analysis below is therefore conditional on a global expansion baseline at $H_0^{\mathrm{glob}} = \pThirteenHZeroGlob\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$.
+  BAO covariance matrix~\cite{DESIDR2} strongly disfavors homogeneous thawing horizon relaxation ($+14.32\sigma$ / $\chi^2 = 52.94/13$, motivating the constant asymptotic de~Sitter horizon $H_\infty$ bound $|\nu_{\mathrm{RVM}}| \le \VTwoTwoDesiMaxAbsNu$ in Section~\ref{sec:sa_desi_bound}). The local void analysis below is therefore conditional on a global expansion baseline at $H_0^{\mathrm{glob}} = \pThirteenHZeroGlob\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$.
 \end{enumerate}
 
 \subsection{Nonlinear Spherical Top-Hat KBC Void Outflow, Peano Uniqueness, and Explained $\Delta H_0$ Fraction}
@@ -1057,7 +1056,7 @@ homogeneity $u \equiv 0$ at any arbitrary cosmic time $t_0 > 0$: near $t \to t_0
   |\delta(t)| \;=\; \frac{C(t_0)^2}{144}\,(t - t_0)^4\,\Theta_H(t - t_0),
   \label{eq:ch6_peano_sol}
 \end{equation}
-satisfying $\delta(t_0) = \dot{\delta}(t_0) = 0$ identically. Direct numerical integration (Chapter~\ref{ch:epilogue_v230}) confirms that even a negligible $10^{-5}\sigma$ seed spontaneously evacuates to $\delta_0 = \VTwoTwoPeanoZNine$
+satisfying $\delta(t_0) = \dot{\delta}(t_0) = 0$ identically. Direct numerical integration (Section~\ref{sec:sa_icov_law}) confirms that even a negligible $10^{-5}\sigma$ seed spontaneously evacuates to $\delta_0 = \VTwoTwoPeanoZNine$
 ($H_0^{\mathrm{loc}} = 77.79\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$) from $z_i = 9$ and $\delta_0 = \VTwoTwoPeanoZThous$ ($H_0^{\mathrm{loc}} = 87.28\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$) from $z_i = 1000$. A non-zero background or external acceleration
 screen is therefore mathematically mandatory for cosmological uniqueness.
 \end{workedderivation}
@@ -1112,7 +1111,7 @@ observer geometry, while realistic compensated void profiles reduce monopole out
 \label{sec:ch6_hubble_counter}
 
 Although Table~\ref{tab:ch6_void_audit} shows that an idealized top-hat void with $\delta_{\mathrm{void}} \approx -0.38$ numerically hits the SH0ES value, three independent empirical obstructions together with a three-dimensional
-$N$-body exclusion principle established in Chapter~\ref{ch:epilogue_v230} prevent claiming an explanation of the Hubble tension via local void outflow.
+$N$-body exclusion principle established in Section~\ref{sec:sa_pm_exclusion} prevent claiming an explanation of the Hubble tension via local void outflow.
 
 \begin{scopecomment}{Three Empirical Counter-Evidence Pillars Against a Local KBC Void Accounting for the Hubble Tension}
 \begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
@@ -1130,10 +1129,10 @@ $N$-body exclusion principle established in Chapter~\ref{ch:epilogue_v230} preve
 \end{enumerate}
 \end{scopecomment}
 
-Even more sharply than the phenomenological top-hat audit above, the single-action consolidation in Section~\ref{sec:ch12_raychaudhuri_screening} of Chapter~\ref{ch:epilogue_v230} determines the physical coupling between nonlinear $S_8$
+Even more sharply than the phenomenological top-hat audit above, the single-action consolidation in Section~\ref{sec:sa_raychaudhuri_screening} determines the physical coupling between nonlinear $S_8$
 clustering and local KBC void expansion directly via three-dimensional nonlinear Particle-Mesh $N$-body simulations ($32^3$ and $48^3$ meshes, $L = 128\,h^{-1}\,\mathrm{Mpc}$, evolved from $z = 50$ to $z = 0$). Without adding any new
-propagating field, the covariant Raychaudhuri expansion scalar $\vartheta \equiv \nabla_\mu u^\mu$ of the unit phase foliation $u_\mu = -\partial_\mu\Theta/\sqrt{X}$ defines the unique zero-parameter covariant screening invariant (cf.\
-Section~\ref{sec:ch12_icov_law} and Eq.~\eqref{eq:epilogue_icov} of Chapter~\ref{ch:epilogue_v230}):
+propagating field, the covariant Raychaudhuri expansion scalar $\vartheta \equiv \nabla_\mu u^\mu$ of the unit phase foliation $u_\mu = -\partial_\mu\Theta/\sqrt{X}$ defines a minimal covariant screening ansatz with no additional fitted constants (cf.\
+Section~\ref{sec:sa_icov_law} and Eq.~\eqref{eq:epilogue_icov}):
 \begin{equation}
   \mathcal{I}_{\mathrm{cov}}
   \;=\; Y + \left(\frac{2c\,\vartheta_+}{3a_0}\right)^2
@@ -1150,13 +1149,12 @@ Crucially, Eq.~\eqref{eq:ch6_raychaudhuri_bridge} enforces a fundamental \textbf
 \item Inside collapsing post-turnaround halos ($\dot{R} \le 0$), $\vartheta_+ \equiv 0$ turns off the Hubble screen smoothly, preserving SPARC RAR and lifting JWST $3\sigma$ early-galaxy collapse from GR $z_{\mathrm{coll}} = \VTwoThreeGrJwst$
   to $z_{\mathrm{coll}} = \VTwoThreeLawOneJwst$ (Remark~\ref{rem:ch6_jwst_raychaudhuri}).
 \item Inside every expanding cosmic void, by contrast, the local expansion rate exceeds the global Hubble flow ($H_{\mathrm{loc}} = \dot{R}/R > H(z) > 0$), keeping $\vartheta_+ > 0$ and locking voids inside the Hubble-screened
-  General Relativistic regime. Evaluating Eq.~\eqref{eq:ch6_raychaudhuri_bridge} inside the $32^3$ three-dimensional Particle-Mesh simulation coupled with $2\sigma$ KBC void ODEs (Section~\ref{sec:ch12_pm_exclusion} and Table~\ref{tab:ch12_pm_scan}
-  of Chapter~\ref{ch:epilogue_v230}) yields simultaneously 3D Particle-Mesh $S_8 = \VTwoThreeLawOneSEight$ ($P(k=0.25)/P_{\mathrm{GR}} = \VTwoThreeLawOnePkRat$) and local void expansion $H_0^{\mathrm{loc}} = \VTwoThreeLawOneKbcHZero\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$
+  General Relativistic regime. Evaluating Eq.~\eqref{eq:ch6_raychaudhuri_bridge} inside the $32^3$ three-dimensional Particle-Mesh simulation coupled with $2\sigma$ KBC void ODEs (Section~\ref{sec:sa_pm_exclusion} and Table~\ref{tab:sa_pm_scan}) yields simultaneously 3D Particle-Mesh $S_8 = \VTwoThreeLawOneSEight$ ($P(k=0.25)/P_{\mathrm{GR}} = \VTwoThreeLawOnePkRat$) and local void expansion $H_0^{\mathrm{loc}} = \VTwoThreeLawOneKbcHZero\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$
   (a $3\sigma$ Planck void reaches $H_0^{\mathrm{loc}} = \VTwoTwoKbcScrHZero\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, matching JWST CCHP TRGB/JAGB~\cite{Freedman2025} at $\VTwoTwoKbcScrTrgbSig\sigma$, while hitting SH0ES $73.04$
   under Hubble screening requires an impossible $\VTwoTwoKbcScrShoesReq\sigma$ primordial fluctuation).
 \end{itemize}
 
-\begin{theorem}[3D Particle-Mesh $S_8$--$H_0$ Exclusion Principle (Consolidated in Result~\ref{thm:ch12_s8_h0} of Chapter~\ref{ch:epilogue_v230})]
+\begin{theorem}[3D Particle-Mesh $S_8$--$H_0$ Exclusion Principle (Consolidated in Result~\ref{thm:sa_s8_h0})]
 \label{thm:ch6_s8_h0_exclusion}
 Within the single-metric IR $\mathcal{Q}_D$ / entropic $\cosh$-dust architecture, direct $32^3$ three-dimensional nonlinear Particle-Mesh $N$-body scans across both uniform screening scales ($y_0 \in [0.04, 4\pi]$) and late-time unscreening
 thresholds ($z < z_u \in [0.2, 5.0]$) show that \emph{no} scale-independent screening law can simultaneously preserve weak-lensing clustering $S_8 \le 0.85$ and amplify a typical $2\sigma$ KBC supervoid to SH0ES $H_0^{\mathrm{loc}} = 73.04\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$:
@@ -1168,22 +1166,21 @@ thresholds ($z < z_u \in [0.2, 5.0]$) show that \emph{no} scale-independent scre
 \end{enumerate}
 \end{theorem}
 
-Theorem~\ref{thm:ch6_s8_h0_exclusion} (whose complete numerical scan, power-spectrum ratios, and exclusion curves are presented in Section~\ref{sec:ch12_pm_exclusion}, Result~\ref{thm:ch12_s8_h0}, and Table~\ref{tab:ch12_pm_scan}
-of Chapter~\ref{ch:epilogue_v230}) transforms the Hubble tension into a sharp 2026--2030 observational fork. Table~\ref{tab:ch6_pm_bridge} compiles the key multi-regime benchmarks connecting this chapter's cosmic shear, JWST Cosmic
-Dawn, and KBC supervoid audits directly to the $32^3$ three-dimensional Particle-Mesh simulations of Chapter~\ref{ch:epilogue_v230}. If JWST TRGB/JAGB ($\sim 68\text{--}70\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$) and $S_8 \approx 0.81\text{--}0.83$
+Theorem~\ref{thm:ch6_s8_h0_exclusion} (whose complete numerical scan, power-spectrum ratios, and exclusion curves are presented in Section~\ref{sec:sa_pm_exclusion}, Result~\ref{thm:sa_s8_h0}, and Table~\ref{tab:sa_pm_scan}) transforms the Hubble tension into a sharp 2026--2030 observational fork. Table~\ref{tab:ch6_pm_bridge} compiles the key multi-regime benchmarks connecting this chapter's cosmic shear, JWST Cosmic
+Dawn, and KBC supervoid audits directly to the $32^3$ three-dimensional Particle-Mesh simulations of Section~\ref{sec:sa_pm_exclusion}. If JWST TRGB/JAGB ($\sim 68\text{--}70\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$) and $S_8 \approx 0.81\text{--}0.83$
 prevail, the parameter-free covariant Raychaudhuri law~\eqref{eq:ch6_raychaudhuri_bridge} requires no modification; conversely, if SH0ES $73.04\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ and $>400\,\mathrm{km\,s^{-1}}$ bulk flows persist alongside
 $S_8 \le 0.83$, an explicitly scale-dependent ($k < 0.02\,h\,\mathrm{Mpc}^{-1}$) supervoid operator is mathematically mandatory.
 
 \begin{table}[!htbp]
 \centering
-\caption[Cross-chapter bridge to the $32^3$ 3D Particle-Mesh Raychaudhuri screening scan and $S_8$--$H_0$ exclusion of Chapter~\ref{ch:epilogue_v230}]{Cross-chapter bridge linking the $S_8$, JWST, and KBC supervoid audits of Chapter~\ref{ch:precision_cosmology} to the $32^3$ 3D Particle-Mesh Raychaudhuri screening scan ($L = 128\,h^{-1}\,\mathrm{Mpc}$, $z = 50 \to 0$) and $S_8$--$H_0$ exclusion principle consolidated in Section~\ref{sec:ch12_pm_exclusion} and Table~\ref{tab:ch12_pm_scan} of Chapter~\ref{ch:epilogue_v230}.}
+\caption[Cross-chapter bridge to the $32^3$ 3D Particle-Mesh Raychaudhuri screening scan and $S_8$--$H_0$ exclusion of Section~\ref{sec:sa_pm_exclusion}]{Cross-chapter bridge linking the $S_8$, JWST, and KBC supervoid audits of Chapter~\ref{ch:precision_cosmology} to the $32^3$ 3D Particle-Mesh Raychaudhuri screening scan ($L = 128\,h^{-1}\,\mathrm{Mpc}$, $z = 50 \to 0$) and $S_8$--$H_0$ exclusion principle consolidated in Section~\ref{sec:sa_pm_exclusion} and Table~\ref{tab:sa_pm_scan}.}
 \label{tab:ch6_pm_bridge}
 \small
 \renewcommand{\arraystretch}{1.15}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccc@{}}
 \toprule
-\textbf{3D Screening Law (Chapter~\ref{ch:epilogue_v230})} & \textbf{3D PM $S_8$} & \textbf{$P(0.25)/P_{\mathrm{GR}}$} & \textbf{JWST $3\sigma$ $z_{\mathrm{coll}}$} & \textbf{$2\sigma$ KBC $H_0^{\mathrm{loc}}$} & \textbf{Joint Verdict} \\
+\textbf{3D Screening Law (Section~\ref{sec:sa_pm_exclusion})} & \textbf{3D PM $S_8$} & \textbf{$P(0.25)/P_{\mathrm{GR}}$} & \textbf{JWST $3\sigma$ $z_{\mathrm{coll}}$} & \textbf{$2\sigma$ KBC $H_0^{\mathrm{loc}}$} & \textbf{Joint Verdict} \\
 \midrule
 \textbf{Covariant Raychaudhuri Screening ($\mathcal{I}_{\mathrm{cov}}$, Eq.~\eqref{eq:ch6_raychaudhuri_bridge})} & $\mathbf{\VTwoThreeLawOneSEight}$ & $\mathbf{\VTwoThreeLawOnePkRat}$ & $\mathbf{\VTwoThreeLawOneJwst}$ & $\mathbf{\VTwoThreeLawOneKbcHZero}$ & \textbf{Passes $S_8$ + JWST + TRGB} \\
 Permanent Hubble Screen ($y_{\mathrm{bg}} = 12 E(a)$) & $\VTwoThreePermSEight$ & $\VTwoPmPkScr$ & $\VTwoThreeGrJwst$ & $\VTwoThreeLawOneKbcHZero$ & GR-equivalent (no JWST lift) \\
@@ -1207,6 +1204,158 @@ WALLABY H\,\textsc{i} mapping, and low-redshift Type~Ia supernova isotropy tests
 \end{figure}
 
 % ==============================================================================
+% ==============================================================================
+\section{Covariant Raychaudhuri 3D Halo--Void Screening and the $S_8$--$H_0$ Exclusion Bound}
+\label{sec:sa_raychaudhuri_screening}
+
+A direct dynamical test of the single action Eq.~\eqref{eq:sa_master_action} is whether its nonlinear infrared sector behaves covariantly across full time-dependent $(3+1)$D cosmological structure formation, merging galaxy clusters, high-redshift JWST halo collapse, and local supervoid outflows without introducing ad~hoc screening fields or blowing up large-scale clustering $S_8$.
+
+\subsection{$(3+1)$D ADM Hyperbolicity and Time-Dependent 3D Bullet Cluster Lensing}
+\label{sec:sa_adm_bullet}
+
+Evaluating the foliation four-acceleration $a_\mu = u^\nu \nabla_\nu u_\mu$ of $u_\mu = \partial_\mu\Theta / \sqrt{-g^{\alpha\beta}\partial_\alpha\Theta\partial_\beta\Theta}$ symbolically on a general non-static curved $(3+1)$D ADM metric $ds^2 = -\alpha(t,\mathbf{x})^2 c^2 dt^2 + \gamma(t,\mathbf{x})\delta_{ij} dx^i dx^j$ (in the unitary gauge $\Theta = c t$) yields zero residuals across all four components and $a_\mu a^\mu$ to all nonlinear orders:
+\begin{equation}
+  a_0 \;\equiv\; 0,
+  \qquad
+  a_i \;\equiv\; \partial_i \ln\alpha,
+  \qquad
+  Y \;=\; \frac{c^4}{a_0^2}\,\gamma^{ij}(\partial_i \ln\alpha)(\partial_j \ln\alpha).
+  \label{eq:sa_adm_exact}
+\end{equation}
+Across arbitrary nonlinear density contrasts, the entropic $\cosh$-dust kinetic coefficient remains strictly positive ($K_{\mathrm{kin}}(\delta) = \mu_K^2\cosh(\delta/\delta_0) \ge \mu_K^2 > 0$), the scalar sound speed stays subluminal ($0 < c_s^2/c^2 \le \FlCoshCsSqMax$, i.e.\ $c_s \le 299.8\,\mathrm{km\,s^{-1}} \ll c$), and gravitational waves travel at $c_T \equiv c$, establishing strong hyperbolicity without ghosts or superluminal shocks.
+
+Solving the full three-dimensional nonlinear QUMOND/Legendre Poisson equation $\nabla\cdot[\mu_D(|\nabla\Phi|/a_0)\nabla\Phi] = 4\pi G \rho_{\mathrm{tot}}$ on a $64^3$ spatial mesh ($L = 3{,}200\,\mathrm{kpc}$, $\Sigma_{\mathrm{crit}} = 2.7519 \times 10^9\,M_\odot\,\mathrm{kpc}^{-2}$) for the Bullet Cluster (1E~0657--56~\cite{Clowe2006}) cleanly separates baryons-only gravity from the full single-action dynamics:
+\begin{itemize}[leftmargin=1.8em,itemsep=3pt]
+  \item \emph{Baryons + $\mathcal{Q}_D$ without $\cosh$-dust (excluded):} produces $\kappa_{\max,\mathrm{bul}} = \VTwoBulKapBulA$ with the lensing convergence peak pinned to the shocked X-ray gas rather than the galaxies ($\Delta_{\kappa\text{-gal}} = \VTwoBulDGalA\,\mathrm{kpc}$).
+  \item \emph{Full Eq.~\eqref{eq:sa_master_action} (baryons + collisionless $\cosh$-dust + $\mathcal{Q}_D$):} raises the convergence peaks to $\kappa_{\max,\mathrm{main}} = \VTwoBulKapMainB$ and $\kappa_{\max,\mathrm{bul}} = \VTwoBulKapBulB$ ($\VTwoBulBoost\times$ boost), separating the lensing peak by $\Delta_{\kappa\text{-}X} = \VTwoBulDXB\,\mathrm{kpc}$ from the shocked X-ray plasma and locking it within $\Delta_{\kappa\text{-gal}} = \VTwoBulDGalB\,\mathrm{kpc}$ of the collisionless galaxy centroids.
+  \item \emph{Time-dependent four-component merger audit:} Integrating the coupled dynamical trajectories of main and subcluster collisionless galaxies/$\cosh$-dust plus ram-pressure-stripped X-ray gas (pericenter speed $v_{\mathrm{pass}} = \VTwoTwoBulDynVpass\,\mathrm{km\,s^{-1}}$, reaching the observed $\VTwoTwoBulDynSep\,\mathrm{kpc}$ separation at $t_{\mathrm{obs}} = +\VTwoTwoBulDynTobs\,\mathrm{Gyr}$ post-passage) generates dynamical line-of-sight convergence offsets $\Delta_{\kappa\text{-}X} = \VTwoTwoBulDynDX\,\mathrm{kpc}$ and $\Delta_{\kappa\text{-gal}} = \VTwoTwoBulDynDGal\,\mathrm{kpc}$, while non-static foliation corrections stay bounded at $(v/c)^2 = \VTwoTwoBulNonStat$ ($0.030\%$), validating quasi-static 3D lensing quantitatively.
+\end{itemize}
+
+\subsection{Zero-New-Field Covariant Raychaudhuri Screening Law $\mathcal{I}_{\mathrm{cov}}$}
+\label{sec:sa_icov_law}
+
+A $48^3$ three-dimensional cosmological Particle-Mesh $N$-body simulation ($110{,}592$ particles, $L = 128\,h^{-1}\,\mathrm{Mpc}$, evolved from $z = 50$ to $z = 0$) demonstrates that raw unscreened $\mathcal{Q}_D(Z)$ on $2.67\,h^{-1}\,\mathrm{Mpc}$ scales drives catastrophic void over-collapse, inflating $S_8$ to $\VTwoPmSUnscr$ compared to General Relativity $\Lambda$CDM ($S_8 = \VTwoPmSGR$). Similarly, integrating nonlinear spherical collapse for a massive JWST proto-halo ($M_h = 10^{10.5}\,M_\odot$, benchmarking JADES-GS-z14-0 at $z = 14.32$~\cite{Carniani2024} and GN-z11 at $z = 10.60$~\cite{Bunker2023}) rules out both unscreened dynamic $a_0(z) = c H(z)/(2\pi)$ (catastrophic Dark-Ages collapse at $z_{\mathrm{coll}} = \VTwoTwoJwstDynThree$ for $3\sigma$ peaks) and unscreened constant $a_0$ ($z_{\mathrm{coll}} = \VTwoTwoJwstUnscrThree$). Conversely, inside an expanding Keenan--Barger--Cowie (KBC) supervoid ($R_v = 300\,\mathrm{Mpc}$~\cite{Keenan2013}, Planck linear RMS $\sigma(300\,\mathrm{Mpc}) = \VTwoTwoSigThreeHund$), unscreened deep-MOND acceleration $\ddot{\delta} \propto \sqrt{|\delta|}$ is non-Lipschitz and triggers Peano non-uniqueness: even a negligible $10^{-5}\sigma$ seed spontaneously empties to $\delta_0 = \VTwoTwoPeanoZNine$ ($H_0^{\mathrm{loc}} = 77.79$) from $z_i = 9$ and $\delta_0 = \VTwoTwoPeanoZThous$ ($H_0^{\mathrm{loc}} = 87.28$) from $z_i = 1000$, confirming that a background expansion screen is mathematically required.
+
+Crucially, screening the infrared acceleration invariant $Y$ inside expanding cosmological regions while automatically releasing it inside bound, virialized halos requires \emph{zero additional fields}. Directly from the existing unit timelike foliation $u_\mu = \partial_\mu\Theta / |\partial\Theta|$ of Eq.~\eqref{eq:sa_master_action}, its covariant Raychaudhuri expansion scalar $\vartheta \equiv \nabla_\mu u^\mu$ satisfies two closed-form geometric identities (zero algebraic residual): $\vartheta \equiv 3 H(t)$ identically in FLRW cosmology, and $\vartheta \equiv 0$ identically in every static or virialized bound spacetime. Forming a minimal manifestly covariant expansion-screened ansatz introducing no additional fields or fitted constants yields
+\begin{equation}
+  \mathcal{I}_{\mathrm{cov}}
+  \;=\; Y + \left(\frac{2c\,\vartheta_+}{3a_0}\right)^2
+  \;=\; Y + \left(\frac{4\pi H_{\mathrm{loc},+}}{H_0}\right)^2,
+  \qquad
+  \vartheta_+ \;\equiv\; \max(\nabla_\mu u^\mu,\,0),
+  \label{eq:epilogue_icov}
+\end{equation}
+which automatically evaluates to $y_{\mathrm{bg}}(z=0) = 4\pi = \VTwoThreeFourPi$ in homogeneous expanding FLRW cosmology (preserving Planck CMB, BAO, and linear growth), remains active inside expanding voids ($H_{\mathrm{loc}} = \dot{R}/R > H(z) > 0$), yet vanishes identically ($\mathcal{I}_{\mathrm{cov}} \equiv Y$) in the Solar System, in rotationally supported SPARC galaxies, and inside post-turnaround collapsing proto-halos ($\dot{R} \le 0$).
+
+\begin{workedderivation}{Covariant Identities for $a_\mu$ and Raychaudhuri Expansion $\vartheta = \nabla_\mu u^\mu$}
+Consider the general non-static ADM metric in unitary foliation gauge $\Theta(t,\mathbf{x}) = c t$, with $ds^2 = -\alpha(t,\mathbf{x})^2 c^2 dt^2 + \gamma_{ij}(t,\mathbf{x}) dx^i dx^j$ (shift vector $N^i = 0$). Then $\partial_\mu \Theta = (c, \mathbf{0})$ and $-g^{\alpha\beta}\partial_\alpha\Theta\partial_\beta\Theta = \alpha^{-2}$, yielding the covariant and contravariant unit timelike vector components
+\[
+  u_\mu \;=\; (-\alpha,\, 0,\, 0,\, 0),
+  \qquad
+  u^\mu \;=\; (\alpha^{-1},\, 0,\, 0,\, 0).
+\]
+Computing the four-acceleration $a_\mu = u^\nu \nabla_\nu u_\mu = u^\nu(\partial_\nu u_\mu - \Gamma^\lambda_{\nu\mu} u_\lambda)$ directly from the Christoffel symbols $\Gamma^0_{00} = \partial_0 \ln\alpha$ and $\Gamma^0_{0i} = \partial_i \ln\alpha$ gives
+\[
+  a_0 \;=\; \alpha^{-1}\bigl(-\partial_0\alpha + \alpha\partial_0\ln\alpha\bigr) \;\equiv\; 0,
+  \qquad
+  a_i \;=\; -\alpha^{-1}\Gamma^0_{0i} u_0 \;=\; \partial_i\ln\alpha,
+\]
+establishing Eq.~\eqref{eq:sa_adm_exact} to all nonlinear orders without weak-field approximation. Likewise, the covariant Raychaudhuri expansion scalar evaluates directly via the metric determinant $\sqrt{-g} = \alpha\sqrt{\gamma}$:
+\begin{equation}
+  \vartheta \;\equiv\; \nabla_\mu u^\mu \;=\; \frac{1}{\sqrt{-g}}\partial_\mu\!\left(\sqrt{-g}\,u^\mu\right)
+  \;=\; \frac{1}{\alpha\sqrt{\gamma}}\,\partial_t\bigl(\sqrt{\gamma}\bigr).
+  \label{eq:sa_raych_proof}
+\end{equation}
+In homogeneous FLRW spacetime ($\alpha = 1$, $\sqrt{\gamma} = a(t)^3$), Eq.~\eqref{eq:sa_raych_proof} reduces identically to $\vartheta = 3\dot{a}/a = 3H(t)$, whence $2c\vartheta_+/(3a_0) = 2c H/(c H_0 / (2\pi)) = 4\pi H/H_0$. Conversely, in any static or virialized bound geometry ($\partial_t \sqrt{\gamma} \equiv 0$, or inside a post-turnaround collapsing halo where $\partial_t\sqrt{\gamma} \le 0$), $\vartheta_+ \equiv \max(\vartheta, 0) \equiv 0$ identically, restoring the pure isolated-galaxy invariant $\mathcal{I}_{\mathrm{cov}} \equiv Y$ automatically with zero extra fields or free parameters.
+\end{workedderivation}
+
+In spherical collapse of $M_h = 10^{10.5}\,M_\odot$ early-galaxy halos, releasing the Raychaudhuri screen at turnaround ($\vartheta_+ = 0$ for $\dot{R} \le 0$) smoothly bridges linear $\Lambda$CDM evolution to isolated-halo $\mathcal{Q}_D$ attraction, accelerating collapse from GR $z_{\mathrm{coll}} = \VTwoThreeGrJwst$ ($3\sigma$, $\VTwoTwoJwstLcdmFourHalf$ at $4.5\sigma$) up to $z_{\mathrm{coll}} = \VTwoThreeLawOneJwst$ ($3\sigma$, matching GN-z11), $\VTwoTwoJwstHlocFour$ ($4\sigma$), and $\VTwoTwoJwstHlocFourHalf$ ($4.5\sigma$, exceeding JADES-GS-z14-0 and boosting Press--Schechter halo abundance by $\sim 13\times$).
+
+\subsection{3D Particle-Mesh Verification ($32^3 \to 128^3$) and the $S_8$--$H_0$ Exclusion Bound}
+\label{sec:sa_pm_exclusion}
+
+To test Eq.~\eqref{eq:epilogue_icov} rigorously in full three-dimensional nonlinear cosmology---and to settle whether any scale-independent screening law inside Eq.~\eqref{eq:sa_master_action} can simultaneously reconcile $S_8 \le 0.85$ with the SH0ES local Hubble measurement $H_0^{\mathrm{SH0ES}} = 73.04 \pm 1.04\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$~\cite{Riess2022}---we implement local cell-by-cell Raychaudhuri expansion $\vartheta_{\mathrm{loc}}(\mathbf{x}) = 3H(t) + \frac{1}{a}\nabla\cdot\mathbf{v}_{\mathrm{pec}}(\mathbf{x})$ inside a $32^3$ nonlinear cosmological Particle-Mesh $N$-body solver ($L = 128\,h^{-1}\,\mathrm{Mpc}$, $z = 50 \to 0$) coupled directly with $2\sigma$ KBC supervoid and $3\sigma$ JWST collapse ODEs (Table~\ref{tab:sa_pm_scan} and Fig.~\ref{fig:sa_raychaudhuri_screen}).
+
+\begin{result}[Covariant Raychaudhuri Unification and 3D $S_8$--$H_0$ Exclusion Bound]
+\label{thm:sa_s8_h0}
+Evaluating Eq.~\eqref{eq:epilogue_icov} alongside systematic parameter scans across uniform screening ($y_0 \in [0.04, 4\pi]$) and late-time unscreening ($z < z_u \in [0.2, 5.0]$) in $32^3$ three-dimensional Particle-Mesh $N$-body cosmology establishes two numerical findings:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \emph{Minimal multi-regime unification with no additional fitted constants (covariant Raychaudhuri ansatz):} The covariant Raychaudhuri ansatz $\mathcal{I}_{\mathrm{cov}}$ simultaneously reproduces Cassini PPN screening and the SPARC RAR ($\vartheta = 0$), achieves 3D Particle-Mesh clustering $S_8 = \VTwoThreeLawOneSEight$ ($P(k=0.25)/P_{\mathrm{GR}} = \VTwoThreeLawOnePkRat$), accelerates JWST $3\sigma$ early-galaxy collapse from GR $z = \VTwoThreeGrJwst$ to $z_{\mathrm{coll}} = \VTwoThreeLawOneJwst$, and predicts a $2\sigma$ KBC void local expansion rate $H_0^{\mathrm{loc}} = \VTwoThreeLawOneKbcHZero\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ ($3\sigma$ Hubble-screened void: $\VTwoTwoKbcScrHZero\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, $v_{\mathrm{out}} = \VTwoTwoKbcScrVout\,\mathrm{km\,s^{-1}}$), matching the JWST CCHP TRGB/JAGB measurement ($69.85 \pm 1.75\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$~\cite{Freedman2025}) within $< 1\sigma$ ($\VTwoTwoKbcScrTrgbSig\sigma$).
+  \item \emph{3D $N$-body exclusion of scale-independent SH0ES boosting:} No scale-independent modification of the screening floor can simultaneously satisfy $S_8 \le 0.85$ and boost a $2\sigma$ KBC void to SH0ES $H_0^{\mathrm{loc}} = 73.04\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$. While an isolated void embedded in a cosmic-web external field $g_{\mathrm{ext}} = 0.055\,a_0$~\cite{Haslbauer2020} grows a $\VTwoTwoKbcEfeShoesReq\sigma$ Planck fluctuation to $\delta_0 = \VTwoTwoKbcEfeDelta$ and $H_0^{\mathrm{loc}} = 73.04$ ($v_{\mathrm{out}} = \VTwoTwoKbcEfeVout\,\mathrm{km\,s^{-1}}$, matching CosmicFlows-4 bulk flows~\cite{Watkins2023}), applying that same scale-independent floor $y_0 = 0.055$ in full 3D Particle-Mesh clustering blows up $S_8$ to $\VTwoThreeEfePmSEight$ ($P/P_{\mathrm{GR}} = \VTwoThreeEfePmPkRat\times$). Even restricting unscreening to late redshifts $z < z_u \in \{0.2, 0.5, 5.0\}$ drives $(H_0^{\mathrm{loc}}, S_8)$ along the excluded locus $(\VTwoThreeLateZeroTwoHZero, \VTwoThreeLateZeroTwoSEight)$, $(\VTwoThreeLateZeroFiveHZero, \VTwoThreeLateZeroFiveSEight)$, and $(\VTwoThreeLateFiveHZero, \VTwoThreeLateFiveSEight)$ ($P/P_{\mathrm{GR}} = \VTwoThreeLateFivePkRat\times$).
+\end{enumerate}
+Consequently, cosmology faces a crisp empirical fork by 2030: if JWST TRGB/JAGB ($\sim 68\text{--}70$) and Euclid $S_8 \approx 0.78\text{--}0.84$~\cite{Euclid2025} prevail, Eq.~\eqref{eq:epilogue_icov} closes $(3+1)$D structure formation completely with zero new fields; if SH0ES $73.04$ prevails alongside $S_8 \le 0.85$, an explicitly scale-dependent ($k < 0.02\,h\,\mathrm{Mpc}^{-1}$) supervoid operator is mathematically mandatory.
+\end{result}
+
+\begin{remark}[Physical Origin of the $S_8$--$H_0$ Exclusion Curve]
+Why does every scale-independent reduction of the screening floor simultaneously inflate $S_8$ well past $1$ before reaching $H_0^{\mathrm{loc}} = 73.04\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$? The reason is elementary dimensional scaling: at $z \lesssim 2$, a $300\,\mathrm{Mpc}$ KBC underdensity of amplitude $|\delta| \sim 0.05\text{--}0.20$ and an $8\,h^{-1}\,\mathrm{Mpc}$ cosmic-web void or filament both generate peculiar Newtonian accelerations in the identical deep-MOND band $g_N \sim 10^{-2}\text{--}10^{-1}\,a_0$. Any scale-independent drop in the background screen $y_{\mathrm{bg}}$ that activates $\nu_D(g_N/a_0) \gg 1$ on $R_v = 300\,\mathrm{Mpc}$ therefore activates the same nonlinear amplification across $k \sim 0.1\text{--}0.3\,h\,\mathrm{Mpc}^{-1}$, multiplying $P(k)$ by $\VTwoThreeLateFivePkRat\text{--}\VTwoThreeEfePmPkRat\times$. Only an explicitly infrared-filtered operator restricted to $k < 0.02\,h\,\mathrm{Mpc}^{-1}$ could ever unscreen a $300\,\mathrm{Mpc}$ supervoid without destroying $S_8$.
+\end{remark}
+
+\begin{table}[!htbp]
+\centering
+\caption[Direct $32^3$ 3D Particle-Mesh scan establishing the $S_8$--$H_0$ exclusion bound]{Direct $32^3$ 3D nonlinear cosmological Particle-Mesh $N$-body scan ($L = 128\,h^{-1}\,\mathrm{Mpc}$, $z = 50 \to 0$) coupled to $2\sigma$ KBC supervoid and $3\sigma$ JWST collapse ODEs (Result~\ref{thm:sa_s8_h0}).}
+\label{tab:sa_pm_scan}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xcccc@{}}
+\toprule
+3D Screening Law & 3D PM $S_8$ & $P(0.25)/P_{\mathrm{GR}}$ & JWST $z_{\mathrm{coll}}(3\sigma)$ & $2\sigma$ KBC $H_0^{\mathrm{loc}}$ [$\mathrm{km\,s^{-1}\,Mpc^{-1}}$] \\
+\midrule
+General Relativity ($\Lambda$CDM baseline) & $\VTwoPmSGR$ & $1.000$ & $\VTwoThreeGrJwst$ & $68.15$ \\
+Permanent Hubble screen ($y_{\mathrm{bg}} = 12 E(z)$) & $\VTwoThreePermSEight$ & $\VTwoPmPkScr$ & $\VTwoTwoJwstLcdmThree$ & $68.17$ \\
+\textbf{Covariant Raychaudhuri ($\mathcal{I}_{\mathrm{cov}}$, Eq.~\eqref{eq:epilogue_icov})} & $\mathbf{\VTwoThreeLawOneSEight}$ & $\mathbf{\VTwoThreeLawOnePkRat}$ & $\mathbf{\VTwoThreeLawOneJwst}$ & $\mathbf{\VTwoThreeLawOneKbcHZero}$ \textbf{(TRGB match)} \\
+\midrule
+Late unscreening ($z_u = 0.2$) & $\VTwoThreeLateZeroTwoSEight$ & $>1.1$ & $\VTwoThreeGrJwst$ & $\VTwoThreeLateZeroTwoHZero$ (excluded $S_8$) \\
+Late unscreening ($z_u = 0.5$) & $\VTwoThreeLateZeroFiveSEight$ & $>1.5$ & $\VTwoThreeGrJwst$ & $\VTwoThreeLateZeroFiveHZero$ (excluded $S_8$) \\
+Late unscreening ($z_u = 5.0$) & $\VTwoThreeLateFiveSEight$ & $\VTwoThreeLateFivePkRat$ & $>12$ & $\VTwoThreeLateFiveHZero$ (excluded $S_8$) \\
+Uniform cosmic-web EFE ($y_0 = 0.055$) & $\VTwoThreeEfePmSEight$ & $\VTwoThreeEfePmPkRat$ & $>15$ & $\VTwoThreeEfePmKbcHZero$ (excluded $S_8$) \\
+Uniform low screen ($y_0 = 0.040$) & $\VTwoThreeYZeroFourSEight$ & $>20$ & $>15$ & $\VTwoThreeYZeroFourHZero$ (excluded $S_8$) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{remark}[Mesh-Resolution Audit ($32^3 \to 64^3 \to 128^3$) and Minimal Covariant Raychaudhuri Shear Completion ($\vartheta_+^2 + 6\sigma^2$)]
+\label{rem:ch6_pm_convergence}
+To test whether Result~\ref{thm:sa_s8_h0} or the clustering stability of $\mathcal{I}_{\mathrm{cov}}$ is an artifact of the baseline $32^3$ mesh ($\Delta x = 4.0\,h^{-1}\,\mathrm{Mpc}$), we extend the matched-phase three-dimensional Particle-Mesh $N$-body suite across $32^3$ ($32{,}768$ particles), $64^3$ ($262{,}144$ particles, $\Delta x = 2.0\,h^{-1}\,\mathrm{Mpc}$), and $128^3$ ($2{,}097{,}152$ particles, $\Delta x = 1.0\,h^{-1}\,\mathrm{Mpc}$) on the same $L = 128\,h^{-1}\,\mathrm{Mpc}$ volume from $z = 50$ to $z = 0$ (Table~\ref{tab:ch6_pm_convergence}). Four sharp results emerge:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Exclusion of scale-independent SH0ES boosting confirmed up to $128^3$:} On the $2.1\times 10^6$-particle mesh, uniform cosmic-web EFE ($y_0 = 0.055$) still drives catastrophic clustering ($S_8 = \FtPmEfeSEightOneTwoEight$, $P(k=0.25)/P_{\mathrm{GR}} = \FtPmEfePkOneTwoEight\times$), and late-time unscreening ($z < 0.5$) still inflates clustering by $+19.3\%$ ($S_8/S_8^{\mathrm{GR}} = \FtPmLateRatOneTwoEight$, $P/P_{\mathrm{GR}} = \FtPmLatePkOneTwoEight\times$), confirming that the $S_8$--$H_0$ exclusion bound is mesh-independent.
+  \item \emph{UV caustic sensitivity of bare expansion-only $\vartheta_+(\Delta x)$:} Evaluating only the bare cell-scale expansion scalar $\vartheta_{\mathrm{loc}} = 3H + \frac{1}{a}\nabla\cdot\mathbf{v}_{\mathrm{pec}}$ causes $S_8(\mathcal{I}_{\mathrm{cov}})/S_8^{\mathrm{GR}}$ to drift upward from $\FtPmBareRatThreeTwo$ ($32^3$) to $\FtPmBareRatSixFour$ ($64^3$) and $\FtPmBareRatOneTwoEight$ ($128^3$, $P/P_{\mathrm{GR}} = \FtPmBarePkOneTwoEight\times$), because sub-$3\,h^{-1}\,\mathrm{Mpc}$ anisotropic filament and pancake caustics spike $\vartheta_{\mathrm{loc}} \le 0$ and prematurely release $\mathcal{Q}_D$.
+  \item \emph{Fixed-$R_s$ coarse-graining benchmark versus its sub-Mpc trade-off:} Smoothing $(\rho, \rho\mathbf{v}_{\mathrm{pec}})$ at a fixed physical comoving scale $R_s = 3.0\,h^{-1}\,\mathrm{Mpc}$ (uniform $24$-step leapfrog) stabilizes the $64^3 \to 128^3$ ratio step to $\FtPmSmDriftPct\%$ ($S_8/S_8^{\mathrm{GR}} = \FtPmSmRatThreeTwo \to \FtPmSmRatSixFour \to \FtPmSmRatOneTwoEight$; $S_8(128^3) = \FtPmSmIcovSEightOneTwoEight$ vs.\ GR $\FtPmSmGrSEightOneTwoEight$; $P(0.25)/P_{\mathrm{GR}} = \FtPmSmPkAll\times$ identically across all three meshes), yet a fixed comoving Mpc filter would improperly screen isolated sub-Mpc SPARC field galaxies and compact ($R_L \sim 0.4\,h^{-1}\,\mathrm{Mpc}$) JWST proto-halos.
+  \item \emph{Minimal covariant Raychaudhuri shear completion ($\vartheta_+^2 + 6\sigma^2$, $R_s \equiv 0$, ansatz):} For any hypersurface-orthogonal unit foliation $u_\mu = \partial_\mu\Theta/|\partial\Theta|$ ($\omega_{\mu\nu} \equiv 0$), the extrinsic curvature $K_{\mu\nu} = h_\mu{}^\alpha h_\nu{}^\beta\nabla_\alpha u_\beta$ decomposes irreducibly into expansion $\vartheta$ and traceless kinematic shear $\sigma_{\mu\nu} = K_{\mu\nu} - \frac{1}{3}\vartheta h_{\mu\nu}$ ($\sigma_{ij} = -\frac{1}{2\alpha}\partial_t\gamma_{ij}^{\mathrm{TF}}$ in unitary ADM gauge), obeying the exact four-dimensional curved-ADM tensor identity $3 K_{\mu\nu} K^{\mu\nu} \equiv \vartheta^2 + 6\sigma^2$ ($\sigma^2 \equiv \frac{1}{2}\sigma_{\mu\nu}\sigma^{\mu\nu}$). Upgrading Eq.~\eqref{eq:epilogue_icov} via this minimal covariant ansatz (no additional fields, no additional fitted constants, and $R_s \equiv 0$) yields
+  \begin{equation}
+    \mathcal{I}_{\mathrm{cov}}^{\mathrm{Raych}} \;=\; Y + \left(\frac{2c}{3a_0}\right)^{\!2}\bigl(\vartheta_+^2 + 6\sigma^2\bigr).
+    \label{eq:ch6_icov_shear}
+  \end{equation}
+  Crucially, $\sigma_{\mu\nu}$ measures the \emph{time-dependent kinematic deformation rate} of the foliation---not the static Weyl or Newtonian tidal-field tensor. Consequently, in stationary virialized SPARC galactic disks, the Solar System, and bound wide binaries ($\partial_t\gamma_{ij} = 0$), both $\vartheta \equiv 0$ and $\sigma_{\mu\nu} \equiv 0$ vanish identically ($\mathcal{I}_{\mathrm{cov}}^{\mathrm{Raych}} \equiv Y$), regardless of internal or static ambient potential gradients; isotropic spherical JWST proto-halo collapse ($\sigma_{\mu\nu} \equiv 0$, preserving $z_{\mathrm{coll}}(3\sigma) = \VTwoThreeLawOneJwst$) and homogeneous FLRW / spherical KBC voids ($\sigma^2 \equiv 0$, $\vartheta_+ = 3 H_{\mathrm{loc}}$) are likewise preserved, whereas anisotropic 1D Zel'dovich pancakes ($\partial_1 v_1 = -s$) and 2D cosmic-web filaments ($\partial_1 v_1 = \partial_2 v_2 = -s$) carry active kinematic shear $6\sigma^2 \equiv 2s^2 > 0$ even when $\vartheta_+ = 0$. Evaluated directly on the bare mesh ($R_s \equiv 0$) across $32^3 \to 64^3 \to 128^3$, Eq.~\eqref{eq:ch6_icov_shear} \emph{tends monotonically toward General Relativity} with increasing resolution: $S_8/S_8^{\mathrm{GR}} = \FtPmShRatThreeTwo \to \FtPmShRatSixFour \to \FtPmShRatOneTwoEight$ (successive steps $-0.14\%$ and $-\FtPmShDriftPct\%$, $S_8(128^3) = \FtPmShSEightOneTwoEight$) and $P(0.25)/P_{\mathrm{GR}} = \FtPmShPkThreeTwo\times \to \FtPmShPkSixFour\times \to \FtPmShPkOneTwoEight\times$. The exact continuum limit beyond $128^3$ remains open (and the matched-phase GR Particle-Mesh baseline itself shifts across $32^3 \to 64^3 \to 128^3$ as $S_8^{\mathrm{GR}} = 0.656 \to 0.744 \to \FtPmSmGrSEightOneTwoEight$), indicating that small-scale filament shear screens $\mathcal{Q}_D$ back toward General Relativity on cosmic-web scales without nonlinear blow-up, while weak-lensing $S_8^{\mathrm{WL}}$ suppression originates in one-halo $\cosh$-dust dispersion (Section~\ref{sec:ch6_halo_model}).
+
+  Two direct astrophysical consequences follow from Eq.~\eqref{eq:ch6_icov_shear} beyond the spherical limit. First, in Bond--Myers homogeneous ellipsoidal collapse of a $M_h = 10^{10.5}\,M_\odot$ Cosmic Dawn peak, whereas ideal spherical peaks ($e = 0$) retain the turnaround boost, realistic Doroshkevich triaxial peaks (most-probable ellipticity $e_{\mathrm{mp}}(3\sigma) = 1/(\sqrt{5}\nu) = \FtJwstTriEllThree$) develop strong pre-virialization kinematic shear ($y_{\mathrm{shear}} \simeq \FtJwstTriYshThree \gg 1$), screening generic triaxial halos back to exact General Relativistic collapse ($z_{\mathrm{coll}} = \FtJwstTriGrThree$ at $3\sigma$ and $\FtJwstTriGrFourHalf$ at $4.5\sigma$, compared with $\FtJwstTriThOnlyThree$ under expansion-only $\vartheta_+$); this keeps Cosmic Dawn fully consistent with Donnan et~al.~(2024) via the $\cosh$-dust linear transfer of Table~\ref{tab:ch6_uvlf} while candidly restricting the nonlinear turnaround boost to rare nearly spherical peaks. Second, for dark-matter-deficient ultra-diffuse satellites \emph{conditionally} undergoing active non-stationary tidal stretching near pericenter---such as NGC~1052-DF2 if actively stretched at $D \sim 80\,\mathrm{kpc}$ (noting that its full three-dimensional orbit is not yet measured)---non-stationary tidal deformation generates $y_{\mathrm{shear}} = \FtDfTwoYshEighty \gg 1$, suppressing the one-dimensional stellar velocity dispersion from isolated $\mathcal{Q}_D$ ($\FtDfTwoSigIso\,\mathrm{km\,s^{-1}}$) and static external-field screening ($\FtDfTwoSigEfe\,\mathrm{km\,s^{-1}}$) down to the Newtonian floor: $\FtDfTwoSigShear\,\mathrm{km\,s^{-1}}$ ($+0.6\sigma$ vs.\ observed $8.5^{+2.3}_{-3.1}\,\mathrm{km\,s^{-1}}$~\cite{Danieli2019}) using full stellar mass $M_*$ in $\sqrt{G M_*/(4 R_e)}$, or $\FtDfTwoSigWolf\,\mathrm{km\,s^{-1}}$ ($-0.49\sigma$) under the standard Wolf half-light normalization $M_{1/2} = M_*/2$.
+\end{enumerate}
+\end{remark}
+
+\begin{table}[!htbp]
+\centering
+\caption[3D Particle-Mesh resolution audit across $32^3 \to 64^3 \to 128^3$]{Matched-phase 3D cosmological Particle-Mesh $N$-body resolution audit ($L = 128\,h^{-1}\,\mathrm{Mpc}$, $z = 50 \to 0$) across $32^3$ ($32{,}768$), $64^3$ ($262{,}144$), and $128^3$ ($2{,}097{,}152$) particles, contrasting bare expansion-only caustics, fixed-$R_s$ coarse-graining, and the minimal covariant Raychaudhuri shear ansatz $\mathcal{I}_{\mathrm{cov}}^{\mathrm{Raych}}$ (Eq.~\eqref{eq:ch6_icov_shear}, $R_s \equiv 0$, tending monotonically toward GR; continuum limit beyond $128^3$ open) alongside the $128^3$ $S_8$--$H_0$ exclusion controls (Remark~\ref{rem:ch6_pm_convergence}).}
+\label{tab:ch6_pm_convergence}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xcccc@{}}
+\toprule
+Screening Implementation & $32^3$ $S_8/S_8^{\mathrm{GR}}$ & $64^3$ $S_8/S_8^{\mathrm{GR}}$ & $128^3$ $S_8/S_8^{\mathrm{GR}}$ & $128^3$ $P(0.25)/P_{\mathrm{GR}}$ \\
+\midrule
+\textbf{Raychaudhuri shear $\mathcal{I}_{\mathrm{cov}}^{\mathrm{Raych}}$ ($\vartheta_+^2{+}6\sigma^2$, $R_s{\equiv}0$)} & $\mathbf{\FtPmShRatThreeTwo}$ & $\mathbf{\FtPmShRatSixFour}$ & $\mathbf{\FtPmShRatOneTwoEight}$ & $\mathbf{\FtPmShPkOneTwoEight\times}$ (step $-\FtPmShDriftPct\%$) \\
+Coarse-grained $\mathcal{I}_{\mathrm{cov}}^{(R_s = 3.0\,h^{-1}\,\mathrm{Mpc})}$ (fixed-$R_s$ test) & $\FtPmSmRatThreeTwo$ & $\FtPmSmRatSixFour$ & $\FtPmSmRatOneTwoEight$ & $\FtPmSmPkAll\times$ ($\FtPmSmDriftPct\%$ drift) \\
+Bare expansion-only $\mathcal{I}_{\mathrm{cov}}(\Delta x)$ (caustics) & $\FtPmBareRatThreeTwo$ & $\FtPmBareRatSixFour$ & $\FtPmBareRatOneTwoEight$ & $\FtPmBarePkOneTwoEight\times$ \\
+\midrule
+Late unscreening control ($z < 0.5$) & $1.2351$ & $1.2347$ & $\FtPmLateRatOneTwoEight$ & $\FtPmLatePkOneTwoEight\times$ (excluded) \\
+Uniform cosmic-web EFE ($y_0 = 0.055$) & $8.7265$ & $8.5552$ & $8.0347$ ($S_8=\FtPmEfeSEightOneTwoEight$) & $\FtPmEfePkOneTwoEight\times$ (excluded) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig20_covariant_raychaudhuri_screening.png}
+  \caption[Covariant Raychaudhuri 3D screening law and $32^3$ Particle-Mesh $S_8$--$H_0$ exclusion]{Covariant Raychaudhuri 3D screening law $\mathcal{I}_{\mathrm{cov}}$ and $32^3$ 3D Particle-Mesh $S_8$ vs.\ KBC $H_0^{\mathrm{loc}}$ exclusion curve (Result~\ref{thm:sa_s8_h0}): (a)~3D PM $S_8$ vs.\ $2\sigma$ KBC void $H_0^{\mathrm{loc}}$ across uniform screening ($y_0 \in [0.04, 4\pi]$) and late-time unscreening ($z < z_u \in [0.2, 5.0]$), establishing exclusion of simultaneous $S_8 \le 0.85$ and SH0ES $73.04$; (b)~3D PM power-spectrum ratio $P(k=0.25)/P_{\mathrm{GR}}$ vs.\ screening scale $y_{\mathrm{scr},0}$; (c)~multi-regime comparison showing that only covariant $\mathcal{I}_{\mathrm{cov}}$ ($\vartheta_+$) simultaneously hits $S_8 = \VTwoThreeLawOneSEight$ and JWST $z_{\mathrm{coll}} = \VTwoThreeLawOneJwst$; (d)~consolidated multi-sector boundary ledger.}
+  \label{fig:sa_raychaudhuri_screen}
+\end{figure}
+
 \section{Chapter Synthesis and Cosmological Audit Ledger}
 \label{sec:ch6_synthesis}
 % ==============================================================================
@@ -1228,12 +1377,12 @@ conclusions, with no conflict identified across the linear CMB, COBE/FIRAS, SDSS
   consistent with Planck at $0.73\sigma$), motivating full 3D hydrodynamic-plus-$\cosh$-dust simulations and Euclid/Rubin tomographic shear tests.
 \item \textbf{JWST Cosmic Dawn Consistency and Turnaround Decoupling:} Because $t_{\mathrm{age}}(14.2) = \pTwelveAgeFourteen\,\mathrm{Gyr} \ll \tau_{\mathrm{rel}} = \pTwelveTauRelGyr\,\mathrm{Gyr}$, causal relaxation lag yields $T^2(k = 5\,h\,\mathrm{Mpc}^{-1}, z = 14.2) = \pTwelveTsqKfive$
   and $\log_{10}\Phi(z = 14.2, -20.25) = \pTwelvePhiEpsTen$ at $\varepsilon_* = \pTwelveEpsMatch$, matching $\Lambda$CDM under the identical halo pipeline to $1.7\times 10^{-6}\,\mathrm{dex}$ (consistent with Donnan et al.~2024 as
-  $\Lambda$CDM is) while ruling out No-Lag ($\pTwelvePhiNoLagTen$) and Pure-Baryon ($\pTwelvePhiBaryonTen$) controls; beyond linear order, parameter-free Raychaudhuri turnaround decoupling (Chapter~\ref{ch:epilogue_v230}) lifts $3\sigma$
+  $\Lambda$CDM is) while ruling out No-Lag ($\pTwelvePhiNoLagTen$) and Pure-Baryon ($\pTwelvePhiBaryonTen$) controls; beyond linear order, parameter-free Raychaudhuri turnaround decoupling (Section~\ref{sec:sa_icov_law}) lifts $3\sigma$
   collapse from $z = \VTwoThreeGrJwst$ to $z = \VTwoThreeLawOneJwst$.
 \item \textbf{Hubble Tension Open and Bounded by 3D Particle-Mesh Exclusion:} Global expansion in the homogeneous horizon-relaxation sector leaves a $\pThirteenGlobGap\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ ($\pThirteenGlobPull\sigma$) gap to SH0ES and faces the joint Planck~$\theta_*$
   + DESI~DR2 constraint audited in Chapter~\ref{ch:early_universe_unimodular}. Idealized top-hat KBC outflow accounts for $38.3\%$ ($\delta = -0.15$), $70.2\%$ ($\delta = -0.27$), and $100.3\%$ ($\delta = -0.38$) of $\Delta H_0^{\mathrm{gap}}$
   (with $\sim 89\%$ already from pure GR), yet primordial void improbability~\cite{Haslbauer2020}, Pantheon SN~Ia limits ($|\delta| < 27\%$ at $5\sigma$~\cite{Kenworthy2019}), the $z_{\mathrm{edge}} = \pThirteenZvoidEdge$ vs.\ SH0ES
-  $0.023 < z < 0.15$ redshift overlap, and the 3D Particle-Mesh Raychaudhuri $S_8$--$H_0$ exclusion principle (Theorem~\ref{thm:ch6_s8_h0_exclusion}, Chapter~\ref{ch:epilogue_v230}) leave the Hubble tension firmly open as a sharp
+  $0.023 < z < 0.15$ redshift overlap, and the 3D Particle-Mesh Raychaudhuri $S_8$--$H_0$ exclusion principle (Theorem~\ref{thm:ch6_s8_h0_exclusion} and Result~\ref{thm:sa_s8_h0}) leave the Hubble tension firmly open as a sharp
   2026--2030 fork between JWST TRGB and SH0ES.
 \end{enumerate}
 \end{keyresult}
