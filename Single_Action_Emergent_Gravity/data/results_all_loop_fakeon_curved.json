@@ -34,7 +34,7 @@
         "superficially_UV_finite": true
       }
     ],
-    "mixed_gravity_SM_theorem": "[DERIVED] With unregulated SM matter (k^-2) and Eq. (1) gravitons (k^-10), every mixed gravity-matter diagram with I_g >= 1 internal graviton lines satisfies omega <= -3 < 0; only pure-SM renormalizable loops (I_g = 0) and L=1 pure-gravity (Lambda, R, R^2, C^2) diverge.",
+    "mixed_gravity_SM_theorem": "Derived With unregulated SM matter (k^-2) and Eq. (1) gravitons (k^-10), every mixed gravity-matter diagram with I_g >= 1 internal graviton lines satisfies omega <= -3 < 0; only pure-SM renormalizable loops (I_g = 0) and L=1 pure-gravity (Lambda, R, R^2, C^2) diverge.",
     "radiative_pole_stability": {
       "u_crit_exact": "sqrt(3)/3",
       "eps4_crit_exact": "16*sqrt(3)/9",
@@ -61,7 +61,7 @@
           "abs_residue": 0.8497885485484051
         }
       ],
-      "verdict": "[DERIVED] Perturbative 1-loop R^2/C^2 counterterms (|eps_4| ~ 0.05-0.3 << 3.0792) benevolently split the tree-level double poles +/- i M_UV^2 into four SIMPLE complex-conjugate Anselmi fakeons strictly off the real axis \u2014 eliminating double-pole secular growth while maintaining zero real Stelle ghosts up to |eps_4| < 16*sqrt(3)/9 = 3.0792!"
+      "verdict": "Derived Perturbative 1-loop R^2/C^2 counterterms (|eps_4| ~ 0.05-0.3 << 3.0792) benevolently split the tree-level double poles +/- i M_UV^2 into four SIMPLE complex-conjugate Anselmi fakeons strictly off the real axis \u2014 eliminating double-pole secular growth while maintaining zero real Stelle ghosts up to |eps_4| < 16*sqrt(3)/9 = 3.0792!"
     },
     "pole_tracks": [
       {
@@ -3221,7 +3221,7 @@
     ],
     "measured_tail_slope_I2_vs_exact_m2": -1.6478093790960238,
     "measured_tail_slope_I3_sunrise_vs_exact_m8": -6.063495686164889,
-    "verdict": "[DERIVED] Explicit 4D Euclidean evaluation of worst-case 10-derivative 2-loop sunset (omega=-2) and 3-loop sunrise & ladder integrals (omega=-8, 1-loop subgraph tail Lambda^-6) confirms rapid UV convergence to finite limits (relative tail 3.5e-6 at Lambda = 20 M_UV for L=3)."
+    "verdict": "Derived Explicit 4D Euclidean evaluation of worst-case 10-derivative 2-loop sunset (omega=-2) and 3-loop sunrise & ladder integrals (omega=-8, 1-loop subgraph tail Lambda^-6) confirms rapid UV convergence to finite limits (relative tail 3.5e-6 at Lambda = 20 M_UV for L=3)."
   },
   "pillar_4C_2loop_unitarity": {
     "eps4_radiative_test": 0.15,
@@ -3237,7 +3237,7 @@
     "max_naive_heavy_cut": 0.0006176687744260344,
     "max_fakeon_heavy_cut_residual": 0.0,
     "phys_3graviton_cut_preserved": true,
-    "verdict": "[DERIVED] With radiative pole splitting (eps_4 = 0.15), all three UV super-convergence sum rules hold to <= 1.1e-14, and both conjugate pairs share the exact degenerate pinch threshold s_th = 2.0185 M_UV^2. The Anselmi multi-threshold fakeon projection annihilates all unphysical 2-loop heavy-fakeon cuts to 0.0 while preserving 100% of the physical 3-graviton Cutkosky cut Im M_ggg = s/(256 pi^3) > 0.",
+    "verdict": "Derived With radiative pole splitting (eps_4 = 0.15), all three UV super-convergence sum rules hold to <= 1.1e-14, and both conjugate pairs share the exact degenerate pinch threshold s_th = 2.0185 M_UV^2. The Anselmi multi-threshold fakeon projection annihilates all unphysical 2-loop heavy-fakeon cuts to 0.0 while preserving 100% of the physical 3-graviton Cutkosky cut Im M_ggg = s/(256 pi^3) > 0.",
     "_curves": {
       "s": [
         0.1,
@@ -4299,6 +4299,6 @@
     ],
     "core_safety_margin_R": 49.26722297084807,
     "core_safety_margin_Lichnerowicz": 73.90083445627211,
-    "verdict": "[DERIVED] Because N_G = 48 shields M_UV = sqrt(48) M_Pl above the physical curvature ceiling r_0 = 2 l_P, even at the maximum curvature of a regular black-hole de Sitter core (R_core / M_UV^2 = 1/16 = 0.0625), the curved-space shift lies 49.3x (73.9x for Lichnerowicz) below the ghost-collision threshold eps_4,crit = 16*sqrt(3)/9 = 3.0792: all four fakeon poles remain strictly complex-conjugate (min |Im u| = 0.875) everywhere in the Universe!"
+    "verdict": "Derived Because N_G = 48 shields M_UV = sqrt(48) M_Pl above the physical curvature ceiling r_0 = 2 l_P, even at the maximum curvature of a regular black-hole de Sitter core (R_core / M_UV^2 = 1/16 = 0.0625), the curved-space shift lies 49.3x (73.9x for Lichnerowicz) below the ghost-collision threshold eps_4,crit = 16*sqrt(3)/9 = 3.0792: all four fakeon poles remain strictly complex-conjugate (min |Im u| = 0.875) everywhere in the Universe!"
   }
 }

@@ -11,7 +11,7 @@
       "alpha3_inv": 52.12760669920165,
       "spread_pct": 41.54652631360274
     },
-    "verdict": "[DERIVED + NO-GO] Symbolic anomaly-free trace identity Tr(T_a^2) === 2 N_g = 6 for ALL three SM gauge factors proves that ANY universal spectral-action / fermion-loop / graviton-antiscreening boundary condition enforces w_1 : w_2 : w_3 === 1 : 1 : 1. Pure SM 2-loop running reaches (33.51, 48.80, 52.13) at mu_floor (spread 41.5%), proving [NO-GO] for direct 1:1:1 matching without either an intermediate non-Abelian embedding (SO(10)) or explicit UV threshold splittings!"
+    "verdict": "[DERIVED + NO-GO] Symbolic anomaly-free trace identity Tr(T_a^2) === 2 N_g = 6 for ALL three SM gauge factors proves that ANY universal spectral-action / fermion-loop / graviton-antiscreening boundary condition enforces w_1 : w_2 : w_3 === 1 : 1 : 1. Pure SM 2-loop running reaches (33.51, 48.80, 52.13) at mu_floor (spread 41.5%), proving Excluded for direct 1:1:1 matching without either an intermediate non-Abelian embedding (SO(10)) or explicit UV threshold splittings!"
   },
   "pillar_B1B_so10_unification": {
     "chains": {
@@ -97,7 +97,7 @@
       }
     },
     "best_viable_chain": "Chain_I_PS_Dbroken_10C",
-    "verdict": "[DERIVED] Embedding G_SM inside simple SO(10) collapses all three Schur Killing weights into ONE universal coupling alpha_GUT^-1! At 2-loop precision, minimal D-broken Pati-Salam SO(10) (Chain I, Phi_10C + Delta_R) hits ALL THREE PDG couplings to 0.00% with M_PS = 10^11.78 GeV, M_GUT = 10^15.61 GeV (alpha_GUT^-1 = 44.39), and proton lifetime tau_p = 10^34.78 yr \u2014 clearing Super-K (10^34.38 yr) and sitting directly in Hyper-Kamiokande's discovery window! Crucially, above M_GUT the SO(10) supertrace shifts A_1 from +1 to +185, preserving attractive gravity (G_ind > 0) while proving that N_G = 48 (A_1 = +1) is specifically an IR/SM-below-M_GUT counting!"
+    "verdict": "Derived Embedding G_SM inside simple SO(10) collapses all three Schur Killing weights into ONE universal coupling alpha_GUT^-1! At 2-loop precision, minimal D-broken Pati-Salam SO(10) (Chain I, Phi_10C + Delta_R) hits ALL THREE PDG couplings to 0.00% with M_PS = 10^11.78 GeV, M_GUT = 10^15.61 GeV (alpha_GUT^-1 = 44.39), and proton lifetime tau_p = 10^34.78 yr \u2014 clearing Super-K (10^34.38 yr) and sitting directly in Hyper-Kamiokande's discovery window! Crucially, above M_GUT the SO(10) supertrace shifts A_1 from +1 to +185, preserving attractive gravity (G_ind > 0) while proving that N_G = 48 (A_1 = +1) is specifically an IR/SM-below-M_GUT counting!"
   },
   "pillar_B1C_planck_dim5": {
     "SU5_dim5_24_at_mu_floor_NoGo": {
@@ -133,6 +133,6 @@
       "max_shift_single_Weyl_triplet_at_MZ": 8.221441592714276,
       "deficit_factor": 1.8488241786537807
     },
-    "verdict": "[DERIVED + NO-GO] Single Planck dim-5 operators at mu_floor = M_Pl/2 fail the 0.12% QCD target (SU(5) 24 misses by 8.3% with opposite sign; SU(5) 75 misses by 8.4%), and a single Weyl triplet cannot pull alpha_2^-1 down to alpha_1^-1 = 33.66 even at M_Z (max shift 8.22 vs 15.20 needed). At intermediate scales, BOTH single-step dim-5 matches are excluded by Super-Kamiokande proton decay: SU(5) 24 at 10^13.64 GeV (tau_p = 7.1e+26 yr [NO-GO]) and SU(5) 75 at 10^15.37 GeV (eps_75 = 0.018, tau_p = 10^33.81 yr < 10^34.38 yr [NO-GO]), isolating D-broken SO(10) -> PS / LR as the unique surviving single-Killing-weight closure!"
+    "verdict": "[DERIVED + NO-GO] Single Planck dim-5 operators at mu_floor = M_Pl/2 fail the 0.12% QCD target (SU(5) 24 misses by 8.3% with opposite sign; SU(5) 75 misses by 8.4%), and a single Weyl triplet cannot pull alpha_2^-1 down to alpha_1^-1 = 33.66 even at M_Z (max shift 8.22 vs 15.20 needed). At intermediate scales, BOTH single-step dim-5 matches are excluded by Super-Kamiokande proton decay: SU(5) 24 at 10^13.64 GeV (tau_p = 7.1e+26 yr Excluded) and SU(5) 75 at 10^15.37 GeV (eps_75 = 0.018, tau_p = 10^33.81 yr < 10^34.38 yr Excluded), isolating D-broken SO(10) -> PS / LR as the unique surviving single-Killing-weight closure!"
   }
 }

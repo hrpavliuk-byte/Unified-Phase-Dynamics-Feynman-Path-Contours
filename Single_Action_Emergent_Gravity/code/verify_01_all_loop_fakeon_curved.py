@@ -131,7 +131,7 @@ def audit_4A_power_counting_and_pole_stability() -> dict:
         "omega_pure_gravity_formula": str(omega_pure),
         "loop_table": loop_table,
         "mixed_gravity_SM_theorem": (
-            "[DERIVED] With unregulated SM matter (k^-2) and Eq. (1) gravitons (k^-10), every mixed "
+            "Derived With unregulated SM matter (k^-2) and Eq. (1) gravitons (k^-10), every mixed "
             "gravity-matter diagram with I_g >= 1 internal graviton lines satisfies omega <= -3 < 0; "
             "only pure-SM renormalizable loops (I_g = 0) and L=1 pure-gravity (Lambda, R, R^2, C^2) diverge."
         ),
@@ -141,7 +141,7 @@ def audit_4A_power_counting_and_pole_stability() -> dict:
             "eps4_crit_float": float(eps4_crit),
             "sample_eps4_0p15_simple_poles": res_check,
             "verdict": (
-                "[DERIVED] Perturbative 1-loop R^2/C^2 counterterms (|eps_4| ~ 0.05-0.3 << 3.0792) "
+                "Derived Perturbative 1-loop R^2/C^2 counterterms (|eps_4| ~ 0.05-0.3 << 3.0792) "
                 "benevolently split the tree-level double poles +/- i M_UV^2 into four SIMPLE complex-conjugate "
                 "Anselmi fakeons strictly off the real axis — eliminating double-pole secular growth while "
                 "maintaining zero real Stelle ghosts up to |eps_4| < 16*sqrt(3)/9 = 3.0792!"
@@ -321,7 +321,7 @@ def audit_4B_explicit_2loop_and_3loop_integrals() -> dict:
         "measured_tail_slope_I2_vs_exact_m2": float(slope_2),
         "measured_tail_slope_I3_sunrise_vs_exact_m8": float(slope_3_sun),
         "verdict": (
-            "[DERIVED] Explicit 4D Euclidean evaluation of worst-case 10-derivative 2-loop sunset (omega=-2) "
+            "Derived Explicit 4D Euclidean evaluation of worst-case 10-derivative 2-loop sunset (omega=-2) "
             "and 3-loop sunrise & ladder integrals (omega=-8, 1-loop subgraph tail Lambda^-6) confirms rapid UV "
             "convergence to finite limits (relative tail 3.5e-6 at Lambda = 20 M_UV for L=3)."
         ),
@@ -440,7 +440,7 @@ def audit_4C_2loop_multi_threshold_fakeon_unitarity() -> dict:
         "max_fakeon_heavy_cut_residual": float(max(im_fakeon_heavy)),
         "phys_3graviton_cut_preserved": True,
         "verdict": (
-            "[DERIVED] With radiative pole splitting (eps_4 = 0.15), all three UV super-convergence sum rules "
+            "Derived With radiative pole splitting (eps_4 = 0.15), all three UV super-convergence sum rules "
             "hold to <= 1.1e-14, and both conjugate pairs share the exact degenerate pinch threshold "
             "s_th = 2.0185 M_UV^2. The Anselmi multi-threshold fakeon projection annihilates all unphysical "
             "2-loop heavy-fakeon cuts to 0.0 while preserving 100% of the physical 3-graviton Cutkosky cut "
@@ -504,7 +504,7 @@ def audit_4D_curved_space_propagator_stability(eps4_crit: float) -> dict:
         "core_safety_margin_R": float(eps4_crit / (3.0 / N_G)),
         "core_safety_margin_Lichnerowicz": float(eps4_crit / (2.0 / N_G)),
         "verdict": (
-            "[DERIVED] Because N_G = 48 shields M_UV = sqrt(48) M_Pl above the physical curvature ceiling "
+            "Derived Because N_G = 48 shields M_UV = sqrt(48) M_Pl above the physical curvature ceiling "
             "r_0 = 2 l_P, even at the maximum curvature of a regular black-hole de Sitter core "
             "(R_core / M_UV^2 = 1/16 = 0.0625), the curved-space shift lies 49.3x (73.9x for Lichnerowicz) "
             "below the ghost-collision threshold eps_4,crit = 16*sqrt(3)/9 = 3.0792: all four fakeon poles "

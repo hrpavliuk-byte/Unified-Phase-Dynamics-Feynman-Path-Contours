@@ -9,7 +9,7 @@ Zero numerology, strict scientific honesty, exact analytical + numerical ODE ver
           BOTH C_{mu nu rho sigma} === 0 AND Box R === 0 identically, so Eq. (1)'s UV polynomial
           C F_UV(Box) C - (1/3) R F_UV(Box) R vanishes identically on-shell!
         - Therefore I_E(S^4; Lambda) === -3 pi c^3 / (hbar G Lambda) === -S_dS(Lambda) EXACTLY!
-        - Proves strict [NO-GO] for fixing H_inf from ANY local bulk differential equation (unimodular /
+        - Proves strict Excluded for fixing H_inf from ANY local bulk differential equation (unimodular /
           flat-space WdW subtraction makes Lambda a radiatively stable integration constant, explaining
           nu_RVM === 0 to DESI DR2 precision while leaving its numerical value a global IR boundary constant).
   B4-B. Exact Holographic Entropy Budget, Padmanabhan Equipartition & CosMIn Information Audit:
@@ -118,7 +118,7 @@ def audit_B4A_euclidean_S4_action() -> dict:
             f"identically on-shell (residual {res_IE}), yielding I_E(S^4) === -S_dS = -{S_dS_val:.3e} "
             f"(N_cells = {N_cells_inf:.3e}). Flat-space WdW subtraction eliminates all 10^122.9 bulk UV loops, "
             f"making Lambda a radiatively stable unimodular integration constant (nu_RVM === 0), while proving "
-            f"[NO-GO] for fixing H_inf from ANY local bulk field equation. Hartle-Hawking |Psi_HH|^2 = exp(+S_dS) "
+            f"Excluded for fixing H_inf from ANY local bulk field equation. Hartle-Hawking |Psi_HH|^2 = exp(+S_dS) "
             f"exponentially favors the smallest positive Lambda permitted by causal structure formation!"
         ),
     }
@@ -380,7 +380,7 @@ def audit_B4C_weinberg_structure_window_upd() -> dict:
             "z_upd_2s": z_upd,
         },
         "verdict": (
-            f"[DERIVED] Exact nonlinear spherical collapse of Milky-Way halos (M=10^12 M_sun) proves that "
+            f"Derived Exact nonlinear spherical collapse of Milky-Way halos (M=10^12 M_sun) proves that "
             f"even with UPD's coupled a_0(Lambda) ~ sqrt(Lambda) boost, structure formation caps Lambda at "
             f"K_max(1s) = {bounds['UPD_coupled_a0_of_Lambda']['1sigma']['K_max_Lambda_over_Lambda_obs']:.1f}x, "
             f"K_max(2s) = {bounds['UPD_coupled_a0_of_Lambda']['2sigma']['K_max_Lambda_over_Lambda_obs']:.1f}x "

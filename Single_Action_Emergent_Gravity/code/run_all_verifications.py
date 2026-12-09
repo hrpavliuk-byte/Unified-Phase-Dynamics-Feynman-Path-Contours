@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Self-contained master verification runner for Single-Action Emergent Gravity v2.3.0.
+Self-contained master verification runner for Single-Action Emergent Gravity v2.4.0.
 Executes all 15 verification suites (verify_flagship_prd.py and verify_01..verify_14)
 using purely local paths inside this repository and checks exit codes.
 """

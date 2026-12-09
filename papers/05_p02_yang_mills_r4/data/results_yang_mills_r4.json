@@ -1,6 +1,6 @@
 {
   "paper": "Pavliuk_2026_Yang_Mills_R4",
-  "version": "5.0.0",
+  "version": "5.1.0",
   "concept_doi": "10.5281/zenodo.24315867",
   "uv_os2_audit": {
     "N_v_gluons": 8,
@@ -892,8 +892,8 @@
     "N_MK_decimations_r0_to_conf": 64.08666837951942,
     "F_vortex_at_1p5fm": 6.614157852803886e-06,
     "OS2_positive_at_physical_floor_r0": true,
-    "status_physical_a_eq_r0": "DERIVED_CLOSED_AT_PHYSICAL_FLOOR_r0",
-    "status_math_a_to_0": "OPEN_PURE_MATH_R4_IDEALIZATION"
+    "status_physical_a_eq_r0": "APPROXIMATE_MK_BLOCKING_WITNESS_AT_PHYSICAL_FLOOR_r0",
+    "status_math_a_to_0": "OPEN_MULTI_PLAQUETTE_CONTINUUM_CROSSOVER_BRIDGE"
   },
   "balaban_tomboulis_bridge": {
     "n_lattice_plaq_benchmarks": 16,

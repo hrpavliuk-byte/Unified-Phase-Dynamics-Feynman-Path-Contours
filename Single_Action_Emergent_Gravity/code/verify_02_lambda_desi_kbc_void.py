@@ -8,8 +8,8 @@ Zero numerology, exact numerical integration & authentic data likelihoods across
   7A. Cosmological Constant Lambda & DESI DR2 (2025) BAO + Planck theta_* Reconciliation:
       - Audits all 13 authentic published DESI DR2 BAO distances (arXiv:2503.14738, Table IV)
         plus Planck 2018 acoustic scale 100*theta_* = 1.04110 +/- 0.00031 against:
-          (1) Instantaneous Hubble tracking rho_Lambda ~ H(z)^2 (nu_RVM = Omega_Lambda = 0.685) -> [NO-GO];
-          (2) Naive running of IR Model-D integral nu_RVM = pi^2/45 = 0.2193 -> [NO-GO];
+          (1) Instantaneous Hubble tracking rho_Lambda ~ H(z)^2 (nu_RVM = Omega_Lambda = 0.685) -> Excluded;
+          (2) Naive running of IR Model-D integral nu_RVM = pi^2/45 = 0.2193 -> Excluded;
           (3) Exact Asymptotic de Sitter Horizon Attractor (Theorem 3): L_inf = c / (H_0 sqrt(Omega_Lambda))
               constant boundary invariant -> nu_RVM === 0, w === -1, Lambda = 3/L_inf^2 = 1.10e-52 m^-2;
           (4) Exact profiled 95% CL DESI DR2 + CMB bound on residual |nu_RVM|.
@@ -23,7 +23,7 @@ Zero numerology, exact numerical integration & authentic data likelihoods across
           (V2) Hubble-screened Eq. (1) (y_bg = 12 E(z), AND proves Pillar 6B local-H_loc screen stays
                100% screened inside expanding voids because H_loc > H(z) everywhere!);
           (V3) Cosmic-web EFE-screened Q_D (g_ext = 0.055 a_0, Haslbauer-Banik-Kroupa 2020 regime);
-          (V4) Pure Unscreened Q_D (g_ext = 0) -> proves strict mathematical Peano runaway [NO-GO]!
+          (V4) Pure Unscreened Q_D (g_ext = 0) -> proves strict mathematical Peano runaway Excluded!
   7C. Radial Expansion Profile H_0(r) & CosmicFlows-4 Bulk Flow Confrontation (SH0ES vs TRGB/JAGB vs Planck+DESI):
       - Quantifies exact Planck rarity needed to form KBC (delta = -0.20 to -0.46) and exact empirical fork
         between JWST TRGB/JAGB (~69.9 km/s/Mpc, compatible with Hubble-screened Eq. 1) vs SH0ES (73.04) + CF4!
@@ -260,14 +260,14 @@ def audit_7A_lambda_and_desi_dr2() -> dict:
         },
         "verdict": (
             f"[DERIVED + NO-GO + OPEN] Direct DESI DR2 (13 BAO) + Planck theta_* likelihood rules out "
-            f"instantaneous H(z)^2 vacuum tracking (nu=0.685) at {sig_instant:.0f} sigma [NO-GO] and naive "
-            f"Model-D running (nu=pi^2/45) at {sig_pi2_45:.0f} sigma [NO-GO], enforcing "
+            f"instantaneous H(z)^2 vacuum tracking (nu=0.685) at {sig_instant:.0f} sigma Excluded and naive "
+            f"Model-D running (nu=pi^2/45) at {sig_pi2_45:.0f} sigma Excluded, enforcing "
             f"nu_RVM in [{nu_lo_95:+.4f}, {nu_hi_95:+.4f}] (95% CL, |nu_RVM| <= {max(abs(nu_lo_95), abs(nu_hi_95)):.4f}). "
             f"Therefore UPD's holographic vacuum term MUST be anchored to the constant asymptotic future de Sitter "
             f"event horizon H_inf = H_0 sqrt(Omega_L) = {H_inf_km:.2f} km/s/Mpc (L_inf = {L_inf_Mpc:.0f} Mpc, nu_RVM===0, "
             f"w===-1, chi^2={fit_rigid['chi2_total']:.2f}/12 dof), satisfying exact Lambda = 12 pi^2 Omega_L (a_0/c^2)^2 "
             f"= {Lambda_dS:.3e} m^-2 (flat-space WdW subtracts 10^{log10_hierarchy:.1f} bulk UV loops; exact numerical "
-            f"value of the asymptotic boundary invariant H_inf remains [OPEN])."
+            f"value of the asymptotic boundary invariant H_inf remains Open)."
         ),
     }
 
@@ -284,7 +284,7 @@ def audit_7B_7C_kbc_supervoid_and_hubble_tension() -> dict:
       (V1) GR_LCDM
       (V2) UPD_Hubble_and_Hloc_screened (y_bg = 12 * max(H_loc/H_0, E(z)))
       (V3) UPD_EFE_void (cosmic-web tidal EFE g_ext = 0.055 a_0 * sqrt(1+z), HBK 2020 regime)
-      (V4) UPD_unscreened_void (g_ext = 0) -> proves exact Peano non-uniqueness runaway [NO-GO]!
+      (V4) UPD_unscreened_void (g_ext = 0) -> proves exact Peano non-uniqueness runaway Excluded!
     """
     R_v_Mpc = 300.0
     R_v_m = R_v_Mpc * MPC_M
@@ -380,7 +380,7 @@ def audit_7B_7C_kbc_supervoid_and_hubble_tension() -> dict:
     check_z9 = run_void_ode("UPD_Hubble_and_Hloc_screened", 3.0, z_i=9.0)
     z_init_rel_diff = abs(check_z1000["H0_loc"] - check_z9["H0_loc"]) / check_z9["H0_loc"]
 
-    # 2. Prove Peano spontaneous-emptying [NO-GO] for zero-EFE unscreened Q_D (even nu = 1e-5 sigma!)
+    # 2. Prove Peano spontaneous-emptying Excluded for zero-EFE unscreened Q_D (even nu = 1e-5 sigma!)
     peano_z9 = run_void_ode("UPD_unscreened_void", 1e-5, z_i=9.0)
     peano_z1000 = run_void_ode("UPD_unscreened_void", 1e-5, z_i=1000.0)
 
@@ -480,7 +480,7 @@ def audit_7B_7C_kbc_supervoid_and_hubble_tension() -> dict:
         "verdict": (
             f"[DERIVED + NO-GO + OPEN] Exact Planck-normalized nonlinear spherical void evolution "
             f"(sigma(300 Mpc) = {sigma_300:.4f}) establishes three sharp theorems: "
-            f"(1) [NO-GO] Zero-EFE unscreened Q_D (g_ext=0) suffers mathematical Peano non-uniqueness "
+            f"(1) Excluded Zero-EFE unscreened Q_D (g_ext=0) suffers mathematical Peano non-uniqueness "
             f"(even a 10^-5 sigma seed spontaneously empties to delta={peano_z9['delta_0_final']:.2f} from z=9 "
             f"and {peano_z1000['delta_0_final']:.2f} from z=1000), proving a non-zero background/external screen is mandatory; "
             f"(2) [DERIVED + NO-GO] Inside expanding voids H_loc > H(z) everywhere (min H_loc/H_bg = "
@@ -488,7 +488,7 @@ def audit_7B_7C_kbc_supervoid_and_hubble_tension() -> dict:
             f"local-H_loc decoupling stay 100% screened and match GR identically: a 3-sigma Planck void reaches only "
             f"delta={run_scr_3sig['delta_0_final']:.2f}, H_0^loc={run_scr_3sig['H0_loc']:.2f} km/s/Mpc (matching JWST "
             f"TRGB/JAGB 69.85+/-1.75 at {tens_scr3_trgb:.2f} sigma), while hitting SH0ES 73.04 requires an impossible "
-            f"{shoes_scr_run['nu_planck_sigma']:.1f}-sigma Planck fluctuation [NO-GO]; "
+            f"{shoes_scr_run['nu_planck_sigma']:.1f}-sigma Planck fluctuation Excluded; "
             f"(3) [MODEL / EMPIRICAL FORK] Dropping to cosmic-web EFE (g_ext = 0.055 a_0 after z=9, HBK 2020 regime) "
             f"grows an ordinary {shoes_efe_run['nu_planck_sigma']:.2f}-sigma Planck fluctuation into a real KBC void "
             f"(delta={shoes_efe_run['delta_0_final']:.2f}) hitting exact SH0ES H_0^loc = 73.04 km/s/Mpc and boosting "
@@ -529,8 +529,8 @@ def build_master_synthesis(res7: dict) -> dict:
                 "on u(1)+su(2)+su(3)+so(3,1); exact 4D Dashen-Gross tadpole shifts (0, +3.49, +5.88)."
             ),
             "no_go_boundaries": (
-                "2-loop SU(3) NGFP [NO-GO]; Sakharov a_2 [NO-GO]; single-group Bennett-Nielsen [NO-GO] (4.4x-6.8x); "
-                "all 5 single-stiffness Psi[Sigma] canonical representations fail 0.12% QCD precision by 53x-370x [NO-GO]."
+                "2-loop SU(3) NGFP Excluded; Sakharov a_2 Excluded; single-group Bennett-Nielsen Excluded (4.4x-6.8x); "
+                "all 5 single-stiffness Psi[Sigma] canonical representations fail 0.12% QCD precision by 53x-370x Excluded."
             ),
             "remaining_open": "Microscopic origin of distinct Killing weights on u(1)+su(2)+su(3) at mu_floor (0.12% QCD target).",
         },
@@ -544,8 +544,8 @@ def build_master_synthesis(res7: dict) -> dict:
                 "testable DUNE/Hyper-K cos(delta_PMNS) > 0 bias (60-67%, 2.39x) & LEGEND-1000 m_bb = 2.59 [1.37, 3.78] meV."
             ),
             "no_go_boundaries": (
-                "Single 4-simplex [NO-GO]; single-Higgs |M|=3 CKM [NO-GO]; light algebraic 1/r^2 kernel [NO-GO]; "
-                "thermal leptogenesis at M_1=mu_12 [NO-GO] (10^-1023); sign(epsilon_1) does NOT lock sign(sin delta_PMNS) [NO-GO] (48-51%)."
+                "Single 4-simplex Excluded; single-Higgs |M|=3 CKM Excluded; light algebraic 1/r^2 kernel Excluded; "
+                "thermal leptogenesis at M_1=mu_12 Excluded (10^-1023); sign(epsilon_1) does NOT lock sign(sin delta_PMNS) Excluded (48-51%)."
             ),
             "remaining_open": "Exact microscopic sign of Voronoi complex structure Re(tau) = +/-1/2 (fixing sign of sin delta_PMNS).",
         },
@@ -558,8 +558,8 @@ def build_master_synthesis(res7: dict) -> dict:
                 "(r = 0.0023-0.0025, -1.1 sigma ACT DR6), separated from cubic R^3 (n_s=0.9766, r=0.00485) by CMB-S4 at 5.1 sigma."
             ),
             "no_go_boundaries": (
-                "Shift symmetry forbids radiative xi_Theta (beta_xi(0) === 0 [NO-GO]); conformal xi_Theta=1/6 over-damps by 10^-18 [NO-GO]; "
-                "Eq.(1) R Box R inflationary correction is 1.2e-27 [NO-GO]."
+                "Shift symmetry forbids radiative xi_Theta (beta_xi(0) === 0 Excluded); conformal xi_Theta=1/6 over-damps by 10^-18 Excluded; "
+                "Eq.(1) R Box R inflationary correction is 1.2e-27 Excluded."
             ),
             "remaining_open": "First-principles derivation of bare curvature coupling xi_Theta = 0.0651 (or initial phi_0 < M_Pl,red).",
         },
@@ -583,7 +583,7 @@ def build_master_synthesis(res7: dict) -> dict:
                 "non-local F_UV(Box) transition reproduces Boltzmann reflectivity |R_core| = exp(-pi|omega-m Omega_H|/kappa_+) "
                 "(err 2.5e-6), superradiantly stable up to a_*=0.998; echo SNR: LIGO O4=4.2, ET=36.3, LISA=181.5."
             ),
-            "no_go_boundaries": "Constant spin-independent |R_core| > 0.648 fails superradiant stability [NO-GO]; axis NEC must violate locally inside r < 0.88 M (Torres-Fayos).",
+            "no_go_boundaries": "Constant spin-independent |R_core| > 0.648 fails superradiant stability Excluded; axis NEC must violate locally inside r < 0.88 M (Torres-Fayos).",
             "remaining_open": "Full 3+1D dynamical Kerr gravitational collapse into Closure III-Kerr interior.",
         },
         {
@@ -595,7 +595,7 @@ def build_master_synthesis(res7: dict) -> dict:
                 "lifting JWST collapse to z=10.5 (3s, GN-z11) and z=15.5 (4.5s, >JADES-z14); 3D QUMOND Bullet merger yields "
                 "Delta_(kappa-X)=175 kpc, Delta_(kappa-gal)=34 kpc, (v/c)^2=3.0e-4; BBH inspiral agrees with GR to >34 orders."
             ),
-            "no_go_boundaries": "Unscreened dynamic a_0(z)=cH(z)/(2pi) collapses catastrophically at z=460 [NO-GO]; unscreened const a_0 collapses too early at z=30.5 [NO-GO].",
+            "no_go_boundaries": "Unscreened dynamic a_0(z)=cH(z)/(2pi) collapses catastrophically at z=460 Excluded; unscreened const a_0 collapses too early at z=30.5 Excluded.",
             "remaining_open": "Full 3D adaptive-mesh cosmological simulation implementing local-H_loc screening on both halos and voids.",
         },
         {
@@ -609,10 +609,10 @@ def build_master_synthesis(res7: dict) -> dict:
                 f"grows an ordinary {ta['EFE_SH0ES_required_Planck_sigma']:.2f}-sigma Planck seed into a KBC void hitting exact SH0ES 73.04 km/s/Mpc."
             ),
             "no_go_boundaries": (
-                f"Instantaneous H(z)^2 tracking [NO-GO] ({a7A['instantaneous_H2_tracking_nu0685']['exclusion_sigma_vs_nu0']:.0f} sigma); "
-                f"Model-D nu=pi^2/45 running [NO-GO] ({a7A['naive_IR_ModelD_running_pi2_45']['exclusion_sigma_vs_nu0']:.0f} sigma); "
-                f"Zero-EFE unscreened Q_D void suffers Peano spontaneous runaway [NO-GO]; Hubble/H_loc-screened Eq.(1) needs "
-                f"an impossible {ta['Hubble_screened_SH0ES_required_Planck_sigma']:.1f}-sigma Planck void to hit SH0ES 73.04 [NO-GO]."
+                f"Instantaneous H(z)^2 tracking Excluded ({a7A['instantaneous_H2_tracking_nu0685']['exclusion_sigma_vs_nu0']:.0f} sigma); "
+                f"Model-D nu=pi^2/45 running Excluded ({a7A['naive_IR_ModelD_running_pi2_45']['exclusion_sigma_vs_nu0']:.0f} sigma); "
+                f"Zero-EFE unscreened Q_D void suffers Peano spontaneous runaway Excluded; Hubble/H_loc-screened Eq.(1) needs "
+                f"an impossible {ta['Hubble_screened_SH0ES_required_Planck_sigma']:.1f}-sigma Planck void to hit SH0ES 73.04 Excluded."
             ),
             "remaining_open": "Exact numerical value of asymptotic horizon constant H_inf (Omega_Lambda), and empirical fork between JWST TRGB (~70) vs SH0ES (~73).",
         },
@@ -824,7 +824,7 @@ def main() -> None:
     print(f"7A. DESI DR2 (13 BAO) + Planck theta_*: rigid nu=0 chi2={r7A['rigid_dS_attractor_nu0']['chi2_total']:.2f} "
           f"(H0={r7A['rigid_dS_attractor_nu0']['H0_best']:.2f}, Om={r7A['rigid_dS_attractor_nu0']['Om_best']:.4f})")
     print(f"    95% CL bound: nu_RVM in [{ps['nu_95CL_low']:+.4f}, {ps['nu_95CL_high']:+.4f}] (|nu| <= {ps['max_abs_nu_95CL']:.4f})")
-    print(f"    [NO-GO] Model-D nu=pi^2/45 excluded at {r7A['naive_IR_ModelD_running_pi2_45']['exclusion_sigma_vs_nu0']:.1f} sigma | "
+    print(f"    Excluded Model-D nu=pi^2/45 excluded at {r7A['naive_IR_ModelD_running_pi2_45']['exclusion_sigma_vs_nu0']:.1f} sigma | "
           f"Instant H(z)^2 (nu=0.685) excluded at {r7A['instantaneous_H2_tracking_nu0685']['exclusion_sigma_vs_nu0']:.1f} sigma")
     ds = r7A["asymptotic_dS_horizon_closure"]
     print(f"    Asymptotic dS_4: H_inf={ds['H_inf_km_s_Mpc']:.2f} km/s/Mpc, L_inf={ds['L_inf_Mpc']:.0f} Mpc, "
@@ -832,7 +832,7 @@ def main() -> None:
     print(f"7B. Planck sigma(300 Mpc) = {r7B['Planck_sigma_300Mpc']:.4f} | z_i=1000 vs z_i=9 rel diff = {r7B['z_init_equivalence_rel_diff']:.2e}")
     p9 = r7B["peano_unscreened_nogo"]["z_i_9_seed_1e_5_sigma"]
     p1k = r7B["peano_unscreened_nogo"]["z_i_1000_seed_1e_5_sigma"]
-    print(f"    [NO-GO] Peano zero-EFE runaway (1e-5 sigma seed): z_i=9 -> delta={p9['delta_0_final']:.3f}, H0={p9['H0_loc']:.2f} | z_i=1000 -> delta={p1k['delta_0_final']:.3f}, H0={p1k['H0_loc']:.2f}")
+    print(f"    Excluded Peano zero-EFE runaway (1e-5 sigma seed): z_i=9 -> delta={p9['delta_0_final']:.3f}, H0={p9['H0_loc']:.2f} | z_i=1000 -> delta={p1k['delta_0_final']:.3f}, H0={p1k['H0_loc']:.2f}")
     bmk = r7B["benchmarks"]
     for label, key in [
         ("Hubble/H_loc-screened (3.0s Planck) ", "Hubble_screened_3sigma"),
@@ -843,7 +843,7 @@ def main() -> None:
         d = bmk[key]
         print(f"    - {label}: nu={d['nu_planck_sigma']:4.2f}s -> delta={d['delta_0_final']:+.3f}, H0_loc={d['H0_loc']:5.2f} (dH0=+{d['Delta_H0']:4.2f}), v_out(200)={d['v_out_200Mpc_km_s']:5.0f} km/s")
     ta = r7B["tension_audit"]
-    print(f"7C. SH0ES exact match rarity: Hubble-screened = {ta['Hubble_screened_SH0ES_required_Planck_sigma']:.1f} sigma [NO-GO] | EFE Q_D = {ta['EFE_SH0ES_required_Planck_sigma']:.2f} sigma")
+    print(f"7C. SH0ES exact match rarity: Hubble-screened = {ta['Hubble_screened_SH0ES_required_Planck_sigma']:.1f} sigma Excluded | EFE Q_D = {ta['EFE_SH0ES_required_Planck_sigma']:.2f} sigma")
     print(f"    Tension: global vs SH0ES = {ta['SH0ES_vs_global_sigma']:.2f}s | 3s screened vs SH0ES = {ta['SH0ES_vs_Hubble_screened_3sigma']:.2f}s | vs TRGB = {ta['TRGB_vs_Hubble_screened_3sigma']:.2f}s")
     print(f"7D. Master 7-Problem Synthesis saved ({syn['problems_verified']} problems verified).")
     print(f"SAVED: {out_json} | {png_path}")

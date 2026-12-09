@@ -126,7 +126,7 @@ def find_pairs(cat, M_G, ms_interp, ra_shift_deg=0.0):
         p1, p2 = [], []
         for idx, nbrs in enumerate(lst):
             for j in nbrs:
-                if j != idx:
+                if j > idx:
                     p1.append(idx); p2.append(j)
         if not p1:
             return None
@@ -173,8 +173,10 @@ def find_pairs(cat, M_G, ms_interp, ra_shift_deg=0.0):
 
     dec_m = 0.5 * (dec1 + dec2)
     pmra_m, pmdec_m = 0.5 * (pmra1 + pmra2), 0.5 * (pmdec1 + pmdec2)
-    dpmra_persp = (pmdec_m * np.sin(dec_m) * dra) - (rv_sys * p_bar * dra * np.cos(dec_m) / (K_V * 1000.0))
-    dpmdec_persp = -(pmra_m * np.sin(dec_m) * dra) - (rv_sys * p_bar * ddec / (K_V * 1000.0))
+    # Exact perspective correction in mas/yr: with p_bar in mas, rv_sys in km/s, dra/ddec in rad,
+    # dv_persp = -rv_sys * dtheta [km/s] converts to mas/yr via p_bar / K_V.
+    dpmra_persp = (pmdec_m * np.sin(dec_m) * dra) - (rv_sys * p_bar * dra * np.cos(dec_m) / K_V)
+    dpmdec_persp = -(pmra_m * np.sin(dec_m) * dra) - (rv_sys * p_bar * ddec / K_V)
     dpmra = (pmra2 - pmra1) - dpmra_persp
     dpmdec = (pmdec2 - pmdec1) - dpmdec_persp
     dpm = np.hypot(dpmra, dpmdec)
@@ -665,7 +667,7 @@ def main():
     (P09_DIR / "table_gaia_dr4_bins.tex").write_text("\n".join(bin_table_lines) + "\n", encoding="utf-8")
     (P09_DIR / "numbers_gaia_dr4.tex").write_text(tex_macros, encoding="utf-8")
 
-    # Generate publication-grade 2x2 figure directly into P09 folder AND Desktop!
+    # Generate publication-grade 2x2 figure directly into manuscript root folder!
     fig, axes = plt.subplots(2, 2, figsize=(14.0, 9.8), dpi=160)
     fig.patch.set_facecolor("#FFFFFF")
 

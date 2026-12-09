@@ -148,7 +148,7 @@ def audit_6A_adm_and_hyperbolicity() -> dict:
             "strictly_hyperbolic_and_causal": bool(min(cs2_grid) > 0.0 and max(cs2_grid) <= DELTA_0 + 1e-12),
         },
         "verdict": (
-            "[DERIVED] Exact symbolic 4D ADM verification confirms a_0 === 0 and a_i === partial_i ln(alpha) "
+            "Derived Exact symbolic 4D ADM verification confirms a_0 === 0 and a_i === partial_i ln(alpha) "
             "to ALL nonlinear orders in time-dependent curved metrics (zero residual). Across all nonlinear "
             "overdensities, K_kin > 0 and 0 < c_s^2/c^2 <= 10^-6 (c_s <= 300 km/s << c), ensuring strong "
             "hyperbolicity without ghosts, gradient instabilities, or superluminal shocks."
@@ -329,7 +329,7 @@ def audit_6B_nonlinear_spherical_collapse_jwst() -> dict:
         "trajectories_3sigma": traj_3sig,
         "verdict": (
             f"[DERIVED + NO-GO] Exact nonlinear spherical collapse (M_h = 10^10.5 M_sun, 3-sigma Planck peak) "
-            f"proves: (1) [NO-GO] Unscreened dynamic a_0(z)=cH(z)/(2pi) suffers catastrophic Dark-Ages collapse "
+            f"proves: (1) Excluded Unscreened dynamic a_0(z)=cH(z)/(2pi) suffers catastrophic Dark-Ages collapse "
             f"at z={z_dyn_3:.1f} (and unscreened fixed a_0 collapses too early at z={z_un_3:.1f}), proving high-z "
             f"background screening is mandatory; (2) Permanent Hubble-screened Eq. (1) matches LCDM (z={z_lcdm_3:.2f}); "
             f"(3) Parameter-free local expansion decoupling y_bg = 12*max(H_loc/H_0, 0) preserves linear S_8=0.834 "
@@ -497,7 +497,7 @@ def audit_6C_dynamical_bullet_merger() -> dict:
         "dynamical_offset_kappa_to_galaxies_kpc": float(offset_kap_gal_obs),
         "nonstatic_correction_v2_over_c2": float(nonstatic_v2_c2),
         "verdict": (
-            f"[DERIVED] Time-dependent nonlinear Q_D Bullet Cluster merger (v_pass = {v_pass_km_s:.0f} km/s) "
+            f"Derived Time-dependent nonlinear Q_D Bullet Cluster merger (v_pass = {v_pass_km_s:.0f} km/s) "
             f"reaches the observed {sep_clusters_kpc[idx_obs]:.0f} kpc separation at t = +{t_obs_Gyr:.2f} Gyr "
             f"post-passage. Exact 3D QUMOND LOS-integrated divergence div(nu_D g_N)/(4pi G) dynamically yields "
             f"lensing-to-X-ray decoupling Delta_{{kappa-X}} = {offset_kap_X_obs:.0f} kpc while locking lensing within "
@@ -547,7 +547,7 @@ def audit_6D_bbh_merger_decoupling() -> dict:
         "cosh_dust_dipole_ratio_muK_rs_sq": float(cosh_dust_coupling),
         "uv_fakeon_shift_f_over_MUV_pow4": float(uv_shift),
         "verdict": (
-            f"[DERIVED] During relativistic 60 M_sun BBH merger (ISCO f = {f_isco_Hz:.1f} Hz), IR Q_D is "
+            f"Derived During relativistic 60 M_sun BBH merger (ISCO f = {f_isco_Hz:.1f} Hz), IR Q_D is "
             f"screened by 10^({log10_qd_screen:.2e}), cosh-dust dipole radiation is suppressed by "
             f"(mu_K r_s)^2 = {cosh_dust_coupling:.2e}, and UV fakeon dispersion by {uv_shift:.2e}: "
             "dynamical inspiral/merger waveforms agree with GR to >34 orders of magnitude!"

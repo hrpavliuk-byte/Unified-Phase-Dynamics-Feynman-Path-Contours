@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Experimentum Crucis 1 (Version 6.0.0) -- Permanent Concept DOI: 10.5281/zenodo.24339964
-Unified Phase Dynamics of Feynman Path Contours (Core Treatise DOI: 10.5281/zenodo.24747001)
+Experimentum Crucis 1 (Version 6.1.0) -- Permanent Concept DOI: 10.5281/zenodo.24339964
+Unified Phase Dynamics of Feynman Path Contours (Core Treatise v2.4.0 DOI: 10.5281/zenodo.24747001)
 
 Self-contained, strictly portable numerical verification engine (works in both
 structured code/+data/ and flat single-directory layouts).
@@ -17,8 +17,8 @@ Computes and reproduces:
   Part C: Seven-bound empirical safety audit of the optional colored non-Markovian
           gravitational-collapse extension (Gran Sasso HPGe, XENONnT keV X-rays,
           Earth geothermal heat, dissipative friction, Vinante cantilever,
-          Bild/Fadel sapphire cat, LISA Pathfinder), plus formal retirement audit
-          of the 81.1 nm 28Si mass erratum and v5.0.0 static 192Os/208Pb traps.
+          Bild/Fadel sapphire cat, LISA Pathfinder), plus quantitative exclusion audit
+          of sub-micron optical 28Si spheres and static 192Os/208Pb magnetic traps.
 
 Outputs:
   - data/results_experimentum_crucis_1.json (or sibling JSON in flat mode)
@@ -69,8 +69,8 @@ RHO_PB208 = 11340.0                  # kg/m^3 (208Pb, Type-I Bc = 80.3 mT)
 RHO_SI28 = 2329.0                    # kg/m^3 (28Si, dielectric)
 T_CRYO_K = 0.010                     # 10 mK
 P_XHV_MBAR = 1.0e-16                 # 10^-16 mbar
-P_LEGACY_MBAR = 1.0e-14              # 10^-14 mbar
-TAU_TARGET_S = 0.010                 # 10.0 ms historical collapse reference
+P_OPTICAL_MBAR = 1.0e-14             # 10^-14 mbar optical benchmark vacuum
+TAU_TARGET_S = 0.010                 # 10.0 ms millisecond collapse benchmark
 ARNDT_INTERF_RECORD_AMU = 1.7e5      # Current matter-wave interferometry mass record
 
 
@@ -355,24 +355,24 @@ def audit_seven_empirical_bounds() -> dict:
     }
 
 
-def audit_legacy_erratum_and_retired_benchmarks() -> dict:
+def audit_excluded_trap_benchmarks() -> dict:
     """
-    Explicit erratum audit of the retired 81.1 nm 28Si nanosphere
-    (M = 5.204e-18 kg = 3.134e9 amu, not 3.134e12 amu) and historical
-    idealized gas-only ratios for retired v5.0.0 sub-micron targets.
+    Quantitative exclusion audit of sub-micron optical 28Si nanospheres
+    (R = 81.1 nm, M = 5.204e-18 kg = 3.134e9 amu) and static sub-micron
+    192Os/208Pb superconducting magnetic-levitation targets.
     """
-    M_leg = 5.204e-18
-    M_leg_amu = M_leg / U_AMU
-    R_leg = (3.0 * M_leg / (4.0 * math.pi * RHO_SI28)) ** (1.0 / 3.0)
-    N_si_leg = M_leg / M_SI28_ATOM
+    M_si81 = 5.204e-18
+    M_si81_amu = M_si81 / U_AMU
+    R_si81 = (3.0 * M_si81 / (4.0 * math.pi * RHO_SI28)) ** (1.0 / 3.0)
+    N_si81 = M_si81 / M_SI28_ATOM
 
-    dE_sphere_leg = 1.2 * G_N * (M_leg ** 2) / R_leg
-    tau_sphere_leg_s = HBAR / dE_sphere_leg
+    dE_sphere_si81 = 1.2 * G_N * (M_si81 ** 2) / R_si81
+    tau_sphere_si81_s = HBAR / dE_sphere_si81
 
-    dE_nuc_leg = N_si_leg * 1.2 * G_N * (M_SI28_ATOM ** 2) / R_LOC_M
-    tau_nuc_leg_s = HBAR / dE_nuc_leg
+    dE_nuc_si81 = N_si81 * 1.2 * G_N * (M_SI28_ATOM ** 2) / R_LOC_M
+    tau_nuc_si81_s = HBAR / dE_nuc_si81
 
-    delta_C_unitary = G_N * M_leg / (R_leg * (C ** 2))
+    delta_C_unitary = G_N * M_si81 / (R_si81 * (C ** 2))
 
     # 28Si microsphere required for tau_coll = 10.0 ms
     R_si_asym = radius_for_tau_dp(RHO_SI28, TAU_TARGET_S, f_geom=1.2)
@@ -384,25 +384,25 @@ def audit_legacy_erratum_and_retired_benchmarks() -> dict:
     M_si_touch_amu = M_si_touch_kg / U_AMU
 
     # Idealized gas-only collision rate at 1e-14 mbar for touching 28Si microsphere
-    P_Pa_leg = P_LEGACY_MBAR * 100.0
-    g_gas_si14 = (4.0 * math.pi * (R_si_touch ** 2) * P_Pa_leg) / math.sqrt(2.0 * math.pi * M_HE4 * K_B * T_CRYO_K)
+    P_Pa_opt = P_OPTICAL_MBAR * 100.0
+    g_gas_si14 = (4.0 * math.pi * (R_si_touch ** 2) * P_Pa_opt) / math.sqrt(2.0 * math.pi * M_HE4 * K_B * T_CRYO_K)
     g_env_si14 = g_gas_si14 + 1.0e-2 + 1.0e-6 + 100.0 * math.pi * (R_si_touch ** 2) + 1.0e-3
     snr_si14 = (1.0 / TAU_TARGET_S) / g_env_si14
 
-    # Historical v5.0.0 gas-only 192Os reference (omitting surface spins)
-    R_os_ret = radius_for_tau_dp(RHO_OS192, TAU_TARGET_S, f_geom=0.7)
-    M_os_ret_amu = ((4.0 / 3.0) * math.pi * (R_os_ret ** 3) * RHO_OS192) / U_AMU
-    g_gas_os_v5 = (4.0 * math.pi * (R_os_ret ** 2) * (P_XHV_MBAR * 100.0)) / math.sqrt(
+    # Idealized gas-only static 192Os reference (omitting surface spins)
+    R_os_stat = radius_for_tau_dp(RHO_OS192, TAU_TARGET_S, f_geom=0.7)
+    M_os_stat_amu = ((4.0 / 3.0) * math.pi * (R_os_stat ** 3) * RHO_OS192) / U_AMU
+    g_gas_os_stat = (4.0 * math.pi * (R_os_stat ** 2) * (P_XHV_MBAR * 100.0)) / math.sqrt(
         2.0 * math.pi * M_HE4 * K_B * T_CRYO_K
     )
 
     return {
-        "legacy_M_kg": M_leg,
-        "legacy_M_amu_exact": M_leg_amu,
-        "legacy_R_nm": R_leg * 1e9,
-        "legacy_N_Si_atoms": N_si_leg,
-        "legacy_tau_uniform_sphere_s": tau_sphere_leg_s,
-        "legacy_tau_incoherent_nuclear_s": tau_nuc_leg_s,
+        "Si28_81nm_M_kg": M_si81,
+        "Si28_81nm_M_amu": M_si81_amu,
+        "Si28_81nm_R_nm": R_si81 * 1e9,
+        "Si28_81nm_N_Si_atoms": N_si81,
+        "Si28_81nm_tau_uniform_sphere_s": tau_sphere_si81_s,
+        "Si28_81nm_tau_incoherent_nuclear_s": tau_nuc_si81_s,
         "unitary_core_DeltaC_81nm": delta_C_unitary,
         "Si28_asymptotic_R_um": R_si_asym * 1e6,
         "Si28_asymptotic_M_kg": M_si_asym_kg,
@@ -410,10 +410,10 @@ def audit_legacy_erratum_and_retired_benchmarks() -> dict:
         "Si28_touching_R_um": R_si_touch * 1e6,
         "Si28_touching_M_kg": M_si_touch_kg,
         "Si28_touching_M_amu": M_si_touch_amu,
-        "Si28_legacy_1e14_SNR": snr_si14,
-        "retired_v5_Os192_R_nm": R_os_ret * 1e9,
-        "retired_v5_Os192_M_amu": M_os_ret_amu,
-        "retired_v5_Os192_gas_s_inv": g_gas_os_v5,
+        "Si28_optical_1e14_SNR": snr_si14,
+        "excluded_static_Os192_R_nm": R_os_stat * 1e9,
+        "excluded_static_Os192_M_amu": M_os_stat_amu,
+        "excluded_static_Os192_gas_s_inv": g_gas_os_stat,
     }
 
 
@@ -461,8 +461,8 @@ def main() -> None:
     configs = [
         eval_qgem_config("0.43 mg magnet (100 Hz, d=10 x_zpf)", RHO_PB208, R_mm, 10.0 * xzpf_mm, 1.0e-3, 0.050),
         eval_qgem_config("0.43 mg magnet (d=10 nm, 1e-18 mbar)", RHO_PB208, R_mm, 10.0e-9, 1.0e-3, 0.050, P_mbar=1e-18),
-        eval_qgem_config("Sub-micron 192Os (retired, R=479 nm, B_op=4 mT)", RHO_OS192, 479e-9, 958e-9, 10.96e-6, 0.004),
-        eval_qgem_config("Sub-micron 208Pb (retired, R=631 nm, B_op=50 mT)", RHO_PB208, 631e-9, 1262e-9, 12.0e-6, 0.050),
+        eval_qgem_config("Sub-micron 192Os (excluded, R=479 nm, B_op=4 mT)", RHO_OS192, 479e-9, 958e-9, 10.96e-6, 0.004),
+        eval_qgem_config("Sub-micron 208Pb (excluded, R=631 nm, B_op=50 mT)", RHO_PB208, 631e-9, 1262e-9, 12.0e-6, 0.050),
         eval_qgem_config("Excluded plate case: 208Pb R=5 um, D=80 um", RHO_PB208, 5.0e-6, 10.0e-6, 80.0e-6, 0.050),
         eval_qgem_config("Optimal unshielded 208Pb: R=8 um, D=200 um", RHO_PB208, 8.0e-6, 16.0e-6, 200.0e-6, 0.050),
         eval_qgem_config("Larger unshielded 208Pb: R=10 um, D=240 um", RHO_PB208, 10.0e-6, 20.0e-6, 240.0e-6, 0.050),
@@ -507,17 +507,17 @@ def main() -> None:
     trl_gap_decades_pb8 = math.log10(flagB["M_amu"] / ARNDT_INTERF_RECORD_AMU)
 
     # =========================================================================
-    # PART C: SEVEN-BOUND SAFETY AUDIT & LEGACY ERRATUM RETIREMENT
+    # PART C: SEVEN-BOUND SAFETY AUDIT & PHYSICAL EXCLUSION OF CANDIDATE TRAPS
     # =========================================================================
     b7 = audit_seven_empirical_bounds()
-    leg = audit_legacy_erratum_and_retired_benchmarks()
+    excl = audit_excluded_trap_benchmarks()
 
     # =========================================================================
     # WRITE COMPLETE JSON RECORD
     # =========================================================================
     res_json = {
         "paper": "Pavliuk_2026_Experimentum_Crucis_1",
-        "version": "6.0.0",
+        "version": "6.1.0",
         "concept_doi": "10.5281/zenodo.24339964",
         "treatise_concept_doi": "10.5281/zenodo.24747001",
         "solid_state_flux_noise": {
@@ -542,7 +542,7 @@ def main() -> None:
             "mass_gap_decades_Pb8_vs_Arndt": round(trl_gap_decades_pb8, 1),
         },
         "seven_empirical_bounds": b7,
-        "legacy_erratum_and_retired_benchmarks": leg,
+        "excluded_trap_benchmarks": excl,
     }
     json_path = data_dir / "results_experimentum_crucis_1.json"
     json_path.write_text(json.dumps(res_json, indent=2) + "\n", encoding="utf-8")
@@ -625,7 +625,7 @@ def main() -> None:
         ("ecVarTenCpPhase", f"{var10['cp_phase_ratio']:.2f}"),
         ("ecVarTenBres", f"{var10['B_res_1pct_nT']:.2f}"),
         ("ecVarTenSxHun", f"{var10['sx_100um_nm_rtHz']:.4f}"),
-        # Part C: Seven-bound empirical safety audit & legacy erratum
+        # Part C: Seven-bound empirical safety audit & excluded trap benchmarks
         ("ecRLocFm", f"{R_LOC_M * 1e15:.0f}"),
         ("ecOmegaC", "10^{6}"),
         ("ecTN", f"{T_NOISE_K:.4f}"),
@@ -644,20 +644,20 @@ def main() -> None:
         ("ecEarthMarkovEx", sci_tex(diag["earth_markov_excess"], 2)),
         ("ecOmegaCMaxEarth", sci_tex(diag["omega_c_max_earth_lorentz_rad_s"], 2)),
         ("ecOmegaCMaxXenon", sci_tex(diag["omega_c_max_xenonnt_lorentz_rad_s"], 2)),
-        ("ecLegRnm", f"{leg['legacy_R_nm']:.1f}"),
-        ("ecLegMamu", sci_tex(leg["legacy_M_amu_exact"], 3)),
-        ("ecLegNSi", sci_tex(leg["legacy_N_Si_atoms"], 2)),
-        ("ecLegTauSphere", f"{leg['legacy_tau_uniform_sphere_s']:.0f}"),
-        ("ecLegTauNuc", sci_tex(leg["legacy_tau_incoherent_nuclear_s"], 2)),
-        ("ecLegDeltaC", sci_tex(leg["unitary_core_DeltaC_81nm"], 2)),
-        ("ecSiAsymRUm", f"{leg['Si28_asymptotic_R_um']:.3f}"),
-        ("ecSiAsymMamu", sci_tex(leg["Si28_asymptotic_M_amu"], 2)),
-        ("ecSiTouchRUm", f"{leg['Si28_touching_R_um']:.3f}"),
-        ("ecSiTouchMamu", sci_tex(leg["Si28_touching_M_amu"], 2)),
-        ("ecSiSNRLegacy", f"{leg['Si28_legacy_1e14_SNR']:.2f}"),
-        ("ecRetOsR", f"{leg['retired_v5_Os192_R_nm']:.1f}"),
-        ("ecRetOsMamu", sci_tex(leg["retired_v5_Os192_M_amu"], 2)),
-        ("ecRetOsGas", f"{leg['retired_v5_Os192_gas_s_inv']:.2f}"),
+        ("ecLegRnm", f"{excl['Si28_81nm_R_nm']:.1f}"),
+        ("ecLegMamu", sci_tex(excl["Si28_81nm_M_amu"], 3)),
+        ("ecLegNSi", sci_tex(excl["Si28_81nm_N_Si_atoms"], 2)),
+        ("ecLegTauSphere", f"{excl['Si28_81nm_tau_uniform_sphere_s']:.0f}"),
+        ("ecLegTauNuc", sci_tex(excl["Si28_81nm_tau_incoherent_nuclear_s"], 2)),
+        ("ecLegDeltaC", sci_tex(excl["unitary_core_DeltaC_81nm"], 2)),
+        ("ecSiAsymRUm", f"{excl['Si28_asymptotic_R_um']:.3f}"),
+        ("ecSiAsymMamu", sci_tex(excl["Si28_asymptotic_M_amu"], 2)),
+        ("ecSiTouchRUm", f"{excl['Si28_touching_R_um']:.3f}"),
+        ("ecSiTouchMamu", sci_tex(excl["Si28_touching_M_amu"], 2)),
+        ("ecSiSNRLegacy", f"{excl['Si28_optical_1e14_SNR']:.2f}"),
+        ("ecRetOsR", f"{excl['excluded_static_Os192_R_nm']:.1f}"),
+        ("ecRetOsMamu", sci_tex(excl["excluded_static_Os192_M_amu"], 2)),
+        ("ecRetOsGas", f"{excl['excluded_static_Os192_gas_s_inv']:.2f}"),
         ("ecTrlArndtAmu", sci_tex(ARNDT_INTERF_RECORD_AMU, 1)),
         ("ecTrlGapPbEight", f"{trl_gap_decades_pb8:.1f}"),
     ]
@@ -817,7 +817,7 @@ def main() -> None:
         color="#FFFFFF",
         ms=7,
         mec="#111111",
-        label=f"Retired sub-micron $^{{208}}$Pb ($R=631$ nm, collinear $t_\\pi={legPb['t_pi_ms']*1e-3:.1f}$ s)",
+        label=f"Excluded sub-micron $^{{208}}$Pb ($R=631$ nm, collinear $t_\\pi={legPb['t_pi_ms']*1e-3:.1f}$ s)",
     )
     ax.set_xscale("log")
     ax.set_xlim(0.5, 25.0)
@@ -888,9 +888,9 @@ def main() -> None:
     fig2.savefig(str(fig2_path), dpi=200)
     plt.close(fig2)
 
-    print("=== EXPERIMENTUM CRUCIS 1 (v6.0.0) VERIFICATION COMPLETE ===")
+    print("=== EXPERIMENTUM CRUCIS 1 (v6.1.0) VERIFICATION COMPLETE ===")
     print(f"7-bound empirical safety audit: ALL_7_PASSED={b7['ALL_7_BOUNDS_PASSED']} (min LISA={b7m['LISAPathfinder_Armano2018_margin']:.1f}x, XENONnT={b7m['XENONnT_keV_Lorentzian_margin']:.2e}x)")
-    print(f"Legacy 81.1 nm 28Si erratum: M={leg['legacy_M_amu_exact']:.3e} amu, tau_sphere={leg['legacy_tau_uniform_sphere_s']:.0f} s, tau_nuc={leg['legacy_tau_incoherent_nuclear_s']:.2e} s")
+    print(f"Excluded 81.1 nm 28Si optical benchmark: M={excl['Si28_81nm_M_amu']:.3e} amu, tau_sphere={excl['Si28_81nm_tau_uniform_sphere_s']:.0f} s, tau_nuc={excl['Si28_81nm_tau_incoherent_nuclear_s']:.2e} s")
     print(f"Optimal unshielded 8 um 208Pb: t_pi={flagB['t_pi_ms']:.3f} ms, drop={flagB['drop_um']:.3f} um, V={flagB['vis_qgem']*100:.1f}% (GP-B: {flag_1e7['vis_qgem']*100:.1f}%), dPhiCP/dPhiG={flagB['cp_phase_ratio']:.2f}, B_res<={flagB['B_res_1pct_nT']:.2f} nT, contrast={int(round(flagB['fork_ratio'])):,}x")
     print(f"Wrote {len(macro_pairs)} macros to {tex_path.name}, data to {json_path.name}, and 2 figures.")
 

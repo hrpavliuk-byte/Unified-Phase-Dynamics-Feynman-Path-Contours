@@ -22,7 +22,7 @@
     "symbolic_Torres_Fayos_axis_series": "-20*c4*r**3/a**2",
     "max_radius_WEC_violation_axis_M": 0.8845072302558399,
     "exterior_WEC_NEC_strictly_satisfied": true,
-    "verdict": "[DERIVED] Constructed exact pole-free C^infinity spinning regular Kerr BH (Closure III-Kerr at a_* = 0.68) with triple-root inner horizon (r_- = 0.72 M, kappa_- = 1.13e-15, |Delta''(r_-)| = 1.87e-14), m(r) ~ c_4 r^4 (single-valued finite Kretschmann K(0, theta)=0), exact vacuum GR exterior (|m(r_+)-1| = 0.0e+00, WEC/NEC strictly satisfied everywhere for r >= r_+), and verified symbolically the Torres-Fayos theorem (axis rho+p_perp ~ -20*c4*r**3/a**2 < 0 confined strictly inside the quantum interior r < 0.88 M).",
+    "verdict": "Derived Constructed exact pole-free C^infinity spinning regular Kerr BH (Closure III-Kerr at a_* = 0.68) with triple-root inner horizon (r_- = 0.72 M, kappa_- = 1.13e-15, |Delta''(r_-)| = 1.87e-14), m(r) ~ c_4 r^4 (single-valued finite Kretschmann K(0, theta)=0), exact vacuum GR exterior (|m(r_+)-1| = 0.0e+00, WEC/NEC strictly satisfied everywhere for r >= r_+), and verified symbolically the Torres-Fayos theorem (axis rho+p_perp ~ -20*c4*r**3/a**2 < 0 confined strictly inside the quantum interior r < 0.88 M).",
     "_curves": {
       "r": [
         0.001,
@@ -2406,7 +2406,7 @@
         "dt_echo_GW250114_ms": 677.590661282361
       }
     ],
-    "verdict": "[DERIVED] A smooth non-local F_UV(Box) refractive transition on the horizon redshift scale 1/(2 kappa_+) reproduces the exact unitary Boltzmann reflectivity |R_core(omega)| = exp(-pi |omega - m Omega_H|/kappa_+) (verified via 1D RK4 transfer matrix to 2.5e-06). Spin boosts echo reflectivity 15.5x from 0.0091 (a_*=0) to 0.142 (LIGO a_*=0.68) and 0.396 (a_*=0.90), while eliminating the Kerr ergoregion instability (which rules out constant |R_core| > 0.65 [NO-GO])."
+    "verdict": "Derived A smooth non-local F_UV(Box) refractive transition on the horizon redshift scale 1/(2 kappa_+) reproduces the exact unitary Boltzmann reflectivity |R_core(omega)| = exp(-pi |omega - m Omega_H|/kappa_+) (verified via 1D RK4 transfer matrix to 2.5e-06). Spin boosts echo reflectivity 15.5x from 0.0091 (a_*=0) to 0.142 (LIGO a_*=0.68) and 0.396 (a_*=0.90), while eliminating the Kerr ergoregion instability (which rules out constant |R_core| > 0.65 Excluded)."
   },
   "pillar_5D_echo_snr": {
     "cavity_echo_to_ring_SNR_ratio": {
@@ -2444,7 +2444,7 @@
         "echo_SNR_a0p90": 597.039251357107
       }
     ],
-    "verdict": "[DERIVED] Direct (1+1)D leapfrog integration with UPD's derived Boltzmann reflectivity |R_core(a_*=0.68)| = 0.1360 yields echo-to-ringdown SNR ratio 0.1210: LIGO O4 GW250114 (SNR_ring=80) reaches echo SNR = 9.7 (explaining current O1-O4 non-detections cleanly!), whereas Einstein Telescope (SNR_echo = 60.5) and LISA (SNR_echo = 242.0) decisively detect or falsify the echo train at >25 sigma!",
+    "verdict": "Derived Direct (1+1)D leapfrog integration with UPD's derived Boltzmann reflectivity |R_core(a_*=0.68)| = 0.1360 yields echo-to-ringdown SNR ratio 0.1210: LIGO O4 GW250114 (SNR_ring=80) reaches echo SNR = 9.7 (explaining current O1-O4 non-detections cleanly!), whereas Einstein Telescope (SNR_echo = 60.5) and LISA (SNR_echo = 242.0) decisively detect or falsify the echo train at >25 sigma!",
     "_waveforms": {
       "t_M": [
         0.0,

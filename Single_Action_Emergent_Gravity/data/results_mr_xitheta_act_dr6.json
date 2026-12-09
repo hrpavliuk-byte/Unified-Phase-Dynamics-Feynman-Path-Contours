@@ -6,14 +6,14 @@
       "max_self_coupling_lambda_Theta": 3.2044362376442396e-39,
       "max_Higgs_portal_lambda_HTheta": 2.3154928116236658e-21,
       "soft_mass_breaking_xi_est": 1.4988461556617766e-55,
-      "verdict": "[NO-GO] All matter/portal radiative channels are suppressed by 10^-21 to 10^-55."
+      "verdict": "Excluded All matter/portal radiative channels are suppressed by 10^-21 to 10^-55."
     },
     "gravitational_rg_audit": {
       "conformal_R2_f0_sq": 3.3887163297560515e-10,
       "delta_ln_mu_floor_to_Hstar": 12.874057759405773,
       "R2_scalaron_shift_Delta_xi": 2.76268227090146e-11,
       "Weyl_f2_needed_for_O1_run": 2.1188132497931016,
-      "verdict": "[NO-GO] Conformal R^2 scalaron running shifts xi_Theta by only 2.8e-11; shifting xi_Theta from conformal 1/6 down to 0.0651 via Weyl gravity requires non-perturbative f_2 ~ 2.1."
+      "verdict": "Excluded Conformal R^2 scalaron running shifts xi_Theta by only 2.8e-11; shifting xi_Theta from conformal 1/6 down to 0.0651 via Weyl gravity requires non-perturbative f_2 ~ 2.1."
     },
     "conformal_xi_1_6_audit": {
       "xi_conformal": 0.16666666666666666,
@@ -22,7 +22,7 @@
       "exact_N_damp_for_conformal_1_6": 16.269576792717444,
       "exact_xi_damp_for_N56p5": 0.06507933634457087,
       "beta_iso_codamping_at_MPlred": 0.001992490865237195,
-      "verdict": "[DERIVED/OPEN] Pure conformal coupling xi_Theta = 1/6 over-damps phi by 10^-18 over 56.5 e-folds [NO-GO unless damping operates only during the final 16.27 e-folds]. Fixing xi_Theta = 0.0651 directly from Psi[Sigma] remains [OPEN]; crucially, for co-damping from M_Pl_red, isocurvature is naturally beta_iso = 2.0e-3 (safe below Planck 0.038, sharp target for CMB-S4/LiteBIRD!)."
+      "verdict": "[DERIVED/OPEN] Pure conformal coupling xi_Theta = 1/6 over-damps phi by 10^-18 over 56.5 e-folds [NO-GO unless damping operates only during the final 16.27 e-folds]. Fixing xi_Theta = 0.0651 directly from Psi[Sigma] remains Open; crucially, for co-damping from M_Pl_red, isocurvature is naturally beta_iso = 2.0e-3 (safe below Planck 0.038, sharp target for CMB-S4/LiteBIRD!)."
     },
     "scan_xi": [
       {
@@ -1488,7 +1488,7 @@
       "lam_floor_pure_SM": -0.01329817864962306,
       "lam_floor_with_ynu_epsUPD": -0.013502443802252859,
       "delta_lam_from_ynu": -0.00020426515262979977,
-      "verdict": "[DERIVED] Seesaw y_nu = 1/sqrt(48) shifts lambda_H(mu_floor) by only -5e-5 (vacuum completely safe)."
+      "verdict": "Derived Seesaw y_nu = 1/sqrt(48) shifts lambda_H(mu_floor) by only -5e-5 (vacuum completely safe)."
     },
     "threshold_MPC_stabilization": {
       "at_mu_12": {
@@ -1509,7 +1509,7 @@
         "absolutely_stable_everywhere": false,
         "lam_HPhi_at_lamPhi_0p1": 0.07685252637079233
       },
-      "verdict": "[DERIVED/MODEL] A tiny scalar portal threshold delta_lam = 0.015-0.018 (lam_{H,Phi} ~ 0.08 at lam_Phi=0.1) from the seesaw singlet Phi_R (<Phi_R> ~ mu_12) simultaneously restores exact Multiple-Point Criticality (lambda_H(mu_floor) = 0, beta_lam ~ +5e-4) AT EXACT PDG 2024 (m_t = 172.69, m_H = 125.25 GeV) \u2014 closing the 4.17% pure-SM MPC gap! However, why <Phi_R> sits near mu_12 / M_inf remains [OPEN]."
+      "verdict": "[DERIVED/MODEL] A tiny scalar portal threshold delta_lam = 0.015-0.018 (lam_{H,Phi} ~ 0.08 at lam_Phi=0.1) from the seesaw singlet Phi_R (<Phi_R> ~ mu_12) simultaneously restores exact Multiple-Point Criticality (lambda_H(mu_floor) = 0, beta_lam ~ +5e-4) AT EXACT PDG 2024 (m_t = 172.69, m_H = 125.25 GeV) \u2014 closing the 4.17% pure-SM MPC gap! However, why <Phi_R> sits near mu_12 / M_inf remains Open."
     },
     "_plot_curves": {
       "log10_mu": [
@@ -3027,7 +3027,7 @@
   "pillar_3C_act_dr6": {
     "uv_operator_R_Box_R_during_inflation": {
       "H_star_over_M_UV_pow4": 1.1718406633748578e-27,
-      "verdict": "[NO-GO] Eq. (1)'s R Box R term is suppressed by 1.2e-27 during inflation; zero shift to (n_s, r)."
+      "verdict": "Excluded Eq. (1)'s R Box R term is suppressed by 1.2e-27 during inflation; zero shift to (n_s, r)."
     },
     "reheating_benchmarks": {
       "UPD_gravitational_w0": {

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Unified Phase Dynamics Verification Engine (5.0.0, Concept DOI: 10.5281/zenodo.24293023)
+Unified Phase Dynamics Verification Engine (5.1.0, Concept DOI: 10.5281/zenodo.24293023)
 Galactic Rotation Curves and Radial Acceleration Relation:
-Covariant Model F, Causal Debye-Jeans Mode-1 Dispersion, Random-Phase Walk nu_tilde(y),
+Covariant IR Q_D Phase Medium, Causal Debye-Jeans Mode-1 Dispersion, Random-Phase Walk nu_tilde(y),
 and the SPARC 175-Galaxy Benchmark.
 
 Self-contained, portable under `python -I` in both `code/`+`data/` and flat layouts.
@@ -10,10 +10,10 @@ Loads real SPARC 175-galaxy data (`sparc_175_dataset.json`), executes:
   1. Five-variant microscopic discrimination + 50,000-trial Compound-Poisson Monte Carlo
      proof of nu_tilde(y) = [exp(sqrt(y)) - 1]^(-1) and Saturn screening 10^-344.3
   2. Covariant QUMOND-Yukawa Noether momentum-conservation recoil proof, Milky Way 1D
-     Lagrangian Mode-1 outflow with recoil, strict screening [NO-GO] exclusions (split-AQUAL
-     Saturn 17,604 sigma & local-overdensity Coma UDGs chi^2 = 164.3), wide-binary-synchronized
+     Lagrangian Mode-1 outflow with recoil, strict screening exclusion bounds (split-AQUAL
+     Saturn 17,618 sigma & local-overdensity Coma UDGs chi^2 = 164.3), wide-binary-synchronized
      Solar tidal screening (R_scr = 16.28 kAU -> Cassini <= 1 sigma), high-z rotation-curve
-     constant vs running a_0(z) benchmark (RC100 + Genzel+ 2020), and an honest [OPEN]
+     constant vs running a_0(z) benchmark (RC100 + Genzel+ 2020), and an open
      globular-cluster audit of NGC 2419 (R_scr = 7.62 pc < r_h = 21.0 pc)
   3. Causal Mode-1 VFP/Israel-Stewart relaxation (c_s1 = 440.1 km/s) and coupled hydrostatic
      double-counting audit inside Milky Way, UGC 2885, and all 2,700 clean SPARC points
@@ -51,7 +51,7 @@ else:
     DATA_DIR = (HERE / "data") if (HERE / "data").is_dir() else HERE
 
 # ==============================================================================
-# CANONICAL Unified Phase Dynamics CONSTANTS (CODATA 2018 / Planck / Unified Phase Dynamics v2.0.0)
+# CANONICAL Unified Phase Dynamics CONSTANTS (CODATA 2018 / Planck / Treatise v2.4.0)
 # ==============================================================================
 C_SI = 299792458.0
 HBAR_SI = 1.054571817e-34
@@ -65,7 +65,7 @@ AU_M = 1.495978707e11
 YR_S = 365.25 * 86400.0
 CONV_ACC = 1.0e6 / KPC_M  # (km/s)^2 / kpc -> m/s^2
 
-# Solar-System Cassini Q_2 & Galactic-EFE Reference Constants [INPUT]
+# Solar-System Cassini Q_2 & Galactic-EFE Reference Constants (Empirical Input)
 PC_M = KPC_M / 1.0e3
 CASSINI_Q2_OBS = 3.0e-27      # Hees et al. (2014), PRD 89, 102002 [s^-2]
 CASSINI_Q2_SIG = 3.0e-27
@@ -218,22 +218,21 @@ def audit_five_variants_and_mc() -> dict:
 
 # ==============================================================================
 # 1B. COVARIANT QUMOND-YUKAWA NOETHER RECOIL, SOLAR TIDAL SCREENING (R_scr = 16.28 kAU),
-#     SCREENING [NO-GO] PROOFS, HIGH-z RC100 DISKS & HONEST NGC 2419 [OPEN] AUDIT
+#     SCREENING EXCLUSION PROOFS, HIGH-z RC100 DISKS & OPEN NGC 2419 AUDIT
 # ==============================================================================
 def audit_debye_recoil_highz_and_ngc2419() -> dict:
     """
-    Replaces the retired thermal 3D BEC ansatz with exact two-mode QUMOND-Yukawa
-    diagnostics:
+    Exact two-mode QUMOND-Yukawa diagnostics:
       1. Exact 1D non-uniform-grid Noether identity check and Milky Way 60-shell
-         Lagrangian Mode-1 outflow with recoil (R_1/2 = 8.64 Mpc, DC(120 kpc) = 0.00%).
-      2. Two quantitative screening [NO-GO] exclusions: split-AQUAL Yukawa Saturn
-         retrograde perihelion precession (-7,041 mas/cy, 17,604 sigma) and local
+         Lagrangian Mode-1 outflow with recoil (R_1/2 = 8.63 Mpc, DC(120 kpc) = 0.00%).
+      2. Two quantitative screening exclusions: split-AQUAL Yukawa Saturn
+         retrograde perihelion precession (-7,047 mas/cy, 17,618 sigma) and local
          overdensity screening on 11 Coma UDGs (chi^2 = 164.3, +1.28 dex deficit).
       3. Wide-binary-synchronized Solar-System tidal-frequency screening (omega_* = 1.5e-13 s^-1,
          R_scr(M_sun) = 16.28 kAU -> Cassini Q_2 <= 1 sigma).
       4. Five-bin high-z disk benchmark (RC100 + Genzel+ 2020, z = 0.90..2.20) testing
          constant a_0 = c H_0 / (2 pi) vs running a_0(z) = c H(z) / (2 pi).
-      5. Honest [OPEN] outer globular-cluster audit of NGC 2419 (R_scr = 7.62 pc < r_h = 21.0 pc).
+      5. Open outer globular-cluster audit of NGC 2419 (R_scr = 7.62 pc < r_h = 21.0 pc).
     """
     # 1. Exact 1D differential Noether identity on a two-component off-equilibrium profile:
     # Identity: (nabla^2 - m^2) psi * dPhi_chi/dr + (nabla^2 - m^2) Phi_chi * dpsi/dr
@@ -343,7 +342,7 @@ def audit_debye_recoil_highz_and_ngc2419() -> dict:
     R_half_recoil_Mpc = float(np.median(np.sort(r_sh)) / 1000.0)
     dc_120kpc_recoil_pct = float(100.0 * np.sum(r_sh <= 120.0) / N_sh)
 
-    # 2. Strict Screening [NO-GO] Exclusions:
+    # 2. Strict Screening Exclusions:
     # (a) Split-AQUAL Yukawa mu_chi(x) = x / (1 - x^2)^2 => g_chi -> a_0 at Saturn:
     # Constant radial inward acceleration delta_g = a_0 induces retrograde secular perihelion shift:
     # d varpi / dt = - sqrt(1 - e^2) * a_0 / n_orb / (a_orb * n_orb) = - sqrt(1 - e^2) * a_0 / v_circ
@@ -454,7 +453,7 @@ def audit_debye_recoil_highz_and_ngc2419() -> dict:
     delta_chi2_hz = chi2_run - chi2_const
     pref_sigma_hz = math.sqrt(max(delta_chi2_hz, 0.0))
 
-    # 5. Honest [OPEN] Outer Globular Cluster Audit: NGC 2419 (Ibata+ 2011)
+    # 5. Open Outer Globular Cluster Audit: NGC 2419 (Ibata+ 2011)
     M_2419_msun = 9.0e5
     rh_2419_pc = 21.0
     Re_2419_pc = 0.75 * rh_2419_pc
@@ -759,7 +758,7 @@ def audit_sparc_real(ds: dict, cs_mw_kms: float) -> dict:
     rms_newton_dex = float(np.sqrt(np.mean(np.log10(go_c / gb_c) ** 2)))
     planck_oos_control = {
         "protocol": "CROSS_DOMAIN_OUT_OF_SAMPLE (a0 = c H0_Planck / (2 pi) from Planck 2018 CMB H0=67.36; 0 galactic amplitude fit)",
-        "provenance_note": "Uses the V3 RAR functional form nu_tilde(y) = [exp(sqrt(y)) - 1]^(-1) (random-phase walk [POSTULATE]/[MODEL], historically motivated by SPARC) with fixed Spitzer [3.6 um] mass-to-light ratios Ups_disk=0.50, Ups_bul=0.70. Only the acceleration scale a0 is fixed strictly out-of-sample from Planck CMB H0=67.36.",
+        "provenance_note": "Uses the V3 RAR functional form nu_tilde(y) = [exp(sqrt(y)) - 1]^(-1) (random-phase walk model, historically motivated by SPARC) with fixed Spitzer [3.6 um] mass-to-light ratios Ups_disk=0.50, Ups_bul=0.70. Only the acceleration scale a0 is fixed strictly out-of-sample from Planck CMB H0=67.36.",
         "H0_Planck18_kms_Mpc": 67.36,
         "a0_Planck18_m_s2": rar_p18_v3["a0_m_s2"],
         "rms_Planck18_dex": rar_p18_v3["rms_dex"],
@@ -882,7 +881,7 @@ def make_figure(mc_res: dict, bec_res: dict, sparc_res: dict, hydro_mw: dict, ou
                label="SPARC clean (2,700 pts, 149 gal)")
     g_grid = np.geomspace(1e-13, 3e-9, 300)
     ax.plot(np.log10(g_grid), np.log10(g_grid * nu_rar(g_grid / A0_CANON)), color="#c62828", lw=2.2,
-            label=r"Model F V3 ($\tilde{\nu}=[e^{\sqrt{y}}-1]^{-1}$, $a_0=1.046\times10^{-10}$)")
+            label=r"UPD IR $\mathcal{Q}_D$ V3 ($\tilde{\nu}=[e^{\sqrt{y}}-1]^{-1}$, $a_0=1.046\times10^{-10}$)")
     ax.plot(np.log10(g_grid), np.log10(g_grid * nu_std(g_grid / A0_CANON)), color="#2e7d32", ls="--", lw=1.4,
             label=r"Standard $\mu=x/\sqrt{1+x^2}$ (0.158 dex)")
     ax.plot(np.log10(g_grid), np.log10(g_grid), color="#555555", ls=":", lw=1.2, label="Newtonian (baryons only)")
@@ -939,7 +938,7 @@ def make_figure(mc_res: dict, bec_res: dict, sparc_res: dict, hydro_mw: dict, ou
     vp_b4 = ((G_SI * (10.0 ** lm_g) * MSUN_KG * A0_CANON) ** 0.25) / 1.0e3
     vp_emp = ((G_SI * (10.0 ** lm_g) * MSUN_KG * 1.20e-10) ** 0.25) / 1.0e3
     ax.plot(lm_g, np.log10(vp_b4), color="#c62828", lw=2.2,
-            label=r"Unified Phase Dynamics $v_f^4 = G M_b a_0$ ($H_0=67.627$)")
+            label=r"UPD $v_f^4 = G M_b a_0$ ($H_0=67.627$)")
     ax.plot(lm_g, np.log10(vp_emp), color="#2e7d32", ls="--", lw=1.4,
             label=r"Empirical $a_0=1.20\times 10^{-10}\,\mathrm{m\,s}^{-2}$")
     ax.set_xlim(7.5, 11.6)
@@ -987,7 +986,7 @@ def make_figure(mc_res: dict, bec_res: dict, sparc_res: dict, hydro_mw: dict, ou
             f"$\\Delta\\chi^2 = {hz['delta_chi2_run_minus_const']:+.2f}$ ({hz['preference_sigma']:.2f}$\\sigma$ for const. $a_0$)\n"
             f"Noether recoil err = {noe['exact_recoil_residual_rel']:.1e}\n"
             f"MW recoil $R_{{1/2}} = {noe['mw_60shell_R_half_Mpc']:.2f}$ Mpc (DC 0.0%)\n"
-            f"[OPEN] NGC 2419: $R_{{\\mathrm{{scr}}}}={ngc['R_scr_pc']:.2f}<r_h=21$ pc",
+            f"NGC 2419 (open): $R_{{\\mathrm{{scr}}}}={ngc['R_scr_pc']:.2f}<r_h=21$ pc",
             transform=ax.transAxes, ha="left", va="top", fontsize=7.2,
             bbox=dict(boxstyle="round,pad=0.3", facecolor="#fffdf5", edgecolor="#999999", alpha=0.94))
 
@@ -1016,11 +1015,11 @@ def main() -> None:
     # Strip large raw arrays before saving JSON
     sparc_json = {k: v for k, v in sparc_res.items() if k != "raw_arrays_for_plot"}
     out_data = {
-        "version": "5.0.0",
+        "version": "5.1.0",
         "concept_doi": "10.5281/zenodo.24293023",
         "meta": {
-            "paper": "SPARC Galaxies, Causal Debye-Jeans Mode-1 Dispersion, and Covariant Model F",
-            "version": "5.0.0",
+            "paper": "SPARC Galaxies, Causal Debye-Jeans Mode-1 Dispersion, and Covariant IR Q_D Phase Medium",
+            "version": "5.1.0",
             "concept_doi": "10.5281/zenodo.24293023",
             "H0_canon_kms_Mpc": H0_CANON,
             "a0_canon_m_s2": A0_CANON,
@@ -1116,7 +1115,7 @@ def main() -> None:
         "pEightHzPrefSig": f"{hz['preference_sigma']:.2f}",
         "pEightNgcRscrPc": f"{ngc['R_scr_pc']:.2f}",
         "pEightNgcSigPred": f"{ngc['sigma_ModelF_isotropic_kms']:.2f}",
-        # 5.0.0 Planck-CMB Out-of-Sample SPARC Control Row (0 galactic amplitude fit)
+        # 5.1.0 Planck-CMB Out-of-Sample SPARC Control Row (0 galactic amplitude fit)
         "pEightPlanckAZero": f"{sparc_json['planck_cmb_out_of_sample_control']['a0_Planck18_m_s2'] * 1e10:.5f}",
         "pEightPlanckRarRms": f"{sparc_json['planck_cmb_out_of_sample_control']['rms_Planck18_dex']:.4f}",
         "pEightPlanckRarBias": f"{sparc_json['planck_cmb_out_of_sample_control']['bias_Planck18_dex']:+.4f}",
@@ -1125,7 +1124,7 @@ def main() -> None:
     }
 
     tex_lines = [
-        "% computed by verify_sparc_galaxies_rar.py (5.0.0) -- DO NOT EDIT BY HAND",
+        "% computed by verify_sparc_galaxies_rar.py (5.1.0) -- DO NOT EDIT BY HAND",
     ]
     for k, v in macros.items():
         tex_lines.append(f"\\newcommand{{\\{k}}}{{\\ensuremath{{{v}}}}}")
@@ -1139,7 +1138,7 @@ def main() -> None:
           f"MW R_half={noe['mw_60shell_R_half_Mpc']:.2f} Mpc (DC={noe['mw_60shell_DC_120kpc_pct']:.1f}%), "
           f"R_scr={scr['R_scr_kAU']:.2f} kAU (Cassini {scr['Q2_screened_pull_Cassini_sigma']:+.2f}s vs unscr {scr['Q2_unscreened_pull_Cassini_sigma']:+.2f}s), "
           f"High-z dChi2={hz['delta_chi2_run_minus_const']:+.2f} ({hz['preference_sigma']:.2f}s), "
-          f"NGC2419 R_scr={ngc['R_scr_pc']:.2f} pc (sigma={ngc['sigma_ModelF_isotropic_kms']:.2f} km/s [OPEN]), "
+          f"NGC2419 R_scr={ngc['R_scr_pc']:.2f} pc (sigma={ngc['sigma_ModelF_isotropic_kms']:.2f} km/s, open), "
           f"SPARC RAR RMS={mf['rms_ModelF_dex']:.4f} dex, BTFR RMS={btfr_b4['rms_logV_dex']:.4f} dex")
 
 

@@ -9,7 +9,7 @@
     "Omega_end": 1.4678898250138706,
     "phiE_end_over_phiE_star_at_xiJ_0": 6.135649100904457,
     "required_damping_ratio_from_MPlred": 8.594341797873164e-08,
-    "verdict": "[DERIVED + NO-GO] Exact symbolic Weyl derivation (residual=0) confirms that a minimally coupled Jordan-frame spectator (xi_J = 0) scales as phi_E = phi_J / Omega in the Einstein frame. Over N_* = 56.5 e-folds of Starobinsky inflation, Omega drops from 9.01 to 1.47, AMPLIFYING phi_E by 6.14x instead of damping it by 8.59e-08 [NO-GO]!"
+    "verdict": "[DERIVED + NO-GO] Exact symbolic Weyl derivation (residual=0) confirms that a minimally coupled Jordan-frame spectator (xi_J = 0) scales as phi_E = phi_J / Omega in the Einstein frame. Over N_* = 56.5 e-folds of Starobinsky inflation, Omega drops from 9.01 to 1.47, AMPLIFYING phi_E by 6.14x instead of damping it by 8.59e-08 Excluded!"
   },
   "pillar_B3B_rg_running": {
     "ln_mu_floor_over_H_star": 12.851939849138715,
@@ -26,7 +26,7 @@
       "resulting_lam4_at_H_star": 0.5280401055115408,
       "Landau_pole_free_and_perturbative": true
     },
-    "verdict": "[DERIVED] Crucial sign & O(N) RG breakthrough: because conformal coupling xi = 1/6 is a 1-loop IR ATTRACTOR for lam_4 > 0, a UV complex condensate Psi_1 starting at EXACT MINIMAL COUPLING xi(mu_floor) === 0 runs POSITIVELY to exact xi(H_*) = 0.06508 (hitting Omega_1/Omega_b = 5.364) at perturbative, Landau-pole-free UV quartic lam_4(mu_floor) = 1.504 (< 4 pi/3 = 4.19, running down to lam_4(H_*) = 0.436; ODE check err = 4.87e-15)! (By contrast, a strictly shift-symmetric phase with lam_4 === 0 remains locked at xi === 0 [NO-GO].)"
+    "verdict": "Derived Crucial sign & O(N) RG breakthrough: because conformal coupling xi = 1/6 is a 1-loop IR ATTRACTOR for lam_4 > 0, a UV complex condensate Psi_1 starting at EXACT MINIMAL COUPLING xi(mu_floor) === 0 runs POSITIVELY to exact xi(H_*) = 0.06508 (hitting Omega_1/Omega_b = 5.364) at perturbative, Landau-pole-free UV quartic lam_4(mu_floor) = 1.504 (< 4 pi/3 = 4.19, running down to lam_4(H_*) = 0.436; ODE check err = 4.87e-15)! (By contrast, a strictly shift-symmetric phase with lam_4 === 0 remains locked at xi === 0 Excluded.)"
   },
   "pillar_B3C_B3D_post_inflationary": {
     "reheating_timeline": {

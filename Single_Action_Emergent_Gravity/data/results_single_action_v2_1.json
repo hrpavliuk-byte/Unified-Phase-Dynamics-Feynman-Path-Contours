@@ -152,7 +152,7 @@
       },
       "epistemic_verdict": {
         "DERIVED": [
-          "Pure nearest-neighbor L_1 on random 4D Voronoi-Delaunay is [NO-GO] alone because O(k^4) has strictly negative sign (-mu4/24 k^4), generating a real Stelle ghost.",
+          "Pure nearest-neighbor L_1 on random 4D Voronoi-Delaunay is Excluded alone because O(k^4) has strictly negative sign (-mu4/24 k^4), generating a real Stelle ghost.",
           "Unique 2-step + 3-step Symanzik holonomy improvement L_imp = L_1 + a2*L_1^2 + a3*L_1^3 eliminates both O(k^4) and O(k^6) lattice distortions exactly (max dispersion error drops from bare L_1 to Symanzik L_imp on real 4D Delaunay meshes).",
           "Local 4th-order emitter-absorber cell Helmholtz filter (1 + s_min^2 (L_imp/c0)^2)^(-1) matches continuum G_LW^(2)(k) = [k^2(1 + s_min^2 k^4)^2]^(-1) identically through O(k^8) (symbolic residual === 0) and on real 4D Delaunay meshes to within ~1% across k l_rms <= 1."
         ],
@@ -496,7 +496,7 @@
         ],
         "A4_Burnside_sum_residual": 0,
         "minimal_Z3_symmetric_flux_index": 3,
-        "honest_status": "Anomaly cancellation + Witten SU(2) + Z_6 quotient strictly [DERIVED] once 1 chiral family content is given; N_g = 3 matches the minimal Z_3-covariant Atiyah-Singer flux (|M|=3) and the unique 3D irrep of A_4 (consistent with p26 PMNS). Dynamically proving from Psi[Sigma] alone why the topological holonomy sector fixes |M|=3 rather than |M|=1 or 2 remains [OPEN]."
+        "honest_status": "Anomaly cancellation + Witten SU(2) + Z_6 quotient strictly Derived once 1 chiral family content is given; N_g = 3 matches the minimal Z_3-covariant Atiyah-Singer flux (|M|=3) and the unique 3D irrep of A_4 (consistent with p26 PMNS). Dynamically proving from Psi[Sigma] alone why the topological holonomy sector fixes |M|=3 rather than |M|=1 or 2 remains Open."
       }
     },
     "two_loop_rg_summary": {
@@ -987,7 +987,7 @@
         }
       ],
       "epistemic_verdict": {
-        "DERIVED": "Under minimal UV coupling (xi_H = 0), Sakharov-Visser induced gravity G_ind^-1 ~ A_1(N_g) = 15*N_g - 44 (SM15) or 16*N_g - 44 (SM16) strictly forbids N_g = 1 and N_g = 2 (repulsive G_ind < 0 [NO-GO]). Minimizing the Bogomol'nyi Euclidean topological flux action S_E(|M|) = (2*pi/alpha_UV)*|M| over the attractive-gravity asymptotically-free domain D_+ = {3..8} UNIQUELY selects |M| = N_g = 3 (suppressing N_g = 4 by exp(-314) ~ 10^-136), simultaneously fixing N_G = 48 (SM15) and matching the minimal Kobayashi-Maskawa CP violation threshold (n_CP = 1) and LEP Z-width (N_nu = 2.984 +/- 0.008)."
+        "DERIVED": "Under minimal UV coupling (xi_H = 0), Sakharov-Visser induced gravity G_ind^-1 ~ A_1(N_g) = 15*N_g - 44 (SM15) or 16*N_g - 44 (SM16) strictly forbids N_g = 1 and N_g = 2 (repulsive G_ind < 0 Excluded). Minimizing the Bogomol'nyi Euclidean topological flux action S_E(|M|) = (2*pi/alpha_UV)*|M| over the attractive-gravity asymptotically-free domain D_+ = {3..8} UNIQUELY selects |M| = N_g = 3 (suppressing N_g = 4 by exp(-314) ~ 10^-136), simultaneously fixing N_G = 48 (SM15) and matching the minimal Kobayashi-Maskawa CP violation threshold (n_CP = 1) and LEP Z-width (N_nu = 2.984 +/- 0.008)."
       }
     },
     "uv_gauge_antiscreening": {

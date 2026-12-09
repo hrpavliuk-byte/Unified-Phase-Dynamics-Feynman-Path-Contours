@@ -7,13 +7,13 @@ Zero numerology, exact symbolic + RG + cosmological reheating audit across four 
   B3-A. Exact Jordan-to-Einstein Weyl Frame Audit in Starobinsky R + R^2/(6 M_inf^2) Inflation (SymPy + ODE):
         - Derives exact Einstein-frame effective mass m_eff,E^2(t) of a minimally coupled (xi_J = 0)
           Jordan-frame spectator during Starobinsky inflation and integrates exact slow-roll ODE over N_* = 56.5:
-          proves strict [NO-GO] for generating 10^7x damping via Weyl rescaling alone (Omega_*/Omega_end = 6.2x,
+          proves strict Excluded for generating 10^7x damping via Weyl rescaling alone (Omega_*/Omega_end = 6.2x,
           actually GROWING phi_E = phi_J / Omega as Omega drops!).
   B3-B. Exact 1-Loop RG Running of xi_Theta from Minimal xi(mu_floor) = 0 Toward Conformal IR Attractor 1/6:
         - Proves beta_xi = +(xi - 1/6)/(16 pi^2) * (3 lam + 2 y^2) makes xi = 1/6 an IR attractor, pulling
           xi(mu) POSITIVELY toward +0.0651 as mu runs down from mu_floor to H_*.
         - Solves exact coupled 1-loop (lam, xi) and (y, xi) RGEs: proves a pure scalar quartic lam_phi hits
-          a strict UV LANDAU POLE before mu_floor [NO-GO] (max Landau-safe xi(H_*) = 0.025 < 0.0651!), whereas
+          a strict UV LANDAU POLE before mu_floor Excluded (max Landau-safe xi(H_*) = 0.025 < 0.0651!), whereas
           an asymptotically-free / Yukawa-assisted UV sector can reach xi = 0.0651 only near y ~ 1.7 (marginal)!
   B3-C. Post-Inflationary Compact-Phase Misalignment Anchored to Boundary-1 Pati-Salam / B-L Scale f_Theta:
         - Proves that if the cosh-condensate phase Theta = phi / f_Theta in [-pi, +pi) originates from a
@@ -78,7 +78,7 @@ def audit_B3A_weyl_frame_starobinsky() -> dict:
     Jordan-frame spectator (xi_J = 0, phi_J = const) transforms to canonical Einstein-frame field
     phi_E = phi_J / Omega, where Omega^2 = exp(sqrt(2/3) * theta / M_Pl_red):
       - During inflation (theta_* -> theta_end), Omega drops from ~8.8 to ~1.4, so phi_E INCREASES
-        by Omega_*/Omega_end ~ 6.2x rather than damping by 10^7x [NO-GO]!
+        by Omega_*/Omega_end ~ 6.2x rather than damping by 10^7x Excluded!
     """
     # Exact symbolic 1D FRW Weyl check: L_J = (1/2) a_J^3 (dphi_J/dt_J)^2 with a_J = a_E / Omega, dt_J = dt_E / Omega
     # => L_E = (1/2) a_E^3 Omega^(-2) (d(Omega phi_E)/dt_E)^2
@@ -130,7 +130,7 @@ def audit_B3A_weyl_frame_starobinsky() -> dict:
             f"minimally coupled Jordan-frame spectator (xi_J = 0) scales as phi_E = phi_J / Omega in the "
             f"Einstein frame. Over N_* = {N_STAR} e-folds of Starobinsky inflation, Omega drops from "
             f"{Omega_star:.2f} to {Omega_end:.2f}, AMPLIFYING phi_E by {weyl_ratio_phiE_end_over_star:.2f}x "
-            f"instead of damping it by {PHI_REQ_GEV/M_PL_RED:.2e} [NO-GO]!"
+            f"instead of damping it by {PHI_REQ_GEV/M_PL_RED:.2e} Excluded!"
         ),
     }
 
@@ -258,12 +258,12 @@ def audit_B3B_rg_running_and_landau_pole() -> dict:
             "xi_real": xi_r_curve,
         },
         "verdict": (
-            f"[DERIVED] Crucial sign & O(N) RG breakthrough: because conformal coupling xi = 1/6 is a 1-loop "
+            f"Derived Crucial sign & O(N) RG breakthrough: because conformal coupling xi = 1/6 is a 1-loop "
             f"IR ATTRACTOR for lam_4 > 0, a UV complex condensate Psi_1 starting at EXACT MINIMAL COUPLING "
             f"xi(mu_floor) === 0 runs POSITIVELY to exact xi(H_*) = 0.06508 (hitting Omega_1/Omega_b = 5.364) "
             f"at perturbative, Landau-pole-free UV quartic lam_4(mu_floor) = {lam_fl_req_complex:.3f} "
             f"(< 4 pi/3 = {unitarity_limit:.2f}, running down to lam_4(H_*) = {lam_ir_an:.3f}; ODE check err = {ode_check_err:.2e})! "
-            f"(By contrast, a strictly shift-symmetric phase with lam_4 === 0 remains locked at xi === 0 [NO-GO].)"
+            f"(By contrast, a strictly shift-symmetric phase with lam_4 === 0 remains locked at xi === 0 Excluded.)"
         ),
     }
 
@@ -581,7 +581,7 @@ def main() -> None:
     out_json.write_text(json.dumps(res_clean, indent=2), encoding="utf-8")
 
     print("=== BOUNDARY 3 SUMMARY ===")
-    print(f"B3-A. Weyl frame (xi_J=0): sym res={rA['symbolic_residual_vs_exact_Weyl']} | Omega_*={rA['Omega_star']:.2f} -> Omega_end={rA['Omega_end']:.2f} | phi_E grows {rA['phiE_end_over_phiE_star_at_xiJ_0']:.2f}x [NO-GO]")
+    print(f"B3-A. Weyl frame (xi_J=0): sym res={rA['symbolic_residual_vs_exact_Weyl']} | Omega_*={rA['Omega_star']:.2f} -> Omega_end={rA['Omega_end']:.2f} | phi_E grows {rA['phiE_end_over_phiE_star_at_xiJ_0']:.2f}x Excluded")
     c2 = rB["complex_U1_condensate_N2"]
     r1 = rB["real_scalar_N1"]
     print(f"B3-B. 1-loop RG from xi(mu_floor)===0 -> xi(H_*)=0.06508 (dt={rB['ln_mu_floor_over_H_star']:.2f}):")

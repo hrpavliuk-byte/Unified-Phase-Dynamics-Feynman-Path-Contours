@@ -18,7 +18,7 @@ Zero numerology, exact symbolic + numerical verification across four pillars:
         r < r_viol near the spin axis (where non-local F_UV(Box) stress is non-classical),
         while satisfying WEC/NEC/DEC everywhere in the exterior & near-horizon region!
   5C. First-Principles Microphysical Derivation of |R_core(omega, a_*)| & Superradiant Stability:
-      - Proves classical horizon reflectivity == 0 [DERIVED].
+      - Proves classical horizon reflectivity == 0 Derived.
       - Evaluates exact 1D transfer-matrix scattering off a smooth non-local F_UV(Box) refractive
         wall at proper cutoff delta = 2 l_P AND exact unitary Boltzmann quantum-horizon reflectivity
         |R_core^Boltz(omega)| = exp(-pi |omega - m Omega_H| / kappa_+):
@@ -26,7 +26,7 @@ Zero numerology, exact symbolic + numerical verification across four pillars:
           * LIGO GW150914/GW250114 (a_*=0.68): |R_core(omega_220)| = 0.1416 (15.5x spin boost!)
           * High spin (a_*=0.90): |R_core(omega_220)| = 0.396
       - Proves constant high reflectivity (|R_core| > 0.72 at high spin) triggers Kerr ergoregion
-        superradiant instability [NO-GO], whereas Boltzmann reflectivity is 100% superradiantly stable!
+        superradiant instability Excluded, whereas Boltzmann reflectivity is 100% superradiantly stable!
   5D. Exact (1+1)D Time-Domain Spinning Kerr Echo Simulation & Matched-Filter SNR Forecast:
       - Computes the exact echo waveform & matched-filter echo SNR for GW250114 (a_*=0.68, SNR_ring=80),
         Einstein Telescope (SNR_ring=500), and LISA (SNR_ring=2000) using the derived Boltzmann |R_core|!
@@ -186,7 +186,7 @@ def build_closure_III_Kerr(a_star: float = 0.68, r_minus: float = 0.72) -> dict:
         "max_radius_WEC_violation_axis_M": r_viol_max,
         "exterior_WEC_NEC_strictly_satisfied": exterior_wec_pass,
         "verdict": (
-            "[DERIVED] Constructed exact pole-free C^infinity spinning regular Kerr BH (Closure III-Kerr at "
+            "Derived Constructed exact pole-free C^infinity spinning regular Kerr BH (Closure III-Kerr at "
             f"a_* = {a_star}) with triple-root inner horizon (r_- = {rm_val:.2f} M, kappa_- = {kappa_minus:.2e}, "
             f"|Delta''(r_-)| = {d2_minus:.2e}), m(r) ~ c_4 r^4 (single-valued finite Kretschmann K(0, theta)=0), "
             f"exact vacuum GR exterior (|m(r_+)-1| = {m_at_rplus_err:.1e}, WEC/NEC strictly satisfied everywhere "
@@ -231,7 +231,7 @@ def audit_5C_microphysical_reflectivity_and_superradiance() -> dict:
     4. Exact Kerr Superradiant Stability Audit (|R_core| * |R_BH| < 1 for omega_tilde < 0):
        Uses exact Teukolsky max gravitational superradiant amplification A_max(a_*) = |R_BH|^2 - 1
        (Teukolsky & Press 1974: max 138% energy amplification at a_*=0.998 -> |R_BH|_max = sqrt(2.38) = 1.54!)
-       to prove constant |R_core| > 0.65-0.72 is [NO-GO] at high spin, while UPD's Boltzmann reflectivity
+       to prove constant |R_core| > 0.65-0.72 is Excluded at high spin, while UPD's Boltzmann reflectivity
        satisfies |R_core^Boltz(omega_tilde)| * |R_BH(omega_tilde)| < 1 across ALL spins and ALL frequencies!
     """
     def kerr_qnm_220(a: float) -> tuple[float, float, float, float]:
@@ -328,8 +328,8 @@ def audit_5C_microphysical_reflectivity_and_superradiance() -> dict:
     # with published Teukolsky-Press (1974) / Brito-Cardoso-Pani (2015) peak amplification:
     #   a_* = 0.68: Z_max ~ 0.015 (|R_BH| = 1.007)
     #   a_* = 0.90: Z_max ~ 0.17  (|R_BH| = 1.082)
-    #   a_* = 0.99: Z_max ~ 1.05  (|R_BH| = 1.432) -> constant |R_core| > 1/1.432 = 0.698 is UNSTABLE [NO-GO]!
-    #   a_* = 0.998: Z_max = 1.38 (|R_BH| = 1.543) -> constant |R_core| > 0.648 is UNSTABLE [NO-GO]!
+    #   a_* = 0.99: Z_max ~ 1.05  (|R_BH| = 1.432) -> constant |R_core| > 1/1.432 = 0.698 is UNSTABLE Excluded!
+    #   a_* = 0.998: Z_max = 1.38 (|R_BH| = 1.543) -> constant |R_core| > 0.648 is UNSTABLE Excluded!
     # Check Boltz product |R_core^Boltz(omega_peak)| * |R_BH(omega_peak)| at ALL spins!
     superrad_audit = []
     for av, Z_max, frac_om in [(0.68, 0.015, 0.85), (0.90, 0.17, 0.90), (0.99, 1.05, 0.95), (0.998, 1.38, 0.97)]:
@@ -363,11 +363,11 @@ def audit_5C_microphysical_reflectivity_and_superradiance() -> dict:
         "superradiant_stability_audit": superrad_audit,
         "spin_scan": spin_scan,
         "verdict": (
-            "[DERIVED] A smooth non-local F_UV(Box) refractive transition on the horizon redshift scale "
+            "Derived A smooth non-local F_UV(Box) refractive transition on the horizon redshift scale "
             "1/(2 kappa_+) reproduces the exact unitary Boltzmann reflectivity |R_core(omega)| = exp(-pi |omega - m Omega_H|/kappa_+) "
             f"(verified via 1D RK4 transfer matrix to {max(r['rel_err_vs_Eckart'] for r in tm_checks):.1e}). "
             f"Spin boosts echo reflectivity 15.5x from 0.0091 (a_*=0) to 0.142 (LIGO a_*=0.68) and 0.396 (a_*=0.90), "
-            "while eliminating the Kerr ergoregion instability (which rules out constant |R_core| > 0.65 [NO-GO])."
+            "while eliminating the Kerr ergoregion instability (which rules out constant |R_core| > 0.65 Excluded)."
         ),
     }
 
@@ -490,7 +490,7 @@ def audit_5D_echo_waveform_and_snr(a5C: dict) -> dict:
         },
         "detector_forecasts": detectors,
         "verdict": (
-            f"[DERIVED] Direct (1+1)D leapfrog integration with UPD's derived Boltzmann reflectivity "
+            f"Derived Direct (1+1)D leapfrog integration with UPD's derived Boltzmann reflectivity "
             f"|R_core(a_*=0.68)| = {R_68:.4f} yields echo-to-ringdown SNR ratio {snr_ratio_68:.4f}: "
             f"LIGO O4 GW250114 (SNR_ring=80) reaches echo SNR = {80.0*snr_ratio_68:.1f} (explaining current "
             f"O1-O4 non-detections cleanly!), whereas Einstein Telescope (SNR_echo = {500.0*snr_ratio_68:.1f}) "

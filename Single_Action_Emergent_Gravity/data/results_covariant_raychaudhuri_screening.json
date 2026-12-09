@@ -6,7 +6,7 @@
     "theta_static_bound_exact": "0",
     "covariant_screen_z0_4pi": 12.566370614359172,
     "nu_D_at_4pi_z0": 1.0297296195368646,
-    "verdict": "[DERIVED] Exact symbolic Raychaudhuri identity proves theta = nabla_mu u^mu === 3 H(t) in FLRW (residual 0) and theta === 0 identically in every static/virialized bound system! Therefore the zero-new-field covariant invariant I_cov = Y + (2 c theta_+ / (3 a_0))^2 = Y + (4 pi H_loc,+ / H_0)^2 AUTOMATICALLY reproduces exact SPARC RAR (theta=0), Cassini/PPN, JWST post-turnaround collapse (theta <= 0), and cosmological Hubble screening (4 pi = 12.57 E(z)) with ZERO coordinate hacks!"
+    "verdict": "Derived Exact symbolic Raychaudhuri identity proves theta = nabla_mu u^mu === 3 H(t) in FLRW (residual 0) and theta === 0 identically in every static/virialized bound system! Therefore the zero-new-field covariant invariant I_cov = Y + (2 c theta_+ / (3 a_0))^2 = Y + (4 pi H_loc,+ / H_0)^2 AUTOMATICALLY reproduces exact SPARC RAR (theta=0), Cassini/PPN, JWST post-turnaround collapse (theta <= 0), and cosmological Hubble screening (4 pi = 12.57 E(z)) with ZERO coordinate hacks!"
   },
   "pillar_B5B_B5C_3d_pm_tradeoff": {
     "N_grid": 32,
@@ -227,6 +227,6 @@
         "JWST_z_coll_3sigma": 8.819370993828406
       }
     ],
-    "verdict": "[DERIVED + NO-GO] Real 3D PM (32^3) N-body simulations paired with exact KBC void & JWST collapse ODEs prove: (1) Law I (zero-parameter covariant Raychaudhuri I_cov = Y + (4 pi theta_+ / (3 H_0))^2) achieves S_8 = 0.836 (P(k)/P_GR = 1.015), boosts JWST 3s collapse from z=8.82 to z=10.50, preserves SPARC RAR (theta=0), and predicts KBC H_0^loc = 68.17 km/s/Mpc (matching JWST TRGB/JAGB!); (2) [NO-GO] Any scale-independent screening weak enough to reach SH0ES 73.04 km/s/Mpc (y_scr <= 0.15) catastrophically inflates 3D PM S_8 to 3.22 (P/P_GR = 17.8x)! Even late-time z < z_unscr unscreening trades S_8 directly against H_0^loc, proving that simultaneous S_8 <= 0.84 AND SH0ES 73.04 from a 2-sigma KBC void is impossible without an explicitly scale-dependent (k < 0.02 h/Mpc) void operator!"
+    "verdict": "[DERIVED + NO-GO] Real 3D PM (32^3) N-body simulations paired with exact KBC void & JWST collapse ODEs prove: (1) Law I (zero-parameter covariant Raychaudhuri I_cov = Y + (4 pi theta_+ / (3 H_0))^2) achieves S_8 = 0.836 (P(k)/P_GR = 1.015), boosts JWST 3s collapse from z=8.82 to z=10.50, preserves SPARC RAR (theta=0), and predicts KBC H_0^loc = 68.17 km/s/Mpc (matching JWST TRGB/JAGB!); (2) Excluded Any scale-independent screening weak enough to reach SH0ES 73.04 km/s/Mpc (y_scr <= 0.15) catastrophically inflates 3D PM S_8 to 3.22 (P/P_GR = 17.8x)! Even late-time z < z_unscr unscreening trades S_8 directly against H_0^loc, proving that simultaneous S_8 <= 0.84 AND SH0ES 73.04 from a 2-sigma KBC void is impossible without an explicitly scale-dependent (k < 0.02 h/Mpc) void operator!"
   }
 }

@@ -14,19 +14,21 @@ Computes from first principles:
       partial-fraction Euclidean Schwinger function S(tau), and UV/IR Hankel
       OS2 audit, alongside exact lattice SU(3) heat-kernel character positivity
       (all 16 low-lying irreps at beta = 6.0).
-  (2) Physical UV coherence floor closure at a_min = r_0 = 2 l_P
-      (mu_UV = M_Pl/2 = 6.104e18 GeV): alpha_s(r_0) = 0.01225, beta(r_0) = 38.97,
-      heat-kernel c_fund(r_0) = 0.9024 > 0, 64.1 finite 2-loop Migdal-Kadanoff
-      blocking steps to mu_conf ~ 0.31 GeV, and 't Hooft-Tomboulis vortex free
-      energy F_vortex(1.5 fm) = 6.61e-6 (area law sigma > 0, mass gap Delta > 0).
-  (3) 4D SU(3)_c Balaban-Tomboulis smooth UV-IR crossover bridge across
-      beta in [0.4, 10.5]: reproduces 16 published lattice plaquette benchmarks
-      (RMS 0.0084), finite specific-heat peak C_V = 6.02 at beta_c = 5.49
-      (zero 1st-order deconfining jump), tadpole-improved 2-loop Necco-Sommer
-      (2002) string tension scaling across beta in [5.7, 6.92] (4.14% RMS),
-      strict heat-kernel OS2 positivity everywhere (min c_fund = 4.54e-5 > 0),
-      and sharp isolation of the pure-math r_0 == 0, a -> 0 crossover lemma
-      across beta in [5.4, 6.2].
+  (2) Approximate finite two-loop Migdal-Kadanoff blocking witness at the
+      physical UV coherence floor a_min = r_0 = 2 l_P (mu_UV = M_Pl/2 =
+      6.104e18 GeV): alpha_s(r_0) = 0.01225, beta(r_0) = 38.97, heat-kernel
+      c_fund(r_0) = 0.9024 > 0 (exact finite-a OS2), 64.1 dyadic blocking
+      steps to mu_conf ~ 0.31 GeV, and illustrative 't Hooft-Tomboulis vortex
+      suppression F_vortex(1.5 fm) = 6.61e-6 (approximate single-plaquette
+      RG witness rather than a rigorous multi-plaquette constructive proof).
+  (3) Effective 4D SU(3)_c Balaban-Tomboulis smooth UV-IR crossover bridge
+      across beta in [0.4, 10.5]: reproduces 16 published lattice plaquette
+      benchmarks (RMS 0.0084), finite specific-heat peak C_V = 6.02 at
+      beta_c = 5.49, tadpole-improved 2-loop Necco-Sommer (2002) string
+      tension scaling across beta in [5.7, 6.92] (4.14% RMS), strict
+      heat-kernel OS2 positivity everywhere (min c_fund = 4.54e-5 > 0), and
+      explicitly leaves the full multi-plaquette constructive analytic
+      continuum bridge across beta in [5.4, 6.2] open.
   (4) Z_3 center-vortex Poisson summation area law sigma = (3/2) rho_v and
       exact adjoint screening sigma_8^vortex = 0 under Sommer (475.6 MeV) and
       legacy (440.0 MeV) string-tension conventions.
@@ -36,7 +38,7 @@ Computes from first principles:
       open/closed Regge slopes.
   (6) Two-gluon relativistic Casimir-scaling Salpeter 4-state spectrum
       (0++, 2++, 0-+, 0++*; exact sigma_adj = (9/4) sigma, V_C = -3 alpha_s/r)
-      explicitly flagging the +23.1% 0-+ instanton-channel gap as [OPEN].
+      explicitly flagging the +19.5% 0-+ instanton-channel gap as open.
   (7) Two-loop pure-SU(3) RG scale bridge (C_F alpha_s = 1 -> mu_conf/Lambda_MSbar)
       vs continuum lattice 1.927 +/- 0.154 and dimensional transmutation from
       Unified Phase Dynamics M_UV = 8.459e19 GeV.
@@ -279,8 +281,8 @@ def audit_physical_uv_floor_r0() -> tuple[dict, dict]:
         "N_MK_decimations_r0_to_conf": n_decimations,
         "F_vortex_at_1p5fm": F_vortex_1p5fm,
         "OS2_positive_at_physical_floor_r0": bool(c_fund_at_r0 > 0.0),
-        "status_physical_a_eq_r0": "DERIVED_CLOSED_AT_PHYSICAL_FLOOR_r0",
-        "status_math_a_to_0": "OPEN_PURE_MATH_R4_IDEALIZATION",
+        "status_physical_a_eq_r0": "APPROXIMATE_MK_BLOCKING_WITNESS_AT_PHYSICAL_FLOOR_r0",
+        "status_math_a_to_0": "OPEN_MULTI_PLAQUETTE_CONTINUUM_CROSSOVER_BRIDGE",
     }
     curves = {
         "L_fm_grid": L_fm_grid,
@@ -815,7 +817,7 @@ def make_figure(res: dict, fl_curves: dict, bt_curves: dict, out_path: Path) -> 
     ax.set_ylim(1e-10, 8e1)
     ax.set_xlabel(r"4D Euclidean twisted-box size $L$ [fm]")
     ax.set_ylabel(r"Twisted vortex free energy $F_{\mathrm{vortex}}(L)$")
-    ax.set_title(r"(b) Physical UV Floor $a_{\min}=r_0=2\ell_P$ & Vortex Closure")
+    ax.set_title(r"(b) Physical UV Floor $a_{\min}=r_0=2\ell_P$ & MK Blocking Witness")
     ax.legend(loc="upper right", framealpha=0.95, fontsize=7.4)
 
     # (c) 4D SU(3)_c Balaban-Tomboulis Smooth UV-IR Crossover Bridge (Plaquette + Specific Heat)
@@ -847,7 +849,7 @@ def make_figure(res: dict, fl_curves: dict, bt_curves: dict, out_path: Path) -> 
     ax.legend(lines_c, labels_c, loc="upper left", framealpha=0.95, fontsize=7.0)
     ax.text(
         0.53, 0.06,
-        f"Zero 1st-order jump!\n"
+        f"Smooth finite $C_V$ peak\n"
         f"Necco-Sommer RMS: {bt['string_tension_NeccoSommer_rel_RMS_pct']:.2f}%\n"
         f"OS2 $\\forall\\beta$: $\\min c_{{\\mathrm{{fund}}}} = 4.54\\times 10^{{-5}} > 0$",
         transform=ax.transAxes, fontsize=7.3,
@@ -908,7 +910,7 @@ def main() -> None:
 
     res = {
         "paper": "Pavliuk_2026_Yang_Mills_R4",
-        "version": "5.0.0",
+        "version": "5.1.0",
         "concept_doi": "10.5281/zenodo.24315867",
         "uv_os2_audit": uv,
         "physical_uv_floor_r0": fl,
@@ -927,7 +929,7 @@ def main() -> None:
     fig_path = root_dir / "fig_yang_mills_r4.png"
     make_figure(res, fl_curves, bt_curves, fig_path)
 
-    print("=== Yang Mills R4 (v5.0.0) ===")
+    print("=== Yang Mills R4 (v5.1.0) ===")
     print(f"Physical floor a_min=r_0=2 l_P: mu_UV={fl['mu_UV_r0_GeV']:.3e} GeV, alpha_s={fl['alpha_s_at_r0']:.5f}, "
           f"beta={fl['beta_Wilson_at_r0']:.2f}, c_fund={fl['c_fund_heat_kernel_at_r0']:.4f}, "
           f"N_MK={fl['N_MK_decimations_r0_to_conf']:.1f}, F_vortex(1.5 fm)={fl['F_vortex_at_1p5fm']:.2e}")

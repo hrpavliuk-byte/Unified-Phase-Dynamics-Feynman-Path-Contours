@@ -11,7 +11,7 @@ Answers rigorously and without numerology:
      prefactor band c_f in [0.51, 1.83] (and testing whether single-complex geometry fixes exact c_ij).
   2. Sign of sin(delta_PMNS) via Non-Thermal Conformal-Inflation Leptogenesis (theta -> N_1 N_1):
      Notes exact UPD kinematics M_inf = 3.17e13 GeV > 2 * mu_12 = 2.37e13 GeV (while thermal leptogenesis
-     at M_1 = mu_12 is Boltzmann-suppressed by exp(-M_1/T_rh) ~ exp(-2360) [NO-GO]!).
+     at M_1 = mu_12 is Boltzmann-suppressed by exp(-M_1/T_rh) ~ exp(-2360) Excluded!).
      Evaluates the exact 1-loop Covi-Roulet-Vissani CP asymmetry epsilon_1 in Type-I seesaw across
      30,000 realizations of q_L=(1,0,0), q_N=(1,1,1) for BOTH:
        (a) General complex Majorana M_R (testing correlation between sign(epsilon_1) and sign(sin delta_PMNS));
@@ -211,7 +211,7 @@ def audit_1_delaunay_heat_kernel_O1_prefactors() -> dict:
             "at q=1 (98% in PDG [0.51, 1.83]) but overshooting to c ~ 4.6 at q=2 [NO-GO for light-mode mediation]. "
             "By contrast, heavy cell-localized exponential tails (M_bulk = 1.94/l_0) yield natural O(1) prefactors "
             "directly spanning the PDG [0.51, 1.83] band across q=1,2 with intrinsic Voronoi dispersion sigma(ln c) ~ 0.45 "
-            "(proving individual c_ij^(f) entries cannot be uniquely fixed by a statistically homogeneous Poisson complex [OPEN])."
+            "(proving individual c_ij^(f) entries cannot be uniquely fixed by a statistically homogeneous Poisson complex Open)."
         ),
         "_c_q1_sample": [float(x) for x in c_q1[:1500]],
         "_c_q2_sample": [float(x) for x in c_q2[:1500]],
@@ -227,7 +227,7 @@ def audit_2_leptogenesis_and_sign_sin_delta() -> dict:
     """
     Check UPD's exact leptogenesis kinematics + correlation between sign(eta_B) and sign(sin delta_PMNS):
       - Thermal leptogenesis at M_1 = mu_12 = 1.186e13 GeV vs T_rh^grav = 5.035e9 GeV:
-        Boltzmann factor exp(-M_1 / T_rh) = exp(-2355) -> strictly [NO-GO] thermally!
+        Boltzmann factor exp(-M_1 / T_rh) = exp(-2355) -> strictly Excluded thermally!
       - Non-thermal conformal scalaron decay theta -> N_1 N_1:
         M_inf = 3.17e13 GeV > 2 * mu_12 = 2.37e13 GeV -> KINEMATICALLY OPEN!
         Maximum non-thermal baryon asymmetry:
@@ -410,7 +410,7 @@ def audit_2_leptogenesis_and_sign_sin_delta() -> dict:
         "general_complex_MR": res_complex_MR,
         "real_CP_conserving_MR": res_real_MR,
         "verdict": (
-            "[DERIVED/NO-GO] Thermal leptogenesis at M_1 = mu_12 is Boltzmann-suppressed by 10^-1023 [NO-GO], "
+            "[DERIVED/NO-GO] Thermal leptogenesis at M_1 = mu_12 is Boltzmann-suppressed by 10^-1023 Excluded, "
             "whereas non-thermal scalaron decay theta -> N_1 N_1 is kinematically open (M_inf / 2 mu_12 = 1.34) "
             "and reaches eta_B = 6.12e-10 cleanly! However, even conditioning strictly on the sign of epsilon_1 "
             "leaves P(sin delta_PMNS < 0) ~ 50% (zero statistically significant lock on sign(sin delta_PMNS)) "
@@ -515,7 +515,7 @@ def audit_3_M3_jacobi_lepton_mirror_and_dune_forecast(a2: dict) -> dict:
             "abs_J_plus_J_minus_err": float(mirror_J_sum),
             "delta_sum_mod360_err_deg": float(mirror_delta_sum),
             "verdict": (
-                "[DERIVED] Flipping the 4D Voronoi flux-simplex orientation Re(tau)=+1/2 <-> -1/2 "
+                "Derived Flipping the 4D Voronoi flux-simplex orientation Re(tau)=+1/2 <-> -1/2 "
                 "(and zeta -> -conj(zeta)) maps J_CP^lep -> -J_CP^lep and delta_PMNS -> 360 - delta_PMNS "
                 "identically to machine precision: the sign of sin(delta_PMNS) is a direct macroscopic "
                 "probe of the chiral orientation of the primordial topological flux cell."
@@ -724,7 +724,7 @@ def main() -> None:
     print(f"1. 4D Delaunay O(1) c_ij (m^2={a1['calibrated_mass_sq_m2']:.4f}): q=1 [{p1['c_p16']:.2f}, {p1['c_p84']:.2f}] ({p1['pct_inside_PDG_band_0p51_1p83']:.1f}% in PDG [0.51,1.83]), q=2 [{p2['c_p16']:.2f}, {p2['c_p84']:.2f}] ({p2['pct_inside_PDG_band_0p51_1p83']:.1f}% in PDG)")
     cmr = a2["general_complex_MR"]
     rmr = a2["real_CP_conserving_MR"]
-    print(f"2. Leptogenesis: thermal 10^{a2['thermal_leptogenesis_Boltzmann_log10']:.0f} [NO-GO] | non-thermal Minf/(2 mu12)={a2['nonthermal_kinematic_ratio_Minf_over_2mu12']:.2f} | med|eps1|={cmr['median_abs_eps1']:.2e} -> req BR={cmr['required_BR_for_etaB_6p12e_10']:.2e}")
+    print(f"2. Leptogenesis: thermal 10^{a2['thermal_leptogenesis_Boltzmann_log10']:.0f} Excluded | non-thermal Minf/(2 mu12)={a2['nonthermal_kinematic_ratio_Minf_over_2mu12']:.2f} | med|eps1|={cmr['median_abs_eps1']:.2e} -> req BR={cmr['required_BR_for_etaB_6p12e_10']:.2e}")
     print(f"   Complex M_R (n={cmr['all_conditioned']['n']}): eps1<0 -> P(sin<0)={cmr['conditioned_eps1_neg']['pct_sin_neg_180_360']:.1f}%, P(cos>0)={cmr['conditioned_eps1_neg']['pct_cos_pos']:.1f}% | eps1>0 -> P(sin<0)={cmr['conditioned_eps1_pos']['pct_sin_neg_180_360']:.1f}%")
     print(f"   Real M_R    (n={rmr['all_conditioned']['n']}): eps1<0 -> P(sin<0)={rmr['conditioned_eps1_neg']['pct_sin_neg_180_360']:.1f}%, P(cos>0)={rmr['conditioned_eps1_neg']['pct_cos_pos']:.1f}% | eps1>0 -> P(sin<0)={rmr['conditioned_eps1_pos']['pct_sin_neg_180_360']:.1f}%")
     print(f"   m_bb median: Complex M_R = {cmr['m_bb_median_meV']:.2f} meV {cmr['m_bb_p16_p84_meV']} | Real M_R = {rmr['m_bb_median_meV']:.2f} meV")

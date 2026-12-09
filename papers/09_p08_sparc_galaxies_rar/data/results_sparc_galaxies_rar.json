@@ -1,9 +1,9 @@
 {
-  "version": "5.0.0",
+  "version": "5.1.0",
   "concept_doi": "10.5281/zenodo.24293023",
   "meta": {
-    "paper": "Pavliuk_2026_SPARC_Galaxies_RAR",
-    "version": "5.0.0",
+    "paper": "SPARC Galaxies, Causal Debye-Jeans Mode-1 Dispersion, and Covariant IR Q_D Phase Medium",
+    "version": "5.1.0",
     "concept_doi": "10.5281/zenodo.24293023",
     "H0_canon_kms_Mpc": 67.627,
     "a0_canon_m_s2": 1.0457079541270907e-10,
@@ -256,7 +256,7 @@
     "rar_table": [
       {
         "a0_key": "UPD_67p627",
-        "a0_label": "UPD (H0=67.627)",
+        "a0_label": "Unified Phase Dynamics (H0=67.627)",
         "a0_m_s2": 1.0457079541270907e-10,
         "interp_key": "V3_RAR_locked",
         "interp_label": "V3 Locked Random-Phase",
@@ -266,7 +266,7 @@
       },
       {
         "a0_key": "UPD_67p627",
-        "a0_label": "UPD (H0=67.627)",
+        "a0_label": "Unified Phase Dynamics (H0=67.627)",
         "a0_m_s2": 1.0457079541270907e-10,
         "interp_key": "Simple",
         "interp_label": "Simple mu=x/(1+x)",
@@ -276,7 +276,7 @@
       },
       {
         "a0_key": "UPD_67p627",
-        "a0_label": "UPD (H0=67.627)",
+        "a0_label": "Unified Phase Dynamics (H0=67.627)",
         "a0_m_s2": 1.0457079541270907e-10,
         "interp_key": "V2_Thermal",
         "interp_label": "V2 Thermal mu=1-exp(-x)",
@@ -286,7 +286,7 @@
       },
       {
         "a0_key": "UPD_67p627",
-        "a0_label": "UPD (H0=67.627)",
+        "a0_label": "Unified Phase Dynamics (H0=67.627)",
         "a0_m_s2": 1.0457079541270907e-10,
         "interp_key": "Standard",
         "interp_label": "Standard mu=x/sqrt(1+x^2)",
@@ -417,7 +417,7 @@
     ],
     "planck_cmb_out_of_sample_control": {
       "protocol": "CROSS_DOMAIN_OUT_OF_SAMPLE (a0 = c H0_Planck / (2 pi) from Planck 2018 CMB H0=67.36; 0 galactic amplitude fit)",
-      "provenance_note": "Uses the V3 RAR functional form nu_tilde(y) = [exp(sqrt(y)) - 1]^(-1) (random-phase walk [POSTULATE]/[MODEL], historically motivated by SPARC) with fixed Spitzer [3.6 um] mass-to-light ratios Ups_disk=0.50, Ups_bul=0.70. Only the acceleration scale a0 is fixed strictly out-of-sample from Planck CMB H0=67.36.",
+      "provenance_note": "Uses the V3 RAR functional form nu_tilde(y) = [exp(sqrt(y)) - 1]^(-1) (random-phase walk model, historically motivated by SPARC) with fixed Spitzer [3.6 um] mass-to-light ratios Ups_disk=0.50, Ups_bul=0.70. Only the acceleration scale a0 is fixed strictly out-of-sample from Planck CMB H0=67.36.",
       "H0_Planck18_kms_Mpc": 67.36,
       "a0_Planck18_m_s2": 1.0415793660816069e-10,
       "rms_Planck18_dex": 0.1337593720319857,
@@ -474,7 +474,7 @@
     "btfr_table": [
       {
         "a0_key": "UPD_67p627",
-        "a0_label": "UPD (H0=67.627)",
+        "a0_label": "Unified Phase Dynamics (H0=67.627)",
         "a0_m_s2": 1.0457079541270907e-10,
         "n_gal": 123,
         "bias_logV_dex": 0.04299859130773321,

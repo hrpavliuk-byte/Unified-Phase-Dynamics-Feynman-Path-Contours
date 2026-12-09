@@ -190,12 +190,12 @@
     ],
     "charged_yukawa_span_at_floor": 138771.16245615244,
     "full_fermion_mass_span_t_over_nu1": 76751111111111.11,
-    "status": "[OPEN] -- 9 charged Yukawas span 5 orders of magnitude at mu_floor; no numerological formula claimed."
+    "status": "Open -- 9 charged Yukawas span 5 orders of magnitude at mu_floor; no numerological formula claimed."
   },
   "epistemic_verdict": {
     "NO_GO": "Pure 2-loop Standard Model gauge couplings do NOT meet at a single point: at the alpha1=alpha2 crossing mu_12 = 1.19e+13 GeV, alpha3^-1 differs from alpha12^-1 by -4.86 (~12%), and at mu_floor = 6.10e18 GeV (a1^-1, a2^-1, a3^-1) = (33.66, 48.86, 52.17).",
     "DERIVED_CRITICALITY": "At UPD primary floor mu_floor = 6.10e18 GeV, the 2-loop Higgs quartic satisfies near-criticality: lam(mu_floor) = -0.01330, beta_lam(mu_floor) = +1.44e-04, with exact vacuum-stability boundary m_t^crit = 170.63 GeV (within +6.9 sigma of PDG 172.69 +/- 0.30 GeV).",
-    "OPEN": "The 3 UV gauge couplings at mu_floor (fixing alpha_em^-1(0) = 137.036 via exact 2-loop running) and the 9 charged fermion Yukawas spanning 1.4e5x at mu_floor remain honest [INPUT]/[OPEN] boundary conditions without numerological fitting."
+    "OPEN": "The 3 UV gauge couplings at mu_floor (fixing alpha_em^-1(0) = 137.036 via exact 2-loop running) and the 9 charged fermion Yukawas spanning 1.4e5x at mu_floor remain honest [INPUT]/Open boundary conditions without numerological fitting."
   },
   "_curves_for_plot": {
     "pdg": {

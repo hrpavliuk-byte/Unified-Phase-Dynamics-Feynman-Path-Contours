@@ -9,7 +9,7 @@
     "log10_S_dS": 122.51654177757194,
     "N_minimal_phase_cells_on_horizon": 6.307293000407947e+124,
     "log10_N_cells": 124.7998430062755,
-    "verdict": "[DERIVED + NO-GO] Exact symbolic S^4 evaluation proves C F_UV(Box) C === 0 and R F_UV(Box) R === 0 identically on-shell (residual 0), yielding I_E(S^4) === -S_dS = -3.285e+122 (N_cells = 6.307e+124). Flat-space WdW subtraction eliminates all 10^122.9 bulk UV loops, making Lambda a radiatively stable unimodular integration constant (nu_RVM === 0), while proving [NO-GO] for fixing H_inf from ANY local bulk field equation. Hartle-Hawking |Psi_HH|^2 = exp(+S_dS) exponentially favors the smallest positive Lambda permitted by causal structure formation!"
+    "verdict": "[DERIVED + NO-GO] Exact symbolic S^4 evaluation proves C F_UV(Box) C === 0 and R F_UV(Box) R === 0 identically on-shell (residual 0), yielding I_E(S^4) === -S_dS = -3.285e+122 (N_cells = 6.307e+124). Flat-space WdW subtraction eliminates all 10^122.9 bulk UV loops, making Lambda a radiatively stable unimodular integration constant (nu_RVM === 0), while proving Excluded for fixing H_inf from ANY local bulk field equation. Hartle-Hawking |Psi_HH|^2 = exp(+S_dS) exponentially favors the smallest positive Lambda permitted by causal structure formation!"
   },
   "pillar_B4B_entropy_cosmin": {
     "entropy_budget": {
@@ -78,6 +78,6 @@
       "t_today_z0": 13.749925004579378,
       "t_de_Sitter_scrambling_Gyr": 4928.237041444794
     },
-    "verdict": "[DERIVED] Exact nonlinear spherical collapse of Milky-Way halos (M=10^12 M_sun) proves that even with UPD's coupled a_0(Lambda) ~ sqrt(Lambda) boost, structure formation caps Lambda at K_max(1s) = 14.2x, K_max(2s) = 113.7x (vs LCDM 12.1x / 96.8x)! Combining flat-space WdW UV subtraction (10^123 -> 1), Hartle-Hawking exp(+S_dS) preference for small positive Lambda, and Weinberg's causal ceiling narrows Lambda from 123 orders down to ~1-2 orders of Lambda_obs, while leaving exact H_inf = 55.97 km/s/Mpc as the single irreducible global IR boundary constant of cosmology."
+    "verdict": "Derived Exact nonlinear spherical collapse of Milky-Way halos (M=10^12 M_sun) proves that even with UPD's coupled a_0(Lambda) ~ sqrt(Lambda) boost, structure formation caps Lambda at K_max(1s) = 14.2x, K_max(2s) = 113.7x (vs LCDM 12.1x / 96.8x)! Combining flat-space WdW UV subtraction (10^123 -> 1), Hartle-Hawking exp(+S_dS) preference for small positive Lambda, and Weinberg's causal ceiling narrows Lambda from 123 orders down to ~1-2 orders of Lambda_obs, while leaving exact H_inf = 55.97 km/s/Mpc as the single irreducible global IR boundary constant of cosmology."
   }
 }

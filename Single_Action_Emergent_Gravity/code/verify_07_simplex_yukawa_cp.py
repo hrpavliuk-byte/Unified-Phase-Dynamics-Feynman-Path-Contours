@@ -4,12 +4,12 @@ Open Problem 2: Microphysical Derivation of Yukawa Textures (q_f, c_ij^(f)), Mas
 and Quark/Lepton CP Phases (delta_CKM, delta_PMNS) on a 4D Voronoi-Delaunay Complex & |M|=3 Flux Cell.
 
 Zero numerology, exact numerical + analytical tests across four microscopic mechanisms:
-  1. Regular 4-simplex S_5 symmetry [NO-GO] vs Real 4D Poisson-Delaunay edge-length disorder
+  1. Regular 4-simplex S_5 symmetry Excluded vs Real 4D Poisson-Delaunay edge-length disorder
      (scipy.spatial.Delaunay in R^4): tests whether natural random-simplex geometry alone can
      produce the 10^5 charged-fermion mass hierarchy, and extracts exact geodesic hop statistics.
   2. Exact Atiyah-Singer magnetized flux zero modes (|M|=3 from Theorem 5) via Jacobi theta
      functions on T^2: verifies exact 2D orthonormality to <1e-13, proves single-Higgs selection
-     rule [NO-GO] for CKM mixing (i+j == k mod 3) and pure-imaginary tau [NO-GO] for J_CP, and
+     rule Excluded for CKM mixing (i+j == k mod 3) and pure-imaginary tau Excluded for J_CP, and
      evaluates exact magnetized Yukawa matrices with complex modular parameter tau (including
      Voronoi hexagonal/simplex angle tau_1 = 1/2) + Wilson-line shifts.
   3. Exact comparison of Gaussian (magnetic Landau level) vs Jackiw-Rebbi exponential (4D
@@ -114,12 +114,12 @@ def extract_ckm_and_delta(U_mix: np.ndarray) -> dict:
 
 
 # ==============================================================================
-# 1. Regular 4-Simplex S_5 [NO-GO] vs Real 4D Poisson-Delaunay Simplex Disorder
+# 1. Regular 4-Simplex S_5 Excluded vs Real 4D Poisson-Delaunay Simplex Disorder
 # ==============================================================================
 def audit_1_real_4d_simplex_geometry() -> dict:
     """
     Construct real 4D Poisson-Voronoi-Delaunay complexes in R^4 and test:
-      (a) Regular 4-simplex S_5 symmetry -> exact 1+2 degeneracy (m_1 == m_2, [NO-GO]).
+      (a) Regular 4-simplex S_5 symmetry -> exact 1+2 degeneracy (m_1 == m_2, Excluded).
       (b) Real 4D Poisson-Delaunay edge-length distribution across bulk simplices -> max single-simplex
           mass hierarchy from pure geometric disorder at sigma_0 = l_rms / D_STEP_OVER_SIGMA.
       (c) Geodesic hop distance distribution on the 4D Delaunay graph (showing how integer hop
@@ -219,7 +219,7 @@ def audit_1_real_4d_simplex_geometry() -> dict:
         "regular_4simplex_S5": {
             "m2_over_m1": reg_ratio_21,
             "m3_over_m1": reg_ratio_31,
-            "verdict": "[NO-GO] Exact S_5 symmetry forces m_1 == m_2 identically; cannot generate 3-generation hierarchy.",
+            "verdict": "Excluded Exact S_5 symmetry forces m_1 == m_2 identically; cannot generate 3-generation hierarchy.",
         },
         "real_4D_poisson_delaunay": {
             "n_bulk_4simplices": int(len(bulk_simps)),
@@ -233,7 +233,7 @@ def audit_1_real_4d_simplex_geometry() -> dict:
                 "target_mt_over_mu": 1.39e5,
             },
             "verdict": (
-                "[NO-GO] Single-simplex Poisson geometric disorder produces m_3/m_1 ~ 1.4-240 "
+                "Excluded Single-simplex Poisson geometric disorder produces m_3/m_1 ~ 1.4-240 "
                 "(3-5 orders of magnitude short of m_t/m_u = 1.39e5); multi-hop geodesic separation "
                 "(q in {0..5} shells) or magnetized flux localization is mandatory."
             ),
@@ -317,9 +317,9 @@ def audit_2_atiyah_singer_M3_jacobi_theta() -> dict:
     """
     Exact verification of Atiyah-Singer |M|=3 magnetized zero-mode Yukawas:
       1. Orthonormality check <psi_i | psi_j> = delta_ij to machine precision.
-      2. Single-Higgs-mode selection rule [NO-GO]: proves Y_{ij}^{(k)} == 0 unless (i + j - k) == 0 mod 3,
+      2. Single-Higgs-mode selection rule Excluded: proves Y_{ij}^{(k)} == 0 unless (i + j - k) == 0 mod 3,
          so any single Higgs mode k yields ZERO CKM mixing!
-      3. Pure-imaginary tau (tau_1 = 0, real zeta) -> exact J_CP == 0 [NO-GO].
+      3. Pure-imaginary tau (tau_1 = 0, real zeta) -> exact J_CP == 0 Excluded.
       4. Nonzero complex modular angle tau = 1/2 + i*tau_2 (Voronoi hexagonal/simplex phase!) +
          linear SM Higgs superposition H_SM = sum_k c_k H_k + hypercharge Wilson-line shift zeta_u != zeta_d:
          directly fits (tau_2, c_k, zeta) to test exact 10-observable quark sector (6 masses + 4 CKM)
@@ -484,7 +484,7 @@ def audit_2_atiyah_singer_M3_jacobi_theta() -> dict:
             "J_CP_at_tau_1p8i_imag_zeta": ckm_iy["J_CP"],
             "J_CP_at_tau_1p8i_real_zeta_AB": ckm_rx["J_CP"],
             "verdict": (
-                "[DERIVED] At pure imaginary tau = i*tau_2 with purely imaginary Wilson shift zeta = i*y, "
+                "Derived At pure imaginary tau = i*tau_2 with purely imaginary Wilson shift zeta = i*y, "
                 "J_CP == 0 identically (<1e-18); CP violation arises directly from EITHER the complex Voronoi "
                 "simplex modular angle Re(tau) = 1/2 OR a real horizontal magnetic Wilson line Re(zeta) != 0 "
                 "(Landau-level Aharonov-Bohm flux, giving J_CP = -6.64e-4 even at tau = 1.8i)."
@@ -649,7 +649,7 @@ def make_figure(res: dict) -> Path:
         fontsize=12.1, fontweight="bold", y=0.985,
     )
 
-    # (a) Real 4D Poisson-Delaunay single-simplex disorder [NO-GO] vs multi-hop geodesic shell scaling
+    # (a) Real 4D Poisson-Delaunay single-simplex disorder Excluded vs multi-hop geodesic shell scaling
     ax = axes[0, 0]
     a1 = res["audit_1_4d_simplex"]
     hs = a1["geodesic_hop_shells"]

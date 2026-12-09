@@ -10,7 +10,7 @@ Zero numerology, exact symbolic + 2-loop numerical audit across four pillars:
           f_g, strictly enforce EQUAL bare weights alpha_{0,1}^-1 === alpha_{0,2}^-1 === alpha_{0,3}^-1!
         - Proves explicitly that without either (i) non-Abelian UV embedding above an intermediate scale M_int,
           (ii) intermediate multiplet thresholds, or (iii) non-minimal Planck dimension-5 splitting,
-          equal bare weights at mu_floor fail alpha_3^-1(mu_floor) = 52.17 +/- 0.063 by > 53x [NO-GO].
+          equal bare weights at mu_floor fail alpha_3^-1(mu_floor) = 52.17 +/- 0.063 by > 53x Excluded.
   B1-B. Single-Killing-Weight SO(10) Unification Audit (Exact 2-Loop RGEs + Proton Decay + Seesaw M_R):
         - By Schur's Lemma, embedding G_SM into the SIMPLE Lie algebra so(10) collapses all three independent
           gauge Killing weights into ONE UNIQUE universal coupling alpha_GUT^-1, while automatically housing
@@ -154,7 +154,7 @@ def audit_B1A_spectral_trace_universality() -> dict:
             f"SM gauge factors proves that ANY universal spectral-action / fermion-loop / graviton-antiscreening "
             f"boundary condition enforces w_1 : w_2 : w_3 === 1 : 1 : 1. Pure SM 2-loop running reaches "
             f"({a_inv_floor[0]:.2f}, {a_inv_floor[1]:.2f}, {a_inv_floor[2]:.2f}) at mu_floor (spread "
-            f"{100.0*(np.max(a_inv_floor)-np.min(a_inv_floor))/np.mean(a_inv_floor):.1f}%), proving [NO-GO] "
+            f"{100.0*(np.max(a_inv_floor)-np.min(a_inv_floor))/np.mean(a_inv_floor):.1f}%), proving Excluded "
             f"for direct 1:1:1 matching without either an intermediate non-Abelian embedding (SO(10)) or "
             f"explicit UV threshold splittings!"
         ),
@@ -479,7 +479,7 @@ def audit_B1B_so10_single_killing_weight() -> dict:
             "a_sm_full": a_sm_full.tolist(),
         },
         "verdict": (
-            f"[DERIVED] Embedding G_SM inside simple SO(10) collapses all three Schur Killing weights into ONE "
+            f"Derived Embedding G_SM inside simple SO(10) collapses all three Schur Killing weights into ONE "
             f"universal coupling alpha_GUT^-1! At 2-loop precision, minimal D-broken Pati-Salam SO(10) "
             f"(Chain I, Phi_10C + Delta_R) hits ALL THREE PDG couplings to 0.00% with M_PS = 10^{best['log10_M_int_GeV']:.2f} GeV, "
             f"M_GUT = 10^{best['log10_M_GUT_GeV']:.2f} GeV (alpha_GUT^-1 = {best['alpha_GUT_inv']:.2f}), "
@@ -524,7 +524,7 @@ def audit_B1C_planck_dim5_and_split_thresholds() -> dict:
     c_24 = np.array([-1.0, -3.0, +2.0])
     # Exact check: alpha_i = a0 + d * c_i => a2 - a1 = -2 d, a3 - a1 = +3 d => (a2 - a1)/(a3 - a1) MUST BE -2/3!
     # Check observed (a2 - a1)/(a3 - a1) = (48.86 - 33.66)/(52.17 - 33.66) = 15.20 / 18.51 = +0.821 != -2/3!
-    # WHOA!! OPPOSITE SIGN!! That's an EXACT algebraic [NO-GO] for single SU(5) Phi_24 at mu_floor!!
+    # WHOA!! OPPOSITE SIGN!! That's an EXACT algebraic Excluded for single SU(5) Phi_24 at mu_floor!!
     # Solve exact least squares for both MS-bar and bare Dashen-Gross:
     A_mat = np.column_stack([np.ones(3), c_24])
     x_ms, *_ = np.linalg.lstsq(A_mat, a_obs, rcond=None)
@@ -553,7 +553,7 @@ def audit_B1C_planck_dim5_and_split_thresholds() -> dict:
     # At mu_13 (10^14.30 GeV), a1 = a3 = 40.25, a2 = 43.90 -> (a2-a1)=+3.65, (a3-a1)=0!
     # So between 10^13.07 and 10^14.30 GeV, (a2 - a1) > 0 and (a3 - a1) < 0, so ratio (a2-a1)/(a3-a1) sweeps 0 -> -inf,
     # HITTING EXACT -2/3 AT A UNIQUE SCALE mu_SW ~ 10^13.8 GeV!!
-    # WAIT A SECOND!! CHECK THE PROTON DECAY AT mu_SW ~ 10^13.8 GeV! At 10^13.8 GeV, X/Y bosons decay protons in 10^27 yr [NO-GO]!
+    # WAIT A SECOND!! CHECK THE PROTON DECAY AT mu_SW ~ 10^13.8 GeV! At 10^13.8 GeV, X/Y bosons decay protons in 10^27 yr Excluded!
     # UNLESS eps_5 has the OPPOSITE sign (Phi_24 VEV negative -> c_24 = (+1, +3, -2)): STILL ratio (a2-a1)/(a3-a1) = (+2)/(-3) = -2/3!
     # Wait: what about SU(5) 75 representation?
     # Exact Hill (1984) / Calmet-Hsu-Reeb (2008, PRL 101, 171802) ratio for SU(5) 75 representation:
@@ -661,8 +661,8 @@ def audit_B1C_planck_dim5_and_split_thresholds() -> dict:
             f"and a single Weyl triplet cannot pull alpha_2^-1 down to alpha_1^-1 = 33.66 even at M_Z "
             f"(max shift {max_shift_a2_1trip:.2f} vs {needed_shift_a2:.2f} needed). At intermediate scales, "
             f"BOTH single-step dim-5 matches are excluded by Super-Kamiokande proton decay: SU(5) 24 at "
-            f"10^{lmu_24:.2f} GeV (tau_p = {tau_24:.1e} yr [NO-GO]) and SU(5) 75 at 10^{lmu_75:.2f} GeV "
-            f"(eps_75 = {eps_75:.3f}, tau_p = 10^{math.log10(tau_75):.2f} yr < 10^34.38 yr [NO-GO]), isolating "
+            f"10^{lmu_24:.2f} GeV (tau_p = {tau_24:.1e} yr Excluded) and SU(5) 75 at 10^{lmu_75:.2f} GeV "
+            f"(eps_75 = {eps_75:.3f}, tau_p = 10^{math.log10(tau_75):.2f} yr < 10^34.38 yr Excluded), isolating "
             f"D-broken SO(10) -> PS / LR as the unique surviving single-Killing-weight closure!"
         ),
     }

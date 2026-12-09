@@ -8,10 +8,10 @@ Zero numerology, exact numerical + analytical derivations across three pillars:
     1. Exact shift-symmetry theorem on Single-Action Eq. (1): Theta -> Theta + c forbids radiative
        generation of both m_1^2 and xi_Theta R phi^2 from minimal xi_Theta(mu_floor) = 0.
     2. Explicit quantitative bounds on all matter channels (cosh-dust self-coupling lambda_Theta < 3.2e-39,
-       Higgs portal |lambda_{H,Theta}| < 2.3e-21, soft mass breaking ~ 10^-56 -> all [NO-GO]).
+       Higgs portal |lambda_{H,Theta}| < 2.3e-21, soft mass breaking ~ 10^-56 -> all Excluded).
     3. Exact 1-loop curved-space R^2 + C^2 gravitational RG (Salvio-Strumia / Buchbinder-Odintsov-Shapiro)
        and conformal coupling xi = 1/6 check (proving xi = 1/6 over N=56.5 e-folds over-damps phi by
-       17 orders of magnitude [NO-GO] unless damping lasts N_damp = 16.27 e-folds!).
+       17 orders of magnitude Excluded unless damping lasts N_damp = 16.27 e-folds!).
   Pillar 3B — Dynamical Origin of M_R ~ mu_12 = 1.186e13 GeV & Exact Threshold Higgs MPC:
     1. Exact 2-loop SM RG + right-handed neutrino Yukawa y_nu = eps_UPD = 1/sqrt(48) above mu_12
        (proving y_nu = 0.144 does NOT destabilize the Higgs vacuum: delta lambda_H ~ -4e-5!).
@@ -26,7 +26,7 @@ Zero numerology, exact numerical + analytical derivations across three pillars:
        against Planck 2018 and ACT DR6 P-ACT-LB).
     2. Stiff kination post-inflationary phase (w_rh in (1/3, 1] from phase-foliation kinetic domination):
        exact BBN Delta N_eff gravitational-wave bound on minimum T_rh^kin and maximum reachable N_* & n_s!
-    3. Higher-curvature UV operators: proves Eq. (1)'s R Box R is negligible ((H_*/M_UV)^4 ~ 10^-27 [NO-GO]),
+    3. Higher-curvature UV operators: proves Eq. (1)'s R Box R is negligible ((H_*/M_UV)^4 ~ 10^-27 Excluded),
        while a tiny 1-loop cubic curvature term f(R) = R + R^2/(6 M_inf^2) + gamma_3 R^3/M_inf^4
        (|gamma_3| ~ 10^-4) cleanly bridges Planck 2018 and ACT DR6 inside LiteBIRD/CMB-S4 B-mode reach.
 """
@@ -253,7 +253,7 @@ def audit_3A_xi_Theta_renormalization() -> dict:
             "max_self_coupling_lambda_Theta": float(lam_self_max),
             "max_Higgs_portal_lambda_HTheta": float(lam_portal_max),
             "soft_mass_breaking_xi_est": float(soft_break_xi),
-            "verdict": "[NO-GO] All matter/portal radiative channels are suppressed by 10^-21 to 10^-55.",
+            "verdict": "Excluded All matter/portal radiative channels are suppressed by 10^-21 to 10^-55.",
         },
         "gravitational_rg_audit": {
             "conformal_R2_f0_sq": float(f0_sq),
@@ -261,7 +261,7 @@ def audit_3A_xi_Theta_renormalization() -> dict:
             "R2_scalaron_shift_Delta_xi": float(delta_xi_f0),
             "Weyl_f2_needed_for_O1_run": float(f2_needed_for_O1_run),
             "verdict": (
-                "[NO-GO] Conformal R^2 scalaron running shifts xi_Theta by only 2.8e-11; shifting xi_Theta "
+                "Excluded Conformal R^2 scalaron running shifts xi_Theta by only 2.8e-11; shifting xi_Theta "
                 "from conformal 1/6 down to 0.0651 via Weyl gravity requires non-perturbative f_2 ~ 2.1."
             ),
         },
@@ -275,7 +275,7 @@ def audit_3A_xi_Theta_renormalization() -> dict:
             "verdict": (
                 "[DERIVED/OPEN] Pure conformal coupling xi_Theta = 1/6 over-damps phi by 10^-18 over 56.5 e-folds "
                 "[NO-GO unless damping operates only during the final 16.27 e-folds]. Fixing xi_Theta = 0.0651 "
-                "directly from Psi[Sigma] remains [OPEN]; crucially, for co-damping from M_Pl_red, isocurvature "
+                "directly from Psi[Sigma] remains Open; crucially, for co-damping from M_Pl_red, isocurvature "
                 "is naturally beta_iso = 2.0e-3 (safe below Planck 0.038, sharp target for CMB-S4/LiteBIRD!)."
             ),
         },
@@ -389,7 +389,7 @@ def audit_3B_MR_mu12_and_threshold_MPC() -> dict:
             "lam_floor_pure_SM": lam_floor_sm,
             "lam_floor_with_ynu_epsUPD": lam_floor_nu,
             "delta_lam_from_ynu": float(delta_lam_ynu),
-            "verdict": "[DERIVED] Seesaw y_nu = 1/sqrt(48) shifts lambda_H(mu_floor) by only -5e-5 (vacuum completely safe).",
+            "verdict": "Derived Seesaw y_nu = 1/sqrt(48) shifts lambda_H(mu_floor) by only -5e-5 (vacuum completely safe).",
         },
         "threshold_MPC_stabilization": {
             "at_mu_12": {**res_mu12, "lam_HPhi_at_lamPhi_0p1": float(lam_HPhi_mu12)},
@@ -398,7 +398,7 @@ def audit_3B_MR_mu12_and_threshold_MPC() -> dict:
                 "[DERIVED/MODEL] A tiny scalar portal threshold delta_lam = 0.015-0.018 (lam_{H,Phi} ~ 0.08 at lam_Phi=0.1) "
                 "from the seesaw singlet Phi_R (<Phi_R> ~ mu_12) simultaneously restores exact Multiple-Point Criticality "
                 "(lambda_H(mu_floor) = 0, beta_lam ~ +5e-4) AT EXACT PDG 2024 (m_t = 172.69, m_H = 125.25 GeV) — "
-                "closing the 4.17% pure-SM MPC gap! However, why <Phi_R> sits near mu_12 / M_inf remains [OPEN]."
+                "closing the 4.17% pure-SM MPC gap! However, why <Phi_R> sits near mu_12 / M_inf remains Open."
             ),
         },
         "_plot_curves": {
@@ -427,7 +427,7 @@ def audit_3C_act_dr6_high_ns() -> dict:
            (b) Instant reheating (T_rh ~ 10^15 GeV, w_rh = 1/3);
            (c) Post-inflationary stiff kination (w_rh = 1) subject to the EXACT BBN GW bound Delta N_eff < 0.3!
       3. Higher-curvature UV operators:
-           (a) Eq. (1)'s R Box R operator: (H_*/M_UV)^4 = 1.2e-27 [NO-GO];
+           (a) Eq. (1)'s R Box R operator: (H_*/M_UV)^4 = 1.2e-27 Excluded;
            (b) Small 1-loop cubic curvature correction f(R) = R + R^2/(6 M_inf^2) + gamma_3 R^3 / M_inf^4
                (exact Einstein-frame transformation via auxiliary field chi = f'(R)!), computing exact (n_s, r)
                trajectories vs gamma_3 to test how small a radiative cubic term bridges Planck 2018 & ACT DR6!
@@ -619,7 +619,7 @@ def audit_3C_act_dr6_high_ns() -> dict:
     return {
         "uv_operator_R_Box_R_during_inflation": {
             "H_star_over_M_UV_pow4": float(uv_op_ratio),
-            "verdict": "[NO-GO] Eq. (1)'s R Box R term is suppressed by 1.2e-27 during inflation; zero shift to (n_s, r).",
+            "verdict": "Excluded Eq. (1)'s R Box R term is suppressed by 1.2e-27 during inflation; zero shift to (n_s, r).",
         },
         "reheating_benchmarks": {
             "UPD_gravitational_w0": reh_grav,
@@ -833,7 +833,7 @@ def main() -> None:
 
     print("=== PROBLEM 3 SUMMARY ===")
     c3A = a3A["conformal_xi_1_6_audit"]
-    print(f"3A. xi_Theta: shift-sym beta(0)=0 [NO-GO] | R^2 shift={a3A['gravitational_rg_audit']['R2_scalaron_shift_Delta_xi']:.2e} | conformal 1/6 N56 deficit={c3A['deficit_vs_phi_req']:.2e} (needs N_damp={c3A['exact_N_damp_for_conformal_1_6']:.2f}) | co-damping beta_iso={c3A['beta_iso_codamping_at_MPlred']:.2e}")
+    print(f"3A. xi_Theta: shift-sym beta(0)=0 Excluded | R^2 shift={a3A['gravitational_rg_audit']['R2_scalaron_shift_Delta_xi']:.2e} | conformal 1/6 N56 deficit={c3A['deficit_vs_phi_req']:.2e} (needs N_damp={c3A['exact_N_damp_for_conformal_1_6']:.2f}) | co-damping beta_iso={c3A['beta_iso_codamping_at_MPlred']:.2e}")
     c3B = a3B["threshold_MPC_stabilization"]
     print(f"3B. M_R & MPC: M_R^req={a3B['seesaw_scale_coincidence']['M_R_required_for_m_nu3_GeV']:.3e} GeV (1.06 mu_12, 0.40 M_inf) | y_nu dlam={a3B['neutrino_yukawa_stability_check']['delta_lam_from_ynu']:.2e}")
     print(f"    Threshold MPC at mu_12: dlam={c3B['at_mu_12']['delta_lam_threshold']:.4f} (lam_HPhi={c3B['at_mu_12']['lam_HPhi_at_lamPhi_0p1']:.3f}) | at 5e9 GeV (abs stable): dlam={c3B['at_5e9_GeV_abs_stable']['delta_lam_threshold']:.4f} (lam_HPhi={c3B['at_5e9_GeV_abs_stable']['lam_HPhi_at_lamPhi_0p1']:.3f})")

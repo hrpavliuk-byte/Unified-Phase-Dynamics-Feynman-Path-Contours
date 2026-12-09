@@ -4,7 +4,7 @@
     "regular_4simplex_S5": {
       "m2_over_m1": 1.0,
       "m3_over_m1": 1.506055525336735,
-      "verdict": "[NO-GO] Exact S_5 symmetry forces m_1 == m_2 identically; cannot generate 3-generation hierarchy."
+      "verdict": "Excluded Exact S_5 symmetry forces m_1 == m_2 identically; cannot generate 3-generation hierarchy."
     },
     "real_4D_poisson_delaunay": {
       "n_bulk_4simplices": 124,
@@ -17,7 +17,7 @@
         "exponential_split_vertices_median": 12.960498090425947,
         "target_mt_over_mu": 139000.0
       },
-      "verdict": "[NO-GO] Single-simplex Poisson geometric disorder produces m_3/m_1 ~ 1.4-240 (3-5 orders of magnitude short of m_t/m_u = 1.39e5); multi-hop geodesic separation (q in {0..5} shells) or magnetized flux localization is mandatory."
+      "verdict": "Excluded Single-simplex Poisson geometric disorder produces m_3/m_1 ~ 1.4-240 (3-5 orders of magnitude short of m_t/m_u = 1.39e5); multi-hop geodesic separation (q in {0..5} shells) or magnetized flux localization is mandatory."
     },
     "geodesic_hop_shells": {
       "0": {
@@ -308,7 +308,7 @@
     "pure_imaginary_tau_CP_check": {
       "J_CP_at_tau_1p8i_imag_zeta": 2.0868042298668277e-19,
       "J_CP_at_tau_1p8i_real_zeta_AB": -0.0006638621802452425,
-      "verdict": "[DERIVED] At pure imaginary tau = i*tau_2 with purely imaginary Wilson shift zeta = i*y, J_CP == 0 identically (<1e-18); CP violation arises directly from EITHER the complex Voronoi simplex modular angle Re(tau) = 1/2 OR a real horizontal magnetic Wilson line Re(zeta) != 0 (Landau-level Aharonov-Bohm flux, giving J_CP = -6.64e-4 even at tau = 1.8i)."
+      "verdict": "Derived At pure imaginary tau = i*tau_2 with purely imaginary Wilson shift zeta = i*y, J_CP == 0 identically (<1e-18); CP violation arises directly from EITHER the complex Voronoi simplex modular angle Re(tau) = 1/2 OR a real horizontal magnetic Wilson line Re(zeta) != 0 (Landau-level Aharonov-Bohm flux, giving J_CP = -6.64e-4 even at tau = 1.8i)."
     },
     "voronoi_angle_tau1_half_fit": {
       "fixed_tau1": 0.5,
@@ -717,7 +717,7 @@
       0.008314228571491274,
       0.027110134603863852
     ],
-    "verdict": "[DERIVED/OPEN] Hierarchical geodesic-hop textures induce a real geometric cos(delta) > 0 bias (73.3% in conditioned CKM, matching PDG 65.5 deg; 67.8% in conditioned PMNS, R1=0.324) and predict |J_CP^lep| = 0.0184 [0.0083, 0.0271], while exact sign(sin delta) and O(1) entries remain [OPEN].",
+    "verdict": "[DERIVED/OPEN] Hierarchical geodesic-hop textures induce a real geometric cos(delta) > 0 bias (73.3% in conditioned CKM, matching PDG 65.5 deg; 67.8% in conditioned PMNS, R1=0.324) and predict |J_CP^lep| = 0.0184 [0.0083, 0.0271], while exact sign(sin delta) and O(1) entries remain Open.",
     "_ckm_deltas_cond": [
       15.243733908119323,
       284.32289962161497,

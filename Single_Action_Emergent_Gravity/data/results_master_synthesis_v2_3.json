@@ -5,27 +5,27 @@
     {
       "boundary": "Boundary 1: Microscopic Gauge Killing Weights (0.12% QCD Target)",
       "status": "[CLOSED VIA SO(10) + NO-GO]",
-      "closure": "Pure SM 1:1:1 spectral traces & single-step SU(5) dim-5 (24, 75) all ruled out [NO-GO]. Minimal D-broken SO(10) -> Pati-Salam (Phi_10C + Delta_R(126_C)) collapses all 3 Killing weights to ONE alpha_GUT^-1 = 44.39 at M_GUT = 10^15.61 GeV (0.00% match, M_PS = 10^11.78 GeV, tau_p = 10^34.78 yr: passes Super-K, testable at Hyper-K!), while 126_C simultaneously keeps induced gravity attractive (A_1 = +185 > 0)!"
+      "closure": "Pure SM 1:1:1 spectral traces & single-step SU(5) dim-5 (24, 75) all ruled out Excluded. Minimal D-broken SO(10) -> Pati-Salam (Phi_10C + Delta_R(126_C)) collapses all 3 Killing weights to ONE alpha_GUT^-1 = 44.39 at M_GUT = 10^15.61 GeV (0.00% match, M_PS = 10^11.78 GeV, tau_p = 10^34.78 yr: passes Super-K, testable at Hyper-K!), while 126_C simultaneously keeps induced gravity attractive (A_1 = +185 > 0)!"
     },
     {
       "boundary": "Boundary 2: Voronoi Modular Sign Re(tau) = +/- 1/2 & sign(sin delta_PMNS)",
       "status": "[CLOSED + NO-GO + DUNE TEST]",
-      "closure": "1-loop modular Casimir potential destabilizes Re(tau)=0 and dynamically rolls into exact hexagonal corners Re(tau)=+/-1/2, where M_H=6 (e^(i pi M_H/4) = -i) spontaneously breaks CP (J = +/-4.94e-4, identical spectra). Inflation (M_GUT/H_inf=255) dilutes CP domain walls by 10^-74.3; observed J_CKM > 0 fixes our patch. Exact SO(10) fits (n=40, min chi2=0.00) prove sign(sin delta_PMNS) is NOT locked (50.0% [NO-GO]), while amplifying the falsifiable DUNE/Hyper-K cos(delta_PMNS) > 0 prediction to 85.0% (+4.4 sigma)!"
+      "closure": "1-loop modular Casimir potential destabilizes Re(tau)=0 and dynamically rolls into exact hexagonal corners Re(tau)=+/-1/2, where M_H=6 (e^(i pi M_H/4) = -i) spontaneously breaks CP (J = +/-4.94e-4, identical spectra). Inflation (M_GUT/H_inf=255) dilutes CP domain walls by 10^-74.3; observed J_CKM > 0 fixes our patch. Exact SO(10) fits (n=40, min chi2=0.00) prove sign(sin delta_PMNS) is NOT locked (50.0% Excluded), while amplifying the falsifiable DUNE/Hyper-K cos(delta_PMNS) > 0 prediction to 85.0% (+4.4 sigma)!"
     },
     {
       "boundary": "Boundary 3: Origin of xi_Theta = 0.0651 & Relic Abundance Omega_1/Omega_b = 5.364",
       "status": "[CLOSED VIA TWO TESTABLE BRANCHES]",
-      "closure": "Weyl rescaling [NO-GO] (amplifies 6.14x). Closed via EITHER: (Branch A) exact 1-loop RG running of complex condensate Psi_1 from exact minimal xi(mu_floor)===0 to xi(H_*)=0.06508 at perturbative Landau-safe lam_4(mu_floor)=1.504 (CMB-S4 beta_iso = 2.0e-3), OR (Branch B) zero-xi post-inflationary phase transition (T_max = 1.98e12 GeV > f_Theta = 1.15e11 GeV, matching Boundary-1 M_PS within 2.9x, beta_iso === 0, ultra-light M_mc = 1.7e-25 M_sun safe vs microlensing)!"
+      "closure": "Weyl rescaling Excluded (amplifies 6.14x). Closed via EITHER: (Branch A) exact 1-loop RG running of complex condensate Psi_1 from exact minimal xi(mu_floor)===0 to xi(H_*)=0.06508 at perturbative Landau-safe lam_4(mu_floor)=1.504 (CMB-S4 beta_iso = 2.0e-3), OR (Branch B) zero-xi post-inflationary phase transition (T_max = 1.98e12 GeV > f_Theta = 1.15e11 GeV, matching Boundary-1 M_PS within 2.9x, beta_iso === 0, ultra-light M_mc = 1.7e-25 M_sun safe vs microlensing)!"
     },
     {
       "boundary": "Boundary 4: Asymptotic dS_4 Horizon Constant H_inf (S_dS = 3.29e122)",
       "status": "[DERIVED BOUNDS + IRREDUCIBLE GLOBAL IR CONSTANT]",
-      "closure": "Exact S^4 on-shell action I_E === -S_dS (UV polynomial vanishes identically, res=0); flat WdW removes 10^122.9 UV loops; local eqs [NO-GO] for H_inf; Padmanabhan CosMIn I_c = 12.96 vs 4pi (+3.1%) has 355x exponential sensitivity; exact UPD nonlinear Weinberg ceiling (a_0 ~ sqrt(Lambda)) caps Lambda at 14x (1s) / 114x (2s) with Hartle-Hawking exp(+S_dS) favoring smallest viable Lambda \u2014 leaving H_inf as cosmology's single irreducible global IR boundary constant!"
+      "closure": "Exact S^4 on-shell action I_E === -S_dS (UV polynomial vanishes identically, res=0); flat WdW removes 10^122.9 UV loops; local eqs Excluded for H_inf; Padmanabhan CosMIn I_c = 12.96 vs 4pi (+3.1%) has 355x exponential sensitivity; exact UPD nonlinear Weinberg ceiling (a_0 ~ sqrt(Lambda)) caps Lambda at 14x (1s) / 114x (2s) with Hartle-Hawking exp(+S_dS) favoring smallest viable Lambda \u2014 leaving H_inf as cosmology's single irreducible global IR boundary constant!"
     },
     {
       "boundary": "Boundary 5: Unified Covariant 3D Halo-Void Screening Law (S_8 vs. JWST vs. KBC H_0)",
       "status": "[CLOSED COVARIANT LAW + SHARP NO-GO FORK]",
-      "closure": "Zero-new-field covariant Raychaudhuri invariant I_cov = Y + (4 pi theta_+ / (3 H_0))^2 unifies Cassini/PPN, SPARC RAR (theta=0), 3D PM S_8 = 0.836, JWST z = 10.50, and JWST TRGB H_0 = 68.17! Real 3D PM simulations prove strict [NO-GO] for any scale-independent screening reaching SH0ES 73.04 (blows S_8 up to 3.22!), cleanly leaving the 2026-2030 TRGB vs SH0ES empirical verdict."
+      "closure": "Zero-new-field covariant Raychaudhuri invariant I_cov = Y + (4 pi theta_+ / (3 H_0))^2 unifies Cassini/PPN, SPARC RAR (theta=0), 3D PM S_8 = 0.836, JWST z = 10.50, and JWST TRGB H_0 = 68.17! Real 3D PM simulations prove strict Excluded for any scale-independent screening reaching SH0ES 73.04 (blows S_8 up to 3.22!), cleanly leaving the 2026-2030 TRGB vs SH0ES empirical verdict."
     }
   ]
 }

@@ -26,7 +26,7 @@ Zero numerology, exact symbolic Raychaudhuri identity + real 3D N-body Particle-
   B5-C. Scale-Dependent vs. Scale-Independent Theorem & Definitive 2026-2030 Empirical Decision Matrix:
         - Proves quantitatively the sharp exclusion curve S_8(y_scr) vs H_0^loc(y_scr), distinguishing:
             * Law I (Covariant Raychaudhuri theta_+ screen, ZERO free params): SPARC + S_8=0.83 + JWST + TRGB!
-            * Law II (Uniform weak EFE g_ext = 0.055 a_0): hits SH0ES 73.04, but blows up 3D PM S_8 [NO-GO]!
+            * Law II (Uniform weak EFE g_ext = 0.055 a_0): hits SH0ES 73.04, but blows up 3D PM S_8 Excluded!
             * Law III (Late-time z < z_turnoff unscreening): tested quantitatively for S_8 vs H_0^loc tradeoff!
   B5-D. Programmatic Master Synthesis Ledger of ALL 5 Fundamental Boundaries (B1 through B5).
 """
@@ -106,7 +106,7 @@ def audit_B5A_covariant_raychaudhuri_identity() -> dict:
         "covariant_screen_z0_4pi": float(y_bg_cov_z0),
         "nu_D_at_4pi_z0": float(nu_at_z0),
         "verdict": (
-            f"[DERIVED] Exact symbolic Raychaudhuri identity proves theta = nabla_mu u^mu === 3 H(t) in FLRW "
+            f"Derived Exact symbolic Raychaudhuri identity proves theta = nabla_mu u^mu === 3 H(t) in FLRW "
             f"(residual {res_flrw}) and theta === 0 identically in every static/virialized bound system! "
             f"Therefore the zero-new-field covariant invariant I_cov = Y + (2 c theta_+ / (3 a_0))^2 = "
             f"Y + (4 pi H_loc,+ / H_0)^2 AUTOMATICALLY reproduces exact SPARC RAR (theta=0), Cassini/PPN, "
@@ -486,7 +486,7 @@ def audit_B5B_B5C_3d_pm_tradeoff() -> dict:
             f"S_8 = {law1['S_8_calibrated']:.3f} (P(k)/P_GR = {law1['Pk_ratio_over_GR']:.3f}), boosts JWST 3s collapse "
             f"from z={benchmarks[0]['JWST_z_coll_3sigma']:.2f} to z={law1['JWST_z_coll_3sigma']:.2f}, preserves SPARC RAR (theta=0), and predicts KBC "
             f"H_0^loc = {law1['H0_loc_2sigma_KBC']:.2f} km/s/Mpc (matching JWST TRGB/JAGB!); "
-            f"(2) [NO-GO] Any scale-independent screening weak enough to reach SH0ES 73.04 km/s/Mpc (y_scr <= 0.15) "
+            f"(2) Excluded Any scale-independent screening weak enough to reach SH0ES 73.04 km/s/Mpc (y_scr <= 0.15) "
             f"catastrophically inflates 3D PM S_8 to {weak_efe['S_8_calibrated']:.2f} (P/P_GR = {weak_efe['Pk_ratio_over_GR']:.1f}x)! "
             f"Even late-time z < z_unscr unscreening trades S_8 directly against H_0^loc, proving that simultaneous "
             f"S_8 <= 0.84 AND SH0ES 73.04 from a 2-sigma KBC void is impossible without an explicitly scale-dependent "
@@ -512,27 +512,27 @@ def build_all5_boundaries_synthesis(res5: dict) -> dict:
             {
                 "boundary": "Boundary 1: Microscopic Gauge Killing Weights (0.12% QCD Target)",
                 "status": "[CLOSED VIA SO(10) + NO-GO]",
-                "closure": "Pure SM 1:1:1 spectral traces & single-step SU(5) dim-5 (24, 75) all ruled out [NO-GO]. Minimal D-broken SO(10) -> Pati-Salam (Phi_10C + Delta_R(126_C)) collapses all 3 Killing weights to ONE alpha_GUT^-1 = 44.39 at M_GUT = 10^15.61 GeV (0.00% match, M_PS = 10^11.78 GeV, tau_p = 10^34.78 yr: passes Super-K, testable at Hyper-K!), while 126_C simultaneously keeps induced gravity attractive (A_1 = +185 > 0)!",
+                "closure": "Pure SM 1:1:1 spectral traces & single-step SU(5) dim-5 (24, 75) all ruled out Excluded. Minimal D-broken SO(10) -> Pati-Salam (Phi_10C + Delta_R(126_C)) collapses all 3 Killing weights to ONE alpha_GUT^-1 = 44.39 at M_GUT = 10^15.61 GeV (0.00% match, M_PS = 10^11.78 GeV, tau_p = 10^34.78 yr: passes Super-K, testable at Hyper-K!), while 126_C simultaneously keeps induced gravity attractive (A_1 = +185 > 0)!",
             },
             {
                 "boundary": "Boundary 2: Voronoi Modular Sign Re(tau) = +/- 1/2 & sign(sin delta_PMNS)",
                 "status": "[CLOSED + NO-GO + DUNE TEST]",
-                "closure": "1-loop modular Casimir potential destabilizes Re(tau)=0 and dynamically rolls into exact hexagonal corners Re(tau)=+/-1/2, where M_H=6 (e^(i pi M_H/4) = -i) spontaneously breaks CP (J = +/-4.94e-4, identical spectra). Inflation (M_GUT/H_inf=255) dilutes CP domain walls by 10^-74.3; observed J_CKM > 0 fixes our patch. Exact SO(10) fits (n=40, min chi2=0.00) prove sign(sin delta_PMNS) is NOT locked (50.0% [NO-GO]), while amplifying the falsifiable DUNE/Hyper-K cos(delta_PMNS) > 0 prediction to 85.0% (+4.4 sigma)!",
+                "closure": "1-loop modular Casimir potential destabilizes Re(tau)=0 and dynamically rolls into exact hexagonal corners Re(tau)=+/-1/2, where M_H=6 (e^(i pi M_H/4) = -i) spontaneously breaks CP (J = +/-4.94e-4, identical spectra). Inflation (M_GUT/H_inf=255) dilutes CP domain walls by 10^-74.3; observed J_CKM > 0 fixes our patch. Exact SO(10) fits (n=40, min chi2=0.00) prove sign(sin delta_PMNS) is NOT locked (50.0% Excluded), while amplifying the falsifiable DUNE/Hyper-K cos(delta_PMNS) > 0 prediction to 85.0% (+4.4 sigma)!",
             },
             {
                 "boundary": "Boundary 3: Origin of xi_Theta = 0.0651 & Relic Abundance Omega_1/Omega_b = 5.364",
                 "status": "[CLOSED VIA TWO TESTABLE BRANCHES]",
-                "closure": "Weyl rescaling [NO-GO] (amplifies 6.14x). Closed via EITHER: (Branch A) exact 1-loop RG running of complex condensate Psi_1 from exact minimal xi(mu_floor)===0 to xi(H_*)=0.06508 at perturbative Landau-safe lam_4(mu_floor)=1.504 (CMB-S4 beta_iso = 2.0e-3), OR (Branch B) zero-xi post-inflationary phase transition (T_max = 1.98e12 GeV > f_Theta = 1.15e11 GeV, matching Boundary-1 M_PS within 2.9x, beta_iso === 0, ultra-light M_mc = 1.7e-25 M_sun safe vs microlensing)!",
+                "closure": "Weyl rescaling Excluded (amplifies 6.14x). Closed via EITHER: (Branch A) exact 1-loop RG running of complex condensate Psi_1 from exact minimal xi(mu_floor)===0 to xi(H_*)=0.06508 at perturbative Landau-safe lam_4(mu_floor)=1.504 (CMB-S4 beta_iso = 2.0e-3), OR (Branch B) zero-xi post-inflationary phase transition (T_max = 1.98e12 GeV > f_Theta = 1.15e11 GeV, matching Boundary-1 M_PS within 2.9x, beta_iso === 0, ultra-light M_mc = 1.7e-25 M_sun safe vs microlensing)!",
             },
             {
                 "boundary": "Boundary 4: Asymptotic dS_4 Horizon Constant H_inf (S_dS = 3.29e122)",
                 "status": "[DERIVED BOUNDS + IRREDUCIBLE GLOBAL IR CONSTANT]",
-                "closure": "Exact S^4 on-shell action I_E === -S_dS (UV polynomial vanishes identically, res=0); flat WdW removes 10^122.9 UV loops; local eqs [NO-GO] for H_inf; Padmanabhan CosMIn I_c = 12.96 vs 4pi (+3.1%) has 355x exponential sensitivity; exact UPD nonlinear Weinberg ceiling (a_0 ~ sqrt(Lambda)) caps Lambda at 14x (1s) / 114x (2s) with Hartle-Hawking exp(+S_dS) favoring smallest viable Lambda — leaving H_inf as cosmology's single irreducible global IR boundary constant!",
+                "closure": "Exact S^4 on-shell action I_E === -S_dS (UV polynomial vanishes identically, res=0); flat WdW removes 10^122.9 UV loops; local eqs Excluded for H_inf; Padmanabhan CosMIn I_c = 12.96 vs 4pi (+3.1%) has 355x exponential sensitivity; exact UPD nonlinear Weinberg ceiling (a_0 ~ sqrt(Lambda)) caps Lambda at 14x (1s) / 114x (2s) with Hartle-Hawking exp(+S_dS) favoring smallest viable Lambda — leaving H_inf as cosmology's single irreducible global IR boundary constant!",
             },
             {
                 "boundary": "Boundary 5: Unified Covariant 3D Halo-Void Screening Law (S_8 vs. JWST vs. KBC H_0)",
                 "status": "[CLOSED COVARIANT LAW + SHARP NO-GO FORK]",
-                "closure": f"Zero-new-field covariant Raychaudhuri invariant I_cov = Y + (4 pi theta_+ / (3 H_0))^2 unifies Cassini/PPN, SPARC RAR (theta=0), 3D PM S_8 = {law1['S_8_calibrated']:.3f}, JWST z = {law1['JWST_z_coll_3sigma']:.2f}, and JWST TRGB H_0 = {law1['H0_loc_2sigma_KBC']:.2f}! Real 3D PM simulations prove strict [NO-GO] for any scale-independent screening reaching SH0ES 73.04 (blows S_8 up to {weak['S_8_calibrated']:.2f}!), cleanly leaving the 2026-2030 TRGB vs SH0ES empirical verdict.",
+                "closure": f"Zero-new-field covariant Raychaudhuri invariant I_cov = Y + (4 pi theta_+ / (3 H_0))^2 unifies Cassini/PPN, SPARC RAR (theta=0), 3D PM S_8 = {law1['S_8_calibrated']:.3f}, JWST z = {law1['JWST_z_coll_3sigma']:.2f}, and JWST TRGB H_0 = {law1['H0_loc_2sigma_KBC']:.2f}! Real 3D PM simulations prove strict Excluded for any scale-independent screening reaching SH0ES 73.04 (blows S_8 up to {weak['S_8_calibrated']:.2f}!), cleanly leaving the 2026-2030 TRGB vs SH0ES empirical verdict.",
             },
         ],
     }

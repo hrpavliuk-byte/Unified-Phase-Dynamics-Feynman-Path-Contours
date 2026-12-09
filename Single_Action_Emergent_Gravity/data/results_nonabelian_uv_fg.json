@@ -9,7 +9,7 @@
     "conformal_trace_B_coeff": 0,
     "I_lw_tad_exact": "pi/4",
     "kappa2_I_tad_value": 24.0,
-    "verdict": "[DERIVED] Exact 4D cancellation c_tad + c_sun == 0 for ALL (xi_g, xi_A) with any smooth covariant UV graviton propagator G_LW^(2)(p) and minimal unregulated gauge coupling; no perturbative O(G M_UV^2) threshold shift to alpha_i^(-1)."
+    "verdict": "Derived Exact 4D cancellation c_tad + c_sun == 0 for ALL (xi_g, xi_A) with any smooth covariant UV graviton propagator G_LW^(2)(p) and minimal unregulated gauge coupling; no perturbative O(G M_UV^2) threshold shift to alpha_i^(-1)."
   },
   "audit_2_frg_and_flow": {
     "regulators": [
@@ -79,7 +79,7 @@
       "mu_peak_over_MPl": 5.2642960518099695,
       "g_tilde_peak": 15.588457268119896,
       "integral_g_tilde_dlnmu": 18.84955592153876,
-      "verdict": "[NO-GO] Unscreened G_N mu^2 peaks at 15.59 >> 1 (perturbative breakdown below M_UV; self-screening mandatory)."
+      "verdict": "Excluded Unscreened G_N mu^2 peaks at 15.59 >> 1 (perturbative breakdown below M_UV; self-screening mandatory)."
     },
     "continuous_self_screened_flow": {
       "f_g_star_required_for_137p036": 0.009450448142522307,
@@ -739,7 +739,7 @@
   },
   "audit_3_non_gaussian_2loop_fp": {
     "U1_Y": {
-      "status": "[DERIVED] Unique perturbative IR-attractive UV fixed point (theta_1 < 0) for all f_g > 0.",
+      "status": "Derived Unique perturbative IR-attractive UV fixed point (theta_1 < 0) for all f_g > 0.",
       "sample_at_fg_0p01": {
         "f_g": 0.010000000000000002,
         "g1_star": 0.618660553797139,
@@ -1050,7 +1050,7 @@
       ]
     },
     "SU2_L": {
-      "status": "[NO-GO] Gaussian FP g2*=0 is UV-attractive (theta_2 = +f_g > 0, IR-free); 2-loop B22=+35/6 root sits at g2* >= 9.01 (alpha_2* >= 6.46 >> 1, non-perturbative breakdown).",
+      "status": "Excluded Gaussian FP g2*=0 is UV-attractive (theta_2 = +f_g > 0, IR-free); 2-loop B22=+35/6 root sits at g2* >= 9.01 (alpha_2* >= 6.46 >> 1, non-perturbative breakdown).",
       "B22_exact": "35/6",
       "spurious_2loop_roots": [
         {
@@ -1086,7 +1086,7 @@
       ]
     },
     "SU3_c": {
-      "status": "[NO-GO] Strictly zero real interacting fixed point for ALL g3 > 0 and ALL f_g >= 0 (both 1-loop b3=-7 and 2-loop B33=-26 are strictly negative; Yukawa -2 yt^2 is also negative).",
+      "status": "Excluded Strictly zero real interacting fixed point for ALL g3 > 0 and ALL f_g >= 0 (both 1-loop b3=-7 and 2-loop B33=-26 are strictly negative; Yukawa -2 yt^2 is also negative).",
       "b3_exact": -7,
       "B33_exact": -26,
       "max_beta_g3_over_g3_at_fg0": -4.4277076375779047e-10,
@@ -1131,7 +1131,7 @@
       },
       "U1_Y_pure_induced_from_MUV": 26.99628353844039,
       "U1_Y_observed_MZ": 59.17079197597752,
-      "full_SM_verdict": "[NO-GO] Negative b2=-19/6 and b3=-7 yield negative induced 1/g_{2,3}^2; non-Abelian gauge fields require a positive bare holonomy action in Psi[Sigma].",
+      "full_SM_verdict": "Excluded Negative b2=-19/6 and b3=-7 yield negative induced 1/g_{2,3}^2; non-Abelian gauge fields require a positive bare holonomy action in Psi[Sigma].",
       "matter_only_ratios_pred": {
         "a1_over_a3": 1.025,
         "a2_over_a3": 1.0416666666666667
@@ -1144,7 +1144,7 @@
         "a1_over_a3": 0.5793626073972936,
         "a2_over_a3": 0.9102945695714432
       },
-      "matter_only_verdict": "[NO-GO] Matter-only composite gauge bosons predict a1^-1/a3^-1 = 1.025 vs actual 0.645 at mu_floor (37% miss)."
+      "matter_only_verdict": "Excluded Matter-only composite gauge bosons predict a1^-1/a3^-1 = 1.025 vs actual 0.645 at mu_floor (37% miss)."
     },
     "bennett_nielsen_single_group_lattice": {
       "alpha1_inv_lat_crit": 7.622760414670274,
@@ -1155,7 +1155,7 @@
         "SU2_L": 6.761441375808905,
         "SU3_c": 4.370191459828763
       },
-      "verdict": "[NO-GO] Single-group 4D lattice criticality misses SM couplings at mu_floor by 4.37x to 6.76x."
+      "verdict": "Excluded Single-group 4D lattice criticality misses SM couplings at mu_floor by 4.37x to 6.76x."
     },
     "voronoi_bare_holonomy_floor": {
       "beta_U1_Y_4pi_inv_alphaY": 4.463821815171611,

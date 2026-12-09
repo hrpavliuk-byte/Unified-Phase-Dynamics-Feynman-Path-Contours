@@ -21,7 +21,7 @@
       "c_T_over_c": 1.0,
       "strictly_hyperbolic_and_causal": true
     },
-    "verdict": "[DERIVED] Exact symbolic 4D ADM verification confirms a_0 === 0 and a_i === partial_i ln(alpha) to ALL nonlinear orders in time-dependent curved metrics (zero residual). Across all nonlinear overdensities, K_kin > 0 and 0 < c_s^2/c^2 <= 10^-6 (c_s <= 300 km/s << c), ensuring strong hyperbolicity without ghosts, gradient instabilities, or superluminal shocks."
+    "verdict": "Derived Exact symbolic 4D ADM verification confirms a_0 === 0 and a_i === partial_i ln(alpha) to ALL nonlinear orders in time-dependent curved metrics (zero residual). Across all nonlinear overdensities, K_kin > 0 and 0 < c_s^2/c^2 <= 10^-6 (c_s <= 300 km/s << c), ensuring strong hyperbolicity without ghosts, gradient instabilities, or superluminal shocks."
   },
   "pillar_6B_jwst_collapse": {
     "halo_mass_Msun": 31622776601.683792,
@@ -1541,7 +1541,7 @@
         ]
       }
     },
-    "verdict": "[DERIVED + NO-GO] Exact nonlinear spherical collapse (M_h = 10^10.5 M_sun, 3-sigma Planck peak) proves: (1) [NO-GO] Unscreened dynamic a_0(z)=cH(z)/(2pi) suffers catastrophic Dark-Ages collapse at z=460.4 (and unscreened fixed a_0 collapses too early at z=30.5), proving high-z background screening is mandatory; (2) Permanent Hubble-screened Eq. (1) matches LCDM (z=8.78); (3) Parameter-free local expansion decoupling y_bg = 12*max(H_loc/H_0, 0) preserves linear S_8=0.834 while boosting post-turnaround collapse to z=10.46 (bridging SPARC RAR and cosmological LCDM!)."
+    "verdict": "[DERIVED + NO-GO] Exact nonlinear spherical collapse (M_h = 10^10.5 M_sun, 3-sigma Planck peak) proves: (1) Excluded Unscreened dynamic a_0(z)=cH(z)/(2pi) suffers catastrophic Dark-Ages collapse at z=460.4 (and unscreened fixed a_0 collapses too early at z=30.5), proving high-z background screening is mandatory; (2) Permanent Hubble-screened Eq. (1) matches LCDM (z=8.78); (3) Parameter-free local expansion decoupling y_bg = 12*max(H_loc/H_0, 0) preserves linear S_8=0.834 while boosting post-turnaround collapse to z=10.46 (bridging SPARC RAR and cosmological LCDM!)."
   },
   "pillar_6C_dynamical_bullet": {
     "v_core_passage_km_s": 5220.078962244141,
@@ -1553,7 +1553,7 @@
     "dynamical_offset_kappa_to_Xray_kpc": 174.9955281339608,
     "dynamical_offset_kappa_to_galaxies_kpc": 34.28442947352664,
     "nonstatic_correction_v2_over_c2": 0.0003031885102499449,
-    "verdict": "[DERIVED] Time-dependent nonlinear Q_D Bullet Cluster merger (v_pass = 5220 km/s) reaches the observed 717 kpc separation at t = +0.17 Gyr post-passage. Exact 3D QUMOND LOS-integrated divergence div(nu_D g_N)/(4pi G) dynamically yields lensing-to-X-ray decoupling Delta_{kappa-X} = 175 kpc while locking lensing within Delta_{kappa-gal} = 34 kpc of collisionless galaxies! Non-static (v/c)^2 foliation corrections are only 3.03e-04 (0.030%), validating quasi-static 3D lensing.",
+    "verdict": "Derived Time-dependent nonlinear Q_D Bullet Cluster merger (v_pass = 5220 km/s) reaches the observed 717 kpc separation at t = +0.17 Gyr post-passage. Exact 3D QUMOND LOS-integrated divergence div(nu_D g_N)/(4pi G) dynamically yields lensing-to-X-ray decoupling Delta_{kappa-X} = 175 kpc while locking lensing within Delta_{kappa-gal} = 34 kpc of collisionless galaxies! Non-static (v/c)^2 foliation corrections are only 3.03e-04 (0.030%), validating quasi-static 3D lensing.",
     "_tracks": {
       "t_Gyr": [
         -0.595,
@@ -3383,6 +3383,6 @@
     "log10_QD_screening_factor": -7129043298.529588,
     "cosh_dust_dipole_ratio_muK_rs_sq": 3.2978289308184427e-35,
     "uv_fakeon_shift_f_over_MUV_pow4": 1.6482812972475778e-166,
-    "verdict": "[DERIVED] During relativistic 60 M_sun BBH merger (ISCO f = 73.3 Hz), IR Q_D is screened by 10^(-7.13e+09), cosh-dust dipole radiation is suppressed by (mu_K r_s)^2 = 3.30e-35, and UV fakeon dispersion by 1.65e-166: dynamical inspiral/merger waveforms agree with GR to >34 orders of magnitude!"
+    "verdict": "Derived During relativistic 60 M_sun BBH merger (ISCO f = 73.3 Hz), IR Q_D is screened by 10^(-7.13e+09), cosh-dust dipole radiation is suppressed by (mu_K r_s)^2 = 3.30e-35, and UV fakeon dispersion by 1.65e-166: dynamical inspiral/merger waveforms agree with GR to >34 orders of magnitude!"
   }
 }

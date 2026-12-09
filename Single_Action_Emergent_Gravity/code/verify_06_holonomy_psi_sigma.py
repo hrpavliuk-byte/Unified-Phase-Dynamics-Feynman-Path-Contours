@@ -490,7 +490,7 @@ def main() -> None:
     results = {
         "problem": "Problem_1B_NonPerturbative_Holonomy_Psi_Sigma_Audit",
         "schur_lemma_theorem": (
-            "[DERIVED] Because g = u(1)_Y + su(2)_L + su(3)_c + so(3,1) is a direct sum of four commuting "
+            "Derived Because g = u(1)_Y + su(2)_L + su(3)_c + so(3,1) is a direct sum of four commuting "
             "ideals, Schur's Lemma implies the most general G-invariant positive-definite bilinear form on g "
             "carries four independent constants (kappa_1, kappa_2, kappa_3, kappa_grav). Fixing kappa_2/kappa_3 "
             "cannot follow from gauge invariance alone; any equal-stiffness reduction is testable and falsifiable."

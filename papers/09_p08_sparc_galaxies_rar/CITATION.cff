@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this paper or verification code, please cite it using the permanent Concept DOI below."
 type: software
-title: "Galactic Rotation Curves and Radial Acceleration Relation: Covariant IR Q_D Phase Medium, Causal Debye-Jeans Mode-1 Dispersion, Random-Phase Walk nu(y), and SPARC 175-Galaxy Benchmark"
-version: "5.0.0"
-date-released: "2026-12-03"
+title: "Galactic Rotation Curves and the Radial Acceleration Relation: Covariant IR Q_D Phase Medium, Causal Debye-Jeans Mode-1 Dispersion, Random-Phase Walk nu(y), and SPARC 175-Galaxy Benchmark"
+version: "5.1.0"
+date-released: "2026-12-09"
 doi: "10.5281/zenodo.24293023"
 license: CC-BY-4.0
 repository-code: "https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours"
@@ -20,11 +20,33 @@ keywords:
   - "SPARC 175 galaxies"
   - "Baryonic Tully-Fisher Relation"
   - "External Field Effect"
+  - "Raychaudhuri Kinematic Shear"
 references:
   - type: book
-    title: "Unified Phase Dynamics of Feynman Path Contours: Foundations of Emergent Gravitation, Relativistic Quantum Clocks, Constructive Yang-Mills Spectral Analysis, Covariant Dark Sector, and Precision Observational Benchmarks"
+    title: "Unified Phase Dynamics of Feynman Path Contours: Emergent Gravitation, Relativistic Quantum Clocks, Non-Perturbative Gauge Dynamics, Covariant Cosmology, Compact Objects, and Single-Action Unification (Research Treatise v2.4.0)"
     authors:
       - family-names: "Pavliuk"
         given-names: "Hryhorii"
         orcid: "0009-0000-0899-3463"
     doi: "10.5281/zenodo.24747001"
+  - type: article
+    title: "Single-Action Emergent Gravity: All-Loop Fakeon Unitarity, Spinning Regular Kerr Black Holes, Covariant Raychaudhuri 3D Screening, dS4 Horizon Bounds, and SO(10) / Voronoi Standard Model Closures (v2.4.0)"
+    authors:
+      - family-names: "Pavliuk"
+        given-names: "Hryhorii"
+        orcid: "0009-0000-0899-3463"
+    doi: "10.5281/zenodo.24799502"
+  - type: article
+    title: "All-Sky 360-Degree Live ESA Gaia DR4 Wide-Binary Test (<250 pc) of Unified Phase Dynamics (v6.1.0)"
+    authors:
+      - family-names: "Pavliuk"
+        given-names: "Hryhorii"
+        orcid: "0009-0000-0899-3463"
+    doi: "10.5281/zenodo.24496118"
+  - type: article
+    title: "First-Principles Weyl Tidal Coherence Scale, Deep Gaia DR4 Diamond Catalog, and Ten-Model Gravity Comparison (v1.1.0)"
+    authors:
+      - family-names: "Pavliuk"
+        given-names: "Hryhorii"
+        orcid: "0009-0000-0899-3463"
+    doi: "10.5281/zenodo.24885830"

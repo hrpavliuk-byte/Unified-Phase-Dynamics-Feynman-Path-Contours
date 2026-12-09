@@ -224,7 +224,7 @@ def audit_1_symbolic_graviton_gauge_self_energy() -> dict:
         "I_lw_tad_exact": str(I_lw_tad),
         "kappa2_I_tad_value": float(kappa2_I_tad_over_NG * N_G),
         "verdict": (
-            "[DERIVED] Exact 4D cancellation c_tad + c_sun == 0 for ALL (xi_g, xi_A) with any smooth "
+            "Derived Exact 4D cancellation c_tad + c_sun == 0 for ALL (xi_g, xi_A) with any smooth "
             "covariant UV graviton propagator G_LW^(2)(p) and minimal unregulated gauge coupling; "
             "no perturbative O(G M_UV^2) threshold shift to alpha_i^(-1)."
         ),
@@ -397,7 +397,7 @@ def audit_2_frg_regulators_and_self_screened_flow(at_mz: dict, at_floor: dict) -
             "mu_peak_over_MPl": float(mu_peak_MPl),
             "g_tilde_peak": float(pulse_peak),
             "integral_g_tilde_dlnmu": float(pulse_integral),
-            "verdict": "[NO-GO] Unscreened G_N mu^2 peaks at 15.59 >> 1 (perturbative breakdown below M_UV; self-screening mandatory).",
+            "verdict": "Excluded Unscreened G_N mu^2 peaks at 15.59 >> 1 (perturbative breakdown below M_UV; self-screening mandatory).",
         },
         "continuous_self_screened_flow": {
             "f_g_star_required_for_137p036": float(fg_star_req),
@@ -462,17 +462,17 @@ def audit_3_non_gaussian_2loop_fp_search(at_floor: dict) -> dict:
 
     return {
         "U1_Y": {
-            "status": "[DERIVED] Unique perturbative IR-attractive UV fixed point (theta_1 < 0) for all f_g > 0.",
+            "status": "Derived Unique perturbative IR-attractive UV fixed point (theta_1 < 0) for all f_g > 0.",
             "sample_at_fg_0p01": u1_fp[9],
             "scan": u1_fp,
         },
         "SU2_L": {
-            "status": "[NO-GO] Gaussian FP g2*=0 is UV-attractive (theta_2 = +f_g > 0, IR-free); 2-loop B22=+35/6 root sits at g2* >= 9.01 (alpha_2* >= 6.46 >> 1, non-perturbative breakdown).",
+            "status": "Excluded Gaussian FP g2*=0 is UV-attractive (theta_2 = +f_g > 0, IR-free); 2-loop B22=+35/6 root sits at g2* >= 9.01 (alpha_2* >= 6.46 >> 1, non-perturbative breakdown).",
             "B22_exact": "35/6",
             "spurious_2loop_roots": su2_bz_roots,
         },
         "SU3_c": {
-            "status": "[NO-GO] Strictly zero real interacting fixed point for ALL g3 > 0 and ALL f_g >= 0 (both 1-loop b3=-7 and 2-loop B33=-26 are strictly negative; Yukawa -2 yt^2 is also negative).",
+            "status": "Excluded Strictly zero real interacting fixed point for ALL g3 > 0 and ALL f_g >= 0 (both 1-loop b3=-7 and 2-loop B33=-26 are strictly negative; Yukawa -2 yt^2 is also negative).",
             "b3_exact": -7,
             "B33_exact": -26,
             "max_beta_g3_over_g3_at_fg0": max_b3_over_g3,
@@ -542,7 +542,7 @@ def audit_4_sakharov_holonomy_crossings_and_sensitivity(j32: dict) -> dict:
     }
 
     # Sakharov induced gauge action audit:
-    # Full SM 1-loop a_2: b_i = (+41/10, -19/6, -7) -> negative induced 1/g_2^2 and 1/g_3^2 ([NO-GO]!)
+    # Full SM 1-loop a_2: b_i = (+41/10, -19/6, -7) -> negative induced 1/g_2^2 and 1/g_3^2 (Excluded!)
     # Pure U(1)_Y induced from M_UV (bare = 0 at M_UV): alpha_1^-1(M_Z) = (41/10)/(2pi) * ln(M_UV/M_Z)
     a1_ind_MUV = (41.0 / 10.0) / (2.0 * math.pi) * math.log(M_UV_GEV / M_Z)
     # Matter-only composite gauge bosons: b_i^matter = (41/10, 25/6, 4.0)
@@ -566,7 +566,7 @@ def audit_4_sakharov_holonomy_crossings_and_sensitivity(j32: dict) -> dict:
             "SU2_L": float(at_floor["alpha2_inv"] / (math.pi * 2.30)),
             "SU3_c": float(at_floor["alpha3_inv"] / ((2.0 * math.pi / 3.0) * 5.70)),
         },
-        "verdict": "[NO-GO] Single-group 4D lattice criticality misses SM couplings at mu_floor by 4.37x to 6.76x.",
+        "verdict": "Excluded Single-group 4D lattice criticality misses SM couplings at mu_floor by 4.37x to 6.76x.",
     }
 
     # Exact 4D Voronoi bare lattice couplings beta_i = (N_i / 2pi) alpha_i^-1 at mu_floor:
@@ -636,11 +636,11 @@ def audit_4_sakharov_holonomy_crossings_and_sensitivity(j32: dict) -> dict:
             "full_SM_a2_betas": {"b1": 4.1, "b2": -19.0 / 6.0, "b3": -7.0},
             "U1_Y_pure_induced_from_MUV": float(a1_ind_MUV),
             "U1_Y_observed_MZ": float(at_mz["alpha1_inv"]),
-            "full_SM_verdict": "[NO-GO] Negative b2=-19/6 and b3=-7 yield negative induced 1/g_{2,3}^2; non-Abelian gauge fields require a positive bare holonomy action in Psi[Sigma].",
+            "full_SM_verdict": "Excluded Negative b2=-19/6 and b3=-7 yield negative induced 1/g_{2,3}^2; non-Abelian gauge fields require a positive bare holonomy action in Psi[Sigma].",
             "matter_only_ratios_pred": {"a1_over_a3": 41.0 / 40.0, "a2_over_a3": 25.0 / 24.0},
             "SM_actual_ratios_floor": {"a1_over_a3": float(r13_floor), "a2_over_a3": float(r23_floor)},
             "SM_actual_ratios_MUV": {"a1_over_a3": float(r13_muv), "a2_over_a3": float(r23_muv)},
-            "matter_only_verdict": "[NO-GO] Matter-only composite gauge bosons predict a1^-1/a3^-1 = 1.025 vs actual 0.645 at mu_floor (37% miss).",
+            "matter_only_verdict": "Excluded Matter-only composite gauge bosons predict a1^-1/a3^-1 = 1.025 vs actual 0.645 at mu_floor (37% miss).",
         },
         "bennett_nielsen_single_group_lattice": bn_single,
         "voronoi_bare_holonomy_floor": voronoi_betas_floor,

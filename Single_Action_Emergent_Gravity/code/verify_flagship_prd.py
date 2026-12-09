@@ -22,7 +22,7 @@ Runs six coordinated first-principles & empirical audits under `python -I`:
      50/50 wave-refraction split (1PN/2PN bending, Mercury beta=1 precession),
      Feynman-path gravitomagnetism (GP-B, LAGEOS, GINGER), and PPN alpha_1/alpha_2.
   5. FLRW shift-symmetric cosh-dust stability (K > 0, 0 < c_s^2/c^2 <= 1e-6 for
-     z = 10^9 -> 0), quadratic-dust [NO-GO] proof, and full CAMB v2.0.5 Boltzmann
+     z = 10^9 -> 0), quadratic-dust Excluded proof, and full CAMB v2.0.5 Boltzmann
      TT/TE/EE + P(k) spectra.
   6. Generates JSON results, purely alphabetical LaTeX macros, and 300-dpi 4-panel figure.
 """
@@ -578,7 +578,7 @@ def audit_flrw_and_camb() -> Dict[str, Any]:
     delta_0 = 1.0e-6
     C0 = 3.0 * (H0_SI / C_SI) ** 2 * OM_THETA0
 
-    # Quadratic [NO-GO] at z_* = 1089.9
+    # Quadratic Excluded at z_* = 1089.9
     d_quad_zstar = (C0 * (1.0 + Z_STAR) ** 3) / (mu_K**2)
     cs2_quad_zstar = d_quad_zstar / (1.0 + d_quad_zstar)
     lam_max_kpc = (1.0 / math.sqrt(C0 * (1.0 + Z_STAR) ** 3 / (GDM_CS2_BOUND / (1.0 - GDM_CS2_BOUND)))) / KPC_M

@@ -19,7 +19,7 @@ Zero numerology, exact modular mathematics + high-statistics numerical verificat
             (i)  Proves that the CP-conserving point tau_1 = 0 is a LOCAL MAXIMUM (dynamically unstable!),
                  spontaneously rolling the Voronoi modulus into the exact hexagonal twin minima tau_1 = +/- 1/2!
             (ii) Proves exact Z_2^CP twin-vacuum degeneracy V_eff(-tau*, -zeta*) === V_eff(tau, zeta) to < 1e-15:
-                 NO CP-conserving equilibrium potential can favor +1/2 over -1/2 [NO-GO]!
+                 NO CP-conserving equilibrium potential can favor +1/2 over -1/2 Excluded!
             (iii) Proves that pre-inflationary spontaneous breaking at M_GUT = 10^15.61 GeV >> H_inf = 1.6e13 GeV
                  stretches a single CP domain across our Hubble patch (diluting CP domain walls by 10^-74.3),
                  where observed quark CP violation J_CP^CKM = +3.08e-5 > 0 unambiguously fixes our domain's sign!
@@ -170,7 +170,7 @@ def audit_B2A_voronoi_corner_cp() -> dict:
             "J_ab_curve": J_ab_curve,
         },
         "verdict": (
-            f"[DERIVED] On the |M|=3 (M_H=6) magnetized Voronoi cell at zeta=0 with strictly REAL Higgs weights: "
+            f"Derived On the |M|=3 (M_H=6) magnetized Voronoi cell at zeta=0 with strictly REAL Higgs weights: "
             f"(1) Re(tau)=0 is CP-conserving (J_CP = {J_zero:.2e}); (2) RIGHT AT the hexagonal Voronoi corners "
             f"Re(tau) = +/-1/2, the relative modular T-phase exp(i pi M_H/4) = -i spontaneously breaks CP with "
             f"identical mass spectra (err={spec_diff_T:.2e}) and strictly opposite J_CP(+1/2) = {J_plus_half:+.3e}, "
@@ -239,7 +239,7 @@ def audit_B2B_modular_effective_potential() -> dict:
             f"[DERIVED + NO-GO] The 1-loop modular Casimir potential dynamically destabilizes CP-conserving "
             f"Re(tau)=0 (local MAXIMUM) and rolls spontaneously into the exact degenerate twin hexagonal corners "
             f"Re(tau) = +/-1/2 (global MINIMA)! Because V(-tau*, -zeta*) === V(tau, zeta) to {max(max_cas_diff, max_cw_diff):.2e}, "
-            f"NO CP-even potential prefers +1/2 over -1/2 [NO-GO]; instead, pre-inflationary breaking "
+            f"NO CP-even potential prefers +1/2 over -1/2 Excluded; instead, pre-inflationary breaking "
             f"(M_GUT/H_inf = {ratio_MGUT_Hinf:.0f}) stretches ONE corner across our Hubble patch (diluting CP domain "
             f"walls by 10^{log10_wall_dilution:.1f}), where observed J_CP^CKM = +3.08e-5 > 0 fixes our domain!"
         ),

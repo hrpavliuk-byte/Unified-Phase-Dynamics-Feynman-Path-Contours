@@ -1,6 +1,6 @@
 {
   "paper": "Pavliuk_2026_Experimentum_Crucis_1",
-  "version": "6.0.0",
+  "version": "6.1.0",
   "concept_doi": "10.5281/zenodo.24339964",
   "treatise_concept_doi": "10.5281/zenodo.24747001",
   "solid_state_flux_noise": {
@@ -102,7 +102,7 @@
       "grad_equiv_muB_Tm": 8.234623852171564e+17
     },
     {
-      "name": "Sub-micron 192Os (retired, R=479 nm, B_op=4 mT)",
+      "name": "Sub-micron 192Os (excluded, R=479 nm, B_op=4 mT)",
       "rho": 22590.0,
       "R_um": 0.479,
       "M_kg": 1.0399474167662744e-14,
@@ -145,7 +145,7 @@
       "grad_equiv_muB_Tm": 32.20955044043235
     },
     {
-      "name": "Sub-micron 208Pb (retired, R=631 nm, B_op=50 mT)",
+      "name": "Sub-micron 208Pb (excluded, R=631 nm, B_op=50 mT)",
       "rho": 11340.0,
       "R_um": 0.631,
       "M_kg": 1.1934101895052742e-14,
@@ -487,13 +487,13 @@
     },
     "ALL_7_BOUNDS_PASSED": true
   },
-  "legacy_erratum_and_retired_benchmarks": {
-    "legacy_M_kg": 5.204e-18,
-    "legacy_M_amu_exact": 3133922052.5870166,
-    "legacy_R_nm": 81.10103500607626,
-    "legacy_N_Si_atoms": 112018096.36474481,
-    "legacy_tau_uniform_sphere_s": 3943.129242415013,
-    "legacy_tau_incoherent_nuclear_s": 1116494.696295688,
+  "excluded_trap_benchmarks": {
+    "Si28_81nm_M_kg": 5.204e-18,
+    "Si28_81nm_M_amu": 3133922052.5870166,
+    "Si28_81nm_R_nm": 81.10103500607626,
+    "Si28_81nm_N_Si_atoms": 112018096.36474481,
+    "Si28_81nm_tau_uniform_sphere_s": 3943.129242415013,
+    "Si28_81nm_tau_incoherent_nuclear_s": 1116494.696295688,
     "unitary_core_DeltaC_81nm": 4.765134999522276e-38,
     "Si28_asymptotic_R_um": 1.0670741497274634,
     "Si28_asymptotic_M_kg": 1.185337147622555e-14,
@@ -501,9 +501,9 @@
     "Si28_touching_R_um": 1.1885329883285574,
     "Si28_touching_M_kg": 1.6379167292947906e-14,
     "Si28_touching_M_amu": 9863765100380.75,
-    "Si28_legacy_1e14_SNR": 0.4277347436502963,
-    "retired_v5_Os192_R_nm": 478.97466609386004,
-    "retired_v5_Os192_M_amu": 6261716093171.733,
-    "retired_v5_Os192_gas_s_inv": 0.3796711884054194
+    "Si28_optical_1e14_SNR": 0.4277347436502963,
+    "excluded_static_Os192_R_nm": 478.97466609386004,
+    "excluded_static_Os192_M_amu": 6261716093171.733,
+    "excluded_static_Os192_gas_s_inv": 0.3796711884054194
   }
 }

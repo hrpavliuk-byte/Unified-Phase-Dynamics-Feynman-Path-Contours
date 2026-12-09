@@ -21,27 +21,30 @@ Computes from first principles:
   (3) Direct 200,000-edge 4D SO(4) Fourier dispersion anisotropy benchmark vs
       hypercubic a Z^4 across pa in {0.2, 0.5, 0.8, 1.0} (proving 2.9x, 17.9x,
       45.6x, and 71.0x suppression of O(p^2 a^2) artifacts).
-  (4) Physical UV coherence floor closure at a_min = r_0 = 2 l_P
-      (mu_UV = M_Pl/2 = 6.104e18 GeV): alpha_s(r_0) = 0.01225, beta(r_0) = 38.97,
-      c_fund(r_0) = 0.9024 > 0, 64.1 finite 2-loop Migdal-Kadanoff blocking steps
-      to mu_conf ~ 0.31 GeV, and 't Hooft-Tomboulis vortex free energy
-      F_vortex(1.5 fm) = 6.61e-6 (area law sigma > 0, mass gap Delta > 0).
-  (5) 4D SU(3)_c Balaban-Tomboulis smooth UV-IR crossover bridge tied directly
-      to 4D Voronoi SO(4) continuum scaling: 16 lattice plaquette benchmarks
-      (RMS 0.0084), finite specific-heat peak C_V = 6.02 at beta_c = 5.49
-      (zero 1st-order deconfining jump), tadpole-improved 2-loop scaling
-      reproducing Necco & Sommer (2002) string tensions across beta in [5.7, 6.92]
-      to 4.14% RMS, strict OS2 positivity everywhere (min c_fund = 4.54e-5 > 0),
-      and sharp isolation of the pure-math r_0 == 0, a -> 0 crossover lemma
-      across beta in [5.4, 6.2].
-  (6) Rigorous mathematical audit of the beta in [5.4, 6.2] crossover window:
-      exact 136-irrep SU(3) Weyl basis, 12-step Tomboulis-Migdal-Kadanoff (TMK)
+  (4) Approximate finite two-loop Migdal-Kadanoff blocking witness at the
+      physical UV coherence floor a_min = r_0 = 2 l_P (mu_UV = M_Pl/2 =
+      6.104e18 GeV): alpha_s(r_0) = 0.01225, beta(r_0) = 38.97,
+      c_fund(r_0) = 0.9024 > 0 (exact finite-a OS2), 64.1 dyadic blocking
+      steps to mu_conf ~ 0.31 GeV, and illustrative 't Hooft-Tomboulis vortex
+      suppression F_vortex(1.5 fm) = 6.61e-6 (effective single-plaquette RG
+      witness rather than a multi-plaquette constructive proof).
+  (5) Effective 4D SU(3)_c Balaban-Tomboulis smooth UV-IR crossover bridge
+      tied to 4D Voronoi SO(4) continuum scaling: 16 lattice plaquette
+      benchmarks (RMS 0.0084), finite specific-heat peak C_V = 6.02 at
+      beta_c = 5.49, tadpole-improved 2-loop scaling reproducing Necco &
+      Sommer (2002) string tensions across beta in [5.7, 6.92] to 4.14% RMS,
+      strict OS2 positivity everywhere (min c_fund = 4.54e-5 > 0), while
+      leaving the full multi-plaquette constructive analytic continuum bridge
+      across beta in [5.4, 6.2] explicitly open.
+  (6) Reduced single-plaquette mathematical audit of the beta in [5.4, 6.2]
+      crossover window: 136-irrep SU(3) Weyl basis, truncated 12-step TMK
       character flow preserving Littlewood-Richardson OS2 cone closure and
-      driving F_vortex -> 0 across [5.4, 6.2]; exact Heat-Kernel (beta_F, beta_A)
-      trajectory proving beta_A < 0 avoidance of the bulk first-order endpoint;
-      complex-beta Pade analyticity strip & zero-free 2D complex TMK scan;
-      quenched Voronoi Hodge-*2 (Aizenman-Wehr) C_V peak suppression; and
-      two-sided Voronoi spectral mass-gap bounds [c_geom*sqrt(sigma), 2*sqrt(pi)*sqrt(sigma)].
+      illustrating F_vortex -> 0 across [5.4, 6.2]; bare Heat-Kernel
+      (beta_F, beta_A) projection showing beta_A < 0 avoidance of the bulk
+      first-order endpoint; empirical complex-beta Pade poles & 1-step
+      complex TMK scan; quenched Voronoi Hodge-*2 (Aizenman-Wehr) C_V peak
+      suppression model; and two-sided phenomenological Voronoi mass-gap
+      window [c_geom*sqrt(sigma), 2*sqrt(pi)*sqrt(sigma)].
   (7) Continuum 2-loop asymptotic string-tension scaling a(beta)*sqrt(sigma),
       strong-coupling mass gap & Parisi-Lepage finite-volume scaling audit,
       multi-state Casimir-scaling Salpeter glueball ratios vs AT2020, and
@@ -347,7 +350,7 @@ def audit_4d_so4_isotropy(n_edges: int = 200000) -> dict:
 
 
 def audit_physical_uv_floor_r0() -> dict:
-    """Physical UV coherence floor a_min = r_0 = 2 l_P closure on the Voronoi-Delaunay complex."""
+    """Approximate finite MK blocking witness at physical UV floor a_min = r_0 = 2 l_P."""
     mu_r0_GeV = M_PL_GEV / 2.0
     b0 = 11.0
     b1 = 102.0
@@ -391,8 +394,8 @@ def audit_physical_uv_floor_r0() -> dict:
         "N_MK_decimations_r0_to_conf": n_decimations,
         "F_vortex_at_1p5fm": F_vortex_1p5fm,
         "OS2_positive_at_physical_floor_r0": bool(c_fund_at_r0 > 0.0),
-        "status_physical_a_eq_r0": "DERIVED_CLOSED_AT_PHYSICAL_FLOOR_r0",
-        "status_math_a_to_0": "OPEN_PURE_MATH_R4_IDEALIZATION",
+        "status_physical_a_eq_r0": "APPROXIMATE_MK_BLOCKING_WITNESS_AT_PHYSICAL_FLOOR_r0",
+        "status_math_a_to_0": "OPEN_MULTI_PLAQUETTE_CONTINUUM_CROSSOVER_BRIDGE",
     }
 
 
@@ -952,7 +955,7 @@ def write_numbers_tex(res: dict, out_path: Path) -> int:
         ("PtwRGTwoLoop", f"{cs['rg_2loop']:.3f}"),
         ("PtwRGLat", f"{cs['rg_lattice']:.3f}"),
         ("PtwRGPull", f"{cs['rg_pull']:+.2f}"),
-        # 5.0.0 crossover window & two-sided mass-gap parameters (purely alphabetical)
+        # 5.1.0 crossover window & two-sided mass-gap parameters (purely alphabetical)
         ("PtwWeylIrreps", f"{cw['weyl_basis']['num_irreps']}"),
         ("PtwWeylOrthoErr", sci(cw["weyl_basis"]["ortho_max_err"], 2)),
         ("PtwTMKWFiveFourF", f"{tmk_w_map[5.4]['step_8']['f_3']:.4f}"),
@@ -1156,7 +1159,7 @@ def make_crossover_figure(cw: dict, cw_plot: dict, out_path: Path) -> None:
     })
     fig, axes = plt.subplots(2, 2, figsize=(13.8, 9.4), dpi=300)
     fig.suptitle(
-        r"Mathematical Audit of the $\beta \in [5.4, 6.2]$ Crossover Window",
+        r"Reduced Single-Plaquette Audit of the $\beta \in [5.4, 6.2]$ Crossover Window",
         fontsize=11.4, fontweight="bold", y=0.985,
     )
 
@@ -1179,7 +1182,7 @@ def make_crossover_figure(cw: dict, cw_plot: dict, out_path: Path) -> None:
     ax.set_ylim(1e-16, 30.0)
     ax.set_xlabel(r"4D TMK blocking step $k$ (blocking scale $b_k = 2^k a$)")
     ax.set_ylabel(r"Twisted vortex free energy $F_{\mathrm{vortex}}^{(k)}$")
-    ax.set_title(r"(a) Exact 136-Irrep $SU(3)$ TMK Vortex Condensation Across $[5.4, 6.2]$")
+    ax.set_title(r"(a) 136-Irrep $SU(3)$ Truncated TMK Flow Across $[5.4, 6.2]$")
     ax.legend(loc="lower left", ncol=2, framealpha=0.95, fontsize=7.0)
 
     # (b) Heat-Kernel trajectory in (beta_F, beta_A) plane avoiding the bulk critical endpoint
@@ -1259,7 +1262,7 @@ def main() -> None:
 
     res = {
         "paper": "Pavliuk_2026_Voronoi_4D_Gauge",
-        "version": "5.0.0",
+        "version": "5.1.0",
         "concept_doi": "10.5281/zenodo.24500936",
         "geometry_poisson": gp,
         "geometry_lloyd2": gl,
@@ -1283,7 +1286,7 @@ def main() -> None:
     fig_cw_path = root_dir / "fig_voronoi_4d_crossover.png"
     make_crossover_figure(cw, cw_plot, fig_cw_path)
 
-    print("=== Voronoi 4D Gauge (v5.0.0) ===")
+    print("=== Voronoi 4D Gauge (v5.1.0) ===")
     print(f"T^3 x S^1 (Poisson): N_V={gp['n_vertices']}, N_E={gp['n_edges']}, chi={gp['euler_T3']}, <z3D>={gp['z3D_mean']:.3f}, A4={gp['A4_SO3']:.4f} ({gp['A4_err_pct']:+.2f}%)")
     print(f"Physical floor a_min=r_0: alpha_s={fl['alpha_s_at_r0']:.5f}, beta={fl['beta_Wilson_at_r0']:.2f}, c_fund={fl['c_fund_heat_kernel_at_r0']:.4f}, N_MK={fl['N_MK_decimations_r0_to_conf']:.1f}, F(1.5fm)={fl['F_vortex_at_1p5fm']:.2e}")
     print(f"Balaban-Tomboulis bridge: Plaq RMS={bt['plaquette_bridge_RMS_vs_lattice']:.4f}, CV_peak={bt['specific_heat_finite_peak_CV']:.2f} at beta_c={bt['specific_heat_peak_beta']:.2f}, Necco-Sommer RMS={bt['string_tension_NeccoSommer_rel_RMS_pct']:.2f}%, min c_fund={bt['heat_kernel_OS2_min_c_fund_positive']:.2e}")
