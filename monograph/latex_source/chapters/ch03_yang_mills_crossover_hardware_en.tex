@@ -1,8 +1,3 @@
-% ==============================================================================
-% CHAPTER 3 (ENGLISH TREATISE EDITION)
-% Non-Perturbative 4D/3D SU(3)_c Yang-Mills Dynamics, Voronoi-Delaunay Complexes,
-% the Open Crossover Window, Glueball Spectroscopy, and Truncated Quantum Hardware
-% ==============================================================================
 \chapter[Non-Perturbative $SU(3)_c$ Yang--Mills, Crossover Window, and Quantum Hardware]{Non-Perturbative $SU(3)_c$ Yang--Mills Dynamics, Voronoi--Delaunay Complexes, the Open Crossover Window, and Truncated Quantum Hardware Benchmarks}
 \label{ch:yang_mills_hardware}
 
@@ -15,7 +10,6 @@ The structural subtlety of four-dimensional pure Yang--Mills theory does not res
 
 This chapter develops the complete non-perturbative $SU(3)_c$ architecture of Unified Phase Dynamics in the spirit of a mathematical physics treatise, maintaining an unambiguous separation between rigorously established finite-cutoff theorems, approximate real-space renormalization schemes, finite-volume Monte Carlo audits, phenomenological glueball models, truncated superconducting quantum-hardware benchmarks, and the single continuum analytical lemma that remains explicitly open. Section~\ref{sec:ch3_measure_os2} establishes gravitational decoupling, audits continuum ultraviolet regulators against reflection positivity via contour integration, constructs the local lattice heat-kernel probability measure on compact gauge-orbit space, and proves the conditional spectral-gap theorem from reflection positivity and the Wilson area law. Section~\ref{sec:ch3_floor_crossover} contrasts approximate finite-step blocking from the physical ultraviolet coherence floor $a_{\min} = r_0 = 2\ell_P$ with a quantitative dissection of the open crossover window---combining Koteck\'y--Preiss cluster bounds, heuristic Ba\l{}aban Peierls thresholds, and a fresh independent four-dimensional $SU(3)$ Wilson-action heat-bath Monte Carlo scaling audit on $4^4$ and $6^4$ lattices. Section~\ref{sec:ch3_vortices_glueballs} derives the $\mathbb{Z}_3$ center-vortex area law and asymptotic adjoint screening, quantizes the relativistic closed Nambu--Goto wave ring for the scalar glueball ground state, analyzes finite-core L\"uscher regularization and the two-sided phenomenological mass-gap bracket, solves the two-gluon Casimir-scaling Salpeter equation for excited states ($2^{++}, 0^{-+}, 0^{++*}$), and evaluates the zero-free-parameter two-loop renormalization-group scale bridge. Section~\ref{sec:ch3_voronoi} constructs the four-dimensional foliated $T^3 \times S^1$ and three-dimensional Hamiltonian Voronoi--Delaunay gauge complexes, establishing local gauge invariance, the discrete non-Abelian Bianchi identity, and reflection positivity across mid-link reflection hyperplanes while quantifying two orders of magnitude of rotational $SO(4)$ and $SO(3)$ anisotropy suppression. Finally, Section~\ref{sec:ch3_ibm_hardware} presents a complete methodological audit of live executions on 156-qubit IBM Heron~r2 superconducting processors, treating them solely as hardware benchmarks of truncated few-plaquette Kogut--Susskind models and analytical circuit encodings while quantifying incoherent noise, Hilbert-space truncation, and finite-size systematics.
 
-% ==============================================================================
 \section{Gravity Decoupling, Loop-Space Measure, and Reflection Positivity}
 \label{sec:ch3_measure_os2}
 
@@ -195,7 +189,6 @@ Lattice heat kernel $K_\beta(U_{\partial p})$ ($\beta = 6.0$) & Local $a > 0$ & 
 \end{tabular}}
 \end{table}
 
-% ==============================================================================
 \section{Physical UV Floor, Crossover-Window Renormalization, and Independent Monte Carlo Audit}
 \label{sec:ch3_floor_crossover}
 
@@ -365,7 +358,6 @@ Uniform-in-$a$ continuum crossover $\mathcal{L}_{\mathrm{cross}}$ & Gap across $
 \end{tabular}}
 \end{table}
 
-% ==============================================================================
 \section{Center-Vortex Condensation, Glueball Quantization, and RG Scale Bridge}
 \label{sec:ch3_vortices_glueballs}
 
@@ -405,6 +397,59 @@ Conversely, for an adjoint gluon loop ($R = \mathbf{8}$, $(p, q) = (1, 1)$), tri
 \end{workedderivation}
 
 Equation~\eqref{eq:ch3_adjoint_screen} captures the physical string breaking of static octet color sources at large separations through vacuum gluon pair creation, while leaving intact intermediate-distance Casimir scaling $\sigma_{\mathrm{adj}} = \frac{9}{4}\sigma$ at separations below the breaking scale $r_{\mathrm{break}} \approx 1.2\text{--}1.3\,\mathrm{fm}$. Taking the quenched lattice fundamental string tension as an external physical scale input fixes the planar vortex piercing density to $\rho_v = \PtwoRhoVSomFm\,\mathrm{fm}^{-2}$ under the standard Sommer convention ($r_0 = 0.472\,\mathrm{fm}$, $r_0\sqrt{\sigma} = 1.160 \implies \sqrt{\sigma} = 475.6\,\mathrm{MeV}$) and $\rho_v = \PtwoRhoVLegFm\,\mathrm{fm}^{-2}$ under the legacy convention ($\sqrt{\sigma} = 440.0\,\mathrm{MeV}$), both matching center-projected lattice QCD measurements ($3\text{--}4\,\mathrm{fm}^{-2}$).
+
+Because center-vortex piercing densities in the infrared are conventionally extracted only after gauge fixing (such as Maximal Center Gauge), a fundamental structural question arises: can a smooth, physically thick $\mathbb{Z}_3$ center vortex be detected locally at the ultraviolet lattice scale $a$, or by naive unprojected phase clustering of a single gauge-invariant smeared Wilson loop $W_{b\times b}$? The following proposition establishes a two-part algebraic and group-geometric obstruction showing why both probes fail---and why the confining carrier is necessarily non-local.
+
+\begin{proposition}[Algebraic $1/R_v^6$ Local Invisibility and the $SU(3)$ Deltoid Obstruction]
+\label{prop:ch3_rv6_deltoid}
+Let $Y = \mathrm{diag}\!\bigl(\frac{1}{3}, \frac{1}{3}, -\frac{2}{3}\bigr) \in \mathfrak{su}(3)$ be the fundamental center-vortex Cartan generator satisfying $\exp(2\pi i Y) = e^{+2\pi i/3}\mathbf{I}_3 \in Z(SU(3))$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Local $1/R_v^6$ invisibility of thick vortices.} For a smooth thick $SU(3)$ center vortex of core radius $R_v \gg a$ carrying elementary plaquette flux $\phi_p = \mathcal{O}(a^2/R_v^2)$, both linear and quadratic contributions to the imaginary part of the fundamental plaquette trace vanish identically:
+  \begin{equation}
+    \mathrm{Im}\,\mathrm{Tr}\!\left(e^{i\phi_p Y}\right)
+    \;=\; 2\sin\!\left(\frac{\phi_p}{3}\right) - \sin\!\left(\frac{2\phi_p}{3}\right)
+    \;=\; \frac{\phi_p^3}{27} + \mathcal{O}(\phi_p^5)
+    \;\propto\; \left(\frac{a}{R_v}\right)^{\!6}.
+    \label{eq:ch3_rv6_imtrace}
+  \end{equation}
+  Conversely, thin one-plaquette vortices localized on the $\mathbb{Z}_3$ chamber wall $\arg\mathrm{Tr}\,U = \pm 60^\circ$ incur a global minimum Wilson action cost $\Delta S_{\mathrm{thin}}/\beta = 5/6$ at the geodesic midpoint $(\frac{\pi}{3}, \frac{\pi}{3}, -\frac{2\pi}{3})$, causing Peierls suppression above $\beta_{\mathrm{Peierls}} = \ln(15)/(5/6) = 3.250$, well below the four-dimensional scaling window $\beta \ge 5.6$.
+  \item \textbf{Unprojected $SU(3)$ deltoid harmonic obstruction.} For a gauge-invariant fundamental holonomy $U \in SU(3)$ with trace phase $\phi = \arg\mathrm{Tr}\,U \in (-\pi, \pi]$, the third angular harmonic $H_3 \equiv \langle \cos 3\phi \rangle$ does not vanish even in a completely disordered, vortex-free Haar ensemble; rather, the three-cusped hypocycloid (deltoid) boundary of $\mathrm{Tr}(SU(3)) \subset \mathbb{C}$ enforces the strictly positive kinematic baseline
+  \begin{equation}
+    H_3^{\mathrm{Haar}} \;=\; \int_{SU(3)} d\mu_{\mathrm{Haar}}(U)\,\cos\!\bigl(3\arg\mathrm{Tr}\,U\bigr)
+    \;=\; +0.30843,
+    \label{eq:ch3_deltoid_h3}
+  \end{equation}
+  together with a purely geometric $3.47\times$ angular density ratio between the $\pm 120^\circ$ deltoid cusp rays and the $180^\circ$ anti-cusp ray. Consequently, positive $H_3$ or apparent $\pm 120^\circ$ phase clustering in a single unprojected smeared loop $W_{b\times b}$ does not establish discrete $\mathbb{Z}_3$ center-vortex peaks unless $H_3^{\mathrm{QCD}}$ exceeds the exact unimodal $SU(3)$ deltoid null distribution $w_{h^*}(U) \propto \exp(h^*\,\mathrm{Re}\,\mathrm{Tr}\,U)$ matched to the same mean loop trace $\langle \mathrm{Re}\,W_{b\times b}\rangle$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Expanding $\sin(\phi_p/3) = \frac{\phi_p}{3} - \frac{\phi_p^3}{162} + \mathcal{O}(\phi_p^5)$ and $\sin(2\phi_p/3) = \frac{2\phi_p}{3} - \frac{4\phi_p^3}{81} + \mathcal{O}(\phi_p^5)$ cancels the $\mathcal{O}(\phi_p)$ and $\mathcal{O}(\phi_p^2)$ terms identically and yields $2\sin(\phi_p/3) - \sin(2\phi_p/3) = (-\frac{1}{81} + \frac{4}{81})\phi_p^3 + \mathcal{O}(\phi_p^5) = \frac{\phi_p^3}{27} + \mathcal{O}(\phi_p^5)$. Distributing total vortex flux $2\pi$ smoothly over $\sim (R_v/a)^2$ plaquettes implies $\phi_p \sim 2\pi(a/R_v)^2$, giving the $(a/R_v)^6$ scaling of Eq.~\eqref{eq:ch3_rv6_imtrace}. In direct numerical realization on a $16\times 16$ plane, the boundary loop recovers the exact center holonomy $\omega = -0.50000 + 0.86603i$ ($+120.0^\circ$), whereas the maximum single-plaquette phase drops to $0.050^\circ$ at $R_v = 3a$ and $0.001^\circ$ at $R_v = 6a$, producing $0/225$ elementary center-sector triggers. For a single plaquette on $\arg\mathrm{Tr}\,U = \pm 60^\circ$, maximizing $\mathrm{Re}\,\mathrm{Tr}\,U$ over the Cartan torus $(\theta_1, \theta_2, -\theta_1-\theta_2)$ attains $\mathrm{Re}\,\mathrm{Tr}\,U = \frac{1}{2}$ at $(\frac{\pi}{3}, \frac{\pi}{3}, -\frac{2\pi}{3})$, fixing $\Delta S_{\mathrm{thin}}/\beta = 1 - \frac{1}{3}\mathrm{Re}\,\mathrm{Tr}\,U = \frac{5}{6}$; comparing against the two-dimensional lattice surface entropy upper bound $s_{\mathrm{ent}} \le \ln 15 \approx 2.7081$ yields $\beta_{\mathrm{Peierls}} = \ln(15)/(5/6) = 3.250$. For part~(2), integrating $\cos(3\arg\mathrm{Tr}\,U)$ on the $SU(3)$ maximal torus with the Weyl Vandermonde weight $|\Delta(\theta_1,\theta_2)|^2$ directly gives Eq.~\eqref{eq:ch3_deltoid_h3} and the $3.47\times$ cusp-to-anti-cusp ratio, which persists smoothly under the unimodal Boltzmann tilt $w_{h^*}(U) \propto \exp(h^*\,\mathrm{Re}\,\mathrm{Tr}\,U)$ carrying zero explicit $\mathbb{Z}_3$ potential.
+\end{proof}
+
+To test Proposition~\ref{prop:ch3_rv6_deltoid} directly in live four-dimensional $SU(3)$ gauge dynamics without gauge fixing, a double-precision (FP64) GPU Monte Carlo audit was carried out across three continuum lattice spacings: $16^4$ at $\beta = 5.80$ ($a = 0.136\,\mathrm{fm}$, $120$ configurations), $24^4$ at $\beta = 6.00$ ($a = 0.093\,\mathrm{fm}$, $80$ configurations), and $24^4$ at $\beta = 6.20$ ($a = 0.068\,\mathrm{fm}$, $80$ configurations). Gauge-invariant spatial APE smearing ($n_s$ steps restricted strictly inside fixed Euclidean time slices $x_0 = \mathrm{const}$ so exact OS2 reflection positivity holds for every $\Delta x_0 \ge 1$) was applied prior to evaluating $b\times b$ loops at matched physical diameters $b\cdot a \in [0.41, 0.82]\,\mathrm{fm}$. At the elementary plaquette scale ($b = 1$), the non-trivial center-sector fraction vanishes identically across all ensembles ($\rho_{\mathbb{Z}_3} = 0.00000 \pm 0.00000$), confirming Eq.~\eqref{eq:ch3_rv6_imtrace}. At physically sized loops (Table~\ref{tab:ch3_su3_deltoid_gpu}), the raw unprojected phase distributions reproduce the $3.46\times\text{--}3.80\times$ deltoid cusp ratio, yet $H_3^{\mathrm{QCD}}$ remains strictly \emph{below} the exact unimodal $SU(3)$ deltoid null $H_3^{\mathrm{null}}$ at every continuum spacing (from $-15.3\sigma$ to $-59.5\sigma$, including $-23.8\sigma$ at $16^4, \beta = 5.80, b\cdot a = 0.816\,\mathrm{fm}$), while the $\pm 120^\circ$ angular ray density stays at $0.65\times\text{--}0.98\times$ of the unimodal null. Even in the over-smeared $16^4, \beta = 5.80$ ($n_s = 16, b = 4$) regime where the smearing radius exceeds $b\cdot a/2$ and narrows the $\phi = 0$ peak, the $\pm 120^\circ$ center-ray density remains suppressed at $0.612\times$ of the unimodal null ($\Delta\rho_{\mathbb{Z}_3} = -28.5\sigma$). Consistently, jackknife transfer-matrix correlators built from the unprojected center-sector count $\mathcal{O}_V$ reproduce the standard smeared Wilson-loop $0^{++}$ glueball mass (e.g., on $24^4, \beta = 6.20, b\cdot a = 0.544\,\mathrm{fm}$: $m_{\mathrm{eff}}(1\to 2) = 1.69 \pm 0.23\,\mathrm{GeV}$ and $m_{\mathrm{eff}}(2\to 3) = 1.77 \pm 0.36\,\mathrm{GeV}$ vs.\ $1.72 \pm 0.22\,\mathrm{GeV}$ and $1.94 \pm 0.37\,\mathrm{GeV}$ for $\mathcal{O}_W = \mathrm{Re}\,W_{b\times b}$), while the $C$-odd difference operator $\mathcal{O}_V^{(-)} = N_{k=1} - N_{k=2}$ isolates the heavy exotic $0^{+-}$ channel ($4.05 \pm 0.23\,\mathrm{GeV}$ to $4.92 \pm 1.24\,\mathrm{GeV}$ at $\beta = 6.20$).
+
+\begin{table}[!htbp]
+\centering
+\caption[Three-spacing FP64 GPU audit of the $SU(3)$ deltoid obstruction on smeared $b\times b$ loops]{Direct four-dimensional $SU(3)$ FP64 GPU audit of unprojected spatially smeared $b\times b$ Wilson loops across three continuum lattice spacings ($a = 0.136, 0.093, 0.068\,\mathrm{fm}$) against the exact unimodal $SU(3)$ deltoid null $w_{h^*}(U) \propto \exp(h^*\,\mathrm{Re}\,\mathrm{Tr}\,U)$ matched to the identical $\langle\mathrm{Re}\,W_{b\times b}\rangle$. Across all three spacings, $H_3^{\mathrm{QCD}} = \langle\cos 3\phi\rangle$ sits strictly below $H_3^{\mathrm{null}}$ and the $\pm 120^\circ$ angular ray density stays below unity relative to the unimodal null.}
+\label{tab:ch3_su3_deltoid_gpu}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Ensemble ($L^4, \beta, a$) & $(n_s, b)$ [$b\cdot a$] & $\langle\mathrm{Re}\,W_{b\times b}\rangle$ & $H_3^{\mathrm{QCD}}$ & $H_3^{\mathrm{null}}$ & $\Delta H_3$ (pull) & $\pm 120^\circ/\mathrm{null}$ ($120^\circ/180^\circ$) \\
+\midrule
+Pure Haar $SU(3)$ baseline & --- & $0.00000$ & $+0.30843$ & $+0.30843$ & $0.00000$ ($0.0\sigma$) & $1.000\times$ ($3.47\times$) \\
+$16^4, \beta=5.80$ ($0.136\,\mathrm{fm}$) & $(8, 4)$ [$0.544\,\mathrm{fm}$] & $0.32190(66)$ & $+0.51907(87)$ & $+0.53773$ & $-0.01866$ ($-21.6\sigma$) & $0.811\times$ ($3.68\times$) \\
+$16^4, \beta=5.80$ ($0.136\,\mathrm{fm}$) & $(16, 6)$ [$0.816\,\mathrm{fm}$] & $0.12121(77)$ & $+0.33521(50)$ & $+0.34716$ & $-0.01194$ ($-23.8\sigma$) & $0.978\times$ ($3.46\times$) \\
+$24^4, \beta=6.00$ ($0.093\,\mathrm{fm}$) & $(8, 6)$ [$0.558\,\mathrm{fm}$] & $0.11844(41)$ & $+0.33161(23)$ & $+0.34550$ & $-0.01389$ ($-59.5\sigma$) & $0.974\times$ ($3.48\times$) \\
+$24^4, \beta=6.00$ ($0.093\,\mathrm{fm}$) & $(16, 6)$ [$0.558\,\mathrm{fm}$] & $0.26958(71)$ & $+0.45122(85)$ & $+0.47701$ & $-0.02579$ ($-30.2\sigma$) & $0.843\times$ ($3.67\times$) \\
+$24^4, \beta=6.20$ ($0.068\,\mathrm{fm}$) & $(16, 6)$ [$0.408\,\mathrm{fm}$] & $0.38470(67)$ & $+0.60184(99)$ & $+0.61698$ & $-0.01513$ ($-15.3\sigma$) & $0.647\times$ ($3.80\times$) \\
+$24^4, \beta=6.20$ ($0.068\,\mathrm{fm}$) & $(24, 8)$ [$0.544\,\mathrm{fm}$] & $0.23079(93)$ & $+0.40953(91)$ & $+0.43628$ & $-0.02675$ ($-29.4\sigma$) & $0.887\times$ ($3.60\times$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Proposition~\ref{prop:ch3_rv6_deltoid} and Table~\ref{tab:ch3_su3_deltoid_gpu} provide a direct, independent mathematical and numerical confirmation of the central structural thesis of Unified Phase Dynamics: the physical carrier of color confinement is invisible at the local ultraviolet scale $1a$ (suppressed algebraically as $1/R_v^6$) and cannot be isolated as discrete $\mathbb{Z}_3$ peaks inside a single unprojected smeared loop $W_{b\times b}$ without confronting the kinematic $SU(3)$ deltoid geometry. Confinement lives intrinsically in the non-local contour master-functional $\mathbf{\Psi}[\Sigma]$---manifesting through global topological linking, twisted-boundary vortex free energies $F_{\mathrm{vortex}}(L)$, and extended multi-scale holonomy correlations rather than through point-like local gauge excitations.
 
 \subsection{Nambu--Goto Wave-Ring Quantization, Two-Sided Bounds, and Thick-Tube Audit}
 \label{sec:ch3_nambu_goto}
@@ -536,7 +581,6 @@ Running upward via Eq.~\eqref{eq:ch3_rg_exact} to the canonical fakeon scale $M_
   \label{fig:ch3_p02}
 \end{figure}
 
-% ==============================================================================
 \section{Foliated 4D and Hamiltonian 3D Voronoi--Delaunay Gauge Complexes}
 \label{sec:ch3_voronoi}
 
@@ -768,7 +812,6 @@ which crosses zero into isotropic vortex percolation at $g_{\mathrm{crit}}^2 = (
 
 \FloatBarrier
 
-% ==============================================================================
 \section{Truncated Gauge Benchmarks on 156-Qubit IBM Heron r2 Hardware}
 \label{sec:ch3_ibm_hardware}
 
@@ -875,13 +918,12 @@ Processor & Job ID & Circuits $\times$ Shots & Headline Audited Metric & Benchma
 
 \FloatBarrier
 
-% ==============================================================================
 \section{Chapter Synthesis}
 \label{sec:ch3_synthesis}
 
 \begin{keyresult}{Chapter 3 Synthesis: Finite-Spacing Theorems, Models, Audits, and Open Boundaries}
 \begin{itemize}[leftmargin=1.5em,itemsep=3pt]
-  \item \textbf{Established finite-cutoff theorems and algebraic identities:} Pure $SU(3)_c$ glue decouples autonomously as $G \to 0$ ($\mathcal{A}_1 = -32 < 0$). The double-quartic fakeon propagator eliminates complex-plane growth wedges and yields a positive Schwinger function ($\min S_{\mathrm{LW}}^{(2)} = \PtwoSLWmin > 0$), while the local lattice heat-kernel measure and foliated/3D Voronoi--Delaunay gauge complexes satisfy local gauge invariance, the discrete non-Abelian Bianchi identity, discrete Gauss-law commutativity, and Osterwalder--Seiler OS2 reflection positivity for every $a > 0$ (Haar norm $\PtwWeylNorm$, Hankel $\le 10^{-15}$). Isotropic Voronoi ensembles suppress deterministic hypercubic and cubic dispersion anisotropy by $\PtwGainOne\times$ (4D $SO(4)$) and $\PtoGainOne\times$ (3D $SO(3)$) at $pa = 1.0$, and the two-loop $C_F\alpha_s = 1$ RG bridge gives $\mu_{\mathrm{conf}}/\Lambda_{\overline{\mathrm{MS}}} = \PtwoRGTwoLoop$ ($\PtwoRGPull\sigma$ vs.\ lattice).
+  \item \textbf{Established finite-cutoff theorems and algebraic identities:} Pure $SU(3)_c$ glue decouples autonomously as $G \to 0$ ($\mathcal{A}_1 = -32 < 0$). The double-quartic fakeon propagator eliminates complex-plane growth wedges and yields a positive Schwinger function ($\min S_{\mathrm{LW}}^{(2)} = \PtwoSLWmin > 0$), while the local lattice heat-kernel measure and foliated/3D Voronoi--Delaunay gauge complexes satisfy local gauge invariance, the discrete non-Abelian Bianchi identity, discrete Gauss-law commutativity, and Osterwalder--Seiler OS2 reflection positivity for every $a > 0$ (Haar norm $\PtwWeylNorm$, Hankel $\le 10^{-15}$). Isotropic Voronoi ensembles suppress deterministic hypercubic and cubic dispersion anisotropy by $\PtwGainOne\times$ (4D $SO(4)$) and $\PtoGainOne\times$ (3D $SO(3)$) at $pa = 1.0$, and the two-loop $C_F\alpha_s = 1$ RG bridge gives $\mu_{\mathrm{conf}}/\Lambda_{\overline{\mathrm{MS}}} = \PtwoRGTwoLoop$ ($\PtwoRGPull\sigma$ vs.\ lattice). In addition, Proposition~\ref{prop:ch3_rv6_deltoid} establishes exact $(a/R_v)^6$ local invisibility of smooth thick $\mathbb{Z}_3$ vortices ($\mathrm{Im}\,\mathrm{Tr}\,e^{i\phi_p Y} = \phi_p^3/27$) and the kinematic $SU(3)$ deltoid harmonic baseline ($H_3^{\mathrm{Haar}} = +0.30843$), confirmed across three four-dimensional lattice spacings ($a = 0.136\text{--}0.068\,\mathrm{fm}$, $\Delta H_3 = -15.3\sigma\text{ to }-59.5\sigma$ below the matched unimodal null; Table~\ref{tab:ch3_su3_deltoid_gpu}), demonstrating independently that confinement resides in the non-local contour functional $\mathbf{\Psi}[\Sigma]$ rather than local $1a$ degrees of freedom.
   \item \textbf{Models, approximate RG flows, and finite-volume / NISQ audits:} Poisson $\mathbb{Z}_3$ center-vortex summation ($\sigma = \frac{3}{2}\rho_v$, $\sigma_{\mathbf{8}}^{\mathrm{vortex}} \equiv 0$), relativistic radial Nambu--Goto closed-ring quantization ($2\sqrt{\pi} = \PtwoTwoSqrtPi$, $\PtwoDeltaSomGeV\,\mathrm{GeV}$ Sommer), finite-core L\"uscher regularization ($\PtwoCoreThreeFive$), two-gluon Casimir Salpeter spectroscopy ($0^{++}, 2^{++}, 0^{++*}$), Migdal--Kadanoff blocking from $a_{\min} = r_0 = 2\ell_P$ ($N_{\mathrm{MK}} = \PtwoNMKSteps$ steps, $F_{\mathrm{vortex}}(1.5\,\mathrm{fm}) = \PtwoFVortex$), and the independent $4^4/6^4$ Wilson heat-bath Monte Carlo rerun ($C_V$ ratio $\mathcal{O}(1)$ vs.\ first-order $\StThreeFirstOrderRatio$, $\min B_4 = \StThreeMinBinderSix$) form a mutually consistent phenomenological and finite-volume verification suite. All 156-qubit IBM Heron~r2 runs serve solely as hardware benchmarks of truncated few-plaquette models.
   \item \textbf{Explicitly open theoretical boundaries:} Establishing the uniform-in-$a$ continuum crossover lemma $\mathcal{L}_{\mathrm{cross}}$ bridging $\beta \lesssim \StThreeBetaKP$ to $\beta \gtrsim \StThreeBetaPeierls$ as $a \to 0$, proving full 3D-to-4D continuum Lorentz restoration on Voronoi complexes, incorporating topological $F_{\mu\nu}\tilde{F}^{\mu\nu}$ instanton attraction to close the $\PtwoSalpZeroMPErr\%$ pseudoscalar $0^{-+}$ offset, and executing fault-tolerant four-dimensional non-Abelian $SU(3)$ quantum simulations all remain explicitly open.
 \end{itemize}

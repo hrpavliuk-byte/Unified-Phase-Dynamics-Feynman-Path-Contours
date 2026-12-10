@@ -27,14 +27,19 @@ import urllib.error
 import urllib.request
 
 SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
-TREATISE_ROOT = SCRIPT_DIR.parent
+TREATISE_ROOT = (
+    SCRIPT_DIR.parent / "monograph" / "latex_source"
+    if (SCRIPT_DIR.parent / "monograph" / "latex_source").exists()
+    else SCRIPT_DIR
+)
 OUT_JSON = SCRIPT_DIR / "zenodo_concept_doi_audit.json"
 USER_AGENT = "UPD-Treatise-PrePub-DOI-Gate/1.0"
 
 
 def collect_zenodo_dois(root: pathlib.Path) -> dict:
+    ch_dir = root / "chapters"
     tex_files = sorted(
-        list(root.glob("*.tex")) + list((root / "chapters").glob("*.tex"))
+        list(root.glob("*.tex")) + (list(ch_dir.glob("*.tex")) if ch_dir.exists() else [])
     )
     doi_map: dict[str, list[str]] = {}
     for p in tex_files:

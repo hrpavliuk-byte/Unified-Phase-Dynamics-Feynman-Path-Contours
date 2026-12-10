@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "If you use this Research Treatise, its LaTeX source, Single-Action consolidation, formula library, datasets, or verification suites, please cite its permanent Zenodo Concept DOI."
+message: "If you use this Research Treatise, its LaTeX source, GPU lattice code, datasets, or verification suites, please cite its permanent Zenodo Concept DOI."
 title: "Unified Phase Dynamics of Feynman Path Contours: Emergent Gravitation, Relativistic Quantum Clocks, Non-Perturbative Gauge Dynamics, Covariant Cosmology, Compact Objects, and Single-Action Unification"
-version: "2.4.0"
-date-released: "2026-12-09"
+version: "2.5.0"
+date-released: "2026-12-10"
 doi: "10.5281/zenodo.24747001"
 license: "CC-BY-4.0"
 repository-code: "https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours"
@@ -17,8 +17,11 @@ keywords:
   - holonomy
   - emergent gravity
   - Anselmi fakeon unitarity
+  - Schwinger-Voronoi form factor
   - Yang-Mills mass gap
   - reflection positivity
+  - lattice SU(3) QCD topological susceptibility
+  - Tolman horizon deconfinement
   - modified gravity
   - Gaia DR4 wide binaries
   - radial acceleration relation
@@ -27,28 +30,3 @@ keywords:
   - SO(10) grand unification
   - quantum gravity
   - falsifiability
-references:
-  - type: article
-    title: "Single-Action Emergent Gravity: All-Loop Fakeon Unitarity, Spinning Regular Kerr Black Holes, Covariant Raychaudhuri 3D Screening, dS4 Horizon Bounds, and SO(10) / Voronoi Standard Model Closures"
-    authors:
-      - family-names: "Pavliuk"
-        given-names: "Hryhorii"
-    doi: "10.5281/zenodo.24799502"
-  - type: article
-    title: "Covariant IR Q_D Phase Medium Across All Scales: SPARC Galaxies, DESI DR2 Unimodular Diffusion, 3D Particle-Mesh Dynamics, CMB Lensing, and nuHDM Benchmark"
-    authors:
-      - family-names: "Pavliuk"
-        given-names: "Hryhorii"
-    doi: "10.5281/zenodo.24788213"
-  - type: article
-    title: "Constructive Loop-Space Measure and Non-Perturbative Spectral Mass Gap for 4D SU(3) Yang-Mills Theory on R^4"
-    authors:
-      - family-names: "Pavliuk"
-        given-names: "Hryhorii"
-    doi: "10.5281/zenodo.24315867"
-  - type: article
-    title: "On the Mass Spectrum of Four-Dimensional SU(3) Gauge Theory on Voronoi-Delaunay Complexes"
-    authors:
-      - family-names: "Pavliuk"
-        given-names: "Hryhorii"
-    doi: "10.5281/zenodo.24500936"

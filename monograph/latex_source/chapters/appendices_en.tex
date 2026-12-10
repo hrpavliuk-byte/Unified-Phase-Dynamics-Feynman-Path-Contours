@@ -1,13 +1,8 @@
-% ==============================================================================
-% APPENDICES A & B --- MATHEMATICAL SUPPLEMENTS & COMPUTATIONAL REPRODUCIBILITY
-% Comprehensive English Treatise Edition
-% ==============================================================================
 \chapter[Mathematical Supplements]{Mathematical Supplements}
 \label{app:math_supplements}
 
 This appendix collects six self-contained mathematical derivations and proofs referenced across Chapters~\ref{ch:foundations_time} through~\ref{ch:objections_falsification}, enabling every key algebraic identity, spectral integral, geometric variation, and numerical engine of this treatise to be verified directly from first principles.
 
-% ==============================================================================
 \section{K\"all\'en--Lehmann Positivity, Fakeon Dispersion Integral, and Regulator Moments}
 \label{app:sec_fakeon}
 
@@ -90,7 +85,29 @@ Because Schwarz reflection symmetry enforces $\mathcal{M}_-(s) = \mathcal{M}_+^*
 \end{equation}
 whereas the massless physical graviton and matter cuts retain their standard Feynman $+i0^+$ prescription, preserving $100\%$ of the optical-theorem positivity $\operatorname{Im}\mathcal{M}(s) = \frac{1}{2}\sum_n \int d\Pi_n |\mathcal{M}_{i \to n}|^2 > 0$. Equivalently, at the level of a single massive pole, averaging the retarded and advanced propagators replaces $(p^2 - m^2 + i0^+)^{-1}$ by the Cauchy principal value $\mathcal{P}\frac{1}{p^2 - m^2}$, stripping the on-shell delta function $-i\pi\delta(p^2 - m^2)$ cleanly from the spectrum while confining acausal precursors to the Planckian interval $\tau_{\mathrm{UV}} \sim M_{\mathrm{UV}}^{-1} = 7.78 \times 10^{-45}\,\mathrm{s}$.
 
-% ==============================================================================
+\subsection{Proof of the Entire Schwinger--Voronoi Bridge and 4D Ball Transform}
+
+We prove the two exact identities of Theorem~\ref{thm:ch1_entire_voronoi_bridge}. First, for the entire operator $\mathcal{E}_{\mathrm{SV}}(\Box) = \exp(+2 s_{\min}^2 \Box^2)$, setting $x = s_{\min} k_E^2$ yields the quadratic heat-kernel loop moment
+\begin{equation}
+  I_1^{\mathrm{entire}} \;=\; \int_0^\infty e^{-2 x^2}\,dx
+  \;=\; \frac{1}{\sqrt{2}}\,\frac{\sqrt{\pi}}{2}
+  \;=\; \frac{1}{2}\sqrt{\frac{\pi}{2}},
+  \qquad
+  N_G^{\mathrm{entire}} \;=\; \frac{12\pi}{A_1^{\mathrm{SM}}\,I_1^{\mathrm{entire}}}
+  \;=\; 24\sqrt{2\pi} \;\simeq\; 60.159,
+  \label{eq:app_ng_entire}
+\end{equation}
+while $e^{-2 s_{\min}^2 k^4} = (e^{2 s_{\min}^2 k^4})^{-1}$ has no zeros or finite poles anywhere in $\mathbb{C}$ and satisfies $0 < e^{-2 s_{\min}^2 k^4} \le 1$ for every real Euclidean or Lorentzian momentum squared $k^2 \in \mathbb{R}$.
+
+Second, for an isotropic four-dimensional Euclidean ball $B_4(R)$ of volume $\mathrm{Vol}(B_4(R)) = \frac{\pi^2}{2} R^4$, introducing hyperspherical angle $\theta$ between $k$ and $x$ (surface measure $4\pi r^3 \sin^2\theta\,dr\,d\theta$) gives
+\begin{equation}
+  W_{B_4}(kR) \;=\; \frac{2}{\pi^2 R^4} \int_0^R 4\pi r^3\,dr \int_0^\pi e^{i k r \cos\theta}\sin^2\theta\,d\theta
+  \;=\; \frac{8}{R^4} \int_0^R r^3\,\frac{J_1(kr)}{kr}\,dr
+  \;=\; \frac{8\,J_2(kR)}{(kR)^2},
+  \label{eq:app_b4_bessel}
+\end{equation}
+using $\int_0^\pi e^{iz\cos\theta}\sin^2\theta\,d\theta = \pi J_1(z)/z$ and $\frac{d}{dz}[z^2 J_2(z)] = z^2 J_1(z)$. Expanding $J_2(z) = \frac{z^2}{8}\bigl(1 - \frac{z^2}{12} + \frac{z^4}{384} - \dots\bigr)$ yields Eq.~\eqref{eq:ch1_ball_b4} identically, matching $e^{-(kR)^2/12}$ to $\mathrm{RMS} = \VTwoFiveRmsBallFour$ on $kR \in [0, 2]$.
+
 \section{Non-Abelian Path-Contour Holonomy Variation and Area-Derivative Calculus}
 \label{app:sec_holonomy_var}
 
@@ -147,7 +164,6 @@ Two foundational consequences used throughout Chapters~\ref{ch:foundations_time}
   \item \emph{Closed singlets vs.\ open-contour electroweak doublets:} Under a local gauge transformation $\Omega(x) \in \mathcal{G}$, the holonomy transforms homogeneously as $U_\gamma \mapsto \Omega(\gamma(1)) U_\gamma \Omega(\gamma(0))^{-1}$. Consequently, every closed loop trace $W_R[\gamma]$ is gauge-invariant (a gauge singlet), whereas an open contour anchored at a fixed vacuum reference spinor $v_0$ at $y_0$, $H(x) \equiv \mu_0 U_{\gamma_{x, y_0}} v_0$, transforms covariantly in the fundamental representation $H(x) \mapsto \Omega(x) H(x)$ (Chapter~\ref{ch:standard_model_flavor}).
 \end{enumerate}
 
-% ==============================================================================
 \section{Heat-Kernel Seeley--DeWitt Expansion and $S^4$ Curvature Identities}
 \label{app:sec_heat_kernel}
 
@@ -231,7 +247,6 @@ Substituting the constant-curvature relations Eq.~\eqref{eq:app_s4_curv} ($R_{\m
 identically at every point of $S^4$. Therefore $\Box^n C^{\mu\nu\rho\sigma} \equiv 0$ for all $n \ge 0$, establishing the first identity of Eq.~\eqref{eq:app_s4_vanish}. Second, because the Ricci scalar $R = 12/L_\infty^2$ is spatially constant on $S^4$, its covariant gradient vanishes identically ($\nabla_\alpha R \equiv 0$), which implies $\Box R = g^{\alpha\beta}\nabla_\alpha\nabla_\beta R \equiv 0$ and by induction $\Box^n R \equiv 0$ for every integer $n \ge 1$. Since $\mathcal{F}_{\mathrm{UV}}(\Box)$ contains only positive powers $n \ge 1$ of $\Box$, $\mathcal{F}_{\mathrm{UV}}(\Box)R \equiv 0$, establishing the second identity of Eq.~\eqref{eq:app_s4_vanish}. Finally, inserting $R - 2\Lambda = 12/L_\infty^2 - 6/L_\infty^2 = 6/L_\infty^2$ and $V_{S^4} = \frac{8\pi^2}{3}L_\infty^4$ into the Euclidean Einstein--Hilbert action (restoring $\hbar^{-1}$ in $I_E/\hbar$) yields Eq.~\eqref{eq:app_s4_ie} identically, matching $-A_{\mathrm{hor}}/(4\ell_P^2) = -S_{dS}$.
 \end{proof}
 
-% ==============================================================================
 \section{Six-Anomaly Standard Model Charge Quantization Algebra}
 \label{app:sec_anomalies}
 
@@ -261,7 +276,6 @@ From Eqs.~\eqref{eq:app_a1} and~\eqref{eq:app_a2}, $Y_u + Y_d = -2Y_Q$ and $Y_L 
 For $Y_Q \neq 0$, this quadratic relation is $Y_u Y_d = Y_e Y_\nu - 8 Y_Q^2$. When $Y_\nu = 0$ (15 Weyl states), $Y_e = 6Y_Q$ and $Y_u Y_d = -8 Y_Q^2$; combining with $Y_u + Y_d = -2Y_Q$ yields the quadratic $(t + 4Y_Q)(t - 2Y_Q) = 0$, uniquely fixing $\{Y_u, Y_d\} = \{-4Y_Q, +2Y_Q\}$. Setting $Y_Q = 1/6$ yields $(Y_Q, Y_u, Y_d, Y_L, Y_e) = (\frac{1}{6}, -\frac{2}{3}, \frac{1}{3}, -\frac{1}{2}, 1)$. When $Y_\nu = -\alpha \neq 0$ (16 Weyl states) at fixed $Y_Q = +1/6$, $Y_e = 6Y_Q + \alpha = 1 + \alpha$, so $Y_u Y_d = -(6Y_Q + \alpha)\alpha - 8Y_Q^2 = -(4Y_Q + \alpha)(2Y_Q + \alpha)$, whose roots with $Y_u + Y_d = -2Y_Q$ are $Y_u = -4Y_Q - \alpha = -\frac{2}{3} - \alpha$ and $Y_d = 2Y_Q + \alpha = \frac{1}{3} + \alpha$ (up to $u_R^c \leftrightarrow d_R^c$). Comparing component by component on $(Q_L, u_R^c, d_R^c, L_L, e_R^c, \nu_R^c)$ gives $Y'_f = Y_f^{\mathrm{SM}} + \alpha\,(2 T_{3R})_f$ with $(2 T_{3R})_f = (0, -1, +1, 0, +1, -1)$ (rescaling the overall hypercharge normalization so that $Y_Q$ shifts as $\frac{1}{6} + \frac{1}{3}\tilde{\alpha}$ maps this same anomaly-free line onto $Y'_f = Y_f^{\mathrm{SM}} + \tilde{\alpha}(B - L)_f$, since $2 T_{3R} = 2 Y_{\mathrm{SM}} - (B - L)$ on left-handed Weyl states). A gauge-invariant Majorana mass term $\overline{\nu_R^c}\nu_R$ carries hypercharge $2Y_\nu = -2\alpha$, whose vanishing uniquely locks $\alpha = 0$.
 \end{proof}
 
-% ==============================================================================
 \section{Exact 3D Homogeneous-Sphere Gravitational Self-Energy Integral $f(\xi)$}
 \label{app:sec_sphere_self_energy}
 
@@ -308,7 +322,6 @@ Differentiating $f(\xi)$ with respect to $\xi$ via the real-space gravitational 
 Subtracting from $2U_{\mathrm{self}}/(G_N M^2/R) = \frac{6}{5}$ immediately produces $f(\xi) = 2\xi^2 - \frac{3}{2}\xi^3 + \frac{1}{5}\xi^5$ on $[0, 1]$. Direct evaluation at $\xi = 1$ checks $f(1^-) = 2 - \frac{3}{2} + \frac{1}{5} = \frac{7}{10} = \frac{6}{5} - \frac{1}{2} = f(1^+)$, $f'(1^-) = 4 - \frac{9}{2} + 1 = \frac{1}{2} = f'(1^+)$, and $f''(1^-) = 4 - 9 + 4 = -1 = f''(1^+)$, completing the proof.
 \end{proof}
 
-% ==============================================================================
 \section{3D Slater Overlap, High-Order Jet WKB3+Pad\'e, and Triple-Root Regular-Core Shooting}
 \label{app:sec_slater_iii}
 
@@ -337,11 +350,9 @@ Three specialized mathematical engines recur across Parts~IV and~V (Chapters~\re
   For a static regular metric $f(R) = 1 - 2m(R)/R$ generated by an anisotropic vacuum stress tensor with $p_r = -\rho$ and $p_\perp = -\rho - \frac{R}{2}\rho'$, introducing logarithmic coordinate $t = \ln(R/R_-)$, dimensionless profile $h(t) = (8\pi G_N/c^4)R^2\rho(R)$, logarithmic derivative $p(t) = h'(t)/h(t) = 2 - s(R)$, and mass integral $g(t) = e^{-t}\int_{-\infty}^t h(\tau)e^\tau d\tau$ maps the Einstein equations to the first-order system $f(R) = 1 - g(t)$, $R f'(R) = g(t) - h(t)$, and $R^2 f''(R) = -2g(t) + (2 - p(t))h(t)$. Enforcing $p(0) = 0$, $h(0) = 1$, and shooting the inner Gaussian shift $t_{\mathrm{in}}^*$ so that $g(0) = 1$ enforces the triple root $f(R_-) = f'(R_-) = f''(R_-) = 0$ ($\kappa_- = \BhCseKappaMinus$, eliminating exponential mass inflation~\cite{CarballoRubio2022}) while maintaining $p(t) \in [-2, +2] \iff s(R) \in [0, 4]$ (WEC, NEC, and DEC everywhere outside the analytic de~Sitter core).
 \end{enumerate}
 
-% ==============================================================================
 \chapter[Computational Reproducibility and Archival Scope]{Computational Reproducibility and Archival Scope}
 \label{app:reproducibility_errata}
 
-% ==============================================================================
 \section{Deterministic Verification Suites and Complete Eleven-Chapter Archival Map}
 \label{app:sec_repro}
 
@@ -351,16 +362,15 @@ Every analytical identity, numerical table entry, statistical pull, and figure a
 \end{center}
 All numerical constants cited in the text are imported programmatically from auto-generated \LaTeX{} macro ledgers synchronized directly to verified JSON computation outputs, eliminating transcription drift between code and prose. Random Monte Carlo ensembles (including four-dimensional Poisson--Delaunay triangulations, $10^4$-draw Froggatt--Nielsen flavor distributions, $2.8 \times 10^5$-draw seesaw CP scans, $32^3$/$48^3$/$64^3$/$128^3$ cosmological Particle-Mesh realizations, and 1,000-shot interferometric Bernoulli simulations) execute under explicit fixed seeds for bit-for-bit reproducibility.
 
-% ==============================================================================
 \section{Scope of the Consolidated Treatise}
 \label{app:sec_first_ed}
 
-This eleven-chapter treatise (Consolidated Treatise Concept DOI \href{https://doi.org/10.5281/zenodo.24747001}{\texttt{10.5281/zenodo.24747001}}, harmonized with the Single-Action Consolidation Concept DOI \href{https://doi.org/10.5281/zenodo.24799502}{\texttt{10.5281/zenodo.24799502}}) synthesizes six unified theoretical and computational developments into a single deductive structure:
+This eleven-chapter treatise (Consolidated Treatise Concept DOI \href{https://doi.org/10.5281/zenodo.24747001}{\texttt{10.5281/zenodo.24747001}}) synthesizes six unified theoretical and computational developments into a single self-contained deductive structure:
 \begin{enumerate}[leftmargin=1.8em,itemsep=2.5pt]
-  \item the local covariant single-metric action $S_{\mathrm{UPD}}[e^a{}_\mu,\Theta,v_\mu,\psi]$ unifying Symanzik $[2/4]$ four-dimensional Voronoi--Delaunay quantum gravity, all-loop ultraviolet super-renormalizability ($\omega = 10 - 6L < 0$ for $L \ge 2$), curved-background Anselmi fakeon unitarity, $\Psi \equiv \Phi$ and $c_T \equiv c$, and covariant $S^4/dS_4$ heat-kernel UV--IR normalization;
+  \item the local covariant single-metric action $S_{\mathrm{UPD}}[e^a{}_\mu,\Theta,v_\mu,\psi]$ unifying Symanzik $[2/4]$ four-dimensional Voronoi--Delaunay quantum gravity, all-loop ultraviolet super-renormalizability ($\omega = 10 - 6L < 0$ for $L \ge 2$), the entire Schwinger--Voronoi form-factor bridge (Theorem~\ref{thm:ch1_entire_voronoi_bridge}) with perturbative Anselmi fakeon unitarity (explicitly tracking non-perturbative curved-background unitarity as an open boundary in Chapters~\ref{ch:foundations_time} and~\ref{ch:objections_falsification}), $\Psi \equiv \Phi$ and $c_T \equiv c$, and covariant $S^4/dS_4$ heat-kernel UV--IR normalization;
   \item four-dimensional foliated Voronoi--Delaunay $SU(3)_c$ gauge dynamics, finite-volume crossover Monte Carlo audits, three-quark Y-junction nucleon structure, crust-matched neutron-star equations of state, and truncated 156-qubit quantum-hardware benchmarks;
-  \item dark-matter-free galactic, live December~2026 ESA Gaia~DR4 wide-binary~\cite{Pavliuk2026GaiaDR4,Pavliuk2026TidalCoherence}, cluster-lensing, CMB, cosmic-shear, JWST early-galaxy, and local-void dynamics unified under the Planck--Debye $\mathcal{Q}_D$ response, entropic $\cosh$-dust Legendre duality, and zero-new-field covariant Raychaudhuri three-dimensional screening $\mathcal{I}_{\mathrm{cov}}$;
+  \item dark-matter-free galactic, live December~2026 ESA Gaia~DR4 wide-binary (Sections~\ref{sec:ch5_gaia_dr4_allsky}--\ref{sec:ch5_tidal_coherence_models}), cluster-lensing, CMB, cosmic-shear, JWST early-galaxy, local-void, and non-perturbative QCD horizon-depletion dynamics (Section~\ref{sec:ch7_qcd_horizon_depletion}) unified under the Planck--Debye $\mathcal{Q}_D$ response, entropic $\cosh$-dust Legendre duality, and the covariant foliation 2-jet of Theorem~\ref{thm:ch6_foliation_2jet};
   \item smooth $C^\infty$ triple-root regular black-hole geometries in both static extremal and astrophysical rotating regular spinning Kerr spacetimes ($\kappa_- \equiv 0$) paired with microphysical superradiantly stable Boltzmann core reflectivity;
   \item Standard Model quantum-number uniqueness, $D$-broken $SO(10) \to \mathrm{Pati\text{--}Salam}$ gauge unification preserving attractive UV induced gravity ($A_1 = +\VTwoThreePsTenCAOne > 0$), spontaneous modular-boundary Voronoi CP violation, non-thermal scalaron leptogenesis, $\Phi_R$ PDG~2024 Higgs Multiple-Point Criticality, and Fermilab~2025 / WP25 muon $(g-2)$ alignment; and
-  \item the millikelvin solid-state Meissner-trap audit, the unshielded zero-field free-fall $R = 8.0\,\mu\mathrm{m}$ Type-I $^{208}\mathrm{Pb}$ QGEM regime~\cite{Pavliuk2026MeissnerQGEM} (conditional on undemonstrated coherent splitting and witness readout), local two-boundary Bell analysis, and a 2026--2035 empirical falsification matrix across twelve major facilities---leaving precisely one global infrared boundary constant, the asymptotic future de~Sitter horizon rate $H_\infty = H_0\sqrt{\Omega_\Lambda}$, open to fundamental cosmological theory.
+  \item the millikelvin solid-state Meissner-trap audit, the unshielded zero-field free-fall $R = 8.0\,\mu\mathrm{m}$ Type-I $^{208}\mathrm{Pb}$ QGEM regime (Chapter~\ref{ch:ec1_bell}, conditional on undemonstrated coherent splitting and witness readout), local two-boundary Bell analysis, and a 2026--2035 empirical falsification matrix across twelve major facilities (Chapter~\ref{ch:objections_falsification}).
 \end{enumerate}
