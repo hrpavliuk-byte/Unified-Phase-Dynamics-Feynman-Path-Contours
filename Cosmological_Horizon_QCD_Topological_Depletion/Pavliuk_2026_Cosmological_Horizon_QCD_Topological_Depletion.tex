@@ -1,0 +1,673 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[margin=2.15cm]{geometry}
+\emergencystretch=1.8em
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!65!black,
+    citecolor=blue!65!black,
+    urlcolor=blue!65!black,
+    pdftitle={Cosmological Horizon Vacuum Energy from Non-Perturbative 4D SU(3) Topological Depletion},
+    pdfauthor={H. Pavliuk}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{remark}{Remark}[section]
+
+\input{numbers.tex}
+\graphicspath{{./}{figures/}}
+
+\title{\textbf{Cosmological Horizon Vacuum Energy from Non-Perturbative 4D $SU(3)$ Topological Depletion: Chern--Simons 3-Form Mechanism, 3-Spacing Continuum Lattice Study, $N_f = 2+1$ Chiral EFT, and DESI DR2 Accretion Constraints}}
+
+\author{H. Pavliuk (Hryhorii Pavliuk)\\
+\small Independent Researcher \quad|\quad ORCID: \href{https://orcid.org/0009-0000-0899-3463}{0009-0000-0899-3463}\\
+\small Related Monograph Concept DOI: \href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}\\
+\small Related Concept DOIs: \href{https://doi.org/10.5281/zenodo.24315867}{10.5281/zenodo.24315867}, \href{https://doi.org/10.5281/zenodo.24799502}{10.5281/zenodo.24799502}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained analytical, non-perturbative lattice, chiral effective-field-theory, and full-covariance observational investigation of whether the observed late-time de Sitter horizon scale $H_\infty^{\mathrm{obs}} = H_0\sqrt{\Omega_\Lambda} = 1.1933\times 10^{-39}\,\mathrm{MeV}$ ($L_\infty^{\mathrm{obs}} = c/H_\infty^{\mathrm{obs}} = 1.6536\times 10^{41}\,\mathrm{fm}$) can emerge from non-perturbative QCD topological vacuum depletion near a cosmological horizon within the unimodular sequestering framework of Unified Phase Dynamics (UPD). Five tightly coupled results are established and audited adversarially:
+\begin{enumerate}
+    \item \textbf{Positive $\Lambda > 0$, Perturbation Stability, and Early-Universe Safety (Section~\ref{sec:c3}):} On smooth Euclidean $S^4$, gravitational redshift compresses any local horizon skin of fixed proper thickness $\xi$ to a 4-volume $V_4^{\mathrm{skin}} = 4\pi^2\xi^2 L^2$ ($V_4^{\mathrm{skin}}/\mathrm{Vol}(S^4) = 2.43\times 10^{-84}$), merely renormalizing $G_N$ by $\sim 3\times 10^{-42}$ rather than generating a $1/L$ cosmological constant. By contrast, embedding the composite QCD Chern--Simons 3-form $C_3$ with covariant action $S_{C_3} = -\frac{1}{48}\int\sqrt{-g}\,F_4^2/\chi(x) + S_{\mathrm{HDJ}}$ into UPD unimodular gravity yields a strictly positive bulk vacuum energy $\rho_{C_3} = +f_L^2/(2\chi) > 0$, exact equation of state $w \equiv -1$, an exact all-orders Birkhoff bypass ($\partial_\mu(f/\chi) \equiv 0$), strong-CP neutron-EDM safety ($\theta_{\mathrm{eff}} = f_L/\chi_{\mathrm{QCD}} = 1.249\times 10^{-21} \ll 10^{-10}$), smooth thermal turn-off $\rho_{C_3}(T) = \frac{1}{2}\chi(T)\theta_{\mathrm{eff}}^2 \to 0$ for $T \gg 155\,\mathrm{MeV}$ (protecting BBN and inflation), and identically vanishing linear cosmological perturbations ($\delta\rho_{C_3} \equiv \delta p_{C_3} \equiv \delta q_i \equiv \delta\Pi_{ij} \equiv 0$, $\Phi = \Psi$, zero ghosts).
+    \item \textbf{Hartle--Hawking Localization and the $O(2\pi)$ Normalization Corridor (Section~\ref{sec:hh}):} No ad-hoc non-local boundary potential is needed: the local covariant action fixes $I_E^{\mathrm{on\text{-}shell}}(L) = -\pi L^2/G = -S_{\mathrm{dS}}(L)$, localizing the Hartle--Hawking measure $P(L) \propto \exp(+S_{\mathrm{dS}}(L))$ onto the semiclassical stability boundary $L_{\max}$ with fractional width $(2 S_{\mathrm{dS}})^{-1} = 1.520\times 10^{-123}$. Comparing Horizon IR Mode Capacity ($L E_{\mathrm{skin}} = S_{\mathrm{dS}}$, $\eta = 1/(2\pi)$), the Generalized Second Law (GSL) free-entropy maximum ($L_{\mathrm{GSL}} = (6G\chi\xi)^{-1}$, $d^2 S_{\mathrm{eff}}/dL^2 = -2\pi/G < 0$), and the strict Bekenstein bound ($2\pi L E_{\mathrm{skin}} = S_{\mathrm{dS}}$, $\eta = 1$) collapses the $10^{60}$ Hubble-scale hierarchy to $O(1)$ while explicitly documenting an open $O(2\pi)$ theoretical normalization corridor.
+    \item \textbf{3-Spacing FP64 GPU 4D $SU(3)$ Continuum Study (Section~\ref{sec:lattice}):} Across 10 double-precision OpenCL 4D $SU(3)$ lattice ensembles spanning $16^4$, $20^4$ ($5.00\,\mathrm{fm}$ bulk plateau), $24^4$, and $28^4$ ($a = 0.250, 0.171, 0.123\,\mathrm{fm}$, matched APE cooling at both $R_{\mathrm{cool}} \approx 0.43\,\mathrm{fm}$ and $0.34\,\mathrm{fm}$, reaching $\chi_{\mathrm{bulk}}^{1/4} = 188.2\,\mathrm{MeV}$ vs.\ continuum $191 \pm 4\,\mathrm{MeV}$), we obtain a sharp physical discrimination as $a \to 0$: parameter-free frozen-holonomy Meissner screening survives at $+4.3\sigma$ with $\xi_\chi^{\mathrm{frozen}}(0) = \XiFrozenContATwo \pm \ErrFrozenContATwo\,\mathrm{fm}$ ($\chi^2/\mathrm{dof} = \ChiSqFrozenATwo/1$ in $O(a^2)$; $\XiFrozenContAOne \pm \ErrFrozenContAOne\,\mathrm{fm}$ in $O(a)$; $+0.384 \pm 0.090\,\mathrm{fm}$ at $R_{\mathrm{cool}} \approx 0.34\,\mathrm{fm}$), whereas a bare open causal boundary (L\"uscher--Schaefer cut) vanishes as $O(a)$ ($\XiOpenContAOne \pm \ErrOpenContAOne\,\mathrm{fm}$, $-0.45\sigma$). Two thermal lattice parameterizations (isotropic $\Delta\beta(z)$ and strong-coupling $\gamma_0 = 10$) are audited quantitatively and excluded.
+    \item \textbf{$N_f = 2+1$ Dynamical Light Quarks (Section~\ref{sec:eft}):} Solving the PDG-calibrated 3-flavor Di Vecchia--Veneziano--Witten boundary-value problem ($\chi_{\mathrm{QCD}}^{1/4} = \ChiQcdEft\,\mathrm{MeV}$, pseudoscalar masses $134.5, 526.8, 1086.5\,\mathrm{MeV}$) with a Tolman crossover ($T_c = 155\,\mathrm{MeV}$) gives $\xi_\chi^{\mathrm{QCD}} = +\XiEftUnified\,\mathrm{fm}$ ($+\XiEftSplit\,\mathrm{fm}$ for split $155/270\,\mathrm{MeV}$), ruling out a $1/m_{\pi^0} = 1.46\,\mathrm{fm}$ pion-tail blowup and yielding $H_\infty^{\mathrm{pred}}/H_\infty^{\mathrm{obs}} = \HRatEftCap$ ($\eta = 1/(2\pi)$), $\HRatEftGsl$ (GSL max), and $\HRatEftBek$ ($\eta = 1$); continuum frozen-holonomy data give $\HRatFrozenATwoCap \pm \HErrFrozenATwoCap$ ($O(a^2)$) and $\HRatFrozenAOneCap \pm \HErrFrozenAOneCap$ ($O(a)$) at $\eta = 1/(2\pi)$.
+    \item \textbf{DESI DR2, Supernovae, Full Planck Prior, RSD Growth, and ISW (Section~\ref{sec:desi}):} In the de Sitter black-hole interior picture, Hawking's Area Theorem ($\dot{M}_{\mathrm{BH}} \ge 0$) enforces the Null Energy Condition ($w \ge -1$), strictly forbidding phantom dark energy ($w < -1$). On official full-covariance DESI DR2 ($13\times 13$) + DES-Y5 ($1829\times 1829$) + Pantheon+ ($1590\times 1590$) + Union3 ($22\times 22$), a discrete late-time non-phantom horizon accretion step improves over $\Lambda$CDM by $3.53\sigma$--$3.88\sigma$ ($3.19\sigma$ global after Gross--Vitells look-elsewhere correction) when locking $100\theta_*$ alone, and remains at $2.75\sigma$--$3.22\sigma$ ($\Delta\chi^2 = -7.58$ to $-10.36$ on DES-Y5; $1.65\sigma$--$1.73\sigma$ on Pantheon+) once the full Planck~2018 compressed $\omega_c = 0.1200 \pm 0.0012$ prior is enforced---where unconstrained phantom CPL achieves a lower $\chi^2$ ($\Delta\chi^2 = -18.63$). This non-phantom accretion branch improves linear growth $f\sigma_8(z)$ against 18 RSD points ($\Delta\chi^2_{\mathrm{RSD}} = -1.66$) and predicts a falsifiable sign-flipping ISW$\times$galaxy tomographic shift from $-2.5\%$ ($z=0.05$) to $+4.1\%$--$+7.2\%$ ($z=0.50$--$1.00$).
+\end{enumerate}
+\end{abstract}
+
+\tableofcontents
+
+% =============================================================================
+\clearpage
+\section{Introduction}
+\label{sec:intro}
+% =============================================================================
+
+The observed late-time cosmic acceleration corresponds to an asymptotic de Sitter expansion rate
+\begin{equation}
+    H_\infty^{\mathrm{obs}} = H_0 \sqrt{\Omega_\Lambda} = 1.1933 \times 10^{-39}\,\mathrm{MeV},
+\end{equation}
+evaluated for Planck~2018 baseline parameters $H_0 = 67.4\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ and $\Omega_\Lambda = 0.6889$ \cite{Planck2018}. This asymptotic rate defines a cosmological event-horizon radius, Gibbons--Hawking temperature, Bekenstein--Hawking entropy, and vacuum energy density given by
+\begin{align}
+    L_\infty^{\mathrm{obs}} &= \frac{c}{H_\infty^{\mathrm{obs}}} = 8.3801 \times 10^{38}\,\mathrm{MeV}^{-1} = 1.6536 \times 10^{41}\,\mathrm{fm}, \\
+    T_{\mathrm{GH}}^{\mathrm{obs}} &= \frac{\hbar H_\infty^{\mathrm{obs}}}{2\pi} = 1.8992 \times 10^{-40}\,\mathrm{MeV}, \qquad
+    S_{\mathrm{dS}}^{\mathrm{obs}} = \frac{\pi (L_\infty^{\mathrm{obs}})^2}{G} = 3.2886 \times 10^{122}, \\
+    \rho_\Lambda^{\mathrm{obs}} &= 3 M_{\mathrm{Pl,red}}^2 (H_\infty^{\mathrm{obs}})^2 = 2.5337 \times 10^{-35}\,\mathrm{MeV}^4 = (2.244\,\mathrm{meV})^4,
+\end{align}
+where $M_{\mathrm{Pl,red}} = (8\pi G)^{-1/2} = 2.435364 \times 10^{21}\,\mathrm{MeV}$ is the reduced Planck mass. Compared with naive quantum field theory zero-point estimates $\rho_{\mathrm{UV}} \sim M_{\mathrm{Pl,red}}^4$, the observed vacuum density is suppressed by $\sim 10^{-120}$ (a factor of $10^{60}$ in the Hubble rate $H_\infty$).
+
+At the same time, theoretical physics has long noted a striking numerical coincidence involving the non-perturbative topological sector of Quantum Chromodynamics (QCD) \cite{UrbanZhitnitsky2010,Ohta2011}. Combining the low-energy QCD topological susceptibility $\chi_{\mathrm{QCD}}^{1/4} \approx 75.5\,\mathrm{MeV}$ \cite{Borsanyi2016,Grilli2016} with a hadronic correlation/skin length $\xi \sim 0.2$--$0.4\,\mathrm{fm}$ and Newton's constant $G = (8\pi M_{\mathrm{Pl,red}}^2)^{-1}$ yields
+\begin{equation}
+    H_\infty \sim \frac{\chi_{\mathrm{QCD}}\,\xi}{2\pi M_{\mathrm{Pl,red}}^2} = 4 G\,\chi_{\mathrm{QCD}}\,\xi \sim 10^{-39}\,\mathrm{MeV},
+    \label{eq:intro_scale}
+\end{equation}
+which lands directly within an $O(1)$ factor of $H_\infty^{\mathrm{obs}}$ without introducing new beyond-Standard-Model particles or fine-tuned scalar potentials.
+
+Within the deductive formalism of Unified Phase Dynamics of Feynman Path Contours (UPD) \cite{PavliukMonograph,PavliukSingleAction,PavliukYM}, bulk zero-point UV fluctuations in flat Minkowski space are sequestered at the action level through volume-preserving diffeomorphisms $\mathrm{SDiff}(\mathcal{M})$ realized by the unimodular Henneaux--Teitelboim 3-form $B_3$ (Theorem~7.1 of \cite{PavliukMonograph}). Once flat-space radiative vacuum energy is decoupled, the residual gravitational vacuum energy inside a causally bounded spacetime is controlled exclusively by global horizon topology and non-perturbative infrared boundary effects.
+
+Nevertheless, upgrading the dimensional coincidence \eqref{eq:intro_scale} from a heuristic estimate into a mathematically sound, non-perturbatively verified, and observationally testable physical mechanism requires confronting five severe technical obstructions:
+\begin{enumerate}
+    \item \textbf{Sign, Gravitational Redshift, Birkhoff's Theorem, Perturbations, and Early-Universe Safety:} On a smooth Euclidean de Sitter horizon ($S^4$), gravitational redshift suppresses the 4-volume of any local layer of fixed proper thickness $\xi$ by $(\xi/L)^2 \sim 10^{-84}$, while strict global sequestering gives the wrong (anti-de Sitter) sign for an energetic horizon shell. How can a horizon-anchored QCD topological effect generate a \emph{strictly positive} ($\Lambda > 0$) and \emph{spatially uniform} bulk vacuum energy density with $w \equiv -1$, zero ghost instabilities in linear perturbations, no violation of neutron electric dipole moment (nEDM) limits, and smooth decoupling during Big Bang Nucleosynthesis (BBN) and primordial inflation?
+    \item \textbf{Selection of the Horizon Scale $L_\infty$ and the $O(2\pi)$ Normalization Factor:} Why does the bulk topological flux select $L_\infty \sim (4 G \chi_{\mathrm{QCD}} \xi)^{-1}$ rather than an arbitrary integration constant, can this selection occur from a purely local covariant action without inserting ad-hoc non-local boundary potentials, and how sensitive is the resulting scale to the thermodynamic convention connecting horizon energy and entropy?
+    \item \textbf{Direct Non-Perturbative 4D $SU(3)$ Lattice Verification in the Continuum Limit:} Does a genuine non-perturbative topological susceptibility depletion layer ($\xi_\chi > 0$) actually exist near a boundary in 4D $SU(3)$ Yang--Mills theory? Does its physical width remain finite as the lattice spacing $a \to 0$ on large physical volumes ($L \ge 4$--$5\,\mathrm{fm}$), independent of APE cooling radius? And which boundary mechanisms survive in the continuum versus vanishing as $O(a)$ lattice artifacts?
+    \item \textbf{Dynamical $N_f = 2+1$ Light Quarks and the Neutral-Pion Tail:} In full QCD with light $u, d, s$ quarks, $\chi_{\mathrm{QCD}}^{1/4}$ drops from $(191\,\mathrm{MeV})$ to $75.5\,\mathrm{MeV}$, and the lightest pseudoscalar has a large Compton wavelength $1/m_{\pi^0} = 1.46\,\mathrm{fm}$. Does the pion tail widen $\xi_\chi$ by nearly an order of magnitude, or does concurrent chiral restoration at the QCD crossover ($T_c \approx 155\,\mathrm{MeV}$) keep $\xi_\chi^{\mathrm{QCD}} \approx 0.21\,\mathrm{fm}$?
+    \item \textbf{Full-Covariance Observational Audit vs.\ DESI DR2, Supernovae, Planck, RSD, and ISW:} If the observable Universe functions as the interior of a de Sitter black hole with $L(t) = 2 G M_{\mathrm{BH}}(t)$, then Hawking's Area Theorem ($\dot{M}_{\mathrm{BH}} \ge 0$) imposes the strict Null Energy Condition ($w_{\mathrm{eff}} \ge -1$), forbidding phantom dark energy ($w < -1$). How well does a strictly non-phantom discrete horizon accretion event fit official full-covariance DESI DR2 BAO \cite{DESIDR2} combined with DES-Y5 \cite{DESY5}, Pantheon+ \cite{PantheonPlus}, Union3 \cite{Union3}, and Planck~2018 \cite{Planck2018} (both with $100\theta_*$ alone and with the full compressed $\omega_c$ prior), and what falsifiable signatures does it imprint on linear growth $f\sigma_8(z)$ and late-time ISW$\times$galaxy tomography?
+\end{enumerate}
+
+The remainder of this paper resolves each of these five questions in dedicated sections, combining exact symbolic (SymPy) derivations, a 10-ensemble double-precision (FP64) GPU 4D $SU(3)$ lattice campaign reaching $28^4$ ($2.46\times 10^6$ gauge links), coupled 3-flavor chiral effective field theory, and full-covariance cosmological likelihood and MCMC audits. Every result is subjected to adversarial checks, and all remaining theoretical uncertainties and observational tensions are documented transparently.
+
+% =============================================================================
+\clearpage
+\section{Covariant Chern--Simons 3-Form Mechanism and Linear Perturbations}
+\label{sec:c3}
+% =============================================================================
+
+\subsection{Redshift No-Go Theorem on Smooth Euclidean $S^4$ and Sign of Global Sequestering}
+
+Consider the static patch of four-dimensional de Sitter space of horizon radius $L$,
+\begin{equation}
+    ds^2 = -\left(1 - \frac{r^2}{L^2}\right) dt^2 + \left(1 - \frac{r^2}{L^2}\right)^{-1} dr^2 + r^2 d\Omega_2^2.
+\end{equation}
+Wick rotation $t = -i \tau_E$ with periodicity $\tau_E \sim \tau_E + 2\pi L$ (required to eliminate the conical singularity at $r = L$) and radial reparametrization $r = L \cos\theta$ ($\theta \in [0, \pi/2]$) maps the static patch onto the smooth round 4-sphere $S^4$:
+\begin{equation}
+    ds_E^2 = \sin^2\theta\,d\tau_E^2 + L^2 d\theta^2 + L^2 \cos^2\theta\,d\Omega_2^2, \qquad \sqrt{g_E} = L^3 \sin\theta \cos^2\theta \sin\vartheta.
+\end{equation}
+Here $\theta = 0$ is the cosmological horizon, and $s = L\theta$ is the proper radial distance measured orthogonally inward from the horizon. Integrating $\sqrt{g_E}$ over $\tau_E \in [0, 2\pi L)$, $\Omega_2$ ($4\pi$), and $\theta \in [0, \pi/2]$ yields the total 4-volume $\mathrm{Vol}(S^4) = \frac{8\pi^2}{3} L^4$.
+
+Now consider \emph{any} local horizon skin of fixed proper radial thickness $s \in [0, \xi]$ ($\xi \ll L$) carrying a localized energy-density shift $\Delta\rho \sim \chi_{\mathrm{QCD}}$. Exact integration over $\theta \in [0, \xi/L]$ yields the 4-volume
+\begin{equation}
+    V_4^{\mathrm{skin}}(\xi, L) = 8\pi^2 L^4 \int_0^{\xi/L} \sin\theta \cos^2\theta\,d\theta
+    = \frac{8\pi^2}{3} L^4 \left[1 - \cos^3\!\left(\frac{\xi}{L}\right)\right]
+    = 4\pi^2 \xi^2 L^2 - \frac{5\pi^2}{3}\xi^4 + O\!\left(\frac{\xi^6}{L^2}\right).
+    \label{eq:s4_nogo}
+\end{equation}
+Because the Tolman/Komar redshift factor $\sqrt{-g_{00}} = \sin(s/L) \approx s/L$ vanishes linearly at the smooth horizon, the proper spatial shell volume $4\pi L^2 \xi$ is multiplied by the average Euclidean circumference $\pi \xi$ rather than $2\pi L$. Consequently, for $\xi = 0.2105\,\mathrm{fm}$ and $L = L_\infty^{\mathrm{obs}} = 1.6536 \times 10^{41}\,\mathrm{fm}$:
+\begin{equation}
+    \frac{V_4^{\mathrm{skin}}}{\mathrm{Vol}(S^4)} = \frac{3}{2}\left(\frac{\xi}{L_\infty^{\mathrm{obs}}}\right)^2 = 2.431 \times 10^{-84}.
+\end{equation}
+The corresponding shift of the Euclidean action, $\Delta I_E = +4\pi^2 \chi_{\mathrm{QCD}} \xi^2 L^2$, scales strictly as $L^2$---the exact scaling of the Einstein--Hilbert action $I_{\mathrm{EH}}(S^4) = -\pi L^2 / G$---and therefore merely renormalizes Newton's constant by
+\begin{equation}
+    \frac{\delta G_N}{G_N} = \frac{4\pi^2 \chi_{\mathrm{QCD}} \xi^2}{\pi / G_N} = 4\pi G_N \chi_{\mathrm{QCD}} \xi^2 = 3.117 \times 10^{-42},
+\end{equation}
+without generating a $1/L$ cosmological constant. Exact spectral heat-kernel sums for massive fields on smooth $S^2$ and periodic $S^1_L$ exhibit the same obstruction: all geometric power-law terms are strictly even ($1/L^2, 1/L^4, \dots$), while finite-mass finite-size corrections decay exponentially as $e^{-m L}$. \emph{Thus, no local energy density confined solely to a smooth horizon shell can source a $1/L$ cosmological constant.}
+
+A second obstruction arises if one attempts to use strict Kaloper--Padilla global sequestering \cite{KaloperPadilla2014}, which subtracts the spacetime four-volume average $\langle \rho \rangle_{\mathcal{M}_4}$ from every point:
+\begin{equation}
+    \rho_{\mathrm{eff}}(\mathrm{bulk}) = \rho_{\mathrm{bulk}} - \langle \rho \rangle_{\mathcal{M}_4}
+    = -\left(\rho_{\mathrm{skin}} - \rho_{\mathrm{bulk}}\right)\frac{V_4^{\mathrm{skin}}}{\mathrm{Vol}(\mathcal{M}_4)}.
+\end{equation}
+Because deconfinement/depletion raises the horizon-skin vacuum energy relative to the confined bulk ($\rho_{\mathrm{skin}} > \rho_{\mathrm{bulk}}$), strict global subtraction produces a \emph{negative} (anti-de Sitter) bulk vacuum energy density. Obtaining a strictly positive ($\Lambda > 0$) and spatially uniform bulk vacuum energy requires a topological bulk field whose uniform field strength is fixed by the horizon boundary condition.
+
+\subsection{Composite QCD Chern--Simons 3-Form $C_3$, HDJ Boundary Term, and Thermal Turn-Off}
+
+In four-dimensional QCD, the topological charge density $q(x) = \frac{g_s^2}{32\pi^2}\mathrm{Tr}(G_{\mu\nu}\tilde{G}^{\mu\nu})$ is identically a total divergence, $q(x) = \partial_\mu K^\mu$, of the Chern--Simons current $K^\mu$. Dualizing $K^\mu$ defines a gauge-invariant composite 3-form potential $C_{abc}$ with totally antisymmetric 4-form field strength $F_{abcd} = 4\nabla_{[a} C_{bcd]}$ \cite{Aurilia1980,Dvali2005,KaloperPadilla2014}. Embedding $C_3$ into UPD unimodular gravity in Lorentzian signature $(-,+,+,+)$ gives the local covariant action
+\begin{equation}
+    S_{C_3}[g, C_3] = -\frac{1}{48}\int_{\mathcal{M}_4} d^4x\,\sqrt{-g}\,\frac{F_{abcd}F^{abcd}}{\chi(x)}
+    + \frac{1}{6}\int_{\partial\mathcal{M}_4} d\Sigma_\mu\,\frac{F^{\mu abc} C_{abc}}{\chi(x)},
+    \label{eq:c3_action}
+\end{equation}
+where $\chi(x) = \chi_{\mathrm{QCD}}(T(x)) > 0$ is the local QCD topological susceptibility, and the second term is the Hawking--Duncan--Jensen (HDJ) surface term required so that the variational principle is well-posed at fixed boundary field strength (fixed flux) rather than fixed potential $C_{abc}$ \cite{DuncanJensen1990}.
+
+\begin{theorem}[Exact Bulk Positivity, Birkhoff Bypass, Strong-CP, and Early-Universe Turn-Off]
+\label{thm:c3_exact}
+Parametrize the 4-form field strength on any four-dimensional Lorentzian manifold $(\mathcal{M}_4, g_{\mu\nu})$ as
+\begin{equation}
+    F_{abcd} = f(x)\sqrt{-g}\,\epsilon_{abcd}, \qquad \epsilon_{0123} = +1,
+\end{equation}
+where $f(x)$ is a coordinate scalar. Raising indices with $g^{\mu\nu}$ (using $\det(g^{\mu\nu}) = g^{-1} < 0$) yields $F^{abcd} = -f(x)\epsilon^{abcd}/\sqrt{-g}$ and $F_{abcd}F^{abcd} = -24 f(x)^2$. Then the action \eqref{eq:c3_action} satisfies the following exact non-perturbative identities:
+\begin{enumerate}
+    \item \textbf{Equation of motion and exact Birkhoff bypass:} Varying $S_{C_3}$ with respect to $C_{abc}$ gives
+    \begin{equation}
+        \delta S_{C_3} = \frac{1}{6}\int_{\mathcal{M}_4} d^4x\,\sqrt{-g}\,\nabla_\mu\!\left(\frac{F^{\mu abc}}{\chi(x)}\right)\delta C_{abc}
+        + \frac{1}{6}\int_{\partial\mathcal{M}_4} d\Sigma_\mu\,C_{abc}\,\delta\!\left(\frac{F^{\mu abc}}{\chi(x)}\right).
+    \end{equation}
+    The surface variation vanishes for fixed boundary flux, while the bulk Euler--Lagrange equation reduces identically to
+    \begin{equation}
+        \sqrt{-g}\,\nabla_\mu\!\left(\frac{F^{\mu abc}}{\chi(x)}\right)
+        = \partial_\mu\!\left(\sqrt{-g}\,\frac{F^{\mu abc}}{\chi(x)}\right)
+        = -\epsilon^{\mu abc}\,\partial_\mu\!\left(\frac{f(x)}{\chi(x)}\right) = 0
+        \quad \Longrightarrow \quad
+        \theta_{\mathrm{eff}} := \frac{f(x)}{\chi(x)} \equiv \mathrm{const},
+        \label{eq:c3_eom}
+    \end{equation}
+    holding to all orders in metric curvature, matter inhomogeneities, and gravitational perturbations. Thus, a boundary condition imposed at the cosmological horizon propagates instantaneously (as a non-dynamical Gauss constraint) throughout the entire interior, cleanly bypassing Birkhoff's theorem.
+    \item \textbf{Strictly positive energy density, $w \equiv -1$, and HDJ sign matching:} Varying $S_{C_3}$ with respect to $g^{\mu\nu}$ at fixed $C_{abc}$ (and hence fixed coordinate components $F_{abcd}$) combines $\delta\sqrt{-g} = -\frac{1}{2}\sqrt{-g}\,g_{\mu\nu}\delta g^{\mu\nu}$ with $\delta(F_{abcd}F^{abcd}) = 4 F_{\mu bcd}F_\nu{}^{bcd}\delta g^{\mu\nu} = -24 f^2 g_{\mu\nu}\delta g^{\mu\nu}$:
+    \begin{align}
+        T_{\mu\nu}^{(C_3)} &= -\frac{2}{\sqrt{-g}}\frac{\delta S_{C_3}}{\delta g^{\mu\nu}}
+        = \frac{1}{24\chi}\left(4 F_{\mu bcd}F_\nu{}^{bcd} - \frac{1}{2}g_{\mu\nu}F_{abcd}F^{abcd}\right)
+        = -\frac{f^2}{2\chi(x)}\,g_{\mu\nu}, \\
+        \rho_{C_3} &= -T^0{}_0 = +\frac{f^2}{2\chi(x)} = +\frac{1}{2}\chi(x)\theta_{\mathrm{eff}}^2 > 0, \qquad
+        p_{C_3} = T^i{}_i = -\rho_{C_3}, \qquad w \equiv -1.
+    \end{align}
+    On shell, the bulk density evaluates to $\mathcal{L}_{\mathrm{bulk}} = -\frac{1}{48\chi}\sqrt{-g}(-24 f^2) = +\sqrt{-g}\,f^2/(2\chi)$, while integrating the HDJ term by parts via \eqref{eq:c3_eom} gives $\mathcal{L}_{\mathrm{HDJ}} = \frac{1}{6}\partial_\mu(\sqrt{-g} F^{\mu abc}C_{abc}/\chi) = \frac{1}{24\chi}\sqrt{-g} F_{abcd}F^{abcd} = -\sqrt{-g}\,f^2/\chi$. Their sum is
+    \begin{equation}
+        \mathcal{L}_{\mathrm{tot}}^{\mathrm{on\text{-}shell}} = \mathcal{L}_{\mathrm{bulk}} + \mathcal{L}_{\mathrm{HDJ}}
+        = -\sqrt{-g}\,\frac{f^2}{2\chi} = -\sqrt{-g}\,\rho_{C_3},
+    \end{equation}
+    matching the exact sign of $-\sqrt{-g}\,\Lambda/(8\pi G)$ in $S_{\mathrm{EH}+\Lambda}$ and ensuring consistency between the Lorentzian stress tensor and Euclidean saddle action.
+    \item \textbf{Strong-CP neutron-EDM safety and BBN/inflation thermal turn-off:} Matching $\rho_{C_3} = \rho_\Lambda^{\mathrm{obs}} = 2.5337\times 10^{-35}\,\mathrm{MeV}^4$ with $\chi_{\mathrm{QCD}}^{1/4} = 75.5\,\mathrm{MeV}$ ($\chi_{\mathrm{QCD}} = 3.249\times 10^7\,\mathrm{MeV}^4$) fixes the bulk field strength and effective vacuum angle to
+    \begin{align}
+        f_L &= \sqrt{2\chi_{\mathrm{QCD}}\rho_\Lambda^{\mathrm{obs}}} = 4.0578 \times 10^{-14}\,\mathrm{MeV}^2, \\
+        \theta_{\mathrm{eff}} &= \frac{f_L}{\chi_{\mathrm{QCD}}} = \sqrt{\frac{2\rho_\Lambda^{\mathrm{obs}}}{\chi_{\mathrm{QCD}}}} = 1.249 \times 10^{-21} \ll 10^{-10},
+    \end{align}
+    eleven orders of magnitude below experimental neutron-EDM limits $|\bar{\theta}| < 10^{-10}$. Crucially, because the exact constraint \eqref{eq:c3_eom} holds $\theta_{\mathrm{eff}} = f(x)/\chi(x)$ constant (rather than $f(x)$ alone), the temperature dependence of the vacuum energy in the hot early Universe is
+    \begin{equation}
+        \rho_{C_3}(T) = \frac{1}{2}\chi_{\mathrm{QCD}}(T)\,\theta_{\mathrm{eff}}^2
+        = \rho_\Lambda^{\mathrm{obs}}\,\frac{\chi_{\mathrm{QCD}}(T)}{\chi_{\mathrm{QCD}}(0)}.
+    \end{equation}
+    Finite-temperature $N_f = 2+1$ Lattice QCD establishes $\chi_{\mathrm{QCD}}(T)/\chi_{\mathrm{QCD}}(0) \propto (T_c/T)^8$ above $T_c \approx 155\,\mathrm{MeV}$ \cite{Borsanyi2016}. Thus $\rho_{C_3}(T)/\rho_\Lambda^{\mathrm{obs}}$ drops to $\approx 3.3\times 10^{-7}$ at $T = 1\,\mathrm{GeV}$ and $\approx 3.3\times 10^{-23}$ at the electroweak scale $T = 100\,\mathrm{GeV}$, smoothly vanishing instead of diverging as $1/\chi(T)$, with zero impact on BBN, electroweak physics, or primordial inflation.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Exact Linear Cosmological Perturbations in Newtonian Gauge}
+
+A common concern for any field-theoretic dark energy mechanism is whether scalar fluctuations introduce clustering instabilities, anisotropic stress ($\Phi \neq \Psi$), or Ostrogradsky/Veneziano ghosts. We audit linear perturbations around a spatially flat FLRW background in longitudinal (Newtonian) gauge:
+\begin{equation}
+    ds^2 = -\big(1 + 2\varepsilon\,\Phi(t,\mathbf{x})\big)\,dt^2 + a(t)^2\big(1 - 2\varepsilon\,\Psi(t,\mathbf{x})\big)\,\delta_{ij}\,dx^i dx^j.
+\end{equation}
+Expanding the metric determinant and the sole independent component $F_{0123} = \bar{F}_0(t) + \varepsilon\,\delta F(t,\mathbf{x})$ to first order in $\varepsilon$ gives
+\begin{align}
+    \sqrt{-g} &= a(t)^3\big[1 + \varepsilon\big(\Phi - 3\Psi\big)\big] + O(\varepsilon^2), \\
+    f(t,\mathbf{x}) &= \frac{F_{0123}}{\sqrt{-g}} = \bar{f} + \varepsilon\,\frac{\delta F(t,\mathbf{x}) - \bar{F}_0(t)\big(\Phi - 3\Psi\big)}{a(t)^3} + O(\varepsilon^2),
+\end{align}
+where $\bar{f} = \bar{F}_0(t)/a(t)^3 = \mathrm{const}$ on the background. For all post-BBN epochs ($z \lesssim 10^8$, $T \ll T_c$), $\chi_{\mathrm{QCD}}(T) = \chi_{\mathrm{QCD}}(0)$ up to exponentially suppressed corrections $O(e^{-m_\pi/T})$. Linearizing the exact field equation \eqref{eq:c3_eom} yields
+\begin{equation}
+    \partial_\mu\big(\delta f(t,\mathbf{x})\big) = 0 \qquad (\mu = 0, 1, 2, 3),
+\end{equation}
+whose unique solution respecting the fixed horizon flux (or vanishing spatial perturbations at infinity) is $\delta f(t,\mathbf{x}) \equiv 0$. Equivalently, the perturbed 4-form component tracks the metric volume factor algebraically:
+\begin{equation}
+    \delta F(t,\mathbf{x}) = \bar{F}_0(t)\big(\Phi(t,\mathbf{x}) - 3\Psi(t,\mathbf{x})\big).
+\end{equation}
+Substituting this exact constraint into the mixed stress-energy tensor $T^\mu{}_\nu = -\frac{f^2}{2\chi}\delta^\mu{}_\nu$ cancels $\Phi - 3\Psi$ identically at linear order:
+\begin{equation}
+    \delta\rho_{C_3} \equiv 0, \qquad \delta p_{C_3} \equiv 0, \qquad \delta q_i^{(C_3)} \equiv 0, \qquad \delta\Pi_{ij}^{(C_3)} \equiv 0, \qquad \Phi - \Psi \equiv 0.
+    \label{eq:c3_pert}
+\end{equation}
+In Hamiltonian language, a 3-form potential $C_{abc}$ in $D = 4$ dimensions has $\binom{4}{3} = 4$ components, of which 3 are Lagrange multipliers ($C_{0ij}$) enforcing Gauss-like constraints on the conjugate momentum $\Pi^{ijk} \propto \epsilon^{ijk} f/\chi$, leaving $4 - 3 - 1 = 0$ local propagating degrees of freedom. Consequently, the composite 3-form $C_3$ introduces \emph{zero} scalar modes, \emph{zero} ghosts, and \emph{zero} gravitational slip: between discrete horizon accretion events, linear structure growth is strictly identical to pure $\Lambda$.
+
+% =============================================================================
+\clearpage
+\section{Horizon Scale Selection: Hartle--Hawking Localization and the $O(2\pi)$ Corridor}
+\label{sec:hh}
+% =============================================================================
+
+\subsection{Impossibility of Local Boundary-Potential Scale Selection}
+
+Although Theorem~\ref{thm:c3_exact} establishes that $f_L$ generates a positive, uniform, ghost-free vacuum energy $\rho_{C_3} = +f_L^2/(2\chi_{\mathrm{QCD}})$, the local equation of motion \eqref{eq:c3_eom} leaves the constant $f_L$ undetermined. To obtain $H_\infty \sim 4 G \chi_{\mathrm{QCD}} \xi_\chi$ as in \eqref{eq:intro_scale}, the horizon value of the flux must scale as
+\begin{equation}
+    \rho_{C_3} = \frac{f_L^2}{2\chi_{\mathrm{QCD}}} = \frac{3}{8\pi G L^2}
+    \quad \Longleftrightarrow \quad
+    f_L \propto \frac{\sqrt{\chi_{\mathrm{QCD}}}}{\sqrt{G}\,L} \propto \chi_{\mathrm{QCD}}^{3/2}\,\sqrt{\frac{\xi_\chi}{L}}
+    \qquad \text{at } L \sim (G\chi_{\mathrm{QCD}}\xi_\chi)^{-1}.
+\end{equation}
+Could such a non-analytic $1/\sqrt{L}$ scaling emerge from a local boundary action on the stretched horizon $\Sigma_H$? Symbolic analysis proves that it cannot. On the 3-dimensional stretched horizon $\Sigma_H$ (proper spatial area $4\pi L^2$, 3-volume $A_3$), the integrated 3-form flux per unit area is $c_H = Q_H / A_3 = f_L L / 3$. Adding any local, $L$-independent analytic boundary potential $V_{\mathrm{hor}}(c_H) = \sum_{n\ge 1} \alpha_n c_H^n$ with hadronic coefficients $\alpha_n \sim O(\Lambda_{\mathrm{QCD}}^{4-3n})$ yields a boundary stationarity condition $V_{\mathrm{hor}}'(c_H) = 0$ that fixes $c_H = O(\Lambda_{\mathrm{QCD}}^3)$ independent of $L$. Consequently,
+\begin{equation}
+    f_L = \frac{3 c_H}{L} \propto \frac{\Lambda_{\mathrm{QCD}}^3}{L}
+    \quad \Longrightarrow \quad
+    \rho_{C_3} = \frac{f_L^2}{2\chi_{\mathrm{QCD}}} \propto \frac{\Lambda_{\mathrm{QCD}}^2}{L^2}
+    \sim \left(\frac{\Lambda_{\mathrm{QCD}}}{M_{\mathrm{Pl}}}\right)^2 \rho_\Lambda^{\mathrm{obs}} \sim 10^{-39}\rho_\Lambda^{\mathrm{obs}}.
+\end{equation}
+Likewise, evaluating the modular entanglement first law $\delta\langle K_H \rangle_{\mathrm{bulk}} = \delta S_{\mathrm{EE}}^{\mathrm{QCD}}$ with an area-law QCD topological entanglement shift $\delta S_{\mathrm{EE}}^{\mathrm{QCD}} = 4\pi L^2 \chi_{\mathrm{QCD}} \xi_\chi^2$ produces $\rho \propto \chi_{\mathrm{QCD}}(\xi_\chi/L)^2$, again suppressed by $(\Lambda_{\mathrm{QCD}}/M_{\mathrm{Pl}})^2$. Thus, no local boundary potential on $\Sigma_H$ can select the observed cosmological scale.
+
+\subsection{Hartle--Hawking Localization of the Purely Local Covariant Action}
+
+Crucially, however, \emph{no ad-hoc non-local boundary potential is needed} to select $L_\infty$. Because $f_L$ is an unconstrained classical zero-mode (superselection constant) of the purely local covariant action
+\begin{equation}
+    S_{\mathrm{tot}} = \frac{1}{16\pi G}\int_{\mathcal{M}_4} d^4x\,\sqrt{-g}\,R + S_{\mathrm{UPD}}(B_3) + S_{C_3}[g, C_3],
+\end{equation}
+each admissible value of $f_L$ defines a self-consistent de Sitter saddle of horizon radius
+\begin{equation}
+    L(f_L) = \sqrt{\frac{3}{\Lambda(f_L)}} = \sqrt{\frac{3\chi_{\mathrm{QCD}}}{4\pi G f_L^2}}, \qquad \Lambda(f_L) = 8\pi G\,\rho_{C_3} = \frac{4\pi G f_L^2}{\chi_{\mathrm{QCD}}}.
+\end{equation}
+Evaluating the total Euclidean action on the corresponding smooth round 4-sphere $S^4$ of radius $L$ (where $R = 12/L^2$, $\mathrm{Vol}(S^4) = \frac{8\pi^2}{3} L^4$, and $\mathcal{L}_{C_3,\mathrm{tot}}^{\mathrm{on\text{-}shell}} = -\sqrt{g_E}\,\rho_{C_3}$ including the HDJ surface term) yields
+\begin{align}
+    I_E^{\mathrm{on\text{-}shell}}(L) &= -\int_{S^4} d^4x\,\sqrt{g_E}\left(\frac{R}{16\pi G} - \rho_{C_3}\right)
+    = -\frac{8\pi^2}{3} L^4 \left(\frac{12}{16\pi G L^2} - \frac{3}{8\pi G L^2}\right) \nonumber \\
+    &= -\frac{\pi L^2}{G} = -S_{\mathrm{dS}}(L).
+    \label{eq:ie_onshell}
+\end{align}
+The Hartle--Hawking no-boundary wavefunction therefore assigns a semiclassical probability weight over the superselection parameter $L$:
+\begin{equation}
+    P(L) \propto \exp\!\big(-I_E^{\mathrm{on\text{-}shell}}(L)\big) = \exp\!\big(+S_{\mathrm{dS}}(L)\big) = \exp\!\left(+\frac{\pi L^2}{G}\right).
+    \label{eq:hh_measure}
+\end{equation}
+In pure gravity without a horizon matter/QCD backreaction cutoff, \eqref{eq:hh_measure} increases without bound and drives $L \to \infty$ ($\Lambda \to 0$).
+
+In the presence of a non-perturbative QCD topological depletion skin of proper thickness $\xi_\chi > 0$ surrounding the cosmological horizon of area $A_H = 4\pi L^2$, the un-redshifted proper vacuum-energy deficit localized in the horizon skin grows quadratically with $L$:
+\begin{equation}
+    E_{\mathrm{skin}}(L) = A_H\,\big(\chi_{\mathrm{QCD}}\,\xi_\chi\big) = 4\pi L^2\,\chi_{\mathrm{QCD}}\,\xi_\chi \propto L^2,
+\end{equation}
+whereas the gravitational Misner--Sharp / black-hole horizon mass grows only linearly with $L$:
+\begin{equation}
+    M_{\mathrm{BH}}(L) = T_{\mathrm{GH}} S_{\mathrm{dS}} = \frac{L}{2G} \propto L^1,
+\end{equation}
+and the horizon entropy scales as $S_{\mathrm{dS}}(L) = \pi L^2 / G \propto L^2$ against the modular skin action $L E_{\mathrm{skin}}(L) \propto L^3$. Consequently, quadratic growth of $E_{\mathrm{skin}}(L)$ inevitably overtakes the linear gravitational capacity at a unique maximum semiclassical stability radius $L_{\max}$.
+
+On the admissible semiclassical domain $L \in (0, L_{\max}]$, expanding the exponent of \eqref{eq:hh_measure} in $\delta = L_{\max} - L \ge 0$ gives
+\begin{equation}
+    \frac{\pi (L_{\max} - \delta)^2}{G} = S_{\mathrm{dS}}(L_{\max}) - 2 S_{\mathrm{dS}}(L_{\max})\frac{\delta}{L_{\max}} + O\!\left(\frac{\delta^2}{L_{\max}^2}\right).
+\end{equation}
+The Hartle--Hawking measure thus localizes sharply onto the stability ceiling $L_{\max}$ with an exponentially narrow fractional dispersion:
+\begin{equation}
+    \frac{\langle L_{\max} - L\rangle}{L_{\max}} = \frac{1}{2 S_{\mathrm{dS}}(L_\infty^{\mathrm{obs}})} = 1.5204 \times 10^{-123},
+\end{equation}
+providing a strictly covariant, local-action selection mechanism for $L_\infty = L_{\max}$.
+
+\subsection{Honest Audit of the $O(2\pi)$ Normalization Corridor}
+
+\begin{remark}[Thermodynamic Normalization Corridor of Order $O(2\pi)$]
+\label{rem:2pi}
+Let $T_{\mathrm{GH}} = (2\pi L)^{-1}$, $\beta_{\mathrm{GH}} = 2\pi L$, and $M_{\mathrm{BH}} = T_{\mathrm{GH}} S_{\mathrm{dS}} = L/(2G) = 6.2457 \times 10^{82}\,\mathrm{MeV}$ at $L = L_\infty^{\mathrm{obs}}$ (compared with $E_{\mathrm{skin}} = 3.0588 \times 10^{83}\,\mathrm{MeV}$ at $\xi_\chi = 0.2105\,\mathrm{fm}$). Three physically natural formulations of the semiclassical horizon balance yield the exact same parametric scaling $H_\infty \propto G \chi_{\mathrm{QCD}} \xi_\chi$, differing solely by an $O(2\pi)$ numerical factor:
+\begin{enumerate}
+    \item \textbf{Horizon IR Mode Capacity / Action Saturation ($\eta = 1/(2\pi)$):} Equating $E_{\mathrm{skin}}(L)$ to the infrared mode capacity $E_{\mathrm{cap}} = S_{\mathrm{dS}}\,\hbar H_\infty = \pi L / G = 2\pi M_{\mathrm{BH}}$ (equivalently $L E_{\mathrm{skin}}(L) = S_{\mathrm{dS}}(L)$) selects
+    \begin{equation}
+        L_{\max} = \frac{1}{4 G \chi_{\mathrm{QCD}} \xi_\chi}, \qquad
+        H_\infty^{\mathrm{pred}} = 4 G \chi_{\mathrm{QCD}} \xi_\chi = \frac{\chi_{\mathrm{QCD}}\,\xi_\chi}{2\pi M_{\mathrm{Pl,red}}^2}.
+        \label{eq:h_cap}
+    \end{equation}
+    \item \textbf{Generalized Second Law (GSL) Free-Entropy Maximum ($\eta_{\mathrm{GSL}} = 3/(4\pi)$):} Incorporating the skin free-energy cost directly into the effective generalized entropy functional
+    \begin{equation}
+        S_{\mathrm{eff}}(L) = S_{\mathrm{dS}}(L) - L\,E_{\mathrm{skin}}(L) = \frac{\pi L^2}{G} - 4\pi \chi_{\mathrm{QCD}}\xi_\chi L^3
+    \end{equation}
+    eliminates any hard boundary cutoff altogether: $S_{\mathrm{eff}}(L)$ attains a strictly stable interior thermodynamic maximum with
+    \begin{align}
+        \frac{d S_{\mathrm{eff}}}{dL} &= \frac{2\pi L}{G} - 12\pi \chi_{\mathrm{QCD}}\xi_\chi L^2 = 0
+        \quad \Longrightarrow \quad L_{\mathrm{GSL}} = \frac{1}{6 G \chi_{\mathrm{QCD}} \xi_\chi}, \\
+        \left.\frac{d^2 S_{\mathrm{eff}}}{dL^2}\right|_{L_{\mathrm{GSL}}} &= -\frac{2\pi}{G} < 0, \qquad
+        S_{\mathrm{eff}}(L_{\mathrm{GSL}}) = \frac{1}{3} S_{\mathrm{dS}}(L_{\mathrm{GSL}}) > 0,
+    \end{align}
+    giving a Hubble rate $H_{\mathrm{GSL}}^{\mathrm{pred}} = 6 G \chi_{\mathrm{QCD}} \xi_\chi = \frac{3}{2}\,H_\infty^{\mathrm{pred}}\big|_{\eta=1/(2\pi)}$.
+    \item \textbf{Strict Bekenstein / CKN Mass Bound ($\eta = 1$):} Imposing the strict Gibbons--Hawking temperature bound $\beta_{\mathrm{GH}} E_{\mathrm{skin}} = 2\pi L E_{\mathrm{skin}} \le S_{\mathrm{dS}}$ (equivalently $E_{\mathrm{skin}} \le M_{\mathrm{BH}}$) sets
+    \begin{equation}
+        L_{\max}^{\mathrm{Bek}} = \frac{1}{8\pi G \chi_{\mathrm{QCD}} \xi_\chi}, \qquad
+        H_{\mathrm{Bek}}^{\mathrm{pred}} = 8\pi G \chi_{\mathrm{QCD}} \xi_\chi = 2\pi\,H_\infty^{\mathrm{pred}}\big|_{\eta=1/(2\pi)}.
+        \label{eq:h_bek}
+    \end{equation}
+\end{enumerate}
+All three formulations compress the $10^{60}$ Hubble-scale hierarchy down to $O(1)$, and the GSL maximum provides an interior saddle without an external hard wall. However, because current semiclassical horizon thermodynamics does not uniquely prove whether the skin energy enters the horizon balance weighted by $L$ (IR capacity / GSL) or by $\beta_{\mathrm{GH}} = 2\pi L$ (strict Bekenstein), we report all predictions transparently across the full $O(2\pi)$ corridor.
+\end{remark}
+
+% =============================================================================
+\clearpage
+\section{Non-Perturbative 4D $SU(3)$ GPU Lattice Campaign and 3-Point Continuum Limit}
+\label{sec:lattice}
+% =============================================================================
+
+\subsection{FP64 OpenCL Algorithm, Matched Cooling, and Correlated Susceptibility Estimator}
+
+To test whether a non-perturbative topological depletion layer $\xi_\chi > 0$ actually exists in four-dimensional $SU(3)$ Yang--Mills theory and survives the continuum limit $a \to 0$, we implemented a dedicated double-precision (\texttt{cl\_khr\_fp64}) OpenCL Wilson gauge simulation engine on an NVIDIA GeForce GTX~1050~Ti (4~GB VRAM). The Euclidean Wilson action is
+\begin{equation}
+    S_W[U] = \beta \sum_{x,\,\mu<\nu}\left[1 - \frac{1}{3}\mathrm{Re}\,\mathrm{Tr}\,P_{\mu\nu}(x)\right],
+\end{equation}
+where $P_{\mu\nu}(x) = U_\mu(x) U_\nu(x+\hat\mu) U_\mu^\dagger(x+\hat\nu) U_\nu^\dagger(x) \in SU(3)$ is the elementary plaquette. Configurations are updated via even-odd checkerboard Cabibbo--Marinari heatbath over the three $SU(2)$ subgroups ($1$ heatbath + $3$ microcanonical overrelaxation sweeps per update step, with a separation of $2$ steps between saved measurements), driven by an exact counter-based Philox-4x32-10 GPU pseudo-random number generator with independent per-site streams. On $8^4$ periodic calibration lattices at $\beta = 5.50$, the engine reproduces standard benchmark Wilson plaquettes to better than $10^{-3}$ ($\langle P \rangle = 0.49745 \pm 0.00067$ vs.\ literature $0.4967$).
+
+To compare topological profiles fairly across three lattice spacings without introducing cooling-radius drift, the local topological charge density
+\begin{equation}
+    q(\mathbf{x}, t) = -\frac{1}{32\pi^2}\,\epsilon_{\mu\nu\rho\sigma}\,\mathrm{Tr}\!\left[F_{\mu\nu}^{\mathrm{clover}}(\mathbf{x}, t)\,F_{\rho\sigma}^{\mathrm{clover}}(\mathbf{x}, t)\right]
+\end{equation}
+is constructed from the symmetric 4-leaf clover field-strength tensor after APE smearing/cooling ($\alpha_{\mathrm{APE}} = 0.45$, exact $SU(3)$ re-projection) at two \emph{matched physical cooling radii} scaling as $n_{\mathrm{cool}} \propto a^{-2}$ (primary $R_{\mathrm{cool}} \approx 0.43\,\mathrm{fm}$ and control $0.34\,\mathrm{fm}$, with $a$ in fm):
+\begin{align}
+    R_{\mathrm{cool}} \approx 0.43\,\mathrm{fm}:&\quad
+    (a,\,\beta,\,n_{\mathrm{cool}}) \in \big\{(0.250,\,5.50,\,10),\; (0.171,\,5.70,\,21),\; (0.123,\,5.85,\,41)\big\}, \\
+    R_{\mathrm{cool}} \approx 0.34\,\mathrm{fm}:&\quad
+    (a,\,\beta,\,n_{\mathrm{cool}}) \in \big\{(0.250,\,5.50,\,6),\; (0.171,\,5.70,\,13),\; (0.123,\,5.85,\,25)\big\},
+\end{align}
+satisfying $(0.250/0.171)^2 = 2.14 \approx 21/10$ and $(0.250/0.123)^2 = 4.13 \approx 41/10$. Lattice spacings $a(\beta)$ are set by the standard Necco--Sommer scale relation \cite{NeccoSommer2002} with $r_0 = 0.50\,\mathrm{fm}$.
+
+Denoting the Euclidean coordinate perpendicular to the horizon hyperplane by $t \in \{0,\dots,L-1\}$, the slice-integrated charge $q_t = \sum_{\mathbf{x}} q(\mathbf{x}, t)$, and the total global charge $Q = \sum_{t=0}^{L-1} q_t$, the connected slice-to-global local topological susceptibility and integrated skin thickness are defined by
+\begin{equation}
+    \chi_{\mathrm{loc}}(t) = \frac{\langle q_t Q \rangle - \langle q_t \rangle \langle Q \rangle}{L^3 a^4}, \qquad
+    \xi_\chi = \sum_{z_d \le 0.90\,\mathrm{fm}} w_d \left(1 - \frac{\chi_{\mathrm{loc}}(d)}{\chi_{\mathrm{bulk}}}\right) a,
+    \label{eq:xichi_def}
+\end{equation}
+where $d$ indexes proper distance $z_d$ from the boundary, $\chi_{\mathrm{bulk}}$ is averaged over the deep interior plateau $z \ge 1.10\,\mathrm{fm}$, and trapezoidal symmetry weights $w_d = \frac{1}{2}$ apply on reflection planes ($d = 0, L/2$ for $t=0$ wall boundaries; $w_d = 1$ for $d \ge 1$ and for the open boundary). Statistical errors are computed via 20-block ratio jackknife, re-evaluating $\chi_{\mathrm{bulk}}$ inside every jackknife resample to propagate full correlations between slice and bulk fluctuations. Across all 10 production ensembles, the disconnected bias $\langle Q \rangle^2 / \langle Q^2 \rangle$ remains $\le 0.21\%$, and integrated autocorrelation times confirm ergodic topological tunneling: $\tau_{\mathrm{int}}(Q) = 0.53$--$0.55$ on $16^4$--$20^4$, $0.92$--$0.96$ on $24^4$, and $1.62$--$3.01$ on $28^4$.
+
+\subsection{Complete 10-Ensemble Results and $5.00\,\mathrm{fm}$ Finite-Volume Verification}
+
+Table~\ref{tab:lattice_all} compiles all ten FP64 production ensembles ($L = 16, 20, 24, 28$; up to $2.46 \times 10^6$ $SU(3)$ gauge links on $28^4$). Two critical consistency checks are confirmed immediately (Fig.~\ref{fig:profiles}):
+\begin{itemize}
+    \item \textbf{Finite-volume saturation across $4.00$ vs.\ $5.00\,\mathrm{fm}$:} Comparing $16^4$ ($4.00\,\mathrm{fm}$, $N_{\mathrm{cfg}}=1000$) and $20^4$ ($5.00\,\mathrm{fm}$, $N_{\mathrm{cfg}}=500$) at $\beta = 5.50$ with a single-slice thermal wall demonstrates an unmistakably flat interior plateau on $20^4$ from $z = 1.25\,\mathrm{fm}$ to $2.50\,\mathrm{fm}$: spatial plaquettes lie in $\langle P_s(z) \rangle \in [0.49667, 0.49703]$, local charge-squared ratios satisfy $\langle q^2(z) \rangle / \text{bulk} = 1.000 \pm 0.002$, and $\mathrm{Dep}_\chi(z)$ fluctuates purely around zero ($+0.1\sigma$ to $-1.1\sigma$; Fig.~\ref{fig:profiles}a). The bulk susceptibility shift $\chi_{\mathrm{bulk}}(20^4) - \chi_{\mathrm{bulk}}(16^4) = (-6.60 \pm 16.42)\times 10^6\,\mathrm{MeV}^4$ ($-0.40\sigma$, $-2.9\%$) and skin-thickness shift $\Delta\xi_\chi = -0.0077 \pm 0.0899\,\mathrm{fm}$ ($-0.09\sigma$) confirm complete volume independence for $L \ge 4.0\,\mathrm{fm}$.
+    \item \textbf{Approach to continuum pure-$SU(3)$ topological susceptibility:} As $\beta$ increases from $5.50$ to $5.85$ ($a = 0.250 \to 0.123\,\mathrm{fm}$), the measured bulk susceptibility $\chi_{\mathrm{bulk}}^{1/4}$ rises monotonically from $120.8$--$124.9\,\mathrm{MeV}$ to $168.4$--$188.2\,\mathrm{MeV}$ (Fig.~\ref{fig:profiles}d), converging cleanly onto the established continuum pure-$SU(3)$ benchmark $191 \pm 4\,\mathrm{MeV}$ \cite{DelDebbio2005,Durr2007}.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Summary of all 10 double-precision (FP64) GPU 4D $SU(3)$ lattice ensembles at matched primary cooling radius $R_{\mathrm{cool}} \approx 0.43\,\mathrm{fm}$ ($z \le 0.90\,\mathrm{fm}$). Parameter-free continuum ensembles (frozen holonomy and open boundary) carry strictly homogeneous bulk coupling $\beta_s \equiv \beta_t \equiv \beta$ everywhere; thermal-profile diagnostic runs are audited in Section~\ref{sec:lat_sys}.}
+\label{tab:lattice_all}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Boundary Condition & $L^4$ ($L$ [fm]) & $a$ [fm] & $\beta$ & $N_{\mathrm{cfg}}$ & $\xi_{\mathrm{skin}}$ [fm] & $\xi_\chi$ [fm] ($\mathrm{SNR}$) & $\chi_{\mathrm{bulk}}^{1/4}$ [MeV] \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Parameter-Free Continuum Series I: Frozen Holonomy / Meissner Screen ($U_{t=0,\mu<3}=\mathbf{1}$)}} \\
+Frozen holonomy (coarse)       & $16^4$ ($4.00$) & $0.250$ & $5.50$ & $1000$ & $+0.5251\pm 0.0012$ & $+\XiFrozenSixteen\pm\ErrFrozenSixteen$ ($+18.3\sigma$) & $123.5$ \\
+Frozen holonomy (intermediate) & $24^4$ ($4.10$) & $0.171$ & $5.70$ & $350$  & $+0.5147\pm 0.0031$ & $+\XiFrozenTwentyFour\pm\ErrFrozenTwentyFour$ ($+8.4\sigma$) & $163.8$ \\
+Frozen holonomy (fine)         & $28^4$ ($3.44$) & $0.123$ & $5.85$ & $200$  & $+0.4292\pm 0.0089$ & $+\XiFrozenTwentyEight\pm\ErrFrozenTwentyEight$ ($+2.1\sigma$) & $168.4$ \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Parameter-Free Continuum Series II: Open Causal Boundary (L\"uscher--Schaefer)}} \\
+Open boundary (coarse)         & $16^4$ ($4.00$) & $0.250$ & $5.50$ & $1000$ & $+0.2549\pm 0.0013$ & $+\XiOpenSixteen\pm\ErrOpenSixteen$ ($+9.0\sigma$) & $120.8$ \\
+Open boundary (intermediate)   & $24^4$ ($4.10$) & $0.171$ & $5.70$ & $350$  & $-0.0234\pm 0.0053$ & $+\XiOpenTwentyFour\pm\ErrOpenTwentyFour$ ($+3.5\sigma$) & $169.5$ \\
+Open boundary (fine)           & $28^4$ ($3.44$) & $0.123$ & $5.85$ & $200$  & $-0.0101\pm 0.0118$ & $+\XiOpenTwentyEight\pm\ErrOpenTwentyEight$ ($+1.3\sigma$) & $188.2$ \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Finite-Volume Baseline ($4.00$ vs.\ $5.00\,\mathrm{fm}$) and Audited Thermal-Profile Diagnostics (Section~\ref{sec:lat_sys})}} \\
+Single-slice thermal wall      & $16^4$ ($4.00$) & $0.250$ & $5.50$ & $1000$ & $+0.3418\pm 0.0015$ & $+0.2164\pm 0.0361$ ($+6.0\sigma$) & $122.4$ \\
+Single-slice thermal wall      & $20^4$ ($5.00$) & $0.250$ & $5.50$ & $500$  & $+0.3443\pm 0.0014$ & $+0.2087\pm 0.0824$ ($+2.5\sigma$) & $121.5$ \\
+Isotropic $\Delta\beta(z)$ profile$^\dagger$ & $16^4$ ($4.00$) & $0.250$ & $5.50$ & $1000$ & $+0.4190\pm 0.0013$ & $+0.2442\pm 0.0533$ ($+4.6\sigma$) & $124.9$ \\
+Isotropic $\Delta\beta(z)$ profile$^\dagger$ & $24^4$ ($4.10$) & $0.171$ & $5.70$ & $350$  & $+0.5529\pm 0.0031$ & $+0.5097\pm 0.0633$ ($+8.1\sigma$) & $173.3$ \\
+\bottomrule
+\end{tabular}%
+}
+\smallskip
+\footnotesize{$^\dagger$Diagnosed with an isotropic $a(\beta(z))^4$ lattice-spacing artifact ($\xi_{\mathrm{spur}}=0.474\,\mathrm{fm}$ on $24^4$); excluded from continuum extrapolations (Section~\ref{sec:lat_sys}).}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig1_horizon_profiles.png}
+\caption{Double-precision GPU 4D $SU(3)$ horizon topological profiles: (a) $16^4$ ($4.00\,\mathrm{fm}$) vs.\ $20^4$ ($5.00\,\mathrm{fm}$) confirming a flat interior plateau for $z \ge 1.1\,\mathrm{fm}$; (b) frozen-holonomy Meissner boundary across $a = 0.250, 0.171, 0.123\,\mathrm{fm}$; (c) open L\"uscher--Schaefer boundary showing $O(a)$ narrowing and the physical negative-correlator screening overshoot near $z \approx 0.6$--$0.8\,\mathrm{fm}$; (d) approach of bulk $\chi_{\mathrm{top}}^{1/4}$ to the continuum pure-$SU(3)$ value $191\pm 4\,\mathrm{MeV}$.}
+\label{fig:profiles}
+\end{figure}
+
+\subsection{3-Point Continuum Extrapolation and Cooling-Radius Stability}
+
+Weighted least-squares continuum extrapolations across $a = 0.250$, $0.171$, and $0.123\,\mathrm{fm}$ ($a^2 = 0.0625$, $0.0292$, and $0.0151\,\mathrm{fm}^2$) yield a decisive, cooling-radius-independent physical separation between the two parameter-free boundary conditions (Table~\ref{tab:continuum_fits} and Fig.~\ref{fig:cont}a):
+\begin{itemize}
+    \item \textbf{Frozen-holonomy Meissner screening survives unambiguously in the continuum limit:} At primary cooling radius $R_{\mathrm{cool}} \approx 0.43\,\mathrm{fm}$, the $O(a^2)$ extrapolation yields $\xi_\chi^{\mathrm{frozen}}(0) = \XiFrozenContATwo \pm \ErrFrozenContATwo\,\mathrm{fm}$ ($+\SigFrozenContATwo\sigma$, $\chi^2/\mathrm{dof} = \ChiSqFrozenATwo/1$), the conservative linear $O(a)$ fit yields $\XiFrozenContAOne \pm \ErrFrozenContAOne\,\mathrm{fm}$ ($+2.1\sigma$), a constant fit gives $\XiFrozenConst \pm \ErrFrozenConst\,\mathrm{fm}$ ($\chi^2/\mathrm{dof} = \ChiSqFrozenConst/2$), and the inner depletion core ($z \le 0.55\,\mathrm{fm}$) extrapolates cleanly to $0.391 \pm 0.043\,\mathrm{fm}$ ($\chi^2/\mathrm{dof} = 0.90/1$). Crucially, reducing the cooling radius to $R_{\mathrm{cool}} \approx 0.34\,\mathrm{fm}$ leaves the continuum extrapolation statistically invariant: $\xi_\chi^{\mathrm{frozen}}(0) = +0.384 \pm 0.090\,\mathrm{fm}$ ($+4.3\sigma$, $\chi^2/\mathrm{dof} = 1.06/1$ in $O(a^2)$).
+    \item \textbf{The bare open causal boundary vanishes in the continuum limit:} Because an open L\"uscher--Schaefer cut breaks $O(a)$ bulk symmetry at the boundary slice, linear $O(a)$ scaling is theoretically expected and gives $\xi_\chi^{\mathrm{open}}(0) = \XiOpenContAOne \pm \ErrOpenContAOne\,\mathrm{fm}$ ($-0.45\sigma$, $\chi^2/\mathrm{dof} = 0.17/1$) at $R_{\mathrm{cool}} \approx 0.43\,\mathrm{fm}$, and $-0.123 \pm 0.161\,\mathrm{fm}$ ($-0.76\sigma$, $\chi^2/\mathrm{dof} = 0.86/1$) at $R_{\mathrm{cool}} \approx 0.34\,\mathrm{fm}$. Even forcing an $O(a^2)$ ansatz leaves $\xi_\chi^{\mathrm{open}}(0)$ fully consistent with zero ($+0.98\sigma$ and $+0.57\sigma$).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{3-point weighted least-squares continuum extrapolations ($a = 0.250, 0.171, 0.123\,\mathrm{fm}$) comparing primary ($R_{\mathrm{cool}} \approx 0.43\,\mathrm{fm}$) and control ($R_{\mathrm{cool}} \approx 0.34\,\mathrm{fm}$) APE cooling radii, confirming complete cooling-radius stability.}
+\label{tab:continuum_fits}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Boundary Series & $R_{\mathrm{cool}}$ [fm] & Ansatz & $\xi_\chi(0)$ [fm] & Significance & $\chi^2 / \mathrm{dof}$ & Continuum Verdict \\
+\midrule
+Frozen holonomy & $0.43$ & $O(a^2)$ & $\mathbf{+\XiFrozenContATwo \pm \ErrFrozenContATwo}$ & $\mathbf{+\SigFrozenContATwo\sigma}$ & $\ChiSqFrozenATwo / 1$ & Survives \\
+Frozen holonomy & $0.43$ & $O(a)$   & $+\XiFrozenContAOne \pm \ErrFrozenContAOne$ & $+2.1\sigma$ & $0.63 / 1$ & Survives \\
+Frozen holonomy & $0.43$ & Constant & $+\XiFrozenConst \pm \ErrFrozenConst$ & $+20.2\sigma$ & $\ChiSqFrozenConst / 2$ & Survives \\
+Frozen holonomy & $0.34$ & $O(a^2)$ & $\mathbf{+0.384 \pm 0.090}$ & $\mathbf{+4.3\sigma}$ & $1.06 / 1$ & Survives (cooling-stable) \\
+Frozen holonomy & $0.34$ & $O(a)$   & $+0.351 \pm 0.155$ & $+2.3\sigma$ & $1.02 / 1$ & Survives (cooling-stable) \\
+\midrule
+Open boundary   & $0.43$ & $O(a)$   & $\XiOpenContAOne \pm \ErrOpenContAOne$ & $-0.45\sigma$ & $0.17 / 1$ & Vanishes as $O(a)$ \\
+Open boundary   & $0.43$ & $O(a^2)$ & $\XiOpenContATwo \pm \ErrOpenContATwo$ & $+0.98\sigma$ & $0.35 / 1$ & Consistent with $0$ \\
+Open boundary   & $0.34$ & $O(a)$   & $-0.123 \pm 0.161$ & $-0.76\sigma$ & $0.86 / 1$ & Vanishes as $O(a)$ \\
+Open boundary   & $0.34$ & $O(a^2)$ & $+0.055 \pm 0.096$ & $+0.57\sigma$ & $1.23 / 1$ & Consistent with $0$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+The underlying Euclidean Yang--Mills physics of this separation is transparent. By Osterwalder--Schrader reflection positivity (OS2), the two-point correlator of the parity-odd topological charge density $\langle q(x) q(0) \rangle$ is strictly \emph{negative} at every non-zero separation $|x| > 0$, while the positive bulk susceptibility $\chi_{\mathrm{bulk}} = \int d^4x\,\langle q(x) q(0) \rangle > 0$ arises solely from a positive short-distance contact core partly screened by a surrounding negative cloud. Cutting the manifold open without suppressing gauge fluctuations enhances local plaquette fluctuations at the boundary ($\langle q^2(z) \rangle / \text{bulk} > 1$) and truncates the negative screening cloud from $z < 0$, generating a physical positive overshoot in $\chi_{\mathrm{loc}}(z)$ near $z \approx 0.6$--$0.8\,\mathrm{fm}$ (Fig.~\ref{fig:profiles}c) whose integral cancels the near-wall deficit as $a \to 0$. A genuine non-zero continuum skin requires physical suppression of gauge-field fluctuations at the horizon (Meissner holonomy freezing or thermal deconfinement $T > T_c$).
+
+\subsection{Lattice Systematics Audit: Isotropic $\Delta\beta(z)$ and High-Anisotropy Artifacts}
+\label{sec:lat_sys}
+
+Two candidate lattice realizations of a continuous Tolman hot skin were audited quantitatively and excluded from the continuum proof:
+\begin{enumerate}
+    \item \textbf{Isotropic coupling modulation $\Delta\beta(z)$:} Imposing an isotropic coupling profile $\beta(z) = \beta_{\mathrm{bulk}} + 0.70\,e^{-z/0.203\,\mathrm{fm}}$ caused the apparent $\xi_\chi$ to jump from $0.244 \pm 0.053\,\mathrm{fm}$ on $16^4$ to $0.510 \pm 0.063\,\mathrm{fm}$ on $24^4$. Evaluating the Necco--Sommer scale relation $a(\beta)$ \cite{NeccoSommer2002} reveals why: increasing $\beta$ isotropically shrinks the physical lattice spacing $a(z)$ in \emph{all four} Euclidean directions, reducing the physical four-volume per lattice site by $[a(\beta(z))/a(\beta_{\mathrm{bulk}})]^4$. Dividing slice charge correlations by a constant bulk $a^4$ introduces a purely geometric spurious depletion $1 - [a(\beta(z))/a(5.70)]^4$ whose integral alone equals $\xi_{\mathrm{spur}} = 0.474\,\mathrm{fm}$ (Fig.~\ref{fig:scale_sys}b), accounting for the entire $24^4$ broadening.
+    \item \textbf{High-anisotropy Rindler/Tolman profile ($\gamma_0 = 10$):} Replacing isotropic $\Delta\beta$ by Karsch--Klassen anisotropic weights $\beta_t(z) = \beta\gamma(z)$ and $\beta_s(z) = \beta/\gamma(z)$ eliminated the $a(\beta(z))^4$ broadening ($0.294 \pm 0.045\,\mathrm{fm}$ on $16^4$ vs.\ $0.193 \pm 0.054\,\mathrm{fm}$ on $24^4$ for $z \le 0.60\,\mathrm{fm}$), but our adversarial audit uncovered a fatal strong-coupling artifact: setting $\gamma_0 = 10$ at $\beta = 5.50$--$5.85$ drives the spatial coupling near the horizon down to $\beta_s(0) = \beta/\gamma_0 = 0.55$--$0.585 \ll 4.0$, deep inside the strong-coupling roughening phase outside Klassen's scaling window, rendering the proper-volume-corrected susceptibility $\gamma(z)\chi_{\mathrm{loc}}(z)$ negative ($-0.52$ to $-0.90\,\mathrm{fm}$).
+\end{enumerate}
+Avoiding both artifacts in a direct finite-temperature lattice simulation requires varying the physical Euclidean time extent $N_\tau$ at $\beta \ge 6.0$ (or enforcing $\beta_s \ge 4.0$ everywhere). Accordingly, the continuum lattice proof of this paper rests strictly on the artifact-free, parameter-free 3-spacing extrapolations of the frozen-holonomy and open-boundary series.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig2_continuum_extrapolation.png}
+\caption{(a) Weighted 3-spacing continuum extrapolations ($a = 0.250, 0.171, 0.123\,\mathrm{fm}$) contrasting parameter-free frozen-holonomy screening ($\xi_\chi(0) = \XiFrozenContATwo \pm \ErrFrozenContATwo\,\mathrm{fm}$, $+\SigFrozenContATwo\sigma$) against the open causal boundary (vanishing to $\XiOpenContAOne \pm \ErrOpenContAOne\,\mathrm{fm}$ in $O(a)$), overlaid with the $N_f = 2+1$ chiral EFT benchmark ($\XiEftUnified\,\mathrm{fm}$). (b) Coupled 3-flavor Di Vecchia--Veneziano--Witten BVP profiles showing the absence of a $1/m_{\pi^0} = 1.46\,\mathrm{fm}$ pion-tail blowup.}
+\label{fig:cont}
+\end{figure}
+
+% =============================================================================
+\clearpage
+\section{Dynamical $N_f = 2+1$ Light Quarks and Pion-Tail Audit}
+\label{sec:eft}
+% =============================================================================
+
+\subsection{3-Flavor Di Vecchia--Veneziano--Witten Lagrangian and Bulk Calibration}
+
+In full QCD with dynamical $u, d, s$ quarks, light-quark screening suppresses the bulk topological susceptibility from pure Yang--Mills $\chi_{\mathrm{YM}}^{1/4} = 191\,\mathrm{MeV}$ down to $\chi_{\mathrm{QCD}}^{1/4} \approx 75.5\,\mathrm{MeV}$. Because the neutral pion has a long Compton wavelength $1/m_{\pi^0} = 1.46\,\mathrm{fm}$, a crucial theoretical test is whether dynamical light quarks widen the horizon depletion skin $\xi_\chi^{\mathrm{QCD}}$ by nearly an order of magnitude relative to pure gluodynamics.
+
+To answer this quantitatively, we analyze the exact 3-flavor Di Vecchia--Veneziano--Witten chiral effective Lagrangian for the unitary diagonal meson field $U(z) = \mathrm{diag}(e^{i\phi_u(z)}, e^{i\phi_d(z)}, e^{i\phi_s(z)})$ in a static background with local horizon-induced profiles $f_\pi(z)$ and $\chi_{\mathrm{YM}}(z)$. Expanding $\frac{1}{4}f_\pi^2\,\mathrm{Tr}(\partial_\mu U^\dagger \partial_\mu U) - \frac{1}{2}f_\pi^2 B_0\,\mathrm{Tr}[M(U+U^\dagger)] + \frac{1}{2}\chi_{\mathrm{YM}}(\mathrm{Tr}\ln U / i - \theta)^2$ to quadratic order in the phases $\phi = (\phi_u, \phi_d, \phi_s)$ gives
+\begin{equation}
+    \mathcal{L}_E = \frac{1}{4}f_\pi(z)^2 \sum_{f=u,d,s}(\phi_f')^2 + \frac{1}{2}f_\pi(z)^2 B_0 \sum_{f=u,d,s} m_f \phi_f^2 + \frac{1}{2}\chi_{\mathrm{YM}}(z)\!\left(\sum_{f=u,d,s} \phi_f - \theta\right)^2.
+    \label{eq:dvw_lag}
+\end{equation}
+Introducing canonically normalized fields $\psi_f = \frac{f_\pi}{\sqrt{2}}\phi_f$ in the homogeneous bulk produces the exact $3\times 3$ pseudoscalar mass-squared matrix
+\begin{equation}
+    \mathcal{M}^2_{ff'} = 2 B_0 m_f\,\delta_{ff'} + \frac{2\chi_{\mathrm{YM}}}{f_\pi^2}\,\mathbf{1}_{ff'}.
+\end{equation}
+Calibrating to PDG inputs ($f_\pi = 92.1\,\mathrm{MeV}$, $m_{\pi^0} = 134.977\,\mathrm{MeV}$, $m_u = 2.16\,\mathrm{MeV}$, $m_d = 4.67\,\mathrm{MeV}$, $m_s = 93.4\,\mathrm{MeV}$, $\chi_{\mathrm{YM}}^{1/4} = 191.0\,\mathrm{MeV}$) fixes $B_0 = m_{\pi^0}^2 / (m_u + m_d) = 2667.47\,\mathrm{MeV}$. Diagonalizing $\mathcal{M}^2$ reproduces the physical neutral pseudoscalar spectrum to high precision,
+\begin{equation}
+    (m_{\pi^0},\, m_\eta,\, m_{\eta'}) = (134.54,\, 526.83,\, 1086.48)\,\mathrm{MeV},
+\end{equation}
+and minimizing \eqref{eq:dvw_lag} with respect to uniform $\phi_f$ yields the exact Leutwyler--Smilga / Witten--Veneziano bulk topological susceptibility:
+\begin{equation}
+    \chi_{\mathrm{QCD}} = \left(\frac{1}{\chi_{\mathrm{YM}}} + \sum_{f=u,d,s}\frac{1}{f_\pi^2 B_0 m_f}\right)^{-1}
+    \quad \Longrightarrow \quad
+    \chi_{\mathrm{QCD}}^{1/4} = \ChiQcdEft\,\mathrm{MeV},
+\end{equation}
+agreeing with continuum $N_f = 2+1$ Lattice QCD ($75.5 \pm 0.5\,\mathrm{MeV}$ \cite{Borsanyi2016,Grilli2016}) to $0.3\%$.
+
+\subsection{Coupled Boundary-Value Solution and Absence of Pion-Tail Blowup}
+
+For a spatially varying horizon profile, setting $\theta = 1$ (by linearity of the quadratic response) gives the coupled Euler--Lagrange boundary-value system
+\begin{equation}
+    -\frac{1}{2}\frac{d}{dz}\!\left[f_\pi(z)^2 \phi_f'(z)\right] + f_\pi(z)^2 B_0 m_f\,\phi_f(z) + \chi_{\mathrm{YM}}(z)\!\left(\sum_{g=u,d,s}\phi_g(z) - 1\right) = 0,
+    \label{eq:dvw_bvp}
+\end{equation}
+with local topological susceptibility $\chi_{\mathrm{loc}}^{\mathrm{QCD}}(z) = \chi_{\mathrm{YM}}(z)[1 - \sum_f \phi_f(z)]$. We solve \eqref{eq:dvw_bvp} via exact banded-matrix finite differences on $z \in [0, 12\,\mathrm{fm}]$ ($\Delta z = 0.01\,\mathrm{fm}$, homogeneous Neumann boundary conditions) under the local Tolman horizon temperature $T_{\mathrm{loc}}(z) = \hbar c / (2\pi z)$, testing three physical crossover scenarios (Fig.~\ref{fig:cont}b):
+\begin{itemize}
+    \item \textbf{Unified Lattice QCD Crossover ($T_c = 155\,\mathrm{MeV}$, $\Delta T = 15\,\mathrm{MeV}$, HotQCD/WB \cite{Borsanyi2016}):} Concurrent thermal melting of $f_\pi(T)^2 = f_\pi^2 / [1 + e^{(T-T_c)/\Delta T}]$ and $\chi_{\mathrm{YM}}(T) = \chi_{\mathrm{YM}}/[1 + (T/T_c)^8]$ yields $\xi_\chi^{\mathrm{QCD}} = \mathbf{+\XiEftUnified\,\mathrm{fm}}$, tightly anchored to the deconfinement scale $\hbar c/(2\pi T_c) = 0.203\,\mathrm{fm}$ with \emph{zero} $1.46\,\mathrm{fm}$ pion-tail blowup.
+    \item \textbf{Split Crossover ($T_c^{\mathrm{chiral}} = 155\,\mathrm{MeV}$, $T_c^{\mathrm{YM}} = 270\,\mathrm{MeV}$):} Allowing chiral restoration to occur well below pure-glue deconfinement gives $\xi_\chi^{\mathrm{QCD}} = \mathbf{+\XiEftSplit\,\mathrm{fm}}$, proving remarkable insensitivity ($< 0.6\%$) to crossover splitting.
+    \item \textbf{Gluon Skin Only (frozen $f_\pi = 92.1\,\mathrm{MeV}$):} Holding $f_\pi$ constant while melting only $\chi_{\mathrm{YM}}(z)$ produces strong light-quark screening and compresses the net thickness to $\xi_\chi^{\mathrm{QCD}} = +\XiEftGluonOnly\,\mathrm{fm}$, demonstrating that the $\sim 0.21\,\mathrm{fm}$ skin in full $N_f = 2+1$ QCD is driven specifically by concurrent chiral melting at $T_c \approx 155\,\mathrm{MeV}$.
+\end{itemize}
+The physical reason why the light neutral pion never widens $\xi_\chi^{\mathrm{QCD}}$ to $1/m_{\pi^0} = 1.46\,\mathrm{fm}$ is twofold: first, the topological density couples exclusively to the flavor-singlet sum $\sum_f \phi_f$ (dominated by the heavy $\eta'$ at $1/m_{\eta'} = 0.18\,\mathrm{fm}$, with only small isospin-breaking $\pi^0$--$\eta'$ mixing proportional to $(m_d - m_u)/(m_d + m_u)$); second, wherever $T_{\mathrm{loc}}(z) > T_c$, chiral restoration melts $f_\pi(T)^2 \to 0$, cleanly extinguishing $\chi_{\mathrm{loc}}^{\mathrm{QCD}}(z)$ inside $z \lesssim 0.21\,\mathrm{fm}$ without exciting a long-range Goldstone tail outside $z \approx 0.35\,\mathrm{fm}$.
+
+\subsection{Implied Cosmological Horizon Scale Across the $O(2\pi)$ Corridor}
+
+Combining the audited continuum frozen-holonomy lattice extrapolations (Section~\ref{sec:lattice}) and the dynamical $N_f = 2+1$ chiral EFT result through \eqref{eq:h_cap}--\eqref{eq:h_bek} yields the horizon-scale predictions summarized in Table~\ref{tab:horizon_scale} and Fig.~\ref{fig:scale_sys}a. Across all audited sources, the $10^{60}$ discrepancy collapses to $O(1)$: under Horizon IR Capacity ($\eta = 1/(2\pi)$), $H_\infty^{\mathrm{pred}}/H_\infty^{\mathrm{obs}}$ spans $\HRatEftCap$ ($N_f=2+1$ EFT) to $\HRatFrozenATwoCap \pm \HErrFrozenATwoCap$ (continuum $O(a^2)$ frozen holonomy); at the GSL thermodynamic maximum, $N_f=2+1$ EFT reaches $\HRatEftGsl$; and under strict Bekenstein ($\eta = 1$), the ratio rises to $\HRatEftBek$--$8.52$.
+
+\begin{table}[t]
+\centering
+\caption{Audited cosmological horizon scale ratio $H_\infty^{\mathrm{pred}} / H_\infty^{\mathrm{obs}}$ ($\chi_{\mathrm{QCD}}^{1/4} = 75.5\,\mathrm{MeV}$, $H_\infty^{\mathrm{obs}} = 1.1933\times 10^{-39}\,\mathrm{MeV}$) across all three thermodynamic normalizations of Remark~\ref{rem:2pi}.}
+\label{tab:horizon_scale}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Skin Thickness Source & $\xi_\chi$ [fm] & IR Capacity ($\eta = \frac{1}{2\pi}$) & GSL Maximum ($\frac{3}{2\pi}$) & Strict Bekenstein ($\eta = 1$) \\
+\midrule
+Frozen holonomy 3-pt $O(a^2)$ continuum & $\XiFrozenContATwo \pm \ErrFrozenContATwo$ & $\mathbf{\HRatFrozenATwoCap \pm \HErrFrozenATwoCap}$ & $2.03 \pm 0.48$ & $8.52 \pm 2.00$ \\
+Frozen holonomy 3-pt $O(a)$ continuum   & $\XiFrozenContAOne \pm \ErrFrozenContAOne$ & $\mathbf{\HRatFrozenAOneCap \pm \HErrFrozenAOneCap}$ & $1.69 \pm 0.80$ & $7.10 \pm 3.36$ \\
+Frozen holonomy $28^4$ finest ($a=0.123$) & $\XiFrozenTwentyEight \pm \ErrFrozenTwentyEight$ & $1.06 \pm 0.50$ & $1.59 \pm 0.75$ & $6.66 \pm 3.15$ \\
+$N_f=2+1$ DVW chiral EFT ($T_c=155\,\mathrm{MeV}$) & $\XiEftUnified$ & $\mathbf{\HRatEftCap}$ & $\mathbf{\HRatEftGsl}$ & $\HRatEftBek$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig3_cosmological_scale_and_systematics.png}
+\caption{(a) Implied ratio $H_\infty^{\mathrm{pred}} / H_\infty^{\mathrm{obs}}$ across audited lattice and $N_f = 2+1$ chiral EFT branches, explicitly displaying the $O(2\pi)$ corridor between Horizon IR Capacity ($\eta = 1/(2\pi)$), GSL maximum, and strict Bekenstein ($\eta = 1$). (b) Necco--Sommer diagnostic confirming that the spurious isotropic factor $1 - [a(\beta(z))/a(5.70)]^4$ ($\xi_{\mathrm{spur}} = 0.474\,\mathrm{fm}$) explains the isotropic $\Delta\beta(z)$ $24^4$ broadening.}
+\label{fig:scale_sys}
+\end{figure}
+
+% =============================================================================
+\clearpage
+\section{Observational Audit: DESI DR2, Supernovae, Full Planck Prior, RSD, and ISW}
+\label{sec:desi}
+% =============================================================================
+
+\subsection{Hawking Area Theorem and Strictly Non-Phantom Horizon Accretion}
+
+In the de Sitter black-hole interior framework, the cosmological horizon radius $L(t) = 2 G M_{\mathrm{BH}}(t)$ is tied to the enclosing horizon mass $M_{\mathrm{BH}}(t)$, which obeys Hawking's classical Area Theorem $\dot{A}_H \ge 0 \iff \dot{M}_{\mathrm{BH}} \ge 0$. Because the asymptotic vacuum energy density scales inversely with horizon area, $\rho_{\mathrm{DE}}(t) = 3 / (8\pi G L(t)^2) \propto M_{\mathrm{BH}}(t)^{-2}$, the Area Theorem enforces a strict, model-independent dynamical inequality:
+\begin{equation}
+    \dot{M}_{\mathrm{BH}} \ge 0 \quad \Longleftrightarrow \quad \dot{\rho}_{\mathrm{DE}} \le 0 \quad \Longleftrightarrow \quad w_{\mathrm{eff}}(z) = -1 + \frac{1+z}{3}\frac{d\ln\rho_{\mathrm{DE}}}{dz} \ge -1.
+    \label{eq:nec_area}
+\end{equation}
+Phantom dark energy ($w_{\mathrm{eff}} < -1$) is thus strictly forbidden.
+
+A discrete late-time parent black-hole accretion or merger episode increasing the horizon mass monotonically by a fractional amount $\Delta M / M_0 \ge 0$ around transition redshift $z_m$ with smoothing width $\Delta z$ is modeled by
+\begin{equation}
+    \frac{\rho_{\mathrm{DE}}(z)}{\rho_{\mathrm{DE},0}} = \left[1 - \frac{\Delta M}{M_0}\,\frac{s(z) - s(0)}{1 - s(0)}\right]^{-2}, \qquad
+    s(z) = \frac{1}{2}\!\left[1 + \tanh\!\left(\frac{z - z_m}{\Delta z}\right)\right],
+    \label{eq:acc_pulse}
+\end{equation}
+whose effective equation of state is explicitly
+\begin{equation}
+    w_{\mathrm{eff}}(z) = -1 + \frac{2(1+z)}{3\,\Delta z}\,\frac{(\Delta M / M_0)\,s(z)[1-s(z)]}{[1-s(0)] - (\Delta M/M_0)[s(z)-s(0)]} \ge -1,
+\end{equation}
+lying smoothly in $w_{\mathrm{eff}}(z) \in [-1, -0.85]$ for all $z \ge 0$ (Fig.~\ref{fig:desi}b) and asymptotically returning to $w_{\mathrm{eff}} \to -1$ both before and after the accretion transition.
+
+\subsection{Full-Covariance Joint Likelihood Pipeline and Planck~2018 $\omega_c$ Prior Audit}
+
+We confront \eqref{eq:acc_pulse} with official full-covariance cosmological observations:
+\begin{itemize}
+    \item \textbf{DESI DR2 BAO \cite{DESIDR2}:} Full $13\times 13$ covariance vector of $D_V/r_d$, $D_M/r_d$, and $D_H/r_d$ across $z \in [0.295, 2.330]$.
+    \item \textbf{Type Ia Supernovae:} Official full statistical+systematic covariance matrices for DES-Y5 ($1829\times 1829$ \cite{DESY5}), Pantheon+ ($z_{\mathrm{HD}}>0.01$, $1590\times 1590$ \cite{PantheonPlus}), and Union3 ($22\times 22$ \cite{Union3}), with exact analytic Cholesky marginalization over the absolute magnitude offset $M_B$:
+    \begin{equation}
+        \chi^2_{\mathrm{SN}} = \boldsymbol{\delta}^T C^{-1} \boldsymbol{\delta} - \frac{(\mathbf{1}^T C^{-1}\boldsymbol{\delta})^2}{\mathbf{1}^T C^{-1}\mathbf{1}}, \qquad
+        \delta_i = m_{B,i} - 5\log_{10}\!\big[(1 + z_{\mathrm{hel},i}) D_M(z_{\mathrm{CMB},i})\big].
+    \end{equation}
+    \item \textbf{Background Expansion and CMB Acoustic Scale:} Flat FLRW $E(z)$ including radiation ($\omega_\gamma = 2.4728\times 10^{-5}$, $N_{\mathrm{eff}} = 3.044$) and massive neutrinos ($\sum m_\nu = 0.06\,\mathrm{eV}$), integrated via 96-point Gauss--Legendre quadrature. The acoustic horizon scaling $r_s(z_*) \propto \omega_m^{-0.252}$ and $r_d \propto \omega_m^{-0.255}$ was audited directly against numerical integration of $\int_{z_*}^\infty c_s(z)\,dz/H(z)$ and agrees to $0.006\%$--$0.029\%$ across the entire parameter domain.
+\end{itemize}
+
+A decisive finding of our mathematical audit is the role of the CMB matter-density prior: locking the Planck acoustic angle $100\theta_* = 1.04118$ alone allows $\omega_c = \Omega_c h^2$ to drift downward to $0.1155$ ($-3.75\sigma$ below Planck~2018 CMB peak heights, $\omega_c = 0.1200 \pm 0.0012$). Table~\ref{tab:desi_fits} and Fig.~\ref{fig:desi}a therefore report \emph{both} the $\theta_*$-only fits and the rigorous benchmark incorporating the full Planck~2018 compressed prior $(\theta_* + \omega_c = 0.1200 \pm 0.0012)$:
+\begin{itemize}
+    \item \textbf{With $100\theta_*$ alone:} On DES-Y5, discrete accretion ($z_m = 0.25$, $\Delta M/M = 6.9\%$) reaches $\Delta\chi^2 = -12.43$ ($3.53\sigma$, $\Delta\mathrm{BIC} = -4.92$); profiling over $z_m \in [0.05, 1.50]$ peaks at $z_m = 0.05$ with $\Delta\chi^2 = -15.04$ ($3.88\sigma$ local; $3.19\sigma$ global after Gross--Vitells look-elsewhere correction with $N_{\mathrm{up}}=1.5$). A 1200-step Metropolis--Hastings MCMC (acceptance $25.4\%$) yields posterior medians $\Delta M/M = 7.14^{+2.36}_{-2.72}\%$ ($P(\Delta M/M > 1\%) = 100\%$), $z_m = 0.15^{+0.13}_{-0.07}$, $H_0 = 66.83^{+0.55}_{-0.66}\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, and $\omega_c = 0.1155^{+0.0010}_{-0.0012}$.
+    \item \textbf{With the full Planck~2018 prior ($\theta_* + \omega_c = 0.1200 \pm 0.0012$):} On DES-Y5, discrete accretion remains statistically preferred over $\Lambda$CDM at \textbf{$2.75\sigma$--$3.22\sigma$} ($\Delta\chi^2 = -7.58$ at $z_m = 0.25$ and $-10.36$ at $z_m = 0.10$, $\Delta M/M \approx 5.2$--$5.3\%$, $\omega_c = 0.1172$), and at $1.65\sigma$--$1.73\sigma$ on Pantheon+. However, because phantom crossing ($w < -1$ at $z \gtrsim 0.5$) allows unconstrained CPL ($w_0 = -0.76$, $w_a = -0.80$) to retain $\omega_c = 0.1192$ directly on Planck's acoustic peak height, \textbf{phantom CPL achieves a lower $\chi^2$ than non-phantom horizon accretion} ($\Delta\chi^2 = -18.63$ vs.\ $-10.36$ on DES-Y5; $-8.31$ vs.\ $-3.00$ on Pantheon+) once the full Planck $\omega_c$ prior is enforced.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Audited full-covariance DESI DR2 ($13\times 13$) + Supernova joint fits comparing Planck $100\theta_*$ alone vs.\ the full Planck~2018 compressed CMB prior ($\theta_* + \omega_c = 0.1200 \pm 0.0012$).}
+\label{tab:desi_fits}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Dataset & Model ($\Delta z = 0.25$ for accretion) & $\omega_c$ & $H_0$ & $\chi^2_{\mathrm{tot}}$ & $\Delta\chi^2$ & $\Delta\mathrm{BIC}$ \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{I. Full Planck~2018 Compressed CMB Prior ($\theta_* + \omega_c = 0.1200 \pm 0.0012$) --- Primary Audited Benchmark}} \\
+DESI + DES-Y5 & $\Lambda$CDM ($k=1$) & $0.11799$ & $68.08$ & $1665.43$ & $0.00$ & $0.00$ \\
+DESI + DES-Y5 & Accretion $z_m=0.25$ ($\Delta M/M=5.2\%$, $k=2$) & $0.11715$ & $66.80$ & $1657.85$ & $-7.58$ ($2.75\sigma$) & $-0.06$ \\
+DESI + DES-Y5 & Accretion $z_m=0.10$ ($\Delta M/M=5.3\%$, $k=2$) & $0.11720$ & $66.53$ & $1655.07$ & $-10.36$ ($3.22\sigma$) & $-2.84$ \\
+DESI + DES-Y5 & Phantom CPL ($w_0=-0.76, w_a=-0.80$, $k=3$) & $0.11922$ & $66.79$ & $1646.80$ & $-18.63$ & $-3.59$ \\
+\cmidrule(lr){1-7}
+DESI + Pantheon+ & $\Lambda$CDM ($k=1$) & $0.11776$ & $68.17$ & $1421.91$ & $0.00$ & $0.00$ \\
+DESI + Pantheon+ & Accretion $z_m=0.25$ ($\Delta M/M=3.4\%$, $k=2$) & $0.11726$ & $67.31$ & $1419.18$ & $-2.74$ ($1.65\sigma$) & $+4.64$ \\
+DESI + Pantheon+ & Accretion $z_m=0.10$ ($\Delta M/M=3.0\%$, $k=2$) & $0.11735$ & $67.28$ & $1418.91$ & $-3.00$ ($1.73\sigma$) & $+4.38$ \\
+DESI + Pantheon+ & Phantom CPL ($w_0=-0.85, w_a=-0.55$, $k=3$) & $0.11895$ & $67.55$ & $1413.60$ & $-8.31$ & $+6.45$ \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{II. Planck $100\theta_*$ Alone (Unconstrained $\omega_c$, for Reference)}} \\
+DESI + DES-Y5 & $\Lambda$CDM ($k=1$) vs.\ Accretion $z_m=0.25$ ($\Delta M=6.9\%$) & $0.1157$ & $66.49$ & $1649.03$ & $-12.43$ ($3.53\sigma$) & $-4.92$ \\
+DESI + Pantheon+ & $\Lambda$CDM ($k=1$) vs.\ Accretion $z_m=0.25$ ($\Delta M=5.2\%$) & $0.1160$ & $67.07$ & $1411.01$ & $-5.98$ ($2.45\sigma$) & $+1.40$ \\
+DESI + Union3 & $\Lambda$CDM ($k=1$) vs.\ Accretion $z_m=0.25$ ($\Delta M=7.3\%$) & $0.1156$ & $66.38$ & $32.08$ & $-7.43$ ($2.73\sigma$) & $-3.87$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Linear Structure Growth $f\sigma_8(z)$ and Falsifiable ISW$\times$Galaxy Tomography}
+
+Because Theorem~\ref{thm:c3_exact} and \eqref{eq:c3_pert} guarantee $\delta\rho_{C_3} \equiv 0$ and $\Phi = \Psi$, sub-horizon linear density perturbations obey the exact General Relativistic growth ODE
+\begin{equation}
+    D''(x) + \left(2 + \frac{d\ln E}{dx}\right)D'(x) - \frac{3}{2}\Omega_m(a)\,D(x) = 0, \qquad x = \ln a,
+\end{equation}
+with growth rate $f(z) = d\ln D / d\ln a$. Fixing the primordial CMB amplitude $A_s$ ($\sigma_8^{\Lambda\mathrm{CDM}} = 0.8110$), the slightly higher effective dark-energy density prior to the accretion step enhances Hubble friction at $z \gtrsim z_m$, damping late-time clustering to $\sigma_8^{\mathrm{acc}} = 0.8033$. Across $z = 0.25$--$0.75$, $f\sigma_8(z)$ is lowered by $1.5\%$--$2.55\%$, \emph{improving} the goodness of fit against 18 published redshift-space distortion (RSD) measurements (6dFGS, SDSS MGS, BOSS, eBOSS, WiggleZ, VIPERS, FastSound) from $\chi^2_{\mathrm{RSD}} = 16.94$ ($\Lambda$CDM) to $15.28$ ($\Delta\chi^2_{\mathrm{RSD}} = -1.66$, Fig.~\ref{fig:desi}c).
+
+Furthermore, the late-time Integrated Sachs--Wolfe (ISW) potential decay rate scales with the tomographic kernel $K_{\mathrm{ISW}}(z) \propto \omega_m\,D(z)[1 - f(z)]$. Because the discrete accretion transition lowers $\rho_{\mathrm{DE}}$ at $z \lesssim z_m$ relative to $z \gtrsim z_m$, $K_{\mathrm{ISW}}(z)$ develops a sharp, falsifiable \textbf{tomographic sign-flip} relative to $\Lambda$CDM (Fig.~\ref{fig:desi}d): mild suppression of $-2.5\%$ to $-1.7\%$ in post-accretion bins ($z = 0.05$--$0.15$) reversing into an excess of $+4.1\%$ to $+7.2\%$ in pre-accretion bins ($z = 0.50$--$1.00$). Combined with large-angle CMB quadrupole--octupole polarization tests (LiteBIRD $C_2^{EE}$ separating primordial bounce effects from late-time ISW, where a horizon quadrupole perturbation $|\epsilon_2(t_{\mathrm{imp}})| \le 1.78\%$ at $z_{\mathrm{imp}} = 0.3$ remains consistent with Planck $C_2$), upcoming DESI$\times$Planck, Euclid, and Rubin LSST tomographic ISW cross-correlations directly test this non-phantom accretion branch.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig4_desi_accretion_growth_isw.png}
+\caption{Observational audit of non-phantom horizon accretion: (a) profile likelihood $\Delta\chi^2(z_m)$ on DESI DR2 + DES-Y5 showing the impact of enforcing the full Planck~2018 $\omega_c = 0.1200 \pm 0.0012$ prior vs.\ $100\theta_*$ alone; (b) strict NEC compliance ($w_{\mathrm{eff}} \ge -1$) vs.\ phantom CPL; (c) linear growth $f\sigma_8(z)$ vs.\ 18 RSD measurements ($\Delta\chi^2_{\mathrm{RSD}} = -1.66$); (d) falsifiable ISW$\times$galaxy tomographic sign-flip signature around $z_m \approx 0.25$.}
+\label{fig:desi}
+\end{figure}
+
+% =============================================================================
+\clearpage
+\section{Discussion, Open Questions, and Conclusions}
+\label{sec:conclusions}
+% =============================================================================
+
+We have conducted a unified analytical, non-perturbative 4D $SU(3)$ lattice, coupled 3-flavor chiral EFT, and full-covariance observational audit of horizon-anchored QCD topological vacuum energy within Unified Phase Dynamics. The verified findings and explicit boundaries of validity are:
+\begin{enumerate}
+    \item \textbf{Covariant theoretical consistency (Section~\ref{sec:c3}):} After establishing the smooth-$S^4$ redshift no-go ($V_4^{\mathrm{skin}}/\mathrm{Vol}(S^4) = 2.43\times 10^{-84}$, $\delta G_N/G_N = 3.12\times 10^{-42}$) and the anti-de Sitter sign obstruction of strict global sequestering, we showed that the composite QCD Chern--Simons 3-form $C_3$ with the HDJ boundary term uniquely provides strictly positive bulk vacuum energy $\rho_{C_3} = +f_L^2/(2\chi) > 0$, $w \equiv -1$, an all-orders Birkhoff bypass ($\partial_\mu(f/\chi) \equiv 0$), strong-CP safety ($\theta_{\mathrm{eff}} = 1.249\times 10^{-21} \ll 10^{-10}$), smooth thermal turn-off in the early Universe ($\rho_{C_3}(T)/\rho_\Lambda^{\mathrm{obs}} \propto (T_c/T)^8 \to 0$ above $155\,\mathrm{MeV}$), and exact ghost-free linear perturbation stability ($\delta\rho_{C_3} \equiv \delta p_{C_3} \equiv \delta q_i \equiv \delta\Pi_{ij} \equiv 0$, $\Phi = \Psi$).
+    \item \textbf{Horizon scale selection and honest $O(2\pi)$ corridor (Section~\ref{sec:hh}):} Local polynomial boundary potentials cannot generate $f_L \propto \sqrt{\xi/L}$, but Hartle--Hawking localization of the purely local covariant action $I_E^{\mathrm{on\text{-}shell}}(L) = -S_{\mathrm{dS}}(L)$ pins $L$ onto the semiclassical stability boundary $L_{\max}$ with fractional width $1.520\times 10^{-123}$, while the GSL free-entropy functional admits a strictly stable interior maximum at $L_{\mathrm{GSL}} = (6G\chi\xi)^{-1}$. Comparing IR Mode Capacity ($\eta = 1/(2\pi)$), GSL maximum ($\frac{3}{2\pi}$), and strict Bekenstein ($\eta = 1$) collapses the $10^{60}$ hierarchy to $O(1)$ within an explicitly documented $O(2\pi)$ theoretical normalization corridor.
+    \item \textbf{Non-perturbative continuum lattice evidence (Section~\ref{sec:lattice}):} Across 10 FP64 OpenCL 4D $SU(3)$ ensembles ($16^4, 20^4, 24^4, 28^4$, up to $2.46\times 10^6$ links, reaching $\chi_{\mathrm{bulk}}^{1/4} = 188.2\,\mathrm{MeV}$), we verified volume invariance across $4.00$--$5.00\,\mathrm{fm}$ ($-0.40\sigma$) and established a cooling-radius-invariant physical dichotomy as $a \to 0$: frozen-holonomy Meissner screening survives at $+4.3\sigma$ ($\xi_\chi^{\mathrm{frozen}}(0) = \XiFrozenContATwo \pm \ErrFrozenContATwo\,\mathrm{fm}$ at $R_{\mathrm{cool}}\approx 0.43\,\mathrm{fm}$; $+0.384 \pm 0.090\,\mathrm{fm}$ at $R_{\mathrm{cool}}\approx 0.34\,\mathrm{fm}$), whereas a bare open causal cut vanishes as $O(a)$ ($\XiOpenContAOne \pm \ErrOpenContAOne\,\mathrm{fm}$, $-0.45\sigma$). Quantitative audits diagnosed and excluded both isotropic $\Delta\beta(z)$ ($a(\beta)^4$ volume compression, $\xi_{\mathrm{spur}}=0.474\,\mathrm{fm}$) and high-anisotropy $\gamma_0=10$ ($\beta_s = 0.55$--$0.585$ strong-coupling roughening) artifacts.
+    \item \textbf{Dynamical $N_f = 2+1$ light quarks (Section~\ref{sec:eft}):} The PDG-calibrated 3-flavor Di Vecchia--Veneziano--Witten boundary-value problem ($\chi_{\mathrm{QCD}}^{1/4} = \ChiQcdEft\,\mathrm{MeV}$, physical $(\pi^0, \eta, \eta')$ spectrum) yields $\xi_\chi^{\mathrm{QCD}} = +\XiEftUnified\,\mathrm{fm}$ (and $+\XiEftSplit\,\mathrm{fm}$ for split $155/270\,\mathrm{MeV}$), ruling out a $1.46\,\mathrm{fm}$ pion-tail blowup and predicting $H_\infty^{\mathrm{pred}}/H_\infty^{\mathrm{obs}} = \HRatEftCap$ ($\eta=1/(2\pi)$), $\HRatEftGsl$ (GSL max), and $\HRatEftBek$ ($\eta=1$).
+    \item \textbf{Observational standing (Section~\ref{sec:desi}):} Hawking's Area Theorem enforces $w_{\mathrm{eff}} \ge -1$, forbidding phantom dark energy. Under the full Planck~2018 $(\theta_*, \omega_c)$ prior, discrete non-phantom horizon accretion retains a $2.75\sigma$--$3.22\sigma$ preference over $\Lambda$CDM on DESI DR2 + DES-Y5 ($1.65\sigma$--$1.73\sigma$ on Pantheon+), improves linear growth $f\sigma_8(z)$ on 18 RSD points ($\Delta\chi^2_{\mathrm{RSD}} = -1.66$), and predicts a falsifiable ISW$\times$galaxy tomographic sign-flip ($-2.5\%$ to $+7.2\%$), while remaining statistically behind unconstrained phantom CPL ($\Delta\chi^2 = -18.63$).
+\end{enumerate}
+
+Three concrete open targets define the roadmap for future work:
+\begin{itemize}
+    \item \textbf{First-principles fixation of the $O(2\pi)$ coefficient:} Deriving the exact numerical coefficient distinguishing $\eta = 1/(2\pi)$ (IR horizon capacity), the GSL maximum ($\frac{3}{2\pi}$), and $\eta = 1$ (strict Bekenstein) directly from covariant quantum-gravitational horizon thermodynamics without convention ambiguity.
+    \item \textbf{Direct finite-temperature $N_f = 2+1$ lattice QCD simulation:} Measuring $\chi_{\mathrm{loc}}(z)$ directly with dynamical staggered or Wilson--clover $u, d, s$ quarks by varying physical Euclidean extent $N_\tau$ at $\beta \ge 6.0$ (maintaining $\beta_s \ge 4.0$ everywhere) to bypass both isotropic $\Delta\beta(z)$ and strong-coupling anisotropy artifacts.
+    \item \textbf{Decisive observational tests:} Testing the non-phantom $w_{\mathrm{eff}} \ge -1$ ceiling, the $\omega_c$ acoustic-peak tension versus phantom CPL, the predicted ISW$\times$galaxy tomographic sign-flip around $z_m \approx 0.25$, and large-angle CMB polarization ($C_2^{EE}$) with forthcoming DESI DR3, Euclid, Rubin LSST, and LiteBIRD datasets.
+\end{itemize}
+
+\section*{Data and Code Availability}
+All symbolic verification scripts, FP64 OpenCL GPU lattice engines, raw JSON checkpoints (\texttt{gpu\_su3\_horizon\_results.json}, \texttt{gpu\_su3\_clean\_continuum\_results.json} in \texttt{data/}), figure-generation routines, and zero-drift LaTeX macro builders are archived in this Zenodo deposit under the Creative Commons Attribution 4.0 International (CC-BY-4.0) license.
+
+\clearpage
+\begin{thebibliography}{19}
+\small
+\bibitem{PavliukMonograph} H. Pavliuk, \emph{Unified Phase Dynamics of Feynman Path Contours: Emergent Gravitation, Relativistic Quantum Clocks, Non-Perturbative Gauge Dynamics, Covariant Cosmology, Compact Objects, and Single-Action Unification}, Zenodo Consolidated Monograph, Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}.
+\bibitem{PavliukSingleAction} H. Pavliuk, \emph{Single-Action Emergent Gravity: All-Loop Fakeon Unitarity, Spinning Regular Kerr Black Holes, Covariant Raychaudhuri 3D Screening, $dS_4$ Horizon Bounds, and $SO(10)$ / Voronoi Standard Model Closures}, Zenodo Concept DOI: \href{https://doi.org/10.5281/zenodo.24799502}{10.5281/zenodo.24799502}.
+\bibitem{PavliukYM} H. Pavliuk, \emph{Constructive Loop-Space Measure and Non-Perturbative Mass Spectrum for 4D $SU(3)$ Yang--Mills Theory on $\mathbb{R}^4$}, Zenodo Concept DOI: \href{https://doi.org/10.5281/zenodo.24315867}{10.5281/zenodo.24315867}; see also \emph{Four-Dimensional Foliated Voronoi--Delaunay $SU(3)$ Gauge Dynamics: $SO(4)$ Isotropy, Smooth UV--IR Crossover Audit, Multi-State Glueball Spectrum, and RG Bridge}, Concept DOI: \href{https://doi.org/10.5281/zenodo.24500936}{10.5281/zenodo.24500936}.
+\bibitem{Planck2018} N. Aghanim \emph{et al.} (Planck Collaboration), \emph{Planck 2018 results. VI. Cosmological parameters}, Astron.\ Astrophys.\ \textbf{641}, A6 (2020), \texttt{arXiv:1807.06209}.
+\bibitem{DESIDR2} DESI Collaboration, \emph{DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints}, Phys.\ Rev.\ D (2025), \texttt{arXiv:2503.14738}.
+\bibitem{DESY5} T. M. C. Abbott \emph{et al.} (DES Collaboration), \emph{The Dark Energy Survey: Cosmology Results with $\sim 1500$ New High-redshift Type Ia Supernovae Using the Full 5-year Data Set}, Astrophys.\ J.\ Lett.\ \textbf{973}, L14 (2024), \texttt{arXiv:2401.02929}.
+\bibitem{PantheonPlus} D. Brout \emph{et al.}, \emph{The Pantheon+ Analysis: Cosmological Constraints}, Astrophys.\ J.\ \textbf{938}, 110 (2022), \texttt{arXiv:2202.04077}.
+\bibitem{Union3} D. Rubin \emph{et al.}, \emph{Union Through UNITY: Cosmology with 2,000 SNe Using a Unified Bayesian Framework}, Astrophys.\ J.\ (2025), \texttt{arXiv:2311.12098}.
+\bibitem{Borsanyi2016} S. Bors\'anyi \emph{et al.}, \emph{Calculation of the axion mass based on high-temperature lattice quantum chromodynamics}, Nature \textbf{539}, 69--71 (2016), \texttt{arXiv:1606.07494}.
+\bibitem{Grilli2016} G. Grilli di Cortona, E. Hardy, J. Pardo Vega, and G. Villadoro, \emph{The QCD axion, precisely}, JHEP \textbf{01}, 034 (2016), \texttt{arXiv:1511.02867}.
+\bibitem{UrbanZhitnitsky2010} F. R. Urban and A. R. Zhitnitsky, \emph{The QCD nature of dark energy}, Nucl.\ Phys.\ B \textbf{835}, 135--173 (2010), \texttt{arXiv:0909.2684}.
+\bibitem{Ohta2011} N. Ohta, \emph{Dark energy and QCD ghost}, Phys.\ Lett.\ B \textbf{695}, 41--44 (2011), \texttt{arXiv:1010.1339}.
+\bibitem{Aurilia1980} A. Aurilia, H. Nicolai, and P. K. Townsend, \emph{Hidden constants: The $\theta$ parameter of QCD and the cosmological constant of $N=8$ supergravity}, Nucl.\ Phys.\ B \textbf{176}, 509--522 (1980).
+\bibitem{Dvali2005} G. Dvali, \emph{Three-form gauging of axion symmetries and gravity}, \texttt{arXiv:hep-th/0507215} (2005).
+\bibitem{DuncanJensen1990} M. J. Duncan and L. G. Jensen, \emph{Four-forms and the vanishing of the cosmological constant}, Nucl.\ Phys.\ B \textbf{336}, 100--114 (1990).
+\bibitem{KaloperPadilla2014} N. Kaloper and A. Padilla, \emph{Sequestering the Standard Model Vacuum Energy}, Phys.\ Rev.\ Lett.\ \textbf{112}, 091304 (2014), \texttt{arXiv:1309.6562}.
+\bibitem{NeccoSommer2002} S. Necco and R. Sommer, \emph{The $N_f=0$ heavy quark potential from short to intermediate distances}, Nucl.\ Phys.\ B \textbf{622}, 328--346 (2002), \texttt{arXiv:hep-lat/0108008}.
+\bibitem{DelDebbio2005} L. Del Debbio, L. Giusti, and C. Pica, \emph{Topological susceptibility in the $SU(3)$ gauge theory}, Phys.\ Rev.\ Lett.\ \textbf{94}, 032003 (2005), \texttt{arXiv:hep-th/0407052}.
+\bibitem{Durr2007} S. D\"urr, Z. Fodor, C. Hoelbling, and T. Kurth, \emph{Precision study of the $SU(3)$ topological susceptibility in the continuum}, JHEP \textbf{04}, 055 (2007), \texttt{arXiv:hep-lat/0612021}.
+\end{thebibliography}
+
+\end{document}
