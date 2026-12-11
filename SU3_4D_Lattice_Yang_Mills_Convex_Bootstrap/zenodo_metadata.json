@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "title": "Machine-Verifiable Non-Perturbative Convex Bootstrap and Infinite-Volume Spectral Gap Certification for Four-Dimensional SU(3) Lattice Yang-Mills Theory: Higher-Moment Staple Envelopes, Scaling-Window Zero-VEV Glueball Frontiers, 13-Link Spatial-Star Dobrushin-Shlosman RG Balls, and Non-Balaban Hamiltonian and Decimation Extensions",
+    "upload_type": "publication",
+    "publication_type": "article",
+    "description": "<p>Strictly deterministic, zero-Monte-Carlo, zero-free-parameter hierarchy of semidefinite and second-order cone programming (SDP/SOCP) relaxations (R_0 through R_4), together with closed-form Lie-algebraic, temporal-gauge block Dobrushin-Shlosman, (3+1)D Kogut-Susskind Hamiltonian Bakry-Emery, and exact checkerboard-decimation theorems for four-dimensional pure SU(3) Yang-Mills theory on Z^4 and Z^3 across dual couplings (beta = 6/g_0^2, alpha_0 = 3/(2*pi*beta)), complete with full mathematical proofs of all theorems, lemmas, and propositions.</p><p><strong>Main Certified Results (0% Monte Carlo, 0 Free Parameters):</strong></p><ul><li><strong>Third-moment staple envelopes (E[R_e^6], R_4) and 9-point pure area-law Creutz band:</strong> 126.7x compression of E[R_e^6], certifying strictly positive perimeter-free Creutz ratio chi(2,2)_LB &gt; 0 across beta in [0.20, 0.45] (alpha_0 in [1.061, 2.387]), reaching +1.5641 at beta = 0.20 (zero crossing beta_Creutz ~ 0.4579).</li><li><strong>Scaling-window macro-plaquette &amp; exact zero-VEV C=-1 frontier across all 39 couplings to beta = 10.00 (alpha_0 = 0.0477):</strong> strictly positive effective mass at every coupling (at beta = 6.00, alpha_0 = 0.0796: |Z_{7x7}| &ge; 0.463, zero-VEV C=-1 Y_{9x9} &ge; 0.270, worst min_eig = -8.91e-08).</li><li><strong>Closed-form computer-free analytical certificate for ALL beta in (0, infinity):</strong> five-line SU(3) Lie-algebraic proof of ||M(H)||_op &le; s_*(beta) = exp(-arcsinh(1/(3*beta))) &lt; 1 and E[||grad S_W||^2] = 8*beta*P(beta), certifying strictly positive connected |Z_{LxL}| and zero-VEV C=-1 Y_{LxL} effective masses for every finite coupling (verified to beta = 10^6, alpha_0 = 4.77e-07).</li><li><strong>First 0%-MC zero-VEV spin-2 (2++) and pseudovector (1+-) glueball bounds:</strong> multi-step OS2 Hankel cones (t=0..4) + exact 1-link 2++ IBP variance floor certifying a*m_{2++}(0-&gt;2) &gt; 0 up to beta = 1.50 (alpha_0 = 0.318, 0.601) and 1+- up to beta = 0.75 (0.358).</li><li><strong>True infinite-volume (t -&gt; infinity) asymptotic spectral gap up to beta = 0.58 and RG-stable ball D_DS:</strong> 13-link four-plaquette spatial star V_* with exact bipartite C_4 factorization, Peter-Weyl Plancherel tail compression, and Radon-Nikodym variance correction certifying a*Delta_TRUE(beta) &gt; 0 up to beta = 0.58 (alpha_0 = 0.823; at beta = 0.50: 1.5847, eps_RG^max = 0.02395), plus four improved lattice-QCD actions (Symanzik tree, Iwasaki RG, DBW2 RG, 1-loop Luscher-Weisz) strictly inside D_DS, coupled to a conditional continuum RG-bridge theorem and exact 276-irrep SU(3) Migdal-Kadanoff/Tomboulis trajectories.</li><li><strong>Two non-Balaban constructive extensions:</strong> (3+1)D Kogut-Susskind exact Bakry-Emery curvature gap &amp; LSI on H_W across beta in (0, 1.50) (alpha_0 &gt; 0.318) plus exact Z^3 4-packing energy/plaquette brackets across beta in [0.10, 10.00]; and exact zero-approximation checkerboard sublattice decimation E_{x,even} annihilating 100% of x-plaquettes on Z^4 (2.4x gap and 10x wider RG ball at beta = 0.30).</li></ul><p>Includes the complete arXiv/PRD/JHEP/CMP LaTeX manuscript, print-ready PDF, 7 dual-axis publication figures (PNG + PDF), all 9 certified JSON datasets with SHA-256 manifest, and standalone zero-trust verification suite (python code/verify_all_certificates.py).</p>",
+    "creators": [
+      {
+        "name": "Pavliuk, Hryhorii",
+        "affiliation": "Independent Researcher",
+        "orcid": "0009-0000-0899-3463"
+      }
+    ],
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "keywords": [
+      "4D SU(3) Yang-Mills theory",
+      "Lattice gauge theory",
+      "Semidefinite programming bootstrap",
+      "Second-order cone programming",
+      "Makeenko-Migdal loop equations",
+      "Creutz ratio",
+      "Pure area-law confinement",
+      "Infinite-volume spectral mass gap",
+      "Dobrushin-Shlosman uniqueness",
+      "Kogut-Susskind Hamiltonian",
+      "Bakry-Emery curvature",
+      "Reflection positivity",
+      "Non-perturbative QCD",
+      "Machine-verifiable physics"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.24747001",
+        "relation": "isSupplementTo",
+        "resource_type": "publication-book"
+      },
+      {
+        "identifier": "10.5281/zenodo.24315867",
+        "relation": "references",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "10.5281/zenodo.24500936",
+        "relation": "references",
+        "resource_type": "publication-article"
+      }
+    ],
+    "version": "1.0.0"
+  }
+}

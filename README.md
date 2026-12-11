@@ -20,6 +20,7 @@
 - [`simulations/`](simulations/) — Self-contained deterministic Python computation suites and figure generators for Chapters 1–11.
 - [`data/`](data/) — Portable observational/hardware input JSON datasets (`sparc_175_dataset.json`, Gaia DR3, CMB, lensing, IBM Quantum $SU(3)$, nuclear/hadronic data), TeX numerical tables, and [`reference_outputs/`](data/reference_outputs/).
 - [`papers/`](papers/) and [`erratum/`](erratum/) — Clean standalone companion papers (`Pavliuk_2026_*.pdf`, `v5.0.0`–`v6.0.0` / `v1.0.0`) and Experimentum Crucis 1 erratum archive mapped to their Permanent Zenodo Concept DOIs.
+- [`SU3_4D_Lattice_Yang_Mills_Convex_Bootstrap/`](SU3_4D_Lattice_Yang_Mills_Convex_Bootstrap/) — Standalone 0%-Monte-Carlo 4D $SU(3)$ lattice Yang-Mills convex bootstrap & infinite-volume spectral gap certification (`v1.0.0`, 29 pp., 7 dual-$(\beta,\alpha_0)$ figures, 9 certified JSON datasets, independent verifier `verify_all_certificates.py`, Concept DOI [`10.5281/zenodo.25107529`](https://doi.org/10.5281/zenodo.25107529)).
 - [`Covariant_Model_F_Complete_Benchmark/`](Covariant_Model_F_Complete_Benchmark/) — Standalone all-scales covariant IR $Q_D$ Phase Medium precision cosmology & galaxy dynamics benchmark ([`10.5281/zenodo.24788213`](https://doi.org/10.5281/zenodo.24788213)).
 
 ## Reproducibility Quick Start
@@ -45,6 +46,7 @@ To include the full ~10-minute 4D $SU(3)$ lattice heat-bath Monte Carlo sweep in
 |---:|---|---|---|
 | 00 | **Research Treatise (`v2.5.0`, 414 pp., 11 Chapters, 40 Figures)** | [PDF](monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours.pdf) | [`10.5281/zenodo.24747001`](https://doi.org/10.5281/zenodo.24747001) |
 | SA | **Single-Action Emergent Gravity (`v2.3.2`, 43 pp., 23 Figures, 14 Verifiers)** | [PDF](Single_Action_Emergent_Gravity/Pavliuk_2026_Single_Action_Emergent_Gravity.pdf) | [`10.5281/zenodo.24799502`](https://doi.org/10.5281/zenodo.24799502) |
+| YM | **4D $SU(3)$ Lattice Convex Bootstrap & Infinite-Volume Spectral Gap (`v1.0.0`, 29 pp., 0% MC)** | [PDF](SU3_4D_Lattice_Yang_Mills_Convex_Bootstrap/manuscript/Certified_4D_SU3_Convex_Bootstrap.pdf) | [`10.5281/zenodo.25107529`](https://doi.org/10.5281/zenodo.25107529) |
 | 01 | Universal Emergent Gravitation, Fakeon 2-Loop Finiteness & WEP/SEP (`v5.2.0`) | [PDF](Universal_Emergent_Gravitation/Pavliuk_2026_Universal_Emergent_Gravitation.pdf) | [`10.5281/zenodo.24348874`](https://doi.org/10.5281/zenodo.24348874) |
 | 02 | Constructive Loop-Space Measure & 4D SU(3) Mass Spectrum on R^4 (`v5.0.0`) | [PDF](papers/05_p02_yang_mills_r4/Pavliuk_2026_Yang_Mills_R4.pdf) | [`10.5281/zenodo.24315867`](https://doi.org/10.5281/zenodo.24315867) |
 | 03 | 4D Foliated Voronoi-Delaunay SU(3) Gauge Dynamics (`v5.0.0`) | [PDF](papers/06_p20_voronoi_4d_gauge/Pavliuk_2026_Voronoi_4D_Gauge.pdf) | [`10.5281/zenodo.24500936`](https://doi.org/10.5281/zenodo.24500936) |
