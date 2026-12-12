@@ -860,12 +860,12 @@ No plaquette contains two links of $E_{x,\mathrm{even}}$, so conditioning on $E'
 Every SDP/SOCP solver in the production hierarchy enforces strictly unconstrained auxiliary-variable bounds $(-\infty, +\infty)$ (eliminating implicit box clipping), replaces all $908$ two-dimensional PSD blocks by exact three-dimensional second-order cones $\mathcal{Q}_3$ (Proposition~\ref{prop:socp}), and solves in IEEE-754 double precision via Clarabel~\cite{Clarabel2024}. Every new analytical theorem underwent both adversarial single-link matrix audits ($15{,}600$ matrices across $\beta \in [0.20, 10.00]$ for macro-plaquette hulls, $400$/coupling for $\mathcal{R}_4$, $300$/coupling for Dobrushin covariance hulls—all with \emph{zero violations}) and independent live $4^4$/$5^4$/$6^4$ four-dimensional $SU(3)$ Monte Carlo sanity checks confirming every inequality (including $\mathbb{E}_{\mathrm{MC}}[\|\nabla_e S_W\|^2] = 28.969$ vs.\ exact IBP $8\beta P_{\mathrm{MC}} = 28.939$ at $\beta = 6.00$, $0.1\%$ agreement, and importance-sampling audit of the Peter--Weyl Plancherel tail at $\beta = 0.50$: $|\text{tail}_{\mathrm{IS}}| = 3.84\times 10^{-5} < T_{\mathrm{PW}} = 8.73\times 10^{-4}$).
 
 \subsection{Plaquette Corridor, Macroscopic Loop Decay, and Pure Area-Law Creutz Band ($\mathcal{R}_4$)}
-Figure~\ref{fig:fig1} displays the certified plaquette corridor $[P_{\min}(\beta), P_{\max}(\beta)]$ and macroscopic loop-decay bounds $\sigma_{2\times 2}^{\mathrm{LB}}, \sigma_{2\times 4}^{\mathrm{LB}}, \sigma_{3\times 3}^{\mathrm{LB}}, \sigma_{4\times 4}^{\mathrm{LB}} > 0$ across all $39$ couplings $\beta \in [0.20, 10.00]$ ($\alpha_0 \in [0.0477, 2.387]$), breaking $W_{2\times 2}^{\max}(6.00) = 0.49915 < 0.50$ inside the physical scaling window. Figure~\ref{fig:fig2} and Table~\ref{tab:creutz} present the upgraded $9$-point $\mathcal{R}_4$ pure area-law confinement band ($\mathbb{E}[R_e^6]$ + Theorem~\ref{thm:mult2} + Theorem~\ref{thm:codd_ibp}): at $\beta = 0.20$ ($\alpha_0 = 2.387$), $W_{2\times 2}^{\max}$ drops $4.3\times$ relative to $\mathcal{R}_2$ down to $3.0075 \times 10^{-7}$, lifting $\chi(2,2)_{\mathrm{LB}}(0.20)$ to \textbf{$+1.5641$} ($15\times$ above $\mathcal{R}_2$'s $+0.1026$), and establishing strictly positive pure area-law confinement across the entire band $\beta \in [0.20, 0.45]$ ($\alpha_0 \in [1.061, 2.387]$), with $\chi(2,2)_{\mathrm{LB}}(0.45) = +0.0404 > 0$ ($\min\lambda = -6.1\times 10^{-10}$) and exact zero crossing $\beta_{\mathrm{Creutz}} \approx 0.4579$.
+Figure~\ref{fig:fig1} displays the certified plaquette corridor $[P_{\min}(\beta), P_{\max}(\beta)]$ and macroscopic loop-decay bounds $\sigma_{2\times 2}^{\mathrm{LB}}, \sigma_{2\times 4}^{\mathrm{LB}}, \sigma_{3\times 3}^{\mathrm{LB}}, \sigma_{4\times 4}^{\mathrm{LB}} > 0$ across all $39$ couplings $\beta \in [0.20, 10.00]$ ($\alpha_0 \in [0.0477, 2.387]$), breaking $W_{2\times 2}^{\max}(6.00) = 0.49947 < 0.50$ inside the physical scaling window. Figure~\ref{fig:fig2} and Table~\ref{tab:creutz} present the upgraded $9$-point $\mathcal{R}_4$ pure area-law confinement band ($\mathbb{E}[R_e^6]$ + Theorem~\ref{thm:mult2} + Theorem~\ref{thm:codd_ibp}): at $\beta = 0.20$ ($\alpha_0 = 2.387$), $W_{2\times 2}^{\max}$ drops $4.3\times$ relative to $\mathcal{R}_2$ down to $3.0075 \times 10^{-7}$, lifting $\chi(2,2)_{\mathrm{LB}}(0.20)$ to \textbf{$+1.5641$} ($15\times$ above $\mathcal{R}_2$'s $+0.1026$), and establishing strictly positive pure area-law confinement across the entire band $\beta \in [0.20, 0.45]$ ($\alpha_0 \in [1.061, 2.387]$), with $\chi(2,2)_{\mathrm{LB}}(0.45) = +0.0404 > 0$ ($\min\lambda = -6.1\times 10^{-10}$) and exact zero crossing $\beta_{\mathrm{Creutz}} \approx 0.4579$.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{../figures/fig1_plaquette_and_string_tensions.pdf}
-\caption{(a)~Certified plaquette corridor $[P_{\min}, P_{\max}]$ across all $39$ couplings $\beta \in [0.20, 10.00]$ (top axis: bare coupling $\alpha_0 = \frac{3}{2\pi\beta}$) comparing $\mathcal{R}_0$, $\mathcal{R}_1$, and $\mathcal{R}_2$ against reference Monte Carlo values. (b)~Strictly positive macroscopic loop-decay bounds $\sigma_{2\times 2}^{\mathrm{LB}}, \sigma_{2\times 4}^{\mathrm{LB}}, \sigma_{3\times 3}^{\mathrm{LB}}, \sigma_{4\times 4}^{\mathrm{LB}} > 0$ through the scaling window ($W_{2\times 2}^{\max}(6.00) = 0.49915 < 0.50$) up to $\beta = 10.00$.}
+\caption{(a)~Certified plaquette corridor $[P_{\min}, P_{\max}]$ across all $39$ couplings $\beta \in [0.20, 10.00]$ (top axis: bare coupling $\alpha_0 = \frac{3}{2\pi\beta}$) comparing $\mathcal{R}_0$, $\mathcal{R}_1$, and $\mathcal{R}_2$ against reference Monte Carlo values. (b)~Strictly positive macroscopic loop-decay bounds $\sigma_{2\times 2}^{\mathrm{LB}}, \sigma_{2\times 4}^{\mathrm{LB}}, \sigma_{3\times 3}^{\mathrm{LB}}, \sigma_{4\times 4}^{\mathrm{LB}} > 0$ through the scaling window ($W_{2\times 2}^{\max}(6.00) = 0.49947 < 0.50$) up to $\beta = 10.00$.}
 \label{fig:fig1}
 \end{figure}
 
@@ -1049,42 +1049,42 @@ $\beta$ & $\alpha_0$ & $[P_{\min}, P_{\max}]$ & $P_{\mathrm{MC}}$ & $R_4^{\mathr
 \endhead
 \bottomrule
 \endfoot
- 0.20 & 2.387 & [0.01128,\,0.01131] & 0.01130 &   40.3 & 1.300e-06 & 3.3884 & 1.3369 & 2 & 11.028 & 2 & 10.664 \\
- 0.50 & 0.9549 & [0.02856,\,0.02931] & 0.02893 &   44.6 & 6.377e-05 & 2.4151 & 1.4214 & 2 & 6.847 & 2 & 6.450 \\
- 0.75 & 0.6366 & [0.04182,\,0.04668] & 0.04425 &   52.1 & 4.250e-04 & 1.9408 & 1.0618 & 2 & 4.922 & 2 & 4.492 \\
- 1.00 & 0.4775 & [0.05128,\,0.06901] & 0.06013 &   64.2 & 1.631e-03 & 1.6046 & 0.8341 & 2 & 3.603 & 2 & 3.129 \\
- 1.15 & 0.4152 & [0.05373,\,0.08625] & 0.06992 &   74.4 & 3.302e-03 & 1.4283 & 0.7332 & 2 & 2.991 & 2 & 2.484 \\
- 1.25 & 0.3820 & [0.05373,\,0.09991] & 0.07655 &   83.1 & 5.151e-03 & 1.3171 & 0.6764 & 2 & 2.634 & 2 & 2.100 \\
- 1.35 & 0.3537 & [0.05373,\,0.11554] & 0.08326 &   93.9 & 7.881e-03 & 1.2108 & 0.6263 & 2 & 2.308 & 2 & 1.741 \\
- 1.50 & 0.3183 & [0.05373,\,0.13793] & 0.09348 &  114.2 & 1.420e-02 & 1.0636 & 0.5610 & 2 & 1.874 & 2 & 1.250 \\
- 1.55 & 0.3080 & [0.05373,\,0.14555] & 0.09692 &  121.4 & 1.636e-02 & 1.0282 & 0.5418 & 2 & 1.744 & 2 & 1.100 \\
- 1.60 & 0.2984 & [0.05373,\,0.15320] & 0.10039 &  128.9 & 1.869e-02 & 0.9950 & 0.5238 & 2 & 1.620 & 2 & 0.955 \\
- 1.65 & 0.2894 & [0.05373,\,0.16104] & 0.10388 &  136.8 & 2.122e-02 & 0.9632 & 0.5067 & 2 & 1.502 & 2 & 0.814 \\
- 1.75 & 0.2728 & [0.05373,\,0.17758] & 0.11091 &  154.3 & 2.712e-02 & 0.9019 & 0.4750 & 2 & 1.277 & 2 & 0.541 \\
- 1.85 & 0.2581 & [0.05373,\,0.19553] & 0.11801 &  173.5 & 3.433e-02 & 0.8430 & 0.4463 & 2 & 1.068 & 2 & 0.280 \\
- 1.95 & 0.2449 & [0.05373,\,0.21464] & 0.12519 &  193.1 & 4.258e-02 & 0.7891 & 0.4202 & 2 & 0.872 & 2 & 0.032 \\
- 2.00 & 0.2387 & [0.05373,\,0.22470] & 0.12881 &  203.7 & 4.679e-02 & 0.7655 & 0.4079 & 2 & 0.777 & 3 & 1.567 \\
- 2.05 & 0.2329 & [0.05464,\,0.23495] & 0.13245 &  214.6 & 5.133e-02 & 0.7424 & 0.3962 & 2 & 0.682 & 3 & 1.417 \\
- 2.10 & 0.2274 & [0.05614,\,0.24564] & 0.13610 &  226.1 & 5.625e-02 & 0.7195 & 0.3850 & 2 & 0.589 & 3 & 1.270 \\
- 2.25 & 0.2122 & [0.06064,\,0.27939] & 0.14716 &  263.6 & 7.353e-02 & 0.6525 & 0.3544 & 2 & 0.319 & 3 & 0.858 \\
- 2.50 & 0.1910 & [0.06803,\,0.34241] & 0.16599 &  336.7 & 1.102e-01 & 0.5513 & 0.3102 & 3 & 1.198 & 3 & 0.239 \\
- 2.75 & 0.1736 & [0.07566,\,0.40377] & 0.18520 &  412.4 & 1.510e-01 & 0.4727 & 0.2737 & 3 & 0.764 & 4 & 0.879 \\
- 2.85 & 0.1675 & [0.07884,\,0.42538] & 0.19300 &  440.6 & 1.651e-01 & 0.4504 & 0.2606 & 3 & 0.615 & 4 & 0.667 \\
- 2.95 & 0.1619 & [0.08204,\,0.44572] & 0.20100 &  467.6 & 1.788e-01 & 0.4304 & 0.2483 & 3 & 0.477 & 4 & 0.471 \\
- 3.00 & 0.1592 & [0.08363,\,0.45519] & 0.20497 &  480.4 & 1.856e-01 & 0.4210 & 0.2424 & 3 & 0.413 & 4 & 0.378 \\
- 3.10 & 0.1540 & [0.08681,\,0.47375] & 0.21310 &  505.5 & 1.995e-01 & 0.4030 & 0.2311 & 3 & 0.290 & 4 & 0.202 \\
- 3.15 & 0.1516 & [0.08839,\,0.48266] & 0.21720 &  517.6 & 2.064e-01 & 0.3945 & 0.2257 & 3 & 0.232 & 4 & 0.118 \\
- 3.20 & 0.1492 & [0.08996,\,0.49103] & 0.22135 &  529.1 & 2.127e-01 & 0.3870 & 0.2206 & 3 & 0.177 & 4 & 0.036 \\
- 3.25 & 0.1469 & [0.09153,\,0.49916] & 0.22555 &  540.4 & 2.188e-01 & 0.3799 & 0.2157 & 3 & 0.123 & 5 & 0.902 \\
- 3.50 & 0.1364 & [0.09937,\,0.53575] & 0.24700 &  591.7 & 2.499e-01 & 0.3467 & 0.1978 & 4 & 0.712 & 5 & 0.490 \\
- 4.00 & 0.1194 & [0.11601,\,0.59314] & 0.29500 &  686.7 & 3.091e-01 & 0.2935 & 0.1709 & 4 & 0.206 & 6 & 0.570 \\
- 4.50 & 0.1061 & [0.13358,\,0.63948] & 0.35100 &  750.2 & 3.648e-01 & 0.2521 & 0.1495 & 5 & 0.459 & 7 & 0.637 \\
- 5.00 & 0.0955 & [0.15168,\,0.67656] & 0.40400 &  802.1 & 4.158e-01 & 0.2194 & 0.1324 & 5 & 0.087 & 7 & 0.101 \\
- 5.60 & 0.0853 & [0.17311,\,0.71244] & 0.52440 &  853.0 & 4.686e-01 & 0.1895 & 0.1150 & 6 & 0.230 & 8 & 0.107 \\
- 5.80 & 0.0823 & [0.18024,\,0.72240] & 0.56760 &  867.6 & 4.843e-01 & 0.1813 & 0.1100 & 6 & 0.109 & 9 & 0.442 \\
- 6.00 & 0.0796 & [0.18727,\,0.73186] & 0.59360 &  881.3 & 4.991e-01 & 0.1737 & 0.1055 & 7 & 0.463 & 9 & 0.270 \\
- 6.20 & 0.0770 & [0.19422,\,0.74072] & 0.61360 &  894.3 & 5.132e-01 & 0.1668 & 0.1016 & 7 & 0.340 & 9 & 0.108 \\
- 7.00 & 0.0682 & [0.22205,\,0.77127] & 0.67100 &  939.1 & 5.603e-01 & 0.1448 & 0.0892 & 8 & 0.317 & 12 & 0.781 \\
+ 0.20 & 2.387 & [0.01129,\,0.01130] & 0.01130 &   40.3 & 1.112e-06 & 3.4273 & 1.0941 & 2 & 11.028 & 2 & 10.664 \\
+ 0.50 & 0.9549 & [0.02856,\,0.02931] & 0.02893 &   44.6 & 6.217e-05 & 2.4214 & 1.4420 & 2 & 6.847 & 2 & 6.450 \\
+ 0.75 & 0.6366 & [0.04182,\,0.04668] & 0.04425 &   52.2 & 4.251e-04 & 1.9408 & 1.0619 & 2 & 4.922 & 2 & 4.492 \\
+ 1.00 & 0.4775 & [0.05128,\,0.06901] & 0.06013 &   64.2 & 1.632e-03 & 1.6045 & 0.8341 & 2 & 3.603 & 2 & 3.129 \\
+ 1.15 & 0.4152 & [0.05373,\,0.08625] & 0.06992 &   74.5 & 3.305e-03 & 1.4281 & 0.7331 & 2 & 2.991 & 2 & 2.484 \\
+ 1.25 & 0.3820 & [0.05373,\,0.09991] & 0.07655 &   83.2 & 5.158e-03 & 1.3168 & 0.6763 & 2 & 2.634 & 2 & 2.100 \\
+ 1.35 & 0.3537 & [0.05373,\,0.11556] & 0.08326 &   94.0 & 7.895e-03 & 1.2104 & 0.6262 & 2 & 2.308 & 2 & 1.741 \\
+ 1.50 & 0.3183 & [0.05373,\,0.13797] & 0.09348 &  114.5 & 1.423e-02 & 1.0631 & 0.5608 & 2 & 1.874 & 2 & 1.250 \\
+ 1.55 & 0.3080 & [0.05373,\,0.14556] & 0.09692 &  121.7 & 1.638e-02 & 1.0279 & 0.5416 & 2 & 1.744 & 2 & 1.100 \\
+ 1.60 & 0.2984 & [0.05373,\,0.15321] & 0.10039 &  129.3 & 1.871e-02 & 0.9946 & 0.5236 & 2 & 1.620 & 2 & 0.955 \\
+ 1.65 & 0.2894 & [0.05373,\,0.16104] & 0.10388 &  137.2 & 2.125e-02 & 0.9628 & 0.5065 & 2 & 1.502 & 2 & 0.814 \\
+ 1.75 & 0.2728 & [0.05373,\,0.17758] & 0.11091 &  154.8 & 2.716e-02 & 0.9015 & 0.4748 & 2 & 1.277 & 2 & 0.541 \\
+ 1.85 & 0.2581 & [0.05373,\,0.19553] & 0.11801 &  174.0 & 3.438e-02 & 0.8426 & 0.4461 & 2 & 1.068 & 2 & 0.280 \\
+ 1.95 & 0.2449 & [0.05373,\,0.21464] & 0.12519 &  193.8 & 4.263e-02 & 0.7888 & 0.4200 & 2 & 0.872 & 2 & 0.032 \\
+ 2.00 & 0.2387 & [0.05373,\,0.22470] & 0.12881 &  204.4 & 4.685e-02 & 0.7652 & 0.4077 & 2 & 0.777 & 3 & 1.567 \\
+ 2.05 & 0.2329 & [0.05464,\,0.23495] & 0.13245 &  215.4 & 5.139e-02 & 0.7421 & 0.3960 & 2 & 0.682 & 3 & 1.417 \\
+ 2.10 & 0.2274 & [0.05614,\,0.24564] & 0.13610 &  227.0 & 5.633e-02 & 0.7191 & 0.3848 & 2 & 0.589 & 3 & 1.270 \\
+ 2.25 & 0.2122 & [0.06064,\,0.27939] & 0.14716 &  264.7 & 7.363e-02 & 0.6522 & 0.3541 & 2 & 0.319 & 3 & 0.858 \\
+ 2.50 & 0.1910 & [0.06803,\,0.34241] & 0.16599 &  338.1 & 1.103e-01 & 0.5511 & 0.3100 & 3 & 1.198 & 3 & 0.239 \\
+ 2.75 & 0.1736 & [0.07566,\,0.40377] & 0.18520 &  414.0 & 1.510e-01 & 0.4727 & 0.2734 & 3 & 0.764 & 4 & 0.879 \\
+ 2.85 & 0.1675 & [0.07884,\,0.42538] & 0.19300 &  442.3 & 1.651e-01 & 0.4504 & 0.2604 & 3 & 0.615 & 4 & 0.667 \\
+ 2.95 & 0.1619 & [0.08204,\,0.44572] & 0.20100 &  469.3 & 1.788e-01 & 0.4304 & 0.2480 & 3 & 0.477 & 4 & 0.471 \\
+ 3.00 & 0.1592 & [0.08363,\,0.45519] & 0.20497 &  482.1 & 1.856e-01 & 0.4210 & 0.2422 & 3 & 0.413 & 4 & 0.378 \\
+ 3.10 & 0.1540 & [0.08681,\,0.47375] & 0.21310 &  507.2 & 1.995e-01 & 0.4030 & 0.2309 & 3 & 0.290 & 4 & 0.202 \\
+ 3.15 & 0.1516 & [0.08839,\,0.48266] & 0.21720 &  519.3 & 2.064e-01 & 0.3945 & 0.2256 & 3 & 0.232 & 4 & 0.118 \\
+ 3.20 & 0.1492 & [0.08996,\,0.49103] & 0.22135 &  530.9 & 2.127e-01 & 0.3870 & 0.2204 & 3 & 0.177 & 4 & 0.036 \\
+ 3.25 & 0.1469 & [0.09153,\,0.49916] & 0.22555 &  542.1 & 2.188e-01 & 0.3799 & 0.2156 & 3 & 0.123 & 5 & 0.902 \\
+ 3.50 & 0.1364 & [0.09937,\,0.53575] & 0.24700 &  593.4 & 2.499e-01 & 0.3467 & 0.1978 & 4 & 0.712 & 5 & 0.490 \\
+ 4.00 & 0.1194 & [0.11601,\,0.59326] & 0.29500 &  688.4 & 3.092e-01 & 0.2935 & 0.1709 & 4 & 0.206 & 6 & 0.570 \\
+ 4.50 & 0.1061 & [0.13358,\,0.63971] & 0.35100 &  752.0 & 3.651e-01 & 0.2519 & 0.1495 & 5 & 0.459 & 7 & 0.637 \\
+ 5.00 & 0.0955 & [0.15168,\,0.67683] & 0.40400 &  803.7 & 4.162e-01 & 0.2191 & 0.1324 & 5 & 0.087 & 7 & 0.101 \\
+ 5.60 & 0.0853 & [0.17311,\,0.71266] & 0.52440 &  854.3 & 4.692e-01 & 0.1892 & 0.1150 & 6 & 0.230 & 8 & 0.107 \\
+ 5.80 & 0.0823 & [0.18024,\,0.72260] & 0.56760 &  868.7 & 4.848e-01 & 0.1810 & 0.1100 & 6 & 0.109 & 9 & 0.442 \\
+ 6.00 & 0.0796 & [0.18727,\,0.73203] & 0.59360 &  882.3 & 4.995e-01 & 0.1736 & 0.1055 & 7 & 0.463 & 9 & 0.270 \\
+ 6.20 & 0.0770 & [0.19422,\,0.74087] & 0.61360 &  895.1 & 5.134e-01 & 0.1667 & 0.1016 & 7 & 0.340 & 9 & 0.108 \\
+ 7.00 & 0.0682 & [0.22205,\,0.77130] & 0.67100 &  939.3 & 5.603e-01 & 0.1448 & 0.0891 & 8 & 0.317 & 12 & 0.781 \\
  8.00 & 0.0597 & [0.28752,\,0.80019] & 0.72000 &  982.5 & 6.068e-01 & 0.1249 & 0.0774 & 9 & 0.202 & 12 & 0.088 \\
  9.00 & 0.0531 & [0.35691,\,0.82277] & 0.75400 & 1016.4 & 6.442e-01 & 0.1099 & 0.0684 & 10 & 0.106 & 14 & 0.175 \\
 10.00 & 0.0477 & [0.41455,\,0.83993] & 0.78200 & 1043.7 & 6.747e-01 & 0.0984 & 0.0613 & 12 & 0.299 & 16 & 0.239 \\
@@ -1114,7 +1114,7 @@ All certified numerical datasets, figure-generation scripts, envelope precomputa
 \end{center}
 independently recomputes every loop-decay bound, Creutz ratio, macro-plaquette effective mass, spin-2 glueball bound, closed-form all-$\beta$ certificate, $V_\star$ infinite-volume gap, RG-ball radius $\varepsilon_{\mathrm{RG}}^{\max}$, improved-action gap, Kogut--Susskind $4$-packing bracket, and checkerboard decimation gap, and validates the cryptographic SHA-256 digests of all archived datasets:
 \begin{itemize}
-\item Relaxation $\mathcal{R}_2$ ($39$ couplings): \texttt{921ecd727f02aa8a}
+\item Relaxation $\mathcal{R}_2$ ($39$ couplings): \texttt{b0a714d1cc2fb119}
 \item Scaling-window macro-plaquette \& zero-VEV $C=-1$ ($39$ couplings): \texttt{4812ef4730ce91a7}
 \item Spin-2 ($2^{++}$) \& pseudovector ($1^{+-}$) glueballs ($9$ couplings): \texttt{61d116c570f35545}
 \item Full third-moment $\mathcal{R}_4$ Creutz band ($9$ couplings): \texttt{a3d21dda118e60a9}
