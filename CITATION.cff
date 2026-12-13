@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "If you use this Research Treatise, its LaTeX source, GPU lattice code, datasets, or verification suites, please cite its permanent Zenodo Concept DOI."
+message: "If you use this Research Treatise, its LaTeX source, Lean 4.36.0 formal proofs, GPU/CAMB/TOV code, or datasets, please cite its permanent Zenodo Concept DOI."
 title: "Unified Phase Dynamics of Feynman Path Contours: Emergent Gravitation, Relativistic Quantum Clocks, Non-Perturbative Gauge Dynamics, Covariant Cosmology, Compact Objects, and Single-Action Unification"
-version: "2.5.0"
-date-released: "2026-12-10"
+version: "2.6.0"
+date-released: "2026-12-13"
 doi: "10.5281/zenodo.24747001"
 license: "CC-BY-4.0"
 repository-code: "https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours"
@@ -19,14 +19,15 @@ keywords:
   - Anselmi fakeon unitarity
   - Schwinger-Voronoi form factor
   - Yang-Mills mass gap
-  - reflection positivity
+  - Voronoi-Delaunay convex bootstrap
+  - Lean 4 formal verification
+  - neutron star equation of state
+  - Mukhanov-Sasaki CAMB low-ell CMB
+  - regular black holes
+  - fourth-order f(R) interior bounce
   - lattice SU(3) QCD topological susceptibility
   - Tolman horizon deconfinement
-  - modified gravity
   - Gaia DR4 wide binaries
-  - radial acceleration relation
-  - cosmology
-  - regular black holes
   - SO(10) grand unification
   - quantum gravity
   - falsifiability

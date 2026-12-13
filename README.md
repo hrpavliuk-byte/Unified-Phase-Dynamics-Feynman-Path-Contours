@@ -2,28 +2,28 @@
 
 [![Core Treatise Concept DOI](https://img.shields.io/badge/Research%20Treatise%20DOI-10.5281%2Fzenodo.24747001-blue)](https://doi.org/10.5281/zenodo.24747001)
 [![Single-Action Concept DOI](https://img.shields.io/badge/Single--Action%20DOI-10.5281%2Fzenodo.24799502-1b7a46)](https://doi.org/10.5281/zenodo.24799502)
-[![Lean 4.36.0 Verified](https://img.shields.io/badge/Lean%204.36.0-89%20Theorems%20%7C%20552%20Checks%20%7C%200%20sorry-blueviolet)](Formal_Lean4_Verification/)
+[![Lean 4.36.0 Verified](https://img.shields.io/badge/Lean%204.36.0-91%20Theorems%20%7C%20574%20Checks%20%7C%200%20sorry-blueviolet)](Formal_Lean4_Verification/)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0000--0899--3463-green)](https://orcid.org/0009-0000-0899-3463)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 **Author:** H. Pavliuk (Hryhorii Pavliuk, Independent Researcher)  
-**Research Treatise Permanent Concept DOI:** [`10.5281/zenodo.24747001`](https://doi.org/10.5281/zenodo.24747001) (`v2.5.0`)  
-**Compiled Treatise PDF:** [`monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours.pdf`](monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours.pdf) (414 pages, 5 parts, 11 chapters, 2 appendices, 40 figures, 384 unique external references)  
+**Research Treatise Permanent Concept DOI:** [`10.5281/zenodo.24747001`](https://doi.org/10.5281/zenodo.24747001) (`v2.6.0`)  
+**Compiled Treatise PDF:** [`monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours.pdf`](monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours.pdf) (436 pages, 5 parts, 11 chapters, 2 appendices, 49 figures, 398 unique external references)  
 **Single-Action Flagship Consolidation (`v2.3.2`):** [`Single_Action_Emergent_Gravity/Pavliuk_2026_Single_Action_Emergent_Gravity.pdf`](Single_Action_Emergent_Gravity/Pavliuk_2026_Single_Action_Emergent_Gravity.pdf) (43 pages, 23 figures, 14 verification suites — Concept DOI [`10.5281/zenodo.24799502`](https://doi.org/10.5281/zenodo.24799502))  
 **Official Research Portal:** [https://hrpavliuk-byte.github.io/Unified-Phase-Dynamics-Feynman-Path-Contours/](https://hrpavliuk-byte.github.io/Unified-Phase-Dynamics-Feynman-Path-Contours/)
 
 ## Repository Layout (All Sources Unpacked)
-- [`monograph/`](monograph/) — Complete 402-page Research Treatise PDF (`v2.5.0`) and unpacked [`latex_source/`](monograph/latex_source/) (`Unified_Phase_Dynamics_Treatise_EN.tex`, 11 consolidated chapters, 2 appendices, 12 programmatic macro ledgers, 380 alphabetized references, and 39 figures).
+- [`monograph/`](monograph/) — Complete 436-page Research Treatise PDF (`v2.6.0`) and unpacked [`latex_source/`](monograph/latex_source/) (`Unified_Phase_Dynamics_Treatise_EN.tex`, 11 self-contained chapters, 2 appendices, 14 programmatic macro ledgers including `numbers_v26.tex`, 398 unique external references, and 49 300-DPI figures).
 - [`Single_Action_Emergent_Gravity/`](Single_Action_Emergent_Gravity/) — Flagship single-action consolidation paper (`v2.3.2`, Concept DOI [`10.5281/zenodo.24799502`](https://doi.org/10.5281/zenodo.24799502)), complete LaTeX source, 23 figures, 14 verification scripts, and JSON datasets.
 - [`Universal_Emergent_Gravitation/`](Universal_Emergent_Gravitation/) — Standalone emergent gravitation paper (`v5.2.0`, Concept DOI [`10.5281/zenodo.24348874`](https://doi.org/10.5281/zenodo.24348874)), LaTeX source, figures, verification code, and data.
-- [`verification/`](verification/) — Consolidated treatise verification scripts and JSON outputs (`verify_foundational_theorems.py` generating 122 programmatic macros, 3D particle-mesh shear convergence, quarkyonic Y-junction TOV audit, double-quartic UV threshold matching, live ESA Gaia DR4 radial-velocity-perspective-corrected and full-covariance wide-binary analysis, live FP64 OpenCL GPU 4D $SU(3)$ zero-wall Rindler/Tolman deconfinement & BC5 temporal-holonomy suite (`gpu_su3_rindler_ntau_prototype.py`, `run_local_rindler_campaign.py`, `results_rindler_ntau_local_gpu.json`, `build_v25_monograph_closures.py`), and automated Concept DOI verifier `verify_zenodo_concept_dois.py`).
+- [`verification/`](verification/) — Consolidated treatise verification scripts and JSON outputs (`verify_foundational_theorems.py` generating 122 programmatic macros, 3D particle-mesh shear convergence, quarkyonic Y-junction TOV audit, double-quartic UV threshold matching, live ESA Gaia DR4 radial-velocity-perspective-corrected and full-covariance wide-binary analysis, live FP64 OpenCL GPU 4D $SU(3)$ zero-wall Rindler/Tolman deconfinement & BC5 temporal-holonomy suite (`gpu_su3_rindler_ntau_prototype.py`, `run_local_rindler_campaign.py`, `results_rindler_ntau_local_gpu.json`, `build_v25_monograph_closures.py`), unshifted Walecka RMF + Y-junction neutron-star TOV audit (`verify_v26_yjunction_repulsion_tov.py`), 2D Mukhanov-Sasaki + CAMB $SO(10)\to\mathrm{SM}$ scan (`verify_v26_so10_camb_lowell.py`), 4th-order $f(R)$ interior bounce & 2D Padé basin-of-attraction maps (`verify_v26_dynamical_collapse_core.py`), `generate_numbers_v26.py`, and automated Concept DOI verifier `verify_zenodo_concept_dois.py`).
 - [`formula_library/`](formula_library/) — Importable NumPy/SciPy formula library ([`upd_formulas.py`](formula_library/upd_formulas.py)), unit test suite ([`test_formulas.py`](formula_library/test_formulas.py)), Markdown reference ([`FORMULAS_REFERENCE.md`](formula_library/FORMULAS_REFERENCE.md), `EQ-01`–`EQ-18`), and JSON equation catalog ([`formulas_catalog.json`](formula_library/formulas_catalog.json)).
 - [`simulations/`](simulations/) — Self-contained deterministic Python computation suites and figure generators for Chapters 1–11.
 - [`data/`](data/) — Portable observational/hardware input JSON datasets (`sparc_175_dataset.json`, Gaia DR3, CMB, lensing, IBM Quantum $SU(3)$, nuclear/hadronic data), TeX numerical tables, and [`reference_outputs/`](data/reference_outputs/).
 - [`papers/`](papers/) and [`erratum/`](erratum/) — Clean standalone companion papers (`Pavliuk_2026_*.pdf`, `v5.0.0`–`v6.0.0` / `v1.0.0`) and Experimentum Crucis 1 erratum archive mapped to their Permanent Zenodo Concept DOIs.
 - [`Covariant_Model_F_Complete_Benchmark/`](Covariant_Model_F_Complete_Benchmark/) — Standalone all-scales covariant IR $Q_D$ Phase Medium precision cosmology & galaxy dynamics benchmark ([`10.5281/zenodo.24788213`](https://doi.org/10.5281/zenodo.24788213)).
 - [`SU3_4D_Voronoi_Delaunay_Convex_Bootstrap/`](SU3_4D_Voronoi_Delaunay_Convex_Bootstrap/) — Dual-certified 0%-MC, 0%-sampling 30-digit `mpmath.iv` convex bootstrap, uniform strong-coupling infinite-volume spectral gaps (`beta <= 0.5868` at Hodge equipartition `xi_*`, `E_BCC(eps)`), curved-DEC emergent gravity sign flip (`G_bare = 0 -> G_ind > 0`: Full SM `+0.038`, SM+`3nu_R` `+0.521`), and 3D-isotropically curved 4D regular 600-cell `S^3 x S^1` certification (`v1.0.0`, 41 pp., 6 figures, 12 tables, 18/18 checks — Concept DOI [`10.5281/zenodo.25141157`](https://doi.org/10.5281/zenodo.25141157)).
-- [`Formal_Lean4_Verification/`](Formal_Lean4_Verification/) — Standalone zero-dependency **Lean 4.36.0** formal verification suite (`import Std`, `0 sorry`, `0` custom axioms): **66 universal symbolic theorems** ([`UPD_Monograph_Formal_Proofs.lean`](Formal_Lean4_Verification/UPD_Monograph_Formal_Proofs.lean)) plus **20 kernel-decided computational-ledger theorems / 465 exact rational checks** ([`UPD_Monograph_All_Calculations_Ledger.lean`](Formal_Lean4_Verification/UPD_Monograph_All_Calculations_Ledger.lean)) bridged to `Rat` across all 11 Chapters, 28 live JSON datasets, 4D Voronoi-Delaunay Dual-IV (`10.5281/zenodo.25141157`), and Closed-Contour Casimir Effect.
+- [`Formal_Lean4_Verification/`](Formal_Lean4_Verification/) — Standalone zero-dependency **Lean 4.36.0** formal verification suite (`import Std`, `0 sorry`, `0` custom axioms): **66 universal symbolic theorems** ([`UPD_Monograph_Formal_Proofs.lean`](Formal_Lean4_Verification/UPD_Monograph_Formal_Proofs.lean)) plus **25 programmatic `ExactQ` JSON threshold-consistency ledger theorems / 574 exact rational checks** (`23/25` zero-axiom kernel reductions; [`UPD_Monograph_All_Calculations_Ledger.lean`](Formal_Lean4_Verification/UPD_Monograph_All_Calculations_Ledger.lean)) bridged to `Rat` across all 11 Chapters, 28 live JSON datasets, 4D Voronoi-Delaunay Dual-IV (`10.5281/zenodo.25141157`), and Closed-Contour Casimir Effect.
 
 ## Reproducibility Quick Start
 ```bash
@@ -31,7 +31,7 @@ pip install -r requirements.txt
 python -I formula_library/test_formulas.py
 python -I run_all.py --quick --figures
 ```
-To compile the 414-page Research Treatise from source:
+To compile the 436-page Research Treatise from source:
 ```bash
 cd monograph/latex_source
 tectonic Unified_Phase_Dynamics_Treatise_EN.tex
@@ -43,7 +43,7 @@ python code/run_all_verifications.py
 ```
 To include the full ~10-minute 4D $SU(3)$ lattice heat-bath Monte Carlo sweep in Chapter 3, run `python -I run_all.py --full --figures`.
 
-To kernel-verify all 89 Lean 4.36.0 theorems and 465 calculation-ledger checks (zero dependencies, ~21 s):
+To kernel-verify all 91 Lean 4.36.0 theorems and 574 JSON threshold-consistency checks (zero dependencies, ~25 s):
 ```bash
 cd Formal_Lean4_Verification
 lean UPD_Monograph_Formal_Proofs.lean
@@ -53,7 +53,7 @@ lean UPD_Monograph_All_Calculations_Ledger.lean
 ## Companion Publications (Permanent Zenodo Concept DOIs)
 | # | Topic | Local PDF | Permanent Concept DOI |
 |---:|---|---|---|
-| 00 | **Research Treatise (`v2.5.0`, 414 pp., 11 Chapters, 40 Figures)** | [PDF](monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours.pdf) | [`10.5281/zenodo.24747001`](https://doi.org/10.5281/zenodo.24747001) |
+| 00 | **Research Treatise (`v2.6.0`, 436 pp., 11 Chapters, 49 Figures)** | [PDF](monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours.pdf) | [`10.5281/zenodo.24747001`](https://doi.org/10.5281/zenodo.24747001) |
 | SA | **Single-Action Emergent Gravity (`v2.3.2`, 43 pp., 23 Figures, 14 Verifiers)** | [PDF](Single_Action_Emergent_Gravity/Pavliuk_2026_Single_Action_Emergent_Gravity.pdf) | [`10.5281/zenodo.24799502`](https://doi.org/10.5281/zenodo.24799502) |
 | 01 | Universal Emergent Gravitation, Fakeon 2-Loop Finiteness & WEP/SEP (`v5.2.0`) | [PDF](Universal_Emergent_Gravitation/Pavliuk_2026_Universal_Emergent_Gravitation.pdf) | [`10.5281/zenodo.24348874`](https://doi.org/10.5281/zenodo.24348874) |
 | 02 | Constructive Loop-Space Measure & 4D SU(3) Mass Spectrum on R^4 (`v5.0.0`) | [PDF](papers/05_p02_yang_mills_r4/Pavliuk_2026_Yang_Mills_R4.pdf) | [`10.5281/zenodo.24315867`](https://doi.org/10.5281/zenodo.24315867) |

@@ -9,12 +9,12 @@
       "orcid": "0009-0000-0899-3463"
     }
   ],
-  "description": "<p>This five-part, eleven-chapter self-contained research treatise (414 pages, 2 technical appendices, 384 unique external references, 40 300-DPI figures, 13 programmatic numerical macro ledgers) develops an autonomous deductive theoretical-physics programme starting from a single gauge-invariant path-contour holonomy master functional over U(1)<sub>Y</sub> &times; SU(2)<sub>L</sub> &times; SU(3)<sub>c</sub> &times; Spin(3,1). Across every scale, the monograph explicitly separates rigorously proved theorems, measured physical inputs, effective infrared closures, excluded mechanisms, and remaining open mathematical boundaries.</p><p><strong>Key additions in Version 2.5.0 (2026-12-10):</strong> (1) <em>Entire Schwinger&ndash;Voronoi Form-Factor Bridge</em> (Ch. 1 &amp; App. A): exact entire-function regularization (N<sub>G</sub><sup>entire</sup> = 24&radic;(2&pi;) = 60.159) and 4D Voronoi ball averaging W<sub>B4</sub>(kR) = 8 J<sub>2</sub>(kR)/(kR)<sup>2</sup> matching exp(&minus;(kR)<sup>2</sup>/12) to RMS = 3.80 &times; 10<sup>&minus;3</sup> on kR &isin; [0, 2], paired with an explicit epistemic scope boundary distinguishing perturbative Anselmi fakeon unitarity from the open non-perturbative curved-background problem; (2) <em>Covariant Foliation 2-Jet Unification</em> (Ch. 5&ndash;6): unifies the galactic potential gradient Y, cosmological Raychaudhuri invariant 3 K<sub>&mu;&nu;</sub>K<sup>&mu;&nu;</sup> = &vartheta;<sup>2</sup> + 6&sigma;<sup>2</sup>, and wide-binary Weyl tidal tensor c<sup>4</sup>(D<sub>&langle;i</sub> a<sub>j&rangle;</sub>)<sup>2</sup> = &omega;<sub>tidal</sub><sup>4</sup> within one foliation 2-jet of u<sub>&mu;</sub>, while keeping non-perturbative RG derivation of &nu;(y) and scales (a<sub>0</sub>, &omega;<sub>*</sub>) transparently open; (3) <em>Non-Perturbative QCD Horizon Topological Depletion Without Artificial Spatial Meissner Walls</em> (Ch. 7, Section 7.7 &amp; Fig. 21): Stokes temporal-holonomy freezing W<sub>&tau;</sub>(s) = 1 + O(s<sup>2</sup>) from Euclidean Gibbons&ndash;Hawking cigar regularity yields the exact Tolman deconfinement skin &xi;<sub>&chi;</sub> = s<sub>c</sub>(&pi;/b)/sin(&pi;/b), verified by live FP64 OpenCL GPU 4D SU(3) variable-N<sub>&tau;</sub> simulations with 100% periodic boundary conditions and zero frozen links at &beta; = 5.70 and &beta; = 5.85 (&xi;<sub>&chi;</sub> = 0.1157 &plusmn; 0.0148 fm, +7.8&sigma;, spacing consistency +0.58&sigma;, matching the continuum pure-SU(3) prediction 0.1201 fm to &minus;0.29&sigma; / 3.8%), and independently confirmed by single-lattice temporal-only holonomy BC5 (+0.1295 &plusmn; 0.0506 fm, +2.6&sigma;) with all spatial links free; and (4) <em>Self-Contained Architecture</em>: all external author self-citations replaced with internal chapter and section cross-references.</p><p>All 84 files are provided directly in unarchived form (zero .zip/.tar archives), including the 414-page compiled monograph PDF (configured for inline PDF preview), the complete self-contained LaTeX source, all 40 figures, and the FP64 OpenCL GPU 4D SU(3) code and verification datasets under Permanent Concept DOI 10.5281/zenodo.24747001.</p>",
+  "description": "<p>This five-part, eleven-chapter self-contained research treatise (436 pages, 2 technical appendices, 398 unique external references, 49 300-DPI figures, 14 programmatic numerical macro ledgers, and 91 kernel-verified Lean 4.36.0 theorems) develops an autonomous deductive theoretical-physics programme starting from a single gauge-invariant path-contour holonomy master functional over U(1)<sub>Y</sub> &times; SU(2)<sub>L</sub> &times; SU(3)<sub>c</sub> &times; Spin(3,1). Across every scale, the monograph explicitly separates rigorously proved theorems, measured physical inputs, effective infrared closures, excluded mechanisms, and remaining open mathematical boundaries.</p><p><strong>Key additions in Version 2.6.0 (2026-12-13):</strong> (1) <em>Closed-Contour Casimir Benchmark, Curved-DEC Emergent Gravity &amp; UV de Sitter Corridor</em> (Ch. 1&ndash;2, Thms. 2.10&ndash;2.11, Fig. 2.5): U(1) contour Casimir audit (10<sup>&minus;69</sup> safety), curved-DEC zero-bare-gravity emergence (G<sub>bare</sub> = 0 &rarr; G<sub>ind</sub> &gt; 0), and the ghost-/tachyon-free gauge-dominated (A<sub>1</sub> &lt; 0) de Sitter core / pre-inflationary SO(10) &rarr; SM corridor (&alpha;<sub>R</sub> &gt; 0.652); (2) <em>Dual-Certified 4D SU(3) Voronoi&ndash;Delaunay Convex Bootstrap &amp; 600-Cell Certification</em> (Ch. 3, Concept DOI 10.5281/zenodo.25141157): zero-sampling 30-digit mpmath.iv bootstrap and +99.7% Bakry&ndash;&Eacute;mery LSI doubling on curved S<sup>3</sup> &times; S<sup>1</sup><sub>&tau;</sub>; (3) <em>Unshifted Walecka RMF + Y-Junction Neutron-Star EOS</em> (Ch. 4, Prop. 4.5, Table 4.7, Fig. 4.2): zero-pressure-shift (&Delta;P<sub>shift</sub> = 0.000 MeV fm<sup>&minus;3</sup>) continuous barotropic SLy4 matching separating failing bare/KSRF models (&lt; 2.08 M<sub>&odot;</sub>) from passing nuclear-matter RMF composite-dipole EOS (M<sub>max</sub> = 2.178&ndash;2.269 M<sub>&odot;</sub>, R<sub>1.4</sub> = 12.41&ndash;12.51 km, &Lambda;<sub>1.4</sub> = 473.4&ndash;503.8, dipole c<sub>s</sub><sup>2</sup> &lt; 1/3 across 100&ndash;500 n<sub>0</sub> vs. monopole &gt; 1/3); (4) <em>Exact Mukhanov&ndash;Sasaki + Relativistic CAMB 2D (N<sub>tot</sub>, w<sub>N</sub>) Audit</em> (Ch. 7, Rem. 7.2, Table 7.2, Fig. 7.2): 63-point 2D CAMB scan over w<sub>N</sub> &isin; [0.35, 1.00] (profile lower bound N<sub>tot</sub> &ge; 61.69, width-independent sufficient condition N<sub>tot</sub> &ge; 64.03 at fixed &gamma;<sub>SB</sub> = 1.75, sech<sup>2</sup> ansatz; &Delta;AIC = +5.16 &gt; 0; acoustic-peak protection &le; 1.04 &times; 10<sup>&minus;5</sup>; dual LiteBIRD SNR 3.55&sigma; mission target vs. 7.89&sigma; idealized ceiling); (5) <em>Closed (k = +1) Fourth-Order f(R) Interior Bounce &amp; 2D Pad&eacute; Basin-of-Attraction Maps</em> (Ch. 8, Prop. 8.2, Table 8.2, Figs. 8.1&ndash;8.2): local UV-core bounces, four forward-in-time interpolating [2/1] Pad&eacute; trajectories including exact GR-consistent dust (R<sub>0</sub> = &rho;<sub>0</sub> = 10, H<sub>0</sub> = &minus;0.60, a<sub>min</sub>/a<sub>0</sub> = 0.546, |C<sub>rel</sub>| = 2.44 &times; 10<sup>&minus;12</sup>), and two full 21 &times; 21 = 441-point basin maps (classified by &tau; = 12; open 51.0% GR-consistent UV-core corridor for &rho;<sub>0</sub> &ge; 6.90 vs. 14.7% low-R bounces and 34.2% Radau-confirmed singularities) with explicit exterior f(R) junction caveats; and (6) <em>Machine-Checked Lean 4.36.0 Verification</em> (Appendix B.2): 91 audited theorems (66 universal symbolic + 25 programmatic ExactQ JSON threshold-consistency ledgers / 574 exact checks, 23/25 zero-axiom, import Std only, 0 sorry, 0 warnings).</p><p>This deposit provides 97 files in total: the 436-page compiled monograph PDF (configured as the default inline PDF preview), the complete flat compilable LaTeX source (80 files incl. 14 macro ledgers and 49 300-DPI figures), 12 direct-browsable v2.6.0 verification scripts, JSON datasets, and Lean 4.36.0 formal proofs, README/CITATION/SHA256SUMS, and one unified convenience archive (<code>Unified_Phase_Dynamics_Treatise_v2_6_0_Source_Code_and_Lean4.zip</code>) bundling the structured LaTeX tree, all v2.5+v2.6 verification code/data, and the complete Lean 4.36.0 suite under Permanent Concept DOI 10.5281/zenodo.24747001.</p>",
   "access_right": "open",
   "license": "cc-by-4.0",
-  "publication_date": "2026-12-10",
+  "publication_date": "2026-12-13",
   "language": "eng",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "keywords": [
     "Feynman path integral",
     "holonomy",
@@ -22,23 +22,29 @@
     "Anselmi fakeon unitarity",
     "Schwinger-Voronoi form factor",
     "Yang-Mills mass gap",
-    "reflection positivity",
+    "Voronoi-Delaunay convex bootstrap",
+    "Lean 4 formal verification",
+    "neutron star equation of state",
+    "Mukhanov-Sasaki CAMB CMB",
+    "regular black holes",
+    "fourth-order f(R) bounce",
     "lattice SU(3) QCD topological susceptibility",
     "Tolman horizon deconfinement",
-    "modified gravity",
-    "radial acceleration relation",
     "Gaia DR4 wide binaries",
-    "cosmology",
-    "regular black holes",
-    "flavor physics",
-    "falsifiability",
-    "quantum gravity"
+    "SO(10) grand unification",
+    "quantum gravity",
+    "falsifiability"
   ],
   "related_identifiers": [
     {
       "identifier": "https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours",
       "relation": "isSupplementedBy",
       "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25141157",
+      "relation": "references",
+      "scheme": "doi"
     }
   ]
 }

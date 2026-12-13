@@ -1,12 +1,12 @@
 Unified Phase Dynamics of Feynman Path Contours -- LaTeX Source Build Guide
 ===========================================================================
 
-Version: 2.5.0 (2026-12-10)
+Version: 2.6.0 (2026-12-13)
 Permanent Concept DOI: https://doi.org/10.5281/zenodo.24747001
 
-This source set is 100% self-contained (414 pages, 5 parts, 11 chapters,
-2 technical appendices, 384 unique external references, 40 figures,
-and 13 programmatic numerical macro ledgers).
+This source set is 100% self-contained (436 pages, 5 parts, 11 chapters,
+2 technical appendices, 398 unique external references, 49 figures,
+and 14 programmatic numerical macro ledgers including numbers_v26.tex).
 
 Recommended Compilation (Tectonic / XeLaTeX)
 --------------------------------------------
@@ -27,6 +27,6 @@ Directory Layout
   treatise_preamble_en.tex                Typography, environments, packages
   frontmatter_en.tex                      Title page, preface, glossary, contents
   chapters/                               11 chapters + appendices_en.tex
-  numbers/                                13 programmatic numerical macro tables
-  figures/                                40 publication figures (300 DPI)
-  master_bib_en.tex                       Complete external bibliography (384 entries)
+  numbers/                                14 programmatic numerical macro tables
+  figures/                                49 publication figures (300 DPI)
+  master_bib_en.tex                       Complete external bibliography (398 entries)

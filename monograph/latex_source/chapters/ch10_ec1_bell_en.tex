@@ -31,7 +31,7 @@ Drawing this boundary prevents conflating the two sectors: an experimental null 
 
 Before assessing laboratory interferometers that separate unitary evolution from the optional gravitational-collapse extension, we verify whether the microscopic parameter space of that optional extension survives every existing underground, geophysical, cantilever, acoustic-cat, and space-accelerometry constraint.
 
-\subsection{Exclusion of Markovian White-Noise Collapse ($> 10^{10}\times$ Excess)}
+\subsection{Exclusion of Markovian White-Noise Collapse (\texorpdfstring{$> 10^{10}\times$}{> 10\textasciicircum 10 x} Excess)}
 \label{sec:ch10_markov_nogo}
 
 In the standard Markovian (white-noise) Di\'osi--Penrose master equation~\cite{Diosi1989,Bassi2013}, the mass density operator $\hat{\mu}(\mathbf{r})$ is regularized by a Gaussian smearing kernel of width $R_0$, $g_{R_0}(\mathbf{r}) = (2\pi R_0^2)^{-3/2}\exp(-r^2/(2R_0^2))$, so that gravitational fluctuations couple locally to the smeared density with a flat power spectrum $S_{\mathrm{Markov}}(\omega) \equiv 1$ to arbitrarily high frequencies. Because white noise injects unbounded momentum diffusion across all frequencies, it induces continuous stochastic acceleration of atomic nuclei and charged protons.
@@ -254,7 +254,7 @@ where the step sum models discrete vortex depinning jumps at times $t_k$.
 
 To illustrate the scale of this effect at $f_0 = 100\,\mathrm{Hz}$ over $24\,\mathrm{h}$, Fig.~\ref{fig:ch10_flux_dynamics}(a) evaluates three representative parameter sets: heavy vortex trapping with jumps ($\kappa = 1/2$, $\eta_v = 0.15$, $S = 0.008$) yields $|\delta f_0(24\,\mathrm{h})| = \pThOneDriftHi\,\mathrm{mHz}$; moderate creep ($\kappa = 1/2$, $\eta_v = 0.03$, $S = 0.004$) yields $\pThOneDriftMod\,\mathrm{mHz}$; and a clean zero-field-cooled (ZFC) Type-I Meissner sphere ($\kappa = 1$, $\eta_v = 10^{-4}$, $S = 0.002$) lowers drift to $\pThOneDriftZfc\,\mu\mathrm{Hz}$. Comparing $\delta f_0(t)$ against $\ln t$ after FC and ZFC cooldowns provides a direct experimental diagnostic of vortex creep.
 
-\subsection{Super-Thermal Motion from $1/f$ Flux Noise}
+\subsection{Super-Thermal Motion from \texorpdfstring{$1/f$}{1/f} Flux Noise}
 \label{sec:ch10_flux_heating}
 
 Magnetic-flux fluctuations in coils and superconducting walls typically follow a one-sided $1/f^\alpha$ power spectral density (PSD) $S_\Phi(f) = A_\Phi^2 / f^\alpha$ ($\alpha \approx 0.8\text{--}1.0$, illustrative amplitude $A_\Phi = 3\text{--}300\,\mu\Phi_0/\sqrt{\mathrm{Hz}}$ at $1\,\mathrm{Hz}$). Through the force-to-flux transduction coefficient $\chi_F = |\partial F_z / \partial \Phi|$ (illustrative value $\chi_F = 1.2\times 10^3\,\mathrm{N/Wb}$ for the millimeter-scale $0.43\,\mathrm{mg}$ levitated magnet of Fuchs \emph{et~al.}~\cite{Fuchs2024}), flux noise generates a one-sided force PSD $S_{FF}^{(1),\mathrm{flux}}(f_0) = \chi_F^2 S_\Phi(f_0)$. By harmonic-oscillator equipartition $\langle x^2 \rangle = S_{FF}^{(1)}(f_0) / (4 M^2 \gamma_m \omega_0^2)$ with $\gamma_m = \omega_0/Q$:
@@ -267,7 +267,7 @@ which reproduces the thermal fluctuation--dissipation theorem $S_{FF}^{(1),\math
 
 Figure~\ref{fig:ch10_flux_dynamics}(b) shows illustrative curves for the $0.43\,\mathrm{mg}$ levitated magnet of Fuchs \emph{et~al.}~\cite{Fuchs2024} at bath temperature $T_{\mathrm{env}} = 15\,\mathrm{mK}$ and $Q = 10^6$: choosing $A_\Phi = 300\,\mu\Phi_0/\sqrt{\mathrm{Hz}}$ at $100\,\mathrm{Hz}$ gives $T_{\mathrm{eff}} = \pThOneTeffHi\,\mathrm{mK}$, and $80\,\mu\Phi_0/\sqrt{\mathrm{Hz}}$ at $27\,\mathrm{Hz}$ gives $T_{\mathrm{eff}} = \pThOneTeffLowF\,\mathrm{mK}$. By comparison, the unitary core of UPD gives $\Delta T_{\mathrm{heating}}^{\mathrm{core}} \equiv 0$, and even the optional colored gravitational-collapse extension (one-sided 1D force PSD $S_{FF}^{(1)} = \frac{1}{3}\frac{G_N \hbar}{\sqrt{\pi}\,r_{\mathrm{loc}}^3} m_A M$~\cite{Donadi2021} with $r_{\mathrm{loc}} = \ecRLocFm\,\mathrm{fm}$ and conservative $A = 144$ for Nd; average $A = 65$ gives $0.48\,\mu\mathrm{K}$) yields at most $\Delta T_{\mathrm{coll}} = \pThOneDtChThree\,\mu\mathrm{K}$---more than five orders of magnitude below typical millikelvin flux-driven heating.
 
-\subsection{Surface Unpaired-Spin $1/f$ Dephasing: Static Traps vs.\ Zero-Field Hahn Echo}
+\subsection{Surface Unpaired-Spin \texorpdfstring{$1/f$}{1/f} Dephasing: Static Traps vs.\ Zero-Field Hahn Echo}
 \label{sec:ch10_surface_spins}
 
 Real metallic and superconducting surfaces carry an areal density $\sigma_s \approx 10^{17}\,\mathrm{m}^{-2}$ of unpaired electron spins ($N_s = 4\pi R^2 \sigma_s$, magnetic moment $\mu_B$) originating from native oxides and adsorbed $\mathrm{O}_2$/OH~\cite{Sendelbach2008}. Because a single spin-$1/2$ has variance $\mu_B^2$, normalizing a $1/f$ spectrum across ten frequency decades ($\int_{f_{\min}}^{f_{\max}} df/f = \ln 10^{10} \approx 23$) with thermal Zeeman polarization factor $\operatorname{sech}^2(\mu_B B / k_B T_{\mathrm{int}})$ yields the Sendelbach one-sided magnetic-moment PSD
@@ -321,7 +321,7 @@ For an $a_{\mathrm{loop}} = 100\,\mu\mathrm{m}$ single-turn pickup loop (Fig.~\r
   \label{fig:ch10_flux_dynamics}
 \end{figure}
 
-\section{Laboratory Limit of Unitary $\mathbf{\Psi}[\Sigma]$, Electromagnetic No-Go Constraints, and the Unshielded $R = 8.0\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$ QGEM Regime}
+\section{Laboratory Limit of Unitary \texorpdfstring{$\mathbf{\Psi}[\Sigma]$}{Psi[Sigma]}, Electromagnetic No-Go Constraints, and the Unshielded \texorpdfstring{$R = 8.0\,\mu\mathrm{m}$}{R = 8.0 um} \texorpdfstring{$^{208}\mathrm{Pb}$}{\textasciicircum 208Pb} QGEM Regime}
 \label{sec:ch10_unshielded_qgem}
 
 We now connect the cryogenic solid-state budget directly to the terrestrial laboratory limit of UPD's unitary core, derive two electromagnetic no-go constraints on free-fall QGEM geometry, and identify the unshielded zero-field $^{208}\mathrm{Pb}$ sweet spot.
@@ -606,7 +606,7 @@ Requiring $I \ge I_{\mathrm{Hall}}$ from a maximal $1\,\mathrm{bit}$ initial cor
 
 Equation~\eqref{eq:ch10_dpi_bound} eliminates classical past-only hidden-variable transport through turbulent quasar plasmas by roughly ten orders of magnitude, showing that any local reformulation of Bell correlations cannot rely on classical past-only memory propagated across cosmological distances.
 
-\section{Local ($v \le c_0$) Two-Boundary Bell Measure and 3D Beltrami Helicity}
+\section{Local (\texorpdfstring{$v \le c_0$}{v <= c\_0}) Two-Boundary Bell Measure and 3D Beltrami Helicity}
 \label{sec:ch10_two_boundary}
 
 Because the path-contour master functional $\mathbf{\Psi}[\Sigma]$ is defined by a stationary-action principle over entire spacetime histories rather than unidirectional Markovian forward evolution, it invites comparison with two-boundary variational formulations of quantum mechanics~\cite{Schulman1997,WhartonArgaman2020}, in which both initial preparation and final measurement settings act as local boundary conditions on spacetime paths propagating at speeds $v \le c_0$.
@@ -726,12 +726,12 @@ Positivity, Hall info $I_{\mathrm{2B}}$, and quasar loss & $\min\rho_{\mathrm{2B
 \end{tabular}}
 \end{table}
 
-\section{Microscopic Immunity, Macroscopic $^{208}\mathrm{Pb}$ Bell Cutoff, and $4\times 4$ QGEM Density-Matrix Dynamics}
+\section{Microscopic Immunity, Macroscopic \texorpdfstring{$^{208}\mathrm{Pb}$}{\textasciicircum 208Pb} Bell Cutoff, and \texorpdfstring{$4\times 4$}{4 x 4} QGEM Density-Matrix Dynamics}
 \label{sec:ch10_cutoff_bmv}
 
 We now connect both halves of this chapter by tracing the optional gravitational-collapse rate $\Gamma_{\mathrm{coll}}$ across more than sixty orders of magnitude---from loophole-free microscopic Bell tests to the unshielded zero-field $R = 8.0\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$ free-fall protocol---and solving the $4\times 4$ bipartite density-matrix evolution for Wootters concurrence and Horodecki CHSH nonlocality~\cite{Bose2017,Marletto2017}.
 
-\subsection{Sixty-Decade Microscopic Immunity vs.\ Macroscopic Unshielded $^{208}\mathrm{Pb}$ Bell Cutoff}
+\subsection{Sixty-Decade Microscopic Immunity vs.\ Macroscopic Unshielded \texorpdfstring{$^{208}\mathrm{Pb}$}{\textasciicircum 208Pb} Bell Cutoff}
 \label{sec:ch10_micro_macro_cutoff}
 
 Under independent per-arm Markovian dephasing at total rate $\Gamma_{\mathrm{tot}} = \Gamma_{\mathrm{coll}} + \Gamma_{\mathrm{env}}$, single-arm off-diagonal coherence decays as $V(t) = e^{-\Gamma_{\mathrm{tot}} t}$. For a maximally entangled state distributed across $n$ macroscopic arms ($n = 1$ for a hybrid spin--sphere Bell pair, $n = 2$ for a dual-sphere Bell pair, and $n = 3$ for a three-sphere GHZ state), the Bell and Mermin parameters decay exponentially as
@@ -776,7 +776,7 @@ $25\,\mathrm{kDa}$ molecules~\cite{Fein2019} ($7.6\,\mathrm{ms}$) & $\bellGammaF
 \end{tabular}}
 \end{table}
 
-\subsection{Four-by-Four Density-Matrix Wootters Concurrence and Horodecki CHSH for the Unshielded $^{208}\mathrm{Pb}$ QGEM Fork}
+\subsection{Four-by-Four Density-Matrix Wootters Concurrence and Horodecki CHSH for the Unshielded \texorpdfstring{$^{208}\mathrm{Pb}$}{\textasciicircum 208Pb} QGEM Fork}
 \label{sec:ch10_qgem_exact_4x4}
 
 Finally, we solve the open-system $4\times 4$ bipartite density-matrix dynamics of the unshielded zero-field $R = 8.0\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$ QGEM protocol ($d = 16\,\mu\mathrm{m}$, $D = 200\,\mu\mathrm{m}$, $B_{\mathrm{ff}} = 0$, $B_{\mathrm{res}} \le \pThOneFlagBres\,\mathrm{nT}$, $t_\pi = \pThOneFlagTpi\,\mathrm{ms}$, $\omega_{\mathrm{QGEM}} = 2.411\times 10^4\,\mathrm{rad\,s}^{-1}$)~\cite{Bose2017,Marletto2017}.

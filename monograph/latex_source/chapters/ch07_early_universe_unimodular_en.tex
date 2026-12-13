@@ -17,7 +17,7 @@ Cosmological observations of the CMB temperature and polarization anisotropies e
 \end{enumerate}
 Both pathways produce the universal Starobinsky--Higgs plateau potential, whose dimensionless spectral predictions $(n_s, r, \alpha_s)$ characterize this entire plateau universality class rather than being unique to UPD.
 
-\subsection{Induced $R+R^2$ Effective Action and Jordan-to-Einstein Frame Transformation}
+\subsection{Induced \texorpdfstring{$R+R^2$}{R+R\textasciicircum 2} Effective Action and Jordan-to-Einstein Frame Transformation}
 \label{sec:ch7_inf_ode}
 
 Integrating out quantum matter and holonomy modes propagating in a curved background metric $g_{\mu\nu}$ through the Schwinger proper-time heat-kernel representation of Chapter~\ref{ch:emergent_gravity_wep} yields an effective action organized by the Seeley--DeWitt coefficients $a_n(x)$~\cite{BirrellDavies1982,Vassilevich2003}:
@@ -135,7 +135,7 @@ Whenever $\xi \gg 1$ and $\xi\chi^2/M_{\mathrm{Pl,red}}^2 \gtrsim \mathcal{O}(1)
 establishing functional identity with Eq.~\eqref{eq:ch7_inf_vphi} upon setting $M^2 = \lambda_{\mathrm{eff}}M_{\mathrm{Pl,red}}^2/(3\xi^2)$, i.e.\ $\alpha_{\mathrm{eff}} = (M_{\mathrm{Pl,red}}/M)^2 = 3\xi^2/\lambda_{\mathrm{eff}}$.
 \end{proof}
 
-\subsection{Slow-Roll Hierarchy, Full $N_e$ Matching, and Analytic vs.\ RK45 Cross-Check}
+\subsection{Slow-Roll Hierarchy, Full \texorpdfstring{$N_e$}{N\_e} Matching, and Analytic vs.\ RK45 Cross-Check}
 \label{sec:ch7_inf_slowroll}
 
 On a spatially flat Friedmann--Lema\^{i}tre--Robertson--Walker (FLRW) Einstein-frame background $d\tilde{s}^2 = -dt^2 + a^2(t)d\mathbf{x}^2$, the homogeneous scalaron obeys the coupled Klein--Gordon and Friedmann system
@@ -229,7 +229,7 @@ At $N_* = 60$, the familiar leading-order plateau formulas yield $n_s^{\mathrm{L
 \end{enumerate}
 \end{workedderivation}
 
-\subsection{Coupled Boltzmann Gravitational Reheating and Full $N_*$ Matching}
+\subsection{Coupled Boltzmann Gravitational Reheating and Full \texorpdfstring{$N_*$}{N\_*} Matching}
 \label{sec:ch7_reheating}
 
 A quantitative confrontation of Eq.~\eqref{eq:ch7_inf_vphi} with high-precision CMB polarization surveys requires fixing the pivot e-fold number $N_*$ dynamically from the post-inflationary reheating history rather than treating $N_* \in [50, 60]$ as a free interval. Once the scalaron crosses $\phi_{\mathrm{end}}$ and enters the potential minimum at $\phi = 0$, expanding Eq.~\eqref{eq:ch7_inf_vphi} for $|\phi| \ll M_{\mathrm{Pl,red}}$ gives the harmonic oscillator potential
@@ -352,7 +352,62 @@ $60$ & $\pSixteenNsSixty$ & $0.96667$ & $\pSixteenRSixty$ & $0.00333$ & $\pSixte
 \label{fig:ch7_inflation}
 \end{figure}
 
-\subsection{The $10.73$-Order One-Loop Amplitude Shortfall and Three Boundary Mechanisms}
+\begin{remark}[Acoustic-Peak Protection, Exact Mukhanov--Sasaki + CAMB Audit, and Low-$\ell$ $SO(10)$ Bounds]
+\label{rem:ch7_preinf_so10_peaks}
+Theorem~\ref{thm:ch2_gauge_ds_corridor} (Chapter~\ref{ch:emergent_gravity_wep}) constrains how any pre-inflationary gauge-dominated $SO(10)$ epoch ($A_1^{\mathrm{eff}} = -32.78 < 0$) joins onto the Starobinsky plateau $H_{\mathrm{plateau}} = M_{\mathrm{Pl,red}}/\sqrt{48\alpha_R} = 1.485\times 10^{13}\,\mathrm{GeV}$. Because tensor ghost-freedom forces $SO(10) \to \mathrm{SM}$ symmetry breaking strictly above $H_{\min} = \sqrt{|A_1|}\,H_{\mathrm{plateau}} = 8.50\times 10^{13}\,\mathrm{GeV} = 5.68\,H_{\mathrm{inf}}(N=55)$, all CMB acoustic peaks ($\ell_1 = 220$ through $\ell_8$, $\ell \in [30, 2000]$) exit the horizon deep inside the Standard Model ($A_1 = +1$) plateau, while in the pre-transition corridor the Jordan-frame tensor power spectrum obeys the exact saturation law (verified in Lean~4.36.0, Appendix~\ref{app:sec_lean4}):
+\begin{equation}
+  P_T(H) \;=\; \frac{H^2}{\pi^2\bigl(c_1 + 24\alpha_R H^2\bigr)}
+  \;=\; \frac{1}{24\pi^2\alpha_R}\cdot\frac{1}{1 - (H_{\min}/H)^2}
+  \qquad (c_1 < 0,\; H > H_{\min}),
+  \label{eq:ch7_preinf_tensor}
+\end{equation}
+saturating cleanly without UV divergence at $P_T^{\mathrm{plateau}} = (24\pi^2\alpha_R)^{-1} = 7.54\times 10^{-12} \approx A_s r$ for $H \gg H_{\min}$ with exact primordial low-$k$ enhancement $1.333\times\text{--}1.800\times$ across $H_{\mathrm{SB}}/H_{\min} \in [1.5, 2.0]$.
+
+Integrating the full $100$-mode Mukhanov--Sasaki scalar and tensor ODEs ($v_k'' + (k^2 - z''/z)v_k = 0$, $\mu_k'' + (k^2 - a''/a)\mu_k = 0$) from Bunch--Davies sub-horizon initialization and convolving directly with exact relativistic CAMB Boltzmann transfer matrices ($\ell = 2\text{--}2000$, verified to $3.5\times 10^{-4}$ at $\ell = 2$) across a full two-dimensional $(N_{\mathrm{SB}}, w_N)$ grid ($w_N \in [0.35, 1.00]$; Table~\ref{tab:ch7_so10_camb} and Fig.~\ref{fig:ch7_so10_lowell_camb}) establishes four quantitative results:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Microscopic transition-width scaling and 2D $(N_{\mathrm{tot}}, w_N)$ Planck~2018 bound:} In a de~Sitter spinodal or waterfall $SO(10) \to \mathrm{SM}$ roll driven by a GUT Higgs tachyonic curvature $\eta_m \equiv |m_{\mathrm{eff}}^2|/H_{\mathrm{SB}}^2$, the homogeneous condensate grows as $\exp(\lambda_+ N)$ with $\lambda_+ = \sqrt{9/4 + \eta_m} - 3/2$, giving the characteristic transition e-fold width
+  \begin{equation}
+    w_N^{\mathrm{roll}}(\eta_m) \;=\; \frac{1}{\sqrt{9/4 + \eta_m} - 3/2},
+  \end{equation}
+  which maps GUT waterfall curvatures $\eta_m \in [3, 16]$ onto $w_N \in [\vTwoSixSpinWSixteen, \vTwoSixSpinWThree]$ ($\eta_m = 10 \implies w_N = \vTwoSixSpinWTen$ fiducial; $w_N \to 1/3$ is the ultra-slow-roll wall $\min\epsilon_2 = -2/w_N = -6$, while $\eta_m = 3 \implies w_N = \vTwoSixSpinWThree$ lies slightly above the scanned $[0.35, 1.00]$ grid). Because the low-$\ell$ TT response depends sensitively on $w_N$ (at fixed $N_{\mathrm{tot}} = \vTwoSixCambOptNtot$, $\gamma_{\mathrm{SB}} = 1.50$: $\Delta(-2\ln\mathcal{L}) = \vTwoSixCambSensOneFiveWThirtyFiveLL$ with a $\vTwoSixCambSensOneFiveWThirtyFivePeak\times$ near-USR scalar spike at $w_N = 0.35$; $\vTwoSixCambSensOneFiveWFiftyLL$ at $w_N = 0.50$; $\vTwoSixCambSensOneFiveWSeventyLL$ at $w_N = 0.70$; and $\vTwoSixCambSensOneFiveWOneHundredLL$ at $w_N = 1.00$; Table~\ref{tab:ch7_so10_camb}), scanning the 2D plane at fixed $\gamma_{\mathrm{SB}} = 1.75$ under the $\operatorname{sech}^2$ transition ansatz yields a U-shaped Planck~95\%~CL ($\Delta(-2\ln\mathcal{L}) = +4.0$) boundary $N_{\mathrm{tot}}^{\min}(w_N) = \vTwoSixCambNminWThirtyFive$ ($w_N = 0.35$), $\vTwoSixCambNminWFifty$ ($w_N = 0.50$), $\vTwoSixCambNminWSeventy$ ($w_N = 0.70$), and $\vTwoSixCambNminWOneHundred$ ($w_N = 1.00$). For unknown $w_N \in [0.35, 1.00]$, the \emph{profile lower bound} excluded by Planck~2018 is therefore the minimum of this U-curve, $N_{\mathrm{tot}} \gtrsim \vTwoSixCambNminProfile$ (at fixed $\gamma_{\mathrm{SB}} = 1.75$, $\operatorname{sech}^2$ ansatz), whereas $N_{\mathrm{tot}} \ge \vTwoSixCambNminSuff$ (the maximum of the U-curve across $w_N \in [0.35, 1.00]$) is a \emph{width-independent sufficient condition} for Planck~95\%~CL consistency.
+  \item \emph{Statistical honesty on low-$\ell$ TT consistency:} Evaluated with the $f_{\mathrm{sky}} = 0.86$ Gamma/Wishart approximation on published Planck~2018 PR3 Commander low-$\ell$ TT bandpowers ($\ell = 2\text{--}29$, an analytical surrogate rather than the pixel-based Blackwell--Rao likelihood), the fiducial $w_N = 0.50$, $N_{\mathrm{tot}} = \vTwoSixCambOptNtot$ benchmark lowers $D_2^{TT}$ by $-\vTwoSixCambOptDropPct\%$ ($\vTwoSixCambDTwoPure \to \vTwoSixCambOptDTwo\,\mu\mathrm{K}^2$) with $\Delta(-2\ln\mathcal{L}) = \vTwoSixCambOptDLogL$ (and $\vTwoSixCambEdgeDLogL$ at $N_{\mathrm{tot}} = \vTwoSixCambEdgeNtot$). Accounting for the three transition parameters $(N_{\mathrm{SB}}, \gamma_{\mathrm{SB}}, w_N)$ gives $\Delta\mathrm{AIC} = \vTwoSixCambOptDAIC > 0$ ($\Delta\mathrm{AIC} \in [+5.0, +5.7]$ along the optimal trough across $w_N \in [0.50, 1.00]$); the pre-inflationary transition is therefore \emph{consistent with} Planck low-$\ell$ TT within cosmic variance, with \emph{no statistically significant preference} over pure Starobinsky inflation.
+  \item \emph{Exact tensor saturation and complete acoustic-peak protection:} Numerical Mukhanov--Sasaki $P_T(10^{-5}\,\mathrm{Mpc}^{-1})/P_T^{\mathrm{pure}}$ reproduces Eq.~\eqref{eq:ch7_preinf_tensor} to $< 0.2\%$ ($\vTwoSixCambExclPt\times$ vs.\ $\vTwoSixCambExclPtAn\times$, $\vTwoSixCambEdgePt\times$ vs.\ $\vTwoSixCambEdgePtAn\times$, $\vTwoSixCambTensPt\times$ vs.\ $\vTwoSixCambTensPtAn\times$), while across all acoustic peaks $\ell_1 = 220\text{--}\ell_8 = 2000$ the maximum temperature shift stays $\le \vTwoSixCambMaxShiftAllowed$ for Planck-allowed benchmarks ($\le \vTwoSixCambMaxShiftAll$ across all four fiducial benchmarks including excluded $N_{\mathrm{tot}} = \vTwoSixCambExclNtot$).
+  \item \emph{Dual LiteBIRD $B$-mode forecast (mission target vs.\ idealized ceiling):} Because the $z_{\mathrm{reio}} \approx 7.7$ reionization $B$-mode kernel peaks at $k \sim (3\text{--}10)\times 10^{-4}\,\mathrm{Mpc}^{-1}$, any transition allowed by Planck low-$\ell$ TT ($k_{\mathrm{SB}} \lesssim 6.5\times 10^{-5}\,\mathrm{Mpc}^{-1}$) leaves LiteBIRD observing the clean Starobinsky $B$-mode spectrum ($r_{\mathrm{MS}} = \vTwoSixCambR$, $n_{s,\mathrm{MS}} = \vTwoSixCambNs$): under the published LiteBIRD full-mission target $\delta r \lesssim 10^{-3}$ including Galactic foreground cleaning and instrumental systematics~\cite{LiteBIRD2023}, this corresponds to a realistic $\mathrm{SNR}_{\mathrm{mission}} \approx r/\delta r = \vTwoSixCambLbRealistic\sigma$ ($3\text{--}4\sigma$) detection (versus an idealized foreground- and systematics-free noise+lensing-only Fisher ceiling of $\mathrm{SNR}_{2\text{--}10} = \vTwoSixCambLbReioIdeal$, $\mathrm{SNR}_{30\text{--}150} = \vTwoSixCambLbRecoIdeal$, total $\mathrm{SNR}_{\mathrm{ideal}} = \vTwoSixCambLbTotIdeal\sigma$), whereas a $> 9\%$ reionization $B$-mode excess at $\ell = 2$ ($N_{\mathrm{tot}} \le \vTwoSixCambExclNtot$) is already excluded by Planck low-$\ell$ TT.
+\end{enumerate}
+\end{remark}
+
+\begin{table}[!htbp]
+\centering
+\caption[Exact Mukhanov--Sasaki + CAMB 2D $(N_{\mathrm{tot}}, w_N)$ audit of the pre-inflationary $SO(10) \to \mathrm{SM}$ transition]{Exact Mukhanov--Sasaki + CAMB Boltzmann audit ($N_* = 55$, $r_{\mathrm{MS}} = \vTwoSixCambR$, $n_{s,\mathrm{MS}} = \vTwoSixCambNs$) versus Planck~2018 PR3 Commander low-$\ell$ TT ($f_{\mathrm{sky}} = 0.86$ Gamma approximation, $\ell = 2\text{--}29$): (top) four fiducial $w_N = 0.50$ ($\eta_m = 10$) benchmarks; (bottom) explicit transition-width sensitivity across $w_N \in \{0.35, 0.50, 0.70, 1.00\}$ and width-dependent 95\%~CL thresholds $N_{\mathrm{tot}}^{\min}(w_N)$ at $\gamma_{\mathrm{SB}} = 1.75$ ($\operatorname{sech}^2$ ansatz): profile lower bound $N_{\mathrm{tot}} \ge \vTwoSixCambNminProfile$ and width-independent sufficient condition $N_{\mathrm{tot}} \ge \vTwoSixCambNminSuff$ across $w_N \in [0.35, 1.00]$.}
+\label{tab:ch7_so10_camb}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$SO(10)\to\mathrm{SM}$ Benchmark ($w_N = 0.50$) & $N_{\mathrm{tot}}$ & $k_{\mathrm{SB}}$ [$\mathrm{Mpc}^{-1}$] & $P_T(10^{-5})/P_T^{\mathrm{pure}}$ (An.) & $D_2^{TT}$ [$\mu\mathrm{K}^2$] & $\Delta(-2\ln\mathcal{L}_{TT})$ ($\Delta\mathrm{AIC}$) & $\max|\Delta D_\ell^{TT}/D_\ell|_{220\text{--}2000}$ & $BB_{\ell=2}/BB^{\mathrm{pure}}$ \\
+\midrule
+Pure Starobinsky ($N_{\mathrm{tot}} \ge 65$) & $\ge 65$ & $< 10^{-5}$ & $1.000$ ($1.000$) & $\vTwoSixCambDTwoPure$ & $0.00$ ($0.00$) & $0$ & $1.000\times$ \\
+$H_{\mathrm{SB}} = 1.50\,H_{\min}$ (consistent) & $\vTwoSixCambOptNtot$ & $\vTwoSixCambOptKsb$ & $\vTwoSixCambOptPt$ ($\vTwoSixCambOptPtAn$) & $\vTwoSixCambOptDTwo$ & $\vTwoSixCambOptDLogL$ ($\vTwoSixCambOptDAIC$) & $\vTwoSixCambOptShift$ & $\vTwoSixCambOptBBTwo\times$ \\
+$H_{\mathrm{SB}} = 1.75\,H_{\min}$ ($2\sigma$ edge) & $\vTwoSixCambEdgeNtot$ & $\vTwoSixCambEdgeKsb$ & $\vTwoSixCambEdgePt$ ($\vTwoSixCambEdgePtAn$) & $\vTwoSixCambEdgeDTwo$ & $\vTwoSixCambEdgeDLogL$ ($\vTwoSixCambEdgeDAIC$) & $\vTwoSixCambEdgeShift$ & $\vTwoSixCambEdgeBBTwo\times$ \\
+$H_{\mathrm{SB}} = 2.00\,H_{\min}$ (TT excluded) & $\vTwoSixCambTensNtot$ & $\vTwoSixCambTensKsb$ & $\vTwoSixCambTensPt$ ($\vTwoSixCambTensPtAn$) & $\vTwoSixCambTensDTwo$ & $\vTwoSixCambTensDLogL$ (excl.) & $\vTwoSixCambTensShift$ & $\vTwoSixCambTensBBTwo\times$ \\
+$H_{\mathrm{SB}} = 1.50\,H_{\min}$ (TT excluded) & $\vTwoSixCambExclNtot$ & $\vTwoSixCambExclKsb$ & $\vTwoSixCambExclPt$ ($\vTwoSixCambExclPtAn$) & $\vTwoSixCambExclDTwo$ & $\vTwoSixCambExclDLogL$ (excl.) & $\vTwoSixCambExclShift$ & $\vTwoSixCambExclBBTwo\times$ \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Transition-Width Sensitivity Audit ($w_N = (\sqrt{9/4+\eta_m}-3/2)^{-1}$) and 2D Planck~95\%~CL Lower Bounds $N_{\mathrm{tot}}^{\min}(w_N)$ ($\gamma_{\mathrm{SB}}=1.75$):}} \\
+Width $w_N$ & $0.35$ (near-USR) & $0.40$ & $0.50$ ($\eta_m=10$) & $0.60$ & $0.70$ ($\eta_m\approx 6$) & $0.85$ & $1.00$ \\
+$\Delta(-2\ln\mathcal{L})$ at $(1.50, 62.30)$ [$\max P_\zeta/P_\zeta^{\mathrm{pure}}$] & $\vTwoSixCambSensOneFiveWThirtyFiveLL$ [$\vTwoSixCambSensOneFiveWThirtyFivePeak\times$] & --- & $\vTwoSixCambSensOneFiveWFiftyLL$ [$\vTwoSixCambSensOneFiveWFiftyPeak\times$] & --- & $\vTwoSixCambSensOneFiveWSeventyLL$ [$\vTwoSixCambSensOneFiveWSeventyPeak\times$] & --- & $\vTwoSixCambSensOneFiveWOneHundredLL$ [$\vTwoSixCambSensOneFiveWOneHundredPeak\times$] \\
+$\Delta(-2\ln\mathcal{L})$ at $(1.75, 61.75)$ [$\max P_\zeta/P_\zeta^{\mathrm{pure}}$] & $\vTwoSixCambSensOneSevenWThirtyFiveLL$ [$\vTwoSixCambSensOneSevenWThirtyFivePeak\times$] & --- & $\vTwoSixCambSensOneSevenWFiftyLL$ [$\vTwoSixCambSensOneSevenWFiftyPeak\times$] & --- & $\vTwoSixCambSensOneSevenWSeventyLL$ [$\vTwoSixCambSensOneSevenWSeventyPeak\times$] & --- & $\vTwoSixCambSensOneSevenWOneHundredLL$ [$\vTwoSixCambSensOneSevenWOneHundredPeak\times$] \\
+\textbf{Planck~95\%~CL threshold $N_{\mathrm{tot}}^{\min}(w_N)$} & $\vTwoSixCambNminWThirtyFive$ & $\vTwoSixCambNminWForty$ & $\mathbf{\vTwoSixCambNminWFifty}$ (prof.) & $\vTwoSixCambNminWSixty$ & $\vTwoSixCambNminWSeventy$ & $\vTwoSixCambNminWEightyFive$ & $\mathbf{\vTwoSixCambNminWOneHundred}$ (suff.) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fig_ch7_so10_lowell_camb.png}
+  \caption[Exact Mukhanov--Sasaki + CAMB 2D $(N_{\mathrm{tot}}, w_N)$ audit of the pre-inflationary $SO(10)\to\mathrm{SM}$ transition]{Exact Mukhanov--Sasaki ODE and full relativistic CAMB Boltzmann audit of the pre-inflationary $SO(10)\to\mathrm{SM}$ transition (Remark~\ref{rem:ch7_preinf_so10_peaks}, Table~\ref{tab:ch7_so10_camb}): (a)~primordial scalar oscillatory dip (reaching $\vTwoSixCambOptDipMin$ near $k \approx \vTwoSixCambOptDipK\,\mathrm{Mpc}^{-1}$ followed by a far-IR bounce to $\vTwoSixCambOptPzOneE\times$ at $k = 10^{-5}\,\mathrm{Mpc}^{-1}$; dotted) and flat tensor saturation $P_T/P_T^{\mathrm{pure}} = 1.333\times, 1.485\times, 1.800\times$ (solid) at $w_N = 0.50$; (b)~low-$\ell$ CAMB $D_\ell^{TT}$ against Planck~2018 PR3 Commander ($\ell = 2\text{--}29$, $f_{\mathrm{sky}} = 0.86$ Gamma approximation), consistent at $N_{\mathrm{tot}} = \vTwoSixCambOptNtot$ ($\Delta(-2\ln\mathcal{L}) = \vTwoSixCambOptDLogL$, $\Delta\mathrm{AIC} = \vTwoSixCambOptDAIC > 0$); (c)~full 2D $(N_{\mathrm{tot}}, w_N)$ Planck~95\%~CL exclusion map at $\gamma_{\mathrm{SB}} = 1.75$ ($\operatorname{sech}^2$ ansatz), tracing $N_{\mathrm{tot}}^{\min}(w_N) \in [\vTwoSixCambNminWFifty, \vTwoSixCambNminWOneHundred]$ with profile lower bound $N_{\mathrm{tot}} \ge \vTwoSixCambNminProfile$ and width-independent sufficient condition $N_{\mathrm{tot}} \ge \vTwoSixCambNminSuff$ across $w_N \in [0.35, 1.00]$ above the USR wall $w_N = 1/3$; (d)~primordial $B$-mode spectrum versus LiteBIRD (realistic mission target $\delta r \lesssim 10^{-3} \implies \vTwoSixCambLbRealistic\sigma$; acoustic-peak TT shift $\le \vTwoSixCambMaxShiftAllowed$ across allowed benchmarks).}
+  \label{fig:ch7_so10_lowell_camb}
+\end{figure}
+
+\subsection{The \texorpdfstring{$10.73$}{10.73}-Order One-Loop Amplitude Shortfall and Three Boundary Mechanisms}
 \label{sec:ch7_inf_amplitude}
 
 Although the dimensionless plateau geometry fixes $(n_s, r, \alpha_s)$ independently of the quadratic stiffness $\alpha$, matching the observed scalar fluctuation amplitude $A_s = 2.100\times 10^{-9}$~\cite{Planck2018Inf} uncovers a sharp perturbative hierarchy in pure one-loop $R^2$ gravity. For the Standard Model field content ($N_s = 4$ real Higgs components, $N_{\mathrm{Weyl}} = 45$ Weyl fermions, $N_v = 12$ massless gauge bosons), the perturbative one-loop conformal trace-anomaly coefficient is determined directly by the curved-spacetime heat kernel~\cite{BirrellDavies1982,Vassilevich2003}:
@@ -552,7 +607,7 @@ corresponding to $M_{\mathrm{rem}} = \pSeventeenMremKg\,\mathrm{kg} = \pSeventee
 
 Two structural pathologies attach to this baseline Hayward geometry and directly motivate the strong-field construction of Chapter~\ref{ch:regular_black_holes_qnm}: first, the Hayward effective anisotropic fluid violates the Dominant Energy Condition (DEC) beyond $r > 2^{1/3} R_* \approx 1.26\,R_*$; second, for macroscopic black holes ($M \gg M_{\mathrm{rem}}$), Hayward retains a non-degenerate inner Cauchy horizon with surface gravity $\kappa_- \sim c^2/\ell_0$, exposing the interior to exponential Poisson--Israel mass inflation. Both pathologies are eliminated constructively in Chapter~\ref{ch:regular_black_holes_qnm} via the smooth $C^\infty$ extremal (triple-root) core geometry ($\kappa_- \equiv 0$, global WEC+NEC+DEC compliance) and its regular spinning Kerr core extension.
 
-\section{Big Bang Nucleosynthesis and the Cosmological $^7\mathrm{Li}$ Audit}
+\section{Big Bang Nucleosynthesis and the Cosmological \texorpdfstring{$^7\mathrm{Li}$}{\textasciicircum 7Li} Audit}
 \label{sec:ch7_bbn}
 
 Big Bang Nucleosynthesis ($T \simeq 1\,\mathrm{MeV}$ down to $0.01\,\mathrm{MeV}$, cosmic time $t \simeq 1\text{--}10^3\,\mathrm{s}$) provides one of the sharpest quantitative tests of early-universe gravitation, constraining departures of the cosmological gravitational coupling $G_{\mathrm{cosmo}}/G_N$, the effective number of relativistic neutrino species $N_{\mathrm{eff}}$, and any early dark-energy component to sub-percent precision~\cite{Pitrou2018,Fields2020,PDG2024}.
@@ -638,7 +693,7 @@ The primordial helium mass fraction $Y_p \equiv 4 n_{^4\mathrm{He}}/n_b$ is gove
   Equivalently, comparing Eq.~\eqref{eq:ch7_bbn_hubble} against a shift $\Delta N_{\mathrm{eff}}$ in effective neutrino species at $g_* = 10.75$ establishes the correspondence $\Delta N_{\mathrm{eff}}^{\mathrm{eq}} \simeq (g_*/1.75)\,(\Delta G/G) \simeq 6.14\,(\Delta G/G)$, giving $\Delta Y_p \simeq 0.0135\,\Delta N_{\mathrm{eff}}^{\mathrm{eq}} \simeq +0.083\,(\Delta G/G)$. Meanwhile, residual deuterium survives because its destruction channels $d(p,\gamma)^3\mathrm{He}$, $d(d,n)^3\mathrm{He}$, and $d(d,p)t$ freeze out when their thermal rates drop below $H(T)$, producing the sharp baryon-meter scaling $\mathrm{D/H} \propto \eta^{-1.6}(G_{\mathrm{cosmo}}/G_N)^{0.4}$ (a slower expansion allows slightly more complete deuterium burning and hence slightly lowers $\mathrm{D/H}$). At $\eta_{10} = \pEighteenEtaTen$, mass-$7$ synthesis proceeds dominantly ($\sim 95\%$) through radiative capture $^3\mathrm{He}(\alpha,\gamma)^7\mathrm{Be}$, whose product converts to $^7\mathrm{Li}$ via electron capture long after BBN ends, while direct $^3\mathrm{H}(\alpha,\gamma)^7\mathrm{Li}$ contributes only $\sim 5\%$~\cite{Pitrou2018,Fields2020}.
 \end{enumerate}
 
-\subsection{Reconciliation with Chapter~\ref{ch:precision_cosmology}'s Broad Window and Calibrated BBN Network}
+\subsection{Reconciliation with \texorpdfstring{Chapter~\ref{ch:precision_cosmology}}{Chapter 6}'s Broad Window and Calibrated BBN Network}
 \label{sec:ch7_bbn_reconcile}
 
 Chapter~\ref{ch:precision_cosmology} established two distinct parameter regimes inside the $c_{13} = 0$ Einstein--Aether subspace of the covariant infrared $\mathcal{Q}_D$ phase medium:
@@ -687,7 +742,7 @@ $A(\mathrm{Li})$ (Korn+ 06) & --- & $2.750 \pm 0.019$ & $2.54 \pm 0.10$ (NGC~639
 \label{fig:ch7_bbn_lithium}
 \end{figure}
 
-\subsection{Three-Mechanism Boundary Audit of the Cosmological $^7\mathrm{Li}$ Discrepancy}
+\subsection{Three-Mechanism Boundary Audit of the Cosmological \texorpdfstring{$^7\mathrm{Li}$}{\textasciicircum 7Li} Discrepancy}
 \label{sec:ch7_lithium}
 
 Because the covariant infrared $\mathcal{Q}_D$ phase medium reproduces standard General Relativity BBN well inside observational uncertainties on $Y_p$, $\mathrm{D/H}$, and $^3\mathrm{He/H}$, it automatically inherits the long-standing $\pEighteenPrimatLiRat\times$ raw excess of \textsc{PRIMAT} $^7\mathrm{Li/H} = (\pEighteenPrimatLi \pm 0.247)\times 10^{-10}$ over the metal-poor Galactic halo Spite plateau $(1.58 \pm 0.31)\times 10^{-10}$~\cite{Sbordone2010,Fields2020}, corresponding to a unified quadrature tension of $\pEighteenPrimatLiPull\sigma$ ($\sigma_{\mathrm{quad}} = 0.396\times 10^{-10}$). Auditing three boundary mechanisms establishes sharp experimental and microphysical exclusions alongside an open astrophysical transport channel (Table~\ref{tab:ch7_li_mech}):
@@ -742,7 +797,7 @@ Stellar atomic diffusion & Halo envelope diffusion & Required $\pEighteenStReqDe
 
 The cosmological constant problem divides cleanly into two logically distinct physical questions~\cite{Weinberg1989,Ellis2011,PadillaSaltas2015}: first, why ultraviolet quantum zero-point energies of Standard Model fields do not gravitate with a Planckian density $\rho_{\mathrm{vac}}^{\mathrm{SM}} \sim M_{\mathrm{UV}}^4$; and second, what physical law governs the observed late-time dark-energy density $\rho_{\mathrm{DE}} = \pFifteenRhoDeObs\,\mathrm{J\,m}^{-3}$ ($\rho_2^{1/4} = \pFifteenRhoTwoMev\,\mathrm{meV}$) and its redshift evolution $w(z)$ confronted against precision baryon acoustic oscillations~\cite{DESIDR2,eBOSSDR16} and Type~Ia supernovae~\cite{Brout2022,DES2024,Rubin2025}.
 
-\subsection{Unimodular $\mathrm{SDiff}(\mathcal{M})$ Vacuum Decoupling and the $\Lambda_{\mathrm{int}}$ Open Boundary}
+\subsection{Unimodular \texorpdfstring{$\mathrm{SDiff}(\mathcal{M})$}{SDiff(M)} Vacuum Decoupling and the \texorpdfstring{$\Lambda_{\mathrm{int}}$}{Lambda\_int} Open Boundary}
 \label{sec:ch7_unimodular}
 
 Under the double quartic fakeon propagator $G_{\mathrm{LW}}^{(2)}(k) = [k^2(1 + s_{\min}^2 k^4)^2]^{-1}$ ($N_G = \pFifteenNG$, $s_{\min} = \pFifteenSmin\,\mathrm{m}^2$, $M_{\mathrm{UV}} = \pFifteenMuvGeV\,\mathrm{GeV}$), the ultraviolet vacuum energy integral is ultraviolet finite and governed by the exact Mellin moment
@@ -984,7 +1039,7 @@ Ext.\ BW DESI fit ($\pFifteenOptFvZero$) & $1$ & \textbf{No (fit)} & $\pFifteenO
 \label{fig:ch7_unimodular_desi}
 \end{figure}
 
-\section{Dual CMB-S4 Closures of $\xi_\Theta$ and $\Omega_1/\Omega_b$, Singlet $\Phi_R$ Higgs Criticality, and P-ACT-LB}
+\section{Dual CMB-S4 Closures of \texorpdfstring{$\xi_\Theta$}{xi\_Theta} and \texorpdfstring{$\Omega_1/\Omega_b$}{Omega\_1/Omega\_b}, Singlet \texorpdfstring{$\Phi_R$}{Phi\_R} Higgs Criticality, and P-ACT-LB}
 \label{sec:sa_condensate_mpc}
 
 In Chapter~\ref{ch:precision_cosmology} (and audited in Chapter~\ref{ch:objections_falsification}), the cosmic condensate-to-baryon ratio $\Omega_1/\Omega_b = 5.364$ (matching Planck's $\omega_c/\omega_b$~\cite{Planck2018}) entered as an empirical cosmological input, while the pure-Standard-Model Higgs Multiple-Point Criticality (MPC) prediction at $\mu_{\mathrm{floor}} = M_{\mathrm{Pl}}/2$ carried a $4.17\%$ offset in $m_H$~\cite{FroggattNielsen1995,Buttazzo2013}. We now close both boundaries dynamically inside the single-action inflationary and reheating history, and show how CMB-S4 and LiteBIRD distinguish the two extensions addressing the blue P-ACT-LB spectral-index pull~\cite{ACTDR6,LiteBIRD2023}.
@@ -1016,7 +1071,7 @@ Tracking the infrared phase-condensate modulus $\phi$ (governing the entropic $\
   \item \emph{Pure conformal over-damping exclusion:} Conversely, setting conformal coupling $\xi_\Theta = 1/6$ throughout all $N_* = 56.5$ e-folds over-damps the classical misalignment field from $\phi_0 = M_{\mathrm{Pl,red}}$ by a factor $\VTwoTwoConfDeficit$ (matching $\Omega_1/\Omega_b = 5.364$ from $\phi_0 = M_{\mathrm{Pl,red}}$ requires effective curvature damping at $\xi_\Theta = \FTwoXiDampMPl$, or conformal damping lasting only the final $\VTwoTwoConfNDamp$ e-folds).
 \end{enumerate}
 
-\subsection{Two Complete CMB-S4-Distinguishable Closures of $\xi_\Theta$ and $\Omega_1/\Omega_b = 5.364$}
+\subsection{Two Complete CMB-S4-Distinguishable Closures of \texorpdfstring{$\xi_\Theta$}{xi\_Theta} and \texorpdfstring{$\Omega_1/\Omega_b = 5.364$}{Omega\_1/Omega\_b = 5.364}}
 \label{sec:sa_dual_condensate_branches}
 
 The shift-symmetry obstruction is broken naturally once the infrared phase $\Theta$ is recognized as the Goldstone angle of its microscopic complex Bose condensate $\Psi_1(x) = \frac{1}{\sqrt{2}}\rho(x)\,e^{i\Theta(x)/f_\Theta}$ (the identical complex condensate whose radial density $\rho = |\Psi_1|^2$ generated the entropic $\cosh$-dust duality in Section~\ref{sec:sa_heat_kernel_cosh}). With quartic $O(2)$ self-coupling $\frac{1}{4}\lambda_4 |\Psi_1|^4$ and curvature coupling $\xi R |\Psi_1|^2$, the radial modulus possesses a non-vanishing one-loop beta function for $\xi(\mu)$ even when initialized at minimal ultraviolet coupling $\xi(\mu_{\mathrm{floor}}) \equiv 0$:
@@ -1072,7 +1127,7 @@ Separating variables and integrating from $\mu_0 = \mu_{\mathrm{floor}}$ (where 
 Solving for the required coupling ratio at $\xi(H_*) = \VTwoThreeRgXiTarget$ yields $\lambda_4(H_*)/\lambda_4(\mu_{\mathrm{floor}}) = (1 - 6\xi(H_*))^{5/2} \approx 0.2898$. Substituting $\ln(\mu_{\mathrm{floor}}/H_*) \approx 12.874$ into $\lambda_4(\mu_{\mathrm{floor}})^{-1} = \lambda_4(H_*)^{-1} - \frac{5}{4\pi^2}\ln(\mu_{\mathrm{floor}}/H_*)$ immediately fixes $\lambda_4(\mu_{\mathrm{floor}}) = \VTwoThreeRgLamFloor$ and $\lambda_4(H_*) = \VTwoThreeRgLamHstar$ without any fine-tuning or Landau pole below the Planck scale.
 \end{workedderivation}
 
-\subsection{Seesaw Singlet $\Phi_R$ Higgs Criticality and P-ACT-LB High-$n_s$ Discrimination}
+\subsection{Seesaw Singlet \texorpdfstring{$\Phi_R$}{Phi\_R} Higgs Criticality and P-ACT-LB High-\texorpdfstring{$n_s$}{n\_s} Discrimination}
 \label{sec:sa_mpc_act}
 
 Two remaining ultraviolet--early-universe boundaries close concurrently inside this inflationary framework:
@@ -1094,7 +1149,7 @@ Two remaining ultraviolet--early-universe boundaries close concurrently inside t
   \label{fig:sa_condensate_rg}
 \end{figure}
 
-\section{Euclidean $S^4$ Action, DESI~DR2 Bound, Coupled Weinberg Ceiling, and the Single Irreducible Global Infrared Constant $H_\infty$}
+\section{Euclidean \texorpdfstring{$S^4$}{S\textasciicircum 4} Action, DESI~DR2 Bound, Coupled Weinberg Ceiling, and the Single Irreducible Global Infrared Constant \texorpdfstring{$H_\infty$}{H\_infinity}}
 \label{sec:sa_ds4_horizon_synthesis}
 
 Having established the ultraviolet single-action closure (Chapter~\ref{ch:emergent_gravity_wep}), the dual complex-condensate relic branches (Section~\ref{sec:sa_condensate_mpc}), and covariant three-dimensional halo--void screening (Chapter~\ref{ch:precision_cosmology}), precisely one global cosmological scale remains to be audited: the late-time dark-energy density $\rho_\Lambda$ and its redshift evolution confronted against precision baryon acoustic oscillations~\cite{DESIDR2} and global quantum-gravitational boundary principles~\cite{Weinberg1987,Weinberg1989,HartleHawking1983,Padmanabhan2012}.
@@ -1142,7 +1197,7 @@ Unconstrained phantom CPL $w_0 w_a$CDM & $0.3587$ & $63.12$ & $(\FFourCplWZero,\
 \end{tabularx}}
 \end{table}
 
-\subsection{Euclidean $S^4$ Action, Holographic Equipartition, and Coupled-UPD Weinberg Ceiling}
+\subsection{Euclidean \texorpdfstring{$S^4$}{S\textasciicircum 4} Action, Holographic Equipartition, and Coupled-UPD Weinberg Ceiling}
 \label{sec:sa_s4_weinberg}
 
 Evaluating the complete ten-derivative gravitational action Eq.~\eqref{eq:sa_master_action} on the Euclidean de~Sitter four-sphere $S^4$ of radius $L_\infty = c/H_\infty$ clarifies the global status of $\Lambda$ (Fig.~\ref{fig:sa_ds4_horizon}).
@@ -1192,12 +1247,12 @@ Gravitational collapse occurs if and only if the shell reaches a turnaround poin
   \label{fig:sa_ds4_horizon}
 \end{figure}
 
-\section{Cosmological Horizon Vacuum Energy from Non-Perturbative 4D $SU(3)$ Topological Depletion}
+\section{Cosmological Horizon Vacuum Energy from Non-Perturbative 4D \texorpdfstring{$SU(3)$}{SU(3)} Topological Depletion}
 \label{sec:ch7_qcd_horizon_depletion}
 
 Section~\ref{sec:sa_s4_weinberg} established that flat-space unimodular subtraction removes the $10^{120}$ radiative zero-point energy while leaving the asymptotic de~Sitter horizon rate $H_\infty = H_0\sqrt{\Omega_\Lambda} = 1.1933\times 10^{-39}\,\mathrm{MeV}$ ($L_\infty^{\mathrm{obs}} = 1.6536\times 10^{41}\,\mathrm{fm}$) unfixed by local gravitational field equations. Here we develop the non-perturbative QCD horizon-depletion mechanism together with a first-principles Euclidean thermal-circle derivation and artifact-free double-precision GPU lattice verification showing how the composite QCD Chern--Simons 3-form and near-horizon Tolman deconfinement compress the remaining $10^{60}$ Hubble-scale hierarchy to $\mathcal{O}(1)$ within an explicitly audited $\mathcal{O}(2\pi)$ thermodynamic normalization corridor.
 
-\subsection{Smooth-$S^4$ Redshift Obstruction and Covariant Composite QCD 3-Form $C_3$}
+\subsection{Smooth-\texorpdfstring{$S^4$}{S\textasciicircum 4} Redshift Obstruction and Covariant Composite QCD 3-Form \texorpdfstring{$C_3$}{C\_3}}
 
 On the smooth Euclidean round 4-sphere $S^4$ of radius $L$, $ds_E^2 = \sin^2\theta\,d\tau_E^2 + L^2 d\theta^2 + L^2\cos^2\theta\,d\Omega_2^2$ ($\tau_E \sim \tau_E + 2\pi L$, proper radial distance $s = L\theta$ inward from the horizon $\theta = 0$), the gravitational redshift factor $\sqrt{-g_{00}} = \sin(s/L) \approx s/L$ compresses any local energy-density skin of fixed proper thickness $\xi \ll L$ into a 4-volume
 \begin{equation}
@@ -1250,7 +1305,7 @@ Near the cosmological horizon $\theta = s/L \ll 1$ of the Euclidean static patch
 In the globally $SO(5)$-invariant Euclidean Bunch--Davies vacuum on round $S^4$, every point on the sphere is geometrically equivalent and $\langle q(x) q(0)\rangle$ is homogeneous everywhere ($\xi_\chi^{\mathrm{BD}} = 0$). A physically localized Tolman depletion layer at $s \lesssim s_c$ arises specifically in the \emph{static-patch modular / thermal observer frame} defined by the causal event horizon of a timelike observer (where $\beta_{\mathrm{loc}}(s) = 2\pi s$ governs the thermal density matrix $\rho_{\mathrm{patch}} \propto e^{-K_H}$ and breaks global $SO(5)$ down to $SO(2) \times SO(3)$). Making this modular-state distinction explicit resolves the Euclidean symmetry objection cleanly.
 \end{remark}
 
-\subsection{Artifact-Free Zero-Wall FP64 GPU 4D $SU(3)$ Lattice Proof}
+\subsection{Artifact-Free Zero-Wall FP64 GPU 4D \texorpdfstring{$SU(3)$}{SU(3)} Lattice Proof}
 
 Auditing two naive inhomogeneous lattice realizations of a Tolman layer excludes both: isotropic $\Delta\beta(z)$ (which suffers a geometric $a(\beta(z))^4$ four-volume compression artifact $\xi_{\mathrm{spur}} = 0.474\,\mathrm{fm}$ under the Necco--Sommer scale relation~\cite{NeccoSommer2002}) and high-anisotropy $\gamma_0 = 10$ (which drives $\beta_s = \beta/\gamma_0 < 4$ into strong-coupling roughening), leaving direct variation of the Euclidean temporal extent $N_\tau$ at strictly homogeneous coupling $\beta_s \equiv \beta_t \equiv \beta$ as the unique artifact-free test.
 
@@ -1299,7 +1354,7 @@ Bare open causal cut (L\"uscher--Schaefer) & $a \to 0$ ($O(a)$ fit) & $-0.067 \p
   \label{fig:ch7_tolman_gpu}
 \end{figure}
 
-\subsection{Hartle--Hawking Localization, Honest $\mathcal{O}(2\pi)$ Corridor, and Optional Non-Phantom Accretion Branch}
+\subsection{Hartle--Hawking Localization, Honest \texorpdfstring{$\mathcal{O}(2\pi)$}{O(2pi)} Corridor, and Optional Non-Phantom Accretion Branch}
 
 Because $f_L$ is an unconstrained classical superselection constant of the local covariant action~\eqref{eq:ch7_c3_action}, the on-shell Euclidean $S^4$ action $I_E^{\mathrm{on\text{-}shell}}(L) = -\pi L^2 / G = -S_{dS}(L)$ localizes the Hartle--Hawking measure $P(L) \propto \exp(+S_{dS}(L))$ onto the horizon backreaction stability boundary $L_{\max}$ with fractional dispersion $(2 S_{dS})^{-1} = 1.520\times 10^{-123}$ (matching Result~\ref{thm:sa_s4_horizon}). Balancing the un-redshifted skin deficit energy $E_{\mathrm{skin}}(L) = 4\pi L^2 \chi_{\mathrm{QCD}} \xi_\chi \propto L^2$ against gravitational horizon capacity ($\propto L^1$) yields the exact parametric law $H_\infty \propto G \chi_{\mathrm{QCD}} \xi_\chi$ across an explicitly documented $\mathcal{O}(2\pi)$ normalization corridor (Fig.~\ref{fig:ch7_tolman_gpu}(d)):
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt]

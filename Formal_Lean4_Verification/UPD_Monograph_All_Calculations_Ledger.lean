@@ -41,9 +41,9 @@ Source JSON SHA-256 Fingerprints (16-hex prefix):
   - vd_em           : 89b8f5b908312c2b  (vd_emergent_metric_response.json)
   - vd_mc           : 29f704f994c459fc  (vd_mc_sanity_audit.json)
   - casimir         : d6d113f15e2e79f2  (casimir_upd_results.json)
-  - v26_camb        : de61f7c401fc6f2b  (results_v26_so10_camb_lowell.json)
+  - v26_camb        : 76cb86cecd3dc1fa  (results_v26_so10_camb_lowell.json)
   - v26_vmd         : 11ce05c8b0a55491  (results_v26_yjunction_vmd_tov.json)
-  - v26_os          : 6c713cf796d1faaf  (results_v26_dynamical_collapse_core.json)
+  - v26_os          : 6e7bd33771c85904  (results_v26_dynamical_collapse_core.json)
 ================================================================================
 -/
 
@@ -676,7 +676,7 @@ theorem ch11_foundational_audits_and_972_macro_parity :
 -- v2.6.1 AUDITS: 2D CAMB SO(10), UNSHIFTED WALECKA RMF TOV & PADE/UV BOUNCE
 -- ============================================================================
 
-/-- Ch. 7 v2.6.1 (`results_v26_so10_camb_lowell.json`): Machine-checked consistency of reported JSON values against 2D `(N_SB, w_N)` Mukhanov-Sasaki/CAMB thresholds (`Delta_AIC > 0`, `N_tot_min_uncond > 64.0`, acoustic protection `< 1.1e-5` allowed / `< 2e-4` all, realistic LiteBIRD `> 3.5 sigma` and ideal `> 7.8 sigma`). -/
+/-- Ch. 7 v2.6.2 (`results_v26_so10_camb_lowell.json`): Machine-checked consistency of reported JSON values against 2D `(N_SB, w_N)` Mukhanov-Sasaki/CAMB thresholds (`Delta_AIC > 0`, profile lower bound `N_tot > 61.6` and width-independent sufficient threshold `N_tot > 64.0`, acoustic protection `< 1.1e-5` allowed / `< 2e-4` all, realistic LiteBIRD `> 3.5 sigma` and ideal `> 7.8 sigma`). -/
 theorem v26_camb_so10_2d_scan_audit :
     (ExactQ.lt (ExactQ.mk (241) 250 (by decide)) (ExactQ.mk (9649) 10000 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (9649) 10000 (by decide)) (ExactQ.mk (483) 500 (by decide))) ∧
@@ -691,6 +691,7 @@ theorem v26_camb_so10_2d_scan_audit :
     (ExactQ.lt (ExactQ.mk (60) 1 (by decide)) (ExactQ.mk (17333) 250 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (6169) 100 (by decide)) (ExactQ.mk (6277) 100 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (6277) 100 (by decide)) (ExactQ.mk (6403) 100 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (308) 5 (by decide)) (ExactQ.mk (6169) 100 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (64) 1 (by decide)) (ExactQ.mk (6403) 100 (by decide))) := by
   decide
 
@@ -725,8 +726,8 @@ theorem v26_unshifted_walecka_yjunction_tov_audit :
     (ExactQ.lt (ExactQ.mk (297) 25 (by decide)) (ExactQ.mk (137) 10 (by decide))) := by
   decide
 
-/-- Ch. 8 v2.6.1 (`results_v26_dynamical_collapse_core.json`): Machine-checked consistency of reported JSON values across all 4 UV-core bounce-hypersurface trajectories and all 3 pure forward-in-time globally ghost/tachyon-free Pade trajectories (`H_0 < 0`, `A_1(R_0) > 0` GR-basin entry, `0 < a_min/a_0 < 1`, `f' > 0`, `f'' > 0`, `|C_rel| < 10^-11`). -/
-theorem v26_pade_forward_and_uv_bounce_audit :
+/-- Ch. 8 v2.6.2 (`results_v26_dynamical_collapse_core.json`, Part I): Machine-checked consistency of reported JSON values across all 4 UV-core bounce-hypersurface trajectories (`0 < a_min/a_0 < 1`, `0 < rho_b/f_b < 1`, `Hdot_b > 0`, `f' > 0`, `f'' > 0`, `|C_rel| < 10^-11`). -/
+theorem v26_uv_core_bounce_trajectories_audit :
     (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (45931) 100000 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (45931) 100000 (by decide)) (ExactQ.mk (1) 1 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (727) 2500 (by decide))) ∧
@@ -758,7 +759,11 @@ theorem v26_pade_forward_and_uv_bounce_audit :
     (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (44687) 10000 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (234709) 1250 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (231) 100 (by decide))) ∧
-    (ExactQ.lt (ExactQ.mk (8737) 10000000000000000 (by decide)) (ExactQ.mk (1) 100000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (8737) 10000000000000000 (by decide)) (ExactQ.mk (1) 100000000000 (by decide))) := by
+  decide
+
+/-- Ch. 8 v2.6.2 (`results_v26_dynamical_collapse_core.json`, Part II): Machine-checked consistency of reported JSON values across all 4 forward-in-time interpolating Pade trajectories (3 selected + 1 exact GR-consistent dust `R_0=rho_0=10, H_0=-0.60`; `H_0 < 0`, `0 < a_min/a_0 < 1`, `f' > 0`, `f'' > 0`, `|R_end-R_core|/R_core < 1%`, `|C_rel| < 10^-11`). -/
+theorem v26_pade_forward_trajectories_audit :
     (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (98) 625 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (-3) 10 (by decide)) (ExactQ.mk (0) 1 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (57747) 100000 (by decide))) ∧
@@ -768,6 +773,14 @@ theorem v26_pade_forward_and_uv_bounce_audit :
     (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (38603) 10000 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (803) 500000 (by decide)) (ExactQ.mk (1) 100 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (3913) 1000000000000000 (by decide)) (ExactQ.mk (1) 100000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (-3) 5 (by decide)) (ExactQ.mk (0) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (683) 1250 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (683) 1250 (by decide)) (ExactQ.mk (1) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (9233) 2000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (434283) 10000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (9651) 2500 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (4363) 1000000 (by decide)) (ExactQ.mk (1) 100 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (1221) 500000000000000 (by decide)) (ExactQ.mk (1) 100000000000 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (-3) 2 (by decide)) (ExactQ.mk (0) 1 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (58473) 100000 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (58473) 100000 (by decide)) (ExactQ.mk (1) 1 (by decide))) ∧
@@ -784,6 +797,23 @@ theorem v26_pade_forward_and_uv_bounce_audit :
     (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (19289) 5000 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (1857) 500000 (by decide)) (ExactQ.mk (1) 100 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (1563) 1000000000000000 (by decide)) (ExactQ.mk (1) 100000000000 (by decide))) := by
+  decide
+
+/-- Ch. 8 v2.6.2 (`results_v26_dynamical_collapse_core.json`): Machine-checked consistency of the two 21x21 interpolating Pade basin-of-attraction maps (Slice A scalaron plane `441` points: `40.6%` UV core / `51.4%` low-R / `8.0%` singularity; Slice B exact GR-consistent dust `441` points: `51.0%` UV core / `14.7%` low-R / `34.2%` singularity, `min rho_0 < 8`) and numerical global positivity bounds on `[0, 10^6]`. -/
+theorem v26_pade_2d_basin_maps_audit :
+    (ExactQ.le (ExactQ.mk (1) 2 (by decide)) (ExactQ.mk (1) 2 (by decide))) ∧
+    (ExactQ.le (ExactQ.mk (1) 1 (by decide)) (ExactQ.mk (1) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (1) 1 (by decide)) (ExactQ.mk (11059) 10000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (1) 10000000000 (by decide))) ∧
+    ((178 + 225 + 35 + 3 : Nat) = 441) ∧
+    (ExactQ.lt (ExactQ.mk (40) 1 (by decide)) (ExactQ.mk (203) 5 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (50) 1 (by decide)) (ExactQ.mk (257) 5 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (5) 1 (by decide)) (ExactQ.mk (8) 1 (by decide))) ∧
+    ((225 + 65 + 151 + 0 : Nat) = 441) ∧
+    (ExactQ.lt (ExactQ.mk (50) 1 (by decide)) (ExactQ.mk (51) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (10) 1 (by decide)) (ExactQ.mk (147) 10 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (30) 1 (by decide)) (ExactQ.mk (171) 5 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (69) 10 (by decide)) (ExactQ.mk (8) 1 (by decide))) := by
   decide
 
 end UPDMonographLedger
@@ -814,4 +844,6 @@ end UPDMonographLedger
 #print axioms UPDMonographLedger.ch11_foundational_audits_and_972_macro_parity
 #print axioms UPDMonographLedger.v26_camb_so10_2d_scan_audit
 #print axioms UPDMonographLedger.v26_unshifted_walecka_yjunction_tov_audit
-#print axioms UPDMonographLedger.v26_pade_forward_and_uv_bounce_audit
+#print axioms UPDMonographLedger.v26_uv_core_bounce_trajectories_audit
+#print axioms UPDMonographLedger.v26_pade_forward_trajectories_audit
+#print axioms UPDMonographLedger.v26_pade_2d_basin_maps_audit

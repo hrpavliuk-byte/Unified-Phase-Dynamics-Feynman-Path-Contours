@@ -1,8 +1,8 @@
 {
-  "checked_utc": "2026-12-10T20:20:01+00:00",
+  "checked_utc": "2026-12-13T16:29:30+00:00",
   "treatise_root": "monograph/latex_source",
-  "total_unique_zenodo_dois": 1,
-  "passed": 1,
+  "total_unique_zenodo_dois": 2,
+  "passed": 2,
   "failed": 0,
   "overall_verdict": "PASS",
   "records": [
@@ -13,18 +13,45 @@
       "is_concept_doi": true,
       "conceptrecid": "24747001",
       "conceptdoi": "10.5281/zenodo.24747001",
-      "resolves_to_latest_id": "25013746",
-      "resolves_to_latest_doi": "10.5281/zenodo.25013746",
-      "latest_version": "2.4.0",
+      "resolves_to_latest_id": "25070566",
+      "resolves_to_latest_doi": "10.5281/zenodo.25070566",
+      "latest_version": "2.5.1",
       "title": "Unified Phase Dynamics of Feynman Path Contours: Emergent Gravitation, Relativistic Quantum Clocks, Non-Perturbative Gauge Dynamics, Covariant Cosmology, Compact Objects, and Single-Action Unification",
       "verdict": "PASS",
       "occurrences": [
-        "chapters/appendices_en.tex:L381",
-        "chapters/appendices_en.tex:L381",
+        "chapters/appendices_en.tex:L392",
+        "chapters/appendices_en.tex:L392",
         "frontmatter_en.tex:L38",
         "frontmatter_en.tex:L38",
         "frontmatter_en.tex:L59",
         "frontmatter_en.tex:L59"
+      ]
+    },
+    {
+      "cited_id": "25141157",
+      "cited_doi": "10.5281/zenodo.25141157",
+      "http_status": 200,
+      "is_concept_doi": true,
+      "conceptrecid": "25141157",
+      "conceptdoi": "10.5281/zenodo.25141157",
+      "resolves_to_latest_id": "25141158",
+      "resolves_to_latest_doi": "10.5281/zenodo.25141158",
+      "latest_version": "1.0.0",
+      "title": "Dual-Certified Convex Bootstrap and Uniform Strong-Coupling Spectral Gap Bounds for Four-Dimensional SU(3) Yang-Mills Theory on Foliated Voronoi-Delaunay Complexes",
+      "verdict": "PASS",
+      "occurrences": [
+        "chapters/appendices_en.tex:L395",
+        "chapters/appendices_en.tex:L395",
+        "chapters/ch03_yang_mills_crossover_hardware_en.tex:L825",
+        "chapters/ch03_yang_mills_crossover_hardware_en.tex:L825",
+        "chapters/ch11_objections_falsification_en.tex:L73",
+        "chapters/ch11_objections_falsification_en.tex:L73",
+        "chapters/ch11_objections_falsification_en.tex:L253",
+        "chapters/ch11_objections_falsification_en.tex:L253",
+        "frontmatter_en.tex:L90",
+        "frontmatter_en.tex:L90",
+        "master_bib_en.tex:L1369",
+        "master_bib_en.tex:L1369"
       ]
     }
   ]

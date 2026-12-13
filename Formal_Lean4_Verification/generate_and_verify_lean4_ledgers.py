@@ -51,7 +51,7 @@ CASIMIR_JSON = Path(
 LEAN_EXE = Path(
     os.environ.get(
         "LEAN_EXE",
-        r"C:\Users\Public\.elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe",
+        os.environ.get("LEAN_BIN", ""),
     )
 )
 
@@ -688,11 +688,12 @@ def emit_ledger_lean() -> Tuple[Path, int, int]:
         f"ExactQ.lt ({q_int(60)}) ({q_lit(s_605['Delta_lowell_TT_minus2lnL'])})",
         f"ExactQ.lt ({q_lit(bw['0.50']['N_tot_min_95CL'])}) ({q_lit(bw['0.70']['N_tot_min_95CL'])})",
         f"ExactQ.lt ({q_lit(bw['0.70']['N_tot_min_95CL'])}) ({q_lit(bw['1.00']['N_tot_min_95CL'])})",
-        f"ExactQ.lt ({q_int(64)}) ({q_lit(s2d['unconditional_N_tot_min_95CL_wN_0p40_to_1p00'])})",
+        f"ExactQ.lt ({q_int(616, 10)}) ({q_lit(s2d['profile_lower_bound_N_tot_min_95CL_wN_0p35_to_1p00'])})",
+        f"ExactQ.lt ({q_int(64)}) ({q_lit(s2d['sufficient_N_tot_min_95CL_wN_0p35_to_1p00'])})",
     ]
     add_thm(
         "v26_camb_so10_2d_scan_audit",
-        "Ch. 7 v2.6.1 (`results_v26_so10_camb_lowell.json`): Machine-checked consistency of reported JSON values against 2D `(N_SB, w_N)` Mukhanov-Sasaki/CAMB thresholds (`Delta_AIC > 0`, `N_tot_min_uncond > 64.0`, acoustic protection `< 1.1e-5` allowed / `< 2e-4` all, realistic LiteBIRD `> 3.5 sigma` and ideal `> 7.8 sigma`).",
+        "Ch. 7 v2.6.2 (`results_v26_so10_camb_lowell.json`): Machine-checked consistency of reported JSON values against 2D `(N_SB, w_N)` Mukhanov-Sasaki/CAMB thresholds (`Delta_AIC > 0`, profile lower bound `N_tot > 61.6` and width-independent sufficient threshold `N_tot > 64.0`, acoustic protection `< 1.1e-5` allowed / `< 2e-4` all, realistic LiteBIRD `> 3.5 sigma` and ideal `> 7.8 sigma`).",
         cl_v26_a1,
     )
 
@@ -724,36 +725,70 @@ def emit_ledger_lean() -> Tuple[Path, int, int]:
         cl_v26_a2,
     )
 
-    # A3: 4 UV-core bounce-hypersurface + 3 Pure Forward-in-Time Globally Ghost/Tachyon-Free Pade trajectories
-    cl_v26_a3 = []
+    # A3a: 4 UV-core bounce-hypersurface trajectories
+    cl_v26_a3_uv = []
     for tkey in ("Cubic_a1a2a3_Dust_aR1p0", "Cubic_a1a2a3_Dust_aR2p0",
                  "Cubic_a1a2a3_Rad_aR2p0", "Log_1Loop_Dust_aR1p5"):
         trow = o26["trajectories"][tkey]
         assert trow["ghost_and_tachyon_free_all_tau"] is True
-        cl_v26_a3.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['a_min_over_a0'])})")
-        cl_v26_a3.append(f"ExactQ.lt ({q_lit(trow['a_min_over_a0'])}) ({q_int(1)})")
-        cl_v26_a3.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['rho_over_f_bounce'])})")
-        cl_v26_a3.append(f"ExactQ.lt ({q_lit(trow['rho_over_f_bounce'])}) ({q_int(1)})")
-        cl_v26_a3.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['Hdot_at_bounce'])})")
-        cl_v26_a3.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['min_fprime'])})")
-        cl_v26_a3.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['min_fprimeprime'])})")
-        cl_v26_a3.append(f"ExactQ.lt ({q_lit(trow['max_friedmann_constraint_rel_err'])}) ({q_int(1, 10**11)})")
-    cl_v26_a3.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(o26['forward_in_time_trajectories']['Pade_Fwd_GRBasin_Dust']['A1_eff_initial'])})")
-    for fkey in ("Pade_Fwd_GRBasin_Dust", "Pade_Fwd_ZeroRd_Dust", "Pade_Fwd_ZeroRd_Rad"):
-        trow = o26["forward_in_time_trajectories"][fkey]
-        assert trow["ghost_and_tachyon_free_globally"] is True
-        cl_v26_a3.append(f"ExactQ.lt ({q_lit(trow['H0_collapsing'])}) ({q_int(0)})")
-        cl_v26_a3.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['a_min_over_a0'])})")
-        cl_v26_a3.append(f"ExactQ.lt ({q_lit(trow['a_min_over_a0'])}) ({q_int(1)})")
-        cl_v26_a3.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['Hdot_at_bounce'])})")
-        cl_v26_a3.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['min_fprime'])})")
-        cl_v26_a3.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['min_fprimeprime'])})")
-        cl_v26_a3.append(f"ExactQ.lt ({q_lit(trow['rel_err_R_final_vs_Rcore'])}) ({q_int(1, 100)})")
-        cl_v26_a3.append(f"ExactQ.lt ({q_lit(trow['max_friedmann_constraint_rel_err'])}) ({q_int(1, 10**11)})")
+        cl_v26_a3_uv.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['a_min_over_a0'])})")
+        cl_v26_a3_uv.append(f"ExactQ.lt ({q_lit(trow['a_min_over_a0'])}) ({q_int(1)})")
+        cl_v26_a3_uv.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['rho_over_f_bounce'])})")
+        cl_v26_a3_uv.append(f"ExactQ.lt ({q_lit(trow['rho_over_f_bounce'])}) ({q_int(1)})")
+        cl_v26_a3_uv.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['Hdot_at_bounce'])})")
+        cl_v26_a3_uv.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['min_fprime'])})")
+        cl_v26_a3_uv.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['min_fprimeprime'])})")
+        cl_v26_a3_uv.append(f"ExactQ.lt ({q_lit(trow['max_friedmann_constraint_rel_err'])}) ({q_int(1, 10**11)})")
     add_thm(
-        "v26_pade_forward_and_uv_bounce_audit",
-        "Ch. 8 v2.6.1 (`results_v26_dynamical_collapse_core.json`): Machine-checked consistency of reported JSON values across all 4 UV-core bounce-hypersurface trajectories and all 3 pure forward-in-time globally ghost/tachyon-free Pade trajectories (`H_0 < 0`, `A_1(R_0) > 0` GR-basin entry, `0 < a_min/a_0 < 1`, `f' > 0`, `f'' > 0`, `|C_rel| < 10^-11`).",
-        cl_v26_a3,
+        "v26_uv_core_bounce_trajectories_audit",
+        "Ch. 8 v2.6.2 (`results_v26_dynamical_collapse_core.json`, Part I): Machine-checked consistency of reported JSON values across all 4 UV-core bounce-hypersurface trajectories (`0 < a_min/a_0 < 1`, `0 < rho_b/f_b < 1`, `Hdot_b > 0`, `f' > 0`, `f'' > 0`, `|C_rel| < 10^-11`).",
+        cl_v26_a3_uv,
+    )
+
+    # A3b: 4 Forward-in-time interpolating Pade trajectories (3 selected + 1 exact GR-consistent dust)
+    cl_v26_a3_fwd = [
+        f"ExactQ.lt ({q_int(0)}) ({q_lit(o26['forward_in_time_trajectories']['Pade_Fwd_GRBasin_Dust']['A1_eff_initial'])})",
+    ]
+    for fkey in ("Pade_Fwd_GRBasin_Dust", "Pade_Fwd_GRCons_Dust", "Pade_Fwd_ZeroRd_Dust", "Pade_Fwd_ZeroRd_Rad"):
+        trow = o26["forward_in_time_trajectories"][fkey]
+        assert trow["ghost_and_tachyon_free_globally_numeric"] is True
+        cl_v26_a3_fwd.append(f"ExactQ.lt ({q_lit(trow['H0_collapsing'])}) ({q_int(0)})")
+        cl_v26_a3_fwd.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['a_min_over_a0'])})")
+        cl_v26_a3_fwd.append(f"ExactQ.lt ({q_lit(trow['a_min_over_a0'])}) ({q_int(1)})")
+        cl_v26_a3_fwd.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['Hdot_at_bounce'])})")
+        cl_v26_a3_fwd.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['min_fprime'])})")
+        cl_v26_a3_fwd.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['min_fprimeprime'])})")
+        cl_v26_a3_fwd.append(f"ExactQ.lt ({q_lit(trow['rel_err_R_final_vs_Rcore'])}) ({q_int(1, 100)})")
+        cl_v26_a3_fwd.append(f"ExactQ.lt ({q_lit(trow['max_friedmann_constraint_rel_err'])}) ({q_int(1, 10**11)})")
+    add_thm(
+        "v26_pade_forward_trajectories_audit",
+        "Ch. 8 v2.6.2 (`results_v26_dynamical_collapse_core.json`, Part II): Machine-checked consistency of reported JSON values across all 4 forward-in-time interpolating Pade trajectories (3 selected + 1 exact GR-consistent dust `R_0=rho_0=10, H_0=-0.60`; `H_0 < 0`, `0 < a_min/a_0 < 1`, `f' > 0`, `f'' > 0`, `|R_end-R_core|/R_core < 1%`, `|C_rel| < 10^-11`).",
+        cl_v26_a3_fwd,
+    )
+
+    bm = o26["pade_basin_of_attraction_maps"]
+    sA = bm["slice_A_scalaron_R0_Rdot0"]
+    sB = bm["slice_B_GR_consistent_rho0_H0"]
+    p25 = o26["global_pade_models"]["Pade_Rtr25"]
+    cl_v26_a3b = [
+        f"ExactQ.le ({q_int(1, 2)}) ({q_lit(p25['global_min_fprime_on_0_1e6'])})",
+        f"ExactQ.le ({q_int(1)}) ({q_lit(p25['global_min_fprimeprime_on_0_1e6'])})",
+        f"ExactQ.lt ({q_int(1)}) ({q_lit(p25['m_eff_sq_at_Rcore'])})",
+        f"ExactQ.lt ({q_lit(p25['vacuum_dS_residual_at_Rcore'])}) ({q_int(1, 10**10)})",
+        f"({sA['uv_core_bounce_count']} + {sA['low_R_bounce_count']} + {sA['singularity_count']} + {sA['no_closed_points']} : Nat) = 441",
+        f"ExactQ.lt ({q_int(40)}) ({q_lit(sA['uv_core_bounce_pct_valid'])})",
+        f"ExactQ.lt ({q_int(50)}) ({q_lit(sA['low_R_bounce_pct_valid'])})",
+        f"ExactQ.lt ({q_int(5)}) ({q_lit(sA['singularity_pct_valid'])})",
+        f"({sB['uv_core_bounce_count']} + {sB['low_R_bounce_count']} + {sB['singularity_count']} + {sB['no_closed_points']} : Nat) = 441",
+        f"ExactQ.lt ({q_int(50)}) ({q_lit(sB['uv_core_bounce_pct_valid'])})",
+        f"ExactQ.lt ({q_int(10)}) ({q_lit(sB['low_R_bounce_pct_valid'])})",
+        f"ExactQ.lt ({q_int(30)}) ({q_lit(sB['singularity_pct_valid'])})",
+        f"ExactQ.lt ({q_lit(sB['min_rho0_for_GR_consistent_uv_capture_on_grid'])}) ({q_int(8)})",
+    ]
+    add_thm(
+        "v26_pade_2d_basin_maps_audit",
+        "Ch. 8 v2.6.2 (`results_v26_dynamical_collapse_core.json`): Machine-checked consistency of the two 21x21 interpolating Pade basin-of-attraction maps (Slice A scalaron plane `441` points: `40.6%` UV core / `51.4%` low-R / `8.0%` singularity; Slice B exact GR-consistent dust `441` points: `51.0%` UV core / `14.7%` low-R / `34.2%` singularity, `min rho_0 < 8`) and numerical global positivity bounds on `[0, 10^6]`.",
+        cl_v26_a3b,
     )
 
     lines.append("end UPDMonographLedger")
@@ -774,7 +809,7 @@ def emit_ledger_lean() -> Tuple[Path, int, int]:
 
 def run_lean_audit(lean_file: Path) -> dict[str, Any]:
     env = os.environ.copy()
-    env["ELAN_HOME"] = r"C:\Users\Public\.elan"
+    env.setdefault("ELAN_HOME", os.environ.get("ELAN_HOME", ""))
     t0 = time.perf_counter()
     proc = subprocess.run(
         [str(LEAN_EXE), str(lean_file)],

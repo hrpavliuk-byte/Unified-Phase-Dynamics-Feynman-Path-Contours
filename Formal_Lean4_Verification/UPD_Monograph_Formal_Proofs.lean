@@ -1350,15 +1350,18 @@ theorem os_closed_bounce_exact_criterion
     grind
   exact ⟨hconv, hleg_id, hleg_gt, hrhs_pos, hinv_a2_pos, hHdot_eq, hiff⟩
 
-/-- Theorem 8.4 (Ch. 8, Prop. `prop:ch8_os_bounce` — GLOBALLY CONVEX `[2/1]` PADE
-    RESUMMATION OF THEOREM 2.11):
-    For the `[2/1]` Pade kernel `h(R) = R^2 / (1 + R / R_s)` with `u = R / R_s` (`R > 0`,
-    `R_s > 0`, `1 + u > 0`):
+/-- Theorem 8.4 (Ch. 8, Prop. `prop:ch8_os_bounce` — ALGEBRAIC CONVEXITY OF THE `[2/1]`
+    PADE KERNEL `h(R) = R^2 / (1 + R / R_s)`):
+    Proves algebraic positivity and convexity for the rational kernel `h(R)` alone with
+    `u = R / R_s` (`R > 0`, `R_s > 0`, `1 + u > 0`). Note: global bounds `f'_Pade >= 0.50`
+    and `f''_Pade >= 1.00` for the full interpolating ansatz `f_Pade(R)` (which also
+    contains the transition term `-16.89 R^3/(R^2 + R_tr^2)`) are verified numerically on
+    `R in [0, 10^6]` in `verify_v26_dynamical_collapse_core.py`, not by this theorem.
       (1) `h'(R) = R * (2 + u) / (1 + u)^2 > 0` globally for all `R > 0`;
       (2) `h''(R) = 2 / (1 + u)^3 > 0` globally for all `R > 0` (eliminating the cubic
-          `f''(R) = 0` tachyon wall at finite curvature!);
-      (3) `R * h'(R) - 2 * h(R) = -R^2 * u / (1 + u)^2 < 0` globally (providing the exact
-          stabilizing UV de Sitter restoring term needed to balance `c_1 < 0` at `R_core`);
+          `f''(R) = 0` tachyon wall of the quadratic+cubic core polynomial);
+      (3) `R * h'(R) - 2 * h(R) = -R^2 * u / (1 + u)^2 < 0` globally (providing the
+          stabilizing UV de Sitter restoring term balancing `c_1 < 0` at `R_core`);
       (4) `R * h'(R) - h(R) = R^2 / (1 + u)^2 > 0` globally (strictly positive Legendre energy). -/
 theorem pade_21_global_convexity_and_ds_force (R R_s : F) (hR : 0 < R) (hRs : 0 < R_s) :
     let u := R / R_s
