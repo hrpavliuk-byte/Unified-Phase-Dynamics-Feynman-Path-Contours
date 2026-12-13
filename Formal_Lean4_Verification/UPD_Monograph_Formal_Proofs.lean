@@ -1079,6 +1079,82 @@ theorem unimodular_mode2_nec_and_desi_chi2 :
     chi_bw - chi_lcdm < -15 := by
   grind
 
+/-- Theorem 7.4 (Ch. 7, Remark `rem:ch7_preinf_so10_peaks` — PRE-INFLATIONARY TENSOR SPECTRUM):
+    Over ANY ordered field `F`, in the gauge-dominated pre-inflationary `f(R) = c1*R + alpha_R*R^2`
+    phase (`c1 < 0`, `alpha_R > 0`, `H_min^2 = -c1 / (24*alpha_R)`), for ANY `H > H_min > 0`
+    and `pi > 0`, the Jordan-frame tensor power spectrum `P_T(H) = H^2 / (pi^2 * (c1 + 24*alpha_R*H^2))`
+    satisfies the exact algebraic saturation identity:
+        `P_T(H) = (1 / (24*pi^2*alpha_R)) / (1 - H_min^2 / H^2) > 1 / (24*pi^2*alpha_R) > 0`,
+    and exact boost factors `1/(1 - (1/2)^2) = 4/3` (`H = 2 H_min`), `1/(1 - (2/3)^2) = 9/5`
+    (`H = 1.5 H_min`), and `1/(1 - (1/10)^2) = 100/99` (`H = 10 H_min`). -/
+theorem preinflation_tensor_saturation_and_boost (c1 alpha_R H H_min pi : F)
+    (haR : 0 < alpha_R) (hHmin : 0 < H_min) (hH : H_min < H) (hpi : 0 < pi)
+    (hdef : 24 * alpha_R * H_min ^ 2 = -c1) :
+    let PT_plat : F := 1 / (24 * pi ^ 2 * alpha_R)
+    let PT : F := H ^ 2 / (pi ^ 2 * (c1 + 24 * alpha_R * H ^ 2))
+    c1 < 0 ∧
+    PT = PT_plat / (1 - H_min ^ 2 / H ^ 2) ∧
+    0 < PT_plat ∧
+    PT_plat < PT ∧
+    (1 : F) / (1 - (1 / 2 : F) ^ 2) = 4 / 3 ∧
+    (1 : F) / (1 - (2 / 3 : F) ^ 2) = 9 / 5 ∧
+    (1 : F) / (1 - (1 / 10 : F) ^ 2) = 100 / 99 := by
+  have hHp : (0 : F) < H := by grind
+  have hH2p : (0 : F) < H ^ 2 := sq_pos_of_ne_zero (by grind)
+  have hHmin2p : (0 : F) < H_min ^ 2 := sq_pos_of_ne_zero (by grind)
+  have h24a : (0 : F) < 24 * alpha_R := by grind
+  have hc1 : c1 < 0 := by
+    have hm := mul_pos_of_pos h24a hHmin2p
+    grind
+  have hlt_sq : H_min ^ 2 < H ^ 2 := by
+    have hdiff : H ^ 2 - H_min ^ 2 = (H - H_min) * (H + H_min) := by grind
+    have h1 : (0 : F) < H - H_min := by grind
+    have h2 : (0 : F) < H + H_min := by grind
+    have hm := mul_pos_of_pos h1 h2
+    grind
+  have hpi2p : (0 : F) < pi ^ 2 := sq_pos_of_ne_zero (by grind)
+  have hden_plat : (0 : F) < 24 * pi ^ 2 * alpha_R := by
+    have hm := mul_pos_of_pos h24a hpi2p
+    grind
+  have hratio_lt1 : H_min ^ 2 / H ^ 2 < 1 := by
+    have hinv := inv_pos_of_pos hH2p
+    have hm := Lean.Grind.OrderedRing.mul_lt_mul_of_pos_right hlt_sq hinv
+    have hne : H ^ 2 ≠ 0 := by grind
+    grind
+  have hratio_pos : (0 : F) < H_min ^ 2 / H ^ 2 := by
+    have hinv := inv_pos_of_pos hH2p
+    have hm := mul_pos_of_pos hHmin2p hinv
+    grind
+  have h1mr_pos : (0 : F) < 1 - H_min ^ 2 / H ^ 2 := by grind
+  have h1mr_lt1 : 1 - H_min ^ 2 / H ^ 2 < 1 := by grind
+  have hdenom_pos : (0 : F) < c1 + 24 * alpha_R * H ^ 2 := by
+    have hm := Lean.Grind.OrderedRing.mul_lt_mul_of_pos_left hlt_sq h24a
+    grind
+  intro PT_plat PT
+  have hid : PT = PT_plat / (1 - H_min ^ 2 / H ^ 2) := by
+    have hne1 : pi ^ 2 ≠ 0 := by grind
+    have hne2 : H ^ 2 ≠ 0 := by grind
+    have hne3 : 24 * alpha_R ≠ 0 := by grind
+    have hne4 : 1 - H_min ^ 2 / H ^ 2 ≠ 0 := by grind
+    have hne5 : c1 + 24 * alpha_R * H ^ 2 ≠ 0 := by grind
+    simp only [PT, PT_plat]
+    grind
+  have hplat_pos : (0 : F) < PT_plat := by
+    simp only [PT_plat]
+    have hinv := inv_pos_of_pos hden_plat
+    grind
+  have hboost : PT_plat < PT := by
+    rw [hid]
+    have hmul := Lean.Grind.OrderedRing.mul_lt_mul_of_pos_left h1mr_lt1 hplat_pos
+    have hinv := inv_pos_of_pos h1mr_pos
+    have hdiv := Lean.Grind.OrderedRing.mul_lt_mul_of_pos_right hmul hinv
+    have hne : 1 - H_min ^ 2 / H ^ 2 ≠ 0 := by grind
+    grind
+  have hb1 : (1 : F) / (1 - (1 / 2 : F) ^ 2) = 4 / 3 := by grind
+  have hb2 : (1 : F) / (1 - (2 / 3 : F) ^ 2) = 9 / 5 := by grind
+  have hb3 : (1 : F) / (1 - (1 / 10 : F) ^ 2) = 100 / 99 := by grind
+  exact ⟨hc1, hid, hplat_pos, hboost, hb1, hb2, hb3⟩
+
 end Chapters5to7
 
 -- ============================================================================
@@ -1458,6 +1534,7 @@ end UPDMonograph
 #print axioms UPDMonograph.padmanabhan_equipartition_exact_identities
 #print axioms UPDMonograph.condensate_on_rg_inverse_flow
 #print axioms UPDMonograph.unimodular_mode2_nec_and_desi_chi2
+#print axioms UPDMonograph.preinflation_tensor_saturation_and_boost
 #print axioms UPDMonograph.hayward_extremal_horizon_uniqueness
 #print axioms UPDMonograph.hayward_extremal_mu_crit_sq
 #print axioms UPDMonograph.hayward_l0_exact_rational_cancellations

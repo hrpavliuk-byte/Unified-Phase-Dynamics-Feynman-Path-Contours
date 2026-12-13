@@ -10,15 +10,15 @@
 - **4D Foliated Voronoi-Delaunay Gauge Spectrum:** [10.5281/zenodo.24500936](https://doi.org/10.5281/zenodo.24500936)
 - **Constructive 4D $SU(3)$ Loop-Space Measure:** [10.5281/zenodo.24315867](https://doi.org/10.5281/zenodo.24315867)
 
-## Architecture (82 Kernel-Verified Theorems, 0 `sorry`, 0 Custom Axioms)
+## Architecture (83 Kernel-Verified Theorems, 0 `sorry`, 0 Custom Axioms)
 
 | File | Role | Audited Theorems | Pure Zero-Axiom Theorems | Verification Time |
 | :--- | :--- | :---: | :---: | :---: |
-| `UPD_Monograph_Formal_Proofs.lean` | Universal symbolic, algebraic, sum-of-squares, conic weak-duality, anomaly-uniqueness, and no-signaling theorems across Chapters 1-11 (over arbitrary ordered fields `F`, `Nat`, `Int`, `Rat`, `Bool`) | **62** | 2 | ~17 s |
+| `UPD_Monograph_Formal_Proofs.lean` | Universal symbolic, algebraic, sum-of-squares, conic weak-duality, anomaly-uniqueness, and no-signaling theorems across Chapters 1-11 (over arbitrary ordered fields `F`, `Nat`, `Int`, `Rat`, `Bool`) | **63** | 2 | ~17 s |
 | `UPD_Monograph_All_Calculations_Ledger.lean` | Programmatically generated exact rational/integer certificates (`ExactQ`, formally bridged to Lean's `Rat` via `ExactQ.lt_iff_toRat` and `ExactQ.le_iff_toRat`) auditing **465 exact checks** across **25 live JSON datasets** spanning all 11 Chapters + Appendices | **20** | 18 | ~4 s |
 | `generate_and_verify_lean4_ledgers.py` | Zero-trust generator + Lean 4.36.0 compiler & `#print axioms` auditor + strict English / zero-Cyrillic check | -- | -- | ~22 s total |
 | `lean-toolchain` | Pinned toolchain version (`leanprover/lean4:v4.36.0`) | -- | -- | -- |
-| `lean4_verification_report.json` | Machine-readable audit summary produced by the last verification run | **82 total** | **20 total** | **PASS** |
+| `lean4_verification_report.json` | Machine-readable audit summary produced by the last verification run | **83 total** | **20 total** | **PASS** |
 
 ## Chapter-by-Chapter Theorem Coverage
 
@@ -39,7 +39,7 @@
    - Equilateral Fermat-Torricelli-Steiner Y-junction squared length `L_Y^2 = 3 L^2`, quark charges & baryon number, causal neutron-star EoS bounds (PSR J0740+6620, GW170817), and all 3 Y-junction percolation TOV models.
 5. **Chapters 5-7 (Galactic RAR/BTFR, Einstein-Aether Luminal Manifold, Inflation, Condensate RG & Unimodular `dS_4`):**
    - Deep-MOND flat rotation curves (`v^4 = G M a_0`), Linear-`y` Bose-Einstein No-Go theorem, Model F weak-field expansion remainder, SPARC 2700-pt scatter reduction (`> 3.84x`), and Gaia DR4 `1,008,830`-star audit.
-   - Exact universal **Einstein-Aether Luminal Manifold Theorem** (`c_T^2 = 1`, `c_V^2 = 2`, `c_S^2 = 1`, `alpha_1 = -4 c_14`, `alpha_2 = 0`, `delta_G_BBN = -2 c_14` identically over any ordered field `F`), entropic `cosh`-dust ghost-freedom & sound-speed ceiling, Starobinsky `N in {50, 55, 57, 60}` inflation, `O(N)` condensate RG inverse flow, Padmanabhan equipartition (`-1`, `-1/2`, `+1`), and unimodular Mode-2 NEC/DESI bounds.
+   - Exact universal **Einstein-Aether Luminal Manifold Theorem** (`c_T^2 = 1`, `c_V^2 = 2`, `c_S^2 = 1`, `alpha_1 = -4 c_14`, `alpha_2 = 0`, `delta_G_BBN = -2 c_14` identically over any ordered field `F`), entropic `cosh`-dust ghost-freedom & sound-speed ceiling, Starobinsky `N in {50, 55, 57, 60}` inflation, **Pre-Inflationary Jordan-Frame Tensor Saturation & Boost** (`preinflation_tensor_saturation_and_boost`: `P_T(H) = 1/(24 pi^2 alpha_R) * [1 - (H_min/H)^2]^{-1} > P_T^{R^2}`), `O(N)` condensate RG inverse flow, Padmanabhan equipartition (`-1`, `-1/2`, `+1`), and unimodular Mode-2 NEC/DESI bounds.
 6. **Chapters 8-9 (Regular Black Holes & Standard Model Anomaly Uniqueness):**
    - Closure III-SE triple-root zero-Cauchy-kappa (`f = f' = f'' = 0`, `0 <= s <= 4` WEC/NEC/DEC) across all 4 numerical family members, universal Hayward extremal-horizon theorem (`x^2 = 3`, `4 mu^2 = 27`) and exact `l_0` rational cancellations (`55296`, `3/2`, `3/16`, `1/4`), Leaver/Pade QNM & FFT echo comb accuracy, exponential-throat NEC No-Go.
    - Universal **15-Weyl Six-Anomaly Charge-Quantization Uniqueness Theorem**, **16-Weyl `B - L` Flat Direction & Majorana Restoration Theorem**, electric charge quantization (`Q = T_3 + Y`), SM 1-loop gauge beta coefficients (`41/10`, `-19/6`, `-7`), Koide algebraic characterization, and all 5 SM sub-sector audits (Higgs, Strong CP, baryogenesis, neutrinos, muon `g-2`).
@@ -51,7 +51,7 @@
 ## Reproduction Commands
 
 ```bash
-# Standalone kernel check of all 62 symbolic theorems (zero dependencies):
+# Standalone kernel check of all 63 symbolic theorems (zero dependencies):
 lean UPD_Monograph_Formal_Proofs.lean
 
 # Standalone kernel check of all 20 computational-ledger theorems (465 checks):
