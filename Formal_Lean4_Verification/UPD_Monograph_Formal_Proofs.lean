@@ -885,6 +885,44 @@ theorem ns_eos_causality_and_observational_bounds :
     Lam_14 < 580 := by
   grind
 
+/-- Theorem 4.3 (Ch. 4, Prop. `prop:ch4_vmd_yjunction_tov` — UNIVERSAL KSRF/VMD
+    BARYON-NUMBER VECTOR REPULSION):
+    Over ANY ordered field `F`, given the exact KSRF relation `g_rho^2 = m_rho^2 / (2 * f_pi^2)`
+    and universal SU(3)-flavor / VMD baryon-number vector coupling `g_omega = (3/2) * g_rho`
+    (`f_pi ≠ 0`, `m_omega ≠ 0`, `C_V > 0`, `n_B ≠ 0`):
+      (1) `g_omega^2 = (9 * m_rho^2) / (8 * f_pi^2)` identically (zero free parameters);
+      (2) `(g_omega / m_omega)^2 = (9 / (8 * f_pi^2)) * (m_rho / m_omega)^2`;
+      (3) Universal baryon-number vector energy density `eps_V = (1/2) * C_V * n_B^2` with
+          `mu_V = C_V * n_B` yields strictly repulsive thermodynamic pressure
+          `P_V = n_B * mu_V - eps_V = eps_V > 0` (`dP_V/deps_V = 1`) and equal chemical
+          potential shift per baryon (`3 * (mu_V / 3) = mu_V`), preserving chemical
+          percolation equilibrium `mu_N = 3 * mu_q` identically across Y-junction dissolution. -/
+theorem ksrf_vmd_universal_vector_identities
+    (g_rho g_omega m_rho m_omega f_pi C_V n_B : F)
+    (hf : f_pi ≠ 0) (hmw : m_omega ≠ 0) (hCV : 0 < C_V) (hnB : n_B ≠ 0)
+    (hksrf : g_rho ^ 2 = m_rho ^ 2 / (2 * f_pi ^ 2))
+    (hvmd  : g_omega = (3 / 2 : F) * g_rho) :
+    g_omega ^ 2 = (9 * m_rho ^ 2) / (8 * f_pi ^ 2) ∧
+    (g_omega / m_omega) ^ 2 = (9 / (8 * f_pi ^ 2)) * (m_rho / m_omega) ^ 2 ∧
+    let eps_V := (1 / 2 : F) * C_V * n_B ^ 2
+    let mu_V  := C_V * n_B
+    n_B * mu_V - eps_V = eps_V ∧
+    0 < eps_V ∧
+    3 * (mu_V / 3) = mu_V := by
+  have h01 : (0 : F) < 1 := Lean.Grind.OrderedRing.zero_lt_one
+  have h2pos : (0 : F) < 2 := by grind
+  have h2 : (2 : F) ≠ 0 := by grind
+  have h3 : (3 : F) ≠ 0 := by grind
+  have h8 : (8 : F) ≠ 0 := by grind
+  have hf2 : f_pi ^ 2 ≠ 0 := by grind
+  have hmw2 : m_omega ^ 2 ≠ 0 := by grind
+  have hn2 : (0 : F) < n_B ^ 2 := sq_pos_of_ne_zero hnB
+  have hinv2 : (0 : F) < (2 : F)⁻¹ := inv_pos_of_pos h2pos
+  have hhalf : (0 : F) < (1 / 2 : F) := by grind
+  have hhalfCV : (0 : F) < (1 / 2 : F) * C_V := mul_pos_of_pos hhalf hCV
+  have heps : (0 : F) < (1 / 2 : F) * C_V * n_B ^ 2 := mul_pos_of_pos hhalfCV hn2
+  grind
+
 end Chapter4
 
 -- ============================================================================
@@ -1216,6 +1254,82 @@ theorem hayward_l0_exact_rational_cancellations :
     (3 : Rat) * l0_sq_ratio = (1 / 4 : Rat) ^ 2 := by
   grind
 
+/-- Theorem 8.3 (Ch. 8, Prop. `prop:ch8_os_bounce` — EXACT CLOSED `k = +1`
+    FOURTH-ORDER `f(R)` OPPENHEIMER-SNYDER BOUNCE & FLAT `k = 0` NO-BOUNCE OBSTRUCTION):
+    For the gauge-dominated cubic effective curvature action `f(R) = c1*R + aR*R^2 + g3*R^3`
+    with `f'(R) = c1 + 2*aR*R + 3*g3*R^2` and `f''(R) = 2*aR + 6*g3*R` over ANY ordered
+    field `F`:
+      (1) Exact Legendre-residual identity `R*f'(R) - f(R) = (1/2) * R^2 * (f''(R) - 2*g3*R)`;
+      (2) Flat (`k = 0`) No-Bounce Obstruction: whenever `R > 0`, `g3 < 0`, `f''(R) > 0`, and
+          `rho > 0`, both `R*f'(R) - f(R) > 0` and `rho + R*f'(R) - f(R) > 0` strictly,
+          algebraically forbidding any flat (`k = 0`) turning point `H = 0, Rdot = 0`;
+      (3) Exact Closed (`k = +1`) Bounce Criterion: at any turning point obeying the modified
+          Friedmann constraint `6*f'(R)*inv_a2 = rho + R*f'(R) - f(R)` and trace identity
+          `R = 6*(Hdot + inv_a2)` with `f'(R) > 0`, `inv_a2 > 0` automatically and
+          `Hdot = (f(R) - rho) / (6*f'(R))`, so `Hdot > 0` (regular bounce) IF AND ONLY IF
+          `rho < f(R)`! -/
+theorem os_closed_bounce_exact_criterion
+    (c1 aR g3 R rho inv_a2 Hdot : F)
+    (hR : 0 < R) (hg3 : g3 < 0) (hrho : 0 < rho)
+    (hfpp : 0 < 2 * aR + 6 * g3 * R)
+    (hfp  : 0 < c1 + 2 * aR * R + 3 * g3 * R ^ 2)
+    (hFr  : 6 * (c1 + 2 * aR * R + 3 * g3 * R ^ 2) * inv_a2 =
+            rho + R * (c1 + 2 * aR * R + 3 * g3 * R ^ 2) - (c1 * R + aR * R ^ 2 + g3 * R ^ 3))
+    (hTr  : R = 6 * (Hdot + inv_a2)) :
+    let fR   := c1 * R + aR * R ^ 2 + g3 * R ^ 3
+    let fpR  := c1 + 2 * aR * R + 3 * g3 * R ^ 2
+    let fppR := 2 * aR + 6 * g3 * R
+    R * fpR - fR = (1 / 2 : F) * R ^ 2 * (fppR - 2 * g3 * R) ∧
+    0 < R * fpR - fR ∧
+    0 < rho + R * fpR - fR ∧
+    0 < inv_a2 ∧
+    Hdot = (fR - rho) / (6 * fpR) ∧
+    (0 < Hdot ↔ rho < fR) := by
+  have h01 : (0 : F) < 1 := Lean.Grind.OrderedRing.zero_lt_one
+  have h2pos : (0 : F) < 2 := by grind
+  have h6pos : (0 : F) < 6 := by grind
+  have h6fp : (0 : F) < 6 * (c1 + 2 * aR * R + 3 * g3 * R ^ 2) := mul_pos_of_pos h6pos hfp
+  have h6fp_ne : 6 * (c1 + 2 * aR * R + 3 * g3 * R ^ 2) ≠ 0 := by grind
+  have hR2 : (0 : F) < R ^ 2 := by
+    have := mul_pos_of_pos hR hR; grind
+  have hmg3 : (0 : F) < -g3 := by grind
+  have hmg3R : (0 : F) < (-g3) * R := mul_pos_of_pos hmg3 hR
+  have hbrack : (0 : F) < (2 * aR + 6 * g3 * R) - 2 * g3 * R := by grind
+  have hinv2 : (0 : F) < (2 : F)⁻¹ := inv_pos_of_pos h2pos
+  have hhalf : (0 : F) < (1 / 2 : F) := by grind
+  have hhalfR2 : (0 : F) < (1 / 2 : F) * R ^ 2 := mul_pos_of_pos hhalf hR2
+  have hleg_pos : (0 : F) < (1 / 2 : F) * R ^ 2 * ((2 * aR + 6 * g3 * R) - 2 * g3 * R) :=
+    mul_pos_of_pos hhalfR2 hbrack
+  have hleg_id : R * (c1 + 2 * aR * R + 3 * g3 * R ^ 2) - (c1 * R + aR * R ^ 2 + g3 * R ^ 3) =
+      (1 / 2 : F) * R ^ 2 * ((2 * aR + 6 * g3 * R) - 2 * g3 * R) := by grind
+  have hleg_gt : (0 : F) < R * (c1 + 2 * aR * R + 3 * g3 * R ^ 2) - (c1 * R + aR * R ^ 2 + g3 * R ^ 3) := by
+    rw [hleg_id]; exact hleg_pos
+  have hrhs_pos : (0 : F) < rho + R * (c1 + 2 * aR * R + 3 * g3 * R ^ 2) - (c1 * R + aR * R ^ 2 + g3 * R ^ 3) := by
+    grind
+  have hinv6fp : (0 : F) < (6 * (c1 + 2 * aR * R + 3 * g3 * R ^ 2))⁻¹ := inv_pos_of_pos h6fp
+  have hinv_a2_pos : (0 : F) < inv_a2 := by
+    have hmul := mul_pos_of_pos hrhs_pos hinv6fp
+    have heq : inv_a2 =
+        (rho + R * (c1 + 2 * aR * R + 3 * g3 * R ^ 2) - (c1 * R + aR * R ^ 2 + g3 * R ^ 3)) *
+        (6 * (c1 + 2 * aR * R + 3 * g3 * R ^ 2))⁻¹ := by grind
+    rw [heq]; exact hmul
+  have h6Hdot : 6 * (c1 + 2 * aR * R + 3 * g3 * R ^ 2) * Hdot =
+      (c1 * R + aR * R ^ 2 + g3 * R ^ 3) - rho := by grind
+  have hHdot_eq : Hdot = ((c1 * R + aR * R ^ 2 + g3 * R ^ 3) - rho) /
+      (6 * (c1 + 2 * aR * R + 3 * g3 * R ^ 2)) := by grind
+  have hiff : (0 : F) < Hdot ↔ rho < (c1 * R + aR * R ^ 2 + g3 * R ^ 3) := by
+    constructor
+    · intro hH
+      have hmul := mul_pos_of_pos h6fp hH
+      grind
+    · intro hlt
+      have hdiff : (0 : F) < (c1 * R + aR * R ^ 2 + g3 * R ^ 3) - rho := by grind
+      have hmul := mul_pos_of_pos hdiff hinv6fp
+      have heq : Hdot = ((c1 * R + aR * R ^ 2 + g3 * R ^ 3) - rho) *
+          (6 * (c1 + 2 * aR * R + 3 * g3 * R ^ 2))⁻¹ := by grind
+      rw [heq]; exact hmul
+  exact ⟨hleg_id, hleg_gt, hrhs_pos, hinv_a2_pos, hHdot_eq, hiff⟩
+
 /-- Theorem 9.1 (Ch. 9, Thm. `thm:ch9_15weyl_charge` — SIX-ANOMALY CHARGE QUANTIZATION
     UNIQUENESS): Over ANY ordered field `F`, for ANY chiral (`Y_Q ≠ 0`) 15-Weyl generation
     `(Y_Q, Y_u, Y_d, Y_L, Y_e)` satisfying the three linear anomalies (`SU(2)^2 U(1)`,
@@ -1527,6 +1641,7 @@ end UPDMonograph
 #print axioms UPDMonograph.so10_preinflation_corridor_and_bh_core_bounds
 #print axioms UPDMonograph.su3_beta_coefficients_and_strong_coupling_plaquette
 #print axioms UPDMonograph.ns_eos_causality_and_observational_bounds
+#print axioms UPDMonograph.ksrf_vmd_universal_vector_identities
 #print axioms UPDMonograph.linear_y_bose_einstein_nogo
 #print axioms UPDMonograph.model_f_weak_field_expansion_remainder
 #print axioms UPDMonograph.sparc_2700_rms_scatter_reduction
@@ -1538,6 +1653,7 @@ end UPDMonograph
 #print axioms UPDMonograph.hayward_extremal_horizon_uniqueness
 #print axioms UPDMonograph.hayward_extremal_mu_crit_sq
 #print axioms UPDMonograph.hayward_l0_exact_rational_cancellations
+#print axioms UPDMonograph.os_closed_bounce_exact_criterion
 #print axioms UPDMonograph.sm_electric_charges_and_one_loop_beta_functions
 #print axioms UPDMonograph.ec1_seven_empirical_bounds_and_markov_nogo
 #print axioms UPDMonograph.quantum_no_signaling_partial_trace_invariance

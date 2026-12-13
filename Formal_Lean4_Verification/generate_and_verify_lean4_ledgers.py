@@ -11,7 +11,7 @@ Permanent Concept DOIs:
   - 4D Foliated Voronoi-Delaunay Spectrum:   10.5281/zenodo.24500936
   - Constructive 4D SU(3) Loop-Space:        10.5281/zenodo.24315867
 
-Reads all 25 live JSON audit ledgers directly from disk (zero hardcoded drift),
+Reads all 28 live JSON audit ledgers directly from disk (zero hardcoded drift),
 emits `UPD_Monograph_All_Calculations_Ledger.lean` using exact cross-multiplied
 rationals (`ExactQ`, proved equivalent to Lean's `Rat`), and verifies BOTH
 `UPD_Monograph_Formal_Proofs.lean` and `UPD_Monograph_All_Calculations_Ledger.lean`
@@ -127,6 +127,9 @@ def emit_ledger_lean() -> Tuple[Path, int, int]:
         "vd_em": VD_DATA_DIR / "vd_emergent_metric_response.json",
         "vd_mc": VD_DATA_DIR / "vd_mc_sanity_audit.json",
         "casimir": CASIMIR_JSON,
+        "v26_camb": MONO_ROOT / r"treatise_en\code\results_v26_so10_camb_lowell.json",
+        "v26_vmd": MONO_ROOT / r"treatise_en\code\results_v26_yjunction_vmd_tov.json",
+        "v26_os": MONO_ROOT / r"treatise_en\code\results_v26_dynamical_collapse_core.json",
     }
 
     data = {k: load_json(p) for k, p in sources.items()}
@@ -161,7 +164,7 @@ def emit_ledger_lean() -> Tuple[Path, int, int]:
     lines.append("  - 4D Foliated Voronoi-Delaunay Gauge Spectrum:   10.5281/zenodo.24500936")
     lines.append("  - Constructive 4D SU(3) Loop-Space Measure:      10.5281/zenodo.24315867")
     lines.append("")
-    lines.append("Programmatically generated from 25 live JSON calculation ledgers across all")
+    lines.append("Programmatically generated from 28 live JSON calculation ledgers across all")
     lines.append("11 Chapters and Appendices (zero hand-typed drift). Every ledger theorem is")
     lines.append("checked by pure Lean 4.36.0 kernel reduction (`by decide` -> ZERO axioms!),")
     lines.append("with ExactQ formally bridged to Lean's standard `Rat` order (`lt_iff_toRat`).")
@@ -666,6 +669,65 @@ def emit_ledger_lean() -> Tuple[Path, int, int]:
         ],
     )
 
+    # ------------------------------------------------------------------
+    # v2.6.0 AUDITS (A1 CAMB SO(10), A2 KSRF/VMD TOV, A3 CLOSED k=+1 OS BOUNCE)
+    # ------------------------------------------------------------------
+    lines.append("-- ============================================================================")
+    lines.append("-- v2.6.0 AUDITS: CAMB SO(10) LOW-ELL, KSRF/VMD TOV & CLOSED OS BOUNCE")
+    lines.append("-- ============================================================================")
+    lines.append("")
+    c26 = data["v26_camb"]
+    v26 = data["v26_vmd"]
+    o26 = data["v26_os"]
+    s_623 = c26["scenarios"]["SO10_g1p50_N7p30"]
+    s_618 = c26["scenarios"]["SO10_g1p75_N6p75"]
+    s_605 = c26["scenarios"]["SO10_g1p50_N5p50"]
+    m_bare = v26["models"]["Bare_NoVec_3vcore_Bag200"]
+    m_mono = v26["models"]["KSRF_VMD_g8p92_Monopole_mOm"]
+    m_dip  = v26["models"]["KSRF_VMD_g8p92_Dipole_1p5mOm"]
+    m_bonn = v26["models"]["VMD_Bonn_g10p0_Dipole_1p2mOm"]
+    cl_v26 = [
+        # A1: Exact 100-mode Mukhanov-Sasaki + CAMB SO(10) -> SM audit
+        f"ExactQ.lt ({q_int(964, 1000)}) ({q_lit(c26['pure_starobinsky']['n_s_MS'])})",
+        f"ExactQ.lt ({q_lit(c26['pure_starobinsky']['n_s_MS'])}) ({q_int(966, 1000)})",
+        f"ExactQ.lt ({q_int(35, 10000)}) ({q_lit(c26['pure_starobinsky']['r_MS'])})",
+        f"ExactQ.lt ({q_lit(c26['pure_starobinsky']['r_MS'])}) ({q_int(36, 10000)})",
+        f"ExactQ.lt ({q_int(78, 10)}) ({q_lit(c26['pure_starobinsky']['litebird_snr_total'])})",
+        f"ExactQ.lt ({q_lit(s_623['Delta_lowell_TT_minus2lnL'])}) ({q_int(0)})",
+        f"ExactQ.lt ({q_lit(s_623['max_rel_TT_shift_220_2000'])}) ({q_int(1, 10**5)})",
+        f"ExactQ.lt ({q_lit(s_618['max_rel_TT_shift_220_2000'])}) ({q_int(2, 10**5)})",
+        f"ExactQ.lt ({q_int(60)}) ({q_lit(s_605['Delta_lowell_TT_minus2lnL'])})",
+        # A2: KSRF/VMD universal baryon-number vector repulsion TOV/Hinderer audit
+        f"ExactQ.lt ({q_int(89, 10)}) ({q_lit(v26['fixed_inputs']['g_omega_VMD_3_2_grho'])})",
+        f"ExactQ.lt ({q_lit(v26['fixed_inputs']['g_omega_VMD_3_2_grho'])}) ({q_int(9)})",
+        f"ExactQ.lt ({q_lit(m_bare['M_max_Msun'])}) ({q_int(208, 100)})",
+    ]
+    for mrow in (m_mono, m_dip, m_bonn):
+        assert mrow["causal"] is True and mrow["passes_all_PSR_GW_NICER"] is True
+        cl_v26.append(f"ExactQ.le ({q_int(208, 100)}) ({q_lit(mrow['M_max_Msun'])})")
+        cl_v26.append(f"ExactQ.lt ({q_lit(mrow['max_cs2_in_star'])}) ({q_int(1)})")
+        cl_v26.append(f"ExactQ.le ({q_lit(mrow['Lambda_1p4'])}) ({q_int(580)})")
+        cl_v26.append(f"ExactQ.lt ({q_int(114, 10)}) ({q_lit(mrow['R_2p07_km'])})")
+        cl_v26.append(f"ExactQ.lt ({q_lit(mrow['R_2p07_km'])}) ({q_int(137, 10)})")
+    # A3: Exact closed (k=+1) 4th-order f(R) Oppenheimer-Snyder bounce audit (all 4 trajectories)
+    for tkey in ("Cubic_a1a2a3_Dust_aR1p0", "Cubic_a1a2a3_Dust_aR2p0",
+                 "Cubic_a1a2a3_Rad_aR2p0", "Log_1Loop_Dust_aR1p5"):
+        trow = o26["trajectories"][tkey]
+        assert trow["ghost_and_tachyon_free_all_tau"] is True
+        cl_v26.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['a_min_over_a0'])})")
+        cl_v26.append(f"ExactQ.lt ({q_lit(trow['a_min_over_a0'])}) ({q_int(1)})")
+        cl_v26.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['rho_over_f_bounce'])})")
+        cl_v26.append(f"ExactQ.lt ({q_lit(trow['rho_over_f_bounce'])}) ({q_int(1)})")
+        cl_v26.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['Hdot_at_bounce'])})")
+        cl_v26.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['min_fprime'])})")
+        cl_v26.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['min_fprimeprime'])})")
+        cl_v26.append(f"ExactQ.lt ({q_lit(trow['max_friedmann_constraint_rel_err'])}) ({q_int(1, 10**11)})")
+    add_thm(
+        "v26_camb_vmd_and_os_bounce_audits",
+        "Ch. 4, 7 & 8 v2.6.0 (`results_v26_so10_camb_lowell.json`, `results_v26_yjunction_vmd_tov.json`, `results_v26_dynamical_collapse_core.json`): CAMB `SO(10) -> SM` low-ell TT improvement (`Delta(-2lnL) < 0` at `N_tot=62.3`, acoustic protection `< 10^-5`, LiteBIRD `SNR > 7.8`), ALL 3 passing universal KSRF/VMD TOV models (`M_max >= 2.08 M_sun`, `c_s^2 < 1`, `Lambda_1.4 <= 580`, `R_2.07 in (11.4, 13.7) km`), and ALL 4 closed `k=+1` Oppenheimer-Snyder bounce trajectories (`0 < a_min/a_0 < 1`, `0 < rho_b/f_b < 1`, `Hdot_b > 0`, `f' > 0`, `f'' > 0`, Friedmann constraint `< 10^-11`).",
+        cl_v26,
+    )
+
     lines.append("end UPDMonographLedger")
     lines.append("")
     lines.append("-- ============================================================================")
@@ -736,7 +798,7 @@ def check_cyrillic_clean() -> list[str]:
 
 
 def main() -> int:
-    print("[1/3] Generating UPD_Monograph_All_Calculations_Ledger.lean from 25 live JSONs...")
+    print("[1/3] Generating UPD_Monograph_All_Calculations_Ledger.lean from 28 live JSONs...")
     ledger_path, n_thms, n_checks = emit_ledger_lean()
     print(f"      Wrote {ledger_path.name}: {n_thms} ledger theorems, {n_checks} exact rational/integer checks.")
 

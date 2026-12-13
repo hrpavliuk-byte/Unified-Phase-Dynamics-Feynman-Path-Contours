@@ -2,7 +2,7 @@
 
 [![Core Treatise Concept DOI](https://img.shields.io/badge/Research%20Treatise%20DOI-10.5281%2Fzenodo.24747001-blue)](https://doi.org/10.5281/zenodo.24747001)
 [![Single-Action Concept DOI](https://img.shields.io/badge/Single--Action%20DOI-10.5281%2Fzenodo.24799502-1b7a46)](https://doi.org/10.5281/zenodo.24799502)
-[![Lean 4.36.0 Verified](https://img.shields.io/badge/Lean%204.36.0-83%20Theorems%20%7C%20465%20Checks%20%7C%200%20sorry-blueviolet)](Formal_Lean4_Verification/)
+[![Lean 4.36.0 Verified](https://img.shields.io/badge/Lean%204.36.0-86%20Theorems%20%7C%20524%20Checks%20%7C%200%20sorry-blueviolet)](Formal_Lean4_Verification/)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0000--0899--3463-green)](https://orcid.org/0009-0000-0899-3463)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
@@ -23,7 +23,7 @@
 - [`papers/`](papers/) and [`erratum/`](erratum/) — Clean standalone companion papers (`Pavliuk_2026_*.pdf`, `v5.0.0`–`v6.0.0` / `v1.0.0`) and Experimentum Crucis 1 erratum archive mapped to their Permanent Zenodo Concept DOIs.
 - [`Covariant_Model_F_Complete_Benchmark/`](Covariant_Model_F_Complete_Benchmark/) — Standalone all-scales covariant IR $Q_D$ Phase Medium precision cosmology & galaxy dynamics benchmark ([`10.5281/zenodo.24788213`](https://doi.org/10.5281/zenodo.24788213)).
 - [`SU3_4D_Voronoi_Delaunay_Convex_Bootstrap/`](SU3_4D_Voronoi_Delaunay_Convex_Bootstrap/) — Dual-certified 0%-MC, 0%-sampling 30-digit `mpmath.iv` convex bootstrap, uniform strong-coupling infinite-volume spectral gaps (`beta <= 0.5868` at Hodge equipartition `xi_*`, `E_BCC(eps)`), curved-DEC emergent gravity sign flip (`G_bare = 0 -> G_ind > 0`: Full SM `+0.038`, SM+`3nu_R` `+0.521`), and 3D-isotropically curved 4D regular 600-cell `S^3 x S^1` certification (`v1.0.0`, 41 pp., 6 figures, 12 tables, 18/18 checks — Concept DOI [`10.5281/zenodo.25141157`](https://doi.org/10.5281/zenodo.25141157)).
-- [`Formal_Lean4_Verification/`](Formal_Lean4_Verification/) — Standalone zero-dependency **Lean 4.36.0** formal verification suite (`import Std`, `0 sorry`, `0` custom axioms): **63 universal symbolic theorems** ([`UPD_Monograph_Formal_Proofs.lean`](Formal_Lean4_Verification/UPD_Monograph_Formal_Proofs.lean)) plus **20 kernel-decided computational-ledger theorems / 465 exact rational checks** ([`UPD_Monograph_All_Calculations_Ledger.lean`](Formal_Lean4_Verification/UPD_Monograph_All_Calculations_Ledger.lean)) bridged to `Rat` across all 11 Chapters, 25 live JSON datasets, 4D Voronoi-Delaunay Dual-IV (`10.5281/zenodo.25141157`), and Closed-Contour Casimir Effect.
+- [`Formal_Lean4_Verification/`](Formal_Lean4_Verification/) — Standalone zero-dependency **Lean 4.36.0** formal verification suite (`import Std`, `0 sorry`, `0` custom axioms): **65 universal symbolic theorems** ([`UPD_Monograph_Formal_Proofs.lean`](Formal_Lean4_Verification/UPD_Monograph_Formal_Proofs.lean)) plus **20 kernel-decided computational-ledger theorems / 465 exact rational checks** ([`UPD_Monograph_All_Calculations_Ledger.lean`](Formal_Lean4_Verification/UPD_Monograph_All_Calculations_Ledger.lean)) bridged to `Rat` across all 11 Chapters, 28 live JSON datasets, 4D Voronoi-Delaunay Dual-IV (`10.5281/zenodo.25141157`), and Closed-Contour Casimir Effect.
 
 ## Reproducibility Quick Start
 ```bash
@@ -43,7 +43,7 @@ python code/run_all_verifications.py
 ```
 To include the full ~10-minute 4D $SU(3)$ lattice heat-bath Monte Carlo sweep in Chapter 3, run `python -I run_all.py --full --figures`.
 
-To kernel-verify all 83 Lean 4.36.0 theorems and 465 calculation-ledger checks (zero dependencies, ~21 s):
+To kernel-verify all 86 Lean 4.36.0 theorems and 465 calculation-ledger checks (zero dependencies, ~21 s):
 ```bash
 cd Formal_Lean4_Verification
 lean UPD_Monograph_Formal_Proofs.lean

@@ -10,7 +10,7 @@ Permanent Concept DOIs:
   - 4D Foliated Voronoi-Delaunay Gauge Spectrum:   10.5281/zenodo.24500936
   - Constructive 4D SU(3) Loop-Space Measure:      10.5281/zenodo.24315867
 
-Programmatically generated from 25 live JSON calculation ledgers across all
+Programmatically generated from 28 live JSON calculation ledgers across all
 11 Chapters and Appendices (zero hand-typed drift). Every ledger theorem is
 checked by pure Lean 4.36.0 kernel reduction (`by decide` -> ZERO axioms!),
 with ExactQ formally bridged to Lean's standard `Rat` order (`lt_iff_toRat`).
@@ -41,6 +41,9 @@ Source JSON SHA-256 Fingerprints (16-hex prefix):
   - vd_em           : 89b8f5b908312c2b  (vd_emergent_metric_response.json)
   - vd_mc           : 29f704f994c459fc  (vd_mc_sanity_audit.json)
   - casimir         : d6d113f15e2e79f2  (casimir_upd_results.json)
+  - v26_camb        : f0668cbb5e0b9984  (results_v26_so10_camb_lowell.json)
+  - v26_vmd         : 3c55009c51574323  (results_v26_yjunction_vmd_tov.json)
+  - v26_os          : f2075e00593e910c  (results_v26_dynamical_collapse_core.json)
 ================================================================================
 -/
 
@@ -680,6 +683,73 @@ theorem ch11_foundational_audits_and_972_macro_parity :
     (ExactQ.lt (ExactQ.mk (296705972839) 50000000000000 (by decide)) (ExactQ.mk (1) 100 (by decide))) := by
   decide
 
+-- ============================================================================
+-- v2.6.0 AUDITS: CAMB SO(10) LOW-ELL, KSRF/VMD TOV & CLOSED OS BOUNCE
+-- ============================================================================
+
+/-- Ch. 4, 7 & 8 v2.6.0 (`results_v26_so10_camb_lowell.json`, `results_v26_yjunction_vmd_tov.json`, `results_v26_dynamical_collapse_core.json`): CAMB `SO(10) -> SM` low-ell TT improvement (`Delta(-2lnL) < 0` at `N_tot=62.3`, acoustic protection `< 10^-5`, LiteBIRD `SNR > 7.8`), ALL 3 passing universal KSRF/VMD TOV models (`M_max >= 2.08 M_sun`, `c_s^2 < 1`, `Lambda_1.4 <= 580`, `R_2.07 in (11.4, 13.7) km`), and ALL 4 closed `k=+1` Oppenheimer-Snyder bounce trajectories (`0 < a_min/a_0 < 1`, `0 < rho_b/f_b < 1`, `Hdot_b > 0`, `f' > 0`, `f'' > 0`, Friedmann constraint `< 10^-11`). -/
+theorem v26_camb_vmd_and_os_bounce_audits :
+    (ExactQ.lt (ExactQ.mk (241) 250 (by decide)) (ExactQ.mk (9649) 10000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (9649) 10000 (by decide)) (ExactQ.mk (483) 500 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (7) 2000 (by decide)) (ExactQ.mk (71) 20000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (71) 20000 (by decide)) (ExactQ.mk (9) 2500 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (39) 5 (by decide)) (ExactQ.mk (3947) 500 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (-839) 1000 (by decide)) (ExactQ.mk (0) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (1003) 125000000 (by decide)) (ExactQ.mk (1) 100000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (109) 10000000 (by decide)) (ExactQ.mk (1) 50000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (60) 1 (by decide)) (ExactQ.mk (6933) 100 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (89) 10 (by decide)) (ExactQ.mk (17837) 2000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (17837) 2000 (by decide)) (ExactQ.mk (9) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (909) 500 (by decide)) (ExactQ.mk (52) 25 (by decide))) ∧
+    (ExactQ.le (ExactQ.mk (52) 25 (by decide)) (ExactQ.mk (2109) 1000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (4629) 10000 (by decide)) (ExactQ.mk (1) 1 (by decide))) ∧
+    (ExactQ.le (ExactQ.mk (466) 1 (by decide)) (ExactQ.mk (580) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (57) 5 (by decide)) (ExactQ.mk (1177) 100 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (1177) 100 (by decide)) (ExactQ.mk (137) 10 (by decide))) ∧
+    (ExactQ.le (ExactQ.mk (52) 25 (by decide)) (ExactQ.mk (211) 100 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (923) 2000 (by decide)) (ExactQ.mk (1) 1 (by decide))) ∧
+    (ExactQ.le (ExactQ.mk (2334) 5 (by decide)) (ExactQ.mk (580) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (57) 5 (by decide)) (ExactQ.mk (1179) 100 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (1179) 100 (by decide)) (ExactQ.mk (137) 10 (by decide))) ∧
+    (ExactQ.le (ExactQ.mk (52) 25 (by decide)) (ExactQ.mk (261) 125 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (4437) 10000 (by decide)) (ExactQ.mk (1) 1 (by decide))) ∧
+    (ExactQ.le (ExactQ.mk (4667) 10 (by decide)) (ExactQ.mk (580) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (57) 5 (by decide)) (ExactQ.mk (291) 25 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (291) 25 (by decide)) (ExactQ.mk (137) 10 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (45931) 100000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (45931) 100000 (by decide)) (ExactQ.mk (1) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (727) 2500 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (727) 2500 (by decide)) (ExactQ.mk (1) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (43421) 10000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (210617) 2500 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (529) 1000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (123) 100000000000000 (by decide)) (ExactQ.mk (1) 100000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (5973) 12500 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (5973) 12500 (by decide)) (ExactQ.mk (1) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (1541) 5000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (1541) 5000 (by decide)) (ExactQ.mk (1) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (10311) 2500 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (2267723) 10000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (6393) 2500 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (227) 200000000000000 (by decide)) (ExactQ.mk (1) 100000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (13897) 25000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (13897) 25000 (by decide)) (ExactQ.mk (1) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (1541) 5000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (1541) 5000 (by decide)) (ExactQ.mk (1) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (10311) 2500 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (2267723) 10000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (27059) 10000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (827) 250000000000000 (by decide)) (ExactQ.mk (1) 100000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (23403) 50000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (23403) 50000 (by decide)) (ExactQ.mk (1) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (1317) 5000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (1317) 5000 (by decide)) (ExactQ.mk (1) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (44687) 10000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (234709) 1250 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (231) 100 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (8737) 10000000000000000 (by decide)) (ExactQ.mk (1) 100000000000 (by decide))) := by
+  decide
+
 end UPDMonographLedger
 
 -- ============================================================================
@@ -706,3 +776,4 @@ end UPDMonographLedger
 #print axioms UPDMonographLedger.ch9_standard_model_all_five_subsectors
 #print axioms UPDMonographLedger.ch10_ec1_all_7_bounds_and_3_markov_exclusions
 #print axioms UPDMonographLedger.ch11_foundational_audits_and_972_macro_parity
+#print axioms UPDMonographLedger.v26_camb_vmd_and_os_bounce_audits
