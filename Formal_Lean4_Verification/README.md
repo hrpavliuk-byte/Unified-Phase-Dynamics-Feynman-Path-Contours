@@ -10,15 +10,15 @@
 - **4D Foliated Voronoi-Delaunay Gauge Spectrum:** [10.5281/zenodo.24500936](https://doi.org/10.5281/zenodo.24500936)
 - **Constructive 4D $SU(3)$ Loop-Space Measure:** [10.5281/zenodo.24315867](https://doi.org/10.5281/zenodo.24315867)
 
-## Architecture (79 Kernel-Verified Theorems, 0 `sorry`, 0 Custom Axioms)
+## Architecture (82 Kernel-Verified Theorems, 0 `sorry`, 0 Custom Axioms)
 
 | File | Role | Audited Theorems | Pure Zero-Axiom Theorems | Verification Time |
 | :--- | :--- | :---: | :---: | :---: |
-| `UPD_Monograph_Formal_Proofs.lean` | Universal symbolic, algebraic, sum-of-squares, conic weak-duality, anomaly-uniqueness, and no-signaling theorems across Chapters 1-11 (over arbitrary ordered fields `F`, `Nat`, `Int`, `Rat`, `Bool`) | **59** | 2 | ~17 s |
+| `UPD_Monograph_Formal_Proofs.lean` | Universal symbolic, algebraic, sum-of-squares, conic weak-duality, anomaly-uniqueness, and no-signaling theorems across Chapters 1-11 (over arbitrary ordered fields `F`, `Nat`, `Int`, `Rat`, `Bool`) | **62** | 2 | ~17 s |
 | `UPD_Monograph_All_Calculations_Ledger.lean` | Programmatically generated exact rational/integer certificates (`ExactQ`, formally bridged to Lean's `Rat` via `ExactQ.lt_iff_toRat` and `ExactQ.le_iff_toRat`) auditing **465 exact checks** across **25 live JSON datasets** spanning all 11 Chapters + Appendices | **20** | 18 | ~4 s |
 | `generate_and_verify_lean4_ledgers.py` | Zero-trust generator + Lean 4.36.0 compiler & `#print axioms` auditor + strict English / zero-Cyrillic check | -- | -- | ~22 s total |
 | `lean-toolchain` | Pinned toolchain version (`leanprover/lean4:v4.36.0`) | -- | -- | -- |
-| `lean4_verification_report.json` | Machine-readable audit summary produced by the last verification run | **79 total** | **20 total** | **PASS** |
+| `lean4_verification_report.json` | Machine-readable audit summary produced by the last verification run | **82 total** | **20 total** | **PASS** |
 
 ## Chapter-by-Chapter Theorem Coverage
 
@@ -29,7 +29,7 @@
 2. **Chapter 2 (Emergent Gravity, Fakeon Ghost Ceiling, 2PN Light Deflection, SO(10) & Curved-DEC):**
    - Minimal SM one-loop supertrace positivity `A_1(N_g) > 0 <-> N_g >= 3` (`A_1(3) = +1`, `A_0(3) = -62`), all-loop power counting `omega(L) < 0 <-> L >= 2`.
    - Universal Fakeon ghost-stability ceiling (`27 * eps4^2 < 256 -> (1 + u^2)^2 + eps4 * u > 0` for all `u`), Symanzik `[2/4]` dispersion cancellation, covariant `S^4/dS_4` `a_1` identity.
-   - Exact isotropic metric 2PN polynomial expansion (`c_1 = 2`, `c_2 = 7/4`), all 6 Solar System / WEP sub-1-sigma pulls, `SU(5)` dim-5 `24`-plet sign No-Go, BCC `xi`-invariance & metric stability (`6/6` couplings), Geodesic `S^2` DEC (`3/3` levels, `V - E + F = 2`), and discrete `G_bare = 0 -> G_ind > 0` sign-flip ladder.
+   - Exact isotropic metric 2PN polynomial expansion (`c_1 = 2`, `c_2 = 7/4`), all 6 Solar System / WEP sub-1-sigma pulls, `SU(5)` dim-5 `24`-plet sign No-Go, BCC `xi`-invariance & metric stability (`6/6` couplings), Geodesic `S^2` DEC (`3/3` levels, `V - E + F = 2`), discrete `G_bare = 0 -> G_ind > 0` sign-flip ladder, and **Gauge-Dominated UV de Sitter Core Stability & Ghost-Free `SO(10) -> SM` Corridor** (`f'(R_dS) - R_dS*f''(R_dS) = -c_1 > 0` / `-2c_1 > 0`, `alpha_R > 0.652` at the `r_0 = 2 l_P` BH core, and pre-inflationary `H_min = 8.50e13 GeV > 5.6 H_inf` diluting GUT monopoles).
 3. **Chapter 3 (4D `SU(3)` Voronoi-Delaunay Dual-IV Bootstrap & Curved 600-Cell `S^3 x S^1`):**
    - Universal `n`-variable, `m`-constraint **Conic Weak-Duality Soundness Theorem** (`dual_iv_conic_weak_duality_soundness`) certifying the `mpmath.iv` dual certificates across arbitrary dimensions.
    - BCC Hodge equipartition & Bakry-Emery LSI gains (`+48.5%` 4D, `+72.1%` 3D); curved 600-cell `{3,3,5} x xi Z_{1/2}` topology (`chi = 0`, `240 * 3 = 720`, `566 + 154 = 720`) and `+99.7%` 4D LSI doubling.
@@ -51,7 +51,7 @@
 ## Reproduction Commands
 
 ```bash
-# Standalone kernel check of all 59 symbolic theorems (zero dependencies):
+# Standalone kernel check of all 62 symbolic theorems (zero dependencies):
 lean UPD_Monograph_Formal_Proofs.lean
 
 # Standalone kernel check of all 20 computational-ledger theorems (465 checks):
