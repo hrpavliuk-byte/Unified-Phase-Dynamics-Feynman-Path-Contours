@@ -1,0 +1,65 @@
+# Formal Lean 4.36.0 Verification Suite — Unified Phase Dynamics Living Monograph
+
+**Author:** H. Pavliuk (Hryhorii Pavliuk, ORCID: `0009-0000-0899-3463`)  
+**Toolchain:** Lean 4.36.0 (`leanprover/lean4:v4.36.0`, pure `import Std`, **zero external dependencies**)
+
+## Permanent Concept DOIs Covered
+- **Consolidated Living Monograph (11 Chapters, 2 Appendices):** [10.5281/zenodo.24747001](https://doi.org/10.5281/zenodo.24747001)
+- **Single-Action Emergent Gravity:** [10.5281/zenodo.24799502](https://doi.org/10.5281/zenodo.24799502)
+- **4D $SU(3)$ Voronoi-Delaunay Dual-IV Convex Bootstrap & Curved 600-Cell:** [10.5281/zenodo.25141157](https://doi.org/10.5281/zenodo.25141157)
+- **4D Foliated Voronoi-Delaunay Gauge Spectrum:** [10.5281/zenodo.24500936](https://doi.org/10.5281/zenodo.24500936)
+- **Constructive 4D $SU(3)$ Loop-Space Measure:** [10.5281/zenodo.24315867](https://doi.org/10.5281/zenodo.24315867)
+
+## Architecture (79 Kernel-Verified Theorems, 0 `sorry`, 0 Custom Axioms)
+
+| File | Role | Audited Theorems | Pure Zero-Axiom Theorems | Verification Time |
+| :--- | :--- | :---: | :---: | :---: |
+| `UPD_Monograph_Formal_Proofs.lean` | Universal symbolic, algebraic, sum-of-squares, conic weak-duality, anomaly-uniqueness, and no-signaling theorems across Chapters 1-11 (over arbitrary ordered fields `F`, `Nat`, `Int`, `Rat`, `Bool`) | **59** | 2 | ~17 s |
+| `UPD_Monograph_All_Calculations_Ledger.lean` | Programmatically generated exact rational/integer certificates (`ExactQ`, formally bridged to Lean's `Rat` via `ExactQ.lt_iff_toRat` and `ExactQ.le_iff_toRat`) auditing **465 exact checks** across **25 live JSON datasets** spanning all 11 Chapters + Appendices | **20** | 18 | ~4 s |
+| `generate_and_verify_lean4_ledgers.py` | Zero-trust generator + Lean 4.36.0 compiler & `#print axioms` auditor + strict English / zero-Cyrillic check | -- | -- | ~22 s total |
+| `lean-toolchain` | Pinned toolchain version (`leanprover/lean4:v4.36.0`) | -- | -- | -- |
+| `lean4_verification_report.json` | Machine-readable audit summary produced by the last verification run | **79 total** | **20 total** | **PASS** |
+
+## Chapter-by-Chapter Theorem Coverage
+
+1. **Chapter 1 (Master-Functional, Unimodular Projection, Internal Time & Closed-Contour Casimir):**
+   - Exact unimodular trace multiplier, trace-free Einstein projection, and bare vacuum-energy decoupling (`Omega_Lambda^bare = 0`).
+   - Baierlein-Sharp-Wheeler (BSW) lapse-elimination global minimization (`L(N) - L_* = (2NV - L_*)^2 / (4NV) >= 0`).
+   - MacDowell-Mansouri ratios (`16`, `96`), universal Margolus-Levitin mass cancellation, double-quartic Euclidean positivity, UV two-level floor shielding (`8*sqrt(3)`), and all closed-contour Casimir derivations + all 8 rows of Table 1.5.
+2. **Chapter 2 (Emergent Gravity, Fakeon Ghost Ceiling, 2PN Light Deflection, SO(10) & Curved-DEC):**
+   - Minimal SM one-loop supertrace positivity `A_1(N_g) > 0 <-> N_g >= 3` (`A_1(3) = +1`, `A_0(3) = -62`), all-loop power counting `omega(L) < 0 <-> L >= 2`.
+   - Universal Fakeon ghost-stability ceiling (`27 * eps4^2 < 256 -> (1 + u^2)^2 + eps4 * u > 0` for all `u`), Symanzik `[2/4]` dispersion cancellation, covariant `S^4/dS_4` `a_1` identity.
+   - Exact isotropic metric 2PN polynomial expansion (`c_1 = 2`, `c_2 = 7/4`), all 6 Solar System / WEP sub-1-sigma pulls, `SU(5)` dim-5 `24`-plet sign No-Go, BCC `xi`-invariance & metric stability (`6/6` couplings), Geodesic `S^2` DEC (`3/3` levels, `V - E + F = 2`), and discrete `G_bare = 0 -> G_ind > 0` sign-flip ladder.
+3. **Chapter 3 (4D `SU(3)` Voronoi-Delaunay Dual-IV Bootstrap & Curved 600-Cell `S^3 x S^1`):**
+   - Universal `n`-variable, `m`-constraint **Conic Weak-Duality Soundness Theorem** (`dual_iv_conic_weak_duality_soundness`) certifying the `mpmath.iv` dual certificates across arbitrary dimensions.
+   - BCC Hodge equipartition & Bakry-Emery LSI gains (`+48.5%` 4D, `+72.1%` 3D); curved 600-cell `{3,3,5} x xi Z_{1/2}` topology (`chi = 0`, `240 * 3 = 720`, `566 + 154 = 720`) and `+99.7%` 4D LSI doubling.
+   - `SU(3)` center-vortex `(a/R_v)^6` cubic invisibility, quadratic Casimir scaling, 1-loop/2-loop beta coefficients (`11`, `102`), 2nd-order strong-coupling plaquette `7/54`.
+   - Ledger certification of **all 25 BCC Dual-IV rows**, **all 8 curved 600-cell Dual-IV rows**, and **all 15 zero-sampling MC containment checks** (`10.5281/zenodo.25141157`).
+4. **Chapter 4 (Hadronic Nucleon Structure & Neutron Star EoS):**
+   - Equilateral Fermat-Torricelli-Steiner Y-junction squared length `L_Y^2 = 3 L^2`, quark charges & baryon number, causal neutron-star EoS bounds (PSR J0740+6620, GW170817), and all 3 Y-junction percolation TOV models.
+5. **Chapters 5-7 (Galactic RAR/BTFR, Einstein-Aether Luminal Manifold, Inflation, Condensate RG & Unimodular `dS_4`):**
+   - Deep-MOND flat rotation curves (`v^4 = G M a_0`), Linear-`y` Bose-Einstein No-Go theorem, Model F weak-field expansion remainder, SPARC 2700-pt scatter reduction (`> 3.84x`), and Gaia DR4 `1,008,830`-star audit.
+   - Exact universal **Einstein-Aether Luminal Manifold Theorem** (`c_T^2 = 1`, `c_V^2 = 2`, `c_S^2 = 1`, `alpha_1 = -4 c_14`, `alpha_2 = 0`, `delta_G_BBN = -2 c_14` identically over any ordered field `F`), entropic `cosh`-dust ghost-freedom & sound-speed ceiling, Starobinsky `N in {50, 55, 57, 60}` inflation, `O(N)` condensate RG inverse flow, Padmanabhan equipartition (`-1`, `-1/2`, `+1`), and unimodular Mode-2 NEC/DESI bounds.
+6. **Chapters 8-9 (Regular Black Holes & Standard Model Anomaly Uniqueness):**
+   - Closure III-SE triple-root zero-Cauchy-kappa (`f = f' = f'' = 0`, `0 <= s <= 4` WEC/NEC/DEC) across all 4 numerical family members, universal Hayward extremal-horizon theorem (`x^2 = 3`, `4 mu^2 = 27`) and exact `l_0` rational cancellations (`55296`, `3/2`, `3/16`, `1/4`), Leaver/Pade QNM & FFT echo comb accuracy, exponential-throat NEC No-Go.
+   - Universal **15-Weyl Six-Anomaly Charge-Quantization Uniqueness Theorem**, **16-Weyl `B - L` Flat Direction & Majorana Restoration Theorem**, electric charge quantization (`Q = T_3 + Y`), SM 1-loop gauge beta coefficients (`41/10`, `-19/6`, `-7`), Koide algebraic characterization, and all 5 SM sub-sector audits (Higgs, Strong CP, baryogenesis, neutrinos, muon `g-2`).
+7. **Chapters 10-11 (Experimentum Crucis 1, Quantum Foundations & Global Macro Parity):**
+   - Exhaustive kernel-decided 16-case classical CHSH bound (`|S| <= 2`), universal Tsirelson Sum-of-Squares identity & unit bound (`S^2 <= 8`), exhaustive 64-case GHZ-Mermin impossibility theorem.
+   - Universal **Quantum No-Signaling Theorem** (`quantum_no_signaling_partial_trace_invariance`) for arbitrary finite Hilbert-space dimensions `(dA, dB, nK)` and arbitrary trace-preserving Kraus channels.
+   - Exact EC-1 7-bound colored safety hierarchy (`all > 100`) vs. 3-channel Markovian DP exclusion (`all > 10^4`), plus the `972/972` cross-stage macro-parity ledger (`0` missing, `0` mismatches).
+
+## Reproduction Commands
+
+```bash
+# Standalone kernel check of all 59 symbolic theorems (zero dependencies):
+lean UPD_Monograph_Formal_Proofs.lean
+
+# Standalone kernel check of all 20 computational-ledger theorems (465 checks):
+lean UPD_Monograph_All_Calculations_Ledger.lean
+
+# Full regeneration from live JSONs + zero-trust audit of both modules:
+python generate_and_verify_lean4_ledgers.py
+```
+
+## Honest Scope Calibration
+Lean 4 machine-checks every symbolic, polynomial, sum-of-squares, combinatorial, conic weak-duality, anomaly-uniqueness, partial-trace no-signaling, and exact rational/integer ledger theorem listed above with **zero `sorry`** and **zero custom axioms**. Open continuum problems (such as an unconditional uniform-in-$a$ RG crossover into $\mathcal{D}_{\mathrm{DS}}^{\mathrm{VD}}$) and floating-point / transcendental ODE-PDE integrations remain transparently separated in the monograph's Python verification suites.
