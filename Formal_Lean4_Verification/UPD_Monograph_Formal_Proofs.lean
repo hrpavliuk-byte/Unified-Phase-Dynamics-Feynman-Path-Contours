@@ -885,30 +885,41 @@ theorem ns_eos_causality_and_observational_bounds :
     Lam_14 < 580 := by
   grind
 
-/-- Theorem 4.3 (Ch. 4, Prop. `prop:ch4_vmd_yjunction_tov` — UNIVERSAL KSRF/VMD
-    BARYON-NUMBER VECTOR REPULSION):
-    Over ANY ordered field `F`, given the exact KSRF relation `g_rho^2 = m_rho^2 / (2 * f_pi^2)`
-    and universal SU(3)-flavor / VMD baryon-number vector coupling `g_omega = (3/2) * g_rho`
-    (`f_pi ≠ 0`, `m_omega ≠ 0`, `C_V > 0`, `n_B ≠ 0`):
-      (1) `g_omega^2 = (9 * m_rho^2) / (8 * f_pi^2)` identically (zero free parameters);
+/-- Theorem 4.3 (Ch. 4, Prop. `prop:ch4_vmd_yjunction_tov` — UNIVERSAL KSRF/VMD &
+    DENSITY-DEPENDENT BARYON-NUMBER VECTOR REPULSION IDENTITIES):
+    Over ANY ordered field `F`, given the KSRF relation `g_rho^2 = m_rho^2 / (2 * f_pi^2)`,
+    universal VMD coupling `g_omega = (3/2) * g_rho` (`f_pi ≠ 0`, `m_omega ≠ 0`), and ANY
+    density-dependent vector coupling `G_V(n_B) > 0` with derivative `dG_V = dG_V/dn_B`
+    at `n_B > 0` (covering both unscreened `dG_V = 0` and propagator-screened `dG_V < 0`
+    monopole/dipole form factors), together with arbitrary baseline nucleon and quark
+    chemical potentials `(mu_N0, mu_q0)`:
+      (1) `g_omega^2 = (9 * m_rho^2) / (8 * f_pi^2)` identically;
       (2) `(g_omega / m_omega)^2 = (9 / (8 * f_pi^2)) * (m_rho / m_omega)^2`;
-      (3) Universal baryon-number vector energy density `eps_V = (1/2) * C_V * n_B^2` with
-          `mu_V = C_V * n_B` yields strictly repulsive thermodynamic pressure
-          `P_V = n_B * mu_V - eps_V = eps_V > 0` (`dP_V/deps_V = 1`) and equal chemical
-          potential shift per baryon (`3 * (mu_V / 3) = mu_V`), preserving chemical
-          percolation equilibrium `mu_N = 3 * mu_q` identically across Y-junction dissolution. -/
+      (3) With `eps_V = (1/2) * G_V * n_B^2` and exact density-dependent chemical potential
+          `mu_V = d(eps_V)/dn_B = G_V * n_B + (1/2) * dG_V * n_B^2`, the exact first-law
+          pressure `P_V = n_B * mu_V - eps_V` obeys
+            `P_V = eps_V + (1/2) * dG_V * n_B^3`
+          (carrying the exact rearrangement term `(1/2) * dG_V * n_B^3`, reducing to
+          `P_V = eps_V > 0` when `dG_V = 0`, and softening below `eps_V` when `dG_V < 0`);
+      (4) Exact chemical-equilibrium percolation invariance: universal baryon-number
+          coupling `(mu_N = mu_N0 + mu_V, mu_q = mu_q0 + mu_V / 3)` satisfies
+            `(mu_N0 + mu_V = 3 * (mu_q0 + mu_V / 3)) ↔ (mu_N0 = 3 * mu_q0)`
+          identically for arbitrary `mu_V`, leaving the nucleon-to-quark chemical balance
+          invariant across Y-junction dissolution. -/
 theorem ksrf_vmd_universal_vector_identities
-    (g_rho g_omega m_rho m_omega f_pi C_V n_B : F)
-    (hf : f_pi ≠ 0) (hmw : m_omega ≠ 0) (hCV : 0 < C_V) (hnB : n_B ≠ 0)
+    (g_rho g_omega m_rho m_omega f_pi G_V dG_V n_B mu_N0 mu_q0 : F)
+    (hf : f_pi ≠ 0) (hmw : m_omega ≠ 0) (hGV : 0 < G_V) (hnB : 0 < n_B)
     (hksrf : g_rho ^ 2 = m_rho ^ 2 / (2 * f_pi ^ 2))
     (hvmd  : g_omega = (3 / 2 : F) * g_rho) :
     g_omega ^ 2 = (9 * m_rho ^ 2) / (8 * f_pi ^ 2) ∧
     (g_omega / m_omega) ^ 2 = (9 / (8 * f_pi ^ 2)) * (m_rho / m_omega) ^ 2 ∧
-    let eps_V := (1 / 2 : F) * C_V * n_B ^ 2
-    let mu_V  := C_V * n_B
-    n_B * mu_V - eps_V = eps_V ∧
+    let eps_V := (1 / 2 : F) * G_V * n_B ^ 2
+    let mu_V  := G_V * n_B + (1 / 2 : F) * dG_V * n_B ^ 2
+    let P_V   := n_B * mu_V - eps_V
+    P_V = eps_V + (1 / 2 : F) * dG_V * n_B ^ 3 ∧
+    (dG_V = 0 → P_V = eps_V) ∧
     0 < eps_V ∧
-    3 * (mu_V / 3) = mu_V := by
+    ((mu_N0 + mu_V = 3 * (mu_q0 + mu_V / 3)) ↔ (mu_N0 = 3 * mu_q0)) := by
   have h01 : (0 : F) < 1 := Lean.Grind.OrderedRing.zero_lt_one
   have h2pos : (0 : F) < 2 := by grind
   have h2 : (2 : F) ≠ 0 := by grind
@@ -916,11 +927,11 @@ theorem ksrf_vmd_universal_vector_identities
   have h8 : (8 : F) ≠ 0 := by grind
   have hf2 : f_pi ^ 2 ≠ 0 := by grind
   have hmw2 : m_omega ^ 2 ≠ 0 := by grind
-  have hn2 : (0 : F) < n_B ^ 2 := sq_pos_of_ne_zero hnB
+  have hn2 : (0 : F) < n_B ^ 2 := sq_pos_of_ne_zero (by grind)
   have hinv2 : (0 : F) < (2 : F)⁻¹ := inv_pos_of_pos h2pos
   have hhalf : (0 : F) < (1 / 2 : F) := by grind
-  have hhalfCV : (0 : F) < (1 / 2 : F) * C_V := mul_pos_of_pos hhalf hCV
-  have heps : (0 : F) < (1 / 2 : F) * C_V * n_B ^ 2 := mul_pos_of_pos hhalfCV hn2
+  have hhalfGV : (0 : F) < (1 / 2 : F) * G_V := mul_pos_of_pos hhalf hGV
+  have heps : (0 : F) < (1 / 2 : F) * G_V * n_B ^ 2 := mul_pos_of_pos hhalfGV hn2
   grind
 
 end Chapter4
@@ -1255,10 +1266,12 @@ theorem hayward_l0_exact_rational_cancellations :
   grind
 
 /-- Theorem 8.3 (Ch. 8, Prop. `prop:ch8_os_bounce` — EXACT CLOSED `k = +1`
-    FOURTH-ORDER `f(R)` OPPENHEIMER-SNYDER BOUNCE & FLAT `k = 0` NO-BOUNCE OBSTRUCTION):
-    For the gauge-dominated cubic effective curvature action `f(R) = c1*R + aR*R^2 + g3*R^3`
-    with `f'(R) = c1 + 2*aR*R + 3*g3*R^2` and `f''(R) = 2*aR + 6*g3*R` over ANY ordered
-    field `F`:
+    FOURTH-ORDER CUBIC `f(R)` INTERIOR BOUNCE CRITERION & FLAT `k = 0` OBSTRUCTION):
+    Specifically for the Theorem 2.11 gauge-dominated CUBIC effective curvature action
+    `f(R) = c1*R + aR*R^2 + g3*R^3` (satisfying `f(0) = 0`) with
+    `f'(R) = c1 + 2*aR*R + 3*g3*R^2` and `f''(R) = 2*aR + 6*g3*R` over ANY ordered field `F`:
+      (0) Global interval convexity on `[0, R]`: whenever `g3 < 0` and `f''(R) > 0`,
+          `f''(r) > 0` holds for EVERY `r ∈ [0, R]`;
       (1) Exact Legendre-residual identity `R*f'(R) - f(R) = (1/2) * R^2 * (f''(R) - 2*g3*R)`;
       (2) Flat (`k = 0`) No-Bounce Obstruction: whenever `R > 0`, `g3 < 0`, `f''(R) > 0`, and
           `rho > 0`, both `R*f'(R) - f(R) > 0` and `rho + R*f'(R) - f(R) > 0` strictly,
@@ -1266,7 +1279,7 @@ theorem hayward_l0_exact_rational_cancellations :
       (3) Exact Closed (`k = +1`) Bounce Criterion: at any turning point obeying the modified
           Friedmann constraint `6*f'(R)*inv_a2 = rho + R*f'(R) - f(R)` and trace identity
           `R = 6*(Hdot + inv_a2)` with `f'(R) > 0`, `inv_a2 > 0` automatically and
-          `Hdot = (f(R) - rho) / (6*f'(R))`, so `Hdot > 0` (regular bounce) IF AND ONLY IF
+          `Hdot = (f(R) - rho) / (6*f'(R))`, so `Hdot > 0` (local regular bounce) IF AND ONLY IF
           `rho < f(R)`! -/
 theorem os_closed_bounce_exact_criterion
     (c1 aR g3 R rho inv_a2 Hdot : F)
@@ -1279,6 +1292,7 @@ theorem os_closed_bounce_exact_criterion
     let fR   := c1 * R + aR * R ^ 2 + g3 * R ^ 3
     let fpR  := c1 + 2 * aR * R + 3 * g3 * R ^ 2
     let fppR := 2 * aR + 6 * g3 * R
+    (∀ r : F, 0 ≤ r → r ≤ R → 0 < 2 * aR + 6 * g3 * r) ∧
     R * fpR - fR = (1 / 2 : F) * R ^ 2 * (fppR - 2 * g3 * R) ∧
     0 < R * fpR - fR ∧
     0 < rho + R * fpR - fR ∧
@@ -1328,7 +1342,75 @@ theorem os_closed_bounce_exact_criterion
       have heq : Hdot = ((c1 * R + aR * R ^ 2 + g3 * R ^ 3) - rho) *
           (6 * (c1 + 2 * aR * R + 3 * g3 * R ^ 2))⁻¹ := by grind
       rw [heq]; exact hmul
-  exact ⟨hleg_id, hleg_gt, hrhs_pos, hinv_a2_pos, hHdot_eq, hiff⟩
+  have hconv : ∀ r : F, 0 ≤ r → r ≤ R → 0 < 2 * aR + 6 * g3 * r := by
+    intro r _ hrR
+    have hdiff : (0 : F) ≤ R - r := by grind
+    have h6mg3 : (0 : F) < 6 * (-g3) := mul_pos_of_pos h6pos hmg3
+    have hprod : (0 : F) ≤ (6 * (-g3)) * (R - r) := mul_nonneg_of_nonneg (by grind) hdiff
+    grind
+  exact ⟨hconv, hleg_id, hleg_gt, hrhs_pos, hinv_a2_pos, hHdot_eq, hiff⟩
+
+/-- Theorem 8.4 (Ch. 8, Prop. `prop:ch8_os_bounce` — GLOBALLY CONVEX `[2/1]` PADE
+    RESUMMATION OF THEOREM 2.11):
+    For the `[2/1]` Pade kernel `h(R) = R^2 / (1 + R / R_s)` with `u = R / R_s` (`R > 0`,
+    `R_s > 0`, `1 + u > 0`):
+      (1) `h'(R) = R * (2 + u) / (1 + u)^2 > 0` globally for all `R > 0`;
+      (2) `h''(R) = 2 / (1 + u)^3 > 0` globally for all `R > 0` (eliminating the cubic
+          `f''(R) = 0` tachyon wall at finite curvature!);
+      (3) `R * h'(R) - 2 * h(R) = -R^2 * u / (1 + u)^2 < 0` globally (providing the exact
+          stabilizing UV de Sitter restoring term needed to balance `c_1 < 0` at `R_core`);
+      (4) `R * h'(R) - h(R) = R^2 / (1 + u)^2 > 0` globally (strictly positive Legendre energy). -/
+theorem pade_21_global_convexity_and_ds_force (R R_s : F) (hR : 0 < R) (hRs : 0 < R_s) :
+    let u := R / R_s
+    let h := R ^ 2 / (1 + u)
+    let hp := R * (2 + u) / (1 + u) ^ 2
+    let hpp := (2 : F) / (1 + u) ^ 3
+    0 < hp ∧
+    0 < hpp ∧
+    R * hp - 2 * h = -(R ^ 2 * u) / (1 + u) ^ 2 ∧
+    R * hp - 2 * h < 0 ∧
+    R * hp - h = R ^ 2 / (1 + u) ^ 2 ∧
+    0 < R * hp - h := by
+  have h01 : (0 : F) < 1 := Lean.Grind.OrderedRing.zero_lt_one
+  have h2p : (0 : F) < 2 := by grind
+  have hinvRs : (0 : F) < R_s⁻¹ := inv_pos_of_pos hRs
+  have hu : (0 : F) < R / R_s := by
+    have hm := mul_pos_of_pos hR hinvRs; grind
+  have h1u : (0 : F) < 1 + R / R_s := by grind
+  have h1u2 : (0 : F) < (1 + R / R_s) ^ 2 := sq_pos_of_ne_zero (by grind)
+  have h1u3 : (0 : F) < (1 + R / R_s) ^ 3 := by
+    have hm := mul_pos_of_pos h1u2 h1u; grind
+  have h2u : (0 : F) < 2 + R / R_s := by grind
+  have hR2 : (0 : F) < R ^ 2 := sq_pos_of_ne_zero (by grind)
+  have hhp : (0 : F) < R * (2 + R / R_s) / (1 + R / R_s) ^ 2 := by
+    have hnum := mul_pos_of_pos hR h2u
+    have hinv := inv_pos_of_pos h1u2
+    have hm := mul_pos_of_pos hnum hinv
+    grind
+  have hhpp : (0 : F) < (2 : F) / (1 + R / R_s) ^ 3 := by
+    have hinv := inv_pos_of_pos h1u3
+    have hm := mul_pos_of_pos h2p hinv
+    grind
+  have hds_eq : R * (R * (2 + R / R_s) / (1 + R / R_s) ^ 2) - 2 * (R ^ 2 / (1 + R / R_s)) =
+      -(R ^ 2 * (R / R_s)) / (1 + R / R_s) ^ 2 := by
+    have hne : 1 + R / R_s ≠ 0 := by grind
+    grind
+  have hds_neg : R * (R * (2 + R / R_s) / (1 + R / R_s) ^ 2) - 2 * (R ^ 2 / (1 + R / R_s)) < 0 := by
+    rw [hds_eq]
+    have hnum := mul_pos_of_pos hR2 hu
+    have hinv := inv_pos_of_pos h1u2
+    have hpos := mul_pos_of_pos hnum hinv
+    grind
+  have hleg_eq : R * (R * (2 + R / R_s) / (1 + R / R_s) ^ 2) - R ^ 2 / (1 + R / R_s) =
+      R ^ 2 / (1 + R / R_s) ^ 2 := by
+    have hne : 1 + R / R_s ≠ 0 := by grind
+    grind
+  have hleg_pos : (0 : F) < R * (R * (2 + R / R_s) / (1 + R / R_s) ^ 2) - R ^ 2 / (1 + R / R_s) := by
+    rw [hleg_eq]
+    have hinv := inv_pos_of_pos h1u2
+    have hm := mul_pos_of_pos hR2 hinv
+    grind
+  exact ⟨hhp, hhpp, hds_eq, hds_neg, hleg_eq, hleg_pos⟩
 
 /-- Theorem 9.1 (Ch. 9, Thm. `thm:ch9_15weyl_charge` — SIX-ANOMALY CHARGE QUANTIZATION
     UNIQUENESS): Over ANY ordered field `F`, for ANY chiral (`Y_Q ≠ 0`) 15-Weyl generation
@@ -1654,6 +1736,7 @@ end UPDMonograph
 #print axioms UPDMonograph.hayward_extremal_mu_crit_sq
 #print axioms UPDMonograph.hayward_l0_exact_rational_cancellations
 #print axioms UPDMonograph.os_closed_bounce_exact_criterion
+#print axioms UPDMonograph.pade_21_global_convexity_and_ds_force
 #print axioms UPDMonograph.sm_electric_charges_and_one_loop_beta_functions
 #print axioms UPDMonograph.ec1_seven_empirical_bounds_and_markov_nogo
 #print axioms UPDMonograph.quantum_no_signaling_partial_trace_invariance

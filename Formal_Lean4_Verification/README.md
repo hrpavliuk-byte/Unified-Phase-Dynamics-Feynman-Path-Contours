@@ -10,15 +10,15 @@
 - **4D Foliated Voronoi-Delaunay Gauge Spectrum:** [10.5281/zenodo.24500936](https://doi.org/10.5281/zenodo.24500936)
 - **Constructive 4D $SU(3)$ Loop-Space Measure:** [10.5281/zenodo.24315867](https://doi.org/10.5281/zenodo.24315867)
 
-## Architecture (86 Kernel-Verified Theorems, 0 `sorry`, 0 Custom Axioms)
+## Architecture (89 Audited Theorems, 0 `sorry`, 0 Custom Axioms)
 
 | File | Role | Audited Theorems | Pure Zero-Axiom Theorems | Verification Time |
 | :--- | :--- | :---: | :---: | :---: |
-| `UPD_Monograph_Formal_Proofs.lean` | Universal symbolic, algebraic, sum-of-squares, conic weak-duality, anomaly-uniqueness, and no-signaling theorems across Chapters 1-11 (over arbitrary ordered fields `F`, `Nat`, `Int`, `Rat`, `Bool`) | **65** | 2 | ~20 s |
-| `UPD_Monograph_All_Calculations_Ledger.lean` | Programmatically generated exact rational/integer certificates (`ExactQ`, formally bridged to Lean's `Rat` via `ExactQ.lt_iff_toRat` and `ExactQ.le_iff_toRat`) auditing **524 exact checks** across **28 live JSON datasets** spanning all 11 Chapters + Appendices | **21** | 19 | ~5 s |
-| `generate_and_verify_lean4_ledgers.py` | Zero-trust generator + Lean 4.36.0 compiler & `#print axioms` auditor + strict English / zero-Cyrillic check | -- | -- | ~25 s total |
+| `UPD_Monograph_Formal_Proofs.lean` | Universal symbolic, algebraic, sum-of-squares, conic weak-duality, anomaly-uniqueness, and no-signaling theorems across Chapters 1-11 (over arbitrary ordered fields `F`, `Nat`, `Int`, `Rat`, `Bool`) | **66** | 2 | ~23 s |
+| `UPD_Monograph_All_Calculations_Ledger.lean` | Programmatically generated exact rational/integer consistency checks (`ExactQ`, formally bridged to Lean's `Rat` via `ExactQ.lt_iff_toRat` and `ExactQ.le_iff_toRat`) verifying **552 inequalities and multi-term identities** of reported JSON audit values against stated empirical and theoretical thresholds across **28 live JSON datasets** (trivial literal-constant equalities excluded) | **23** | 21 | ~5 s |
+| `generate_and_verify_lean4_ledgers.py` | Zero-trust generator + Lean 4.36.0 compiler & `#print axioms` auditor + strict English / zero-Cyrillic check | -- | -- | ~28 s total |
 | `lean-toolchain` | Pinned toolchain version (`leanprover/lean4:v4.36.0`) | -- | -- | -- |
-| `lean4_verification_report.json` | Machine-readable audit summary produced by the last verification run | **86 total** | **21 total** | **PASS** |
+| `lean4_verification_report.json` | Machine-readable audit summary produced by the last verification run | **89 total** | **23 total** | **PASS** |
 
 ## Chapter-by-Chapter Theorem Coverage
 
@@ -36,12 +36,12 @@
    - `SU(3)` center-vortex `(a/R_v)^6` cubic invisibility, quadratic Casimir scaling, 1-loop/2-loop beta coefficients (`11`, `102`), 2nd-order strong-coupling plaquette `7/54`.
    - Ledger certification of **all 25 BCC Dual-IV rows**, **all 8 curved 600-cell Dual-IV rows**, and **all 15 zero-sampling MC containment checks** (`10.5281/zenodo.25141157`).
 4. **Chapter 4 (Hadronic Nucleon Structure & Neutron Star EoS):**
-   - Equilateral Fermat-Torricelli-Steiner Y-junction squared length `L_Y^2 = 3 L^2`, quark charges & baryon number, causal neutron-star EoS bounds (PSR J0740+6620, GW170817), **Universal KSRF/VMD Baryon-Number Vector Repulsion Identities** (`ksrf_vmd_universal_vector_identities`: `g_omega^2 = 9 m_rho^2 / (8 f_pi^2)`, stiff causal `P_V = eps_V > 0`, exact percolation equilibrium invariance), all 3 bare Y-junction TOV models, and all 3 passing universal KSRF/VMD TOV models (`M_max = 2.109-2.110 M_sun`, `Lambda_1.4 = 466-467`).
+   - Equilateral Fermat-Torricelli-Steiner Y-junction squared length `L_Y^2 = 3 L^2`, quark charges & baryon number, causal neutron-star EoS bounds, **Universal KSRF/VMD & Density-Dependent Baryon-Number Vector Repulsion Identities** (`ksrf_vmd_universal_vector_identities`: `g_omega^2 = 9 m_rho^2 / (8 f_pi^2)`, density-dependent rearrangement pressure `P_V = eps_V + (1/2) * dG_V * n_B^3` reducing to `eps_V` when `dG_V = 0`, and non-tautological chemical-equilibrium invariance `(mu_N0 + mu_V = 3*(mu_q0 + mu_V/3)) <-> (mu_N0 = 3*mu_q0)`), plus JSON consistency checks for all 3 bare Y-junction TOV models and all 7 unshifted (`Delta P == 0`) Walecka `sigma-omega-rho` + Y-junction TOV models (distinguishing failing bare-KSRF/tight-dipole rows `< 2.08 M_sun` from passing nuclear-RMF dipole rows `2.178-2.269 M_sun` with asymptotic dipole `c_s^2(500 n_0) < 1/3` vs. monopole `> 1/3`).
 5. **Chapters 5-7 (Galactic RAR/BTFR, Einstein-Aether Luminal Manifold, Inflation, Condensate RG & Unimodular `dS_4`):**
    - Deep-MOND flat rotation curves (`v^4 = G M a_0`), Linear-`y` Bose-Einstein No-Go theorem, Model F weak-field expansion remainder, SPARC 2700-pt scatter reduction (`> 3.84x`), and Gaia DR4 `1,008,830`-star audit.
-   - Exact universal **Einstein-Aether Luminal Manifold Theorem** (`c_T^2 = 1`, `c_V^2 = 2`, `c_S^2 = 1`, `alpha_1 = -4 c_14`, `alpha_2 = 0`, `delta_G_BBN = -2 c_14` identically over any ordered field `F`), entropic `cosh`-dust ghost-freedom & sound-speed ceiling, Starobinsky `N in {50, 55, 57, 60}` inflation, **Pre-Inflationary Jordan-Frame Tensor Saturation & Boost** (`preinflation_tensor_saturation_and_boost`: `P_T(H) = 1/(24 pi^2 alpha_R) * [1 - (H_min/H)^2]^{-1} > P_T^{R^2}`), 100-mode Mukhanov-Sasaki + CAMB `SO(10) -> SM` low-ell TT ledger (`Delta(-2lnL) = -0.84` at `N_tot = 62.3`, acoustic protection `< 10^-5`), `O(N)` condensate RG inverse flow, Padmanabhan equipartition (`-1`, `-1/2`, `+1`), and unimodular Mode-2 NEC/DESI bounds.
+   - Exact universal **Einstein-Aether Luminal Manifold Theorem** (`c_T^2 = 1`, `c_V^2 = 2`, `c_S^2 = 1`, `alpha_1 = -4 c_14`, `alpha_2 = 0`, `delta_G_BBN = -2 c_14` identically over any ordered field `F`), entropic `cosh`-dust ghost-freedom & sound-speed ceiling, Starobinsky `N in {50, 55, 57, 60}` inflation, **Pre-Inflationary Jordan-Frame Tensor Saturation & Boost** (`preinflation_tensor_saturation_and_boost`: `P_T(H) = 1/(24 pi^2 alpha_R) * [1 - (H_min/H)^2]^{-1} > P_T^{R^2}`), 2D `(N_SB, w_N)` Mukhanov-Sasaki + CAMB `SO(10) -> SM` low-ell TT JSON consistency audit (`Delta_AIC > 0`, unconditional `N_tot >= 64.03` across `w_N in [0.40, 1.00]`, acoustic protection `< 1.1e-5`, realistic LiteBIRD `3.55 sigma` alongside idealized `7.89 sigma`), `O(N)` condensate RG inverse flow, Padmanabhan equipartition (`-1`, `-1/2`, `+1`), and unimodular Mode-2 NEC/DESI bounds.
 6. **Chapters 8-9 (Regular Black Holes & Standard Model Anomaly Uniqueness):**
-   - Closure III-SE triple-root zero-Cauchy-kappa (`f = f' = f'' = 0`, `0 <= s <= 4` WEC/NEC/DEC) across all 4 numerical family members, universal Hayward extremal-horizon theorem (`x^2 = 3`, `4 mu^2 = 27`) and exact `l_0` rational cancellations (`55296`, `3/2`, `3/16`, `1/4`), **Exact Closed `k = +1` Fourth-Order `f(R)` Oppenheimer-Snyder Bounce & Flat `k = 0` No-Bounce Obstruction** (`os_closed_bounce_exact_criterion`: `R f' - f > 0` forbids `k = 0` bounce; `Hdot_b = (f(R_b) - rho_b)/(6 f'(R_b)) > 0 <-> rho_b < f(R_b)`) plus ledger certification of all 4 dust/radiation collapse trajectories (`|C_rel| < 10^-11`), Leaver/Pade QNM & FFT echo comb accuracy, exponential-throat NEC No-Go.
+   - Closure III-SE triple-root zero-Cauchy-kappa (`f = f' = f'' = 0`, `0 <= s <= 4` WEC/NEC/DEC) across all 4 numerical family members, universal Hayward extremal-horizon theorem (`x^2 = 3`, `4 mu^2 = 27`) and exact `l_0` rational cancellations (`55296`, `3/2`, `3/16`, `1/4`), **Exact Closed `k = +1` Fourth-Order Cubic `f(R)` Interior Bounce Criterion & Flat `k = 0` Obstruction** (`os_closed_bounce_exact_criterion`: global convexity on `[0, R]`, `R f' - f > 0` forbidding `k = 0` bounce, `Hdot_b = (f(R_b) - rho_b)/(6 f'(R_b)) > 0 <-> rho_b < f(R_b)`), **Globally Convex `[2/1]` Pade Kernel Theorem** (`pade_21_global_convexity_and_ds_force`: `h' > 0`, `h'' > 0`, `R h' - 2 h < 0`, `R h' - h > 0` for all `R > 0`), plus JSON consistency checks for all 4 UV-core bounce-hypersurface trajectories and all 3 pure forward-in-time (`H_0 < 0`, including `A_1(R_0) > 0` GR-basin entry) globally ghost/tachyon-free Pade trajectories (`|C_rel| < 10^-11`), Leaver/Pade QNM & FFT echo comb accuracy, exponential-throat NEC No-Go.
    - Universal **15-Weyl Six-Anomaly Charge-Quantization Uniqueness Theorem**, **16-Weyl `B - L` Flat Direction & Majorana Restoration Theorem**, electric charge quantization (`Q = T_3 + Y`), SM 1-loop gauge beta coefficients (`41/10`, `-19/6`, `-7`), Koide algebraic characterization, and all 5 SM sub-sector audits (Higgs, Strong CP, baryogenesis, neutrinos, muon `g-2`).
 7. **Chapters 10-11 (Experimentum Crucis 1, Quantum Foundations & Global Macro Parity):**
    - Exhaustive kernel-decided 16-case classical CHSH bound (`|S| <= 2`), universal Tsirelson Sum-of-Squares identity & unit bound (`S^2 <= 8`), exhaustive 64-case GHZ-Mermin impossibility theorem.
@@ -51,10 +51,10 @@
 ## Reproduction Commands
 
 ```bash
-# Standalone kernel check of all 65 symbolic theorems (zero dependencies):
+# Standalone kernel check of all 66 symbolic theorems (zero dependencies):
 lean UPD_Monograph_Formal_Proofs.lean
 
-# Standalone kernel check of all 21 computational-ledger theorems (524 checks):
+# Standalone kernel check of all 23 ledger consistency theorems (552 checks):
 lean UPD_Monograph_All_Calculations_Ledger.lean
 
 # Full regeneration from live JSONs + zero-trust audit of both modules:
@@ -62,4 +62,4 @@ python generate_and_verify_lean4_ledgers.py
 ```
 
 ## Honest Scope Calibration
-Lean 4 machine-checks every symbolic, polynomial, sum-of-squares, combinatorial, conic weak-duality, anomaly-uniqueness, partial-trace no-signaling, and exact rational/integer ledger theorem listed above with **zero `sorry`** and **zero custom axioms**. Open continuum problems (such as an unconditional uniform-in-$a$ RG crossover into $\mathcal{D}_{\mathrm{DS}}^{\mathrm{VD}}$) and floating-point / transcendental ODE-PDE integrations remain transparently separated in the monograph's Python verification suites.
+Lean 4 machine-checks (1) every universal symbolic, polynomial, sum-of-squares, combinatorial, conic weak-duality, anomaly-uniqueness, and partial-trace no-signaling theorem in `UPD_Monograph_Formal_Proofs.lean` (`66` theorems), and (2) the exact rational/integer consistency of reported JSON audit values against stated empirical and theoretical thresholds in `UPD_Monograph_All_Calculations_Ledger.lean` (`23` theorems, `552` checks), all with **zero `sorry`** and **zero custom axioms**. The ledger theorems verify consistency of reported JSON numbers against stated bounds and do **not** formally re-execute the floating-point ODE/PDE/CAMB/TOV numerical integrators inside Lean; those numerical pipelines remain transparently archived and reproducible in the monograph's Python verification suites, and open continuum problems (such as an unconditional uniform-in-$a$ RG crossover into $\mathcal{D}_{\mathrm{DS}}^{\mathrm{VD}}$ and exterior $f(R)$ junction matching) remain explicitly separated.

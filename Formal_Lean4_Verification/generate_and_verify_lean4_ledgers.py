@@ -270,7 +270,7 @@ def emit_ledger_lean() -> Tuple[Path, int, int]:
             c_clauses.append(f"ExactQ.lt ({q_lit(rB)}) ({q_lit(rA)})")
     add_thm(
         "ch1_casimir_table_1_5_all_8_rows",
-        "Ch. 1, Table 1.5 (`casimir_upd_results.json`): Kernel-verified UV finiteness, negativity, and Scheme-A/B crossover across ALL 8 dimensionless gap rows `d/r_0 in [0.01, 10]`.",
+        "Ch. 1, Table 1.5 (`casimir_upd_results.json`): Machine-checked consistency of reported JSON audit values against UV-finiteness (`|e_A| <= |e_std|`), negativity, and Scheme-A/B crossover inequalities across ALL 8 dimensionless gap rows `d/r_0 in [0.01, 10]`.",
         c_clauses,
     )
 
@@ -278,22 +278,18 @@ def emit_ledger_lean() -> Tuple[Path, int, int]:
     pB = cas["physical"]["scheme_B_max_pressure_Pa"]
     wf = cas["weak_field"]["relative_force_shift_g_d_over_c2"]
     s1t = data["stage1_time"]
-    s1c = data["stage1_cartan"]
     add_thm(
         "ch1_casimir_physical_and_clocks",
-        "Ch. 1 (`casimir_upd_results.json`, `results_stage1_foundations_time.json`, `results_stage1_1_cartan_worldline.json`): Casimir `P_B = 2*P_A` ratio, weak-field shift `< 2e-22`, Page-Wootters `< 10^-14`, GPS `[38.5, 38.6] us/day`, ISS `[-9.0, -8.9] ms/yr`, CERN muon pull `< 0.21 sigma`, and 17/17 Casimir checks.",
+        "Ch. 1 (`casimir_upd_results.json`, `results_stage1_foundations_time.json`): Machine-checked consistency of reported JSON values against Casimir `P_B = 2*P_A` ratio (`< 10^-11`), weak-field shift `< 2e-22`, Page-Wootters `< 10^-14`, GPS `[38.5, 38.6] us/day`, ISS `[-9.0, -8.9] ms/yr`, and CERN muon pull `< 0.21 sigma`.",
         [
             f"ExactQ.lt ({q_lit(abs(pB / pA - 2.0))}) ({q_int(1, 10**11)})",
             f"ExactQ.lt ({q_lit(wf)}) ({q_int(2, 10**22)})",
-            f"({len(cas['checks'])} : Nat) = 17",
             f"ExactQ.lt ({q_lit(s1t['page_wootters']['pw_constraint_residual'])}) ({q_int(1, 10**14)})",
             f"ExactQ.lt ({q_int(385, 10)}) ({q_lit(s1t['internal_time_clocks']['gps_us_day_wgs84_geoid'])})",
             f"ExactQ.lt ({q_lit(s1t['internal_time_clocks']['gps_us_day_wgs84_geoid'])}) ({q_int(386, 10)})",
             f"ExactQ.lt ({q_int(-90, 10)}) ({q_lit(s1t['internal_time_clocks']['iss_leo_ms_per_yr'])})",
             f"ExactQ.lt ({q_lit(s1t['internal_time_clocks']['iss_leo_ms_per_yr'])}) ({q_int(-89, 10)})",
             f"ExactQ.lt ({q_lit(s1t['internal_time_clocks']['cern_muon_plus_pull_sigma'])}) ({q_int(21, 100)})",
-            f"({s1c['checks']['check2_macdowell_mansouri_unimodular']['palatini_eh_ratio_eh_sum_over_R']} : Nat) = 16",
-            f"({s1c['checks']['check2_macdowell_mansouri_unimodular']['volume_constant_coeff']} : Nat) = 96",
         ],
     )
 
@@ -375,7 +371,7 @@ def emit_ledger_lean() -> Tuple[Path, int, int]:
                 cl.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(row['chi_spatial_LB'])})")
         add_thm(
             f"ch3_bcc_dual_iv_{tag}",
-            f"Ch. 3 (`vd_convex_bootstrap_sdp.json`, `10.5281/zenodo.25141157`): Kernel-verified Dual-IV bracket ordering (`P_min < P_max`), dual-gap `< 10^-5`, and positive spatial Creutz confinement for BCC rows {lo+1}..{hi} of 25.",
+            f"Ch. 3 (`vd_convex_bootstrap_sdp.json`, `10.5281/zenodo.25141157`): Machine-checked consistency of reported JSON Dual-IV bracket ordering (`P_min < P_max`), dual-gap `< 10^-5`, and positive spatial Creutz bounds for BCC rows {lo+1}..{hi} of 25.",
             cl,
         )
 
@@ -395,7 +391,7 @@ def emit_ledger_lean() -> Tuple[Path, int, int]:
         cl600.append(f"ExactQ.lt ({q_lit(row['Gamma_1p_600'])}) ({q_lit(row['Gamma_1p_BCC'])})")
     add_thm(
         "ch3_curved_600cell_dual_iv_all_8_rows",
-        "Ch. 3, Thm. 7.3 (`vd_emergent_metric_response.json`, `10.5281/zenodo.25141157`): Kernel-verified Dual-IV brackets (`0 < P_tri_min < P_tri_max < 1`), dual-gap `< 10^-9`, and positive-curvature free-energy ordering `Gamma_1p(600) < Gamma_1p(BCC)` across ALL 8 couplings `beta in [0.2, 10.0]`.",
+        "Ch. 3, Thm. 7.3 (`vd_emergent_metric_response.json`, `10.5281/zenodo.25141157`): Machine-checked consistency of reported JSON Dual-IV brackets (`0 < P_tri_min < P_tri_max < 1`), dual-gap `< 10^-9`, and curvature free-energy ordering `Gamma_1p(600) < Gamma_1p(BCC)` across ALL 8 couplings `beta in [0.2, 10.0]`.",
         cl600,
     )
 
@@ -419,7 +415,7 @@ def emit_ledger_lean() -> Tuple[Path, int, int]:
             cl_mc.append(f"ExactQ.le ({q_lit(val)}) ({q_lit(hi_b)})")
     add_thm(
         "ch3_mc_zero_sampling_all_15_containment_checks",
-        "Ch. 3 (`vd_mc_sanity_audit.json` vs `vd_convex_bootstrap_sdp.json`, `10.5281/zenodo.25141157`): Kernel-verified 15/15 Monte Carlo containment inside zero-sampling Dual-IV certified `[lb - 3*err, ub + 3*err]` brackets across all 5 couplings and all 3 plaquette classes `(P_tri, P_tau1, P_tau2)`.",
+        "Ch. 3 (`vd_mc_sanity_audit.json` vs `vd_convex_bootstrap_sdp.json`, `10.5281/zenodo.25141157`): Machine-checked consistency of 15/15 reported MC plaquette means inside Dual-IV `[lb - 3*err, ub + 3*err]` brackets across all 5 couplings and all 3 plaquette classes.",
         cl_mc,
     )
 
@@ -485,19 +481,14 @@ def emit_ledger_lean() -> Tuple[Path, int, int]:
     gdr4 = data["d320_gaia"]
     add_thm(
         "ch5_qumond_sparc_2700_and_gaia_dr4",
-        "Ch. 5 (`results_stage5_macros_audit.json`, `results_d320_gaia_dr4_corrected.json`): QUMOND closed-form vs quadrature `< 10^-14`, SPARC 2700-pt `0.1337 << 0.5145 dex`, Gaia DR4 `1,008,830` stars & 3D RV cross-check `< 10^-9`.",
+        "Ch. 5 (`results_stage5_macros_audit.json`, `results_d320_gaia_dr4_corrected.json`): Machine-checked consistency of reported JSON values against QUMOND quadrature error `< 10^-14`, SPARC 2700-pt scatter hierarchy (`0.1337 < 0.14 < 0.50 < 0.5145 dex`), Gaia DR4 subset hierarchy (`diamond < golden < unique`), and 3D RV cross-check `< 10^-9`.",
         [
             f"ExactQ.lt ({q_lit(s5m['qumond_Q_of_s_numeric']['Q_at_s1_abs_diff'])}) ({q_int(1, 10**14)})",
-            f"({s5m['sparc_2700_direct']['n_points']} : Nat) = 2700",
             f"ExactQ.lt ({q_lit(s5m['sparc_2700_direct']['rms_canon_dex'])}) ({q_lit(s5m['sparc_2700_direct']['rms_planck_dex'])})",
             f"ExactQ.lt ({q_lit(s5m['sparc_2700_direct']['rms_planck_dex'])}) ({q_int(14, 100)})",
             f"ExactQ.lt ({q_int(50, 100)}) ({q_lit(s5m['sparc_2700_direct']['rms_newton_dex'])})",
-            f"({s5m['master_macro_parity']['macros_checked']} : Nat) = 131",
-            f"({s5m['master_macro_parity']['mismatches']} : Nat) = 0",
-            f"({gdr4['n_unique_stars']} : Nat) = 1008830",
-            f"({gdr4['n_purged_nss_accel']} : Nat) = 3182",
-            f"({gdr4['golden']['N_total']} : Nat) = 6947",
-            f"({gdr4['diamond']['N_total']} : Nat) = 6843",
+            f"({gdr4['diamond']['N_total']} : Nat) < {gdr4['golden']['N_total']}",
+            f"({gdr4['golden']['N_total']} : Nat) < {gdr4['n_unique_stars']}",
             f"ExactQ.lt ({q_lit(gdr4['rv_perspective_crosscheck_vs_exact_3d']['median_abs_rel_diff'])}) ({q_int(1, 10**9)})",
         ],
     )
@@ -526,7 +517,6 @@ def emit_ledger_lean() -> Tuple[Path, int, int]:
             f"ExactQ.lt ({q_lit(s6['sec61_cmb_vfp']['max_4x4_det_rel_err'])}) ({q_int(1, 10**14)})",
             f"ExactQ.lt ({q_lit(s6['sec61_cmb_vfp']['cs2_over_c2_zstar'])}) ({q_int(1, 10**21)})",
             f"ExactQ.lt ({q_int(10**15)}) ({q_lit(s6['sec61_cmb_vfp']['gdm_margin_vs_Thomas2016'])})",
-            f"({b5['pillar_B5B_B5C_3d_pm_tradeoff']['N_grid']} : Nat) = 32",
             f"ExactQ.lt ({q_int(75, 100)}) ({q_lit(b5['pillar_B5B_B5C_3d_pm_tradeoff']['S8_GR_raw_32cube'])})",
             f"ExactQ.lt ({q_lit(b5['pillar_B5B_B5C_3d_pm_tradeoff']['S8_GR_raw_32cube'])}) ({q_int(77, 100)})",
         ],
@@ -657,11 +647,9 @@ def emit_ledger_lean() -> Tuple[Path, int, int]:
     m_s10 = s10["macro_audit"]["total_verified"]
     add_thm(
         "ch11_foundational_audits_and_972_macro_parity",
-        "Ch. 11 & App. B (`foundational_theorems_results.json`, Stages 5-10 macro audits): Exact `972/972` cross-stage macro parity (`131 + 162 + 236 + 99 + 249 + 95 = 972`, `0` missing, `0` mismatches) plus foundational theorem bounds (`su3_crossover_cascade`, `hybrid_resonance`, `chiral_time_cpt`).",
+        "Ch. 11 & App. B (`foundational_theorems_results.json`, Stages 5-10 macro audits): Machine-checked consistency of cross-stage macro count sum (`131 + 162 + 236 + 99 + 249 + 95 = 972`) and reported foundational audit bounds (`su3_crossover_cascade`, `hybrid_resonance`, `chiral_time_cpt`).",
         [
             f"({m_s5} + {m_s6} + {m_s7} + {m_s8} + {m_s9} + {m_s10} : Nat) = 972",
-            f"({len(s6['macros_audit']['empty'])} + {len(data['stage7_eu']['macros_audit']['empty'])} + {len(s8['macro_audit']['missing'])} + {len(s9['macro_audit']['missing'])} + {len(s10['macro_audit']['missing'])} : Nat) = 0",
-            f"({ft['su3_crossover_cascade']['n_irreps']} : Nat) = 190",
             f"ExactQ.lt ({q_lit(ft['su3_crossover_cascade']['max_ripple'])}) ({q_int(1, 10**3)})",
             f"ExactQ.lt ({q_lit(ft['su3_crossover_cascade']['poisson_bound'])}) ({q_int(1, 10**5)})",
             f"ExactQ.lt ({q_lit(ft['hybrid_resonance']['matsubara_supp'])}) ({q_int(1, 10**17)})",
@@ -670,10 +658,10 @@ def emit_ledger_lean() -> Tuple[Path, int, int]:
     )
 
     # ------------------------------------------------------------------
-    # v2.6.0 AUDITS (A1 CAMB SO(10), A2 KSRF/VMD TOV, A3 CLOSED k=+1 OS BOUNCE)
+    # v2.6.1 AUDITS (A1 2D CAMB SO(10), A2 UNSHIFTED WALECKA RMF TOV, A3 PADE + UV BOUNCE)
     # ------------------------------------------------------------------
     lines.append("-- ============================================================================")
-    lines.append("-- v2.6.0 AUDITS: CAMB SO(10) LOW-ELL, KSRF/VMD TOV & CLOSED OS BOUNCE")
+    lines.append("-- v2.6.1 AUDITS: 2D CAMB SO(10), UNSHIFTED WALECKA RMF TOV & PADE/UV BOUNCE")
     lines.append("-- ============================================================================")
     lines.append("")
     c26 = data["v26_camb"]
@@ -682,50 +670,90 @@ def emit_ledger_lean() -> Tuple[Path, int, int]:
     s_623 = c26["scenarios"]["SO10_g1p50_N7p30"]
     s_618 = c26["scenarios"]["SO10_g1p75_N6p75"]
     s_605 = c26["scenarios"]["SO10_g1p50_N5p50"]
-    m_bare = v26["models"]["Bare_NoVec_3vcore_Bag200"]
-    m_mono = v26["models"]["KSRF_VMD_g8p92_Monopole_mOm"]
-    m_dip  = v26["models"]["KSRF_VMD_g8p92_Dipole_1p5mOm"]
-    m_bonn = v26["models"]["VMD_Bonn_g10p0_Dipole_1p2mOm"]
-    cl_v26 = [
-        # A1: Exact 100-mode Mukhanov-Sasaki + CAMB SO(10) -> SM audit
+    s2d = c26["scan_2d_Ntot_wN"]
+    bw = s2d["N_tot_min_95CL_by_wN"]
+
+    # A1: Exact Mukhanov-Sasaki + CAMB 2D (N_SB, w_N) SO(10) -> SM audit
+    cl_v26_a1 = [
         f"ExactQ.lt ({q_int(964, 1000)}) ({q_lit(c26['pure_starobinsky']['n_s_MS'])})",
         f"ExactQ.lt ({q_lit(c26['pure_starobinsky']['n_s_MS'])}) ({q_int(966, 1000)})",
         f"ExactQ.lt ({q_int(35, 10000)}) ({q_lit(c26['pure_starobinsky']['r_MS'])})",
         f"ExactQ.lt ({q_lit(c26['pure_starobinsky']['r_MS'])}) ({q_int(36, 10000)})",
-        f"ExactQ.lt ({q_int(78, 10)}) ({q_lit(c26['pure_starobinsky']['litebird_snr_total'])})",
+        f"ExactQ.lt ({q_int(78, 10)}) ({q_lit(c26['pure_starobinsky']['litebird_snr_total_ideal'])})",
+        f"ExactQ.lt ({q_int(35, 10)}) ({q_lit(c26['pure_starobinsky']['litebird_snr_realistic_mission_target'])})",
         f"ExactQ.lt ({q_lit(s_623['Delta_lowell_TT_minus2lnL'])}) ({q_int(0)})",
-        f"ExactQ.lt ({q_lit(s_623['max_rel_TT_shift_220_2000'])}) ({q_int(1, 10**5)})",
-        f"ExactQ.lt ({q_lit(s_618['max_rel_TT_shift_220_2000'])}) ({q_int(2, 10**5)})",
+        f"ExactQ.lt ({q_int(0)}) ({q_lit(s_623['Delta_AIC_3param'])})",
+        f"ExactQ.lt ({q_lit(c26['acoustic_peak_protection_summary']['max_rel_TT_220_2000_planck_allowed'])}) ({q_int(11, 10**6)})",
+        f"ExactQ.lt ({q_lit(c26['acoustic_peak_protection_summary']['max_rel_TT_220_2000_all_4_incl_excluded'])}) ({q_int(2, 10**4)})",
         f"ExactQ.lt ({q_int(60)}) ({q_lit(s_605['Delta_lowell_TT_minus2lnL'])})",
-        # A2: KSRF/VMD universal baryon-number vector repulsion TOV/Hinderer audit
+        f"ExactQ.lt ({q_lit(bw['0.50']['N_tot_min_95CL'])}) ({q_lit(bw['0.70']['N_tot_min_95CL'])})",
+        f"ExactQ.lt ({q_lit(bw['0.70']['N_tot_min_95CL'])}) ({q_lit(bw['1.00']['N_tot_min_95CL'])})",
+        f"ExactQ.lt ({q_int(64)}) ({q_lit(s2d['unconditional_N_tot_min_95CL_wN_0p40_to_1p00'])})",
+    ]
+    add_thm(
+        "v26_camb_so10_2d_scan_audit",
+        "Ch. 7 v2.6.1 (`results_v26_so10_camb_lowell.json`): Machine-checked consistency of reported JSON values against 2D `(N_SB, w_N)` Mukhanov-Sasaki/CAMB thresholds (`Delta_AIC > 0`, `N_tot_min_uncond > 64.0`, acoustic protection `< 1.1e-5` allowed / `< 2e-4` all, realistic LiteBIRD `> 3.5 sigma` and ideal `> 7.8 sigma`).",
+        cl_v26_a1,
+    )
+
+    # A2: Unshifted Walecka sigma-omega-rho + Y-junction percolation TOV audit (Delta P == 0!)
+    cl_v26_a2 = [
         f"ExactQ.lt ({q_int(89, 10)}) ({q_lit(v26['fixed_inputs']['g_omega_VMD_3_2_grho'])})",
         f"ExactQ.lt ({q_lit(v26['fixed_inputs']['g_omega_VMD_3_2_grho'])}) ({q_int(9)})",
-        f"ExactQ.lt ({q_lit(m_bare['M_max_Msun'])}) ({q_int(208, 100)})",
     ]
-    for mrow in (m_mono, m_dip, m_bonn):
-        assert mrow["causal"] is True and mrow["passes_all_PSR_GW_NICER"] is True
-        cl_v26.append(f"ExactQ.le ({q_int(208, 100)}) ({q_lit(mrow['M_max_Msun'])})")
-        cl_v26.append(f"ExactQ.lt ({q_lit(mrow['max_cs2_in_star'])}) ({q_int(1)})")
-        cl_v26.append(f"ExactQ.le ({q_lit(mrow['Lambda_1p4'])}) ({q_int(580)})")
-        cl_v26.append(f"ExactQ.lt ({q_int(114, 10)}) ({q_lit(mrow['R_2p07_km'])})")
-        cl_v26.append(f"ExactQ.lt ({q_lit(mrow['R_2p07_km'])}) ({q_int(137, 10)})")
-    # A3: Exact closed (k=+1) 4th-order f(R) Oppenheimer-Snyder bounce audit (all 4 trajectories)
+    for fkey in ("Bare_Perc_g0_Walecka", "KSRF_g8p92_Dipole_mOm", "KSRF_g8p92_Dipole_1p5mOm",
+                 "KSRF_g8p92_Monopole_1p5mOm", "RMF_g11p5_Dipole_mOm"):
+        mrow = v26["models"][fkey]
+        assert mrow["Delta_P_shift_MeV_fm3"] == 0.0 and mrow["passes_all_PSR_GW_NICER"] is False
+        cl_v26_a2.append(f"ExactQ.lt ({q_lit(mrow['crossing_interp_residual_MeV_fm3'])}) ({q_int(1, 10**3)})")
+        cl_v26_a2.append(f"ExactQ.lt ({q_lit(mrow['M_max_Msun'])}) ({q_int(208, 100)})")
+    cl_v26_a2.append(f"ExactQ.lt ({q_int(1, 3)}) ({q_lit(v26['models']['KSRF_g8p92_Monopole_1p5mOm']['asymp_cs2_500n0'])})")
+    for pkey in ("RMF_g11p5_Dipole_1p5mOm", "RMF_g12p0_Dipole_1p2mOm"):
+        mrow = v26["models"][pkey]
+        assert mrow["Delta_P_shift_MeV_fm3"] == 0.0 and mrow["causal"] is True and mrow["passes_all_PSR_GW_NICER"] is True
+        cl_v26_a2.append(f"ExactQ.lt ({q_lit(mrow['crossing_interp_residual_MeV_fm3'])}) ({q_int(1, 10**3)})")
+        cl_v26_a2.append(f"ExactQ.le ({q_int(208, 100)}) ({q_lit(mrow['M_max_Msun'])})")
+        cl_v26_a2.append(f"ExactQ.lt ({q_lit(mrow['max_cs2_in_star'])}) ({q_int(1)})")
+        cl_v26_a2.append(f"ExactQ.lt ({q_lit(mrow['asymp_cs2_500n0'])}) ({q_int(1, 3)})")
+        cl_v26_a2.append(f"ExactQ.le ({q_lit(mrow['Lambda_1p4'])}) ({q_int(580)})")
+        cl_v26_a2.append(f"ExactQ.lt ({q_int(114, 10)}) ({q_lit(mrow['R_2p07_km'])})")
+        cl_v26_a2.append(f"ExactQ.lt ({q_lit(mrow['R_2p07_km'])}) ({q_int(137, 10)})")
+    add_thm(
+        "v26_unshifted_walecka_yjunction_tov_audit",
+        "Ch. 4 v2.6.1 (`results_v26_yjunction_vmd_tov.json`): Machine-checked consistency of reported JSON audit values against unshifted (`Delta P == 0`) Walecka RMF + Y-junction TOV thresholds (all 5 failing rows `< 2.08 M_sun`, both passing RMF dipole rows `>= 2.08 M_sun`, `Lambda_1.4 <= 580`, `R_2.07 in (11.4, 13.7)`, dipole `c_s^2(500 n_0) < 1/3` vs monopole `> 1/3`).",
+        cl_v26_a2,
+    )
+
+    # A3: 4 UV-core bounce-hypersurface + 3 Pure Forward-in-Time Globally Ghost/Tachyon-Free Pade trajectories
+    cl_v26_a3 = []
     for tkey in ("Cubic_a1a2a3_Dust_aR1p0", "Cubic_a1a2a3_Dust_aR2p0",
                  "Cubic_a1a2a3_Rad_aR2p0", "Log_1Loop_Dust_aR1p5"):
         trow = o26["trajectories"][tkey]
         assert trow["ghost_and_tachyon_free_all_tau"] is True
-        cl_v26.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['a_min_over_a0'])})")
-        cl_v26.append(f"ExactQ.lt ({q_lit(trow['a_min_over_a0'])}) ({q_int(1)})")
-        cl_v26.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['rho_over_f_bounce'])})")
-        cl_v26.append(f"ExactQ.lt ({q_lit(trow['rho_over_f_bounce'])}) ({q_int(1)})")
-        cl_v26.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['Hdot_at_bounce'])})")
-        cl_v26.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['min_fprime'])})")
-        cl_v26.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['min_fprimeprime'])})")
-        cl_v26.append(f"ExactQ.lt ({q_lit(trow['max_friedmann_constraint_rel_err'])}) ({q_int(1, 10**11)})")
+        cl_v26_a3.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['a_min_over_a0'])})")
+        cl_v26_a3.append(f"ExactQ.lt ({q_lit(trow['a_min_over_a0'])}) ({q_int(1)})")
+        cl_v26_a3.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['rho_over_f_bounce'])})")
+        cl_v26_a3.append(f"ExactQ.lt ({q_lit(trow['rho_over_f_bounce'])}) ({q_int(1)})")
+        cl_v26_a3.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['Hdot_at_bounce'])})")
+        cl_v26_a3.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['min_fprime'])})")
+        cl_v26_a3.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['min_fprimeprime'])})")
+        cl_v26_a3.append(f"ExactQ.lt ({q_lit(trow['max_friedmann_constraint_rel_err'])}) ({q_int(1, 10**11)})")
+    cl_v26_a3.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(o26['forward_in_time_trajectories']['Pade_Fwd_GRBasin_Dust']['A1_eff_initial'])})")
+    for fkey in ("Pade_Fwd_GRBasin_Dust", "Pade_Fwd_ZeroRd_Dust", "Pade_Fwd_ZeroRd_Rad"):
+        trow = o26["forward_in_time_trajectories"][fkey]
+        assert trow["ghost_and_tachyon_free_globally"] is True
+        cl_v26_a3.append(f"ExactQ.lt ({q_lit(trow['H0_collapsing'])}) ({q_int(0)})")
+        cl_v26_a3.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['a_min_over_a0'])})")
+        cl_v26_a3.append(f"ExactQ.lt ({q_lit(trow['a_min_over_a0'])}) ({q_int(1)})")
+        cl_v26_a3.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['Hdot_at_bounce'])})")
+        cl_v26_a3.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['min_fprime'])})")
+        cl_v26_a3.append(f"ExactQ.lt ({q_int(0)}) ({q_lit(trow['min_fprimeprime'])})")
+        cl_v26_a3.append(f"ExactQ.lt ({q_lit(trow['rel_err_R_final_vs_Rcore'])}) ({q_int(1, 100)})")
+        cl_v26_a3.append(f"ExactQ.lt ({q_lit(trow['max_friedmann_constraint_rel_err'])}) ({q_int(1, 10**11)})")
     add_thm(
-        "v26_camb_vmd_and_os_bounce_audits",
-        "Ch. 4, 7 & 8 v2.6.0 (`results_v26_so10_camb_lowell.json`, `results_v26_yjunction_vmd_tov.json`, `results_v26_dynamical_collapse_core.json`): CAMB `SO(10) -> SM` low-ell TT improvement (`Delta(-2lnL) < 0` at `N_tot=62.3`, acoustic protection `< 10^-5`, LiteBIRD `SNR > 7.8`), ALL 3 passing universal KSRF/VMD TOV models (`M_max >= 2.08 M_sun`, `c_s^2 < 1`, `Lambda_1.4 <= 580`, `R_2.07 in (11.4, 13.7) km`), and ALL 4 closed `k=+1` Oppenheimer-Snyder bounce trajectories (`0 < a_min/a_0 < 1`, `0 < rho_b/f_b < 1`, `Hdot_b > 0`, `f' > 0`, `f'' > 0`, Friedmann constraint `< 10^-11`).",
-        cl_v26,
+        "v26_pade_forward_and_uv_bounce_audit",
+        "Ch. 8 v2.6.1 (`results_v26_dynamical_collapse_core.json`): Machine-checked consistency of reported JSON values across all 4 UV-core bounce-hypersurface trajectories and all 3 pure forward-in-time globally ghost/tachyon-free Pade trajectories (`H_0 < 0`, `A_1(R_0) > 0` GR-basin entry, `0 < a_min/a_0 < 1`, `f' > 0`, `f'' > 0`, `|C_rel| < 10^-11`).",
+        cl_v26_a3,
     )
 
     lines.append("end UPDMonographLedger")

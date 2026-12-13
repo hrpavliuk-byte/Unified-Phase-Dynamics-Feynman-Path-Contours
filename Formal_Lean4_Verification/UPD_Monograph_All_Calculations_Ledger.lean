@@ -41,9 +41,9 @@ Source JSON SHA-256 Fingerprints (16-hex prefix):
   - vd_em           : 89b8f5b908312c2b  (vd_emergent_metric_response.json)
   - vd_mc           : 29f704f994c459fc  (vd_mc_sanity_audit.json)
   - casimir         : d6d113f15e2e79f2  (casimir_upd_results.json)
-  - v26_camb        : f0668cbb5e0b9984  (results_v26_so10_camb_lowell.json)
-  - v26_vmd         : 3c55009c51574323  (results_v26_yjunction_vmd_tov.json)
-  - v26_os          : f2075e00593e910c  (results_v26_dynamical_collapse_core.json)
+  - v26_camb        : de61f7c401fc6f2b  (results_v26_so10_camb_lowell.json)
+  - v26_vmd         : 11ce05c8b0a55491  (results_v26_yjunction_vmd_tov.json)
+  - v26_os          : 6c713cf796d1faaf  (results_v26_dynamical_collapse_core.json)
 ================================================================================
 -/
 
@@ -118,7 +118,7 @@ theorem ExactQ.le_iff_toRat (a b : ExactQ) : a.le b ↔ a.toRat ≤ b.toRat := b
 -- CHAPTER 1: CLOSED-CONTOUR CASIMIR (TABLE 1.5) & CARTAN-WORLDLINE CLOCKS
 -- ============================================================================
 
-/-- Ch. 1, Table 1.5 (`casimir_upd_results.json`): Kernel-verified UV finiteness, negativity, and Scheme-A/B crossover across ALL 8 dimensionless gap rows `d/r_0 in [0.01, 10]`. -/
+/-- Ch. 1, Table 1.5 (`casimir_upd_results.json`): Machine-checked consistency of reported JSON audit values against UV-finiteness (`|e_A| <= |e_std|`), negativity, and Scheme-A/B crossover inequalities across ALL 8 dimensionless gap rows `d/r_0 in [0.01, 10]`. -/
 theorem ch1_casimir_table_1_5_all_8_rows :
     (ExactQ.lt (ExactQ.mk (-745113388533) 100000000000000 (by decide)) (ExactQ.mk (0) 1 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (-988385820347) 100000000000000 (by decide)) (ExactQ.mk (0) 1 (by decide))) ∧
@@ -178,19 +178,16 @@ theorem ch1_casimir_table_1_5_all_8_rows :
     (ExactQ.lt (ExactQ.mk (30290824539) 31250000000 (by decide)) (ExactQ.mk (1) 1 (by decide))) := by
   decide
 
-/-- Ch. 1 (`casimir_upd_results.json`, `results_stage1_foundations_time.json`, `results_stage1_1_cartan_worldline.json`): Casimir `P_B = 2*P_A` ratio, weak-field shift `< 2e-22`, Page-Wootters `< 10^-14`, GPS `[38.5, 38.6] us/day`, ISS `[-9.0, -8.9] ms/yr`, CERN muon pull `< 0.21 sigma`, and 17/17 Casimir checks. -/
+/-- Ch. 1 (`casimir_upd_results.json`, `results_stage1_foundations_time.json`): Machine-checked consistency of reported JSON values against Casimir `P_B = 2*P_A` ratio (`< 10^-11`), weak-field shift `< 2e-22`, Page-Wootters `< 10^-14`, GPS `[38.5, 38.6] us/day`, ISS `[-9.0, -8.9] ms/yr`, and CERN muon pull `< 0.21 sigma`. -/
 theorem ch1_casimir_physical_and_clocks :
     (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (1) 100000000000 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (109150970499) 1000000000000000000000000000000000 (by decide)) (ExactQ.mk (1) 5000000000000000000000 (by decide))) ∧
-    ((17 : Nat) = 17) ∧
     (ExactQ.lt (ExactQ.mk (140160454219) 50000000000000000000000000 (by decide)) (ExactQ.mk (1) 100000000000000 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (77) 2 (by decide)) (ExactQ.mk (385752353573) 10000000000 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (385752353573) 10000000000 (by decide)) (ExactQ.mk (193) 5 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (-9) 1 (by decide)) (ExactQ.mk (-35902108221) 4000000000 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (-35902108221) 4000000000 (by decide)) (ExactQ.mk (-89) 10 (by decide))) ∧
-    (ExactQ.lt (ExactQ.mk (204564132759) 1000000000000 (by decide)) (ExactQ.mk (21) 100 (by decide))) ∧
-    ((16 : Nat) = 16) ∧
-    ((96 : Nat) = 96) := by
+    (ExactQ.lt (ExactQ.mk (204564132759) 1000000000000 (by decide)) (ExactQ.mk (21) 100 (by decide))) := by
   decide
 
 -- ============================================================================
@@ -251,7 +248,7 @@ theorem ch2_geodesic_s2_dec_sign_flip_and_ppn_so10 :
 -- CHAPTER 3: 4D SU(3) VORONOI-DELAUNAY DUAL-IV (25 BCC + 8 600-CELL + 15 MC)
 -- ============================================================================
 
-/-- Ch. 3 (`vd_convex_bootstrap_sdp.json`, `10.5281/zenodo.25141157`): Kernel-verified Dual-IV bracket ordering (`P_min < P_max`), dual-gap `< 10^-5`, and positive spatial Creutz confinement for BCC rows 1..7 of 25. -/
+/-- Ch. 3 (`vd_convex_bootstrap_sdp.json`, `10.5281/zenodo.25141157`): Machine-checked consistency of reported JSON Dual-IV bracket ordering (`P_min < P_max`), dual-gap `< 10^-5`, and positive spatial Creutz bounds for BCC rows 1..7 of 25. -/
 theorem ch3_bcc_dual_iv_rows_01_to_07 :
     (ExactQ.lt (ExactQ.mk (174350409581) 20000000000000 (by decide)) (ExactQ.mk (115034579957) 12500000000000 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (50483189577) 10000000000000 (by decide)) (ExactQ.mk (110997997497) 20000000000000 (by decide))) ∧
@@ -297,7 +294,7 @@ theorem ch3_bcc_dual_iv_rows_01_to_07 :
     (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (665774929589) 10000000000000 (by decide))) := by
   decide
 
-/-- Ch. 3 (`vd_convex_bootstrap_sdp.json`, `10.5281/zenodo.25141157`): Kernel-verified Dual-IV bracket ordering (`P_min < P_max`), dual-gap `< 10^-5`, and positive spatial Creutz confinement for BCC rows 8..15 of 25. -/
+/-- Ch. 3 (`vd_convex_bootstrap_sdp.json`, `10.5281/zenodo.25141157`): Machine-checked consistency of reported JSON Dual-IV bracket ordering (`P_min < P_max`), dual-gap `< 10^-5`, and positive spatial Creutz bounds for BCC rows 8..15 of 25. -/
 theorem ch3_bcc_dual_iv_rows_08_to_15 :
     (ExactQ.lt (ExactQ.mk (208510655021) 10000000000000 (by decide)) (ExactQ.mk (87628688617) 2500000000000 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (401292477851) 100000000000000 (by decide)) (ExactQ.mk (1821467917) 62500000000 (by decide))) ∧
@@ -341,7 +338,7 @@ theorem ch3_bcc_dual_iv_rows_08_to_15 :
     (ExactQ.lt (ExactQ.mk (63712375563) 500000000000000000 (by decide)) (ExactQ.mk (1) 100000 (by decide))) := by
   decide
 
-/-- Ch. 3 (`vd_convex_bootstrap_sdp.json`, `10.5281/zenodo.25141157`): Kernel-verified Dual-IV bracket ordering (`P_min < P_max`), dual-gap `< 10^-5`, and positive spatial Creutz confinement for BCC rows 16..25 of 25. -/
+/-- Ch. 3 (`vd_convex_bootstrap_sdp.json`, `10.5281/zenodo.25141157`): Machine-checked consistency of reported JSON Dual-IV bracket ordering (`P_min < P_max`), dual-gap `< 10^-5`, and positive spatial Creutz bounds for BCC rows 16..25 of 25. -/
 theorem ch3_bcc_dual_iv_rows_16_to_25 :
     (ExactQ.lt (ExactQ.mk (179636308377) 10000000000000 (by decide)) (ExactQ.mk (32344907927) 50000000000 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (-113780075933) 10000000000000000000 (by decide)) (ExactQ.mk (187320681829) 250000000000 (by decide))) ∧
@@ -395,7 +392,7 @@ theorem ch3_bcc_dual_iv_rows_16_to_25 :
     (ExactQ.lt (ExactQ.mk (48508513073) 25000000000000000 (by decide)) (ExactQ.mk (1) 100000 (by decide))) := by
   decide
 
-/-- Ch. 3, Thm. 7.3 (`vd_emergent_metric_response.json`, `10.5281/zenodo.25141157`): Kernel-verified Dual-IV brackets (`0 < P_tri_min < P_tri_max < 1`), dual-gap `< 10^-9`, and positive-curvature free-energy ordering `Gamma_1p(600) < Gamma_1p(BCC)` across ALL 8 couplings `beta in [0.2, 10.0]`. -/
+/-- Ch. 3, Thm. 7.3 (`vd_emergent_metric_response.json`, `10.5281/zenodo.25141157`): Machine-checked consistency of reported JSON Dual-IV brackets (`0 < P_tri_min < P_tri_max < 1`), dual-gap `< 10^-9`, and curvature free-energy ordering `Gamma_1p(600) < Gamma_1p(BCC)` across ALL 8 couplings `beta in [0.2, 10.0]`. -/
 theorem ch3_curved_600cell_dual_iv_all_8_rows :
     (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (181545023479) 500000000000000 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (181545023479) 500000000000000 (by decide)) (ExactQ.mk (202711728851) 5000000000000 (by decide))) ∧
@@ -455,7 +452,7 @@ theorem ch3_curved_600cell_dual_iv_all_8_rows :
     (ExactQ.lt (ExactQ.mk (381114788933) 5000000000 (by decide)) (ExactQ.mk (448204660411) 5000000000 (by decide))) := by
   decide
 
-/-- Ch. 3 (`vd_mc_sanity_audit.json` vs `vd_convex_bootstrap_sdp.json`, `10.5281/zenodo.25141157`): Kernel-verified 15/15 Monte Carlo containment inside zero-sampling Dual-IV certified `[lb - 3*err, ub + 3*err]` brackets across all 5 couplings and all 3 plaquette classes `(P_tri, P_tau1, P_tau2)`. -/
+/-- Ch. 3 (`vd_mc_sanity_audit.json` vs `vd_convex_bootstrap_sdp.json`, `10.5281/zenodo.25141157`): Machine-checked consistency of 15/15 reported MC plaquette means inside Dual-IV `[lb - 3*err, ub + 3*err]` brackets across all 5 couplings and all 3 plaquette classes. -/
 theorem ch3_mc_zero_sampling_all_15_containment_checks :
     (ExactQ.le (ExactQ.mk (636526942117) 100000000000000 (by decide)) (ExactQ.mk (716268488199) 100000000000000 (by decide))) ∧
     (ExactQ.le (ExactQ.mk (716268488199) 100000000000000 (by decide)) (ExactQ.mk (7221885909) 625000000000 (by decide))) ∧
@@ -528,19 +525,14 @@ theorem ch4_hadronic_nucleon_and_yjunction_tov :
 -- CHAPTER 5: QUMOND IR BRIDGE, SPARC 2700-PT RAR & GAIA DR4 WIDE BINARIES
 -- ============================================================================
 
-/-- Ch. 5 (`results_stage5_macros_audit.json`, `results_d320_gaia_dr4_corrected.json`): QUMOND closed-form vs quadrature `< 10^-14`, SPARC 2700-pt `0.1337 << 0.5145 dex`, Gaia DR4 `1,008,830` stars & 3D RV cross-check `< 10^-9`. -/
+/-- Ch. 5 (`results_stage5_macros_audit.json`, `results_d320_gaia_dr4_corrected.json`): Machine-checked consistency of reported JSON values against QUMOND quadrature error `< 10^-14`, SPARC 2700-pt scatter hierarchy (`0.1337 < 0.14 < 0.50 < 0.5145 dex`), Gaia DR4 subset hierarchy (`diamond < golden < unique`), and 3D RV cross-check `< 10^-9`. -/
 theorem ch5_qumond_sparc_2700_and_gaia_dr4 :
     (ExactQ.lt (ExactQ.mk (144328993201) 100000000000000000000000000 (by decide)) (ExactQ.mk (1) 100000000000000 (by decide))) ∧
-    ((2700 : Nat) = 2700) ∧
     (ExactQ.lt (ExactQ.mk (26736094361) 200000000000 (by decide)) (ExactQ.mk (522497547) 3906250000 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (522497547) 3906250000 (by decide)) (ExactQ.mk (7) 50 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (1) 2 (by decide)) (ExactQ.mk (257259598027) 500000000000 (by decide))) ∧
-    ((131 : Nat) = 131) ∧
-    ((0 : Nat) = 0) ∧
-    ((1008830 : Nat) = 1008830) ∧
-    ((3182 : Nat) = 3182) ∧
-    ((6947 : Nat) = 6947) ∧
-    ((6843 : Nat) = 6843) ∧
+    ((6843 : Nat) < 6947) ∧
+    ((6947 : Nat) < 1008830) ∧
     (ExactQ.lt (ExactQ.mk (500097963041) 1000000000000000000000 (by decide)) (ExactQ.mk (1) 1000000000 (by decide))) := by
   decide
 
@@ -559,7 +551,6 @@ theorem ch6_einstein_aether_vfp_and_raychaudhuri :
     (ExactQ.lt (ExactQ.mk (864691111161) 100000000000000000000000000 (by decide)) (ExactQ.mk (1) 100000000000000 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (4509397057) 5000000000000000000000000000000 (by decide)) (ExactQ.mk (1) 1000000000000000000000 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (1000000000000000) 1 (by decide)) (ExactQ.mk (3559234149740000) 1 (by decide))) ∧
-    ((32 : Nat) = 32) ∧
     (ExactQ.lt (ExactQ.mk (3) 4 (by decide)) (ExactQ.mk (760073006809) 1000000000000 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (760073006809) 1000000000000 (by decide)) (ExactQ.mk (77) 100 (by decide))) := by
   decide
@@ -672,11 +663,9 @@ theorem ch10_ec1_all_7_bounds_and_3_markov_exclusions :
     (ExactQ.lt (ExactQ.mk (10000000000) 1 (by decide)) (ExactQ.mk (10577327665) 1 (by decide))) := by
   decide
 
-/-- Ch. 11 & App. B (`foundational_theorems_results.json`, Stages 5-10 macro audits): Exact `972/972` cross-stage macro parity (`131 + 162 + 236 + 99 + 249 + 95 = 972`, `0` missing, `0` mismatches) plus foundational theorem bounds (`su3_crossover_cascade`, `hybrid_resonance`, `chiral_time_cpt`). -/
+/-- Ch. 11 & App. B (`foundational_theorems_results.json`, Stages 5-10 macro audits): Machine-checked consistency of cross-stage macro count sum (`131 + 162 + 236 + 99 + 249 + 95 = 972`) and reported foundational audit bounds (`su3_crossover_cascade`, `hybrid_resonance`, `chiral_time_cpt`). -/
 theorem ch11_foundational_audits_and_972_macro_parity :
     ((131 + 162 + 236 + 99 + 249 + 95 : Nat) = 972) ∧
-    ((0 + 0 + 0 + 0 + 0 : Nat) = 0) ∧
-    ((190 : Nat) = 190) ∧
     (ExactQ.lt (ExactQ.mk (161948150467) 500000000000000 (by decide)) (ExactQ.mk (1) 1000 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (51433357661) 12500000000000000 (by decide)) (ExactQ.mk (1) 100000 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (715716583519) 100000000000000000000000000000 (by decide)) (ExactQ.mk (1) 100000000000000000 (by decide))) ∧
@@ -684,38 +673,60 @@ theorem ch11_foundational_audits_and_972_macro_parity :
   decide
 
 -- ============================================================================
--- v2.6.0 AUDITS: CAMB SO(10) LOW-ELL, KSRF/VMD TOV & CLOSED OS BOUNCE
+-- v2.6.1 AUDITS: 2D CAMB SO(10), UNSHIFTED WALECKA RMF TOV & PADE/UV BOUNCE
 -- ============================================================================
 
-/-- Ch. 4, 7 & 8 v2.6.0 (`results_v26_so10_camb_lowell.json`, `results_v26_yjunction_vmd_tov.json`, `results_v26_dynamical_collapse_core.json`): CAMB `SO(10) -> SM` low-ell TT improvement (`Delta(-2lnL) < 0` at `N_tot=62.3`, acoustic protection `< 10^-5`, LiteBIRD `SNR > 7.8`), ALL 3 passing universal KSRF/VMD TOV models (`M_max >= 2.08 M_sun`, `c_s^2 < 1`, `Lambda_1.4 <= 580`, `R_2.07 in (11.4, 13.7) km`), and ALL 4 closed `k=+1` Oppenheimer-Snyder bounce trajectories (`0 < a_min/a_0 < 1`, `0 < rho_b/f_b < 1`, `Hdot_b > 0`, `f' > 0`, `f'' > 0`, Friedmann constraint `< 10^-11`). -/
-theorem v26_camb_vmd_and_os_bounce_audits :
+/-- Ch. 7 v2.6.1 (`results_v26_so10_camb_lowell.json`): Machine-checked consistency of reported JSON values against 2D `(N_SB, w_N)` Mukhanov-Sasaki/CAMB thresholds (`Delta_AIC > 0`, `N_tot_min_uncond > 64.0`, acoustic protection `< 1.1e-5` allowed / `< 2e-4` all, realistic LiteBIRD `> 3.5 sigma` and ideal `> 7.8 sigma`). -/
+theorem v26_camb_so10_2d_scan_audit :
     (ExactQ.lt (ExactQ.mk (241) 250 (by decide)) (ExactQ.mk (9649) 10000 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (9649) 10000 (by decide)) (ExactQ.mk (483) 500 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (7) 2000 (by decide)) (ExactQ.mk (71) 20000 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (71) 20000 (by decide)) (ExactQ.mk (9) 2500 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (39) 5 (by decide)) (ExactQ.mk (3947) 500 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (7) 2 (by decide)) (ExactQ.mk (71) 20 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (-839) 1000 (by decide)) (ExactQ.mk (0) 1 (by decide))) ∧
-    (ExactQ.lt (ExactQ.mk (1003) 125000000 (by decide)) (ExactQ.mk (1) 100000 (by decide))) ∧
-    (ExactQ.lt (ExactQ.mk (109) 10000000 (by decide)) (ExactQ.mk (1) 50000 (by decide))) ∧
-    (ExactQ.lt (ExactQ.mk (60) 1 (by decide)) (ExactQ.mk (6933) 100 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (5161) 1000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (1037) 100000000 (by decide)) (ExactQ.mk (11) 1000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (13) 78125 (by decide)) (ExactQ.mk (1) 5000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (60) 1 (by decide)) (ExactQ.mk (17333) 250 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (6169) 100 (by decide)) (ExactQ.mk (6277) 100 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (6277) 100 (by decide)) (ExactQ.mk (6403) 100 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (64) 1 (by decide)) (ExactQ.mk (6403) 100 (by decide))) := by
+  decide
+
+/-- Ch. 4 v2.6.1 (`results_v26_yjunction_vmd_tov.json`): Machine-checked consistency of reported JSON audit values against unshifted (`Delta P == 0`) Walecka RMF + Y-junction TOV thresholds (all 5 failing rows `< 2.08 M_sun`, both passing RMF dipole rows `>= 2.08 M_sun`, `Lambda_1.4 <= 580`, `R_2.07 in (11.4, 13.7)`, dipole `c_s^2(500 n_0) < 1/3` vs monopole `> 1/3`). -/
+theorem v26_unshifted_walecka_yjunction_tov_audit :
     (ExactQ.lt (ExactQ.mk (89) 10 (by decide)) (ExactQ.mk (17837) 2000 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (17837) 2000 (by decide)) (ExactQ.mk (9) 1 (by decide))) ∧
-    (ExactQ.lt (ExactQ.mk (909) 500 (by decide)) (ExactQ.mk (52) 25 (by decide))) ∧
-    (ExactQ.le (ExactQ.mk (52) 25 (by decide)) (ExactQ.mk (2109) 1000 (by decide))) ∧
-    (ExactQ.lt (ExactQ.mk (4629) 10000 (by decide)) (ExactQ.mk (1) 1 (by decide))) ∧
-    (ExactQ.le (ExactQ.mk (466) 1 (by decide)) (ExactQ.mk (580) 1 (by decide))) ∧
-    (ExactQ.lt (ExactQ.mk (57) 5 (by decide)) (ExactQ.mk (1177) 100 (by decide))) ∧
-    (ExactQ.lt (ExactQ.mk (1177) 100 (by decide)) (ExactQ.mk (137) 10 (by decide))) ∧
-    (ExactQ.le (ExactQ.mk (52) 25 (by decide)) (ExactQ.mk (211) 100 (by decide))) ∧
-    (ExactQ.lt (ExactQ.mk (923) 2000 (by decide)) (ExactQ.mk (1) 1 (by decide))) ∧
-    (ExactQ.le (ExactQ.mk (2334) 5 (by decide)) (ExactQ.mk (580) 1 (by decide))) ∧
-    (ExactQ.lt (ExactQ.mk (57) 5 (by decide)) (ExactQ.mk (1179) 100 (by decide))) ∧
-    (ExactQ.lt (ExactQ.mk (1179) 100 (by decide)) (ExactQ.mk (137) 10 (by decide))) ∧
-    (ExactQ.le (ExactQ.mk (52) 25 (by decide)) (ExactQ.mk (261) 125 (by decide))) ∧
-    (ExactQ.lt (ExactQ.mk (4437) 10000 (by decide)) (ExactQ.mk (1) 1 (by decide))) ∧
-    (ExactQ.le (ExactQ.mk (4667) 10 (by decide)) (ExactQ.mk (580) 1 (by decide))) ∧
-    (ExactQ.lt (ExactQ.mk (57) 5 (by decide)) (ExactQ.mk (291) 25 (by decide))) ∧
-    (ExactQ.lt (ExactQ.mk (291) 25 (by decide)) (ExactQ.mk (137) 10 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (8201) 100000000 (by decide)) (ExactQ.mk (1) 1000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (833) 500 (by decide)) (ExactQ.mk (52) 25 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (2691) 10000000 (by decide)) (ExactQ.mk (1) 1000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (1689) 1000 (by decide)) (ExactQ.mk (52) 25 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (2417) 10000000 (by decide)) (ExactQ.mk (1) 1000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (1919) 1000 (by decide)) (ExactQ.mk (52) 25 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (153) 1000000 (by decide)) (ExactQ.mk (1) 1000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (511) 250 (by decide)) (ExactQ.mk (52) 25 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (651) 10000000 (by decide)) (ExactQ.mk (1) 1000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (193) 100 (by decide)) (ExactQ.mk (52) 25 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (1) 3 (by decide)) (ExactQ.mk (511) 1250 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (1049) 50000000 (by decide)) (ExactQ.mk (1) 1000 (by decide))) ∧
+    (ExactQ.le (ExactQ.mk (52) 25 (by decide)) (ExactQ.mk (2269) 1000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (1413) 2000 (by decide)) (ExactQ.mk (1) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (739) 5000 (by decide)) (ExactQ.mk (1) 3 (by decide))) ∧
+    (ExactQ.le (ExactQ.mk (2519) 5 (by decide)) (ExactQ.mk (580) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (57) 5 (by decide)) (ExactQ.mk (1221) 100 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (1221) 100 (by decide)) (ExactQ.mk (137) 10 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (5113) 10000000 (by decide)) (ExactQ.mk (1) 1000 (by decide))) ∧
+    (ExactQ.le (ExactQ.mk (52) 25 (by decide)) (ExactQ.mk (1089) 500 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (6481) 10000 (by decide)) (ExactQ.mk (1) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (419) 2000 (by decide)) (ExactQ.mk (1) 3 (by decide))) ∧
+    (ExactQ.le (ExactQ.mk (2367) 5 (by decide)) (ExactQ.mk (580) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (57) 5 (by decide)) (ExactQ.mk (297) 25 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (297) 25 (by decide)) (ExactQ.mk (137) 10 (by decide))) := by
+  decide
+
+/-- Ch. 8 v2.6.1 (`results_v26_dynamical_collapse_core.json`): Machine-checked consistency of reported JSON values across all 4 UV-core bounce-hypersurface trajectories and all 3 pure forward-in-time globally ghost/tachyon-free Pade trajectories (`H_0 < 0`, `A_1(R_0) > 0` GR-basin entry, `0 < a_min/a_0 < 1`, `f' > 0`, `f'' > 0`, `|C_rel| < 10^-11`). -/
+theorem v26_pade_forward_and_uv_bounce_audit :
     (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (45931) 100000 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (45931) 100000 (by decide)) (ExactQ.mk (1) 1 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (727) 2500 (by decide))) ∧
@@ -747,7 +758,32 @@ theorem v26_camb_vmd_and_os_bounce_audits :
     (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (44687) 10000 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (234709) 1250 (by decide))) ∧
     (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (231) 100 (by decide))) ∧
-    (ExactQ.lt (ExactQ.mk (8737) 10000000000000000 (by decide)) (ExactQ.mk (1) 100000000000 (by decide))) := by
+    (ExactQ.lt (ExactQ.mk (8737) 10000000000000000 (by decide)) (ExactQ.mk (1) 100000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (98) 625 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (-3) 10 (by decide)) (ExactQ.mk (0) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (57747) 100000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (57747) 100000 (by decide)) (ExactQ.mk (1) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (38417) 10000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (191391) 10000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (38603) 10000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (803) 500000 (by decide)) (ExactQ.mk (1) 100 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (3913) 1000000000000000 (by decide)) (ExactQ.mk (1) 100000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (-3) 2 (by decide)) (ExactQ.mk (0) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (58473) 100000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (58473) 100000 (by decide)) (ExactQ.mk (1) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (4167) 1000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (947481) 5000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (19299) 5000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (5821) 1000000 (by decide)) (ExactQ.mk (1) 100 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (2933) 1000000000000000 (by decide)) (ExactQ.mk (1) 100000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (-1) 1 (by decide)) (ExactQ.mk (0) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (17167) 25000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (17167) 25000 (by decide)) (ExactQ.mk (1) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (7257) 5000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (947481) 5000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (19289) 5000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (1857) 500000 (by decide)) (ExactQ.mk (1) 100 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (1563) 1000000000000000 (by decide)) (ExactQ.mk (1) 100000000000 (by decide))) := by
   decide
 
 end UPDMonographLedger
@@ -776,4 +812,6 @@ end UPDMonographLedger
 #print axioms UPDMonographLedger.ch9_standard_model_all_five_subsectors
 #print axioms UPDMonographLedger.ch10_ec1_all_7_bounds_and_3_markov_exclusions
 #print axioms UPDMonographLedger.ch11_foundational_audits_and_972_macro_parity
-#print axioms UPDMonographLedger.v26_camb_vmd_and_os_bounce_audits
+#print axioms UPDMonographLedger.v26_camb_so10_2d_scan_audit
+#print axioms UPDMonographLedger.v26_unshifted_walecka_yjunction_tov_audit
+#print axioms UPDMonographLedger.v26_pade_forward_and_uv_bounce_audit
