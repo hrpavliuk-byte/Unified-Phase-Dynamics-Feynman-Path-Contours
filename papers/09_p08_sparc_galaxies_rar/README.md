@@ -2,11 +2,14 @@
 
 **Author:** H. Pavliuk (Hryhorii Pavliuk), ORCID `0009-0000-0899-3463`  
 **Paper Permanent Concept DOI:** [10.5281/zenodo.24293023](https://doi.org/10.5281/zenodo.24293023)  
-**Consolidated Research Treatise (v2.4.0, 402 pp., 11 chapters) Concept DOI:** [10.5281/zenodo.24747001](https://doi.org/10.5281/zenodo.24747001)  
-**Single-Action Synthesis (v2.4.0) Concept DOI:** [10.5281/zenodo.24799502](https://doi.org/10.5281/zenodo.24799502)  
-**Edition:** Version `5.1.0` (December 9, 2026; Unified Phase Dynamics of Feynman Path Contours)
+**Consolidated Research Treatise (v2.8.3, 457 pp., 11 chapters, 112 Lean 4.36.0 theorems) Concept DOI:** [10.5281/zenodo.24747001](https://doi.org/10.5281/zenodo.24747001)  
+**Single-Action Synthesis (v2.5.0) Concept DOI:** [10.5281/zenodo.24799502](https://doi.org/10.5281/zenodo.24799502)  
+**Lean 4.36.0 Formal Verification:** `Formal_Lean4_Verification/` (112 audited theorems, 767 checks across 38 live JSONs, `0 sorry`)  
+**Edition:** Version `5.2.0` (December 14, 2026; Unified Phase Dynamics of Feynman Path Contours)
 
-## Overview (`5.1.0`)
+## Overview (`5.2.0`)
+
+Version `5.2.0` upgrades the SPARC 175-galaxy package with two first-principles horizon derivations from Treatise `v2.8.3`—Euclidean $S^1_{\beta_H}$ horizon null-contour windings deriving $\mathcal{Q}_{D,\mathrm{ren}}(Z)$ and exact unit hybrid gap $u = Z^{1/4}$ (`9.59e-14`, sub-Bekenstein $\pi^2/45 = 0.2193$) and the UV-regulated $S^2$ spherical-harmonic trace recovering all 122 decades of $N_{\mathrm{ch}} = 4\pi^2 S_{\mathrm{GH}}$ from 3–4 IR/Higgs/coframe modes (`0.912–1.216x`, `0.970x` under pole-free $\exp(-2 s_{\min}^2 \Box^2)$)—together with bundled standalone **Lean 4.36.0** verification (`Formal_Lean4_Verification/`).
 
 Self-contained English manuscript and reproducible Python verification suite evaluating galactic rotation curves, the Radial Acceleration Relation (RAR), the strict Baryonic Tully-Fisher Relation (BTFR), exact Noether momentum conservation of the QUMOND-Yukawa action, scale-covariant $D = 1$ dimensional uniqueness of Milgrom's law $a_* = \sqrt{g_N a_0}$, Solar-System tidal coherence screening (`R_scr = 16.28 kAU`, harmonized with live ESA Gaia DR4 wide binaries `v6.1.0` and Khronon-Jacobi Weyl tidal coherence `v1.1.0`), high-redshift rotation-disk `a_0(z)` evolution (`RC100` + `Genzel+ 2020`), dwarf-satellite External Field Effects (EFE) alongside kinematic foliation-shear suppression in NGC 1052-DF2/DF4, and an open globular-cluster audit (`NGC 2419`) inside the single-metric covariant IR $\mathcal{Q}_D$ phase medium coupled to the causally relaxing Mode-1 phase medium (`sigma/m === 0`).
 

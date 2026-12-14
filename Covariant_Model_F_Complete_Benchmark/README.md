@@ -4,10 +4,11 @@
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 - **Author:** H. Pavliuk (Hryhorii Pavliuk), Independent Researcher ([ORCID: 0009-0000-0899-3463](https://orcid.org/0009-0000-0899-3463))
-- **Edition:** Version `1.1.0` (December 9, 2026; harmonized with Research Treatise `v2.4.0` and Single-Action Synthesis `v2.4.0`)
+- **Edition:** Version `1.2.0` (December 14, 2026; harmonized with Research Treatise `v2.8.3` [457 pp., 112 Lean 4.36.0 theorems] and Single-Action Synthesis `v2.5.0`)
 - **Permanent Zenodo Concept DOI (always resolves to latest version):** [10.5281/zenodo.24788213](https://doi.org/10.5281/zenodo.24788213)
-- **Consolidated Research Treatise (`v2.4.0`, 402 pp., 11 chapters) Concept DOI:** [10.5281/zenodo.24747001](https://doi.org/10.5281/zenodo.24747001)
-- **Single-Action Synthesis (`v2.4.0`) Concept DOI:** [10.5281/zenodo.24799502](https://doi.org/10.5281/zenodo.24799502)
+- **Consolidated Research Treatise (`v2.8.3`, 457 pp., 11 chapters, 112 Lean 4.36.0 theorems) Concept DOI:** [10.5281/zenodo.24747001](https://doi.org/10.5281/zenodo.24747001)
+- **Single-Action Synthesis (`v2.5.0`) Concept DOI:** [10.5281/zenodo.24799502](https://doi.org/10.5281/zenodo.24799502)
+- **Lean 4.36.0 Formal Verification:** `Formal_Lean4_Verification/` (112 audited theorems, 767 checks across 38 live JSONs, `0 sorry`)
 - **Companion Permanent Concept DOIs:**
   - Dedicated SPARC 175-Galaxy RAR (`v5.1.0`): [10.5281/zenodo.24293023](https://doi.org/10.5281/zenodo.24293023)
   - All-Sky Live ESA Gaia DR4 Wide Binaries (`v6.1.0`): [10.5281/zenodo.24496118](https://doi.org/10.5281/zenodo.24496118)

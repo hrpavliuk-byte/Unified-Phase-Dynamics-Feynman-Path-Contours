@@ -1,10 +1,11 @@
 # Universal Emergent Gravitation: Fakeon Two-Loop Finiteness, $2\to 2$ Quantum Scattering & Unitarity, Tetrad/TEGR Bridge, Unimodular Decoupling, and Geometric WEP/SEP
 
 **Author:** H. Pavliuk (Hryhorii Pavliuk), Independent Researcher ([ORCID 0009-0000-0899-3463](https://orcid.org/0009-0000-0899-3463))  
-**Version:** 5.3.0 (2026-12-09)  
+**Version:** 5.4.0 (2026-12-14)  
 **Permanent Paper Concept DOI:** [10.5281/zenodo.24348874](https://doi.org/10.5281/zenodo.24348874)  
-**Consolidated Research Treatise (v2.4.0, 402 pp., 11 chapters) Concept DOI:** [10.5281/zenodo.24747001](https://doi.org/10.5281/zenodo.24747001)  
-**Single-Action Emergent Gravity (v2.4.0) Concept DOI:** [10.5281/zenodo.24799502](https://doi.org/10.5281/zenodo.24799502)  
+**Consolidated Research Treatise (v2.8.3, 457 pp., 11 chapters, 112 Lean 4.36.0 theorems) Concept DOI:** [10.5281/zenodo.24747001](https://doi.org/10.5281/zenodo.24747001)  
+**Single-Action Emergent Gravity (v2.5.0) Concept DOI:** [10.5281/zenodo.24799502](https://doi.org/10.5281/zenodo.24799502)  
+**Lean 4.36.0 Formal Verification:** `Formal_Lean4_Verification/` (112 audited theorems, 767 checks across 38 live JSONs, `0 sorry`)  
 **License:** CC-BY-4.0
 
 ## Overview

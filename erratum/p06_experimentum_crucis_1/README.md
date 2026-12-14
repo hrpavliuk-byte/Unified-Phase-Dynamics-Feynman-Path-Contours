@@ -1,14 +1,17 @@
 # Experimentum Crucis 1: Cryogenic Meissner-Trap Flux Dynamics, Seven-Bound Empirical Safety Audit, Surface-Spin Echo, and the Unshielded $R = 8\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$ Zero-Field Free-Fall QGEM Regime
 
 **Author:** H. Pavliuk (Hryhorii Pavliuk, ORCID: `0009-0000-0899-3463`), Independent Researcher  
-**Permanent Article Concept DOI:** [`10.5281/zenodo.24339964`](https://doi.org/10.5281/zenodo.24339964) (Version `6.1.0`)  
-**Core Research Treatise Concept DOI:** [`10.5281/zenodo.24747001`](https://doi.org/10.5281/zenodo.24747001) (Version `2.4.0`, 402 pp., 11 chapters)  
+**Permanent Article Concept DOI:** [`10.5281/zenodo.24339964`](https://doi.org/10.5281/zenodo.24339964) (Version `6.2.0`, 2026-12-14)  
+**Core Research Treatise Concept DOI:** [`10.5281/zenodo.24747001`](https://doi.org/10.5281/zenodo.24747001) (Version `2.8.3`, 457 pp., 11 chapters, 112 Lean 4.36.0 theorems)  
+**Lean 4.36.0 Formal Verification:** `Formal_Lean4_Verification/` (112 audited theorems, 767 checks across 38 live JSONs, `0 sorry`)  
 **Repository:** [https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours](https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours)  
 **License:** CC-BY-4.0
 
 ---
 
-## Summary of Version `6.1.0` Results
+## Summary of Version `6.2.0` Results
+
+- **Quantized Emergent Geometry Without a Fundamental Graviton ($G_{\mathrm{bare}} \equiv 0$, Lean 4 Thm. 2.13):** Core unitary UPD induces Einstein--Hilbert gravity purely from quantum matter/gauge contours ($G_{\mathrm{ind}}^{-1} = A_1/(48 s_{\min})$), so metric perturbations propagate as collective spin-2 quasiparticles governed by $G_{\mathrm{LW}}^{(2)}(k)$ without requiring an elementary UV graviton. A positive free-fall QGEM signal ($\mathcal{C}(t_\pi) > 0$) therefore tests the quantum coherence of emergent contour-induced geometry. All 7-bound safety, Meissner-trap, electromagnetic no-go, and $R = 8.0\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$ QGEM calculations remain unchanged and are accompanied by bundled standalone **Lean 4.36.0** verification (`Formal_Lean4_Verification/`).
 
 - **Core Unitary Master Functional vs. Optional Collapse Extension:** Core unitary Unified Phase Dynamics (UPD), governed by the double-quartic Anselmi--Piva fakeon propagator $G_{\mathrm{LW}}^{(2)}(k) = [k^2(1 + s_{\min}^2 k^4)^2]^{-1}$ ($s_{\min} = \ell_P^2/48$, $M_{\mathrm{UV}} = \sqrt{48}\,M_{\mathrm{Pl}}$), interprets the heavy complex-conjugate fakeon sector geometrically as the collective, non-propagating dispersive response summing short-distance virtual phase and geometric fluctuations inside an elementary four-volume $\sqrt{s_{\min}} \times \tau_{\mathrm{acausal}}$ with $\operatorname{Im}\mathcal{A}_{\mathrm{fakeon}}^{\mathrm{heavy}} \equiv 0$. It therefore predicts zero spontaneous spatial collapse ($\Gamma_{\mathrm{collapse}}^{\mathrm{core}} \equiv 0$), zero anomalous heating, and positive gravitational entanglement in QGEM. On Earth, both UV corrections ($(s_{\min}/R^2)^2 = 7.23\times 10^{-123}$ at $R = 8.0\,\mu\mathrm{m}$) and IR Khronon tidal enhancements ($\mathcal{Q}_D - 1 < 10^{-20}$) are completely screened.
 - **Seven-Bound Empirical Safety Audit (Gran Sasso HPGe + XENONnT + Five Bounds):**

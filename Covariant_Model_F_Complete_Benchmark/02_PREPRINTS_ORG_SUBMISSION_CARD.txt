@@ -1,0 +1,64 @@
+================================================================================
+PREPRINTS.ORG SUBMISSION CARD (STRICTLY ENGLISH — VERSION 1.1.0)
+================================================================================
+Submission URL    : https://www.preprints.org/submit
+Manuscript PDF    : Pavliuk_2026_Covariant_Model_F_Complete_Benchmark.pdf (29 pages, 5,226,862 bytes)
+PDF SHA-256       : 5608d1187eba33c348da32824ad90807953c8ef6379bcc12244c356facf8cfba
+LaTeX Source ZIP  : Pavliuk_2026_Covariant_Model_F_Complete_Benchmark_LaTeX_source.zip (4,834,380 bytes)
+Source ZIP SHA256 : 12205576710c1fe85e0ebb853d9b069f5e9896a325a63e434a5a6f0bce3e4d9a
+
+IMPORTANT CROSSREF DOI NOTE:
+- Both Qeios and Preprints.org mint Crossref DOIs. Pick EITHER Qeios OR Preprints.org as your Crossref-DOI preprint home for this combined flagship manuscript (and cite companion Zenodo Concept DOI 10.5281/zenodo.24293023 as prior SPARC foundation). Zenodo, HAL, and OSF do not conflict with this when cross-referenced cleanly.
+
+--------------------------------------------------------------------------------
+1. ARTICLE TYPE & SUBJECT CLASSIFICATION
+--------------------------------------------------------------------------------
+Article Type   : Article
+Subject Area   : Physical Sciences -> Astronomy & Astrophysics (Secondary: Physics -> Gravitation & Cosmology)
+
+--------------------------------------------------------------------------------
+2. TITLE
+--------------------------------------------------------------------------------
+Covariant Model F Across All Scales: SPARC Galaxies, DESI DR2 Unimodular Diffusion, 3D Particle-Mesh Dynamics, CMB Lensing, and nuHDM Benchmark
+
+--------------------------------------------------------------------------------
+3. AUTHOR & AFFILIATION
+--------------------------------------------------------------------------------
+First Name  : Hryhorii (Citation form: H. Pavliuk)
+Last Name   : Pavliuk
+ORCID       : 0009-0000-0899-3463
+Affiliation : Independent Researcher
+
+--------------------------------------------------------------------------------
+4. PLAIN-TEXT ABSTRACT (COPY-PASTE READY)
+--------------------------------------------------------------------------------
+We present the unified multi-scale derivation, nonlinear three-dimensional computational verification, and competitive observational benchmark of Covariant Model F within the Unified Phase Dynamics of Feynman Path Contours (Consolidated Research Treatise v2.4.0, 402 pp., Concept DOI: 10.5281/zenodo.24747001; harmonized with Single-Action Synthesis v2.4.0, Concept DOI: 10.5281/zenodo.24799502). Containing no fundamental WIMPs and no sterile neutrinos, Model F describes a single metric coupled to a non-thermal coherent phase continuum (Mode 1, m_mode = 11.848 eV/c^2, empirical cosmological ratio Omega_1/Omega_b ~ 5.364), a superfluid vacuum-polarization sector (Mode 0, a_0 = cH_0/(2*pi) = 1.04571e-10 m/s^2 at H_0 = 67.627 km/s/Mpc, asymptotic dispersion closure c_s0 = 500 km/s), and late-time vacuum stress (Mode 2).
+
+Across galactic scales, varying the QUMOND-Yukawa action yields an exact Noether momentum-conservation recoil theorem (verified spectrally to 1.51e-3), restricting SPARC double-counting to <= 0.018%. One-dimensional Feynman path contours (D === 1) uniquely select Milgrom's law a_* = sqrt(g_N a_0) inside the scale-covariant oscillator family m_k = kappa_D omega_k^(-D) (with the unit-prefactor contour-length convention absorbed into a_0). Gauge-invariant Frobenius tidal screening (omega_* = 1.5e-13 s^-1, R_scr = 16.28 kAU (M_*/M_sun)^(1/3)) suppresses the Solar quadrupole to -1.00 sigma vs. Cassini — consistent with the live RV-corrected ESA Gaia DR4 wide-binary audit (+2.57 sigma Golden / +2.51 sigma Diamond; Newtonian p = 0.059-0.101, not yet excluded at >3 sigma) and Khronon-Jacobi Weyl tidal coherence — while single-field split-AQUAL Yukawa (17,618 sigma) and local overdensity screening (chi^2 = 164.3) are ruled out. Across five z = 0.90-2.20 disk bins, constant a_0 outperforms running a_0(z) (chi^2 = 3.00 vs. 13.28, 3.21 sigma); five microscopic candidates select the unique compound-Poisson random-phase walk nu_tilde(y) = [exp(sqrt(y))-1]^(-1) (0.60% 50k-MC agreement); and on the zero-fit 175-galaxy SPARC catalog (Upsilon_disk = 0.50, Upsilon_bul = 0.70), Model F achieves RAR RMS = 0.1337 dex (0.1338 dex at Planck H_0; Newtonian 0.5145 dex) and 123-galaxy BTFR RMS = 0.0770 dex.
+
+Across late-time cosmology and 3D nonlinear structure, causally gated ghost-free unimodular diffusion (U2, r_a = 1.96, w_1 = 0, w_Lambda = -1) cures the homogeneous Mode-2 tension against full 13x13 DESI DR2 BAO covariance (chi^2_DESI,13: 52.98 -> 22.78, Delta AIC_25 = -6.48), whereas pure homogeneous exchange hits an irreducible floor chi^2 ~ 14.05 behind inhomogeneous void-unpinning relaxation (M5, chi^2_DESI,13 = 8.51, Plik 215 = 200.39). Four 3D Particle-Mesh (PM) verification suites confirm: (i) on the 64^3 HLL + 128^3 FFT Bullet Cluster (Planck 2018 Sigma_crit = 2.7519e9 M_sun/kpc^2), automatic superfluid melting (f_BEC = 0 at sigma_v = 1300.2 > V_crit = 307.0 km/s) produces Delta_kappa-X^bul = 419.3 kpc, Delta_kappa-gal^bul = 15.1 kpc, and kappa_max,bul = 0.458 (5.1x baryon-only QUMOND 0.090); (ii) on a 96^3 (128 Mpc/h) box, coarse Delta x = 1.33 Mpc/h cells yield V_crit^BEC = 15.2 << sigma_v = 203.1 km/s (f_BEC = 0, S_8 = 0.8294, dropping to 0.8198 with U2); (iii) across matched-phase 32^3 -> 64^3 -> 128^3 cosmological PM meshes (2.1M particles, GR baseline S_8^GR = 0.656 -> 0.744 -> 0.774), minimal covariant Raychaudhuri shear screening I_cov^Raych = Y + (2c/3a_0)^2 (theta_+^2 + 6 sigma^2) (R_s === 0) tends monotonically toward General Relativity (S_8/S_8^GR = 1.0056 -> 1.0042 -> 1.0025; P(0.25)/P_GR = 1.013x -> 1.009x -> 1.005x) while confirming the 3D S_8-H_0 exclusion bound; and (iv) on 64^3 NGC 1052-DF2/DF4 orbits, host EFE drives first-infall expansion (R_e: 1.37 -> 3.50 kpc, sigma_LOS -> 10.86 km/s, apocenter 9.36 km/s), while kinematic foliation shear sigma_ij = -(1/(2 alpha)) d_t gamma_ij^TF vanishes identically in stationary SPARC disks yet conditionally suppresses actively stretched DF2 to the Newtonian floor (6.99 km/s Wolf half-light, -0.49 sigma; 9.89 km/s full-M_*, +0.6 sigma).
+
+Finally, ab initio analysis of Psi[Sigma] rules out thermal 11.848 eV relic production via Lyman-alpha (k_fs = 0.0182 h/Mpc), leaves Omega_1/Omega_b as an empirical cosmological input awaiting UV closure (f_theta ~ 2.772e+05-2.085e+11 GeV), and shows V_crit^BEC = 500 km/s selects galactic densities (rho_* = 0.0184 M_sun/pc^3) while excluding perturbative lambda_4 phi^4 scattering. Head-to-head benchmarking against Hybrid Milgromian Cosmology (nuHDM, Samaras et al., arXiv:2506.19196) under identical CAMB 2.0.5, DESI DR2, corrected bolometric COBE/FIRAS, and 3D QUMOND pipelines confirms that opt-nuHDM faces strong tensions in Plik 215 (1048.7), DESI DR2 (1275.92; physical N_eff = 4.046: 2299.84), cosmic age (14.64 Gyr, +3.8 sigma), GR CMB lensing (A_L^{phi phi} = 0.6869, -13.21 sigma vs. PR4), Tremaine-Gunn exclusion in dwarfs (r_core,min = 306.85 kpc), and z = 0 QUMOND over-collapse (sigma_8^box = 7.9113-9.0703), whereas Model F remains within -1.18 sigma (U2: -2.44%) and +0.42 sigma (M5: +1.41%) of Planck PR4 and offers crisp 4.2-6.5 sigma discrimination for CMB-S4.
+
+--------------------------------------------------------------------------------
+5. KEYWORDS
+--------------------------------------------------------------------------------
+Covariant Model F; Unified Phase Dynamics; SPARC RAR; Unimodular DESI DR2; 3D Particle-Mesh; Raychaudhuri Kinematic Shear; Bullet Cluster; nuHDM Benchmark; Tremaine-Gunn; CMB Lensing
+
+--------------------------------------------------------------------------------
+6. MANDATORY STATEMENTS & RELATED IDENTIFIERS
+--------------------------------------------------------------------------------
+Funding Statement: This research received no external funding.
+Conflicts of Interest: The author declares no conflict of interest.
+Data Availability Statement: All verification code, CAMB/DESI covariance pipelines, SPARC datasets, and 3D Particle-Mesh solvers are openly available at https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours and on Zenodo under Concept DOI https://doi.org/10.5281/zenodo.24747001 (CC-BY-4.0).
+Related Live Permanent Zenodo Concept DOIs:
+- 10.5281/zenodo.24788213 (This Preprint Permanent Concept DOI, v1.1.0)
+- 10.5281/zenodo.24747001 (Consolidated Research Treatise v2.4.0, 402 pp., 11 chapters)
+- 10.5281/zenodo.24799502 (Single-Action Synthesis v2.4.0)
+- 10.5281/zenodo.24293023 (SPARC 175-Galaxy RAR v5.1.0)
+- 10.5281/zenodo.24496118 (All-Sky Live ESA Gaia DR4 Wide Binaries v6.1.0)
+- 10.5281/zenodo.24885830 (Khronon-Jacobi Weyl Tidal Coherence & Deep Gaia DR4 v1.1.0)
+- 10.5281/zenodo.24293793 (Relativistic Lensing & Merging Clusters)
+- 10.5281/zenodo.24301701 (CMB Acoustic Peaks & Perturbations)
+- 10.5281/zenodo.24348874 (Universal Emergent Gravitation)
+================================================================================

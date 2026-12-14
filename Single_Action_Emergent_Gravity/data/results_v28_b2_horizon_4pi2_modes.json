@@ -1,0 +1,192 @@
+{
+  "symbolic_identities": {
+    "voronoi_pixel_ratio_AH_over_r0sq_SGH": 1.0,
+    "target_Nch_over_SGH_4pi2": 39.47841760435743,
+    "E_null_0_over_SGH_kBTGH_pi2_45": 0.21932454224643017,
+    "N_G_SM": 48.0,
+    "N1_F_LW2_over_SGH": 12.0,
+    "N1_Entire_over_SGH": 9.574614729634385,
+    "N1_HeatK_over_SGH": 15.278874536821952,
+    "topological_constant_a1_S2": 0.3333333333333333
+  },
+  "discrete_convergence_at_100": {
+    "L_H_over_l_P": 100.0,
+    "S_GH": 31415.926535897932,
+    "N1_F_LW2_over_SGH": 12.00001061032954,
+    "N1_Entire_over_SGH": 9.574625339963921,
+    "N1_HeatK_over_SGH": 15.27888514715591,
+    "const_F_LW2": 0.3333333333139308,
+    "const_Entire": 0.3333333332557231,
+    "const_HeatK": 0.33333347213920206,
+    "rel_err_F_LW2_with_1_3": 0.0,
+    "rel_err_Entire_with_1_3": 1.9351226040203786e-16,
+    "rel_err_HeatK_with_1_3": 2.8921911431718403e-13
+  },
+  "discrete_convergence_table": [
+    {
+      "L_H_over_l_P": 5.0,
+      "S_GH": 78.53981633974483,
+      "N1_F_LW2_over_SGH": 12.00424413136667,
+      "N1_Entire_over_SGH": 9.578858861001054,
+      "N1_HeatK_over_SGH": 15.28311937610534,
+      "const_F_LW2": 0.33333329806009715,
+      "const_Entire": 0.33333329805998346,
+      "const_HeatK": 0.33338889770902824,
+      "rel_err_F_LW2_with_1_3": 3.7412874094343886e-11,
+      "rel_err_Entire_with_1_3": 4.6886036040745326e-11,
+      "rel_err_HeatK_with_1_3": 4.629078792338263e-08
+    },
+    {
+      "L_H_over_l_P": 10.0,
+      "S_GH": 314.1592653589793,
+      "N1_F_LW2_over_SGH": 12.00106103294693,
+      "N1_Entire_over_SGH": 9.575675762581312,
+      "N1_HeatK_over_SGH": 15.279935613987359,
+      "const_F_LW2": 0.3333333311293245,
+      "const_Entire": 0.333333331128415,
+      "const_HeatK": 0.33334722277322726,
+      "rel_err_F_LW2_with_1_3": 5.84620015872541e-13,
+      "rel_err_Entire_with_1_3": 7.329984511950189e-13,
+      "rel_err_HeatK_with_1_3": 2.8934324415853385e-09
+    },
+    {
+      "L_H_over_l_P": 20.0,
+      "S_GH": 1256.6370614359173,
+      "N1_F_LW2_over_SGH": 12.000265258238377,
+      "N1_Entire_over_SGH": 9.57487998787276,
+      "N1_HeatK_over_SGH": 15.27913979782357,
+      "const_F_LW2": 0.33333333319569647,
+      "const_Entire": 0.3333333331938775,
+      "const_HeatK": 0.3333368055864412,
+      "rel_err_F_LW2_with_1_3": 9.16733393262233e-15,
+      "rel_err_Entire_with_1_3": 1.1640662318328466e-14,
+      "rel_err_HeatK_with_1_3": 1.8084343955036149e-10
+    },
+    {
+      "L_H_over_l_P": 50.0,
+      "S_GH": 7853.981633974483,
+      "N1_F_LW2_over_SGH": 12.000042441318158,
+      "N1_Entire_over_SGH": 9.57465717095254,
+      "N1_HeatK_over_SGH": 15.278916978210844,
+      "const_F_LW2": 0.3333333333284827,
+      "const_Entire": 0.3333333333139308,
+      "const_HeatK": 0.33333388887695037,
+      "rel_err_F_LW2_with_1_3": 0.0,
+      "rel_err_Entire_with_1_3": 1.9351161706970248e-16,
+      "rel_err_HeatK_with_1_3": 4.629557704062166e-12
+    },
+    {
+      "L_H_over_l_P": 100.0,
+      "S_GH": 31415.926535897932,
+      "N1_F_LW2_over_SGH": 12.00001061032954,
+      "N1_Entire_over_SGH": 9.574625339963921,
+      "N1_HeatK_over_SGH": 15.27888514715591,
+      "const_F_LW2": 0.3333333333139308,
+      "const_Entire": 0.3333333332557231,
+      "const_HeatK": 0.33333347213920206,
+      "rel_err_F_LW2_with_1_3": 0.0,
+      "rel_err_Entire_with_1_3": 1.9351226040203786e-16,
+      "rel_err_HeatK_with_1_3": 2.8921911431718403e-13
+    }
+  ],
+  "multiplicity_audit": [
+    {
+      "sector": "1 real khronon/scalar",
+      "n_dof": 1,
+      "N_LW2_over_SGH": 12.0,
+      "ratio_LW2_to_4pi2": 0.3039635509270133,
+      "N_Entire_over_SGH": 9.574614729634385,
+      "ratio_Entire_to_4pi2": 0.24252782433147946,
+      "N_HeatK_over_SGH": 15.278874536821952,
+      "ratio_HeatK_to_4pi2": 0.3870184131983939
+    },
+    {
+      "sector": "2 spin-2 quasiparticle helicities",
+      "n_dof": 2,
+      "N_LW2_over_SGH": 24.0,
+      "ratio_LW2_to_4pi2": 0.6079271018540267,
+      "N_Entire_over_SGH": 19.14922945926877,
+      "ratio_Entire_to_4pi2": 0.4850556486629589,
+      "N_HeatK_over_SGH": 30.557749073643905,
+      "ratio_HeatK_to_4pi2": 0.7740368263967878
+    },
+    {
+      "sector": "3 spatial khronon/vector modes",
+      "n_dof": 3,
+      "N_LW2_over_SGH": 36.0,
+      "ratio_LW2_to_4pi2": 0.91189065278104,
+      "N_Entire_over_SGH": 28.723844188903158,
+      "ratio_Entire_to_4pi2": 0.7275834729944384,
+      "N_HeatK_over_SGH": 45.83662361046586,
+      "ratio_HeatK_to_4pi2": 1.1610552395951816
+    },
+    {
+      "sector": "4 Higgs / 4D coframe tetrad modes",
+      "n_dof": 4,
+      "N_LW2_over_SGH": 48.0,
+      "ratio_LW2_to_4pi2": 1.2158542037080533,
+      "N_Entire_over_SGH": 38.29845891853754,
+      "ratio_Entire_to_4pi2": 0.9701112973259178,
+      "N_HeatK_over_SGH": 61.11549814728781,
+      "ratio_HeatK_to_4pi2": 1.5480736527935757
+    },
+    {
+      "sector": "6 spin-2 + coframe (2+4)",
+      "n_dof": 6,
+      "N_LW2_over_SGH": 72.0,
+      "ratio_LW2_to_4pi2": 1.82378130556208,
+      "N_Entire_over_SGH": 57.447688377806315,
+      "ratio_Entire_to_4pi2": 1.4551669459888767,
+      "N_HeatK_over_SGH": 91.67324722093171,
+      "ratio_HeatK_to_4pi2": 2.3221104791903633
+    },
+    {
+      "sector": "12 SM gauge bosons (N_v)",
+      "n_dof": 12,
+      "N_LW2_over_SGH": 144.0,
+      "ratio_LW2_to_4pi2": 3.64756261112416,
+      "N_Entire_over_SGH": 114.89537675561263,
+      "ratio_Entire_to_4pi2": 2.9103338919777535,
+      "N_HeatK_over_SGH": 183.34649444186343,
+      "ratio_HeatK_to_4pi2": 4.644220958380727
+    },
+    {
+      "sector": "28 SM bosonic dof (N_s+2N_v)",
+      "n_dof": 28,
+      "N_LW2_over_SGH": 336.0,
+      "ratio_LW2_to_4pi2": 8.510979425956373,
+      "N_Entire_over_SGH": 268.08921242976277,
+      "ratio_Entire_to_4pi2": 6.790779081281424,
+      "N_HeatK_over_SGH": 427.8084870310147,
+      "ratio_HeatK_to_4pi2": 10.83651556955503
+    },
+    {
+      "sector": "62 SM supertrace |A_0|",
+      "n_dof": 62,
+      "N_LW2_over_SGH": 744.0,
+      "ratio_LW2_to_4pi2": 18.845740157474825,
+      "N_Entire_over_SGH": 593.6261132373319,
+      "ratio_Entire_to_4pi2": 15.036725108551726,
+      "N_HeatK_over_SGH": 947.290221282961,
+      "ratio_HeatK_to_4pi2": 23.995141618300423
+    },
+    {
+      "sector": "118 total SM dof (N_B+N_F)",
+      "n_dof": 118,
+      "N_LW2_over_SGH": 1416.0,
+      "ratio_LW2_to_4pi2": 35.86769900938757,
+      "N_Entire_over_SGH": 1129.8045380968574,
+      "ratio_Entire_to_4pi2": 28.618283271114574,
+      "N_HeatK_over_SGH": 1802.9071953449904,
+      "ratio_HeatK_to_4pi2": 45.66817275741048
+    }
+  ],
+  "key_brackets": {
+    "ratio_3dof_F_LW2": 0.91189065278104,
+    "ratio_4dof_Entire": 0.9701112973259178,
+    "ratio_4dof_F_LW2": 1.2158542037080533,
+    "ratio_28dof_F_LW2_excluded": 8.510979425956373,
+    "ratio_118dof_F_LW2_excluded": 35.86769900938757
+  },
+  "ALL_CHECKS_PASSED": true
+}

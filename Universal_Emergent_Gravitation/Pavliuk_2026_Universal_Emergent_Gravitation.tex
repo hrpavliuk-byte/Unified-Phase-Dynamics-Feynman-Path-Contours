@@ -19,7 +19,10 @@
 \usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
 
 \emergencystretch=2.5em
+\graphicspath{{./}{figures/}}
 \input{numbers_emergent_gravitation.tex}
+\input{numbers_v26.tex}
+\input{numbers_v27.tex}
 
 \renewcommand{\topfraction}{0.92}
 \renewcommand{\bottomfraction}{0.85}
@@ -46,9 +49,9 @@
 Fakeon Two-Loop Finiteness, $2\to 2$ Quantum Scattering \& Unitarity,\\
 Tetrad/TEGR Bridge, Unimodular Decoupling, and Geometric WEP/SEP}}
 
-\author{\textbf{H. Pavliuk} (Hryhorii Pavliuk)\thanks{ORCID: \href{https://orcid.org/0009-0000-0899-3463}{0009-0000-0899-3463}. Independent Researcher. Version 5.3.0. Permanent Paper Concept DOI: \href{https://doi.org/10.5281/zenodo.24348874}{10.5281/zenodo.24348874}. Consolidated Research Treatise (v2.4.0, 402~pp., 11~chapters) Concept DOI: \href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}. Single-Action Emergent Gravity (v2.4.0) Concept DOI: \href{https://doi.org/10.5281/zenodo.24799502}{10.5281/zenodo.24799502}. Open Repository: \url{https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours}.}}
+\author{\textbf{H. Pavliuk} (Hryhorii Pavliuk)\thanks{ORCID: \href{https://orcid.org/0009-0000-0899-3463}{0009-0000-0899-3463}. Independent Researcher. Version 5.4.0. Permanent Paper Concept DOI: \href{https://doi.org/10.5281/zenodo.24348874}{10.5281/zenodo.24348874}. Consolidated Research Treatise (v2.8.3, 457~pp., 11~chapters, \vTwoSevenLeanTotalThms~Lean~4.36.0 theorems) Concept DOI: \href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}. Single-Action Emergent Gravity (v2.5.0) Concept DOI: \href{https://doi.org/10.5281/zenodo.24799502}{10.5281/zenodo.24799502}. Open Repository: \url{https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours}.}}
 
-\date{\vspace{-0.3em}December 9, 2026}
+\date{\vspace{-0.3em}December 14, 2026}
 
 \begin{document}
 \maketitle
@@ -57,7 +60,7 @@ Tetrad/TEGR Bridge, Unimodular Decoupling, and Geometric WEP/SEP}}
 
 \begin{abstract}\small
 \noindent
-We formulate the unified derivation of \emph{Universal Emergent Gravitation} from the path-contour master-functional $\mathbf{\Psi}[\Sigma]$ of \emph{Unified Phase Dynamics} (UPD, Consolidated Research Treatise v2.4.0, 402~pp., 11~chapters, Concept DOI~\href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}), synchronized with the local single-metric covariant action $S_{\mathrm{UPD}}[e^a{}_\mu,\Theta,v_\mu,\psi]$ of \emph{Single-Action Emergent Gravity} (v2.4.0, Concept DOI~\href{https://doi.org/10.5281/zenodo.24799502}{10.5281/zenodo.24799502}).
+We formulate Version~5.4.0 of \emph{Universal Emergent Gravitation} from the path-contour master-functional $\mathbf{\Psi}[\Sigma]$ of \emph{Unified Phase Dynamics} (UPD; synchronized with Consolidated Research Treatise v2.8.3, 457~pp., 11~chapters, $\vTwoSevenLeanTotalThms$~Lean~4.36.0 theorems, Concept DOI~\href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}) and \emph{Single-Action Emergent Gravity} (v2.5.0, Concept DOI~\href{https://doi.org/10.5281/zenodo.24799502}{10.5281/zenodo.24799502}), under the exact architectural principle of \emph{quantized emergent geometry without a fundamental graviton} ($G_{\mathrm{bare}} \equiv 0$, $G_{\mathrm{ind}}^{-1} = A_1 / (48 s_{\min})$).
 
 Six core results are established with explicit analytical and empirical scope:
 (1)~under the \textbf{Unified UV-Regulator Hierarchy} (primary non-perturbative 3D vacuum-depletion floor at $r_0=2\ell_P$, $\mu_{\mathrm{floor}}=M_{\mathrm{Pl}}/2=\EgMuFloorGeV\,\mathrm{GeV}$, preserving strict OS2 positivity without ghosts; effective perturbative Anselmi fakeon propagator $G_{\mathrm{LW}}^{(2)}(k)=[k^2(1+s_{\min}^2 k^4)^2]^{-1}$ below $\mu_{\mathrm{floor}}$, interpreted physically as the collective non-propagating dispersive response summing short-distance virtual phase and geometric fluctuations inside an elementary four-volume $\sqrt{s_{\min}}\times\tau_{\mathrm{acausal}}$ via 4D Voronoi--Delaunay cell averaging), one-loop Seeley--DeWitt induction yields exact Mellin moments $I_1=\pi/4=\EgIOneExact$ and finite $I_0=\EgIZeroExact$, integer $N_G=\EgNGExact$ ($A_1=+1$), $s_{\min}=\EgSminVal\,\mathrm{m}^2$, $M_{\mathrm{UV}}=\EgMuvGeV\,\mathrm{GeV}$ (exact shielding margin $M_{\mathrm{UV}}/\mu_{\mathrm{floor}}=8\sqrt{3}=\EgShieldMargin$, microcausality $\tau_{\mathrm{acausal}}=\EgTauAcausalTp\,t_P$), and two-loop Goroff--Sagnotti finiteness $I_{\mathrm{GS}}^{(2)}=\EgIGSLW$---strictly $\EgIGSTighterPct\%$ tighter than $\mathcal{E}_2$ ($\EgIGSETwo$);
@@ -65,7 +68,7 @@ Six core results are established with explicit analytical and empirical scope:
 (3)~explicit \textbf{optical-theorem unitarity checks} across $s_{\mathrm{th}}=2M_{\mathrm{UV}}^2$ contrast naive Feynman real-pole ghost cuts ($\operatorname{Im}=\EgOptGhostIm<0$ at $s=4M_{\mathrm{UV}}^2$) and unprojected complex-conjugate cuts ($\EgOptNaiveLWIm$) against the Anselmi fakeon average $\frac{1}{2}(\mathcal{M}_++\mathcal{M}_-)$, which yields exact zero unphysical discontinuity ($\le \EgOptFakeonRes$, $S^\dagger S=\mathbf{1}$);
 (4)~the \textbf{tetrad / teleparallel $\mathrm{Spin}(3,1)$ spin-connection bridge} (exact symbolic TEGR identity $eR+e\mathbb{T}-2\partial_\mu(eT^\mu)\equiv 0$) is compared systematically against Partanen--Tulkki \emph{Unified Gravity} (2025);
 (5)~Dyson's bound ($P\lesssim\EgDysonPBound$), single-metric covariant action $S[g_{\mu\nu},\Theta]$ ($\lambda$-free phase foliation yielding $\Psi=\Phi$, $\gamma=1$, and $c_T\equiv c$ identically), universal energy--phase equivalence ($1\,\mathrm{J}$ photons $\EgPhotonMEff\,\mathrm{kg}$, $^{28}\mathrm{Si}$ $300\,\mathrm{K}$ $\EgSiThermalFrac$, $^4\mathrm{He}$ $\EgHeBindingMeV\,\mathrm{MeV}$ / $\EgHeDefectPct\%$), exact WKB phase, weight, and refraction benchmark across $1\,\mathrm{kg}$ vs.\ neutron ($\EgMassRatio$, free-fall err.\ $\EgWkbFFErr\,\mathrm{m}$, Kepler err.\ $\EgKeplerRelErr$), anisotropic 50/50 wave-refraction split ($g_{00}$ temporal delay vs.\ radial $g_{rr}$ stretching, 1PN $\EgSolarDeflOne''$ + 2PN $\EgSolarDeflTwoUas\,\mu\mathrm{as}$, $\beta=1$ Mercury advance $\EgMercPrecGR''/\text{cy}$ vs.\ areal-exponential $\beta=2$ $\EgMercPrecExpAreal''/\text{cy}$), Feynman-path gravitomagnetism (GP-B $\EgGpbLtOne$ vs.\ $\EgGpbLtZero\,\mathrm{mas/yr}$, LAGEOS $\EgLageosExclZero\sigma$, GINGER $\EgGingerRatio$), and single-metric GW170817 ($\Delta t\equiv 0$ vs.\ disformal $\EgDisformalDays\,\mathrm{days}$); and
-(6)~unimodular $\mathrm{SDiff}(\mathcal{M})$ decoupling ($\Omega_\Lambda^{\mathrm{bare}}\equiv 0$; Mode-2 $w_2(0)=\EgModeTwoWZero$, $\min(1+w_2)=\EgModeTwoMinNEC>0$) plus single-frame $\mathrm{Spin}(3,1)$ WEP/SEP and external-field synthesis (Nordtvedt $\eta_N=4\beta-\gamma-3=0$ at $\beta=\gamma=1$, pulsar preferred-frame $|\alpha_1|\le\EgAlphaOneBound$ cleared by $\EgAlphaOneMargin\times$, high-acceleration Solar screening $\log_{10}\tilde{\nu}=\EgSunScreenLogTen$ at $g_\odot/a_0=\EgSunAccelOverAzero$ respecting Cassini $Q_2$ at $g_{\mathrm{MW}}/a_0=\EgMwExtOverAzero$ vs.\ galactic EFE), spin/torsion bounds ($\eta_{\mathrm{spin}}=\EgEtaSpinPol$, axial torsion $\EgEtaTorsionPol$, $\EgTorsionOrders$ orders below MICROSCOPE; atom interferometry $\Delta\phi=\EgAtomDPhi\,\mathrm{rad}$; 5/5 PASS within $\pm\EgMaxPullSigma\sigma$: MICROSCOPE $\EgMicroPull\sigma$, LLR $\EgLLRPred$, PSR~J0337+1715 $\EgPulsarPred$). Synchronized with \emph{Single-Action Emergent Gravity} v2.4.0 (Sec.~\ref{sec:single_action_sync}), $S_{\mathrm{UPD}}[e^a{}_\mu,\Theta,v_\mu,\psi]$ upgrades two-loop finiteness to all loops ($\omega=10-6L$, $L\ge 2$, $|\epsilon_4|<3.0792$, BH core $49.3\times$ ghost-safe), proves exact 4D ADM hyperbolicity ($a_i\equiv\partial_i\ln\alpha$, $>34$-order BBH GR agreement), completes zero-new-field covariant Raychaudhuri screening $\mathcal{I}_{\mathrm{cov}}^{\mathrm{Raych}}=Y+(2c/(3a_0))^2(\vartheta_+^2+6\sigma^2)$ (3D Particle-Mesh $32^3\to 64^3\to 128^3$ tending monotonically toward GR without nonlinear blow-up, kinematic shear $\sigma_{\mu\nu}\equiv 0$ in stationary galactic disks and bound binaries; $S_8=0.836$, JWST $z=10.50$, TRGB $H_0=68.17$), and preserves UV induced-gravity positivity ($A_1=+185>0$) alongside coupled dynamical $U(1)_{B-L}$ RG reach for $N_G=48$ ($|\partial A_1/\partial\xi_0|=39.3$, $32.2\times$ softer than $SO(10)$) and singlet-threshold Higgs criticality at $(172.69,125.25)\,\mathrm{GeV}$.
+(6)~unimodular $\mathrm{SDiff}(\mathcal{M})$ decoupling ($\Omega_\Lambda^{\mathrm{bare}}\equiv 0$; Mode-2 $w_2(0)=\EgModeTwoWZero$, $\min(1+w_2)=\EgModeTwoMinNEC>0$) plus single-frame $\mathrm{Spin}(3,1)$ WEP/SEP and external-field synthesis (Nordtvedt $\eta_N=4\beta-\gamma-3=0$ at $\beta=\gamma=1$, pulsar preferred-frame $|\alpha_1|\le\EgAlphaOneBound$ cleared by $\EgAlphaOneMargin\times$, high-acceleration Solar screening $\log_{10}\tilde{\nu}=\EgSunScreenLogTen$ at $g_\odot/a_0=\EgSunAccelOverAzero$ respecting Cassini $Q_2$ at $g_{\mathrm{MW}}/a_0=\EgMwExtOverAzero$ vs.\ galactic EFE), spin/torsion bounds ($\eta_{\mathrm{spin}}=\EgEtaSpinPol$, axial torsion $\EgEtaTorsionPol$, $\EgTorsionOrders$ orders below MICROSCOPE; atom interferometry $\Delta\phi=\EgAtomDPhi\,\mathrm{rad}$; 5/5 PASS within $\pm\EgMaxPullSigma\sigma$: MICROSCOPE $\EgMicroPull\sigma$, LLR $\EgLLRPred$, PSR~J0337+1715 $\EgPulsarPred$). Synchronized with \emph{Single-Action Emergent Gravity} v2.4.0 (Sec.~\ref{sec:single_action_sync}), $S_{\mathrm{UPD}}[e^a{}_\mu,\Theta,v_\mu,\psi]$ upgrades two-loop finiteness to all loops ($\omega=10-6L$, $L\ge 2$, $|\epsilon_4|<3.0792$, BH core $49.3\times$ ghost-safe), proves exact 4D ADM hyperbolicity ($a_i\equiv\partial_i\ln\alpha$, $>34$-order BBH GR agreement), completes zero-new-field covariant Raychaudhuri screening $\mathcal{I}_{\mathrm{cov}}^{\mathrm{Raych}}=Y+(2c/(3a_0))^2(\vartheta_+^2+6\sigma^2)$ (3D Particle-Mesh $32^3\to 64^3\to 128^3$ tending monotonically toward GR without nonlinear blow-up, kinematic shear $\sigma_{\mu\nu}\equiv 0$ in stationary galactic disks and bound binaries; $S_8=0.836$, JWST $z=10.50$, TRGB $H_0=68.17$), and preserves UV induced-gravity positivity ($A_1=+185>0$) alongside coupled dynamical $U(1)_{B-L}$ RG reach for $N_G=48$ ($|\partial A_1/\partial\xi_0|=39.3$, $32.2\times$ softer than $SO(10)$) and singlet-threshold Higgs criticality at $(172.69,125.25)\,\mathrm{GeV}$. Version~5.4.0 (Sec.~\ref{sec:v54_no_graviton_audit}) further incorporates: (i)~explicit formulation of \emph{quantized emergent geometry without an elementary UV graviton} (collective spin-2 quasiparticle propagator preserving positive free-fall QGEM entanglement and primordial $B$-modes, UV shielding + BK18 Higgs corridor $\vTwoEightSeamXiBkMin < \xi_{\mathrm{BS}}^{\mathrm{Higgs}} < \vTwoEightSeamXiHiggsMax$, Lean~4 Thms.~2.13 \&~7.6); (ii)~closed-contour $U(1)$ Casimir safety ($10^{-69}$), curved-DEC zero-bare-gravity emergence ($G_{\mathrm{bare}}=0\to G_{\mathrm{ind}}>0$ on 4D Voronoi--Delaunay complexes~\cite{PavliukDualIV}), and the ghost-free gauge-dominated ($A_1<0$) UV de~Sitter corridor; (iii)~the universal $\vTwoSevenSoTenNChains$-chain $SO(10)$ scalar-compensation sensitivity No-Go ($|\partial A_1/\partial\xi_0|\ge 792$); and (iv)~bundled standalone \textbf{Lean~4.36.0} verification (\path{Formal_Lean4_Verification/}, $\vTwoSevenLeanTotalThms$ audited theorems, $\vTwoSevenLeanLedgerChecks$ exact checks across $38$ live JSONs, $0$ \texttt{sorry}).
 \end{abstract}
 
 \clearpage
@@ -336,10 +339,36 @@ PSR~J0337+1715 Triple Pulsar (2020)~\cite{Voisin2020} & Strong-field $|\Delta_{\
 \end{figure}
 
 % ==============================================================================
+\section{Version~5.4.0 Closures: Quantized Emergent Geometry Without a Graviton, Curved-DEC Emergence, \texorpdfstring{$SO(10)$}{SO(10)} No-Go, and Lean~4.36.0 Audit}
+\label{sec:v54_no_graviton_audit}
+
+Synchronized with Chapters~1, 2, 7, and~9 of Consolidated Research Treatise~v2.8.3~\cite{PavliukMonograph}, Version~5.4.0 sharpens the conceptual and formal status of emergent gravitation in four respects:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Quantized emergent geometry without a fundamental graviton ($G_{\mathrm{bare}}\equiv 0$):} Because the Einstein--Hilbert term is strictly induced by quantum matter and gauge contours ($G_{\mathrm{ind}}^{-1}=A_1/(48 s_{\min})$, Lean~4 Theorem~2.13), metric perturbations below $M_{\mathrm{UV}}=\sqrt{48}\,M_{\mathrm{Pl}}$ propagate as \emph{quantized collective spin-2 quasiparticle modes} rather than an elementary UV graviton. This preserves positive free-fall $^{208}\mathrm{Pb}$ QGEM gravitational entanglement ($\mathcal{C}>0$) and primordial $B$-modes (UV distortion $\le \vTwoEightSeamBmodeCeil$), while UV shielding ($A_1<192$, Lean~4 Theorem~7.6) paired with BK18 ($r<0.036$) bounds non-minimal plateau couplings to $\vTwoEightSeamXiBkMin < \xi_{\mathrm{BS}}^{\mathrm{Higgs}} < \vTwoEightSeamXiHiggsMax$ ($\lambda_{\mathrm{eff}}<\vTwoEightSeamLamHiggsMax$, exact ODE $r\ge\vTwoEightSeamRHiggsCeilOde$) and $\xi_{\mathrm{BS}}^{\chi} < \vTwoEightSeamXiSingMax$ (\path{code/verify_v28_seams_unified_tau_and_xi_bound.py}). Exact one-loop SM RG cleanly separates IR minimal $\xi_E(M_Z)=0\to\vTwoEightSeamRgXiUv$ ($M_{\mathrm{UV}}/\mu_{\mathrm{floor}}=\vTwoEightSeamRgShield$) from the UV conformal fixed point $\xi_E=+1/6$ ($A_1=-3$).
+  \item \textbf{Closed-contour $U(1)$ Casimir benchmark, curved-DEC sign flip, and UV de~Sitter corridor:} Closed-contour Casimir regulation across $r_0=2\ell_P$ passes precision torsion-balance bounds by $10^{-69}$, discrete curved-DEC evaluation on 4D Voronoi--Delaunay complexes~\cite{PavliukDualIV} directly demonstrates zero-bare-gravity emergence ($G_{\mathrm{bare}}=0\implies G_{\mathrm{ind}}>0$: Full SM $+0.038$, $\mathrm{SM}+3\nu_R$ $+0.521$), and gauge-dominated phases ($A_1<0$, e.g.\ pure $SU(3)_c$ $A_1=-32$ or conformal Higgs $A_1=-3$) open a ghost- and tachyon-free UV de~Sitter bounce corridor (Fig.~\ref{fig:v54_corridor}).
+  \item \textbf{Universal $\vTwoSevenSoTenNChains$-chain $SO(10)$ sensitivity No-Go:} Auditing all $\vTwoSevenSoTenNChains$ breaking chains (\path{code/verify_v27_so10_nogo_and_tau_casimir.py}, Fig.~\ref{fig:v54_so10_nogo}) proves $|\partial A_1/\partial\xi_0|\ge 792$ across every positive-$A_1$ $SO(10)$ chain (zero-tuning $\xi_0=0$ yields $A_1=+\vTwoSevenSoTenZeroTuneAOne$, $M_{\mathrm{UV}}=\vTwoSevenSoTenZeroTuneMuv\,\mathrm{GeV}$), confirming $\mathrm{SM}+U(1)_{B-L}$ as the canonical zero-tuning baseline.
+  \item \textbf{Standalone Lean~4.36.0 verification:} The bundled \path{Formal_Lean4_Verification/} suite independently kernel-verifies $\vTwoSevenLeanTotalThms$ theorems ($\vTwoSevenLeanSymThms$ universal symbolic proofs + $\vTwoSevenLeanLedgerThms$ programmatic \texttt{ExactQ} JSON ledgers / $\vTwoSevenLeanLedgerChecks$ exact checks across $38$ live JSONs, \texttt{import Std} only, $0$ \texttt{sorry}, $0$ custom axioms).
+\end{enumerate}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig_ch2_gauge_ds_so10_corridor.png}
+  \caption{Ghost- and tachyon-free gauge-dominated ($A_1 < 0$) UV de~Sitter core and pre-inflationary $SO(10)\to\mathrm{SM}$ stability corridor under $G_{\mathrm{bare}} \equiv 0$.}
+  \label{fig:v54_corridor}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig_ch9_so10_nogo_casimir_tau.png}
+  \caption{Universal $\vTwoSevenSoTenNChains$-chain $SO(10)$ scalar-compensation sensitivity No-Go ($|\partial A_1/\partial\xi_0|\ge 792$) and SM torus Casimir stabilization.}
+  \label{fig:v54_so10_nogo}
+\end{figure}
+
+% ==============================================================================
 \section{Summary Ledger and Reproducibility}
 \label{sec:repro}
 
-Table~\ref{tab:epistemic_ledger} summarizes the scope and verification of each result. All symbolic derivations, numerical evaluations, and Fig.~\ref{fig:emergent_grav} can be reproduced independently using the accompanying Python script (\path{code/verify_emergent_gravitation.py}) available in the public repository.
+Table~\ref{tab:epistemic_ledger} summarizes the scope and verification of each result. All symbolic derivations, numerical evaluations, and figures can be reproduced independently via \path{code/verify_emergent_gravitation.py}, \path{code/verify_v27_so10_nogo_and_tau_casimir.py}, and \path{code/verify_v28_seams_unified_tau_and_xi_bound.py}, alongside standalone kernel verification in \path{Formal_Lean4_Verification/} ($\vTwoSevenLeanTotalThms$ Lean~4.36.0 theorems, $\vTwoSevenLeanLedgerChecks$ checks, $0$ \texttt{sorry}).
 
 \begin{table}[!htbp]
 \centering
@@ -357,6 +386,7 @@ Tetrad/TEGR bridge vs.\ PT (2025) & Analytical & Symbolic TEGR res.\ $\equiv 0$;
 Single-metric action, WKB $1\,\mathrm{kg}/n$ \& 50/50 split & Structural / Analytical / Open boundary & $\Psi=\Phi$, $c_T\equiv c$, $26.8$-dec.\ free fall, 2PN $\EgSolarDeflTwoUas\,\mu\mathrm{as}$, GP-B $\EgGpbLtOne$, $\mathcal{J}(Y)$ open & Sec.~\ref{sec:dyson_wkb} \\
 $\mathrm{SDiff}(\mathcal{M})$, WEP/SEP \& external fields & Foundational / Effective & $\Omega_\Lambda^{\mathrm{bare}}\equiv 0$, $|\alpha_1|$ margin $\EgAlphaOneMargin\times$, $\log_{10}\tilde{\nu}_{\mathrm{1AU}}=\EgSunScreenLogTen$, 5/5 PASS & Sec.~\ref{sec:wep_sep} \\
 Single-Action completion ($S_{\mathrm{UPD}}$) & Analytical & $\omega=10-6L$, $a_i\equiv\partial_i\ln\alpha$, $\mathcal{I}_{\mathrm{cov}}^{\mathrm{Raych}}$ ($128^3\to\mathrm{GR}$, $H_0=68.17$), $U(1)_{B-L}$ $39.3$ ($32.2\times$ softer) & Sec.~\ref{sec:single_action_sync} \\
+v5.4.0 No-graviton, DEC, $SO(10)$ No-Go \& Lean~4 & Lean~4 Checked & $G_{\mathrm{bare}}\equiv 0$ ($\vTwoEightSeamXiBkMin<\xi_{\mathrm{BS}}<\vTwoEightSeamXiHiggsMax$); curved-DEC sign flip; $11$-chain $SO(10)$ No-Go; $\vTwoSevenLeanTotalThms$ Lean~4 theorems ($\vTwoSevenLeanLedgerChecks$ checks) & Sec.~\ref{sec:v54_no_graviton_audit} \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -367,10 +397,13 @@ Single-Action completion ($S_{\mathrm{UPD}}$) & Analytical & $\omega=10-6L$, $a_
 \begin{thebibliography}{99}
 
 \bibitem{PavliukMonograph}
-H.~Pavliuk, \emph{Unified Phase Dynamics of Feynman Path Contours: Emergent Gravitation, Relativistic Quantum Clocks, Non-Perturbative Gauge Dynamics, Covariant Cosmology, Compact Objects, and Single-Action Unification}, Consolidated Research Treatise v2.4.0 (402~pp., 11~chapters), Zenodo / OpenAIRE (CC-BY-4.0, 2026), Concept DOI: \href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}.
+H.~Pavliuk, \emph{Unified Phase Dynamics of Feynman Path Contours: Emergent Gravitation, Relativistic Quantum Clocks, Non-Perturbative Gauge Dynamics, Covariant Cosmology, Compact Objects, and Single-Action Unification}, Consolidated Research Treatise v2.8.3 (457~pp., 11~chapters, 112 Lean~4.36.0 theorems), Zenodo / OpenAIRE (CC-BY-4.0, 2026), Concept DOI: \href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}.
 
 \bibitem{PavliukSingleAction}
-H.~Pavliuk, \emph{Single-Action Emergent Gravity: All-Loop Fakeon Unitarity, Spinning Regular Kerr Black Holes, Covariant Raychaudhuri 3D Screening, $dS_4$ Horizon Bounds, and $SO(10)$ / Voronoi Standard Model Closures}, v2.4.0, Zenodo (CC-BY-4.0, 2026), Concept DOI: \href{https://doi.org/10.5281/zenodo.24799502}{10.5281/zenodo.24799502}.
+H.~Pavliuk, \emph{Single-Action Emergent Gravity: All-Loop Fakeon Unitarity, Spinning Regular Kerr Black Holes, Covariant Raychaudhuri 3D Screening, $dS_4$ Horizon Bounds, and $SO(10)$ / Voronoi Standard Model Closures}, v2.5.0, Zenodo (CC-BY-4.0, 2026), Concept DOI: \href{https://doi.org/10.5281/zenodo.24799502}{10.5281/zenodo.24799502}.
+
+\bibitem{PavliukDualIV}
+H.~Pavliuk, \emph{Dual-Certified Convex Bootstrap and Uniform Strong-Coupling Spectral Gap Bounds for 4D $SU(3)$ Gauge Theory on Voronoi--Delaunay Complexes}, Zenodo (CC-BY-4.0, 2026), Concept DOI: \href{https://doi.org/10.5281/zenodo.25141157}{10.5281/zenodo.25141157}.
 
 \bibitem{PavliukVoronoi4D}
 H.~Pavliuk, \emph{On the Mass Spectrum of Four-Dimensional $SU(3)$ Gauge Theory on Voronoi--Delaunay Complexes}, Zenodo (CC-BY-4.0, 2026), Concept DOI: \href{https://doi.org/10.5281/zenodo.24500936}{10.5281/zenodo.24500936}.
