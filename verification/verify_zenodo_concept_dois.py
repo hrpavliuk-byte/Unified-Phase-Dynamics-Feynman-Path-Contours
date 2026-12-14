@@ -122,7 +122,7 @@ def main() -> int:
 
     report = {
         "checked_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-        "treatise_root": str(TREATISE_ROOT),
+        "treatise_root": TREATISE_ROOT.name,
         "total_unique_zenodo_dois": len(results),
         "passed": sum(1 for r in results if r["verdict"] == "PASS"),
         "failed": sum(1 for r in results if r["verdict"] != "PASS"),

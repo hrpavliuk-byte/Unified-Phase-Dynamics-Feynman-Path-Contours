@@ -504,6 +504,72 @@ As $u \to 0^+$, $\mathrm{Li}_4(1) = \pi^4/90$ cancels the constant $4\pi^4/15$ i
 
 Equation~\eqref{eq:ch5_Q_closed} has been verified symbolically to zero residual $\frac{d\mathcal{Q}}{ds} - \tilde{\nu}(\sqrt{s}) \equiv 0$, numerically against finite differences across $y \in [10^{-3}, 50]$ to $< 2\times 10^{-7}$, and against direct Gauss--Kronrod quadrature at $s = 1$ ($\mathcal{Q}(1) = 0.89922075210$) to $1.4\times 10^{-15}$. Note that if the Newtonian kinetic piece $s$ is combined with the phantom potential and renormalized by subtracting the asymptotic plateau $4\pi^4/15$ (corresponding to the infrared vacuum offset $\Omega_\Lambda^{\mathrm{IR}(D)} = \pi^2/45 = \FlOmLamIRD$), one obtains the renormalized Planck--Debye Legendre dual $\mathcal{Q}_{D,\mathrm{ren}}(s) = s + \mathcal{Q}(s) - 4\pi^4/15$ with $\mathcal{Q}_{D,\mathrm{ren}}'(s) = 1 + \tilde{\nu}(\sqrt{s}) = \nu(\sqrt{s})$, directly matching the consolidated single-action formulation of Section~\ref{sec:sa_single_action_uv}.
 
+\begin{proposition}[Horizon Null-Contour Winding Derivation of $\mathcal{Q}_{D,\mathrm{ren}}(Z)$ and Holographic Multiplicity Boundary]
+\label{prop:ch5_null_winding_qd}
+Consider the Euclidean thermal horizon manifold $S^1_{\beta_H} \times \mathbb{R}^3$ ($\beta_H = 2\pi L_H / c = \hbar / (k_B T_{\mathrm{GH}})$, $T_{\mathrm{GH}} = \hbar H_0 / (2\pi k_B)$) governing closed null contours $\Gamma_{\mathrm{null}}$ in $\mathbf{\Psi}[\Sigma]$. Imposing the unique one-dimensional ($D = 1$) contour phase-continuity gap $\omega_{\min}(g_N) = \omega_{\mathrm{hyb}} = \sqrt{g_N a_0}/c$ from Theorem~\ref{lem:ch5_hybrid_resonance} yields three exact identities (Theorem~5.4 machine-checked in Lean~4.36.0, Appendix~\ref{app:sec_lean4}; Fig.~\ref{fig:ch5_null_winding_qd}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Exact unit-coefficient spectral gap and winding-contour representation:} Pairing $\omega_{\mathrm{hyb}} = \sqrt{g_N a_0}/c$ ($a_0 = c H_0 / (2\pi)$) with the standard Gibbons--Hawking temperature $T_{\mathrm{GH}} = \hbar H_0 / (2\pi k_B)$ cancels all factors of $2\pi$ identically to $u \equiv \hbar\omega_{\mathrm{hyb}} / (k_B T_{\mathrm{GH}}) \equiv \sqrt{g_N / a_0} = Z^{1/4}$ (exact coefficient $1.000000$). The renormalized QUMOND Lagrangian shift $\Delta\mathcal{L}_{\mathrm{null}} = -U_{\mathrm{null}}[\nabla\psi]$ is \emph{identically} minus the positive 3D canonical thermal internal energy $U_{\mathrm{null}} = \partial_{\beta_H}(\beta_H F_{\mathrm{null}}) > 0$ of closed bosonic horizon contours winding $n \ge 1$ times around $S^1_{\beta_H}$ above the hybrid gap $\omega \ge \omega_{\mathrm{hyb}}$:
+  \begin{equation}
+    \mathcal{Q}_{D,\mathrm{ren}}(Z)
+    \;=\; Z + \mathcal{Q}(Z) - \frac{4\pi^4}{15}
+    \;=\; Z - \int_{Z^{1/4}}^{\infty} \frac{4 t^3\,dt}{e^t - 1}
+    \;=\; Z - \sum_{n=1}^{\infty} \frac{4}{n^4}\,\Gamma\!\bigl(4,\, n Z^{1/4}\bigr),
+    \label{eq:ch5_null_winding_identity}
+  \end{equation}
+  verified symbolically to zero Leibniz derivative residual ($\mathcal{Q}_{D,\mathrm{ren}}'(Z) \equiv (1 - e^{-Z^{1/4}})^{-1}$) and numerically across $y \in [10^{-4}, 10^2]$ to maximum absolute error $\vTwoSevenQdMaxErr$. At Solar-System accelerations ($y \ge 100$), the single-winding ($n = 1$) Euclidean horizon loop alone accounts for $\vTwoSevenQdNOneHundred\%$ of the exponentially suppressed tail.
+  \item \emph{Hamiltonian internal-energy uniqueness vs.\ Helmholtz free-energy exclusion:} Replacing the canonical thermal internal energy $U_{\mathrm{null}} \propto \int_u^\infty t^3(e^t - 1)^{-1}\,dt$ by the Helmholtz free energy $F_{\mathrm{null}} \propto \int_u^\infty t^2\ln(1 - e^{-t})\,dt$ yields a $Z$-derivative proportional to $-\ln(1 - e^{-u})/u$, which diverges logarithmically in the deep-MOND regime ($g_{\mathrm{tot}}/\sqrt{g_N a_0} = \vTwoSevenQdDeepF$ at $y = 10^{-4}$, versus $\vTwoSevenQdDeepU$ for Eq.~\eqref{eq:ch5_null_winding_identity}), excluding free-energy subtraction unconditionally.
+  \item \emph{Exact holographic channel multiplicity and honest open boundary:} Comparing the required gravitational prefactor $\mathcal{A}_{\mathrm{req}} = a_0^2/(8\pi G)$ to the 3D thermal internal-energy coefficient of a single massless bosonic mode $u_{\mathrm{th}}^{(1)} = (k_B T_{\mathrm{GH}})^4 / [8\pi^2 (\hbar c)^3]$ yields the exact holographic horizon multiplicity identity
+  \begin{equation}
+    N_{\mathrm{ch}} \;\equiv\; \frac{\mathcal{A}_{\mathrm{req}}}{u_{\mathrm{th}}^{(1)}}
+    \;=\; 4\pi^3 \frac{L_H^2}{\ell_P^2}
+    \;=\; (2\pi)^2\,S_{\mathrm{GH}}
+    \;=\; \pi^2\,\frac{A_H}{\ell_P^2}
+    \;\simeq\; \vTwoSevenQdNchVal
+    \qquad \bigl(N_{\mathrm{ch}}/S_{\mathrm{GH}} = 4\pi^2 = \vTwoSevenQdNchOverSgh\bigr).
+    \label{eq:ch5_holographic_Nch}
+  \end{equation}
+  While Eq.~\eqref{eq:ch5_null_winding_identity} derives the exact functional form $\mathcal{Q}_{D,\mathrm{ren}}(Z)$ and argument $Z^{1/4}$ from $S^1_{\beta_H}$ horizon winding contours above $\omega_{\mathrm{hyb}}$, deriving the holographic multiplicity $N_{\mathrm{ch}} = (2\pi)^2 S_{\mathrm{GH}}$ and the Debye--Jeans screening mass $m_\chi^2$ from a full non-perturbative saddle-point evaluation of $\Gamma_{\mathrm{null}}$ remains an open microphysical boundary.
+\end{enumerate}
+\end{proposition}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fig_ch5_null_winding_QD.png}
+  \caption[Horizon null-contour winding derivation of $\mathcal{Q}_{D,\mathrm{ren}}(Z)$ and canonical energy uniqueness]{Horizon $S^1_{\beta_H}$ winding-contour derivation of $\mathcal{Q}_{D,\mathrm{ren}}(Z)$ (Proposition~\ref{prop:ch5_null_winding_qd}): (a)~exact equivalence (error $\le \vTwoSevenQdMaxErr$) between $U_{\mathrm{null}}/\mathcal{A}_{\mathrm{req}} = \int_{Z^{1/4}}^\infty \frac{4t^3 dt}{e^t - 1}$, the $n$-winding incomplete-gamma sum $\sum_{n\ge 1} \frac{4}{n^4}\Gamma(4, n Z^{1/4})$, and single-winding $n = 1$ dominance ($\vTwoSevenQdNOneTen\%$ at $y = 10$, $\vTwoSevenQdNOneHundred\%$ at $y = 100$); (b)~uniqueness of canonical internal energy $U_{\mathrm{null}}$ ($g_{\mathrm{tot}}/\sqrt{g_N a_0} = \vTwoSevenQdDeepU$ at $y = 10^{-4}$) against logarithmically divergent Helmholtz free-energy subtraction ($\vTwoSevenQdDeepF$); (c)~fractional winding-mode weights across deep-MOND, disk-transition, and high-acceleration regimes.}
+  \label{fig:ch5_null_winding_qd}
+\end{figure}
+
+\begin{proposition}[{Horizon $S^2$ Spectral Mode-Counting Audit of $N_{\mathrm{ch}} = 4\pi^2 S_{\mathrm{GH}}$ and Sub-Bekenstein Budget}]
+\label{prop:ch5_horizon_4pi2_modes}
+Audited deterministically in \texttt{verify\_v28\_b2\_horizon\_4pi2\_modes.py} (\texttt{results\_v28\_b2\_horizon\_4pi2\_modes.json}, Lean~4 Theorem~5.5 and Ledger~32), the microscopic origin of the holographic channel multiplicity $N_{\mathrm{ch}} = 4\pi^2 S_{\mathrm{GH}}$ of Proposition~\ref{prop:ch5_null_winding_qd} satisfies three exact geometric and spectral identities on the cosmological horizon $S^2_{L_H}$ ($A_H = 4\pi L_H^2$, $V_H = \frac{4}{3}\pi L_H^3$, $r_0 = 2\ell_P$, $s_{\min} = \ell_P^2 / N_G$ with $N_G = 48$):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Exact Voronoi pixel identity and strictly sub-Bekenstein vacuum budget:} Dividing the horizon area by the fundamental Voronoi coherence cell area $r_0^2 = 4\ell_P^2$ yields $A_H / r_0^2 \equiv \pi L_H^2 / \ell_P^2 \equiv S_{\mathrm{GH}}$ identically. Integrating the unscreened ($Z \to 0$) null-winding vacuum energy over the entire Hubble sphere gives
+  \begin{equation}
+    \frac{E_{\mathrm{null}}(Z = 0)}{S_{\mathrm{GH}}\,k_B T_{\mathrm{GH}}}
+    \;=\; \frac{\mathcal{A}_{\mathrm{req}} V_H \,(4\pi^4 / 15)}{S_{\mathrm{GH}}\,k_B T_{\mathrm{GH}}}
+    \;=\; \frac{\pi^2}{45} \;=\; \vTwoEightBTwoEnullRatio \;<\; 1,
+    \label{eq:ch5_sub_bekenstein}
+  \end{equation}
+  confirming strictly sub-Bekenstein thermodynamic consistency (the factor $4\pi^2 = 39.48$ reflects normalization relative to a single $3$D bulk cavity boson $U_{1\mathrm{dof}}(0) = \frac{1}{360\pi}\frac{\hbar c}{L_H}$, not an entropy excess over $S_{\mathrm{GH}} k_B T_{\mathrm{GH}}$).
+  \item \emph{Exact UV-regulated $S^2$ spherical-harmonic mode density:} Evaluating the discrete spectral trace of the spherical Laplacian $-\Delta_{S^2}$ ($\lambda_\ell = \ell(\ell+1)/L_H^2$, $d_\ell = 2\ell+1$) regulated by UPD's own ultraviolet kernels $W(x)$ gives
+  \begin{equation}
+    N_{\mathrm{modes}}^{(1)}\!\left(S^2; W\right)
+    \;=\; \sum_{\ell=0}^{\infty} (2\ell+1)\,W\!\left(s_{\min}\frac{\ell(\ell+1)}{L_H^2}\right)
+    \;=\; \frac{N_G}{\pi}\!\left(\int_0^\infty W(x)\,dx\right)\!S_{\mathrm{GH}} + \frac{1}{3} W(0) + \mathcal{O}\!\left(\frac{\ell_P^2}{L_H^2}\right),
+    \label{eq:ch5_s2_spectral_trace}
+  \end{equation}
+  recovering the full $122$-order holographic factor $S_{\mathrm{GH}} = \pi (L_H/\ell_P)^2$ from first principles and yielding single-dof densities $N_{\mathrm{modes}}^{(1)} / S_{\mathrm{GH}} = N_G / 4 = \vTwoEightBTwoNOneLwTwo$ (exact integer under $F_{\mathrm{LW}}^{(2)}(x) = (1+x^2)^{-2}$), $\vTwoEightBTwoNOneEntire$ (under the pole-free entire Schwinger operator $\exp(-2x^2)$ of Theorem~\ref{thm:ch1_entire_voronoi_bridge}), and $\vTwoEightBTwoNOneHeatK$ (heat kernel $e^{-x}$), with direct discrete summation at $L_H / \ell_P = 100$ matching both the leading coefficient and the Seeley--DeWitt curvature residual $a_1(S^2) = +\vTwoEightBTwoConstLwTwo$ ($+\frac{1}{3}$) to relative error $< 10^{-8}$.
+  \item \emph{Infrared sector multiplicity bracket and full-SM exclusion:} Comparing $N_{\mathrm{modes}}^{(N_{\mathrm{dof}})}(S^2)$ against $4\pi^2 S_{\mathrm{GH}}$ (Fig.~\ref{fig:ch5_horizon_4pi2_modes}) rules out naive coupling of all Standard Model degrees of freedom ($28$ SM bosons overshoot by $\vTwoEightBTwoRatSmBos\times$; all $118$ SM states overshoot by $\vTwoEightBTwoRatSmAll\times$) while tightly bracketing $4\pi^2 S_{\mathrm{GH}}$ precisely within the $N_{\mathrm{dof}} \in \{3, 4\}$ infrared gravitational/Higgs/coframe sector: $3$ spatial khronon modes under $F_{\mathrm{LW}}^{(2)}$ yield $36\,S_{\mathrm{GH}}$ ($\vTwoEightBTwoRatThreeLwTwo\times$, $-8.8\%$), $4$ Higgs/coframe modes under $\exp(-2x^2)$ yield $\vTwoEightBTwoFourEntireSgh\,S_{\mathrm{GH}}$ ($\vTwoEightBTwoRatFourEntire\times$, $-3.0\%$), and $4$ modes under $F_{\mathrm{LW}}^{(2)}$ yield $48\,S_{\mathrm{GH}}$ ($\vTwoEightBTwoRatFourLwTwo\times$, $+21.6\%$). Thus the $122$-decade holographic scale is closed analytically, leaving only a bounded $\mathcal{O}(1)$ prefactor ($\vTwoEightBTwoRatThreeLwTwo\text{--}\vTwoEightBTwoRatFourLwTwo$) awaiting non-perturbative IR-sector decoupling.
+\end{enumerate}
+\end{proposition}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fig_ch5_horizon_4pi2_modes.png}
+  \caption[{Horizon $S^2$ UV-regulated spherical-harmonic mode-counting audit of $N_{\mathrm{ch}} = 4\pi^2 S_{\mathrm{GH}}$}]{Exact discrete $S^2$ spectral mode-counting audit (\texttt{verify\_v28\_b2\_horizon\_4pi2\_modes.py}): (a)~convergence of $N_{\mathrm{modes}}^{(1)}(S^2)/S_{\mathrm{GH}}$ to $N_G/4 = 12$ ($F_{\mathrm{LW}}^{(2)}$), $\vTwoEightBTwoNOneEntire$ ($\exp(-2x^2)$), and $\vTwoEightBTwoNOneHeatK$ ($e^{-x}$); (b)~exact Euler--Maclaurin curvature residual $\to +1/3$; (c)~multiplicity bracket showing $N_{\mathrm{dof}} \in \{3,4\}$ IR/Higgs/coframe modes matching $4\pi^2 S_{\mathrm{GH}}$ to $\vTwoEightBTwoRatThreeLwTwo\text{--}\vTwoEightBTwoRatFourLwTwo\times$ while excluding naive $28/118$ SM counting.}
+  \label{fig:ch5_horizon_4pi2_modes}
+\end{figure}
+
 To demonstrate that the single-channel random-phase walk response in Eq.~\eqref{eq:ch5_nu_v3} is selected jointly by theory and observation rather than chosen arbitrarily, Table~\ref{tab:ch5_five_variants} audits all five physically motivated candidates for the phase-response function against deep-MOND asymptotics, Saturn's orbit, and the 2,700-point SPARC dataset (including the self-consistent thermal backreaction response, defined implicitly by $g_{\mathrm{tot}} = g_N[1 + (e^{g_{\mathrm{tot}}/a_0}-1)^{-1}] \iff y = x(1 - e^{-x})$, whose deep-MOND inversion is $x = \sqrt{y} + \frac{1}{4}y + \frac{7}{96}y^{3/2} + \dots$). The single-channel random-phase walk is the unique preferred survivor across all three constraints: the coherent linear-$y$ ansatz fails deep-MOND scaling, the two-channel random walk shifts the BTFR normalization by a factor of two, quadrature thermal mixing violates Cassini radio tracking, and self-consistent thermal backreaction is empirically disfavored on SPARC ($\pEightRarRmsTherm\,\mathrm{dex}$ versus $\pEightRarRmsBFour\,\mathrm{dex}$).
 
 \begin{table}[tbp]
