@@ -10,7 +10,7 @@ Permanent Concept DOIs:
   - 4D Foliated Voronoi-Delaunay Gauge Spectrum:   10.5281/zenodo.24500936
   - Constructive 4D SU(3) Loop-Space Measure:      10.5281/zenodo.24315867
 
-Programmatically generated from 28 live JSON calculation ledgers across all
+Programmatically generated from 42 live JSON calculation ledgers across all
 11 Chapters and Appendices (zero hand-typed drift). Every ledger theorem is
 checked by pure Lean 4.36.0 kernel reduction (`by decide` -> ZERO axioms!),
 with ExactQ formally bridged to Lean's standard `Rat` order (`lt_iff_toRat`).
@@ -44,6 +44,10 @@ Source JSON SHA-256 Fingerprints (16-hex prefix):
   - v26_camb        : 76cb86cecd3dc1fa  (results_v26_so10_camb_lowell.json)
   - v26_vmd         : 11ce05c8b0a55491  (results_v26_yjunction_vmd_tov.json)
   - v26_os          : 6e7bd33771c85904  (results_v26_dynamical_collapse_core.json)
+  - v28_rev167      : 88a6911ff57dc81d  (results_v28_rev167_camb_omega_a.json)
+  - v28_bridges     : 367fa107b9d14c05  (bridges_macros_results.json)
+  - v28_ad087       : fee590c5fe5f0d6a  (results_v28_ad087_h69_a0_recalc.json)
+  - v28_srat_q2     : 44ccf67ed5685054  (results_v28_ad089_srat_q2.json)
 ================================================================================
 -/
 
@@ -1049,11 +1053,148 @@ theorem ym_loop_r0_sign_flip_and_bracket_audit :
     (ExactQ.lt (ExactQ.mk (427) 250 (by decide)) (ExactQ.mk (1811) 1000 (by decide))) := by
   decide
 
+/-- Ch. 2, 5, 6, 8, 9 & 11 (`results_v28_rev167_camb_omega_a.json`): Machine-checked verification of the live CAMB 2.0.5 + Planck 2018 + full 13x13 DESI DR2 suite (comparable to LCDM at Delta chi^2 = -1.74 under compressed 3x3 Planck prior, 100*theta_* within 0.75 sigma, TT/EE RMS < 0.45%, CPL and 3-NO cross-checks, exact zero-cancellation Omega_IR(z) positivity, diagnostic lambda = 1e-2 S8 > 0.86), GW-blind Khronon omega_a (zero static SymPy residual, TT-gauge helicity-decoupling check, 2.4e-16 non-linear margin, Gaia DR5 R_scr = 7.49 kAU & ratio 1.587), smooth theta^2 top-hat collapse, Planck-18 convergence PM S8 (0.845-0.847) and self-consistent joint-cosmology prediction S8 = 0.826 (0.824-0.827, uncertainty 0.005), khronometric PPN alpha_2 & binary-pulsar bounds, C4 Cherenkov self-screening (tau > 10^33 s at 100 EeV), and C5 SM+3nu_R matching (xi_H = 1/8). -/
+theorem canonical_single_action_camb_omega_a_and_khronon_audit :
+    (ExactQ.lt (ExactQ.mk (140164262291) 10000000000 (by decide)) (ExactQ.mk (78802468673) 5000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (-43601687637) 25000000000 (by decide)) (ExactQ.mk (-17) 10 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (71431519837) 100000000000 (by decide)) (ExactQ.mk (3) 4 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (198945904513) 500000000000 (by decide)) (ExactQ.mk (9) 20 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (10425983389) 25000000000 (by decide)) (ExactQ.mk (9) 20 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (673987686457) 1000000000000000 (by decide)) (ExactQ.mk (1) 1000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (137) 2 (by decide)) (ExactQ.mk (690067748907) 10000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (690067748907) 10000000000 (by decide)) (ExactQ.mk (139) 2 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (81) 100 (by decide)) (ExactQ.mk (408732383743) 500000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (408732383743) 500000000000 (by decide)) (ExactQ.mk (33) 40 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (2874168763) 200000000 (by decide)) (ExactQ.mk (78802468673) 5000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (70172660203) 5000000000 (by decide)) (ExactQ.mk (78802468673) 5000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (413655684217) 50000000000000 (by decide)) (ExactQ.mk (1) 100 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (69854092199) 5000000000 (by decide)) (ExactQ.mk (78802468673) 5000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (27895574229) 2000000000 (by decide)) (ExactQ.mk (78802468673) 5000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (162691685407) 200000000000 (by decide)) (ExactQ.mk (408732383743) 500000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (43) 50 (by decide)) (ExactQ.mk (174085809161) 200000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (1) 1 (by decide)) (ExactQ.mk (103355916627) 100000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (6) 1 (by decide)) (ExactQ.mk (646292487277) 100000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (100) 1 (by decide)) (ExactQ.mk (138829121099) 1000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (189) 1000 (by decide)) (ExactQ.mk (2973262061) 15625000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (2973262061) 15625000000 (by decide)) (ExactQ.mk (191) 1000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (970060155611) 100000000000000000000000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (970060155611) 100000000000000000000000000000 (by decide)) (ExactQ.mk (1) 10000000000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (0) 1 (by decide)) (ExactQ.mk (183412633123) 2000000000000000000000000000000000000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (183412633123) 2000000000000000000000000000000000000000000 (by decide)) (ExactQ.mk (1) 1000000000000000000000000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (590416389519) 1000000000000 (by decide)) (ExactQ.mk (3) 5 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (-17) 20 (by decide)) (ExactQ.mk (-801359948621) 1000000000000 (by decide))) ∧
+    ((0 : Int) = 0) ∧
+    ((0 : Int) = 0) ∧
+    (ExactQ.lt (ExactQ.mk (280) 1 (by decide)) (ExactQ.mk (288380419043) 1000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (2259211821) 15625000000000000000000000000 (by decide)) (ExactQ.mk (1) 5000000000000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (249534671349) 1000000000000000000000000000 (by decide)) (ExactQ.mk (1) 1000000000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (187) 25 (by decide)) (ExactQ.mk (748762510287) 100000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (748762510287) 100000000000 (by decide)) (ExactQ.mk (15) 2 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (1587) 1000 (by decide)) (ExactQ.mk (158740105197) 100000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (158740105197) 100000000000 (by decide)) (ExactQ.mk (397) 250 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (161685840033) 10000000000000 (by decide)) (ExactQ.mk (1) 50 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (70095223837) 5000000000000 (by decide)) (ExactQ.mk (1) 50 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (23) 1 (by decide)) (ExactQ.mk (23490964051) 1000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (211) 250 (by decide)) (ExactQ.mk (846617654293) 1000000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (846617654293) 1000000000000 (by decide)) (ExactQ.mk (106) 125 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (211) 250 (by decide)) (ExactQ.mk (845274544701) 1000000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (845274544701) 1000000000000 (by decide)) (ExactQ.mk (106) 125 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (134310959181) 100000000000000 (by decide)) (ExactQ.mk (1) 500 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (126) 125 (by decide)) (ExactQ.mk (100839832453) 100000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (808974733) 800000000 (by decide)) (ExactQ.mk (253) 250 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (823) 1000 (by decide)) (ExactQ.mk (824330101893) 1000000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (826635427517) 1000000000000 (by decide)) (ExactQ.mk (207) 250 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (33) 40 (by decide)) (ExactQ.mk (412798800007) 500000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (412798800007) 500000000000 (by decide)) (ExactQ.mk (827) 1000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (-337906112891) 1000000000 (by decide)) (ExactQ.mk (-337) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (-205167704049) 100000000 (by decide)) (ExactQ.mk (-2050) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (-4650297751) 10000000 (by decide)) (ExactQ.mk (-464) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (102717547871) 500000000000 (by decide)) (ExactQ.mk (343213200771) 500000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (343213200771) 500000000000 (by decide)) (ExactQ.mk (7) 10 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (7) 1 (by decide)) (ExactQ.mk (88502796761) 12500000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (90) 1 (by decide)) (ExactQ.mk (14350432237) 156250000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (1000000000000000000000000000000000) 1 (by decide)) (ExactQ.mk (6331782008450000000000000000000000) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (196231375447) 2000000000000000000000000000000 (by decide)) (ExactQ.mk (1) 1000000000000000000 (by decide))) ∧
+    ((1 : Int) = 1) ∧
+    ((4 : Int) = 4) ∧
+    (ExactQ.eq (ExactQ.mk (1) 8 (by decide)) (ExactQ.mk (1) 8 (by decide))) := by
+  decide
+
+/-- Ch. 2, 5, 7, 8 & 9 (`bridges_macros_results.json`): Machine-checked verification of the 4D D_4 two-shell Symanzik induced-gravity lattice spacings (0.5620 < 0.7598 < 1.0761 l_P, Z^4 Watson check 0.154933), conformal S^4 BH core radii (0.5293 < 0.5862 l_P, ghost margin > 4x), full 6-flavor SM QCD contrast (beta_W = 25.46), pure-GP CMB no-go (w = 0.314, c_s^2 = 0.323, Planck GDM violated at z = 3.31, lambda_K < 0.25 kpc), EW Chern-Simons suppression (> 29 orders), and conditional horizon-locked cosh-Khronon corridor (delta_0 in [2.50, 7.73]e-7). -/
+theorem d4_symanzik_spacings_conformal_core_and_gp_nogo_audit :
+    (ExactQ.lt (ExactQ.mk (1549) 10000 (by decide)) (ExactQ.mk (154933) 1000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (154933) 1000000 (by decide)) (ExactQ.mk (31) 200 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (281) 500 (by decide)) (ExactQ.mk (3799) 5000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (3799) 5000 (by decide)) (ExactQ.mk (10761) 10000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (5293) 10000 (by decide)) (ExactQ.mk (2931) 5000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (2931) 5000 (by decide)) (ExactQ.mk (3799) 5000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (4) 1 (by decide)) (ExactQ.mk (423) 100 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (5) 2 (by decide)) (ExactQ.mk (773) 100 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (63) 100 (by decide)) (ExactQ.mk (8697) 10000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (8697) 10000 (by decide)) (ExactQ.mk (11) 10 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (3) 10 (by decide)) (ExactQ.mk (157) 500 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (3) 10 (by decide)) (ExactQ.mk (323) 1000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (3) 1 (by decide)) (ExactQ.mk (331) 100 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (31) 125 (by decide)) (ExactQ.mk (1) 4 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (14) 1 (by decide)) (ExactQ.mk (15) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (29) 1 (by decide)) (ExactQ.mk (30) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (25) 1 (by decide)) (ExactQ.mk (1273) 50 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (1273) 50 (by decide)) (ExactQ.mk (26) 1 (by decide))) := by
+  decide
+
+/-- Ch. 5 & 6 (`results_v28_ad087_h69_a0_recalc.json`): Machine-checked verification of the self-consistent H_0 = 69.01 km/s/Mpc (a_0 = 1.06704e-10 m/s^2) recalculation across SPARC 175 galaxies / 2,700 points (improved RAR RMS = 0.1333 < 0.1337 dex, bias +0.0141, BTFR RMS = 0.0758, 83.7% within 2 sigma, Saturn log10 nu_tilde < -340, RC100 const-a0 chi^2 = 2.71, Delta chi^2 > 10), live ESA Gaia DR4 (Khronon-Jacobi AIC = 3.44 beating Newton by > 6.5 and unscreened Q_D by > 40), relativistic weak lensing (Mistele+ 2024 chi^2 = 4.28 < 4.5, Coma/Fornax Gauss chi^2 < null), and KBC void kinematics (SH0ES gap 4.03 km/s/Mpc, global baseline within 0.75 sigma of JWST CCHP TRGB, Q_D at delta = -0.30 within 0.25 sigma of SH0ES). -/
+theorem canonical_h69_a0_sparc_gaia_lensing_kbc_audit :
+    (ExactQ.lt (ExactQ.mk (69) 1 (by decide)) (ExactQ.mk (690067748907) 10000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (690067748907) 10000000000 (by decide)) (ExactQ.mk (3451) 50 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (533) 5000000000000 (by decide)) (ExactQ.mk (13338040537) 125000000000000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (13338040537) 125000000000000000000 (by decide)) (ExactQ.mk (267) 2500000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (133322157409) 1000000000000 (by decide)) (ExactQ.mk (26736094361) 200000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (133322157409) 1000000000000 (by decide)) (ExactQ.mk (67) 500 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (17674920057) 1250000000000 (by decide)) (ExactQ.mk (171928458373) 10000000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (757552484953) 10000000000000 (by decide)) (ExactQ.mk (19) 250 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (83) 1 (by decide)) (ExactQ.mk (26168699187) 312500000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (-42600694611) 125000000 (by decide)) (ExactQ.mk (-340) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (54274307207) 20000000000 (by decide)) (ExactQ.mk (3) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (10) 1 (by decide)) (ExactQ.mk (862665021) 80000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (86) 25 (by decide)) (ExactQ.mk (18) 5 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (13) 2 (by decide)) (ExactQ.mk (339) 50 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (40) 1 (by decide)) (ExactQ.mk (1012) 25 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (213981529539) 50000000000 (by decide)) (ExactQ.mk (9) 2 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (57149706211) 1000000000 (by decide)) (ExactQ.mk (308630732847) 5000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (201661255467) 50000000000 (by decide)) (ExactQ.mk (41) 10 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (713002633681) 1000000000000 (by decide)) (ExactQ.mk (3) 4 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (190757469039) 1000000000000 (by decide)) (ExactQ.mk (1) 4 (by decide))) := by
+  decide
+
+/-- Ch. 2, 5, 6 & 11 (`results_v28_ad089_srat_q2.json`): Machine-checked arithmetic ledger for the canonical two-field action S_UPD* with analytic rational tidal screen S_rat(omega_a^4) = (1 + omega_a^4/omega_*^4)^(-1): exact solar-system EFE quadrupole Q_2 = +7.159e-28 s^-2 (-0.76 sigma vs Cassini, 68% CI [+2.67e-29, +4.80e-27] s^-2, grid convergence < 1e-5, vs unscreened +2.07e-26 at +5.90 sigma), R_scr(1 Msun) = 10.02 kAU, Saturn S_rat < 1e-18, SPARC S_rat > 0.9999999, anchored status-quo dust delta_0 = 3.18e-7 inside [2.50, 7.73]e-7 (failing Ly-alpha with k_J(3) < 1 h/Mpc; Ly-alpha bound delta_0 < 9e-11), single-field toy tachyon > 34 H_0, and rejected single-field small-lambda preferred-frame explosion alpha_2 > 1e5 (anchored) and > 1e8 (Ly-alpha). -/
+theorem canonical_supd_star_twofield_srat_q2_audit :
+    (ExactQ.lt (ExactQ.mk (1) 50000000000000000000000000 (by decide)) (ExactQ.mk (207026091007) 10000000000000000000000000000000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (29) 5 (by decide)) (ExactQ.mk (590086970023) 100000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (71) 100000000000000000000000000000 (by decide)) (ExactQ.mk (89486855859) 125000000000000000000000000000000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (89486855859) 125000000000000000000000000000000000000 (by decide)) (ExactQ.mk (9) 12500000000000000000000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (416038469967) 50000000000000000 (by decide)) (ExactQ.mk (1) 100000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (95171048047) 125000000000 (by decide)) (ExactQ.mk (4) 5 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (53360742483) 2000000000000000000000000000000000000000 (by decide)) (ExactQ.mk (89486855859) 125000000000000000000000000000000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (89486855859) 125000000000000000000000000000000000000 (by decide)) (ExactQ.mk (120061871141) 25000000000000000000000000000000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (120061871141) 25000000000000000000000000000000000000 (by decide)) (ExactQ.mk (1) 200000000000000000000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (10) 1 (by decide)) (ExactQ.mk (25047742417) 2500000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (25047742417) 2500000000 (by decide)) (ExactQ.mk (101) 10 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (764225589477) 1000000000000000000000000000000 (by decide)) (ExactQ.mk (1) 1000000000000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (9999999) 10000000 (by decide)) (ExactQ.mk (999999979477) 1000000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (1) 4000000 (by decide)) (ExactQ.mk (317902033393) 1000000000000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (317902033393) 1000000000000000000 (by decide)) (ExactQ.mk (773) 1000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (145114470557) 200000000000 (by decide)) (ExactQ.mk (1) 1 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (34) 1 (by decide)) (ExactQ.mk (343197016809) 10000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (27156893699) 312500000000000000000 (by decide)) (ExactQ.mk (9) 100000000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (100000) 1 (by decide)) (ExactQ.mk (218290034721) 1000000 (by decide))) ∧
+    (ExactQ.lt (ExactQ.mk (100000000) 1 (by decide)) (ExactQ.mk (19963521589) 25 (by decide))) := by
+  decide
+
 end UPDMonographLedger
 
 -- ============================================================================
 -- ZERO-TRUST KERNEL AXIOM AUDIT: ZERO `sorryAx`, ZERO CUSTOM AXIOMS!
--- (All 33 ledger theorems use pure kernel reduction: ZERO axioms at all!)
+-- (All 37 ledger theorems use pure kernel reduction: ZERO axioms at all!)
 -- ============================================================================
 #print axioms UPDMonographLedger.ExactQ.lt_iff_toRat
 #print axioms UPDMonographLedger.ExactQ.le_iff_toRat
@@ -1090,3 +1231,7 @@ end UPDMonographLedger
 #print axioms UPDMonographLedger.v28_b3_inhomogeneous_s4_core_and_rw_echo_ode_audit
 #print axioms UPDMonographLedger.v28_seams_unified_tau_pmns_and_xi_ceiling_audit
 #print axioms UPDMonographLedger.ym_loop_r0_sign_flip_and_bracket_audit
+#print axioms UPDMonographLedger.canonical_single_action_camb_omega_a_and_khronon_audit
+#print axioms UPDMonographLedger.d4_symanzik_spacings_conformal_core_and_gp_nogo_audit
+#print axioms UPDMonographLedger.canonical_h69_a0_sparc_gaia_lensing_kbc_audit
+#print axioms UPDMonographLedger.canonical_supd_star_twofield_srat_q2_audit

@@ -7,7 +7,7 @@ and Global Initial-Data Basin-of-Attraction Map into the Gauge-Dominated de Sitt
 
 Author: H. Pavliuk (ORCID: 0009-0000-0899-3463)
 
-Scope & Honest Caveats (D-392, D-393, D-401 Option b, D-403 Closure):
+Scope & Honest Caveats (Dynamical Collapse Core Closure):
   - All trajectories evolve a homogeneous closed (k = +1) interior patch under the
     exact 4th-order metric f(R) field equations with Friedmann constraint conservation
     verified to |C_rel| < 1e-11.

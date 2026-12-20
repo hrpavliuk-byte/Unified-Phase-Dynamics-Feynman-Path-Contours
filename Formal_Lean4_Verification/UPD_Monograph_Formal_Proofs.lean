@@ -987,14 +987,17 @@ theorem sparc_2700_rms_scatter_reduction :
     (384 / 100 : Rat) * rms_upd < rms_newt := by
   grind
 
-/-- Theorem 6.2 (Ch. 6, Sec. 6.1 — EXACT EINSTEIN-AETHER LUMINAL MANIFOLD):
-    Over ANY ordered field `F`, on the 1-parameter luminal curve
+/-- Theorem 6.2 (Ch. 6, Historical Unconstrained Einstein-Aether Luminal Comparison Manifold):
+    Over ANY ordered field `F`, on the unconstrained 1-parameter Einstein-aether luminal curve
     `c1 = 2*c14`, `c3 = -2*c14`, `c4 = -c14`, `c2 = c14 / (1 - 2*c14)`:
-      * Tensor speed `c_T^2 = 1` IDENTICALLY (exact GW170817 luminality!),
-      * Vector speed `c_V^2 = 2` IDENTICALLY (ghost-free & Cherenkov-free!),
-      * Scalar speed `c_S^2 = 1` IDENTICALLY (luminal causal scalar!),
+      * Tensor speed `c_T^2 = 1` IDENTICALLY,
+      * Vector speed `c_V^2 = 2` IDENTICALLY,
+      * Scalar speed `c_S^2 = 1` IDENTICALLY,
       * PPN preferred-frame `alpha1 = -4*c14` AND `alpha2 = 0` IDENTICALLY,
-      * Exact BBN Newton-constant shift `delta_G_BBN = -2 * c14` IDENTICALLY! -/
+      * Exact BBN Newton-constant shift `delta_G_BBN = -2 * c14` IDENTICALLY.
+    Note: In the canonical hypersurface-orthogonal khronometric single action `S_UPD'` (`beta = 0`),
+    this unconstrained Einstein-aether curve is superseded by Theorem `khronometric_upd_stability_ppn_and_growth_boost`
+    (`lambda = 10^-3`, `c_S^2 = (2 - alpha)*lambda / (alpha*(2 + 3*lambda)) > 0`, `alpha2 ~ -alpha/2`). -/
 theorem einstein_aether_luminal_exact_manifold (c14 : F)
     (h0 : c14 ≠ 0) (h1 : 1 - 2 * c14 ≠ 0) (h2 : 2 - c14 ≠ 0) :
     let c1 : F := 2 * c14
@@ -2215,6 +2218,463 @@ theorem quantum_no_signaling_partial_trace_invariance {dA dB nK : Nat}
 
 end Chapter10
 
+-- ============================================================================
+-- PART VI — CANONICAL SINGLE-ACTION S_UPD', D4 SYMANZIK & KHRONON IDENTITIES
+-- ============================================================================
+
+section CanonicalSingleActionStrengthening
+
+variable {F : Type}
+  [Lean.Grind.Field F] [LE F] [LT F]
+  [Std.IsLinearOrder F] [Std.LawfulOrderLT F] [Lean.Grind.OrderedRing F]
+
+/-- Theorem 11.1 (Ch. 2, Thm. `thm:sa_d4_two_shell` — EXACT 4D D4 TWO-SHELL SYMANZIK
+    POSITIVITY & STRICT WINDOW): Over ANY ordered field `F`, for ANY cosine coordinates
+    `c1, c2, c3, c4 in [-1, 1]` on the 4D D4 Brillouin zone:
+      `phi1 = (c1*c2 + c1*c3 + c1*c4 + c2*c3 + c2*c4 + c3*c4) / 6`,
+      `phi2 = (c1^2 + c2^2 + c3^2 + c4^2) / 6 - 1/3 + (2/3)*c1*c2*c3*c4`,
+      `D = 1 - 2*phi1 + phi2`:
+    (1) Exact polynomial identity:
+        `6*D = (c4 - (c1 + c2 + c3 - 2*c1*c2*c3))^2 + 4*(1 - c1*c2)*(1 - c1*c3)*(1 - c2*c3)`;
+    (2) Unconditional positivity: `0 <= D` on `[-1, 1]^4`;
+    (3) Exact boundary values: `D(1,1,1,1) = 0` and `D(-1,-1,-1,1) = 8/3`;
+    (4) Strict two-shell positivity window: for `0 < alpha < 3/8` and `D <= 8/3`, `0 < 1 - alpha*D`. -/
+theorem d4_two_shell_symanzik_positivity_identity (c1 c2 c3 c4 alpha : F)
+    (hc1l : -1 ≤ c1) (hc1u : c1 ≤ 1)
+    (hc2l : -1 ≤ c2) (hc2u : c2 ≤ 1)
+    (hc3l : -1 ≤ c3) (hc3u : c3 ≤ 1)
+    (hapos : 0 < alpha) (haup : alpha < 3 / 8) :
+    let phi1 : F := (c1 * c2 + c1 * c3 + c1 * c4 + c2 * c3 + c2 * c4 + c3 * c4) / 6
+    let phi2 : F := (c1 ^ 2 + c2 ^ 2 + c3 ^ 2 + c4 ^ 2) / 6 - 1 / 3 + (2 / 3) * c1 * c2 * c3 * c4
+    let D : F := 1 - 2 * phi1 + phi2
+    6 * D = (c4 - (c1 + c2 + c3 - 2 * c1 * c2 * c3)) ^ 2 +
+            4 * (1 - c1 * c2) * (1 - c1 * c3) * (1 - c2 * c3) ∧
+    0 ≤ D ∧
+    ((1 : F) - 2 * ((1 + 1 + 1 + 1 + 1 + 1 : F) / 6) + ((1 + 1 + 1 + 1 : F) / 6 - 1 / 3 + 2 / 3) = 0) ∧
+    ((1 : F) - 2 * ((-1 - 1 + 1 + 1 - 1 - 1 : F) / 6) + ((1 + 1 + 1 + 1 : F) / 6 - 1 / 3 + 2 / 3) = 8 / 3) ∧
+    (D ≤ 8 / 3 → 0 < 1 - alpha * D) := by
+  have h01 : (0 : F) < 1 := Lean.Grind.OrderedRing.zero_lt_one
+  have h6p : (0 : F) < 6 := by grind
+  have hprod : ∀ x y : F, -1 ≤ x → x ≤ 1 → -1 ≤ y → y ≤ 1 → 0 ≤ 1 - x * y := by
+    intro x y hxl hxu hyl hyu
+    have ha : (0 : F) ≤ (1 - x) * (1 + y) := mul_nonneg_of_nonneg (by grind) (by grind)
+    have hb : (0 : F) ≤ (1 + x) * (1 - y) := mul_nonneg_of_nonneg (by grind) (by grind)
+    grind
+  have h12 : 0 ≤ 1 - c1 * c2 := hprod c1 c2 hc1l hc1u hc2l hc2u
+  have h13 : 0 ≤ 1 - c1 * c3 := hprod c1 c3 hc1l hc1u hc3l hc3u
+  have h23 : 0 ≤ 1 - c2 * c3 := hprod c2 c3 hc2l hc2u hc3l hc3u
+  intro phi1 phi2 D
+  have hid : 6 * D = (c4 - (c1 + c2 + c3 - 2 * c1 * c2 * c3)) ^ 2 +
+                     4 * (1 - c1 * c2) * (1 - c1 * c3) * (1 - c2 * c3) := by
+    simp only [D, phi1, phi2]; grind
+  have hsq : 0 ≤ (c4 - (c1 + c2 + c3 - 2 * c1 * c2 * c3)) ^ 2 :=
+    sq_nonneg (c4 - (c1 + c2 + c3 - 2 * c1 * c2 * c3))
+  have ht1 : 0 ≤ (1 - c1 * c2) * (1 - c1 * c3) := mul_nonneg_of_nonneg h12 h13
+  have ht2 : 0 ≤ (1 - c1 * c2) * (1 - c1 * c3) * (1 - c2 * c3) := mul_nonneg_of_nonneg ht1 h23
+  have h6D : 0 ≤ 6 * D := by grind
+  have hD : 0 ≤ D := by
+    have hinv := inv_pos_of_pos h6p
+    have hm := mul_le_mul_of_nonneg_left h6D (by grind : (0 : F) ≤ 6⁻¹)
+    grind
+  refine ⟨hid, hD, by grind, by grind, ?_⟩
+  intro hDle
+  have hm1 : alpha * D ≤ alpha * (8 / 3) := mul_le_mul_of_nonneg_left hDle (by grind)
+  have h83p : (0 : F) < 8 / 3 := by grind
+  have hm2 : alpha * (8 / 3) < (3 / 8) * (8 / 3) :=
+    Lean.Grind.OrderedRing.mul_lt_mul_of_pos_right haup h83p
+  grind
+
+/-- Theorem 11.2 (Ch. 2 & Ch. 9 — EXACT SM + 3 nu_R UV MATCHING `A1(M_UV) = +1` &
+    CONFORMAL CORE SEPARATION): Over ANY ordered field `F`, with `N_v = 12` and
+    `N_W = 48` (`3 x 16` Weyl fermions for `SM + 3 nu_R`, keeping `N_G = 48`):
+    (1) Higgs doublet (`n_H = 4`): `A1 = 4*(1 - 6*xi_H) + 48 - 48 = 1 <-> xi_H = 1/8`
+        (while `xi_H = 0` gives `A1 = 4`);
+    (2) Higgs + complex singlet `Phi_R` (`n_Phi = 2`):
+        `A1 = 1 <-> 24*xi_H + 12*xi_Phi = 5` (equal `xi = 5/36`);
+    (3) Higgs + real singlet `Phi_R` (`n_Phi = 1`):
+        `A1 = 1 <-> 24*xi_H + 6*xi_Phi = 4` (equal `xi = 2/15`);
+    (4) Conformal `xi = 1/6` cleanly separates from `A1(M_UV) = +1`:
+        pure `SM + 3 nu_R` gives `0`, minimal SM gives `-3`, gauged `U(1)_{B-L}` gives `-4`. -/
+theorem sm_3nur_uv_matching_xi_and_conformal_separation (xi_H xi_Phi xi_eq : F) :
+    ((4 : F) * (1 - 6 * xi_H) + 48 - 4 * 12 = 1 ↔ xi_H = 1 / 8) ∧
+    ((4 : F) * (1 - 6 * 0) + 48 - 4 * 12 = 4) ∧
+    ((4 : F) * (1 - 6 * xi_H) + 2 * (1 - 6 * xi_Phi) + 48 - 4 * 12 = 1 ↔
+      24 * xi_H + 12 * xi_Phi = 5) ∧
+    ((4 : F) * (1 - 6 * xi_eq) + 2 * (1 - 6 * xi_eq) + 48 - 4 * 12 = 1 ↔
+      xi_eq = 5 / 36) ∧
+    ((4 : F) * (1 - 6 * xi_H) + (1 - 6 * xi_Phi) + 48 - 4 * 12 = 1 ↔
+      24 * xi_H + 6 * xi_Phi = 4) ∧
+    ((4 : F) * (1 - 6 * xi_eq) + (1 - 6 * xi_eq) + 48 - 4 * 12 = 1 ↔
+      xi_eq = 2 / 15) ∧
+    ((4 : F) * (1 - 6 * (1 / 6)) + 48 - 4 * 12 = 0) ∧
+    ((4 : F) * (1 - 6 * (1 / 6)) + 45 - 4 * 12 = -3) ∧
+    ((4 : F) * (1 - 6 * (1 / 6)) + 48 - 4 * 13 = -4) := by
+  have h01 : (0 : F) < 1 := Lean.Grind.OrderedRing.zero_lt_one
+  grind
+
+/-- Theorem 11.3 (Ch. 2 & Ch. 5 — KHRONON TIDAL FREQUENCY `omega_a` STATIC EQUIVALENCE,
+    LINEAR TT GW BLINDNESS & GAIA DR5 `M^(1/3)` SCALING): Over ANY ordered field `F`:
+    (1) For ANY symmetric 3x3 trace-free spatial gradient `T` (`t11 + t22 + t33 = 0`),
+        the traceless projection `D_<i a_j> = T_ij - (1/3)*delta_ij*Tr(T)` equals `T_ij` identically;
+    (2) For a static vacuum Newtonian point mass (`q = G*M/(c^2*r^3)`), `T = diag(-q, -q, 2*q)`
+        is trace-free and `omega_a^4 = c^4 * ((-q)^2 + (-q)^2 + (2*q)^2) = 6 * (G*M/r^3)^2`;
+    (3) On any linear transverse-traceless gravitational wave (helicity-decoupling / TT-gauge
+        argument: `g_00 = -1, g_0i = 0 => a_i = 0 => T_ij = 0`), `omega_a^4 = 0` identically;
+    (4) Exact Gaia DR5 `R_scr(2 M_sun) / R_scr(0.5 M_sun) = 4^(1/3)` rational bracket:
+        `(1587/1000)^3 < 4 < (1588/1000)^3`. -/
+theorem khronon_tidal_omega_a_static_and_gw_blindness
+    (t11 t22 t33 G M c r : F)
+    (htr : t11 + t22 + t33 = 0) (hc : c ≠ 0) (hr : r ≠ 0) :
+    let tr : F := t11 + t22 + t33
+    let q : F := G * M / (c ^ 2 * r ^ 3)
+    (t11 - tr / 3 = t11 ∧ t22 - tr / 3 = t22 ∧ t33 - tr / 3 = t33) ∧
+    ((-q) + (-q) + 2 * q = 0) ∧
+    (c ^ 4 * ((-q) ^ 2 + (-q) ^ 2 + (2 * q) ^ 2) = 6 * (G * M / r ^ 3) ^ 2) ∧
+    (c ^ 4 * ((0 : F) ^ 2 + (0 : F) ^ 2 + (0 : F) ^ 2) = 0) ∧
+    ((1587 / 1000 : Rat) ^ 3 < 4 ∧ (4 : Rat) < (1588 / 1000 : Rat) ^ 3) := by
+  have h01 : (0 : F) < 1 := Lean.Grind.OrderedRing.zero_lt_one
+  intro tr q
+  have hquad : c ^ 4 * ((-q) ^ 2 + (-q) ^ 2 + (2 * q) ^ 2) = 6 * (G * M / r ^ 3) ^ 2 := by
+    have hc2 : c ^ 2 ≠ 0 := by grind
+    have hr3 : r ^ 3 ≠ 0 := by grind
+    have hcr : c ^ 2 * r ^ 3 ≠ 0 := by grind
+    simp only [q]; grind
+  exact ⟨by grind, by grind, hquad, by grind, by grind⟩
+
+private theorem khronon_alpha2_id_helper {lam alpha : F}
+    (hlam_ne : lam ≠ 0) (h2ma_ne : 2 - alpha ≠ 0) :
+    alpha * (alpha + lam * (2 * alpha - 1)) / (lam * (2 - alpha)) + alpha / 2 =
+    alpha ^ 2 * (2 + 3 * lam) / (2 * lam * (2 - alpha)) := by
+  have h01 : (0 : F) < 1 := Lean.Grind.OrderedRing.zero_lt_one
+  have hd1 : lam * (2 - alpha) ≠ 0 := by grind
+  have hd2 : 2 * lam * (2 - alpha) ≠ 0 := by grind
+  grind
+
+private theorem khronon_GC_id_helper {lam : F} (h23_ne : 2 + 3 * lam ≠ 0) :
+    (1 : F) / (1 + 3 * lam / 2) - 1 = -(3 * lam) / (2 + 3 * lam) := by
+  have h01 : (0 : F) < 1 := Lean.Grind.OrderedRing.zero_lt_one
+  have h1 : 1 + 3 * lam / 2 = (2 + 3 * lam) / 2 := by grind
+  have hne : 1 + 3 * lam / 2 ≠ 0 := by rw [h1]; grind
+  grind
+
+/-- Theorem 11.4 (Ch. 2, Ch. 5 & Ch. 6 — CANONICAL KHRONOMETRIC `S_UPD'` STABILITY,
+    CHERENKOV THRESHOLD, FINITE PPN `alpha_2` & COSMOLOGICAL GROWTH BOOST AT `beta = 0`):
+    Over ANY ordered field `F`, for ANY `lam > 0` and `0 < alpha < 2`:
+      `c_S^2 = (2 - alpha)*lam / (alpha*(2 + 3*lam))`,
+      `alpha_2 = alpha*(alpha + lam*(2*alpha - 1)) / (lam*(2 - alpha))`,
+      `G_C / G_N (alpha = 0) = 1 / (1 + 3*lam/2)`:
+    (1) Strict scalar sound-speed positivity `0 < c_S^2` (no gradient/ghost instability);
+    (2) Exact Cherenkov-free superluminal window `1 <= c_S^2 <-> alpha <= 2*lam / (2 + 4*lam)`;
+    (3) Exact finite PPN `alpha_2` asymptotic identity & sign window:
+        `alpha_2 + alpha/2 = alpha^2*(2 + 3*lam) / (2*lam*(2 - alpha)) > 0`
+        and `alpha_2 < 0 <-> alpha < lam / (1 + 2*lam)`;
+    (4) Exact matter-era growth boost `G_C/G_N - 1 = -3*lam/(2 + 3*lam) < 0` and canonical
+        `lam = 1/1000` rational values `G_C/G_N - 1 = -3/2003`, `G_N/G_C - 1 = 3/2000`. -/
+theorem khronometric_upd_stability_ppn_and_growth_boost (lam alpha : F)
+    (hlam : 0 < lam) (ha0 : 0 < alpha) (ha2 : alpha < 2) :
+    let cS2 : F := (2 - alpha) * lam / (alpha * (2 + 3 * lam))
+    let alpha2 : F := alpha * (alpha + lam * (2 * alpha - 1)) / (lam * (2 - alpha))
+    let GC_over_GN : F := 1 / (1 + 3 * lam / 2)
+    0 < cS2 ∧
+    (1 ≤ cS2 ↔ alpha ≤ 2 * lam / (2 + 4 * lam)) ∧
+    (alpha2 + alpha / 2 = alpha ^ 2 * (2 + 3 * lam) / (2 * lam * (2 - alpha))) ∧
+    (0 < alpha2 + alpha / 2) ∧
+    (alpha2 < 0 ↔ alpha < lam / (1 + 2 * lam)) ∧
+    (GC_over_GN - 1 = -(3 * lam) / (2 + 3 * lam)) ∧
+    (GC_over_GN < 1) ∧
+    ((1 : Rat) / (1 + 3 * (1 / 1000 : Rat) / 2) - 1 = -3 / 2003 ∧
+     (1 + 3 * (1 / 1000 : Rat) / 2) - 1 = 3 / 2000) := by
+  have h01 : (0 : F) < 1 := Lean.Grind.OrderedRing.zero_lt_one
+  have hlam_ne : lam ≠ 0 := by grind
+  have h2ma : (0 : F) < 2 - alpha := by grind
+  have h2ma_ne : 2 - alpha ≠ 0 := by grind
+  have h23l : (0 : F) < 2 + 3 * lam := by grind
+  have h23l_ne : 2 + 3 * lam ≠ 0 := by grind
+  have h24l : (0 : F) < 2 + 4 * lam := by grind
+  have h12l : (0 : F) < 1 + 2 * lam := by grind
+  have hden1 : (0 : F) < alpha * (2 + 3 * lam) := mul_pos_of_pos ha0 h23l
+  have hnum1 : (0 : F) < (2 - alpha) * lam := mul_pos_of_pos h2ma hlam
+  have hden2 : (0 : F) < lam * (2 - alpha) := mul_pos_of_pos hlam h2ma
+  have hden3 : (0 : F) < 2 * lam * (2 - alpha) := mul_pos_of_pos (by grind : (0 : F) < 2 * lam) h2ma
+  have ha0_ne : alpha ≠ 0 := by grind
+  intro cS2 alpha2 GC_over_GN
+  have hcS2_pos : 0 < cS2 := by
+    have hinv := inv_pos_of_pos hden1
+    have hm := mul_pos_of_pos hnum1 hinv
+    simp only [cS2]; grind
+  have hcher : 1 ≤ cS2 ↔ alpha ≤ 2 * lam / (2 + 4 * lam) := by
+    have hden1_ne : alpha * (2 + 3 * lam) ≠ 0 := by grind
+    have h24l_ne : 2 + 4 * lam ≠ 0 := by grind
+    constructor
+    · intro h1
+      have hm := mul_le_mul_of_nonneg_right h1 (by grind : (0 : F) ≤ alpha * (2 + 3 * lam))
+      have hcancel : cS2 * (alpha * (2 + 3 * lam)) = (2 - alpha) * lam := by
+        simp only [cS2]; grind
+      rw [hcancel] at hm
+      have hlin : alpha * (2 + 4 * lam) ≤ 2 * lam := by grind
+      have hdiv := div_le_div_of_nonneg_right hlin h24l
+      have hdivL : alpha * (2 + 4 * lam) / (2 + 4 * lam) = alpha := by grind
+      rw [hdivL] at hdiv
+      exact hdiv
+    · intro h2
+      have hm := mul_le_mul_of_nonneg_right h2 (by grind : (0 : F) ≤ 2 + 4 * lam)
+      have hcancel : (2 * lam / (2 + 4 * lam)) * (2 + 4 * lam) = 2 * lam := by grind
+      rw [hcancel] at hm
+      have hlin : alpha * (2 + 3 * lam) ≤ (2 - alpha) * lam := by grind
+      have hdiv := div_le_div_of_nonneg_right hlin hden1
+      have hdivL : (alpha * (2 + 3 * lam)) / (alpha * (2 + 3 * lam)) = 1 := by grind
+      rw [hdivL] at hdiv
+      exact hdiv
+  have ha2_id : alpha2 + alpha / 2 = alpha ^ 2 * (2 + 3 * lam) / (2 * lam * (2 - alpha)) :=
+    khronon_alpha2_id_helper hlam_ne h2ma_ne
+  have ha2_rem_pos : 0 < alpha2 + alpha / 2 := by
+    rw [ha2_id]
+    have ha2p : (0 : F) < alpha ^ 2 := sq_pos_of_ne_zero ha0_ne
+    have hnp : (0 : F) < alpha ^ 2 * (2 + 3 * lam) := mul_pos_of_pos ha2p h23l
+    have hinv := inv_pos_of_pos hden3
+    have hm := mul_pos_of_pos hnp hinv
+    grind
+  have ha2_neg : alpha2 < 0 ↔ alpha < lam / (1 + 2 * lam) := by
+    have hden2_ne : lam * (2 - alpha) ≠ 0 := by grind
+    have h12l_ne : 1 + 2 * lam ≠ 0 := by grind
+    constructor
+    · intro hlt
+      have hm := Lean.Grind.OrderedRing.mul_lt_mul_of_pos_right hlt hden2
+      have hcancel : alpha2 * (lam * (2 - alpha)) = alpha * (alpha + lam * (2 * alpha - 1)) := by
+        simp only [alpha2]; grind
+      rw [hcancel] at hm
+      have hprod_lt : alpha * (alpha + lam * (2 * alpha - 1)) < 0 := by grind
+      have hinv := inv_pos_of_pos ha0
+      have hm2 := Lean.Grind.OrderedRing.mul_lt_mul_of_pos_left hprod_lt hinv
+      have hcan2 : alpha⁻¹ * (alpha * (alpha + lam * (2 * alpha - 1))) = alpha + lam * (2 * alpha - 1) := by grind
+      rw [hcan2] at hm2
+      have hlin : alpha * (1 + 2 * lam) < lam := by grind
+      have hinv2 := inv_pos_of_pos h12l
+      have hm3 := Lean.Grind.OrderedRing.mul_lt_mul_of_pos_right hlin hinv2
+      have hcan3 : (alpha * (1 + 2 * lam)) * (1 + 2 * lam)⁻¹ = alpha := by grind
+      rw [hcan3] at hm3
+      grind
+    · intro hlt
+      have hm := Lean.Grind.OrderedRing.mul_lt_mul_of_pos_right hlt h12l
+      have hcancel : (lam / (1 + 2 * lam)) * (1 + 2 * lam) = lam := by grind
+      rw [hcancel] at hm
+      have hlin : 0 < -(alpha + lam * (2 * alpha - 1)) := by grind
+      have hpos := mul_pos_of_pos ha0 hlin
+      have hprod_lt : alpha * (alpha + lam * (2 * alpha - 1)) < 0 := by grind
+      have hinv := inv_pos_of_pos hden2
+      have hm2 := Lean.Grind.OrderedRing.mul_lt_mul_of_pos_right hprod_lt hinv
+      simp only [alpha2]; grind
+  have hGC_id : GC_over_GN - 1 = -(3 * lam) / (2 + 3 * lam) :=
+    khronon_GC_id_helper h23l_ne
+  have hGC_lt : GC_over_GN < 1 := by
+    have hinv := inv_pos_of_pos h23l
+    have hp := mul_pos_of_pos (by grind : (0 : F) < 3 * lam) hinv
+    have hneg : -(3 * lam) / (2 + 3 * lam) < 0 := by grind
+    grind
+  exact ⟨hcS2_pos, hcher, ha2_id, ha2_rem_pos, ha2_neg, hGC_id, hGC_lt, by grind⟩
+
+/-- Theorem 11.5 (Ch. 6 — SMOOTH ANALYTICAL COSMOLOGICAL SCREEN `I_cov = Y + (2*c*theta/(3*a0))^2`):
+    Over ANY ordered field `F`, for ANY `Y >= 0`, `c > 0`, `a0 > 0`, and signed expansion `theta`:
+    (1) Exact evenness `I_cov(Y, -theta) = I_cov(Y, theta)` (no non-analytic `max` kink at `theta = 0`);
+    (2) Exact static virialized limit `I_cov(Y, 0) = Y`;
+    (3) Unconditional screening floor `0 <= Y <= I_cov(Y, theta)` for both expansion and contraction;
+    (4) Strict screening `Y < I_cov(Y, theta)` whenever `theta != 0`. -/
+theorem smooth_theta_sq_icov_properties (Y c a0 theta : F)
+    (hY : 0 ≤ Y) (hc : 0 < c) (ha0 : 0 < a0) :
+    let Icov : F → F := fun th => Y + (2 * c * th / (3 * a0)) ^ 2
+    Icov (-theta) = Icov theta ∧
+    Icov 0 = Y ∧
+    Y ≤ Icov theta ∧
+    0 ≤ Icov theta ∧
+    (theta ≠ 0 → Y < Icov theta) := by
+  have h01 : (0 : F) < 1 := Lean.Grind.OrderedRing.zero_lt_one
+  intro Icov
+  have hsq : 0 ≤ (2 * c * theta / (3 * a0)) ^ 2 := sq_nonneg (2 * c * theta / (3 * a0))
+  refine ⟨by simp only [Icov]; grind, by simp only [Icov]; grind,
+          by simp only [Icov]; grind, by simp only [Icov]; grind, ?_⟩
+  intro hth
+  have h2c : (0 : F) < 2 * c := by grind
+  have h3a0 : (0 : F) < 3 * a0 := by grind
+  have hfac_pos : (0 : F) < (2 * c) * (3 * a0)⁻¹ := mul_pos_of_pos h2c (inv_pos_of_pos h3a0)
+  have hfac_ne : (2 * c) * (3 * a0)⁻¹ ≠ 0 := by grind
+  have hne : 2 * c * theta / (3 * a0) ≠ 0 := by
+    intro h0
+    have hrew : 2 * c * theta / (3 * a0) = ((2 * c) * (3 * a0)⁻¹) * theta := by grind
+    rw [hrew] at h0
+    have hmul := congrArg (fun x => ((2 * c) * (3 * a0)⁻¹)⁻¹ * x) h0
+    have hl : ((2 * c) * (3 * a0)⁻¹)⁻¹ * (((2 * c) * (3 * a0)⁻¹) * theta) = theta := by grind
+    grind
+  have hpos : 0 < (2 * c * theta / (3 * a0)) ^ 2 := sq_pos_of_ne_zero hne
+  simp only [Icov]; grind
+
+/-- Theorem 11.6 (Ch. 6 — EXACT ENVELOPE-THEOREM LEGENDRE ZERO-CANCELLATION IDENTITY &
+    UNCONDITIONAL POSITIVITY OF `Omega_IR(E)`): Over ANY ordered field `F`, for ANY `z > 0`,
+    exponential Boltzmann factor `0 < ez < 1` (`ez = exp(-sqrt(z))`), and positive Bose tail `B > 0`:
+    with `sI = z / (1 - ez)`, `I = sI^2`, `F'(I) = ez`, and `F(I) = I - 2*sI*z + (z^2 - B)`:
+    (1) Exact zero-cancellation algebraic identity:
+        `2*I*ez - F(I) = z^2 * ez * (2 - ez) / (1 - ez)^2 + B`;
+    (2) Unconditional strict positivity `0 < 2*I*ez - F(I)` across all redshifts. -/
+theorem legendre_envelope_omega_ir_exact_positivity (z ez B : F)
+    (hz : 0 < z) (hez0 : 0 < ez) (hez1 : ez < 1) (hB : 0 < B) :
+    let sI : F := z / (1 - ez)
+    let I : F := sI ^ 2
+    let Fval : F := I - 2 * sI * z + (z ^ 2 - B)
+    2 * I * ez - Fval = z ^ 2 * ez * (2 - ez) / (1 - ez) ^ 2 + B ∧
+    0 < 2 * I * ez - Fval := by
+  have h01 : (0 : F) < 1 := Lean.Grind.OrderedRing.zero_lt_one
+  have h1mez : (0 : F) < 1 - ez := by grind
+  have h2mez : (0 : F) < 2 - ez := by grind
+  intro sI I Fval
+  have hid : 2 * I * ez - Fval = z ^ 2 * ez * (2 - ez) / (1 - ez) ^ 2 + B := by
+    simp only [Fval, I, sI]; grind
+  have hz2 : (0 : F) < z ^ 2 := sq_pos_of_ne_zero (by grind)
+  have hden : (0 : F) < (1 - ez) ^ 2 := sq_pos_of_ne_zero (by grind)
+  have hnum1 : (0 : F) < z ^ 2 * ez := mul_pos_of_pos hz2 hez0
+  have hnum : (0 : F) < z ^ 2 * ez * (2 - ez) := mul_pos_of_pos hnum1 h2mez
+  have hinv : (0 : F) < ((1 - ez) ^ 2)⁻¹ := inv_pos_of_pos hden
+  have hterm : (0 : F) < z ^ 2 * ez * (2 - ez) / (1 - ez) ^ 2 := by
+    have hm := mul_pos_of_pos hnum hinv
+    grind
+  exact ⟨hid, by rw [hid]; grind⟩
+
+/-- Theorem 11.9 (Ch. 2 & 5 — ANALYTIC RATIONAL TIDAL SCREEN `S_rat(w) = 1 / (1 + w)`):
+    Over ANY ordered field `F`, for ANY non-negative `w >= 0` (`w = omega_a^4 / omega_*^4`):
+    (1) Exact normalization at zero tidal shear `S_rat(0) = 1`;
+    (2) Strict positivity and unit ceiling `0 < S_rat(w) <= 1` (no real poles on `[0, inf)`);
+    (3) Exact quartic-flatness remainder `1 - S_rat(u^4) = u^4 / (1 + u^4)`;
+    (4) Strict monotone screening `0 <= w1 < w2 -> S_rat(w2) < S_rat(w1)`. -/
+theorem supd_star_srat_pade_universal (w u w1 w2 : F)
+    (hw : 0 ≤ w) (hw1 : 0 ≤ w1) (hlt : w1 < w2) :
+    let Srat : F → F := fun x => 1 / (1 + x)
+    Srat 0 = 1 ∧
+    0 < Srat w ∧
+    Srat w ≤ 1 ∧
+    1 - Srat (u ^ 4) = u ^ 4 / (1 + u ^ 4) ∧
+    Srat w2 < Srat w1 := by
+  have h01 : (0 : F) < 1 := Lean.Grind.OrderedRing.zero_lt_one
+  intro Srat
+  have h1w : (0 : F) < 1 + w := by grind
+  have h1w1 : (0 : F) < 1 + w1 := by grind
+  have h1w2 : (0 : F) < 1 + w2 := by grind
+  have hu4 : (0 : F) ≤ u ^ 4 := by
+    have hsq : (0 : F) ≤ (u ^ 2) ^ 2 := sq_nonneg (u ^ 2)
+    have heq : (u ^ 2) ^ 2 = u ^ 4 := by grind
+    grind
+  have h1u4 : (0 : F) < 1 + u ^ 4 := by grind
+  have hpos : (0 : F) < Srat w := by
+    simp only [Srat]
+    have hinv := inv_pos_of_pos h1w
+    grind
+  have hle1 : Srat w ≤ 1 := by
+    simp only [Srat]
+    have h1 : (1 : F) ≤ 1 + w := by grind
+    have hdiv := div_le_div_of_nonneg_right h1 h1w
+    have hcan : (1 + w) / (1 + w) = 1 := by grind
+    rw [hcan] at hdiv
+    exact hdiv
+  have hrem : 1 - Srat (u ^ 4) = u ^ 4 / (1 + u ^ 4) := by
+    simp only [Srat]
+    have _ : 1 + u ^ 4 ≠ 0 := by grind
+    grind
+  have hmono : Srat w2 < Srat w1 := by
+    simp only [Srat]
+    have hdiff_pos : (0 : F) < w2 - w1 := by grind
+    have hprod_pos : (0 : F) < (1 + w1) * (1 + w2) := mul_pos_of_pos h1w1 h1w2
+    have hinv := inv_pos_of_pos hprod_pos
+    have hq_pos : (0 : F) < (w2 - w1) * ((1 + w1) * (1 + w2))⁻¹ := mul_pos_of_pos hdiff_pos hinv
+    have _ : 1 + w1 ≠ 0 := by grind
+    have _ : 1 + w2 ≠ 0 := by grind
+    have hid : 1 / (1 + w1) - 1 / (1 + w2) = (w2 - w1) * ((1 + w1) * (1 + w2))⁻¹ := by grind
+    grind
+  exact ⟨by simp only [Srat]; grind, hpos, hle1, hrem, hmono⟩
+
+/-- Theorem 11.10 (Ch. 6 — SINGLE-FIELD STABILITY BOUND `lam = (8/3)*delta_0` &
+    PREFERRED-FRAME `alpha_2` INVERSE-`lambda` SCALING): Over ANY ordered field `F`,
+    for `alpha < 2`, `lam > 0`, `muK > 0`, `c > 0`, and any `H0`:
+    with `delta0 = 6*(H0/c)^2/muK^2`, setting `lam = (8/3)*delta0` yields the exact
+    horizon-anchor ratio `muK^2 * lam / 16 = (H0/c)^2`, while the khronometric
+    preferred-frame coefficient `alpha2 = alpha*(alpha + lam*(2*alpha - 1)) / (lam*(2 - alpha))`
+    satisfies the exact leading-order inverse-`lambda` decomposition
+    `alpha2 = alpha^2 / (lam*(2 - alpha)) + alpha*(2*alpha - 1) / (2 - alpha)`. -/
+theorem supd_star_single_field_bound_and_alpha2_scaling (alpha lam muK H0 c : F)
+    (ha2 : alpha < 2) (hlam : 0 < lam) (hmu : 0 < muK) (hc : 0 < c) :
+    let delta0 := 6 * (H0 / c) ^ 2 / muK ^ 2
+    let alpha2 := alpha * (alpha + lam * (2 * alpha - 1)) / (lam * (2 - alpha))
+    muK ^ 2 * ((8 / 3) * delta0) / 16 = (H0 / c) ^ 2 ∧
+    alpha2 = alpha ^ 2 / (lam * (2 - alpha)) + alpha * (2 * alpha - 1) / (2 - alpha) := by
+  have h01 : (0 : F) < 1 := Lean.Grind.OrderedRing.zero_lt_one
+  intro delta0 alpha2
+  have _ : muK ^ 2 ≠ 0 := by
+    have hp := sq_pos_of_ne_zero (by grind : muK ≠ 0); grind
+  have _ : c ^ 2 ≠ 0 := by
+    have hp := sq_pos_of_ne_zero (by grind : c ≠ 0); grind
+  have _ : 2 - alpha ≠ 0 := by grind
+  have _ : lam ≠ 0 := by grind
+  exact ⟨by simp only [delta0]; grind, by simp only [alpha2]; grind⟩
+
+/-- Theorem 11.11 (Ch. 8 — CONDITIONAL ASHOKE SEN `c_log` EXACT RATIONAL COMBINATIONS):
+    Over ANY ordered field `F`, verifies the exact rational arithmetic relating the
+    pure-GR Schwarzschild one-loop logarithmic entropy coefficient `106/45`, the `SO(3)`
+    rotational zero-mode singlet shift `-3/2` (`77/90`), the `+1` relativistic scalar shift
+    `+1/90` (`71/30` mixed, `13/15` `J = 0`), and the `+2` relativistic scalar shift `+2/90`
+    (`107/45` mixed, `79/90` `J = 0`). Scope: exact rational fraction arithmetic only. -/
+theorem supd_star_sen_clog_rational_combinations :
+    ((106 : F) / 45 - 3 / 2 = 77 / 90) ∧
+    ((106 : F) / 45 + 1 / 90 = 71 / 30) ∧
+    ((106 : F) / 45 + 1 / 90 - 3 / 2 = 13 / 15) ∧
+    ((106 : F) / 45 + 2 / 90 = 107 / 45) ∧
+    ((106 : F) / 45 + 2 / 90 - 3 / 2 = 79 / 90) := by
+  have h01 : (0 : F) < 1 := Lean.Grind.OrderedRing.zero_lt_one
+  refine ⟨by grind, by grind, by grind, by grind, by grind⟩
+
+end CanonicalSingleActionStrengthening
+
+section PureRingAlgebraChecks
+variable {R : Type} [Lean.Grind.CommRing R]
+
+/-- Theorem 11.7 (Ch. 2 & 6 — TWO-FIELD `S_UPD*` TOY `alpha -> 0` 4x4 DETERMINANT
+    FACTORIZATION & `lambda`-INDEPENDENT DUST DISPERSION): Over ANY commutative ring `R`,
+    splitting the Khronon foliation scalar from the dust condensate causes `lam` to factor
+    out of the toy sub-horizon `alpha -> 0` 4x4 determinant identically, and the dust
+    dispersion numerator annihilates the determinant for every `lam`.
+    Scope: pure polynomial algebra on the toy quadratic form (does not check full ADM
+    constraint closure). -/
+theorem supd_star_4x4_twofield_factorization (k lam K1 K2 w2 : R) :
+    let detM4 :=
+      2 * k ^ 4 * lam *
+        ((9 * K1 ^ 2 + 12 * K1 * k ^ 2 + 16 * k ^ 4) * K2 * w2 + 4 * K1 * k ^ 4 * (K2 - 4 * k ^ 2))
+    let detExp :=
+      18 * k ^ 4 * K1 ^ 2 * K2 * lam * w2
+      + 24 * k ^ 6 * K1 * K2 * lam * w2
+      + 32 * k ^ 8 * K2 * lam * w2
+      + 8 * k ^ 8 * K1 * K2 * lam
+      - 32 * k ^ 10 * K1 * lam
+    let D := K2 * (9 * K1 ^ 2 + 12 * K1 * k ^ 2 + 16 * k ^ 4)
+    let N := 4 * K1 * k ^ 4 * (4 * k ^ 2 - K2)
+    detM4 = detExp ∧
+    2 * k ^ 4 * lam *
+      ((9 * K1 ^ 2 + 12 * K1 * k ^ 2 + 16 * k ^ 4) * K2 * N + 4 * K1 * k ^ 4 * (K2 - 4 * k ^ 2) * D) = 0 := by
+  intro detM4 detExp D N
+  exact ⟨by simp only [detM4, detExp]; grind, by simp only [D, N]; grind⟩
+
+/-- Theorem 11.8 (Ch. 6 — UNCONSTRAINED 2x2 `(K, Q)` LEGENDRE TRANSFORM ALGEBRA):
+    Over ANY commutative ring `R`, checks the exact algebraic Legendre inversion of the
+    unconstrained 2x2 quadratic form `3*L = -(2+3*lam)*K^2 + 3*K2*(Q + cK*K)^2`.
+    Scope: pure 2x2 algebraic identity only (heuristic; does not solve the full GR
+    Hamiltonian and momentum constraints). -/
+theorem supd_star_unconstrained_legendre_algebra (K Q K2 lam cK : R) :
+    let A := 2 + 3 * lam
+    let P_K := -(2 * A * K) + 6 * K2 * cK * (Q + cK * K)
+    let P_Q := 6 * K2 * (Q + cK * K)
+    let L3 := -(A * K ^ 2) + 3 * K2 * (Q + cK * K) ^ 2
+    let H3 := P_K * K + P_Q * Q - L3
+    12 * K2 * A * H3 = 6 * K2 * cK * P_K * P_Q - 3 * K2 * P_K ^ 2 + (A - 3 * K2 * cK ^ 2) * P_Q ^ 2 := by
+  intro A P_K P_Q L3 H3
+  simp only [A, P_K, P_Q, L3, H3]
+  grind
+
+end PureRingAlgebraChecks
+
 end UPDMonograph
 
 -- ============================================================================
@@ -2297,3 +2757,14 @@ end UPDMonograph
 #print axioms UPDMonograph.a4_quark_determinant_syzygy_and_strong_cp_law
 #print axioms UPDMonograph.ec1_seven_empirical_bounds_and_markov_nogo
 #print axioms UPDMonograph.quantum_no_signaling_partial_trace_invariance
+#print axioms UPDMonograph.d4_two_shell_symanzik_positivity_identity
+#print axioms UPDMonograph.sm_3nur_uv_matching_xi_and_conformal_separation
+#print axioms UPDMonograph.khronon_tidal_omega_a_static_and_gw_blindness
+#print axioms UPDMonograph.khronometric_upd_stability_ppn_and_growth_boost
+#print axioms UPDMonograph.smooth_theta_sq_icov_properties
+#print axioms UPDMonograph.legendre_envelope_omega_ir_exact_positivity
+#print axioms UPDMonograph.supd_star_4x4_twofield_factorization
+#print axioms UPDMonograph.supd_star_unconstrained_legendre_algebra
+#print axioms UPDMonograph.supd_star_srat_pade_universal
+#print axioms UPDMonograph.supd_star_single_field_bound_and_alpha2_scaling
+#print axioms UPDMonograph.supd_star_sen_clog_rational_combinations

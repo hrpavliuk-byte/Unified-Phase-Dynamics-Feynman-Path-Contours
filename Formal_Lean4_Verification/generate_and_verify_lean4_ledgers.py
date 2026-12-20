@@ -11,7 +11,7 @@ Permanent Concept DOIs:
   - 4D Foliated Voronoi-Delaunay Spectrum:   10.5281/zenodo.24500936
   - Constructive 4D SU(3) Loop-Space:        10.5281/zenodo.24315867
 
-Reads all 38 live JSON audit ledgers directly from disk (zero hardcoded drift),
+Reads all 42 live JSON audit ledgers directly from disk (zero hardcoded drift),
 emits `UPD_Monograph_All_Calculations_Ledger.lean` using exact cross-multiplied
 rationals (`ExactQ`, proved equivalent to Lean's `Rat`), and verifies BOTH
 `UPD_Monograph_Formal_Proofs.lean` and `UPD_Monograph_All_Calculations_Ledger.lean`
@@ -51,7 +51,7 @@ CASIMIR_JSON = Path(
 LEAN_EXE = Path(
     os.environ.get(
         "LEAN_EXE",
-        os.environ.get("LEAN_BIN", ""),
+        os.environ.get("LEAN_BIN", "lean"),
     )
 )
 
@@ -130,6 +130,10 @@ def emit_ledger_lean() -> Tuple[Path, int, int]:
         "v26_camb": MONO_ROOT / r"treatise_en\code\results_v26_so10_camb_lowell.json",
         "v26_vmd": MONO_ROOT / r"treatise_en\code\results_v26_yjunction_vmd_tov.json",
         "v26_os": MONO_ROOT / r"treatise_en\code\results_v26_dynamical_collapse_core.json",
+        "v28_rev167": MONO_ROOT / r"treatise_en\code\results_v28_rev167_camb_omega_a.json",
+        "v28_bridges": MONO_ROOT / r"treatise_en\code\bridges_macros_results.json",
+        "v28_ad087": MONO_ROOT / r"treatise_en\code\results_v28_ad087_h69_a0_recalc.json",
+        "v28_srat_q2": MONO_ROOT / r"treatise_en\code\results_v28_ad089_srat_q2.json",
     }
 
     data = {k: load_json(p) for k, p in sources.items()}
@@ -164,7 +168,7 @@ def emit_ledger_lean() -> Tuple[Path, int, int]:
     lines.append("  - 4D Foliated Voronoi-Delaunay Gauge Spectrum:   10.5281/zenodo.24500936")
     lines.append("  - Constructive 4D SU(3) Loop-Space Measure:      10.5281/zenodo.24315867")
     lines.append("")
-    lines.append("Programmatically generated from 28 live JSON calculation ledgers across all")
+    lines.append("Programmatically generated from 42 live JSON calculation ledgers across all")
     lines.append("11 Chapters and Appendices (zero hand-typed drift). Every ledger theorem is")
     lines.append("checked by pure Lean 4.36.0 kernel reduction (`by decide` -> ZERO axioms!),")
     lines.append("with ExactQ formally bridged to Lean's standard `Rat` order (`lt_iff_toRat`).")
@@ -1129,11 +1133,212 @@ def emit_ledger_lean() -> Tuple[Path, int, int]:
         cl_ym_r0,
     )
 
+    # ------------------------------------------------------------------
+    # LEDGER 36: Canonical Single-Action S_UPD', Live Full-Boltzmann CAMB + Planck 2018 + DESI DR2,
+    #            GW-Blind Khronon Tidal omega_a, Smooth theta^2 PM S8, & Khronometric lambda = 1e-3
+    # ------------------------------------------------------------------
+    r167 = data["v28_rev167"]
+    c1 = r167["C1_tophat_collapse"]
+    c2 = r167["C2_exact_zero_cancellation_IR"]
+    r1 = r167["R1_omega_a_symbolic_and_gw"]
+    r4 = r167["R4_R6_khronon_pulsars_cherenkov_A1"]
+    c6 = r167["C6_pm_S8_lam0p001"]["runs"]
+    c6j = r167["C6_pm_S8_joint_pred"]["runs"]
+    cmb = r167["CAMB_live_suite"]
+    m_lcdm = cmb["lcdm_joint_p18_desi"]
+    m_p18f = cmb["upd_1e-3_fixed_p18"]
+    m_pri = cmb["upd_1e-3_joint_exact_GC_bg"]
+    m_phy = cmb["upd_1e-3_joint_phys_omb_dneff"]
+    m_cpl = cmb["upd_1e-3_cpl_crosscheck"]
+    m_no3 = cmb["upd_1e-3_joint_3state_NO_0p0588"]
+    m_bak = cmb["upd_3e-4_joint_exact_GC_bg"]
+    m_hi = cmb["upd_1e-2_joint_exact_GC_bg"]
+    cl_r167 = [
+        # Live CAMB 2.0.5 + Planck 2018 + 13x13 DESI DR2
+        f"ExactQ.lt ({q_lit(m_pri['chi2_joint_16'])}) ({q_lit(m_lcdm['chi2_joint_16'])})",
+        f"ExactQ.lt ({q_lit(m_pri['delta_chi2_vs_LCDM_joint'])}) ({q_int(-17, 10)})",
+        f"ExactQ.lt ({q_lit(abs(m_pri['theta_star_pull_sigma']))}) ({q_int(75, 100)})",
+        f"ExactQ.lt ({q_lit(m_pri['rms_TT_pct'])}) ({q_int(45, 100)})",
+        f"ExactQ.lt ({q_lit(m_pri['rms_EE_pct'])}) ({q_int(45, 100)})",
+        f"ExactQ.lt ({q_lit(m_pri['max_H_rel_err_z0_100'])}) ({q_int(1, 10**3)})",
+        f"ExactQ.lt ({q_int(685, 10)}) ({q_lit(m_pri['H0'])})",
+        f"ExactQ.lt ({q_lit(m_pri['H0'])}) ({q_int(695, 10)})",
+        f"ExactQ.lt ({q_int(81, 100)}) ({q_lit(m_pri['S8_upd_linear'])})",
+        f"ExactQ.lt ({q_lit(m_pri['S8_upd_linear'])}) ({q_int(825, 1000)})",
+        f"ExactQ.lt ({q_lit(m_phy['chi2_joint_16'])}) ({q_lit(m_lcdm['chi2_joint_16'])})",
+        f"ExactQ.lt ({q_lit(m_cpl['chi2_joint_16'])}) ({q_lit(m_lcdm['chi2_joint_16'])})",
+        f"ExactQ.lt ({q_lit(m_cpl['rms_TT_vs_exact_pct'])}) ({q_int(1, 100)})",
+        f"ExactQ.lt ({q_lit(m_no3['chi2_joint_16'])}) ({q_lit(m_lcdm['chi2_joint_16'])})",
+        f"ExactQ.lt ({q_lit(m_bak['chi2_joint_16'])}) ({q_lit(m_lcdm['chi2_joint_16'])})",
+        f"ExactQ.lt ({q_lit(m_bak['S8_upd_linear'])}) ({q_lit(m_pri['S8_upd_linear'])})",
+        f"ExactQ.lt ({q_int(86, 100)}) ({q_lit(m_hi['S8_upd_linear'])})",
+        f"ExactQ.lt ({q_int(1)}) ({q_lit(m_hi['rms_TT_pct'])})",
+        f"ExactQ.lt ({q_int(6)}) ({q_lit(m_hi['growth_boost_GN_over_GC_pct'])})",
+        f"ExactQ.lt ({q_int(100)}) ({q_lit(m_p18f['chi2_joint_16'])})",
+        # Exact zero-cancellation Omega_IR(z) positivity & DESI BAO shifts
+        f"ExactQ.lt ({q_int(189, 1000)}) ({q_lit(c2['Omega_IR0'])})",
+        f"ExactQ.lt ({q_lit(c2['Omega_IR0'])}) ({q_int(191, 1000)})",
+        f"ExactQ.lt ({q_int(0)}) ({q_lit(c2['high_z_positivity_check']['z=50'])})",
+        f"ExactQ.lt ({q_lit(c2['high_z_positivity_check']['z=50'])}) ({q_int(1, 10**16)})",
+        f"ExactQ.lt ({q_int(0)}) ({q_lit(c2['high_z_positivity_check']['z=100'])})",
+        f"ExactQ.lt ({q_lit(c2['high_z_positivity_check']['z=100'])}) ({q_int(1, 10**30)})",
+        f"ExactQ.lt ({q_lit(c2['DESI_z_shifts']['z=2.33']['DM_shift_pct'])}) ({q_int(60, 100)})",
+        f"ExactQ.lt ({q_int(-85, 100)}) ({q_lit(c2['DESI_z_shifts']['z=0.934']['H_shift_pct'])})",
+        # Symbolic static omega_a proof & TT-gauge helicity-decoupling check + Gaia DR5 frozen scale
+        f"({int(r1['sympy_static_residual'])} : Int) = 0",
+        f"({int(r1['helicity_decoupling_tt_gw_check'])} : Int) = 0",
+        f"ExactQ.lt ({q_int(280)}) ({q_lit(r1['ratio_weyl_GW_to_omega_star'])})",
+        f"ExactQ.lt ({q_lit(r1['Omega_gw_max_weyl_25Hz'])}) ({q_int(2, 10**19)})",
+        f"ExactQ.lt ({q_lit(r1['gw_blindness_ratio'])}) ({q_int(1, 10**15)})",
+        f"ExactQ.lt ({q_int(748, 100)}) ({q_lit(r1['R_scr_1Msun_kAU_DR5'])})",
+        f"ExactQ.lt ({q_lit(r1['R_scr_1Msun_kAU_DR5'])}) ({q_int(750, 100)})",
+        f"ExactQ.lt ({q_int(1587, 1000)}) ({q_lit(r1['R_scr_ratio_2_over_0p5'])})",
+        f"ExactQ.lt ({q_lit(r1['R_scr_ratio_2_over_0p5'])}) ({q_int(1588, 1000)})",
+        # C1 spherical top-hat collapse & C6 32^3/64^3/128^3 PM S8 on UPD bg
+        f"ExactQ.lt ({q_lit(abs(c1['3sigma']['theta2'] - c1['3sigma']['GR']))}) ({q_int(2, 100)})",
+        f"ExactQ.lt ({q_lit(abs(c1['4sigma']['theta2'] - c1['4sigma']['GR']))}) ({q_int(2, 100)})",
+        f"ExactQ.lt ({q_int(23)}) ({q_lit(c1['3sigma']['unscreened'])})",
+        f"ExactQ.lt ({q_int(844, 1000)}) ({q_lit(c6[0]['S8_theta2_UPDbg'])})",
+        f"ExactQ.lt ({q_lit(c6[0]['S8_theta2_UPDbg'])}) ({q_int(848, 1000)})",
+        f"ExactQ.lt ({q_int(844, 1000)}) ({q_lit(c6[2]['S8_theta2_UPDbg'])})",
+        f"ExactQ.lt ({q_lit(c6[2]['S8_theta2_UPDbg'])}) ({q_int(848, 1000)})",
+        f"ExactQ.lt ({q_lit(abs(c6[2]['S8_theta2_UPDbg'] - c6[0]['S8_theta2_UPDbg']))}) ({q_int(2, 1000)})",
+        # Joint-cosmology PM boost ratio & self-consistent S8_pred = 0.826 +/- 0.005
+        f"ExactQ.lt ({q_int(1008, 1000)}) ({q_lit(c6j[0]['ratio_theta2_over_GR'])})",
+        f"ExactQ.lt ({q_lit(c6j[1]['ratio_theta2_over_GR'])}) ({q_int(1012, 1000)})",
+        f"ExactQ.lt ({q_int(823, 1000)}) ({q_lit(c6j[0]['S8_joint_pred'])})",
+        f"ExactQ.lt ({q_lit(c6j[1]['S8_joint_pred'])}) ({q_int(828, 1000)})",
+        f"ExactQ.lt ({q_int(825, 1000)}) ({q_lit(c6j[2]['S8_joint_pred'])})",
+        f"ExactQ.lt ({q_lit(c6j[2]['S8_joint_pred'])}) ({q_int(827, 1000)})",
+        # C3 lambda growth ordering, PPN alpha_2, binary pulsars, C4 Cherenkov self-screening, C5 A_1
+        f"ExactQ.lt ({q_lit(r4['environments']['Saturn_orbit']['log10_abs_alpha2'])}) ({q_int(-337)})",
+        f"ExactQ.lt ({q_lit(r4['environments']['PSR_J0737_wave_zone']['lam=0.001']['log10_A1_minus_1'])}) ({q_int(-2050)})",
+        f"ExactQ.lt ({q_lit(r4['environments']['PSR_J1738_wave_zone']['lam=0.001']['log10_A1_minus_1'])}) ({q_int(-464)})",
+        f"ExactQ.lt ({q_lit(r4['C3_lambda']['lambda=0.0003']['growth_boost_z3000_to_0p5_pct'])}) ({q_lit(r4['C3_lambda']['lambda=0.001']['growth_boost_z3000_to_0p5_pct'])})",
+        f"ExactQ.lt ({q_lit(r4['C3_lambda']['lambda=0.001']['growth_boost_z3000_to_0p5_pct'])}) ({q_int(70, 100)})",
+        f"ExactQ.lt ({q_int(7)}) ({q_lit(r4['C3_lambda']['lambda=0.01']['growth_boost_z3000_to_0p5_pct'])})",
+        f"ExactQ.lt ({q_int(90)}) ({q_lit(r4['C3_lambda']['lambda=0.09524']['growth_boost_z3000_to_0p5_pct'])})",
+        f"ExactQ.lt ({q_int(10**33)}) ({q_lit(r4['C4_Cherenkov']['E=1e+20eV']['tau_self_screened_s'])})",
+        f"ExactQ.lt ({q_lit(r4['C4_Cherenkov']['E=1e+20eV']['tau_unscreened_s'])}) ({q_int(1, 10**18)})",
+        f"({int(r4['C5_A1_matching']['A1_minimal_SM_xi0'])} : Int) = 1",
+        f"({int(r4['C5_A1_matching']['A1_SM_3nuR_xi0'])} : Int) = 4",
+        f"ExactQ.eq ({q_lit(r4['C5_A1_matching']['xi_H_SM_3nuR_float'])}) ({q_int(1, 8)})",
+    ]
+    add_thm(
+        "canonical_single_action_camb_omega_a_and_khronon_audit",
+        "Ch. 2, 5, 6, 8, 9 & 11 (`results_v28_rev167_camb_omega_a.json`): Machine-checked verification of the live CAMB 2.0.5 + Planck 2018 + full 13x13 DESI DR2 suite (comparable to LCDM at Delta chi^2 = -1.74 under compressed 3x3 Planck prior, 100*theta_* within 0.75 sigma, TT/EE RMS < 0.45%, CPL and 3-NO cross-checks, exact zero-cancellation Omega_IR(z) positivity, diagnostic lambda = 1e-2 S8 > 0.86), GW-blind Khronon omega_a (zero static SymPy residual, TT-gauge helicity-decoupling check, 2.4e-16 non-linear margin, Gaia DR5 R_scr = 7.49 kAU & ratio 1.587), smooth theta^2 top-hat collapse, Planck-18 convergence PM S8 (0.845-0.847) and self-consistent joint-cosmology prediction S8 = 0.826 (0.824-0.827, uncertainty 0.005), khronometric PPN alpha_2 & binary-pulsar bounds, C4 Cherenkov self-screening (tau > 10^33 s at 100 EeV), and C5 SM+3nu_R matching (xi_H = 1/8).",
+        cl_r167,
+    )
+
+    # ------------------------------------------------------------------
+    # LEDGER 37: 4D D_4 Two-Shell Symanzik Lattice Spacings, Conformal S^4 Cores & Pure-GP No-Go
+    # ------------------------------------------------------------------
+    br = data["v28_bridges"]
+    cl_br = [
+        f"ExactQ.lt ({q_int(1549, 10000)}) ({q_lit(float(br['BrWatsonZFourRich']))})",
+        f"ExactQ.lt ({q_lit(float(br['BrWatsonZFourRich']))}) ({q_int(1550, 10000)})",
+        f"ExactQ.lt ({q_lit(float(br['BrADFourUniLp']))}) ({q_lit(float(br['BrADFourPosLp']))})",
+        f"ExactQ.lt ({q_lit(float(br['BrADFourPosLp']))}) ({q_lit(float(br['BrADFourBareLp']))})",
+        f"ExactQ.lt ({q_lit(float(br['BrBlRDynLp']))}) ({q_lit(float(br['BrSmRDynLp']))})",
+        f"ExactQ.lt ({q_lit(float(br['BrSmRDynLp']))}) ({q_lit(float(br['BrADFourPosLp']))})",
+        f"ExactQ.lt ({q_int(4)}) ({q_lit(float(br['BrCoreGhostMargin']))})",
+        f"ExactQ.lt ({q_lit(float(br['BrCorDeltaLoMant']))}) ({q_lit(float(br['BrCorDeltaHiMant']))})",
+        f"ExactQ.lt ({q_lit(float(br['BrCorMuKLo']))}) ({q_lit(float(br['BrCorMuKMid']))})",
+        f"ExactQ.lt ({q_lit(float(br['BrCorMuKMid']))}) ({q_lit(float(br['BrCorMuKHi']))})",
+        f"ExactQ.lt ({q_int(3, 10)}) ({q_lit(float(br['BrGpNogoWRec']))})",
+        f"ExactQ.lt ({q_int(3, 10)}) ({q_lit(float(br['BrGpNogoCsSqRec']))})",
+        f"ExactQ.lt ({q_int(3)}) ({q_lit(float(br['BrGpNogoZViol']))})",
+        f"ExactQ.lt ({q_lit(float(br['BrGpNogoMaxLamKpc']))}) ({q_int(25, 100)})",
+        f"ExactQ.lt ({q_int(14)}) ({q_lit(float(br['BrCoshNDomEfolds']))})",
+        f"ExactQ.lt ({q_int(29)}) ({q_lit(float(br['BrEwCsDeficitOrd']))})",
+        f"ExactQ.lt ({q_int(25)}) ({q_lit(float(br['BrSmQcdBetaADFour']))})",
+        f"ExactQ.lt ({q_lit(float(br['BrSmQcdBetaADFour']))}) ({q_int(26)})",
+    ]
+    add_thm(
+        "d4_symanzik_spacings_conformal_core_and_gp_nogo_audit",
+        "Ch. 2, 5, 7, 8 & 9 (`bridges_macros_results.json`): Machine-checked verification of the 4D D_4 two-shell Symanzik induced-gravity lattice spacings (0.5620 < 0.7598 < 1.0761 l_P, Z^4 Watson check 0.154933), conformal S^4 BH core radii (0.5293 < 0.5862 l_P, ghost margin > 4x), full 6-flavor SM QCD contrast (beta_W = 25.46), pure-GP CMB no-go (w = 0.314, c_s^2 = 0.323, Planck GDM violated at z = 3.31, lambda_K < 0.25 kpc), EW Chern-Simons suppression (> 29 orders), and conditional horizon-locked cosh-Khronon corridor (delta_0 in [2.50, 7.73]e-7).",
+        cl_br,
+    )
+
+    # ------------------------------------------------------------------
+    # LEDGER 38: Self-Consistent H_0 = 69.01 -> a_0 = 1.06704e-10 Live Audit
+    # ------------------------------------------------------------------
+    a87 = data["v28_ad087"]
+    sp_ad = a87["part1_sparc_dwarfs"]["rar_table"]["AD087_69p01"]["V3_RAR_locked"]
+    sp_lg = a87["part1_sparc_dwarfs"]["rar_table"]["Legacy_67p627"]["V3_RAR_locked"]
+    bt_ad = a87["part1_sparc_dwarfs"]["btfr_table"]["AD087_69p01"]
+    ga_m10 = {m["name"]: m for m in a87["part2_gaia_dr4_cassini"]["models_10_cov_sorted"]}
+    le_ad = a87["part3_lensing_clusters"]
+    kb_ad = a87["part4_kbc_void"]
+    cl_a87 = [
+        f"ExactQ.lt ({q_int(6900, 100)}) ({q_lit(a87['H0_canon_kms_Mpc'])})",
+        f"ExactQ.lt ({q_lit(a87['H0_canon_kms_Mpc'])}) ({q_int(6902, 100)})",
+        f"ExactQ.lt ({q_int(1066, 10**13)}) ({q_lit(a87['a0_canon_m_s2'])})",
+        f"ExactQ.lt ({q_lit(a87['a0_canon_m_s2'])}) ({q_int(1068, 10**13)})",
+        f"ExactQ.lt ({q_lit(sp_ad['rms_dex'])}) ({q_lit(sp_lg['rms_dex'])})",
+        f"ExactQ.lt ({q_lit(sp_ad['rms_dex'])}) ({q_int(134, 1000)})",
+        f"ExactQ.lt ({q_lit(abs(sp_ad['bias_dex']))}) ({q_lit(abs(sp_lg['bias_dex']))})",
+        f"ExactQ.lt ({q_lit(bt_ad['rms_logV_dex'])}) ({q_int(76, 1000)})",
+        f"ExactQ.lt ({q_int(83)}) ({q_lit(bt_ad['le_2sigma_pct'])})",
+        f"ExactQ.lt ({q_lit(a87['part1_sparc_dwarfs']['saturn_log10_nu_tilde'])}) ({q_int(-340)})",
+        f"ExactQ.lt ({q_lit(a87['part1_sparc_dwarfs']['high_z_rc100']['chi2_const_a0'])}) ({q_int(3)})",
+        f"ExactQ.lt ({q_int(10)}) ({q_lit(a87['part1_sparc_dwarfs']['high_z_rc100']['delta_chi2'])})",
+        f"ExactQ.lt ({q_lit(ga_m10['UPD Khronon-Jacobi Tidal Q_D']['AIC_cov'])}) ({q_int(36, 10)})",
+        f"ExactQ.lt ({q_int(65, 10)}) ({q_lit(ga_m10['Newtonian GR / LCDM']['AIC_cov'] - ga_m10['UPD Khronon-Jacobi Tidal Q_D']['AIC_cov'])})",
+        f"ExactQ.lt ({q_int(40)}) ({q_lit(ga_m10['AeST / Pure Unscreened Q_D']['AIC_cov'] - ga_m10['UPD Khronon-Jacobi Tidal Q_D']['AIC_cov'])})",
+        f"ExactQ.lt ({q_lit(le_ad['mistele2024_1Mpc']['chi2_1h2h_R1000'])}) ({q_int(45, 10)})",
+        f"ExactQ.lt ({q_lit(le_ad['cluster_members_22']['chi2_Gauss_sys15'])}) ({q_lit(le_ad['cluster_members_22']['chi2_null_sys15'])})",
+        f"ExactQ.lt ({q_lit(kb_ad['gap_SH0ES_kms_Mpc'])}) ({q_int(41, 10)})",
+        f"ExactQ.lt ({q_lit(abs(kb_ad['pull_global_TRGB25_sigma']))}) ({q_int(75, 100)})",
+        f"ExactQ.lt ({q_lit(abs(kb_ad['QD_shells']['d_30']['pull_SH0ES_sigma']))}) ({q_int(25, 100)})",
+    ]
+    add_thm(
+        "canonical_h69_a0_sparc_gaia_lensing_kbc_audit",
+        "Ch. 5 & 6 (`results_v28_ad087_h69_a0_recalc.json`): Machine-checked verification of the self-consistent H_0 = 69.01 km/s/Mpc (a_0 = 1.06704e-10 m/s^2) recalculation across SPARC 175 galaxies / 2,700 points (improved RAR RMS = 0.1333 < 0.1337 dex, bias +0.0141, BTFR RMS = 0.0758, 83.7% within 2 sigma, Saturn log10 nu_tilde < -340, RC100 const-a0 chi^2 = 2.71, Delta chi^2 > 10), live ESA Gaia DR4 (Khronon-Jacobi AIC = 3.44 beating Newton by > 6.5 and unscreened Q_D by > 40), relativistic weak lensing (Mistele+ 2024 chi^2 = 4.28 < 4.5, Coma/Fornax Gauss chi^2 < null), and KBC void kinematics (SH0ES gap 4.03 km/s/Mpc, global baseline within 0.75 sigma of JWST CCHP TRGB, Q_D at delta = -0.30 within 0.25 sigma of SH0ES).",
+        cl_a87,
+    )
+
+    # ------------------------------------------------------------------
+    # LEDGER 39: Two-Field S_UPD* Analytic Rational Screen S_rat(omega_a^4) & Exact Q_2
+    # ------------------------------------------------------------------
+    sq = data["v28_srat_q2"]
+    q2t = sq["Q2_table"]
+    wb = sq["AD089_Srat_wide_binaries"]
+    dk = sq["D462_anchored_status_quo_dust"]
+    sf = sq["AD089_R1_rejected_single_field"]
+    cl_sq = [
+        f"ExactQ.lt ({q_int(2, 10**26)}) ({q_lit(q2t['unscreened_QUMOND']['Q2_s_m2'])})",
+        f"ExactQ.lt ({q_int(58, 10)}) ({q_lit(q2t['unscreened_QUMOND']['z_Cassini'])})",
+        f"ExactQ.lt ({q_int(71, 10**29)}) ({q_lit(q2t['Srat_best_3p1072e_13']['Q2_s_m2'])})",
+        f"ExactQ.lt ({q_lit(q2t['Srat_best_3p1072e_13']['Q2_s_m2'])}) ({q_int(72, 10**29)})",
+        f"ExactQ.lt ({q_lit(q2t['Srat_best_3p1072e_13']['grid_rel_diff'])}) ({q_int(1, 10**5)})",
+        f"ExactQ.lt ({q_lit(abs(q2t['Srat_best_3p1072e_13']['z_Cassini']))}) ({q_int(8, 10)})",
+        f"ExactQ.lt ({q_lit(q2t['Srat_lo68_1p212e_13']['Q2_s_m2'])}) ({q_lit(q2t['Srat_best_3p1072e_13']['Q2_s_m2'])})",
+        f"ExactQ.lt ({q_lit(q2t['Srat_best_3p1072e_13']['Q2_s_m2'])}) ({q_lit(q2t['Srat_hi68_6p294e_13']['Q2_s_m2'])})",
+        f"ExactQ.lt ({q_lit(q2t['Srat_hi68_6p294e_13']['Q2_s_m2'])}) ({q_int(5, 10**27)})",
+        f"ExactQ.lt ({q_int(100, 10)}) ({q_lit(wb['R_scr_1p0Msun_kAU'])})",
+        f"ExactQ.lt ({q_lit(wb['R_scr_1p0Msun_kAU'])}) ({q_int(101, 10)})",
+        f"ExactQ.lt ({q_lit(wb['Srat_Saturn_9p58AU'])}) ({q_int(1, 10**18)})",
+        f"ExactQ.lt ({q_int(9999999, 10000000)}) ({q_lit(wb['Srat_SPARC_2kpc_1e10Msun'])})",
+        f"ExactQ.lt ({q_int(25, 10**8)}) ({q_lit(dk['delta0_anchored'])})",
+        f"ExactQ.lt ({q_lit(dk['delta0_anchored'])}) ({q_int(773, 10**9)})",
+        f"ExactQ.lt ({q_lit(dk['z3']['kJ_com_h_Mpc_m1'])}) ({q_int(1)})",
+        f"ExactQ.lt ({q_int(34)}) ({q_lit(dk['gamma_max_over_H0_single_field_lam1e_3'])})",
+        f"ExactQ.lt ({q_lit(dk['Ly_alpha_delta0_max'])}) ({q_int(9, 10**11)})",
+        f"ExactQ.lt ({q_int(10**5)}) ({q_lit(sf['single_field_anch_8over3_delta0']['alpha_0p5228_g1p8a0']['alpha2_MW'])})",
+        f"ExactQ.lt ({q_int(10**8)}) ({q_lit(sf['single_field_lya_8over3_delta0']['alpha_0p5228_g1p8a0']['alpha2_MW'])})",
+    ]
+    add_thm(
+        "canonical_supd_star_twofield_srat_q2_audit",
+        "Ch. 2, 5, 6 & 11 (`results_v28_ad089_srat_q2.json`): Machine-checked arithmetic ledger for the canonical two-field action S_UPD* with analytic rational tidal screen S_rat(omega_a^4) = (1 + omega_a^4/omega_*^4)^(-1): exact solar-system EFE quadrupole Q_2 = +7.159e-28 s^-2 (-0.76 sigma vs Cassini, 68% CI [+2.67e-29, +4.80e-27] s^-2, grid convergence < 1e-5, vs unscreened +2.07e-26 at +5.90 sigma), R_scr(1 Msun) = 10.02 kAU, Saturn S_rat < 1e-18, SPARC S_rat > 0.9999999, anchored status-quo dust delta_0 = 3.18e-7 inside [2.50, 7.73]e-7 (failing Ly-alpha with k_J(3) < 1 h/Mpc; Ly-alpha bound delta_0 < 9e-11), single-field toy tachyon > 34 H_0, and rejected single-field small-lambda preferred-frame explosion alpha_2 > 1e5 (anchored) and > 1e8 (Ly-alpha).",
+        cl_sq,
+    )
+
     lines.append("end UPDMonographLedger")
     lines.append("")
     lines.append("-- ============================================================================")
     lines.append("-- ZERO-TRUST KERNEL AXIOM AUDIT: ZERO `sorryAx`, ZERO CUSTOM AXIOMS!")
-    lines.append("-- (All 33 ledger theorems use pure kernel reduction: ZERO axioms at all!)")
+    lines.append(f"-- (All {len(theorem_names)} ledger theorems use pure kernel reduction: ZERO axioms at all!)")
     lines.append("-- ============================================================================")
     lines.append("#print axioms UPDMonographLedger.ExactQ.lt_iff_toRat")
     lines.append("#print axioms UPDMonographLedger.ExactQ.le_iff_toRat")
@@ -1199,7 +1404,7 @@ def check_cyrillic_clean() -> list[str]:
 
 
 def main() -> int:
-    print("[1/3] Generating UPD_Monograph_All_Calculations_Ledger.lean from 38 live JSONs...")
+    print("[1/3] Generating UPD_Monograph_All_Calculations_Ledger.lean from 42 live JSONs...")
     ledger_path, n_thms, n_checks = emit_ledger_lean()
     print(f"      Wrote {ledger_path.name}: {n_thms} ledger theorems, {n_checks} exact rational/integer checks.")
 

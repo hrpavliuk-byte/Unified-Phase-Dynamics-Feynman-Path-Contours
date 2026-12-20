@@ -238,7 +238,7 @@ reproduces all eight Necco--Sommer string tension benchmarks across $\beta \in [
 \subsection{Anti-Screening Sign-Flip Audit, Quark-Decoupling Anchor, and Two-Sided Loop-Space Gap Bracket}
 \label{sec:ch3_sign_flip_loop_bracket}
 
-Embedding the physical coherence floor $a_{\min} = r_0 = 2\ell_P$ into the master-functional ultraviolet scale $M_{\mathrm{UV}} = \sqrt{48}\,M_{\mathrm{Pl}}$ sharpens both the provenance of the bare coupling $\beta(r_0)$ and the loop-space structure of the scalar glueball mass gap $\Delta_{0^{++}}$ through three structural sign flips (all verified deterministically in \texttt{code/verify\_ym\_loop\_r0\_bridge.py}):
+Embedding either ultraviolet coherence floor---the postulated vacuum-depletion floor $a_{\min} = r_0 = 2\ell_P$ ($\mu_{r_0} = \YmFloorRZeroMuGeV\,\mathrm{GeV}$) or the derived $D_4$ two-shell Symanzik induced-gravity lattice spacing $a_{D_4} \in [\YmFloorDFourUniLp, \YmFloorDFourPosLp]\,\ell_P$ (Theorem~\ref{thm:sa_d4_two_shell})---into the master-functional ultraviolet scale $M_{\mathrm{UV}} = \sqrt{48}\,M_{\mathrm{Pl}}$ sharpens both the provenance of the bare coupling $\beta(\text{floor})$ and the loop-space structure of the scalar glueball mass gap $\Delta_{0^{++}}$ through three structural sign flips (all verified deterministically in \texttt{code/verify\_ym\_loop\_r0\_bridge.py}):
 
 \begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
   \item \emph{Ultraviolet anti-screening sign flip in $a_2$ and empirical quark-sector anchoring:} Whereas the Seeley--DeWitt $a_1$ coefficient induces a positive Einstein--Hilbert coupling ($A_1^{\mathrm{SM}} = +1 > 0$) and Abelian hypercharge $U(1)_Y$ screens ($b_Y < 0$), pure non-Abelian $SU(3)_c$ carries the opposite anti-screening sign $b_0 = +11 > 0$:
@@ -259,8 +259,26 @@ Embedding the physical coherence floor $a_{\min} = r_0 = 2\ell_P$ into the maste
     \underbrace{\YmLoopRatioNgTwo\text{--}\YmLoopRatioNgOct\,\sqrt{\sigma}}_{\YmLoopDeltaNgTwo\text{--}\YmLoopDeltaNgOct\,\mathrm{GeV}\text{ (pure NG 2-strand / octet)}},
     \label{eq:ch3_two_sided_loop_bracket}
   \end{equation}
-  while quartic ultraviolet-floor corrections at the glueball scale are suppressed to $(\Delta_{0^{++}} r_0 / (\hbar c))^4 = \YmLoopUvQuarticSupp$.
+  while quartic ultraviolet-floor corrections at the glueball scale are suppressed to $(\Delta_{0^{++}} r_0 / (\hbar c))^4 = \YmLoopUvQuarticSupp$ at $r_0 = 2\ell_P$ ($\YmFloorDFourPosQuarticSupp$ at $a_{D_4} = \YmFloorDFourPosLp\,\ell_P$ and $\YmFloorDFourUniQuarticSupp$ at $a_{D_4} = \YmFloorDFourUniLp\,\ell_P$).
 \end{enumerate}
+
+Table~\ref{tab:ch3_dual_uv_floors} presents the three-loop pure-$SU(3)$ renormalization-group budget ($\Lambda_{\overline{\mathrm{MS}}}^{(0)} = 250\,\mathrm{MeV}$) in parallel across both ultraviolet-floor conventions---the postulated coherence floor $r_0 = 2\ell_P$ and the two derived $D_4$ two-shell Symanzik lattice boundaries ($\alpha = 3/8$ positivity ceiling and $\alpha = 3/4$ unitarity ceiling, Theorem~\ref{thm:sa_d4_two_shell}). Crucially, the scalar glueball mass gap bracket~\eqref{eq:ch3_two_sided_loop_bracket} ($\Delta_{0^{++}} \in [\YmLoopDeltaLuescher, \YmLoopDeltaNgTwo\text{--}\YmLoopDeltaNgOct]\,\mathrm{GeV}$, continuum lattice $\Delta_{0^{++}}^{\mathrm{lat}} = \YmLoopDeltaLattice\,\mathrm{GeV}$) is \emph{strictly independent of the ultraviolet floor}, being fixed entirely by the infrared scale $\Lambda_{\overline{\mathrm{MS}}}^{(0)}$ while the choice of floor shifts only the ultraviolet bare coupling ($\beta = \YmQuarkBetaRZero$ vs.\ $\YmFloorDFourPosBeta$--$\YmFloorDFourUniBeta$) and adds $1.4\text{--}1.8$ dyadic doublings at the top of the cascade. Equally importantly, this pure-glue $SU(3)$ ($N_f = 0$) benchmark ($\beta = \YmQuarkBetaRZero\text{--}\YmFloorDFourUniBeta$) must be clearly distinguished from full six-flavor Standard Model QCD (where active quarks screen the beta function above $m_t$ from $b_0 = 11$ to $b_0 = 7$, lowering the ultraviolet Wilson coupling at $a_{D_4} = \YmFloorDFourPosLp\,\ell_P$ to $\beta_W^{\mathrm{SM}}(a_{D_4}) = \YmFullSmQcdBetaDFour$, $\alpha_s^{\mathrm{SM}}(a_{D_4}) = \YmFullSmQcdAlphaDFour$).
+
+\begin{table}[!htbp]
+\centering
+\caption[Parallel three-loop pure-$SU(3)$ UV-floor audit ($r_0 = 2\ell_P$ vs.\ derived $D_4$ spacing $a_{D_4}$)]{Parallel three-loop pure-$SU(3)$ Yang--Mills ($N_f = 0$, $\Lambda_{\overline{\mathrm{MS}}}^{(0)} = 250\,\mathrm{MeV}$) ultraviolet-floor comparison between the postulated coherence floor $r_0 = 2\ell_P$ and the derived $D_4$ two-shell Symanzik induced-gravity lattice spacings (Theorem~\ref{thm:sa_d4_two_shell}). The infrared glueball mass gap $\Delta_{0^{++}}$ (Eq.~\eqref{eq:ch3_two_sided_loop_bracket}, $\Delta_{0^{++}}^{\mathrm{lat}} = \YmLoopDeltaLattice\,\mathrm{GeV}$) is identical across all three rows; by contrast, full six-flavor SM QCD gives $\beta_W^{\mathrm{SM}}(a_{D_4}) = \YmFullSmQcdBetaDFour$ at $a_{D_4} = \YmFloorDFourPosLp\,\ell_P$.}
+\label{tab:ch3_dual_uv_floors}
+{\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xcccccc@{}}
+\toprule
+UV Floor Convention & $\mu\,[\mathrm{GeV}]$ & $\beta(\text{floor})$ & $S_{\mathrm{vortex}}$ & $k_{\mathrm{Peierls}}$ & $k(\beta{=}6)$ & $k_{\mathrm{KP}}$ \\
+\midrule
+Postulated $r_0 = 2\ell_P$ & $\YmFloorRZeroMuGeV$ & $\YmQuarkBetaRZero$ & $\YmQuarkSVortexRZero$ & $\YmFiniteKPeierls$ & $\YmFiniteKLatSix$ & $\YmFiniteKKp$ \\
+Derived $a_{D_4} = \YmFloorDFourPosLp\,\ell_P$ ($\alpha = \tfrac{3}{8}$) & $\YmFloorDFourPosMuGeV$ & $\YmFloorDFourPosBeta$ & $\YmFloorDFourPosSVort$ & $\YmFloorDFourPosKPeierls$ & $\YmFloorDFourPosKLatSix$ & $\YmFloorDFourPosKKp$ \\
+Derived $a_{D_4} = \YmFloorDFourUniLp\,\ell_P$ ($\alpha = \tfrac{3}{4}$) & $\YmFloorDFourUniMuGeV$ & $\YmFloorDFourUniBeta$ & $\YmFloorDFourUniSVort$ & $\YmFloorDFourUniKPeierls$ & $\YmFloorDFourUniKLatSix$ & $\YmFloorDFourUniKKp$ \\
+\bottomrule
+\end{tabularx}}
+\end{table}
 
 \begin{scopecomment}{Physical Finite-Step Closure versus Analytic Infinite-Volume Proof}
 Because four-dimensional Abelian $U(1)$ lattice gauge theory undergoes a genuine deconfining transition into a massless Coulomb phase ($\Delta = 0$) above $\beta_c \approx 1.01$ despite the identical finite coherence floor $a_{\min} = r_0 = 2\ell_P$, finiteness of the renormalization-group step count ($\YmFiniteKKp$ doublings) alone does not analytically prove $\Delta > 0$ in infinite volume. Physically and numerically, however, the contrast is already established: four-dimensional $SU(3)$ Monte Carlo simulations and the smooth plaquette bridge of Section~\ref{sec:ch3_physical_floor} (finite specific-heat peak $C_V = \PtwoBridgeCVPeak$ at $\beta_c = \PtwoBridgeBetaC$, zero latent heat, $\min c_{\mathrm{fund}} = \PtwoBridgeCFundMin > 0$) verify a continuous crossover without a massless phase across $\beta \in [\FtBetaKpCond, \YmQuarkBetaRZero]$, leaving only an \emph{analytic} infinite-volume proof without Monte Carlo or Migdal--Kadanoff input open.
