@@ -1,3 +1,6 @@
+% ==============================================================================
+% Chapter 10: Cryogenic Superconducting Optomechanics, QGEM, and Local Bell Correlations
+% ==============================================================================
 \chapter[Cryogenic Superconducting Optomechanics, QGEM, and Local Bell Correlations]{Cryogenic Superconducting Optomechanics, QGEM, and Local Two-Boundary Bell Correlations}
 \label{ch:ec1_bell}
 
@@ -5,6 +8,7 @@ A fundamental theory of gravitation and quantum mechanics earns empirical standi
 
 This chapter develops both halves of that inquiry. We first draw a clear boundary between the core unitary architecture of Chapters~\ref{ch:foundations_time}--\ref{ch:emergent_gravity_wep} and the optional gravitational-collapse extension, and carry out a seven-bound empirical safety audit showing why Markovian white-noise gravitational collapse at nuclear localization scales is excluded by more than ten orders of magnitude while a colored, dissipative extension clears underground, geophysical, cantilever, acoustic-cat, and space-accelerometry bounds. We next derive the three-dimensional homogeneous-sphere gravitational self-energy integral and establish the physical exclusion of both sub-micron optical silicon traps and static magnetic-trap levitation ($479\,\mathrm{nm}$ $^{192}\mathrm{Os}$ and $631\,\mathrm{nm}$ $^{208}\mathrm{Pb}$) once photon/gas scattering, spherical demagnetization, and paramagnetic surface unpaired electron spins are included. Modeling four millikelvin solid-state Meissner-trap noise processes and two electromagnetic no-go constraints identifies the unshielded (zero-plate), zero-field free-fall QGEM regime using two Type-I $^{208}\mathrm{Pb}$ spheres ($R = 8.0\,\mu\mathrm{m}$, $d = 16\,\mu\mathrm{m}$, $D = 200\,\mu\mathrm{m}$), accompanied by a five-model discriminator, a three-step experimental progression, an entanglement-witness readout protocol, and a quantitative coherent-splitting analysis. In the second half of the chapter, we examine bipartite and tripartite quantum correlations: establishing the Tsirelson CHSH, GHZ--Mermin, and Lindblad no-signaling baselines; confronting Cosmic Bell quasar tests with both the vacuum-floor causal bounce and the Shannon Data-Processing Inequality; formulating a local ($v \le c_0$) two-boundary Bell measure with explicit Measurement-Independence disclosure; and evaluating the $4\times 4$ density-matrix Wootters concurrence and Horodecki CHSH trajectories for the unshielded $R = 8.0\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$ QGEM protocol alongside sixty decades of microscopic immunity.
 
+% ==============================================================================
 \section{Core Unitary Master Functional vs.\ Optional Gravitational-Collapse Extension}
 \label{sec:ch10_fork}
 
@@ -26,6 +30,17 @@ Maintaining clarity between unconditional theoretical predictions and optional o
 
 Drawing this boundary prevents conflating the two sectors: an experimental null result excluding spontaneous macroscopic collapse---or a positive observation of QGEM entanglement---falsifies the optional gravitational-collapse extension while leaving the core unitary master functional of Chapters~\ref{ch:foundations_time}--\ref{ch:standard_model_flavor} intact. Conversely, observing a universal spatial-collapse rate scaling as $\Gamma_{\mathrm{coll}} \propto \rho^2 R^5$ together with complete suppression of QGEM entanglement would falsify unitary quantum gravitation at mesoscopic masses and favor the optional collapse sector.
 
+\begin{remark}[AD-090 Unitarity Reconciliation: Strictly Unitary Baseline, Page-Curve Consistency, and Binary EC1+QGEM Fork]
+\label{rem:ch10_ad090_unitarity_reconciliation}
+In complete alignment with Branch~4 \texttt{P06 v6.3.0} and Author Decision \textbf{AD-090} (December~21, 2026), three laboratory-sector statements are fixed unambiguously for \texttt{UPD v4.0.0}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Formal retirement of legacy Markovian $205\,\mathrm{fm}$ spontaneous collapse:} The early Markovian white-noise $10\,\mathrm{ms}$ collapse estimate at $r_{\mathrm{loc}} = 205\,\mathrm{fm}$ is \emph{empirically excluded and permanently retired}---ruled out by $\VFourDonadiExcl\times$ by Gran Sasso HPGe spontaneous X-ray searches (Donadi et~al.~2021~\cite{Donadi2021}) and by $\VFourXenonExcl\times$ by XENONnT~\cite{Aprile2022} (Section~\ref{sec:ch10_markov_nogo}).
+  \item \textbf{Canonical \texttt{UPD v4.0.0} baseline is strictly unitary:} The path-contour master functional $\mathbf{\Psi}[\Sigma]$ governed by $S_{\mathrm{UPD}}^{\mathrm{v4}}$ (Eq.~\eqref{eq:sa_master_action_v4}) predicts \textbf{zero spontaneous $10\,\mathrm{ms}$ collapse} ($\Gamma_{\mathrm{collapse}}^{\mathrm{core}} \equiv 0$, $\Delta T_{\mathrm{heating}}^{\mathrm{core}} \equiv 0$)---rendering the laboratory sector $100\%$ consistent simultaneously with Donadi et~al.~(2021), XENONnT, \emph{and} the unitary Page curve of regular $S^4$ black holes (Chapter~\ref{ch:regular_black_holes_qnm})---and predicts \textbf{positive QGEM gravitational entanglement}~\cite{Bose2017,Marletto2017} ($t_\pi = \pThOneFlagTpi\,\mathrm{ms}$ for unshielded $R = 8.0\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$ spheres, or $t_\pi = 3.1\,\mathrm{s}$ for classic $10^{-14}\,\mathrm{kg}$ Bose et~al.\ interferometry).
+  \item \textbf{Optional non-Markovian Channel~III (\texttt{[POSTULATE]}) binary-fork alternative:} Colored non-Markovian collapse ($\Omega_c = 10^6\,\mathrm{rad\,s^{-1}}$, $T_n = 2.7255\,\mathrm{K}$; suppressing $10\,\mathrm{keV}$ X-rays by $\VFourNonMarkSupp$ to clear Donadi~2021 and XENONnT, with exact 3D homogeneous-sphere $10\,\mathrm{ms}$ touching targets at $R = 1188.5\,\mathrm{nm}$ $^{28}\mathrm{Si}$, $631.0\,\mathrm{nm}$ $^{208}\mathrm{Pb}$, and $479.0\,\mathrm{nm}$ $^{192}\mathrm{Os}$) is strictly separated as an \emph{optional} $+2$-parameter \texttt{[POSTULATE]} alternative tested cleanly by the binary EC1 + QGEM fork: positive QGEM entanglement with no $10\,\mathrm{ms}$ collapse confirms unitary \texttt{UPD v4.0.0}, whereas $10\,\mathrm{ms}$ collapse with zero QGEM selects optional non-Markovian Channel~III.
+\end{enumerate}
+\end{remark}
+
+% ==============================================================================
 \section{Seven-Bound Empirical Safety Audit for the Optional Collapse Extension}
 \label{sec:ch10_seven_bounds}
 
@@ -143,6 +158,7 @@ We evaluate all seven primary-source empirical bounds at $(r_{\mathrm{loc}}, \Om
 \end{tabular}}
 \end{table}
 
+% ==============================================================================
 \section{Gravitational Self-Energy Scaling and Exclusion of Static Magnetic-Trap Benchmarks}
 \label{sec:ch10_erratum_budget}
 
@@ -229,6 +245,7 @@ Two natural candidate levitation architectures are ruled out on quantitative phy
 \end{enumerate}
 \end{scopecomment}
 
+% ==============================================================================
 \section{Solid-State Cryogenic Meissner-Trap Noise Models and Readout Scaling}
 \label{sec:ch10_solid_state_noise}
 
@@ -321,6 +338,7 @@ For an $a_{\mathrm{loop}} = 100\,\mu\mathrm{m}$ single-turn pickup loop (Fig.~\r
   \label{fig:ch10_flux_dynamics}
 \end{figure}
 
+% ==============================================================================
 \section{Laboratory Limit of Unitary \texorpdfstring{$\mathbf{\Psi}[\Sigma]$}{Psi[Sigma]}, Electromagnetic No-Go Constraints, and the Unshielded \texorpdfstring{$R = 8.0\,\mu\mathrm{m}$}{R = 8.0 um} \texorpdfstring{$^{208}\mathrm{Pb}$}{\textasciicircum 208Pb} QGEM Regime}
 \label{sec:ch10_unshielded_qgem}
 
@@ -335,7 +353,7 @@ In Unified Phase Dynamics (Chapters~\ref{ch:foundations_time} and~\ref{ch:emerge
   \exp\!\left(\frac{i}{\hbar}\,S_{\mathrm{UPD}}[g,\mathcal{A},\psi,\varphi]\right),
   \label{eq:ch10_master_functional}
 \end{equation}
-where $S_{\mathrm{UPD}}$ combines the Einstein--Hilbert action, the ultraviolet Lee--Wick form-factor $\mathcal{E}(\Box) = \exp(-\ell_P^2 \Box)$ quantized with the Anselmi--Piva fakeon prescription (removing Ostrogradsky ghosts to preserve $S$-matrix unitarity), Standard Model gauge--fermion holonomies, and the infrared Khronon phase-current sector $\mathcal{Q}_D(a_N/a_0)$ (Sections~\ref{sec:ch5_gaia_dr4_allsky}--\ref{sec:ch5_tidal_coherence_models}). Three laboratory consequences follow immediately:
+where in canonical \texttt{UPD v4.0.0} (\texttt{AD-090}) $S_{\mathrm{UPD}} \equiv S_{\mathrm{UPD}}^{\mathrm{v4}}$ (Eq.~\eqref{eq:sa_master_action_v4}) combines Einstein--Hilbert gravitation with $\Lambda$, the ultraviolet 4D Voronoi cell-saturation filter $F_{\mathrm{UV}}(\Box)$ quantized with the Anselmi--Piva fakeon prescription (removing Ostrogradsky ghosts to preserve perturbative $S$-matrix unitarity), Standard Model gauge--fermion holonomies, and the decoupled hidden-sector dark action $S_{\mathrm{dark}}[g_{\mu\nu}, V, A'_d]$ (with the historical \texttt{v2.x} khronon sector $\mathcal{Q}_D$ retired). Three laboratory consequences follow immediately:
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
   \item \textbf{Unitary evolution:} Because the core action in Eq.~\eqref{eq:ch10_master_functional} is real and Lorentzian with purely virtual fakeon ultraviolet poles, isolated systems evolve unitarily:
   \begin{equation}
@@ -346,7 +364,7 @@ where $S_{\mathrm{UPD}}$ combines the Einstein--Hilbert action, the ultraviolet 
   \end{equation}
   For an $R = 8.0\,\mu\mathrm{m}$ $^{208}\mathrm{Pb}$ sphere ($M = \pThOneFlagMkg\,\mathrm{kg} = \pThOneFlagMamu\,\mathrm{amu}$), the gravitational compactness is $\Delta C = G_N M / (R c^2) = \pThOneFlagDeltaC$. Non-unitary gravitational collapse does not arise from Eq.~\eqref{eq:ch10_master_functional} and enters only via the optional extension of Section~\ref{sec:ch10_fork}.
   \item \textbf{Ultraviolet suppression:} At laboratory radii $R \gg \ell_P = 1.616\times 10^{-35}\,\mathrm{m}$, the Lee--Wick form-factor shifts the Newtonian potential by $\delta V_{\mathrm{UV}}/V_N \sim (\ell_P/R)^4 = \pThOneFlagUvCorr$ at $R = 8.0\,\mu\mathrm{m}$, which is unobservable.
-  \item \textbf{Infrared Khronon and tidal screening on Earth:} In the galactic low-acceleration regime ($a_N \lesssim a_0 = cH_0/(2\pi) = \pEightAZero\times 10^{-10}\,\mathrm{m\,s}^{-2}$ at canonical $H_0 = \MonoHzero\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$), UPD enhances gravitation only when the local Khronon tidal frequency falls below $\omega_* = \AdEightyNineOmStar\,\mathrm{s}^{-1}$ under $\mathcal{S}_{\mathrm{rat}}(\omega_a^4)$ (Sections~\ref{sec:ch5_gaia_dr4_allsky}--\ref{sec:ch5_tidal_coherence_models}). At Earth's surface, $g_\oplus/a_0 \approx 9.4\times 10^{10}$ and $\Omega_{\mathrm{tid},\oplus} = \sqrt{2 G_N M_\oplus / R_\oplus^3} \approx 1.76\times 10^{-3}\,\mathrm{s}^{-1} \gg \omega_*$ exceed the infrared threshold by ten to eleven orders of magnitude, enforcing $\mathcal{Q}_D - 1 < 10^{-20}$.
+  \item \textbf{Exact General Relativistic terrestrial limit (\texttt{UPD v4.0.0}):} Because the \texttt{v2.x} khronon and tidal-screen fields are formally retired under \textbf{AD-090} (and hidden-sector dark solitons have $\epsilon \equiv \VFourEpsPortal$ with $\sigma_{VN}^{\mathrm{grav}} = \VFourSigVnGrav\,\mathrm{cm}^2$), there is zero infrared fifth force on Earth, in the Solar System, or in wide binaries ($\gamma = \beta = 1$, $Q_2 \equiv 0$, $\tilde{\gamma} \equiv 1.000$).
 \end{enumerate}
 Under these conditions, the terrestrial laboratory limit of core unitary UPD reduces to linearized quantum General Relativity (collective spin-2 metric mediation with $c_T = c$, with no fundamental ultraviolet graviton).
 
@@ -474,11 +492,12 @@ Single-sphere $V_1(t_\pi)$ & $\pThOneFlagVisOne\%$ & $\pThOneFlagVisOne\%$ & $0$
 Heating $\Delta T$ ($0.43\,\mathrm{mg}$, $Q=10^6$) & $0\,\mathrm{K}$ & $0\,\mathrm{K}$ & $\pThOneDtChThree\,\mu\mathrm{K}$ & $\lesssim 10^{-4}\,\mathrm{K}$~\cite{Carlesso2022} & $>1\,\mathrm{mK}$ ($R_0 \ll \mathrm{pm}$)~\cite{Donadi2021} \\[0.08cm]
 HPGe / XENONnT~\cite{Donadi2021,Aprile2022} & Pass ($0$ X-rays) & Pass & Pass (UV cutoff) & Constrained~\cite{Carlesso2022} & Excluded ($R_0 < 0.054\,\mathrm{nm}$)~\cite{Donadi2021} \\[0.08cm]
 LISA Pathfinder~\cite{Armano2018} & Pass ($0$ excess) & Pass & Pass & Constrained~\cite{Carlesso2022} & Constrained~\cite{Donadi2021} \\[0.08cm]
-Gaia~DR4 binaries (Sections~\ref{sec:ch5_gaia_dr4_allsky}--\ref{sec:ch5_tidal_coherence_models}) & Pass ($\Omega_{\mathrm{tid}}$) & Newtonian only & Pass (same IR) & Newtonian only & Newtonian only \\
+Gaia~DR4/DR5 binaries (\texttt{UPD v4.0}) & Newtonian GR ($\tilde{\gamma} \equiv 1$) & Newtonian only & Newtonian GR & Newtonian only & Newtonian only \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
+% ==============================================================================
 \section{Experimental Progression, Witness Readout Protocol, and Coherent-Splitting Frontier}
 \label{sec:ch10_roadmap_readout}
 
@@ -520,6 +539,7 @@ Coherently separating the two branches of an $M = \pThOneFlagMkg\,\mathrm{kg}$ (
 \end{equation}
 equivalent to a magnetic gradient of $\pThOneFlagGradMuB\,\mathrm{T/m}$ acting on a single Bohr magneton $\mu_B$. Splitting and recombination also extend the total free-fall duration beyond $t_\pi$ to $t_{\mathrm{tot}} = t_\pi + 2 t_{\mathrm{split}} = 1.5\,t_\pi$, adding modest gas and spin decoherence during the ramp windows. Generating this branch-dependent force differential and executing coherent recombination readout without internal phonon heating or stray magnetic dipole coupling---via collective superconducting-current coupling to a flux qubit or non-linear Josephson potential---remains the primary undemonstrated engineering frontier of macroscopic QGEM.
 
+% ==============================================================================
 \section{Standard QM Baseline: Tsirelson CHSH, GHZ Paradox, and Lindblad No-Signaling}
 \label{sec:ch10_qm_baseline}
 
@@ -569,6 +589,7 @@ Hence $\dot{\rho}_A = -i[\hat{H}_A, \rho_A] + \mathcal{L}_A(\rho_A)$ closes auto
 
 Direct numerical integration across $21$ hold times $t \in [0, 50]\,\mathrm{ms}$, $19$ local unitary rotations $\theta \in [0, 2\pi]$ on Bob's wing, and local dephasing rates $\Gamma_B \in \{0, 10^2, 10^4\}\,\mathrm{s}^{-1}$ confirms trace preservation and invariance of $\rho_A$ to trace distance $\|\Delta\rho_A\|_1 \le \bellNoSigErr$.
 
+% ==============================================================================
 \section{Cosmic Bell Causal Horizon Bounce vs.\ Shannon DPI Barrier}
 \label{sec:ch10_cosmic_bell}
 
@@ -606,6 +627,7 @@ Requiring $I \ge I_{\mathrm{Hall}}$ from a maximal $1\,\mathrm{bit}$ initial cor
 
 Equation~\eqref{eq:ch10_dpi_bound} eliminates classical past-only hidden-variable transport through turbulent quasar plasmas by roughly ten orders of magnitude, showing that any local reformulation of Bell correlations cannot rely on classical past-only memory propagated across cosmological distances.
 
+% ==============================================================================
 \section{Local (\texorpdfstring{$v \le c_0$}{v <= c\_0}) Two-Boundary Bell Measure and 3D Beltrami Helicity}
 \label{sec:ch10_two_boundary}
 
@@ -726,6 +748,7 @@ Positivity, Hall info $I_{\mathrm{2B}}$, and quasar loss & $\min\rho_{\mathrm{2B
 \end{tabular}}
 \end{table}
 
+% ==============================================================================
 \section{Microscopic Immunity, Macroscopic \texorpdfstring{$^{208}\mathrm{Pb}$}{\textasciicircum 208Pb} Bell Cutoff, and \texorpdfstring{$4\times 4$}{4 x 4} QGEM Density-Matrix Dynamics}
 \label{sec:ch10_cutoff_bmv}
 

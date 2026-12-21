@@ -1,0 +1,232 @@
+{
+  "boundary": "Boundary_5_Unified_Covariant_3D_Screening_Law_and_S8_H0_Tradeoff",
+  "pillar_B5A_raychaudhuri_identity": {
+    "theta_FLRW_exact": "3*H",
+    "residual_FLRW_vs_3H": "0",
+    "theta_static_bound_exact": "0",
+    "covariant_screen_z0_4pi": 12.566370614359172,
+    "nu_D_at_4pi_z0": 1.0297296195368646,
+    "verdict": "[DERIVED] Exact symbolic Raychaudhuri identity proves theta = nabla_mu u^mu === 3 H(t) in FLRW (residual 0) and theta === 0 identically in every static/virialized bound system! Therefore the zero-new-field covariant invariant I_cov = Y + (2 c theta_+ / (3 a_0))^2 = Y + (4 pi H_loc,+ / H_0)^2 AUTOMATICALLY reproduces exact SPARC RAR (theta=0), Cassini/PPN, JWST post-turnaround collapse (theta <= 0), and cosmological Hubble screening (4 pi = 12.57 E(z)) with ZERO coordinate hacks!"
+  },
+  "pillar_B5B_B5C_3d_pm_tradeoff": {
+    "N_grid": 32,
+    "L_Mpc_h": 128.0,
+    "S8_GR_raw_32cube": 0.7600730068089148,
+    "benchmarks": [
+      {
+        "label": "GR / LCDM baseline",
+        "mode": "GR",
+        "y_scr_0": 12.566,
+        "z_unscr": 0.0,
+        "S_8_calibrated": 0.8310000000000001,
+        "Pk_ratio_over_GR": 1.0,
+        "H0_loc_2sigma_KBC": 68.15961216050759,
+        "delta_void_2sigma_KBC": -0.044450784637891205,
+        "JWST_z_coll_3sigma": 8.81937091780497
+      },
+      {
+        "label": "Law I: Covariant Raychaudhuri theta_+ (4pi)",
+        "mode": "covariant_theta_plus",
+        "y_scr_0": 12.566370614359172,
+        "z_unscr": 0.0,
+        "S_8_calibrated": 0.8358366686524499,
+        "Pk_ratio_over_GR": 1.0148323030273558,
+        "H0_loc_2sigma_KBC": 68.166381573094,
+        "delta_void_2sigma_KBC": -0.0445832910570253,
+        "JWST_z_coll_3sigma": 10.496456667532334
+      },
+      {
+        "label": "Permanent Hubble screen (4pi E(z))",
+        "mode": "uniform_y_bg",
+        "y_scr_0": 12.566370614359172,
+        "z_unscr": 0.0,
+        "S_8_calibrated": 0.8340372717093374,
+        "Pk_ratio_over_GR": 1.0082802183643753,
+        "H0_loc_2sigma_KBC": 68.16649999074465,
+        "delta_void_2sigma_KBC": -0.04458575347762561,
+        "JWST_z_coll_3sigma": 8.819370993828406
+      },
+      {
+        "label": "Uniform weak EFE (y_scr = 0.055)",
+        "mode": "uniform_y_bg",
+        "y_scr_0": 0.055,
+        "z_unscr": 0.0,
+        "S_8_calibrated": 3.2242819138713905,
+        "Pk_ratio_over_GR": 17.83309860314621,
+        "H0_loc_2sigma_KBC": 72.16267458945906,
+        "delta_void_2sigma_KBC": -0.15676954494946438,
+        "JWST_z_coll_3sigma": 10.119125561957421
+      }
+    ],
+    "uniform_y_scr_scan": [
+      {
+        "label": "y=0.04",
+        "mode": "uniform_y_bg",
+        "y_scr_0": 0.04,
+        "z_unscr": 0.0,
+        "S_8_calibrated": 3.762675972032255,
+        "Pk_ratio_over_GR": 24.086920409646126,
+        "H0_loc_2sigma_KBC": 73.65936401170916,
+        "delta_void_2sigma_KBC": -0.19206848003999433,
+        "JWST_z_coll_3sigma": 10.55466794020872
+      },
+      {
+        "label": "y=0.08",
+        "mode": "uniform_y_bg",
+        "y_scr_0": 0.08,
+        "z_unscr": 0.0,
+        "S_8_calibrated": 2.644233982089096,
+        "Pk_ratio_over_GR": 12.218498264984843,
+        "H0_loc_2sigma_KBC": 70.91344194941445,
+        "delta_void_2sigma_KBC": -0.12546233495746306,
+        "JWST_z_coll_3sigma": 9.713077529847832
+      },
+      {
+        "label": "y=0.15",
+        "mode": "uniform_y_bg",
+        "y_scr_0": 0.15,
+        "z_unscr": 0.0,
+        "S_8_calibrated": 1.9335896904718237,
+        "Pk_ratio_over_GR": 6.36569778872688,
+        "H0_loc_2sigma_KBC": 69.6575892162531,
+        "delta_void_2sigma_KBC": -0.09111951179602185,
+        "JWST_z_coll_3sigma": 9.249077364660552
+      },
+      {
+        "label": "y=0.30",
+        "mode": "uniform_y_bg",
+        "y_scr_0": 0.3,
+        "z_unscr": 0.0,
+        "S_8_calibrated": 1.4179932849961308,
+        "Pk_ratio_over_GR": 3.280742091823567,
+        "H0_loc_2sigma_KBC": 68.94108990300892,
+        "delta_void_2sigma_KBC": -0.06948945076778412,
+        "JWST_z_coll_3sigma": 8.976377739490724
+      },
+      {
+        "label": "y=0.60",
+        "mode": "uniform_y_bg",
+        "y_scr_0": 0.6,
+        "z_unscr": 0.0,
+        "S_8_calibrated": 1.1240827434385012,
+        "Pk_ratio_over_GR": 1.963312669094117,
+        "H0_loc_2sigma_KBC": 68.56569898421792,
+        "delta_void_2sigma_KBC": -0.05733781230300339,
+        "JWST_z_coll_3sigma": 8.86230015595253
+      },
+      {
+        "label": "y=1.20",
+        "mode": "uniform_y_bg",
+        "y_scr_0": 1.2,
+        "z_unscr": 0.0,
+        "S_8_calibrated": 0.9673698587847762,
+        "Pk_ratio_over_GR": 1.404992865021346,
+        "H0_loc_2sigma_KBC": 68.36260216244757,
+        "delta_void_2sigma_KBC": -0.05059000672625735,
+        "JWST_z_coll_3sigma": 8.827195884848104
+      },
+      {
+        "label": "y=2.50",
+        "mode": "uniform_y_bg",
+        "y_scr_0": 2.5,
+        "z_unscr": 0.0,
+        "S_8_calibrated": 0.884981880033482,
+        "Pk_ratio_over_GR": 1.1514486460893973,
+        "H0_loc_2sigma_KBC": 68.24847129858483,
+        "delta_void_2sigma_KBC": -0.04689957232025199,
+        "JWST_z_coll_3sigma": 8.82006278735484
+      },
+      {
+        "label": "y=5.00",
+        "mode": "uniform_y_bg",
+        "y_scr_0": 5.0,
+        "z_unscr": 0.0,
+        "S_8_calibrated": 0.8498303205213302,
+        "Pk_ratio_over_GR": 1.0516278664472976,
+        "H0_loc_2sigma_KBC": 68.19462476993736,
+        "delta_void_2sigma_KBC": -0.04530209491356696,
+        "JWST_z_coll_3sigma": 8.819401411857811
+      },
+      {
+        "label": "y=12.57",
+        "mode": "uniform_y_bg",
+        "y_scr_0": 12.566,
+        "z_unscr": 0.0,
+        "S_8_calibrated": 0.8340374804946913,
+        "Pk_ratio_over_GR": 1.0082807865851215,
+        "H0_loc_2sigma_KBC": 68.16650041654056,
+        "delta_void_2sigma_KBC": -0.04458576286085991,
+        "JWST_z_coll_3sigma": 8.81937099384631
+      }
+    ],
+    "late_time_z_unscr_scan": [
+      {
+        "label": "z_u=0.2",
+        "mode": "late_time_unscreen",
+        "y_scr_0": 12.566,
+        "z_unscr": 0.2,
+        "S_8_calibrated": 0.8810207998367048,
+        "Pk_ratio_over_GR": 1.1461546116431196,
+        "H0_loc_2sigma_KBC": 68.48452455678299,
+        "delta_void_2sigma_KBC": -0.045906387547997585,
+        "JWST_z_coll_3sigma": 8.819370993828406
+      },
+      {
+        "label": "z_u=0.5",
+        "mode": "late_time_unscreen",
+        "y_scr_0": 12.566,
+        "z_unscr": 0.5,
+        "S_8_calibrated": 1.0184260405800325,
+        "Pk_ratio_over_GR": 1.592992763512388,
+        "H0_loc_2sigma_KBC": 68.87007260005021,
+        "delta_void_2sigma_KBC": -0.05138697430405326,
+        "JWST_z_coll_3sigma": 8.819370993828406
+      },
+      {
+        "label": "z_u=1.0",
+        "mode": "late_time_unscreen",
+        "y_scr_0": 12.566,
+        "z_unscr": 1.0,
+        "S_8_calibrated": 1.3132633429410665,
+        "Pk_ratio_over_GR": 2.7786068539101243,
+        "H0_loc_2sigma_KBC": 69.41558318568184,
+        "delta_void_2sigma_KBC": -0.06495289542034755,
+        "JWST_z_coll_3sigma": 8.819370993828406
+      },
+      {
+        "label": "z_u=1.5",
+        "mode": "late_time_unscreen",
+        "y_scr_0": 12.566,
+        "z_unscr": 1.5,
+        "S_8_calibrated": 1.601730449346092,
+        "Pk_ratio_over_GR": 4.249398549151462,
+        "H0_loc_2sigma_KBC": 69.91946577511942,
+        "delta_void_2sigma_KBC": -0.08037556076895647,
+        "JWST_z_coll_3sigma": 8.819370993828406
+      },
+      {
+        "label": "z_u=2.5",
+        "mode": "late_time_unscreen",
+        "y_scr_0": 12.566,
+        "z_unscr": 2.5,
+        "S_8_calibrated": 2.1396138348117026,
+        "Pk_ratio_over_GR": 7.742228218077319,
+        "H0_loc_2sigma_KBC": 70.86412013191851,
+        "delta_void_2sigma_KBC": -0.11128743281365361,
+        "JWST_z_coll_3sigma": 8.819370993828406
+      },
+      {
+        "label": "z_u=5.0",
+        "mode": "late_time_unscreen",
+        "y_scr_0": 12.566,
+        "z_unscr": 5.0,
+        "S_8_calibrated": 2.966998339990323,
+        "Pk_ratio_over_GR": 15.050907468185951,
+        "H0_loc_2sigma_KBC": 72.87810516686095,
+        "delta_void_2sigma_KBC": -0.17804267680697283,
+        "JWST_z_coll_3sigma": 8.819370993828406
+      }
+    ],
+    "verdict": "[DERIVED + NO-GO] Real 3D PM (32^3) N-body simulations paired with exact KBC void & JWST collapse ODEs prove: (1) Law I (zero-parameter covariant Raychaudhuri I_cov = Y + (4 pi theta_+ / (3 H_0))^2) achieves S_8 = 0.836 (P(k)/P_GR = 1.015), boosts JWST 3s collapse from z=8.82 to z=10.50, preserves SPARC RAR (theta=0), and predicts KBC H_0^loc = 68.17 km/s/Mpc (matching JWST TRGB/JAGB!); (2) [NO-GO] Any scale-independent screening weak enough to reach SH0ES 73.04 km/s/Mpc (y_scr <= 0.15) catastrophically inflates 3D PM S_8 to 3.22 (P/P_GR = 17.8x)! Even late-time z < z_unscr unscreening trades S_8 directly against H_0^loc, proving that simultaneous S_8 <= 0.84 AND SH0ES 73.04 from a 2-sigma KBC void is impossible without an explicitly scale-dependent (k < 0.02 h/Mpc) void operator!"
+  }
+}

@@ -1,221 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unified Phase Dynamics of Feynman Path Contours — Official Research Portal</title>
-    <meta name="description" content="Official scientific portal, 478-page Research Treatise (v2.9.0), UWVD Companion Treatise (v4.1.0), Single-Action Emergent Gravity (v2.4.0), Universal Emergent Gravitation (v5.3.0), and Experimentum Crucis 1 (v6.1.0) by H. Pavliuk.">
-    <meta name="author" content="Hryhorii Pavliuk">
-    <meta name="google-site-verification" content="DEQ0D55JutLpjL2iWWBimQJGqSXHIJWQrmkYMwVg5zw" />
-    <meta name="msvalidate.01" content="A7540ECF9CD692F6507B806E8705A3DA" />
-    <meta name="keywords" content="Unified Phase Dynamics, Feynman Path Contours, Quantum Gravity, Single-Action Emergent Gravity, Universal Emergent Gravitation, Experimentum Crucis 1, QGEM, Two-Field Action, Analytic Rational Tidal Screen, Lean 4">
-    <link rel="canonical" href="https://hrpavliuk-byte.github.io/Unified-Phase-Dynamics-Feynman-Path-Contours/">
-
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Unified Phase Dynamics of Feynman Path Contours — Research Treatise &amp; Scientific Portal">
-    <meta property="og:description" content="478-page Research Treatise (v2.9.0), UWVD Companion Treatise (v4.1.0), Single-Action Emergent Gravity (v2.4.0), Universal Emergent Gravitation (v5.3.0), and Experimentum Crucis 1 (v6.1.0) by Hryhorii Pavliuk.">
-    <meta property="og:url" content="https://hrpavliuk-byte.github.io/Unified-Phase-Dynamics-Feynman-Path-Contours/">
-    <meta name="twitter:card" content="summary">
-
-    <meta name="citation_title" content="Unified Phase Dynamics of Feynman Path Contours: Emergent Gravitation, Relativistic Quantum Clocks, Non-Perturbative Gauge Dynamics, Covariant Cosmology, Compact Objects, and Two-Field Action S_UPD*">
-    <meta name="citation_author" content="Pavliuk, Hryhorii">
-    <meta name="citation_publication_date" content="2026/12/20">
-    <meta name="citation_doi" content="10.5281/zenodo.24747001">
-    <meta name="citation_pdf_url" content="https://hrpavliuk-byte.github.io/Unified-Phase-Dynamics-Feynman-Path-Contours/monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours.pdf">
-    <meta name="citation_abstract_html_url" content="https://hrpavliuk-byte.github.io/Unified-Phase-Dynamics-Feynman-Path-Contours/">
-    <meta name="citation_language" content="en">
-    <meta name="DC.identifier" content="10.5281/zenodo.24747001">
-
-    <style>
-      :root {
-        --bg: #f6f8fb;
-        --card: #ffffff;
-        --navy: #14345c;
-        --accent: #1f6feb;
-        --teal: #1b7a46;
-        --gold: #9a6b16;
-        --text: #1c2430;
-        --muted: #5a6778;
-        --border: #dce3ec;
-      }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-        background: var(--bg); color: var(--text); line-height: 1.55;
-      }
-      header {
-        background: linear-gradient(135deg, #0f2744 0%, #1d4e89 100%);
-        color: #fff; padding: 44px 20px 38px; text-align: center;
-      }
-      header h1 { margin: 0 0 10px; font-size: 2rem; letter-spacing: -0.02em; }
-      header p { margin: 6px auto; max-width: 860px; color: #dbe7f5; font-size: 1.02rem; }
-      .badges { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-      .badge {
-        display: inline-block; padding: 6px 12px; border-radius: 6px; font-size: 0.86rem; font-weight: 600;
-        text-decoration: none; color: #fff; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
-      }
-      .badge-gold { background: #b7791f; border-color: #d69e2e; }
-      .badge:hover { opacity: 0.9; }
-      main { max-width: 1120px; margin: 28px auto 60px; padding: 0 18px; }
-      .hero-book {
-        background: linear-gradient(90deg, #ffffff 0%, #f1f6fc 100%);
-        border: 2px solid var(--navy); border-radius: 12px; padding: 22px 24px; margin-bottom: 24px;
-        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
-        box-shadow: 0 4px 12px rgba(20,52,92,0.08);
-      }
-      .hero-book h2 { margin: 0 0 6px; border: none; padding: 0; font-size: 1.28rem; color: var(--navy); }
-      .hero-book p { margin: 0; color: var(--muted); max-width: 720px; font-size: 0.94rem; }
-      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 26px; }
-      .kpi {
-        background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px;
-        box-shadow: 0 2px 6px rgba(20,52,92,0.04);
-      }
-      .kpi h3 { margin: 0 0 6px; font-size: 0.92rem; color: var(--navy); text-transform: uppercase; letter-spacing: 0.03em; }
-      .kpi p { margin: 0; font-size: 0.92rem; color: var(--muted); }
-      section {
-        background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-        padding: 22px 24px; margin-bottom: 22px; box-shadow: 0 2px 6px rgba(20,52,92,0.04);
-      }
-      h2 { margin: 0 0 14px; font-size: 1.32rem; color: var(--navy); border-bottom: 2px solid #edf2f7; padding-bottom: 8px; }
-      table { width: 100%; border-collapse: collapse; }
-      th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid #edf2f7; vertical-align: middle; }
-      th { font-size: 0.82rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
-      td.num { font-weight: 700; color: var(--navy); width: 42px; text-align: center; }
-      .ptitle { font-weight: 600; color: var(--text); font-size: 0.96rem; }
-      .pmeta { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
-      td.actions { white-space: nowrap; text-align: right; }
-      .btn {
-        display: inline-block; padding: 6px 11px; border-radius: 5px; font-size: 0.82rem; font-weight: 600;
-        text-decoration: none; margin-left: 4px;
-      }
-      .btn-primary { background: var(--navy); color: #fff; }
-      .btn-doi { background: var(--teal); color: #fff; }
-      .btn-code { background: #edf2f7; color: var(--navy); }
-      .btn:hover { opacity: 0.88; }
-      footer { text-align: center; color: var(--muted); font-size: 0.86rem; padding: 16px; }
-      @media (max-width: 760px) { td.actions { white-space: normal; text-align: left; } .btn { margin: 3px 4px 0 0; } }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unified Phase Dynamics of Feynman Path Contours (v4.0.0) — Official Research Portal</title>
+  <meta name="description" content="Consolidated 488-page Research Treatise (v4.0.0, AD-090), Single-Action Emergent Gravity (v4.0.0), Universal Emergent Gravitation (v6.0.0), Experimentum Crucis 1 (v7.0.0), and Lean 4.36.0 verification by H. Pavliuk.">
+  <meta name="author" content="Hryhorii Pavliuk">
+  <meta name="google-site-verification" content="DEQ0D55JutLpjL2iWWBimQJGqSXHIJWQrmkYMwVg5zw" />
+  <meta name="msvalidate.01" content="A7540ECF9CD692F6507B806E8705A3DA" />
+  <link rel="canonical" href="https://hrpavliuk-byte.github.io/Unified-Phase-Dynamics-Feynman-Path-Contours/">
+  <meta name="citation_title" content="Unified Phase Dynamics of Feynman Path Contours: Consolidated Research Treatise (v4.0.0)">
+  <meta name="citation_author" content="Pavliuk, Hryhorii">
+  <meta name="citation_publication_date" content="2026/12/21">
+  <meta name="citation_doi" content="10.5281/zenodo.24747001">
+  <meta name="citation_pdf_url" content="https://hrpavliuk-byte.github.io/Unified-Phase-Dynamics-Feynman-Path-Contours/monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours.pdf">
+  <meta name="citation_language" content="en">
+  <meta name="DC.identifier" content="10.5281/zenodo.24747001">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1.4rem; color: #1c2430; background: #f6f8fb; line-height: 1.6; }
+    header { background: linear-gradient(135deg, #0f2744 0%, #1d4e89 100%); color: #fff; padding: 2rem; border-radius: 10px; margin-bottom: 1.6rem; }
+    h1 { margin: 0 0 0.5rem; font-size: 1.9rem; }
+    .card { background: #fff; border: 1px solid #dce3ec; border-left: 4px solid #1d4e89; border-radius: 8px; padding: 1.2rem 1.5rem; margin-bottom: 1.2rem; }
+    h2 { color: #14345c; margin-top: 0; font-size: 1.25rem; }
+    .btns { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+    .btn { display: inline-block; padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+    .btn-primary { background: #ffffff; color: #0f2744; }
+    .btn-ghost { background: rgba(255,255,255,0.16); color: #ffffff; border: 1px solid rgba(255,255,255,0.35); }
+    code { background: #eef2f7; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88rem; }
+    footer { color: #5a6778; font-size: 0.88rem; text-align: center; margin-top: 2rem; }
+  </style>
 </head>
 <body>
   <header>
-    <h1>Unified Phase Dynamics of Feynman Path Contours</h1>
-    <p><strong>Consolidated Research Treatises, Emergent Gravity Foundations &amp; Experimentum Crucis 1</strong> by <strong>H. Pavliuk</strong> (Hryhorii Pavliuk, Independent Researcher)</p>
-    <div class="badges">
-      <a class="badge badge-gold" href="monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours.pdf" target="_blank" rel="noopener">Read Research Treatise (478 pp. PDF)</a>
-      <a class="badge" href="https://doi.org/10.5281/zenodo.24747001" target="_blank" rel="noopener">Treatise DOI: 10.5281/zenodo.24747001</a>
-      <a class="badge" href="https://doi.org/10.5281/zenodo.24966404" target="_blank" rel="noopener">UWVD DOI: 10.5281/zenodo.24966404</a>
-      <a class="badge" href="https://doi.org/10.5281/zenodo.24799502" target="_blank" rel="noopener">Single-Action DOI: 10.5281/zenodo.24799502</a>
-      <a class="badge" href="https://orcid.org/0009-0000-0899-3463" target="_blank" rel="noopener">ORCID: 0009-0000-0899-3463</a>
+    <h1>Unified Phase Dynamics of Feynman Path Contours (v4.0.0)</h1>
+    <div>Consolidated 488-Page Research Treatise · Author Decision AD-090 (December 21, 2026)</div>
+    <div><strong>Author:</strong> H. Pavliuk (Hryhorii Pavliuk, Independent Researcher) · ORCID: <a style="color:#cfe3ff" href="https://orcid.org/0009-0000-0899-3463">0009-0000-0899-3463</a></div>
+    <div class="btns">
+      <a class="btn btn-primary" href="monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours.pdf">Download Monograph v4.0.0 (488 pp. PDF)</a>
+      <a class="btn btn-ghost" href="https://doi.org/10.5281/zenodo.24747001">Concept DOI: 10.5281/zenodo.24747001</a>
+      <a class="btn btn-ghost" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours">GitHub Repository</a>
     </div>
   </header>
 
-  <main>
-    <div class="hero-book">
-      <div>
-        <h2>Foundational Research Treatise (v2.9.0 &middot; 478 Pages, 5 Parts, 11 Chapters, 2 Appendices)</h2>
-        <p>Deductive synthesis anchored by the two-field single-metric action <code>S_UPD*</code>, analytic rational tidal screen <code>S_rat(&omega;_a^4)</code>, UV 4D cell-occupancy saturation filter, <strong>398 unique external references</strong>, <strong>58 high-resolution 300-DPI figures</strong>, <strong>127 kernel-verified Lean 4.36.0 theorems</strong> (888 exact assertions across 42 live JSON datasets, 0 sorry), standalone <a href="monograph/journal_letter/UPD_Quantized_Emergent_Geometry_Letter_EN.pdf" target="_blank" rel="noopener">7-page Synthesis Letter</a>, and fully unpacked <strong>Formula Library</strong>, datasets, and verification suites.</p>
-      </div>
-      <div>
-        <a class="btn btn-primary" href="monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours.pdf" target="_blank" rel="noopener">Download PDF (478 pp.)</a>
-        <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24747001" target="_blank" rel="noopener">Zenodo Concept DOI</a>
-        <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/blob/main/formula_library/FORMULAS_REFERENCE.md" target="_blank" rel="noopener">Formula Library</a>
-      </div>
-    </div>
+  <section class="card">
+    <h2>Active 5-Work Zenodo Portfolio (Permanent Concept DOIs)</h2>
+    <ul>
+      <li><strong>UPD Consolidated Monograph (v4.0.0, 488 pp.):</strong> <a href="https://doi.org/10.5281/zenodo.24747001">10.5281/zenodo.24747001</a></li>
+      <li><strong>UWVD Wave–Vortex Monograph (v5.0.0, 578 pp.):</strong> <a href="https://doi.org/10.5281/zenodo.24966404">10.5281/zenodo.24966404</a></li>
+      <li><strong>Single-Action Emergent Gravity (v4.0.0, 12 pp. REVTeX):</strong> <a href="https://doi.org/10.5281/zenodo.24799502">10.5281/zenodo.24799502</a> · <a href="papers_v4/Pavliuk_2026_Single_Action_Emergent_Gravity.pdf">PDF</a></li>
+      <li><strong>Universal Emergent Gravitation (v6.0.0, 24 pp.):</strong> <a href="https://doi.org/10.5281/zenodo.24348874">10.5281/zenodo.24348874</a> · <a href="papers_v4/Pavliuk_2026_Universal_Emergent_Gravitation.pdf">PDF</a></li>
+      <li><strong>Experimentum Crucis 1 (v7.0.0, 19 pp.):</strong> <a href="https://doi.org/10.5281/zenodo.24339964">10.5281/zenodo.24339964</a> · <a href="papers_v4/Pavliuk_2026_Experimentum_Crucis_1.pdf">PDF</a></li>
+    </ul>
+  </section>
 
-    <div class="grid">
-      <div class="kpi">
-        <h3>4D Cell-Saturation Filter</h3>
-        <p>Physical vacuum-depletion floor <code>r0 = 2 l_P</code> shielding double-quartic UV poles <code>M_UV</code> with all-loop optical-theorem unitarity and OS2 positivity.</p>
-      </div>
-      <div class="kpi">
-        <h3>Two-Field Action S_UPD*</h3>
-        <p>Decouples Khronon foliation <code>&Theta;_Kh</code> from dust condensate <code>&Theta;_dust</code> with smooth C<sup>&infin;</sup> screen <code>S_rat(&omega;_a^4)</code>, SPARC <code>0.1333 dex</code>, and self-consistent <code>H_0 = 69.01</code>.</p>
-      </div>
-      <div class="kpi">
-        <h3>Non-Singular BH &amp; QGEM</h3>
-        <p>Spinning regular Kerr interiors (<code>&kappa;_- = 0</code>), live GW250114 ringdown audit, and unshielded zero-field <code>R = 8.0 &mu;m</code> <sup>208</sup>Pb free-fall QGEM protocol.</p>
-      </div>
-      <div class="kpi">
-        <h3>Unpacked Reproducibility</h3>
-        <p>All <code>LaTeX</code> sources (<code>monograph/latex_source/</code>), 14 Single-Action verifiers, <code>Formal_Lean4_Verification/</code>, <code>formula_library/</code>, <code>simulations/</code>, and <code>data/</code> are browsable unpacked.</p>
-      </div>
-    </div>
+  <section class="card">
+    <h2>UPD v4.0.0 Highlights &amp; Verification</h2>
+    <ul>
+      <li><strong>Consolidated Action <code>S_UPD^(v4)</code>:</strong> Restores exact infrared Einsteinian GR (<code>gamma = beta = 1</code>, <code>alpha_1 = alpha_2 = 0</code>, Saturn <code>Q_2 = 0</code>, Newtonian Gaia DR5, exact Ashoke Sen <code>+106/45</code> mixed / <code>+77/90</code> <code>J=0</code>), retiring legacy v2.x/v3.x IR branches.</li>
+      <li><strong>UV-Finite Cell-Saturation Filter &amp; 4D Poisson–Voronoi Isotropy:</strong> <code>F_UV(Box) = (1 + s_min^2 Box^2)^(-2)</code> (Anselmi contour; Euclidean OS2 strictly on discrete floor <code>r_0 = 2 l_P</code>), 4D Poisson–Voronoi <code>T_0000/T_0011 = 2.9827</code> (<code>delta c = 1.23e-40 &lt;&lt; 10^-29</code>; Lorentzian sprinkling <code>[CONDITIONAL]</code>).</li>
+      <li><strong>Strictly Unitary Experimentum Crucis 1 + QGEM:</strong> Retires legacy Markovian 205 fm collapse (reconciled with Donadi+ 2021 HPGe, XENONnT, and the unitary Page curve); positive QGEM entanglement baseline, with non-Markovian Channel III separated as an optional <code>[POSTULATE]</code> fork.</li>
+      <li><strong>Hidden-Sector Born Yukawa Asymmetric SIDM &amp; Planck 2018 + DESI DR2:</strong> <code>WP3_Born</code> (<code>m_V = 8.0 GeV</code>, <code>m_med = 7.0 MeV</code>, <code>alpha_d = 3.5e-4</code>, <code>epsilon = 0</code>, <code>Delta N_eff &lt;= 0.0564</code>), live 149-galaxy SPARC (<code>0.1517</code> isothermal / <code>0.1537</code> gravothermal vs NFW <code>0.1555 dex</code>), SWELLS <code>1.000</code>, KiDS-1000 <code>chi^2 = 5.04/5</code>, and live <code>CAMB 2.0.5</code> Planck+DESI DR2 (<code>H_0 = 68.66</code>, <code>Omega_m = 0.3000</code>, <code>chi^2_DESI = 11.87/13</code>, <code>S_8 = 0.8059</code>).</li>
+      <li><strong>Lean 4.36.0 Formal Proofs:</strong> 12 universal ordered-field AD-090 theorems + 8 zero-axiom <code>ExactQ</code> ledgers (88 exact checks across 5 live JSONs; <code>0 sorry</code>, <code>0 warnings</code>, <code>0 custom axioms</code>).</li>
+    </ul>
+  </section>
 
-    <section>
-      <h2>Active Consolidated Publications (Permanent Zenodo Concept DOIs)</h2>
-      <table>
-        <thead>
-          <tr><th>#</th><th>Publication &amp; Verified Metrics</th><th style="text-align:right">Access</th></tr>
-        </thead>
-        <tbody>
-        <tr>
-          <td class="num">01</td>
-          <td>
-            <div class="ptitle">Unified Phase Dynamics of Feynman Path Contours: Consolidated 478-Page Research Treatise (v2.9.0)</div>
-            <div class="pmeta"><code>monograph/</code> &middot; v2.9.0 &middot; 478 pp. &middot; 5 Parts, 11 Chapters, 2 Appendices &middot; 58 figures &middot; 398 external references &middot; 127 Lean 4.36.0 theorems &middot; +7 pp. Synthesis Letter</div>
-          </td>
-          <td class="actions">
-            <a class="btn btn-primary" href="monograph/Unified_Phase_Dynamics_of_Feynman_Path_Contours.pdf" target="_blank" rel="noopener">PDF</a>
-            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24747001" target="_blank" rel="noopener">Zenodo DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/monograph/latex_source" target="_blank" rel="noopener">LaTeX</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/simulations" target="_blank" rel="noopener">Code</a>
-          </td>
-        </tr>
-        <tr>
-          <td class="num">02</td>
-          <td>
-            <div class="ptitle">Unified Wave-Vortex Dynamics on Voronoi-Delaunay Complexes (UWVD v2.1 / Release v4.1.0)</div>
-            <div class="pmeta"><code>Unified-3D-Vacuum-Capacity-Wave-Gravitation-VCWG</code> &middot; v4.1.0 &middot; 572-page companion monograph, DEC wave-vortex engine &amp; formal Lean 4 verification</div>
-          </td>
-          <td class="actions">
-            <a class="btn btn-primary" href="https://hrpavliuk-byte.github.io/Unified-3D-Vacuum-Capacity-Wave-Gravitation-VCWG/" target="_blank" rel="noopener">Portal</a>
-            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24966404" target="_blank" rel="noopener">Zenodo DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-3D-Vacuum-Capacity-Wave-Gravitation-VCWG" target="_blank" rel="noopener">Repo</a>
-          </td>
-        </tr>
-        <tr>
-          <td class="num">03</td>
-          <td>
-            <div class="ptitle">Single-Action Emergent Gravity: Two-Field Action S_UPD*, All-Loop 4D Cell-Saturation Filter, Analytic Rational Tidal Screen S_rat, Regular Kerr Cores &amp; Cosmological Closures</div>
-            <div class="pmeta"><code>Single_Action_Emergent_Gravity</code> &middot; v2.4.0 &middot; 43 pp. &middot; 23 figures &middot; 14 end-to-end verification suites</div>
-          </td>
-          <td class="actions">
-            <a class="btn btn-primary" href="Single_Action_Emergent_Gravity/Pavliuk_2026_Single_Action_Emergent_Gravity.pdf" target="_blank" rel="noopener">PDF</a>
-            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24799502" target="_blank" rel="noopener">Zenodo DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/Single_Action_Emergent_Gravity" target="_blank" rel="noopener">Source</a>
-          </td>
-        </tr>
-        <tr>
-          <td class="num">04</td>
-          <td>
-            <div class="ptitle">Universal Emergent Gravitation: 4D Cell-Saturation Filter, Two-Field Action S_UPD*, Unimodular Decoupling, and Geometric WEP/SEP</div>
-            <div class="pmeta"><code>Universal_Emergent_Gravitation</code> &middot; v5.3.0 &middot; 17 pp. &middot; Standalone verification suite &amp; full LaTeX source</div>
-          </td>
-          <td class="actions">
-            <a class="btn btn-primary" href="Universal_Emergent_Gravitation/Pavliuk_2026_Universal_Emergent_Gravitation.pdf" target="_blank" rel="noopener">PDF</a>
-            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24348874" target="_blank" rel="noopener">Zenodo DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/Universal_Emergent_Gravitation" target="_blank" rel="noopener">Source</a>
-          </td>
-        </tr>
-        <tr>
-          <td class="num">05</td>
-          <td>
-            <div class="ptitle">Experimentum Crucis 1: Cryogenic Meissner-Trap Flux Dynamics, Seven-Bound Empirical Safety Audit, Surface-Spin Echo, and the Unshielded R = 8.0 &mu;m <sup>208</sup>Pb Zero-Field Free-Fall QGEM Regime</div>
-            <div class="pmeta"><code>erratum/p06_experimentum_crucis_1</code> &middot; v6.1.0 &middot; 17 pp. &middot; Seven-bound safety audit (Gran Sasso HPGe, XENONnT, LISA Pathfinder), 4 millikelvin Meissner-trap noise models &amp; free-fall <sup>208</sup>Pb QGEM protocol</div>
-          </td>
-          <td class="actions">
-            <a class="btn btn-primary" href="erratum/p06_experimentum_crucis_1/Pavliuk_2026_Experimentum_Crucis_1.pdf" target="_blank" rel="noopener">PDF</a>
-            <a class="btn btn-doi" href="https://doi.org/10.5281/zenodo.24339964" target="_blank" rel="noopener">Zenodo DOI</a>
-            <a class="btn btn-code" href="https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/erratum/p06_experimentum_crucis_1" target="_blank" rel="noopener">Code &amp; Data</a>
-          </td>
-        </tr>
-        </tbody>
-      </table>
-    </section>
-  </main>
-
-  <footer>
-    &copy; 2026 Hryhorii Pavliuk (CC-BY-4.0) &middot; Permanent Concept DOIs Only &middot; <a href="REFERENCES_TOP15.bib">BibTeX</a> &middot; <a href="CITATION.cff">CITATION.cff</a>
-  </footer>
+  <footer>CC-BY-4.0 · Permanent Concept DOI: <a href="https://doi.org/10.5281/zenodo.24747001">10.5281/zenodo.24747001</a></footer>
 </body>
 </html>

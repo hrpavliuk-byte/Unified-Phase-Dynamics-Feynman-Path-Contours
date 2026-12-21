@@ -1,0 +1,77 @@
+{
+  "paper": "p14_s8_cosmic_shear",
+  "version": "4.1.0-B4",
+  "concept_doi": "10.5281/zenodo.24334556",
+  "author": "H. Pavliuk (ORCID: 0009-0000-0899-3463)",
+  "linear_growth_k0p1": {
+    "f0_GR": 0.5223499402177136,
+    "f0_ModelF": 0.5223735151401231,
+    "rel_diff_D0": 3.351074720604077e-06,
+    "rel_diff_f0": 4.5132430568723444e-05,
+    "f_z0p51_ModelF": 0.7602908996146613,
+    "D_ratio_z0p51": 0.7664817166476079,
+    "cs_bg_z0_kms": 35.6,
+    "k_J_z0_hMpc": 1.7575831697708604,
+    "Phi_chi_over_PhiN_z0": 0.00047331851926905746
+  },
+  "nonlinear_halo_model_s8": {
+    "camb_version": "2.0.5",
+    "sigma8_lin_z0": 0.8063097158688433,
+    "S8_lin_Branch4": 0.819638052131129,
+    "fsig8_z0p51_Branch4": 0.4701709877418232,
+    "log10_M_thr_Msun": 13.07210986154922,
+    "M_thr_Msun": 11806192538973.066,
+    "k_J_zWL_hMpc": 2.88490971810777,
+    "S8_WL_ModelF_Jeans": 0.7826412073367816,
+    "S8_WL_band_k0p30": 0.794421847212207,
+    "S8_WL_band_k0p70": 0.7686777366485731,
+    "S8_WL_Unscreened_FAIL": 1.5926193608632317,
+    "ratio_P_at_k0p1": 0.9929991174632948,
+    "ratio_P_at_k0p5": 0.9132875806657283,
+    "ratio_P_at_k1p0": 0.8435594659690172,
+    "ratio_P_at_k2p0": 0.8024938231783909,
+    "k_J_z3_hMpc": 37.69274749629074,
+    "LyA_k_half_z3_hMpc": 138.20130582811038,
+    "LyA_margin_over_Irsic": 3.221475660328913
+  },
+  "out_of_sample_planck_locked_and_sdss_dr16": {
+    "protocol": "OUT_OF_SAMPLE (Planck 2018 background locked H0=67.36, Om=0.3152; 0 lensing or RSD parameters fitted)",
+    "provenance_note": "c_s0 = 500 km/s [POSTULATE] (P08), alpha_theta = 0.10 [POSTULATE] (P11), tau_rel = 7.38 Gyr [POSTULATE] (P11/P15); none fitted to KiDS/DES/HSC S_8 or SDSS DR16. EPS z_form and weak-lensing k-window follow P14 [MODEL].",
+    "S8_lin_Planck18": 0.8314074746695306,
+    "S8_WL_ModelF_PlanckLocked": 0.7944128814706867,
+    "pulls_PlanckLocked_sigma": {
+      "DES_Y3": 1.0831106747462733,
+      "KiDS_1000": 1.4755367279452776,
+      "HSC_Y3": 0.7474376903143133,
+      "KiDS_Legacy25": -1.0293559264656638
+    },
+    "SDSS_DR16_fullcov_12pts_PlanckLocked": {
+      "chi2_total_12": 16.622618949478284,
+      "chi2_LRG_9": 5.822024352898807,
+      "chi2_QSO_3": 10.800594596579476,
+      "chi2_fsig8_4": 4.413038593060807
+    },
+    "SDSS_DR16_fullcov_12pts_Branch4Canonical": {
+      "chi2_total_12": 15.789458732716787,
+      "chi2_LRG_9": 5.266668230413217,
+      "chi2_QSO_3": 10.52279050230357,
+      "chi2_fsig8_4": 4.617733998383741
+    }
+  },
+  "observations_reference": {
+    "Planck2018_S8": 0.832,
+    "Planck2018_err": 0.013,
+    "KiDS1000_S8": 0.759,
+    "KiDS1000_err": 0.024,
+    "DES_Y3_S8": 0.776,
+    "DES_Y3_err": 0.017,
+    "HSC_Y3_S8": 0.769,
+    "HSC_Y3_err": 0.034,
+    "KiDSLegacy25_S8": 0.815,
+    "KiDSLegacy25_err": 0.02,
+    "BOSS_fsig8_z0p51": 0.458,
+    "BOSS_fsig8_err": 0.038,
+    "Irsic17_LyA_k_half_min": 42.9
+  },
+  "macros_count": 42
+}

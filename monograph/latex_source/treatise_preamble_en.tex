@@ -1,3 +1,8 @@
+% ==============================================================================
+% TREATISE PREAMBLE — COMPREHENSIVE ACADEMIC MONOGRAPH (ENGLISH MASTER)
+% Classic textbook/treatise typography (Cambridge / Princeton physics style).
+% Zero inline epistemic badges, zero report-banner clutter, zero version tags.
+% ==============================================================================
 \usepackage[no-math]{fontspec}
 \setmainfont{Times New Roman}[Ligatures=TeX]
 \setsansfont{Arial}[Ligatures=TeX]
@@ -19,8 +24,9 @@
 \usepackage[most]{tcolorbox}
 \usepackage{hyperref}
 
-\graphicspath{{figures/}}
+\graphicspath{{figures/}{../figures/}{../../flagship_paper_prd/v2_3_0/figures/}}
 
+% --- Restrained Academic Palette (Classic Navy, Muted Gold, Charcoal Slate) ---
 \definecolor{updNavy}{HTML}{122C4F}
 \definecolor{updGold}{HTML}{9E7018}
 \definecolor{updSlate}{HTML}{4A596A}
@@ -37,6 +43,7 @@
   pdfauthor={Hryhorii Pavliuk}
 }
 
+% --- Classic Book Typography & Equation Sizing ---
 \setlength{\parskip}{0.38em}
 \setlength{\parindent}{1.4em}
 \renewcommand{\baselinestretch}{1.15}
@@ -47,11 +54,13 @@
 \AtBeginEnvironment{multline}{\small}
 \AtBeginEnvironment{gather}{\small}
 
+% Keep headings together with following text
 \let\updOrigSection\section
 \renewcommand{\section}{\Needspace{10\baselineskip}\updOrigSection}
 \let\updOrigSubsection\subsection
 \renewcommand{\subsection}{\Needspace{6\baselineskip}\updOrigSubsection}
 
+% --- Part, Chapter & Section Styling ---
 \titleformat{\part}[display]
   {\centering\normalfont\bfseries\color{updNavy}}
   {\Large\scshape\color{updGold}\partname~\thepart\\[0.6em]{\color{updGold}\rule{0.35\textwidth}{1.2pt}}}
@@ -80,6 +89,7 @@
   {\normalfont\normalsize\bfseries\color{updNavy}}
   {\thesubsubsection}{0.5em}{}
 
+% --- Running Headers & Footers ---
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\scshape\color{updSlate}\nouppercase{\leftmark}}
@@ -92,6 +102,7 @@
   \renewcommand{\headrulewidth}{0pt}
 }
 
+% --- Understated Academic Left-Rule Environments (NO report banners / NO badges) ---
 \newtcolorbox{keyresult}[1]{
   breakable, enhanced,
   colback=updBoxBg, colframe=updNavy,
@@ -125,6 +136,7 @@
   attach title to upper={\par\vspace{3pt}}
 }
 
+% --- Classic amsthm Theorem Environments ---
 \newtheorem{theorem}{Theorem}[chapter]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{result}[theorem]{Result}

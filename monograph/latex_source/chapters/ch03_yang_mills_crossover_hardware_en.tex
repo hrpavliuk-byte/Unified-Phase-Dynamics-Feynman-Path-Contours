@@ -1,3 +1,8 @@
+% ==============================================================================
+% CHAPTER 3 (ENGLISH TREATISE EDITION)
+% Non-Perturbative 4D/3D SU(3)_c Yang-Mills Dynamics, Voronoi-Delaunay Complexes,
+% the Open Crossover Window, Glueball Spectroscopy, and Truncated Quantum Hardware
+% ==============================================================================
 \chapter[Non-Perturbative \texorpdfstring{$SU(3)_c$}{SU(3)\_c} Yang--Mills, Crossover Window, and Quantum Hardware]{Non-Perturbative $SU(3)_c$ Yang--Mills Dynamics, Voronoi--Delaunay Complexes, the Open Crossover Window, and Truncated Quantum Hardware Benchmarks}
 \label{ch:yang_mills_hardware}
 
@@ -10,6 +15,7 @@ The structural subtlety of four-dimensional pure Yang--Mills theory does not res
 
 This chapter develops the complete non-perturbative $SU(3)_c$ architecture of Unified Phase Dynamics in the spirit of a mathematical physics treatise, maintaining an unambiguous separation between rigorously established finite-cutoff theorems, approximate real-space renormalization schemes, finite-volume Monte Carlo audits, phenomenological glueball models, truncated superconducting quantum-hardware benchmarks, and the single continuum analytical lemma that remains explicitly open. Section~\ref{sec:ch3_measure_os2} establishes gravitational decoupling, audits continuum ultraviolet regulators against reflection positivity via contour integration, constructs the local lattice heat-kernel probability measure on compact gauge-orbit space, and proves the conditional spectral-gap theorem from reflection positivity and the Wilson area law. Section~\ref{sec:ch3_floor_crossover} contrasts approximate finite-step blocking from the physical ultraviolet coherence floor $a_{\min} = r_0 = 2\ell_P$ with a quantitative dissection of the open crossover window---combining Koteck\'y--Preiss cluster bounds, heuristic Ba\l{}aban Peierls thresholds, and a fresh independent four-dimensional $SU(3)$ Wilson-action heat-bath Monte Carlo scaling audit on $4^4$ and $6^4$ lattices. Section~\ref{sec:ch3_vortices_glueballs} derives the $\mathbb{Z}_3$ center-vortex area law and asymptotic adjoint screening, quantizes the relativistic closed Nambu--Goto wave ring for the scalar glueball ground state, analyzes finite-core L\"uscher regularization and the two-sided phenomenological mass-gap bracket, solves the two-gluon Casimir-scaling Salpeter equation for excited states ($2^{++}, 0^{-+}, 0^{++*}$), and evaluates the zero-free-parameter two-loop renormalization-group scale bridge. Section~\ref{sec:ch3_voronoi} constructs the four-dimensional foliated $T^3 \times S^1$ and three-dimensional Hamiltonian Voronoi--Delaunay gauge complexes, establishing local gauge invariance, the discrete non-Abelian Bianchi identity, and reflection positivity across mid-link reflection hyperplanes while quantifying two orders of magnitude of rotational $SO(4)$ and $SO(3)$ anisotropy suppression. Finally, Section~\ref{sec:ch3_ibm_hardware} presents a complete methodological audit of live executions on 156-qubit IBM Heron~r2 superconducting processors, treating them solely as hardware benchmarks of truncated few-plaquette Kogut--Susskind models and analytical circuit encodings while quantifying incoherent noise, Hilbert-space truncation, and finite-size systematics.
 
+% ==============================================================================
 \section{Gravity Decoupling, Loop-Space Measure, and Reflection Positivity}
 \label{sec:ch3_measure_os2}
 
@@ -189,6 +195,7 @@ Lattice heat kernel $K_\beta(U_{\partial p})$ ($\beta = 6.0$) & Local $a > 0$ & 
 \end{tabular}}
 \end{table}
 
+% ==============================================================================
 \section{Physical UV Floor, Crossover-Window Renormalization, and Independent Monte Carlo Audit}
 \label{sec:ch3_floor_crossover}
 
@@ -407,6 +414,7 @@ Uniform-in-$a$ continuum crossover $\mathcal{L}_{\mathrm{cross}}$ & Gap across $
 \end{tabular}}
 \end{table}
 
+% ==============================================================================
 \section{Center-Vortex Condensation, Glueball Quantization, and RG Scale Bridge}
 \label{sec:ch3_vortices_glueballs}
 
@@ -630,6 +638,7 @@ Running upward via Eq.~\eqref{eq:ch3_rg_exact} to the canonical fakeon scale $M_
   \label{fig:ch3_p02}
 \end{figure}
 
+% ==============================================================================
 \section{Foliated 4D and Hamiltonian 3D Voronoi--Delaunay Gauge Complexes}
 \label{sec:ch3_voronoi}
 
@@ -904,6 +913,7 @@ Zero-VEV Spin-2 ($2^{++}$) / Macro-rhombus & Not certified / 39 (FP64) & $2^{++}
 
 \FloatBarrier
 
+% ==============================================================================
 \section{Truncated Gauge Benchmarks on 156-Qubit IBM Heron r2 Hardware}
 \label{sec:ch3_ibm_hardware}
 
@@ -1010,6 +1020,7 @@ Processor & Job ID & Circuits $\times$ Shots & Headline Audited Metric & Benchma
 
 \FloatBarrier
 
+% ==============================================================================
 \section{Chapter Synthesis}
 \label{sec:ch3_synthesis}
 

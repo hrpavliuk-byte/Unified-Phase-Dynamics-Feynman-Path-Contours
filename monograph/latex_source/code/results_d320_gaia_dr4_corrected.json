@@ -1,0 +1,561 @@
+{
+  "n_unique_stars": 1008830,
+  "n_purged_nss_accel": 3182,
+  "bg_5shift_total": 22,
+  "bg_expected_per_sky": 4.4,
+  "rv_perspective_crosscheck_vs_exact_3d": {
+    "median_abs_rel_diff": 5.000979630409574e-10,
+    "p95_abs_rel_diff": 5.73651663726693e-08,
+    "max_abs_rel_diff": 4.9336894280882504e-05
+  },
+  "golden": {
+    "N_total": 6947,
+    "N_anchor": 3407,
+    "N_interm_2_5p5": 1926,
+    "N_wide_5p5_32": 1325,
+    "anc_med": 0.522024,
+    "anc_err": 0.007252,
+    "anchor_frac_err": 0.013893,
+    "bins": [
+      {
+        "lo": 0.5,
+        "hi": 1.0,
+        "s_med": 0.76,
+        "N": 1456,
+        "bg_exp": 0.0,
+        "gamma_obs": 0.9945,
+        "gamma_err": 0.0254,
+        "gamma_pure": 1.0,
+        "gamma_fixed_tidal": 1.0,
+        "gamma_khronon": 1.0
+      },
+      {
+        "lo": 1.0,
+        "hi": 2.0,
+        "s_med": 1.39,
+        "N": 1951,
+        "bg_exp": 0.0,
+        "gamma_obs": 1.0018,
+        "gamma_err": 0.0224,
+        "gamma_pure": 1.0008,
+        "gamma_fixed_tidal": 1.0,
+        "gamma_khronon": 1.0
+      },
+      {
+        "lo": 2.0,
+        "hi": 3.5,
+        "s_med": 2.62,
+        "N": 1193,
+        "bg_exp": 0.0,
+        "gamma_obs": 1.0171,
+        "gamma_err": 0.0222,
+        "gamma_pure": 1.0136,
+        "gamma_fixed_tidal": 1.0,
+        "gamma_khronon": 1.0
+      },
+      {
+        "lo": 3.5,
+        "hi": 5.5,
+        "s_med": 4.26,
+        "N": 733,
+        "bg_exp": 0.0,
+        "gamma_obs": 0.9935,
+        "gamma_err": 0.0365,
+        "gamma_pure": 1.0524,
+        "gamma_fixed_tidal": 1.0,
+        "gamma_khronon": 1.0
+      },
+      {
+        "lo": 5.5,
+        "hi": 8.5,
+        "s_med": 6.78,
+        "N": 509,
+        "bg_exp": 0.0,
+        "gamma_obs": 1.0622,
+        "gamma_err": 0.037,
+        "gamma_pure": 1.1221,
+        "gamma_fixed_tidal": 1.0,
+        "gamma_khronon": 1.0215
+      },
+      {
+        "lo": 8.5,
+        "hi": 13.0,
+        "s_med": 10.48,
+        "N": 357,
+        "bg_exp": 0.8,
+        "gamma_obs": 1.0694,
+        "gamma_err": 0.0415,
+        "gamma_pure": 1.1466,
+        "gamma_fixed_tidal": 1.0011,
+        "gamma_khronon": 1.0931
+      },
+      {
+        "lo": 13.0,
+        "hi": 20.0,
+        "s_med": 15.59,
+        "N": 243,
+        "bg_exp": 0.6,
+        "gamma_obs": 1.0862,
+        "gamma_err": 0.0592,
+        "gamma_pure": 1.1483,
+        "gamma_fixed_tidal": 1.0355,
+        "gamma_khronon": 1.1295
+      },
+      {
+        "lo": 20.0,
+        "hi": 32.0,
+        "s_med": 25.05,
+        "N": 216,
+        "bg_exp": 1.0,
+        "gamma_obs": 1.1446,
+        "gamma_err": 0.0652,
+        "gamma_pure": 1.1486,
+        "gamma_fixed_tidal": 1.1058,
+        "gamma_khronon": 1.1438
+      }
+    ],
+    "chi2_5bins": {
+      "Newton": {
+        "chi2_diag": 12.69,
+        "chi2_cov": 10.65,
+        "p_cov": 0.0588
+      },
+      "Pure_QD": {
+        "chi2_diag": 9.79,
+        "chi2_cov": 7.34,
+        "p_cov": 0.1965
+      },
+      "Fixed_Tidal": {
+        "chi2_diag": 6.65,
+        "chi2_cov": 5.72,
+        "p_cov": 0.3343
+      },
+      "Khronon": {
+        "chi2_diag": 2.1,
+        "chi2_cov": 2.42,
+        "p_cov": 0.788
+      }
+    },
+    "pooled": {
+      "5.5-13": {
+        "N": 866,
+        "gamma_obs": 1.0647,
+        "gamma_err": 0.0304,
+        "pull_Newton": 2.13,
+        "pull_Pure": -2.51,
+        "pull_FixedTidal": 2.13,
+        "pull_Khronon": 0.51
+      },
+      "13-32": {
+        "N": 459,
+        "gamma_obs": 1.1012,
+        "gamma_err": 0.0461,
+        "pull_Newton": 2.2,
+        "pull_Pure": -1.03,
+        "pull_FixedTidal": 0.71,
+        "pull_Khronon": -0.8
+      },
+      "18-35": {
+        "N": 278,
+        "gamma_obs": 1.1321,
+        "gamma_err": 0.0585,
+        "pull_Newton": 2.26,
+        "pull_Pure": -0.28,
+        "pull_FixedTidal": 0.45,
+        "pull_Khronon": -0.2
+      },
+      "20-32": {
+        "N": 216,
+        "gamma_obs": 1.1446,
+        "gamma_err": 0.0644,
+        "pull_Newton": 2.24,
+        "pull_Pure": -0.06,
+        "pull_FixedTidal": 0.6,
+        "pull_Khronon": 0.01
+      },
+      "5.5-32": {
+        "N": 1325,
+        "gamma_obs": 1.0746,
+        "gamma_err": 0.029,
+        "pull_Newton": 2.57,
+        "pull_Pure": -2.48,
+        "pull_FixedTidal": 2.55,
+        "pull_Khronon": -0.51
+      }
+    },
+    "splits": {
+      "d_lt_150": {
+        "N_wide": 566,
+        "gamma": 1.1004,
+        "err": 0.0466,
+        "pull_Newton": 2.16
+      },
+      "d_ge_150": {
+        "N_wide": 759,
+        "gamma": 1.0568,
+        "err": 0.0339,
+        "pull_Newton": 1.68
+      },
+      "high_b": {
+        "N_wide": 710,
+        "gamma": 1.1199,
+        "err": 0.0365,
+        "pull_Newton": 3.29
+      },
+      "low_b": {
+        "N_wide": 615,
+        "gamma": 1.0443,
+        "err": 0.0347,
+        "pull_Newton": 1.28
+      },
+      "low_M": {
+        "N_wide": 642,
+        "gamma": 1.0703,
+        "err": 0.0471,
+        "pull_Newton": 1.49
+      },
+      "high_M": {
+        "N_wide": 683,
+        "gamma": 1.0724,
+        "err": 0.0356,
+        "pull_Newton": 2.04
+      }
+    }
+  },
+  "diamond": {
+    "N_total": 6843,
+    "N_anchor": 3395,
+    "N_interm_2_5p5": 1913,
+    "N_wide_5p5_32": 1246,
+    "anc_med": 0.5225,
+    "anc_err": 0.0071,
+    "anchor_frac_err": 0.013589,
+    "bins": [
+      {
+        "lo": 0.5,
+        "hi": 1.0,
+        "s_med": 0.76,
+        "N": 1452,
+        "bg_exp": 0.0,
+        "gamma_obs": 0.9952,
+        "gamma_err": 0.0257,
+        "gamma_pure": 1.0,
+        "gamma_fixed_tidal": 1.0,
+        "gamma_khronon": 1.0
+      },
+      {
+        "lo": 1.0,
+        "hi": 2.0,
+        "s_med": 1.39,
+        "N": 1943,
+        "bg_exp": 0.0,
+        "gamma_obs": 1.0015,
+        "gamma_err": 0.0221,
+        "gamma_pure": 1.0008,
+        "gamma_fixed_tidal": 1.0,
+        "gamma_khronon": 1.0
+      },
+      {
+        "lo": 2.0,
+        "hi": 3.5,
+        "s_med": 2.62,
+        "N": 1185,
+        "bg_exp": 0.0,
+        "gamma_obs": 1.0164,
+        "gamma_err": 0.0223,
+        "gamma_pure": 1.0136,
+        "gamma_fixed_tidal": 1.0,
+        "gamma_khronon": 1.0
+      },
+      {
+        "lo": 3.5,
+        "hi": 5.5,
+        "s_med": 4.26,
+        "N": 728,
+        "bg_exp": 0.0,
+        "gamma_obs": 0.992,
+        "gamma_err": 0.0374,
+        "gamma_pure": 1.0525,
+        "gamma_fixed_tidal": 1.0,
+        "gamma_khronon": 1.0
+      },
+      {
+        "lo": 5.5,
+        "hi": 8.5,
+        "s_med": 6.79,
+        "N": 477,
+        "bg_exp": 0.0,
+        "gamma_obs": 1.0612,
+        "gamma_err": 0.0392,
+        "gamma_pure": 1.1232,
+        "gamma_fixed_tidal": 1.0,
+        "gamma_khronon": 1.0219
+      },
+      {
+        "lo": 8.5,
+        "hi": 13.0,
+        "s_med": 10.5,
+        "N": 339,
+        "bg_exp": 0.8,
+        "gamma_obs": 1.0636,
+        "gamma_err": 0.0429,
+        "gamma_pure": 1.1467,
+        "gamma_fixed_tidal": 1.0012,
+        "gamma_khronon": 1.0934
+      },
+      {
+        "lo": 13.0,
+        "hi": 20.0,
+        "s_med": 15.57,
+        "N": 226,
+        "bg_exp": 0.6,
+        "gamma_obs": 1.0569,
+        "gamma_err": 0.0645,
+        "gamma_pure": 1.1483,
+        "gamma_fixed_tidal": 1.0358,
+        "gamma_khronon": 1.1295
+      },
+      {
+        "lo": 20.0,
+        "hi": 32.0,
+        "s_med": 25.07,
+        "N": 204,
+        "bg_exp": 1.0,
+        "gamma_obs": 1.1507,
+        "gamma_err": 0.0667,
+        "gamma_pure": 1.1486,
+        "gamma_fixed_tidal": 1.1058,
+        "gamma_khronon": 1.1438
+      }
+    ],
+    "chi2_5bins": {
+      "Newton": {
+        "chi2_diag": 10.56,
+        "chi2_cov": 9.22,
+        "p_cov": 0.1007
+      },
+      "Pure_QD": {
+        "chi2_diag": 10.88,
+        "chi2_cov": 8.51,
+        "p_cov": 0.1304
+      },
+      "Fixed_Tidal": {
+        "chi2_diag": 5.16,
+        "chi2_cov": 4.63,
+        "p_cov": 0.4623
+      },
+      "Khronon": {
+        "chi2_diag": 2.81,
+        "chi2_cov": 3.08,
+        "p_cov": 0.6869
+      }
+    },
+    "pooled": {
+      "5.5-13": {
+        "N": 816,
+        "gamma_obs": 1.0619,
+        "gamma_err": 0.0309,
+        "pull_Newton": 2.01,
+        "pull_Pure": -2.57,
+        "pull_FixedTidal": 2.01,
+        "pull_Khronon": 0.36
+      },
+      "13-32": {
+        "N": 430,
+        "gamma_obs": 1.0852,
+        "gamma_err": 0.0462,
+        "pull_Newton": 1.84,
+        "pull_Pure": -1.37,
+        "pull_FixedTidal": 0.31,
+        "pull_Khronon": -1.15
+      },
+      "18-35": {
+        "N": 266,
+        "gamma_obs": 1.1359,
+        "gamma_err": 0.0583,
+        "pull_Newton": 2.33,
+        "pull_Pure": -0.22,
+        "pull_FixedTidal": 0.52,
+        "pull_Khronon": -0.14
+      },
+      "20-32": {
+        "N": 204,
+        "gamma_obs": 1.1507,
+        "gamma_err": 0.068,
+        "pull_Newton": 2.22,
+        "pull_Pure": 0.03,
+        "pull_FixedTidal": 0.66,
+        "pull_Khronon": 0.1
+      },
+      "5.5-32": {
+        "N": 1246,
+        "gamma_obs": 1.0689,
+        "gamma_err": 0.0274,
+        "pull_Newton": 2.51,
+        "pull_Pure": -2.83,
+        "pull_FixedTidal": 2.48,
+        "pull_Khronon": -0.76
+      }
+    },
+    "splits": {
+      "d_lt_150": {
+        "N_wide": 534,
+        "gamma": 1.1098,
+        "err": 0.0478,
+        "pull_Newton": 2.29
+      },
+      "d_ge_150": {
+        "N_wide": 712,
+        "gamma": 1.042,
+        "err": 0.0329,
+        "pull_Newton": 1.28
+      },
+      "high_b": {
+        "N_wide": 688,
+        "gamma": 1.1199,
+        "err": 0.037,
+        "pull_Newton": 3.24
+      },
+      "low_b": {
+        "N_wide": 558,
+        "gamma": 1.0301,
+        "err": 0.04,
+        "pull_Newton": 0.75
+      },
+      "low_M": {
+        "N_wide": 616,
+        "gamma": 1.0546,
+        "err": 0.043,
+        "pull_Newton": 1.27
+      },
+      "high_M": {
+        "N_wide": 630,
+        "gamma": 1.0751,
+        "err": 0.0353,
+        "pull_Newton": 2.13
+      }
+    }
+  },
+  "diamond_omega_fit_cov": {
+    "omega_best": 5.744454415509818e-13,
+    "omega_lo68": 3.207494041947223e-13,
+    "omega_hi68": 7.820488246162824e-13,
+    "omega_lo95": 1e-13,
+    "omega_hi95": 9.941329889967827e-13,
+    "r0_best_kAU": 6.65,
+    "Q2_sigma": -0.11,
+    "chi2_dr4_cov": 3.05,
+    "chi2_cas": 0.01,
+    "chi2_tot_cov": 3.07,
+    "AIC_cov": 5.07
+  },
+  "models_10_cov_sorted": [
+    {
+      "name": "UPD Khronon-Jacobi Tidal Q_D",
+      "k": 0,
+      "gamma_25": 1.1438,
+      "Q2_sigma": -0.46,
+      "chi2_dr4_cov": 3.08,
+      "chi2_tot_cov": 3.3,
+      "AIC_cov": 3.3,
+      "p_dr4_cov": 0.6869
+    },
+    {
+      "name": "UPD Tidal Q_D (1-param joint fit)",
+      "k": 1,
+      "gamma_25": 1.1453,
+      "Q2_sigma": -0.11,
+      "chi2_dr4_cov": 3.05,
+      "chi2_tot_cov": 3.07,
+      "AIC_cov": 5.07,
+      "p_dr4_cov": 0.6917
+    },
+    {
+      "name": "UPD Fixed-Threshold Tidal (1.5e-13)",
+      "k": 1,
+      "gamma_25": 1.1058,
+      "Q2_sigma": -1.0,
+      "chi2_dr4_cov": 4.63,
+      "chi2_tot_cov": 5.63,
+      "AIC_cov": 7.63,
+      "p_dr4_cov": 0.4623
+    },
+    {
+      "name": "Newtonian GR / LCDM",
+      "k": 0,
+      "gamma_25": 1.0,
+      "Q2_sigma": -1.0,
+      "chi2_dr4_cov": 9.22,
+      "chi2_tot_cov": 10.22,
+      "AIC_cov": 10.22,
+      "p_dr4_cov": 0.1007
+    },
+    {
+      "name": "MOND QUMOND (Standard mu)",
+      "k": 0,
+      "gamma_25": 1.0276,
+      "Q2_sigma": 2.79,
+      "chi2_dr4_cov": 4.9,
+      "chi2_tot_cov": 12.66,
+      "AIC_cov": 12.66,
+      "p_dr4_cov": 0.4287
+    },
+    {
+      "name": "MOG / STVG (Moffat 2006)",
+      "k": 2,
+      "gamma_25": 1.0,
+      "Q2_sigma": -1.0,
+      "chi2_dr4_cov": 9.22,
+      "chi2_tot_cov": 10.22,
+      "AIC_cov": 14.22,
+      "p_dr4_cov": 0.1007
+    },
+    {
+      "name": "Vainshtein Horndeski / f(R)",
+      "k": 2,
+      "gamma_25": 1.0,
+      "Q2_sigma": -1.0,
+      "chi2_dr4_cov": 9.22,
+      "chi2_tot_cov": 10.22,
+      "AIC_cov": 14.22,
+      "p_dr4_cov": 0.1007
+    },
+    {
+      "name": "AeST / Pure Unscreened Q_D",
+      "k": 0,
+      "gamma_25": 1.1486,
+      "Q2_sigma": 5.84,
+      "chi2_dr4_cov": 8.51,
+      "chi2_tot_cov": 42.63,
+      "AIC_cov": 42.63,
+      "p_dr4_cov": 0.1304
+    },
+    {
+      "name": "MOND QUMOND (Simple mu)",
+      "k": 0,
+      "gamma_25": 1.1725,
+      "Q2_sigma": 5.6,
+      "chi2_dr4_cov": 14.17,
+      "chi2_tot_cov": 45.54,
+      "AIC_cov": 45.54,
+      "p_dr4_cov": 0.0145
+    },
+    {
+      "name": "Verlinde Emergent Gravity (2017)",
+      "k": 0,
+      "gamma_25": 1.9742,
+      "Q2_sigma": 500.0,
+      "chi2_dr4_cov": 330.98,
+      "chi2_tot_cov": 250330.98,
+      "AIC_cov": 250330.98,
+      "p_dr4_cov": 0.0
+    }
+  ],
+  "diamond_15cell_cov": {
+    "newton_tot": 22.78,
+    "pure_tot": 59.17,
+    "beta_0": 18.57,
+    "beta_13": 17.85,
+    "beta_12": 17.22
+  }
+}

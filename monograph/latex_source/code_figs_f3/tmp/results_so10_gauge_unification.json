@@ -1,0 +1,138 @@
+{
+  "boundary": "Boundary_1_Microscopic_Killing_Weights_and_Single_Weight_Unification",
+  "pillar_B1A_spectral_trace": {
+    "Tr_U1_GUT": "2*N_g",
+    "Tr_SU2": "2*N_g",
+    "Tr_SU3": "2*N_g",
+    "exact_1_1_1_universality": true,
+    "SM_2loop_alpha_inv_at_mu_floor": {
+      "alpha1_inv": 33.50908746361359,
+      "alpha2_inv": 48.80428722069099,
+      "alpha3_inv": 52.12760669920165,
+      "spread_pct": 41.54652631360274
+    },
+    "verdict": "[DERIVED + NO-GO] Symbolic anomaly-free trace identity Tr(T_a^2) === 2 N_g = 6 for ALL three SM gauge factors proves that ANY universal spectral-action / fermion-loop / graviton-antiscreening boundary condition enforces w_1 : w_2 : w_3 === 1 : 1 : 1. Pure SM 2-loop running reaches (33.51, 48.80, 52.13) at mu_floor (spread 41.5%), proving [NO-GO] for direct 1:1:1 matching without either an intermediate non-Abelian embedding (SO(10)) or explicit UV threshold splittings!"
+  },
+  "pillar_B1B_so10_unification": {
+    "chains": {
+      "Chain_I_PS_Dbroken_10C": {
+        "group": "SU(4)_c x SU(2)_L x SU(2)_R (D-broken, Phi_10C + Delta_R)",
+        "converged": true,
+        "log10_M_int_GeV": 11.783848690171412,
+        "M_int_GeV": 607923161665.2832,
+        "log10_M_GUT_GeV": 15.606840144893168,
+        "M_GUT_GeV": 4044270028120686.5,
+        "alpha_GUT_inv": 44.38742668317773,
+        "unification_max_residual": 2.1316282072803006e-14,
+        "tau_p_years": 6.048952914798495e+34,
+        "log10_tau_p_years": 34.78168020396134,
+        "passes_SuperK": true,
+        "testable_HyperK": true,
+        "ratio_M_int_over_mu12": 0.05125827670027683,
+        "A1_supertrace_above_MGUT": 185
+      },
+      "Chain_Ib_PS_Dbroken_10R": {
+        "group": "SU(4)_c x SU(2)_L x SU(2)_R (D-broken, minimal Phi_10R + Delta_R)",
+        "converged": true,
+        "log10_M_int_GeV": 11.530853606858186,
+        "M_int_GeV": 339510810090.80884,
+        "log10_M_GUT_GeV": 15.875119079781413,
+        "M_GUT_GeV": 7500998520141732.0,
+        "alpha_GUT_inv": 45.14353194486745,
+        "unification_max_residual": 1.1368683772161603e-13,
+        "tau_p_years": 7.40401136116451e+35,
+        "log10_tau_p_years": 35.869467076489194,
+        "passes_SuperK": true,
+        "testable_HyperK": false,
+        "ratio_M_int_over_mu12": 0.028626543852513394,
+        "A1_supertrace_above_MGUT": 175
+      },
+      "Chain_II_PS_Dconserved": {
+        "group": "SU(4)_c x SU(2)_L x SU(2)_R x D (D-conserved, Phi_10C + Delta_L + Delta_R)",
+        "converged": true,
+        "log10_M_int_GeV": 13.64407480912359,
+        "M_int_GeV": 44063075754460.14,
+        "log10_M_GUT_GeV": 14.971871142981,
+        "M_GUT_GeV": 937283869557086.5,
+        "alpha_GUT_inv": 40.666012284879606,
+        "unification_max_residual": 2.1316282072803006e-14,
+        "tau_p_years": 1.4646957972328753e+32,
+        "log10_tau_p_years": 32.165747435405805,
+        "passes_SuperK": false,
+        "testable_HyperK": false,
+        "ratio_M_int_over_mu12": 3.7152677701905685,
+        "A1_supertrace_above_MGUT": 194
+      },
+      "Chain_III_LR_Dbroken": {
+        "group": "SU(3)_c x SU(2)_L x SU(2)_R x U(1)_{B-L} (D-broken, Phi_10C + Delta_R)",
+        "converged": true,
+        "log10_M_int_GeV": 10.193295587873449,
+        "M_int_GeV": 15606143208.778978,
+        "log10_M_GUT_GeV": 15.726652468362364,
+        "M_GUT_GeV": 5329082803305356.0,
+        "alpha_GUT_inv": 44.218596438261294,
+        "unification_max_residual": 8.178346888598753e-12,
+        "tau_p_years": 1.809753680676655e+35,
+        "log10_tau_p_years": 35.25761946856941,
+        "passes_SuperK": true,
+        "testable_HyperK": true,
+        "ratio_M_int_over_mu12": 0.0013158636769628144,
+        "A1_supertrace_above_MGUT": 185
+      },
+      "Chain_IV_LR_Dconserved": {
+        "group": "SU(3)_c x SU(2)_L x SU(2)_R x U(1)_{B-L} x D (D-conserved, Phi + Delta_L + Delta_R)",
+        "converged": true,
+        "log10_M_int_GeV": 10.921782616219321,
+        "M_int_GeV": 83518486626.91621,
+        "log10_M_GUT_GeV": 15.123646162698202,
+        "M_GUT_GeV": 1329370884344367.2,
+        "alpha_GUT_inv": 42.66760613918306,
+        "unification_max_residual": 1.4210854715202004e-14,
+        "tau_p_years": 6.52500568294702e+32,
+        "log10_tau_p_years": 32.81458089425882,
+        "passes_SuperK": false,
+        "testable_HyperK": false,
+        "ratio_M_int_over_mu12": 0.007042030912893442,
+        "A1_supertrace_above_MGUT": 350
+      }
+    },
+    "best_viable_chain": "Chain_I_PS_Dbroken_10C",
+    "verdict": "[DERIVED] Embedding G_SM inside simple SO(10) collapses all three Schur Killing weights into ONE universal coupling alpha_GUT^-1! At 2-loop precision, minimal D-broken Pati-Salam SO(10) (Chain I, Phi_10C + Delta_R) hits ALL THREE PDG couplings to 0.00% with M_PS = 10^11.78 GeV, M_GUT = 10^15.61 GeV (alpha_GUT^-1 = 44.39), and proton lifetime tau_p = 10^34.78 yr \u2014 clearing Super-K (10^34.38 yr) and sitting directly in Hyper-Kamiokande's discovery window! Crucially, above M_GUT the SO(10) supertrace shifts A_1 from +1 to +185, preserving attractive gravity (G_ind > 0) while proving that N_G = 48 (A_1 = +1) is specifically an IR/SM-below-M_GUT counting!"
+  },
+  "pillar_B1C_planck_dim5": {
+    "SU5_dim5_24_at_mu_floor_NoGo": {
+      "c_24": [
+        -1,
+        -3,
+        2
+      ],
+      "required_ratio_a21_over_a31": -0.6666666666666666,
+      "observed_ratio_at_mu_floor": 0.8211777417612101,
+      "best_fit_alpha3_err_pct": 8.335098816621732,
+      "exact_SM_match_log10_mu": 13.644074809123584,
+      "proton_lifetime_at_match_yr": 7.088148952091362e+26,
+      "passes_SuperK": false
+    },
+    "SU5_dim5_75_audit": {
+      "c_75": [
+        -5,
+        3,
+        1
+      ],
+      "required_ratio_a21_over_a31": 1.3333333333333333,
+      "at_mu_floor_alpha3_err_pct": 8.386782854867967,
+      "exact_SM_match_log10_mu": 15.37309484543805,
+      "exact_alpha0_inv": 42.55176512178579,
+      "exact_fractional_eps_75": 0.018250583184878506,
+      "proton_lifetime_at_match_yr": 6.456753853306403e+33,
+      "log10_tau_p_yr": 33.81001423039091,
+      "passes_SuperK": false
+    },
+    "single_adjoint_pair_at_mu_floor_NoGo": {
+      "needed_Delta_alpha2_inv": 15.200000000000003,
+      "max_shift_single_Weyl_triplet_at_MZ": 8.221441592714276,
+      "deficit_factor": 1.8488241786537807
+    },
+    "verdict": "[DERIVED + NO-GO] Single Planck dim-5 operators at mu_floor = M_Pl/2 fail the 0.12% QCD target (SU(5) 24 misses by 8.3% with opposite sign; SU(5) 75 misses by 8.4%), and a single Weyl triplet cannot pull alpha_2^-1 down to alpha_1^-1 = 33.66 even at M_Z (max shift 8.22 vs 15.20 needed). At intermediate scales, BOTH single-step dim-5 matches are excluded by Super-Kamiokande proton decay: SU(5) 24 at 10^13.64 GeV (tau_p = 7.1e+26 yr [NO-GO]) and SU(5) 75 at 10^15.37 GeV (eps_75 = 0.018, tau_p = 10^33.81 yr < 10^34.38 yr [NO-GO]), isolating D-broken SO(10) -> PS / LR as the unique surviving single-Killing-weight closure!"
+  }
+}

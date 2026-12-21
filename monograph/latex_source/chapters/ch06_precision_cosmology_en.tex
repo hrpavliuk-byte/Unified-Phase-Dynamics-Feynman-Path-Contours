@@ -1,9 +1,52 @@
-\chapter[Precision Cosmology: CMB, Cosmic Shear, Cosmic Dawn, and Local Voids]{Precision Cosmology: Cosmic Microwave Background, Cosmic Shear ($S_8$), JWST Cosmic Dawn, and Local Supervoid Kinematics}
+\chapter[Precision Cosmology: \texttt{UPD v4.0} Planck+DESI Refit, CMB, $S_8$, and Local Voids]{Precision Cosmology: Live \texttt{CAMB 2.0.5} Planck~2018 + DESI~DR2 Refit (\texttt{UPD v4.0}), Cosmic Shear ($S_8$), JWST Cosmic Dawn, and Local Supervoid Kinematics}
 \label{ch:precision_cosmology}
 
-Chapter~\ref{ch:model_f_galaxies_clusters} carried the coarse-grained infrared limit of the path-contour master-functional $\mathbf{\Psi}[\Sigma_3]$ into the single-metric covariant IR $\mathcal{Q}_D$ phase medium coupled to collisionless
-entropic $\cosh$-dust and audited its predictions across galactic rotation curves, wide-binary tidal screening, and merging galaxy clusters. Any relativistic gravitational architecture that dispenses with elementary particle dark matter
-must next confront the four interlocking pillars of precision cosmology: the Cosmic Microwave Background (CMB) acoustic peak hierarchy and blackbody monopole at $z \approx 1100$, the nonlinear weak-lensing clustering amplitude $S_8$
+\begin{keyresult}{Author Decision AD-090 Chapter Framing: \texttt{UPD v4.0.0} Canonical Cosmology vs.\ Archived \texttt{v2.x} Phase-Dust Record}
+Under Author Decision \textbf{AD-090} (December~21, 2026), the legacy \texttt{v2.x} IR $\mathcal{Q}_D$ / entropic $\cosh$-dust / Israel--Stewart relaxation cosmology (preserved below in Sections~\ref{sec:ch6_cmb}--\ref{sec:ch6_synthesis} as archived historical \texttt{v2.x} material, where the Lagrangian $\cosh$-dust trilemma of Remark~\ref{rem:ch6_dust_trilemma_nogo} failed Lyman-$\alpha$ and $10^{10}\text{--}10^{11}\,M_\odot$ JWST halos) is formally superseded by the clean cold dark-soliton cosmology of $S_{\mathrm{UPD}}^{\mathrm{v4}}$ (Eq.~\eqref{eq:sa_master_action_v4}, \texttt{WP3\_Born}). Section~\ref{sec:ch6_v4_camb_refit} presents the active canonical \texttt{UPD v4.0.0} cosmological refit and quantitative proof of the zero-DM CMB barrier.
+\end{keyresult}
+
+% ==============================================================================
+\section{\texttt{UPD v4.0} Canonical Cosmology: Live \texttt{CAMB 2.0.5} Joint Planck~2018 + DESI~DR2 Refit}
+\label{sec:ch6_v4_camb_refit}
+
+\paragraph{Quantitative Proof of the Pure-Baryon Zero-DM CMB Barrier (and Closure of \texttt{v3.0} Superfluid DM).}
+Before confronting the canonical \texttt{UPD v4.0} dark sector with precision cosmological datasets, direct live \texttt{CAMB 2.0.5} Boltzmann integrations close both zero-DM and superfluid-DM alternatives quantitatively:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Pure-baryon zero-DM CMB no-go ($\VFourZeroDmCmbSig\sigma$):} Even though the baryonic perturbation acceleration at recombination ($k_3, z_* = 1090$) lies at $g_b \approx 6.71\times 10^{-12}\,\mathrm{m\,s^{-2}} \approx 0.06\,a_0$, removing the pressureless photon-uncoupled gravitational potential well shifts the first acoustic peak from $\ell_1 = 220$ to $\ell_1 = \VFourZeroDmEllOne$ and collapses the peak ratios to $R_{31} = D_3/D_1 = \VFourZeroDmRThreeOne$ (\textbf{$\VFourZeroDmCmbSig\sigma$} against Planck~2018 $R_{31} = 0.435$) and $R_{32} = 0.529$ ($-39.0\sigma$ against $0.958$); merely increasing baryon loading worsens the collapse to $-73.4\sigma$.
+  \item \textbf{Closure of \texttt{v3.0} superfluid DM:} Superfluid dark matter enters a stiff equation of state at $z_{\mathrm{stiff}} = 618 < 1090$, disrupting recombination acoustic wells while also failing SWELLS lensing ($0.78$) and the GW170817 disformal bound.
+  \item \textbf{Exact cold-dust behavior of \texttt{UPD v4.0} (\texttt{WP3\_Born}):} Massive neutral dark solitons ($m_V = \VFourMvGeV\,\mathrm{GeV}$, $\epsilon \equiv \VFourEpsPortal$) are strictly pressureless ($w \equiv 0$, $c_s^2 \equiv 0$, zero $z_{\mathrm{stiff}}$) at recombination, inject zero electromagnetic energy ($f_{\mathrm{eff}}^{\mathrm{SM}} \equiv 0$), carry free-streaming wavenumber $k_{\mathrm{fs}} > 10^6\,h\,\mathrm{Mpc}^{-1} \gg 44\,h\,\mathrm{Mpc}^{-1}$ (passing Lyman-$\alpha$ and $10^{10}\text{--}10^{11}\,M_\odot$ JWST halos by more than four orders of magnitude with zero dust trilemma), add $\Delta N_{\mathrm{eff}} \le \VFourDeltaNeffMax$ for cold dark bath $\xi \le \VFourXiBathMax$, and match $\Omega_V h^2 = \VFourOmVhSq$ via $\mathcal{O}(1)$ ADM primordial asymmetry $\eta_V/\eta_B = \VFourEtaRatio$.
+\end{itemize}
+
+\paragraph{Live \texttt{CAMB 2.0.5} Joint Planck~2018 + DESI~DR2 (13 BAO Points) Refit.}
+Refitting flat \texttt{UPD v4.0} ($\Lambda$ + \texttt{WP3\_Born} dark solitons) directly in live \texttt{CAMB 2.0.5} against Planck~2018~\cite{Planck2018} jointly with the 13 full-covariance DESI~DR2 (2025) BAO distance ratios~\cite{DESIDR2} shifts $(H_0, \Omega_m)$ from the Planck-only baseline $(67.36, 0.3152)$ to $H_0 = \VFourHzero\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ and $\Omega_m = \VFourOmegaM$ ($\omega_b = \VFourOmbhSq$, $\omega_c = \VFourOmchSq$, $r_d = \VFourRdMpc\,\mathrm{Mpc}$), achieving $\chi^2_{\mathrm{DESI}} = \VFourChiDesi / 13$ ($\chi^2_{\mathrm{tot}} = \VFourChiTot$). Crucially, this joint refit lowers $S_8$ from $0.8315$ down to \textbf{$S_8 = \VFourSEight$} ($\sigma_8 = \VFourSigmaEight$), bringing cosmic shear to $\VFourSEightDesSig\sigma$ against DES~Y6 ($0.789 \pm 0.012$~\cite{DESY62026}) and $\VFourSEightKidsSig\sigma$ against KiDS-Legacy~2025 ($0.815 \pm 0.018$~\cite{Wright2025}), while local KBC supervoid outflow elevates the local Hubble rate to $H_0^{\mathrm{eff}} = \VFourHzeroKbc\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ ($\VFourHzeroKbcSig\sigma$ vs.\ SH0ES~\cite{Riess2022}). All lensed CMB TT acoustic peaks match Planck~2018 cleanly: $(\ell_1, \ell_2, \ell_3) = (\VFourCmbEllOne, \VFourCmbEllTwo, \VFourCmbEllThree)$ with $R_{21} = \VFourCmbRTwoOne$, $R_{31} = \VFourCmbRThreeOne$, and $R_{32} = \VFourCmbRThreeTwo$ (Table~\ref{tab:ch6_v4_camb_refit}).
+
+\paragraph{Honest DESI~DR2 $w_0 w_a$ Disclosure.}
+Allowing unconstrained dynamical dark energy ($w_0 = -0.449, w_a = -1.63$) lowers the combined Planck~2018 + DESI~DR2 $\chi^2$ from $\VFourChiTot$ to $7.52$, a preference of $\Delta\chi^2 = \VFourWZeroWaDChi$ for $2$ extra degrees of freedom ($p = 0.0144$, $\approx 2.45\sigma$). This moderate hint is disclosed candidly (neither dismissed nor overstated as a $5\sigma$ falsification of flat $\Lambda$) and keeps Test~7.1 honestly \texttt{[CONDITIONAL]} pending DESI~DR3 and Euclid~\cite{Euclid2025}.
+
+\begin{table}[!htbp]
+\centering
+\caption[Live \texttt{CAMB 2.0.5} joint Planck~2018 + DESI~DR2 cosmological refit of flat \texttt{UPD v4.0.0}]{Live \texttt{CAMB 2.0.5} joint Planck~2018 + DESI~DR2 (13 BAO points) refit of canonical flat \texttt{UPD v4.0.0} (\texttt{AD-090}, \texttt{WP3\_Born}), contrasted against the pure-baryon zero-DM no-go control.}
+\label{tab:ch6_v4_camb_refit}
+{\footnotesize\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Cosmological Observable} & \textbf{\texttt{UPD v4.0} Joint Refit} & \textbf{Observational Comparison / Status} \\
+\midrule
+Background $H_0$ & $\VFourHzero\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ & KBC void $H_0^{\mathrm{eff}} = \VFourHzeroKbc$ ($\VFourHzeroKbcSig\sigma$ vs.\ SH0ES~\cite{Riess2022}) \\
+Matter density $\Omega_m$ \& $r_d$ & $\Omega_m = \VFourOmegaM$, $r_d = \VFourRdMpc\,\mathrm{Mpc}$ & $\omega_b = \VFourOmbhSq$, $\omega_c = \VFourOmchSq$; ADM $\eta_V/\eta_B = \VFourEtaRatio$ \\
+DESI~DR2 BAO ($13$ points) & $\chi^2_{\mathrm{DESI}} = \VFourChiDesi / 13$ & Flat $\Lambda$ fits well; $w_0 w_a$ $\Delta\chi^2 = \VFourWZeroWaDChi$ ($\sim 2.45\sigma$, disclosed) \\
+Cosmic shear $S_8$ ($\sigma_8$) & $S_8 = \VFourSEight$ ($\sigma_8 = \VFourSigmaEight$) & $\VFourSEightDesSig\sigma$ vs.\ DES~Y6~\cite{DESY62026}; $\VFourSEightKidsSig\sigma$ vs.\ KiDS-Legacy~2025~\cite{Wright2025} \\
+CMB TT peaks $(\ell_1, \ell_2, \ell_3)$ & $(\VFourCmbEllOne, \VFourCmbEllTwo, \VFourCmbEllThree)$; $R_{21}=\VFourCmbRTwoOne$, $R_{31}=\VFourCmbRThreeOne$ & Matches Planck~2018~\cite{Planck2018} (\textbf{PASS}); pure-baryon fails at $\VFourZeroDmCmbSig\sigma$ ($\ell_1=\VFourZeroDmEllOne$) \\
+Radiation \& small scales & $\Delta N_{\mathrm{eff}} \le \VFourDeltaNeffMax$ ($\xi \le \VFourXiBathMax$), $k_{\mathrm{fs}} > 10^6\,h\,\mathrm{Mpc}^{-1}$ & Clears Planck $\Delta N_{\mathrm{eff}} < 0.28$, Ly-$\alpha$ ($44\,h\,\mathrm{Mpc}^{-1}$), and JWST (\textbf{PASS}) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{scopecomment}{Historical Archive Notice: Sections~\ref{sec:ch6_cmb}--\ref{sec:ch6_synthesis} (\texttt{v2.x} Phase-Dust / Model-F Cosmology, Retired Under AD-090)}
+Sections~\ref{sec:ch6_cmb}--\ref{sec:ch6_synthesis} below preserve the historical \texttt{v2.x} covariant IR $\mathcal{Q}_D$ / entropic $\cosh$-dust / Raychaudhuri Particle-Mesh cosmology record prior to Author Decision \textbf{AD-090} (including Remarks~\ref{rem:ch6_single_field_tachyon}--\ref{rem:ch6_dust_trilemma_nogo} documenting the obstructions that motivated migration to \texttt{UPD v4.0}). All active \texttt{UPD v4.0.0} cosmological predictions are defined by Section~\ref{sec:ch6_v4_camb_refit} and Table~\ref{tab:ch6_v4_camb_refit}.
+\end{scopecomment}
+
+Chapter~\ref{ch:model_f_galaxies_clusters} introduced the canonical \texttt{UPD v4.0} dark sector alongside the archived \texttt{v2.x} infrared phase-medium record. Below we preserve the historical \texttt{v2.x} cosmological audit across the four interlocking pillars of precision cosmology: the Cosmic Microwave Background (CMB) acoustic peak hierarchy and blackbody monopole at $z \approx 1100$, the nonlinear weak-lensing clustering amplitude $S_8$
 together with linear redshift-space distortions and Lyman-$\alpha$ structure at $z \lesssim 3$, the rapid assembly of luminous galaxies during JWST Cosmic Dawn at $z \approx 10\text{--}15$, and the tension between early-universe and
 local distance-ladder determinations of the Hubble constant $H_0$.
 
@@ -18,8 +61,10 @@ lag maintains complete consistency with JWST Cosmic Dawn while excluding unrelax
 audits global expansion of the homogeneous horizon-relaxation sector and local Keenan--Barger--Cowie (KBC) supervoid kinematics alongside the three-dimensional Particle-Mesh Raychaudhuri screening law and $S_8$--$H_0$ exclusion principle established in Section~\ref{sec:sa_raychaudhuri_screening},
 isolating the sharp 2026--2030 empirical fork between JWST TRGB and SH0ES.
 
+% ==============================================================================
 \section{Cosmic Microwave Background, Linear Perturbation Theory, and COBE/FIRAS Monopole}
 \label{sec:ch6_cmb}
+% ==============================================================================
 
 \subsection{The Acoustic-Peak Barrier and Linear-Order Reduction to \texorpdfstring{$\Lambda$}{Lambda}CDM}
 \label{sec:ch6_cmb_intro}
@@ -647,8 +692,10 @@ $\ell_8$ & $\approx 2310$ & 4th rarefaction; ACT~DR6 / SPT-3G tail & Follows $\e
 \end{tabular}}
 \end{table}
 
+% ==============================================================================
 \section{Cosmic Shear (\texorpdfstring{$S_8$}{S\_8}), Nonlinear 1-Halo Screening, SDSS~DR16, and Lyman-\texorpdfstring{$\alpha$}{alpha} Bounds}
 \label{sec:ch6_s8}
+% ==============================================================================
 
 \subsection{Current Observational Landscape of \texorpdfstring{$S_8$}{S\_8} and Multi-Scale Separation}
 \label{sec:ch6_s8_intro}
@@ -888,8 +935,10 @@ free-streaming, this single-$k_{1/2}$ mapping is approximate, and full hydrodyna
   \label{fig:ch6_s8}
 \end{figure}
 
+% ==============================================================================
 \section{JWST High-Redshift Galaxies and Causal Relaxation Lag at Cosmic Dawn}
 \label{sec:ch6_jwst}
+% ==============================================================================
 
 \subsection{The Cosmic Dawn Non-Destruction Test}
 \label{sec:ch6_jwst_intro}
@@ -1039,8 +1088,10 @@ stochastic bursty star formation, and top-heavy initial mass functions remains a
   \label{fig:ch6_jwst}
 \end{figure}
 
+% ==============================================================================
 \section{Hubble Tension Audit: Horizon-Relaxation Background, Local KBC Supervoid Kinematics, and 3D Particle-Mesh \texorpdfstring{$S_8$}{S\_8}--\texorpdfstring{$H_0$}{H\_0} Exclusion}
 \label{sec:ch6_hubble}
+% ==============================================================================
 
 \subsection{Global Horizon-Relaxation Baseline and Distance-Ladder Confrontation}
 \label{sec:ch6_mode2_global}
@@ -1267,6 +1318,8 @@ WALLABY H\,\textsc{i} mapping, and low-redshift Type~Ia supernova isotropy tests
   \label{fig:ch6_kbc}
 \end{figure}
 
+% ==============================================================================
+% ==============================================================================
 \section{Covariant Raychaudhuri 3D Halo--Void Screening and the \texorpdfstring{$S_8$}{S\_8}--\texorpdfstring{$H_0$}{H\_0} Exclusion Bound}
 \label{sec:sa_raychaudhuri_screening}
 
@@ -1494,6 +1547,7 @@ Uniform cosmic-web EFE ($y_0 = 0.055$) & $8.7265$ & $8.5552$ & $8.0347$ ($S_8=\F
 
 \section{Chapter Synthesis and Cosmological Audit Ledger}
 \label{sec:ch6_synthesis}
+% ==============================================================================
 
 Extending the single-metric covariant IR $\mathcal{Q}_D$ phase medium and causally relaxing entropic $\cosh$-dust from recombination ($z \approx 1100$) to the present epoch ($z = 0$) yields four tightly constrained, falsifiable cosmological
 conclusions, with no conflict identified across the linear CMB, COBE/FIRAS, SDSS~DR16, Lyman-$\alpha$, or JWST benchmarks audited in this chapter.

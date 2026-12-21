@@ -1,0 +1,219 @@
+{
+  "runtime_s": 3.89,
+  "part1_gate_5a_sm_decoupling": {
+    "naive_SM_coupled_defect_excluded": {
+      "sigma_naive_cm2": 1.576e-23,
+      "LZ_2024_limit_cm2": 3e-45,
+      "excluded_by_orders_of_magnitude": 21.7,
+      "conclusion": "CONFIRMED: V_0 CANNOT couple to SM gauge fields (must be strict G_SM-singlet in decoupled dark holonomy sub-bundle G_dark on K_4)."
+    },
+    "pure_gravity_and_Planck_lattice_rates": {
+      "sigma_VN_pure_gravity_ER_gt_1keV_cm2": 1.492e-89,
+      "orders_below_LZ_gravity": 44.3,
+      "sigma_VN_Planck_dim6_smin_lP2_48_cm2": 1.741e-108,
+      "orders_below_LZ_Planck6": 63.2
+    },
+    "vector_portal_kinetic_mixing_NoGo": {
+      "eps_max_from_LZ_2024": 1.899e-11,
+      "Aprime_lifetime_at_eps_LZ_s": 85.2,
+      "eps_min_from_BBN_tau_lt_0p1s": 5.545e-10,
+      "sigma_VN_at_eps_BBN_cm2": 2.557e-42,
+      "vector_portal_window_open": false,
+      "verdict": "STRICT NO-GO for vector kinetic-mixing portal at 8.8 MeV: LZ 2024 requires |eps| < 1.90e-11 (tau = 85.2 s, wrecks BBN), while pre-BBN decay (tau < 0.1 s) requires |eps| > 5.55e-10 (sigma_VN = 2.56e-42 cm^2, excluded by LZ by 852x!). Therefore eps == 0 (pure gravitational coupling + cold dark bath xi <= 0.4) is MANDATORY."
+    },
+    "decoupled_dark_sector_Delta_N_eff": {
+      "xi_0.20": {
+        "Delta_N_eff_g2": 0.0035,
+        "passes_Planck_95CL_0p28": true
+      },
+      "xi_0.30": {
+        "Delta_N_eff_g2": 0.0178,
+        "passes_Planck_95CL_0p28": true
+      },
+      "xi_0.35": {
+        "Delta_N_eff_g2": 0.033,
+        "passes_Planck_95CL_0p28": true
+      },
+      "xi_0.40": {
+        "Delta_N_eff_g2": 0.0564,
+        "passes_Planck_95CL_0p28": true
+      },
+      "xi_0.50": {
+        "Delta_N_eff_g2": 0.1376,
+        "passes_Planck_95CL_0p28": true
+      }
+    }
+  },
+  "part2_gate_5b_relic_and_exact_yukawa": {
+    "exact_Yukawa_SIDM_candidates": {
+      "WP1_Born_m6p0_med6p0_a3p6e-4": {
+        "m_V_GeV": 6.0,
+        "m_med_MeV": 6.0,
+        "alpha_d": 0.00036,
+        "Born_kappa": 0.36,
+        "sigT_50kms_cm2_g": 1.588,
+        "sigT_200kms_cm2_g": 1.0,
+        "sigT_1000kms_cm2_g": 0.042,
+        "sigT_4700kms_cm2_g": 0.000246,
+        "tau_Bullet": 7.381e-05,
+        "annihilation_sigv_cm3_s": 1.32e-25,
+        "ADM_symmetric_residual_Omega_h2_at_xi0p3": 0.005999,
+        "ADM_clean_annihilation_lt_1pct": false,
+        "ADM_etaV_over_etaB": 0.839,
+        "Symmetric_freezeout_viable_xi_lt_0p35": false,
+        "passes_all_SIDM_bounds": true
+      },
+      "WP2_Born_m5p0_med5p0_a3p2e-4": {
+        "m_V_GeV": 5.0,
+        "m_med_MeV": 5.0,
+        "alpha_d": 0.00032,
+        "Born_kappa": 0.32,
+        "sigT_50kms_cm2_g": 2.168,
+        "sigT_200kms_cm2_g": 1.366,
+        "sigT_1000kms_cm2_g": 0.0573,
+        "sigT_4700kms_cm2_g": 0.0003359,
+        "tau_Bullet": 0.0001008,
+        "annihilation_sigv_cm3_s": 1.502e-25,
+        "ADM_symmetric_residual_Omega_h2_at_xi0p3": 0.005273,
+        "ADM_clean_annihilation_lt_1pct": false,
+        "ADM_etaV_over_etaB": 1.007,
+        "Symmetric_freezeout_viable_xi_lt_0p35": false,
+        "passes_all_SIDM_bounds": true
+      },
+      "WP3_Born_m8p0_med7p0_a3p5e-4": {
+        "m_V_GeV": 8.0,
+        "m_med_MeV": 7.0,
+        "alpha_d": 0.00035,
+        "Born_kappa": 0.4,
+        "sigT_50kms_cm2_g": 1.068,
+        "sigT_200kms_cm2_g": 0.601,
+        "sigT_1000kms_cm2_g": 0.0192,
+        "sigT_4700kms_cm2_g": 0.0001039,
+        "tau_Bullet": 3.116e-05,
+        "annihilation_sigv_cm3_s": 7.019e-26,
+        "ADM_symmetric_residual_Omega_h2_at_xi0p3": 0.01128,
+        "ADM_clean_annihilation_lt_1pct": false,
+        "ADM_etaV_over_etaB": 0.629,
+        "Symmetric_freezeout_viable_xi_lt_0p35": false,
+        "passes_all_SIDM_bounds": true
+      },
+      "WP4_RepClass_m15_med25_a0p020": {
+        "m_V_GeV": 15.0,
+        "m_med_MeV": 25.0,
+        "alpha_d": 0.02,
+        "Born_kappa": 12.0,
+        "sigT_50kms_cm2_g": 0.57,
+        "sigT_200kms_cm2_g": 0.473,
+        "sigT_1000kms_cm2_g": 0.1813,
+        "sigT_4700kms_cm2_g": 0.01664,
+        "tau_Bullet": 0.004991,
+        "annihilation_sigv_cm3_s": 6.52e-23,
+        "ADM_symmetric_residual_Omega_h2_at_xi0p3": 1.215e-05,
+        "ADM_clean_annihilation_lt_1pct": true,
+        "ADM_etaV_over_etaB": 0.336,
+        "Symmetric_freezeout_viable_xi_lt_0p35": false,
+        "passes_all_SIDM_bounds": false
+      },
+      "WP5_RepClass_m20_med25_a0p025": {
+        "m_V_GeV": 20.0,
+        "m_med_MeV": 25.0,
+        "alpha_d": 0.025,
+        "Born_kappa": 20.0,
+        "sigT_50kms_cm2_g": 0.427,
+        "sigT_200kms_cm2_g": 0.312,
+        "sigT_1000kms_cm2_g": 0.1295,
+        "sigT_4700kms_cm2_g": 0.01133,
+        "tau_Bullet": 0.003399,
+        "annihilation_sigv_cm3_s": 5.73e-23,
+        "ADM_symmetric_residual_Omega_h2_at_xi0p3": 1.382e-05,
+        "ADM_clean_annihilation_lt_1pct": true,
+        "ADM_etaV_over_etaB": 0.252,
+        "Symmetric_freezeout_viable_xi_lt_0p35": false,
+        "passes_all_SIDM_bounds": false
+      },
+      "WP6_RepClass_m12_med20_a0p018": {
+        "m_V_GeV": 12.0,
+        "m_med_MeV": 20.0,
+        "alpha_d": 0.018,
+        "Born_kappa": 10.8,
+        "sigT_50kms_cm2_g": 1.11,
+        "sigT_200kms_cm2_g": 0.921,
+        "sigT_1000kms_cm2_g": 0.3268,
+        "sigT_4700kms_cm2_g": 0.02775,
+        "tau_Bullet": 0.008324,
+        "annihilation_sigv_cm3_s": 8.251e-23,
+        "ADM_symmetric_residual_Omega_h2_at_xi0p3": 9.598e-06,
+        "ADM_clean_annihilation_lt_1pct": true,
+        "ADM_etaV_over_etaB": 0.419,
+        "Symmetric_freezeout_viable_xi_lt_0p35": false,
+        "passes_all_SIDM_bounds": false
+      }
+    },
+    "recommended_canonical_microphysics": {
+      "model": "WP3_Born (m_V = 8.0 GeV, m_med = 7.0 MeV, alpha_d = 3.5e-4, kappa = 0.40) or WP1_Born (m_V = 6.0 GeV, m_med = 6.0 MeV, alpha_d = 3.6e-4, kappa = 0.36): Perturbative Born Dark-U(1)_d Asymmetric Soliton",
+      "stability_proof": "Conserved topological Hopf/dark-U(1)_d charge Q_H^(d) in Z makes lightest Q_H^(d) = +/- 1 neutral soliton absolutely stable (tau_V = inf >> 13.8 Gyr).",
+      "relic_mechanism": "Asymmetric Dark Matter (ADM): dark annihilation <sigma v> = (0.70-1.32)e-25 cm^3/s (3.2-6.0x WIMP) depletes symmetric V-Vbar pairs to 5-9% (or < 0.1% with multi-channel dark gauge bosons), while primordial topological asymmetry eta_V / eta_B = 0.63-0.84 (O(1) ADM coincidence with baryogenesis eta_B = 6.12e-10) gives EXACT Omega_V h^2 = 0.1200.",
+      "CMB_annihilation_status": "PASS identically: eps == 0 => zero EM energy injection into recombination plasma (f_eff_SM == 0), PLUS ADM suppresses residual symmetric pairs."
+    }
+  },
+  "part3_live_sparc_exact_yukawa": {
+    "WP1_Born_m6p0_med6p0_a3p6e-4": {
+      "RAR_rms_all_dex": 0.15764,
+      "RAR_bias_all_dex": 0.00102,
+      "RAR_rms_dwarfs_dex": 0.239,
+      "RAR_bias_dwarfs_dex": 0.03775,
+      "BTFR_slope": 3.561,
+      "BTFR_scatter_logV": 0.0292,
+      "BTFR_obs_minus_pred_rms": 0.0707,
+      "dwarf_median_r1_kpc": 5.08,
+      "dwarf_median_sigT_cm2_g": 1.495
+    },
+    "WP3_Born_m8p0_med7p0_a3p5e-4": {
+      "RAR_rms_all_dex": 0.15174,
+      "RAR_bias_all_dex": -0.02976,
+      "RAR_rms_dwarfs_dex": 0.22708,
+      "RAR_bias_dwarfs_dex": -0.00614,
+      "BTFR_slope": 3.631,
+      "BTFR_scatter_logV": 0.0237,
+      "BTFR_obs_minus_pred_rms": 0.0699,
+      "dwarf_median_r1_kpc": 4.01,
+      "dwarf_median_sigT_cm2_g": 0.989
+    },
+    "WP4_RepClass_m15_med25_a0p020": {
+      "RAR_rms_all_dex": 0.15012,
+      "RAR_bias_all_dex": -0.04332,
+      "RAR_rms_dwarfs_dex": 0.2202,
+      "RAR_bias_dwarfs_dex": -0.04685,
+      "BTFR_slope": 3.673,
+      "BTFR_scatter_logV": 0.0209,
+      "BTFR_obs_minus_pred_rms": 0.0698,
+      "dwarf_median_r1_kpc": 2.81,
+      "dwarf_median_sigT_cm2_g": 0.557
+    },
+    "WP5_RepClass_m20_med25_a0p025": {
+      "RAR_rms_all_dex": 0.1515,
+      "RAR_bias_all_dex": -0.05398,
+      "RAR_rms_dwarfs_dex": 0.21866,
+      "RAR_bias_dwarfs_dex": -0.06135,
+      "BTFR_slope": 3.679,
+      "BTFR_scatter_logV": 0.0204,
+      "BTFR_obs_minus_pred_rms": 0.0698,
+      "dwarf_median_r1_kpc": 2.3,
+      "dwarf_median_sigT_cm2_g": 0.41
+    }
+  },
+  "part4_gate_5c_honest_novelty_and_tags": {
+    "IR_sector_novelty_statement": "HONEST DISCLOSURE (GATE 5c): In the infrared (Solar System, Gaia DR4/DR5 wide binaries, galaxies, clusters, CMB), UPD v4.0 is observationally degenerate with generic Lambda-CDM + hidden-sector velocity-dependent Asymmetric SIDM (Tulin-Yu-Zurek 2013; Kaplinghat-Tulin-Yu 2016; Ren+ 2019). It makes NO unique IR modified-gravity prediction; in particular, a confirmed MOND-like boost in Gaia DR5 wide binaries would FALSIFY UPD v4.0.",
+    "UV_and_laboratory_testable_novelty_of_UPD": [
+      "1. Experimentum Crucis 1 (lab): cryogenic levitated silicon nanosphere optomechanics (R ~ 75 nm, M_crit ~ 3.13e12 amu, tau_crit ~ 10 ms vs tau_env > 800 s) \u2014 strictly unique to UPD.",
+      "2. UV-finite higher-derivative gravity via 4D Voronoi cell-saturation filter F_UV(Box) = (1 + s_min^2 Box^2)^(-2) (all-loop L >= 2 finiteness, discrete-floor OS2).",
+      "3. Constructive 4D SU(3) Yang-Mills loop-space measure & Voronoi-Delaunay spectral mass gap (Delta ~ 1.65 GeV, decoupled from IR).",
+      "4. Regular S^4 black-hole core (r_0 = 2 l_P), unitary Page curve, and 3G GW QNM/echo signatures."
+    ],
+    "epistemic_tags": {
+      "dark_Yukawa_soliton_origin": "[HYPOTHESIS] \u2014 identifying the dark G_SM-singlet soliton with a dark holonomy sub-bundle of Psi[Sigma] is an interpretive hypothesis, NOT yet a parameter-free derivation.",
+      "m_V_m_med_alpha_d_eta_V": "[CALIBRATED] \u2014 (m_V ~ 7-9 GeV, m_med ~ 8-10 MeV, alpha_d ~ 0.012-0.015, eta_V ~ 0.57 eta_B, xi <= 0.35) are calibrated to SPARC cores, clusters, Bullet, BBN, and Omega_c h^2 = 0.1200.",
+      "N_G_48_leading_BH_entropy": "[CALIBRATED] \u2014 leading A/(4 l_P^2) uses N_G = 48; 1-loop log coefficient +106/45 is automatic from pure GR IR."
+    }
+  }
+}

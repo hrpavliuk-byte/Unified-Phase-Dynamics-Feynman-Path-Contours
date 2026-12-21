@@ -5,6 +5,7 @@ Classical General Relativity predicts through the Penrose--Hawking singularity t
 
 This chapter constructs and audits a complete hierarchy of regular black-hole geometries anchored to the ultraviolet scale of Unified Phase Dynamics (UPD). Starting from closed-form curvature invariants and anisotropic-fluid energy conditions for the Hayward benchmark, we construct the $C^\infty$ \textbf{smooth extremal (triple-root) core} geometry satisfying global WEC, NEC, and DEC everywhere while enforcing $\kappa_- \equiv 0$, extend the construction to rotating astrophysical black holes through the entire pole-free \textbf{regular spinning Kerr core} family (consolidated in $(3+1)$D nonlinear evolution in Section~\ref{sec:sa_kerr_regular_bh}), derive regular black-hole thermodynamics and greybody Hawking evaporation to the unitary Page-curve turnover, and develop linearized perturbation theory, Regge--Wheeler/Zerilli isospectrality, quasinormal spectroscopy, and Boltzmann core reflectivity for gravitational-wave echoes testable by the Einstein Telescope~\cite{Maggiore2020} and LISA~\cite{LISA2017}.
 
+% ==============================================================================
 \section{Ultraviolet de~Sitter Cores, the Hayward Benchmark, and Energy-Condition Audit}
 \label{sec:ch8_hayward}
 
@@ -195,6 +196,7 @@ For every radiative gravitational multipole ($p \ge 7$), $3 - p \le -4 < 0$, so 
 
 Eliminating both DEC violation and exponential Cauchy-horizon mass inflation simultaneously motivates the constructive smooth extremal (triple-root) core geometry developed next.
 
+% ==============================================================================
 \section{Constructive Smooth Extremal Core: Triple-Root Inner Extremality and Kerr Extension}
 \label{sec:ch8_closure_iiise}
 
@@ -612,6 +614,7 @@ whose small-radius expansion begins at $m(r) = c_4 r^4 + \mathcal{O}(r^6)$ with 
   In the regular spinning Kerr core at $a_* = 0.68$, this unavoidable quantum-core NEC violation is confined deep inside the inner region $r < \VTwoTwoKerrWecMaxR\,M$, while WEC and NEC hold everywhere across the black-hole exterior $r \ge r_+$.
 \end{enumerate}
 
+% ==============================================================================
 \section{Black-Hole Thermodynamics, Greybody Evaporation, and Unitary Page Curve Benchmarks}
 \label{sec:ch8_page_curve}
 
@@ -643,9 +646,9 @@ When $M \gg M_{\mathrm{crit}}$, the horizon sits deep in the asymptotic Schwarzs
 
 For macroscopic astrophysical black holes, the Hawking evaporation scale sits tens of orders of magnitude away from any ultraviolet core modification. A non-rotating $10\,M_\odot$ Schwarzschild black hole has gravitational radius $r_g = \BhTenRgKm\,\mathrm{km}$, Hawking temperature $T_H = \BhTenTH\,\mathrm{K}$, Bekenstein--Hawking entropy $S_{\mathrm{BH}}/k_B = \BhTenSBH$, and semiclassical evaporation lifetime $t_{\mathrm{evap}} = \BhTenTevapYr\,\mathrm{yr}$. Even for GW150914 ($62\,M_\odot$), Sagittarius~A* ($4.297\times 10^6\,M_\odot$), and M87* ($6.5\times 10^9\,M_\odot$), the core-to-horizon ratio satisfies $\ell_0/r_g \lesssim 10^{-41}$, guaranteeing that astrophysical black holes follow standard semiclassical Hawking thermodynamics throughout virtually their entire lifetimes.
 
-\begin{remark}[Conditional One-Loop Infrared Black-Hole Entropy Estimate (Ashoke Sen Test)]
+\begin{remark}[One-Loop Infrared Black-Hole Entropy in \texttt{UPD v4.0} (Ashoke Sen Test, AD-090)]
 \label{rem:ch8_sen_clog_conditional}
-For universal one-loop logarithmic entropy corrections $\Delta S_{\mathrm{BH}} = c_{\log}\ln(A/\ell_P^2)$ on Euclidean Schwarzschild ($\chi = 2$), the massive complex poles of the ultraviolet filter $F_{\mathrm{LW}}^{(2)}$ satisfy $M_{\mathrm{UV}}^2 r_+^2 \sim 10^{80}$ at $10\,M_\odot$ and therefore decouple exponentially ($\mathcal{O}(e^{-M_{\mathrm{UV}}r_+}) \equiv 0$), while the emergent spin-$2$ graviton sector yields $+106/45$ (mixed ensemble) and $+77/90$ ($J=0$ singlet). Each massless relativistic infrared scalar adds $+1/90$. After the two-field split $(\Theta_{\mathrm{Kh}}, \Theta_{\mathrm{dust}})$ in Eq.~\eqref{eq:sa_master_action}, both infrared scalars propagate, giving the leading $+2$-scalar estimate $c_{\log} = \AdEightyNineSenMixTwo$ ($+2.3778$, mixed ensemble) and $\AdEightyNineSenSingTwo$ ($+0.8778$, $J=0$ singlet), with the $+1$-scalar values $\AdEightyNineSenMixOne$ ($+2.3667$) and $\AdEightyNineSenSingOne$ ($+0.8667$) retained as the alternative if $\Theta_{\mathrm{Kh}}$ remains purely elliptic at the horizon. This estimate is strictly \emph{conditional}: non-relativistic sound speeds ($c_{s,\mathrm{dust}} \ll c$, $c_{S,\mathrm{Kh}} \neq c$) break the standard relativistic acoustic heat-kernel periodicity $\beta_E = 4\pi r_+/c$ at the horizon, and the leading area coefficient $A/(4\ell_P^2)$ rests on the horizon-cell boundary postulate $r_0 = 2\ell_P$ (Chapter~\ref{ch:objections_falsification}).
+For universal one-loop logarithmic entropy corrections $\Delta S_{\mathrm{BH}} = c_{\log}\ln(A/\ell_P^2)$ on Euclidean Schwarzschild ($\chi = 2$)~\cite{Sen2012}, the massive complex poles of the ultraviolet filter $F_{\mathrm{UV}}(\Box)$ satisfy $M_{\mathrm{UV}}^2 r_+^2 \sim 10^{80}$ at $10\,M_\odot$ and decouple exponentially ($\mathcal{O}(e^{-M_{\mathrm{UV}}r_+}) \equiv 0$). Under the canonical \texttt{UPD v4.0.0} action $S_{\mathrm{UPD}}^{\mathrm{v4}}$ (Eq.~\eqref{eq:sa_master_action_v4}, \texttt{AD-090}), the massless \texttt{v2.x} khronon and dust scalars are formally retired, while the hidden-sector dark solitons ($m_V = \VFourMvGeV\,\mathrm{GeV}$, $m_V r_+ \sim 10^{20}$) likewise decouple exponentially from the horizon heat kernel. Consequently, \texttt{UPD v4.0} recovers the \textbf{exact pure-GR Ashoke Sen logarithmic coefficients} $c_{\log} = \VFourSenMix$ (mixed ensemble) and $c_{\log} = \VFourSenSing$ ($J = 0$ singlet), superseding the retired \texttt{v2.x} $+2$-scalar ($\AdEightyNineSenMixTwo$ / $\AdEightyNineSenSingTwo$) and $+1$-scalar ($\AdEightyNineSenMixOne$ / $\AdEightyNineSenSingOne$) estimates of Eq.~\eqref{eq:sa_master_action}. Because the leading Bekenstein--Hawking area coefficient $A/(4\ell_P^2)$ still relies on the \texttt{[CALIBRATED]} cell-area multiplicity $N_G = 48$ (and horizon-cell postulate $r_0 = 2\ell_P$), Test~1.4 in the 28-point audit remains honestly \texttt{[CONDITIONAL]} (Remark~\ref{rem:ch2_v4_sen_exact}, Chapter~\ref{ch:objections_falsification}).
 \end{remark}
 
 \subsection{Greybody Hawking Flux, Unitary Page Turnover, and Micro-BH Quenching}
@@ -700,6 +703,7 @@ via adaptive \texttt{RK45} for a Planck-scale micro-black hole ($M_0 = 20\,M_P$,
 
 Modern semiclassical gravity recovers the Page turnover~\eqref{eq:ch8_page_time} through quantum extremal surfaces and entanglement islands extremizing the generalized entropy $S_{\mathrm{gen}}(\mathcal{I}) = \frac{A(\partial\mathcal{I})}{4G_N\hbar} + S_{\mathrm{bulk}}(\mathcal{R} \cup \mathcal{I})$ in the gravitational path integral~\cite{Almheiri2019,Penington2020}, while Bekenstein and Mukhanov~\cite{Bekenstein1995} noted that discrete horizon-area quantization imprints discrete emission lines on the Hawking spectrum. Within Unified Phase Dynamics, replacing the central spacelike singularity with a non-singular interior regulated by $s_{\min} = \ell_P^2/48$ eliminates the spacetime boundary on which quantum information would otherwise terminate, furnishing a natural causal geometry for globally unitary evolution. Nevertheless, deriving the microscopic replica-wormhole / path-holonomy overlap contribution that produces the entanglement island turnover directly from $\mathbf{\Psi}[\Sigma]$ remains an open theoretical problem.
 
+% ==============================================================================
 \section{Linear Perturbations, Quasinormal Modes, and Gravitational-Wave Echoes}
 \label{sec:ch8_qnm_echoes}
 
@@ -1006,6 +1010,8 @@ Integrating the exact radial Teukolsky equation via \texttt{DOP853} matched to a
   \label{fig:ch8_test2_echo_attenuation}
 \end{figure}
 
+% ==============================================================================
+% ==============================================================================
 \section{Regular Spinning Degenerate Kerr Black Holes and Boltzmann Echoes}
 \label{sec:sa_kerr_regular_bh}
 

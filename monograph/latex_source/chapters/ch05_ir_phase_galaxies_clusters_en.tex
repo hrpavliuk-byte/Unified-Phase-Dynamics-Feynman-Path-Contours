@@ -1,10 +1,74 @@
-\chapter[IR \texorpdfstring{$\mathcal{Q}_D$}{Q\_D} Phase Medium: Galaxies, Wide Binaries, and Lensing]{From Path-Contour Phase to the IR $\mathcal{Q}_D$ Phase Medium: Galaxies, Wide Binaries, and Relativistic Lensing}
+\chapter[Galaxies, Clusters, and Hidden-Sector SIDM (\texttt{UPD v4.0})]{Galaxies, Wide Binaries, Lensing, and Clusters: Canonical \texttt{UPD v4.0} Hidden-Sector Asymmetric SIDM (and Archived \texttt{v2.x} IR Phase-Medium Record)}
 \label{ch:model_f_galaxies_clusters}
 
-Having derived emergent gravitation and the equivalence principles in Part~I (Chapters~\ref{ch:foundations_time}--\ref{ch:emergent_gravity_wep}) and non-perturbative hadronic confinement on foliated Voronoi--Delaunay complexes in Part~II (Chapters~\ref{ch:yang_mills_hardware}--\ref{ch:hadronic}), we now cross into the infrared astrophysical and cosmological regime of the Feynman path-contour master-functional $\mathbf{\Psi}[\Sigma_3]$. A central requirement of any autonomous foundational framework is that its macroscopic gravitational effective action must be connected explicitly to its microscopic gauge-invariant axioms rather than introduced as an isolated phenomenological ansatz. In this chapter we construct the coarse-grained bridge from the three-sector contour effective action $\Gamma_{\mathrm{cont}} = \Gamma_{\mathrm{closed}} + \Gamma_{\mathrm{open}} + \Gamma_{\mathrm{null}}$ to a single collective macroscopic phase field $\Theta(x)$, define its algebraically normalized unit timelike four-vector $\mathcal{U}_\mu = -\partial_\mu\Theta/\sqrt{-g^{\alpha\beta}\partial_\alpha\Theta\partial_\beta\Theta}$, and derive the full covariant dynamics of the single-metric two-potential $(\psi,\chi)$ infrared $\mathcal{Q}_D$ phase medium coupled to collisionless entropic $\cosh$-dust.
+\begin{keyresult}{Author Decision AD-090 Chapter Framing: \texttt{UPD v4.0.0} Canonical Sector vs.\ Archived \texttt{v2.x} IR Material}
+Under Author Decision \textbf{AD-090} (December~21, 2026), the \texttt{v2.x} infrared modified-gravity program---comprising the khronon field $\Theta_{\mathrm{Kh}}$, tidal screen $\mathcal{S}_{\mathrm{rat}}(\omega_a^4)$, MOND-like $\mathcal{Q}_D$ response ($a_0 = cH_0/(2\pi)$), Gaia wide-binary velocity boost, Saturn quadrupole $Q_2$, and entropic $\cosh$-dust $\Theta_{\mathrm{dust}}$---has been \textbf{formally retired to historical \texttt{v2.x} status} following independent confirmation of tachyonic, radiative LIV, dust-trilemma, and Coma-cluster ($r_{500}$ mass-ratio $12.5\text{--}12.7$ vs.\ observed $6.5\pm 0.8$) obstructions. Section~\ref{sec:ch5_v4_sidm_canonical} presents the \textbf{active canonical \texttt{UPD v4.0.0} galactic, lensing, wide-binary, and cluster sector} governed by $S_{\mathrm{UPD}}^{\mathrm{v4}}$ (Eq.~\eqref{eq:sa_master_action_v4}). Sections~\ref{sec:ch5_bridge_model_f}--\ref{sec:ch5_synthesis} below are retained intact solely as an \emph{archived historical \texttt{v2.x} derivation record} preserving cross-reference continuity and documenting quantitatively why the \texttt{v2.x} IR branch was superseded.
+\end{keyresult}
+
+% ==============================================================================
+\section{\texttt{UPD v4.0} Canonical Sector: Hidden-Sector Born Yukawa Asymmetric SIDM}
+\label{sec:ch5_v4_sidm_canonical}
+
+In \texttt{UPD v4.0.0} (Eq.~\eqref{eq:sa_master_action_v4}), macroscopic gravitation from the Solar System to cosmological horizons is exact General Relativity with $\Lambda$ ($g_{\mathrm{lens}} \equiv g_{\mathrm{dyn}}$, $c_{\mathrm{GW}} \equiv c_\gamma$, $\gamma = \beta = 1$, $\alpha_1 = \alpha_2 = 0$, $Q_2 \equiv 0$), while dark-matter phenomenology on galactic, lensing, cluster, and cosmological scales is supplied by $S_{\mathrm{dark}}[g_{\mu\nu}, V, A'_d]$: a hidden-sector Asymmetric Self-Interacting Dark Matter (SIDM) sector of massive neutral solitons $V$ exchanging a light dark mediator $A'_d$ in the exact perturbative Born Yukawa regime.
+
+\paragraph{Epistemic Classification and Explicit Prior-Literature Credit.}
+Two strict scientific disclosures govern this sector:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Prior literature credited explicitly:} Self-interacting dark matter was introduced by Spergel and Steinhardt~(2000)~\cite{SpergelSteinhardt2000}; asymmetric dark matter by Kaplan, Luty, and Zurek~(2009)~\cite{KaplanLutyZurek2009}; velocity-dependent Yukawa SIDM microphysics by Tulin, Yu, and Zurek~(2013)~\cite{TulinYuZurek2013}; isothermal halo matching across SPARC galaxies and galaxy clusters by Kaplinghat, Tulin, and Yu~(2016)~\cite{KaplinghatTulinYu2016} and Ren et~al.~(2019)~\cite{Ren2019}; and parametric gravothermal halo evolution by Yang et~al.~(2024)~\cite{Yang2024SIDM}. \texttt{UPD v4.0} adopts this established IR phenomenology directly rather than claiming independent invention of SIDM or ADM.
+  \item \textbf{Epistemic tags (\texttt{[HYPOTHESIS]} / \texttt{[CALIBRATED]}):} Identifying the $\mathcal{G}_{\mathrm{SM}}$-singlet dark soliton $V$ with a decoupled dark holonomy sub-bundle of $\mathbf{\Psi}[\Sigma]$ is explicitly labeled \texttt{[HYPOTHESIS]} (not yet a parameter-free microscopic derivation), and the microphysical benchmark \texttt{WP3\_Born} ($m_V, m_{\mathrm{med}}, \alpha_d, \eta_V/\eta_B, \xi$) is explicitly labeled \texttt{[CALIBRATED]}. In the infrared, \texttt{UPD v4.0} is observationally degenerate with $\Lambda$CDM + velocity-dependent Asymmetric SIDM; UPD's unique testable novelty resides in its ultraviolet, Yang--Mills, regular black-hole, and laboratory (\emph{Experimentum Crucis~1} + QGEM) sectors.
+\end{enumerate}
+
+\paragraph{LZ~2024 + BBN Vector-Portal No-Go ($\epsilon \equiv 0$) and Perturbative \texttt{WP3\_Born} Microphysics.}
+Direct-detection and Big Bang Nucleosynthesis constraints enforce strict Standard Model decoupling:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Strict vector-portal no-go:} Naive SM-coupled topological defects ($\sigma \sim 1.58\times 10^{-23}\,\mathrm{cm}^2$) are excluded by $21.7$ orders of magnitude by LUX-ZEPLIN (LZ~2024, $\sigma_{\mathrm{LZ}} \approx 3\times 10^{-45}\,\mathrm{cm}^2$~\cite{LZ2024}). Even a kinetic-mixing vector portal $\frac{\epsilon}{2} F_{\mu\nu} F'^{\mu\nu}$ at $m_{\mathrm{med}} \sim 7\text{--}9\,\mathrm{MeV}$ has zero open parameter window: LZ~2024 enforces $|\epsilon| < \VFourEpsLzMax$, which stretches the mediator lifetime to $\tau_{A'} = \VFourTauLzSec\,\mathrm{s}$ (wrecking BBN), whereas pre-BBN decay ($\tau_{A'} < 0.1\,\mathrm{s}$) requires $|\epsilon| > \VFourEpsBbnMin$, pushing $\sigma_{VN} = \VFourSigVnBbn\,\mathrm{cm}^2$ ($852\times$ excluded by LZ~2024). Consequently, \textbf{$\epsilon \equiv \VFourEpsPortal$ is mandatory}: dark solitons interact with SM baryons solely gravitationally ($\sigma_{VN}^{\mathrm{grav}} = \VFourSigVnGrav\,\mathrm{cm}^2$, $44.3$ decades below LZ) and via Planck-suppressed dimension-6 operators ($\sigma_{VN}^{\mathrm{Planck}} = \VFourSigVnPlanck\,\mathrm{cm}^2$, $63.2$ decades below LZ), while a cold dark bath $\xi = T_d/T_\gamma \le \VFourXiBathMax$ guarantees $\Delta N_{\mathrm{eff}} \le \VFourDeltaNeffMax$ (well below Planck's $95\%$ CL ceiling $0.28$).
+  \item \textbf{Canonical \texttt{WP3\_Born} working point and ADM relic density:} Conserved dark-$U(1)_d$ topological charge renders the lightest neutral soliton absolutely stable ($\tau_V = \infty$). At \texttt{WP3\_Born},
+  \[
+    m_V = \VFourMvGeV\,\mathrm{GeV}, \qquad
+    m_{\mathrm{med}} = \VFourMmedMeV\,\mathrm{MeV}, \qquad
+    \alpha_d = \VFourAlphaD, \qquad
+    \kappa \equiv \frac{\alpha_d m_V}{m_{\mathrm{med}}} = \VFourKappaBorn < 1,
+  \]
+  placing self-scattering squarely inside the exact analytic Born Yukawa regime~\cite{TulinYuZurek2013}. Dark-sector annihilation $\langle\sigma v\rangle = \VFourSigvAnn\,\mathrm{cm}^3\,\mathrm{s}^{-1}$ depletes symmetric $V\bar{V}$ pairs, while an $\mathcal{O}(1)$ primordial asymmetry $\eta_V/\eta_B = \VFourEtaRatio$ reproduces exact $\Omega_V h^2 = \VFourOmVhSq$ with zero electromagnetic energy injection at recombination ($f_{\mathrm{eff}}^{\mathrm{SM}} \equiv 0$).
+\end{itemize}
+
+\paragraph{Multi-Scale Empirical Audit (SPARC, Lensing, Coma, Bullet, and Newtonian Gaia DR4/DR5).}
+Table~\ref{tab:ch5_v4_sidm_audit} summarizes the verified \texttt{UPD v4.0} astrophysical audit across dwarf galaxies, spirals, strong/weak lensing, clusters, and wide binaries (contrasted with the quantitative no-go closures of \texttt{v3.0} superfluid DM and zero-DM capacity waves):
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Live SPARC 149-galaxy RAR (isothermal and gravothermal):} With zero per-galaxy dark-matter profile tuning, isothermal Born-Yukawa SIDM achieves $\mathrm{RAR}_{\mathrm{rms}} = \VFourSparcIsoRar\,\mathrm{dex}$ across $149$ live SPARC galaxies, cutting the NFW dwarf cusp bias by $12.5\times$ down to $\VFourSparcIsoDwarfBias\,\mathrm{dex}$ (BTFR slope $\VFourSparcIsoBtfrSlope$). Integrating full gravothermal halo evolution~\cite{Yang2024SIDM} yields $\mathrm{RAR}_{\mathrm{rms}} = \VFourSparcGtRar\,\mathrm{dex}$ versus NFW $\VFourSparcNfwRar\,\mathrm{dex}$ (median dimensionless evolution time $\tau_{\mathrm{gt}} = \VFourSparcGtMedTau$, dwarfs $\VFourSparcGtDwarfMedTau$, $149/149$ in the smooth core-expansion regime with dense high-concentration dwarfs advancing fastest without runaway collapse catastrophe).
+  \item \textbf{Exact lensing consistency ($g_{\mathrm{lens}} \equiv g_{\mathrm{dyn}}$):} SWELLS spiral lenses~\cite{Brewer2012SWELLS} yield $g_{\mathrm{lens}}/g_{\mathrm{dyn}} = \VFourSwellsRatio$ ($\chi^2 = 0$, closing the $0.78$ deficit that ruled out \texttt{v3.0} superfluid DM), and Brouwer et~al.\ KiDS-1000 weak lensing~\cite{Brouwer2021} achieves $\chi^2 = \VFourKidsChiTwo / 5$ ($p = \VFourKidsPVal$).
+  \item \textbf{Coma and Bullet Cluster closure:} Velocity-dependent Born suppression drives $\sigma_T/m_V$ from $\VFourSigTFifty\,\mathrm{cm}^2\,\mathrm{g}^{-1}$ in $50\,\mathrm{km\,s^{-1}}$ dwarfs down to $\VFourSigTThousand\,\mathrm{cm}^2\,\mathrm{g}^{-1}$ in $1000\,\mathrm{km\,s^{-1}}$ clusters and $\VFourSigTBullet\,\mathrm{cm}^2\,\mathrm{g}^{-1}$ at the $4700\,\mathrm{km\,s^{-1}}$ Bullet collision, yielding Bullet optical depth $\tau_{\mathrm{Bullet}} = \VFourTauBullet \ll 1$ and Coma $r_{500}$ mass ratio $M_{\mathrm{tot}}/M_b = \VFourComaRatio$ ($\VFourComaSig\sigma$ vs.\ $6.5 \pm 0.8$---completely eliminating the \texttt{v2.x} Coma $12.5\text{--}12.7$ failure). By contrast, numerical PDE tests of zero-DM relativistic capacity waves ($c_\phi = c$) show re-equilibration across $360\,\mathrm{kpc}$ in $1.17\,\mathrm{Myr}$, snapping the lensing peak back onto the shocked gas at $x = \VFourBulletPdePeakKpc\,\mathrm{kpc}$ (whereas subluminal $c_\phi \le 0.015\,c$ violates GW170817 by $14$ decades).
+  \item \textbf{Pure Newtonian Gaia DR4/DR5 wide binaries (sharp falsifier):} Because $\Theta_{\mathrm{Kh}}$ and $\mathcal{S}_{\mathrm{rat}}$ are retired, \texttt{UPD v4.0} predicts strictly Newtonian wide-binary kinematics ($\tilde{\gamma} \equiv 1.000$, consistent with the live $6{,}843$-pair Diamond sample at $p = 0.101$) and exact $Q_2 \equiv 0$ at Saturn. A confirmed $>5\sigma$ MOND-like velocity boost in Gaia~DR5 would \textbf{falsify \texttt{UPD v4.0}}.
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\caption[Canonical \texttt{UPD v4.0} (\texttt{WP3\_Born}) astrophysical audit across dwarfs, spirals, lensing, clusters, and wide binaries]{Canonical \texttt{UPD v4.0.0} (\texttt{AD-090}, \texttt{WP3\_Born}: $m_V = \VFourMvGeV\,\mathrm{GeV}$, $m_{\mathrm{med}} = \VFourMmedMeV\,\mathrm{MeV}$, $\alpha_d = \VFourAlphaD$, $\kappa = \VFourKappaBorn$, $\epsilon \equiv 0$) astrophysical and direct-detection audit.}
+\label{tab:ch5_v4_sidm_audit}
+{\footnotesize\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Observable / Scale} & \textbf{\texttt{UPD v4.0} (\texttt{WP3\_Born}) Value} & \textbf{Empirical Benchmark \& Status} \\
+\midrule
+Direct detection ($\epsilon \equiv \VFourEpsPortal$) & $\sigma_{VN}^{\mathrm{grav}} = \VFourSigVnGrav\,\mathrm{cm}^2$; $\sigma_{VN}^{\mathrm{Planck}} = \VFourSigVnPlanck\,\mathrm{cm}^2$ & LZ~2024~\cite{LZ2024} ($3\times 10^{-45}\,\mathrm{cm}^2$): $44.3$--$63.2$ decades below bound (\textbf{PASS}) \\
+Velocity-dep.\ $\sigma_T/m_V$ & $50 / 200 / 1000 / 4700\,\mathrm{km\,s^{-1}}$: $\VFourSigTFifty / \VFourSigTTwoHun / \VFourSigTThousand / \VFourSigTBullet\,\mathrm{cm}^2\,\mathrm{g}^{-1}$ & Dwarf cores $\sim 1\,\mathrm{cm}^2/\mathrm{g}$, clusters $< 0.1\,\mathrm{cm}^2/\mathrm{g}$ (\textbf{PASS}) \\
+SPARC 149-galaxy RAR & $\VFourSparcIsoRar\,\mathrm{dex}$ (isothermal, dwarf bias $\VFourSparcIsoDwarfBias$); $\VFourSparcGtRar\,\mathrm{dex}$ (gravothermal) vs.\ NFW $\VFourSparcNfwRar\,\mathrm{dex}$ & Cuts NFW dwarf bias $12.5\times$; $149/149$ core-expansion diversity (\textbf{CONDITIONAL}, calibrated) \\
+SWELLS \& KiDS-1000 lensing & SWELLS $g_{\mathrm{lens}}/g_{\mathrm{dyn}} = \VFourSwellsRatio$ ($\chi^2=0$); Brouwer+ KiDS $\chi^2 = \VFourKidsChiTwo/5$ ($p = \VFourKidsPVal$) & Exact single-metric GR lensing~\cite{Brewer2012SWELLS,Brouwer2021} (\textbf{PASS}) \\
+Coma $r_{500}$ \& Bullet Cluster & Coma $M_{\mathrm{tot}}/M_b = \VFourComaRatio$ ($\VFourComaSig\sigma$); Bullet $\tau_{\mathrm{Bullet}} = \VFourTauBullet \ll 1$ & Coma $6.5\pm 0.8$; Bullet $\tau \ll 1$ (\textbf{PASS}; \texttt{v2.x} Coma failure eliminated) \\
+Gaia DR4/DR5 \& Cassini $Q_2$ & Pure Newtonian GR ($\tilde{\gamma} \equiv 1.000$, $Q_2 \equiv 0$) & DR4 Diamond Newton $p = 0.101$ (\textbf{PASS}; confirmed MOND boost in DR5 falsifies \texttt{v4.0}) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{scopecomment}{Historical Archive Notice: Sections~\ref{sec:ch5_bridge_model_f}--\ref{sec:ch5_synthesis} (\texttt{v2.x} IR Phase Medium, Retired Under AD-090)}
+The remainder of this chapter (Sections~\ref{sec:ch5_bridge_model_f}--\ref{sec:ch5_synthesis}) documents the earlier \texttt{v2.x} covariant IR $\mathcal{Q}_D$ / khronon / tidal-screen / entropic $\cosh$-dust program as it stood prior to Author Decision \textbf{AD-090}. It is preserved unmodified below solely as a complete historical derivation archive and to maintain equation, table, and figure cross-reference continuity across the monograph; all active \texttt{UPD v4.0.0} predictions for galaxies, lensing, clusters, and wide binaries are defined exclusively by Section~\ref{sec:ch5_v4_sidm_canonical} and Table~\ref{tab:ch5_v4_sidm_audit}.
+\end{scopecomment}
+
+Having derived emergent gravitation and the equivalence principles in Part~I (Chapters~\ref{ch:foundations_time}--\ref{ch:emergent_gravity_wep}) and non-perturbative hadronic confinement on foliated Voronoi--Delaunay complexes in Part~II (Chapters~\ref{ch:yang_mills_hardware}--\ref{ch:hadronic}), we record below the historical \texttt{v2.x} infrared phase-medium bridge from $\mathbf{\Psi}[\Sigma_3]$. A central requirement of any autonomous foundational framework is that its macroscopic gravitational effective action must be connected explicitly to its microscopic gauge-invariant axioms rather than introduced as an isolated phenomenological ansatz. In this historical \texttt{v2.x} construction we built the coarse-grained bridge from the three-sector contour effective action $\Gamma_{\mathrm{cont}} = \Gamma_{\mathrm{closed}} + \Gamma_{\mathrm{open}} + \Gamma_{\mathrm{null}}$ to a single collective macroscopic phase field $\Theta(x)$, define its algebraically normalized unit timelike four-vector $\mathcal{U}_\mu = -\partial_\mu\Theta/\sqrt{-g^{\alpha\beta}\partial_\alpha\Theta\partial_\beta\Theta}$, and derive the full covariant dynamics of the single-metric two-potential $(\psi,\chi)$ infrared $\mathcal{Q}_D$ phase medium coupled to collisionless entropic $\cosh$-dust.
 
 Throughout this development we maintain clear logical transparency regarding the status of every mathematical step. We derive the covariant Euler--Lagrange equations, metric stress-energy conservation $\nabla_\mu T^{\mu\nu} = 0$, subluminal sound speed, and ghost-free stability conditions; establish an exclusion theorem against a naive linear-$y$ Bose--Einstein phase response; obtain the exact closed-form polylogarithmic phantom potential $\mathcal{Q}(s)$ in the squared gradient invariant $s = y^2 = c^4(D_\mu\psi)(D^\mu\psi)/a_0^2$ corresponding to the canonical single-channel random-phase walk response $\tilde{\nu}(y) = (e^{\sqrt{y}} - 1)^{-1}$; and isolate explicitly which infrared parameters remain empirical inputs or open microscopic saddle-point calculations pending the single-action formulation of Section~\ref{sec:sa_single_action_uv}. We then confront the covariant IR $\mathcal{Q}_D$ phase medium across five empirical regimes spanning eleven orders of magnitude in gravitational acceleration: the 2,700-point SPARC 175-galaxy Radial Acceleration Relation, the 123-galaxy Baryonic Tully--Fisher Relation, Milky Way and NGC~1052 dwarf satellites under the galactic External Field Effect, live all-sky ESA Gaia~DR4 wide binaries jointly with Solar-System Cassini quadrupole bounds and a ten-model gravity comparison, and single-metric relativistic gravitational lensing across KiDS-1000 galaxies, 22 Coma and Fornax cluster members, the Bullet Cluster (1E~0657--56), and El~Gordo (ACT-CL~J0102--4915).
 
+% ==============================================================================
 \section{Coarse-Grained Bridge from \texorpdfstring{$\mathbf{\Psi}[\Sigma_3]$}{Psi[Sigma\_3]} to the Covariant IR \texorpdfstring{$\mathcal{Q}_D$}{Q\_D} Phase Medium}
 \label{sec:ch5_bridge_model_f}
 
@@ -614,6 +678,7 @@ Analytic rational tidal screen $\mathcal{S}_{\mathrm{rat}}(\omega_a^4)$, $\omega
 \end{tabular}
 \end{table}
 
+% ==============================================================================
 \section{Causal Debye--Jeans Screening, Noether Recoil, and Screening Exclusions}
 \label{sec:ch5_debye_noether_nogo}
 
@@ -730,6 +795,7 @@ and (ii)~by helicity decoupling in transverse-traceless (TT) gauge (where spin-2
 \paragraph{High-Redshift Constant-$a_0$ Test ($z = 0.90\text{--}2.20$).}
 Because the acceleration scale $a_0 = c H_0 / (2\pi)$ is anchored to the asymptotic unimodular vacuum horizon scale $H_0$ (or equivalently the future de~Sitter horizon rate $H_\infty$ in Section~\ref{sec:sa_ds4_horizon_synthesis}) rather than the instantaneous cosmic expansion rate $H(z)$, the covariant IR $\mathcal{Q}_D$ phase medium predicts a redshift-independent galactic acceleration scale across cosmic time. By contrast, a naive running ansatz $a_0(z) = c H(z)/(2\pi)$ would triple $a_0$ by $z \approx 2$ (where $H(z)/H_0 \approx 3.0$), inflating circular velocities by $\sim 3^{1/4} \approx 1.32$ and systematically overpredicting rotation speeds of high-redshift disks. Confronting five stacked star-forming disk bins spanning $z = 0.90\text{--}2.20$ from the RC100 and KMOS$^{\mathrm{3D}}$ integral-field spectroscopy surveys~\cite{NestorShachar2023,Genzel2020}, constant $a_0 = c H_0 / (2\pi)$ achieves $\chi^2 = \pEightHzConstChi$, whereas running $a_0(z) = c H(z)/(2\pi)$ degrades to $\chi^2 = \pEightHzRunChi$ ($\Delta\chi^2 = \pEightHzDeltaChi$), yielding a $\pEightHzPrefSig\sigma$ observational preference for redshift-independent $a_0$.
 
+% ==============================================================================
 \section{Galactic Kinematics: SPARC 175-Galaxy RAR, BTFR, and Dwarf Satellites}
 \label{sec:ch5_sparc_galaxies}
 
@@ -850,6 +916,7 @@ Confronting Eq.~\eqref{eq:ch5_efe_pde} against precision spectroscopic velocity 
   \label{fig:ch5_test3_mw_gaia_dr3}
 \end{figure}
 
+% ==============================================================================
 \section{Gaia~DR4 Wide Binaries, Weyl Tidal Coherence, and Multi-Model Gravity Audit}
 \label{sec:ch5_wide_binaries}
 
@@ -1082,6 +1149,7 @@ To test whether hidden hierarchical triples surviving the Diamond cuts could sti
   \label{fig:ch5_test6_gaia_platinum}
 \end{figure}
 
+% ==============================================================================
 \section{Single-Metric Relativistic Lensing and Merging Galaxy Clusters}
 \label{sec:ch5_lensing_clusters}
 
@@ -1209,6 +1277,7 @@ Bullet / El~Gordo infall & $v_{\mathrm{RAR}} = \pTenBulVRar$ / $\pTenEgVRar\,\ma
   \label{fig:ch5_lensing}
 \end{figure}
 
+% ==============================================================================
 \section{Chapter Synthesis and Bridge to Precision Cosmology}
 \label{sec:ch5_synthesis}
 

@@ -1,0 +1,46 @@
+{
+  "edition": "UPD v4.0.0 (AD-090)",
+  "date": "2026-12-21",
+  "lean_version": "4.36.0",
+  "v4_formal_proofs": {
+    "file": "UPD_v4_0_0_AD090_Formal_Proofs.lean",
+    "sha256_16": "5016e36302c04996",
+    "exit_code": 0,
+    "elapsed_sec": 16.24,
+    "audited_declarations": 12,
+    "zero_axiom_declarations": 1,
+    "sorry_count": 0,
+    "warning_count": 0,
+    "error_count": 0,
+    "bad_axioms": [],
+    "PASS": true,
+    "tail": []
+  },
+  "v4_calculations_ledger": {
+    "file": "UPD_v4_0_0_AD090_Ledger.lean",
+    "sha256_16": "7bee85b5f13c3b27",
+    "exit_code": 0,
+    "elapsed_sec": 8.48,
+    "audited_declarations": 9,
+    "zero_axiom_declarations": 8,
+    "sorry_count": 0,
+    "warning_count": 0,
+    "error_count": 0,
+    "bad_axioms": [],
+    "PASS": true,
+    "tail": [],
+    "ledger_checks_count": 88
+  },
+  "total_v4_audited_declarations": 21,
+  "total_v4_zero_axiom_declarations": 9,
+  "total_v4_ledger_checks": 88,
+  "source_json_fingerprints": {
+    "part15": "9217c2dfc3a51a34",
+    "part16": "a1928710247f4ee6",
+    "part17": "f731452b356250d8",
+    "part18": "6671a8fef6333934",
+    "p03_v6": "0b024245cbafafae"
+  },
+  "cyrillic_hits": [],
+  "ALL_PASSED": true
+}

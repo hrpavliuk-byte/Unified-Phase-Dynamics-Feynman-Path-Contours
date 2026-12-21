@@ -1,0 +1,202 @@
+{
+  "paper": "p07_quantum_galileo_wep",
+  "version": "4.2.0-B4",
+  "concept_doi": "10.5281/zenodo.24408030",
+  "charges": {
+    "Ti48": {
+      "Z": 22,
+      "A": 48,
+      "Q_e": 0.0022751173602808595,
+      "Q_mhat": 0.08258455045043678,
+      "Q_QCD": 0.9151403321892824
+    },
+    "Pt195": {
+      "Z": 78,
+      "A": 195,
+      "Q_e": 0.004277748212091456,
+      "Q_mhat": 0.08524832476278332,
+      "Q_QCD": 0.9104739270251252
+    },
+    "Be9": {
+      "Z": 4,
+      "A": 9,
+      "Q_e": 0.000718014297394091,
+      "Q_mhat": 0.07535635160280062,
+      "Q_QCD": 0.9239256340998053
+    },
+    "Rb85": {
+      "Z": 37,
+      "A": 85,
+      "Q_e": 0.0029612714873724698,
+      "Q_mhat": 0.08397836508538406,
+      "Q_QCD": 0.9130603634272435
+    },
+    "Rb87": {
+      "Z": 37,
+      "A": 87,
+      "Q_e": 0.002869272490222777,
+      "Q_mhat": 0.0839452181678979,
+      "Q_QCD": 0.9131855093418794
+    },
+    "Earth": {
+      "Z": 14,
+      "A": 28,
+      "Q_e": 0.0019182309744108952,
+      "Q_mhat": 0.08084491403286591,
+      "Q_QCD": 0.9172368549927232
+    },
+    "Moon": {
+      "Z": 12,
+      "A": 24,
+      "Q_e": 0.0017381924984374692,
+      "Q_mhat": 0.08025255297106358,
+      "Q_QCD": 0.918009254530499
+    }
+  },
+  "mpd_monopole_drop_diff_m": 0.0,
+  "mpd_spin_curvature_eta_100pct_pol": 2.3397196420599803e-29,
+  "einstein_cartan_torsion_eta_100pct_pol": 7.678332092595158e-59,
+  "torsion_orders_below_MICROSCOPE": 43.546096872467395,
+  "atom_interferometry_dphi_rad": 144048609.88587886,
+  "atom_interferometry_rel_diff": 0.0,
+  "quantum_galileo_atom_chip": {
+    "T_chip_ms": 1.22,
+    "dz_um": 7.298108929999999,
+    "dphi_cubic_rad": 79.65961074891688,
+    "gamma_Rb87_upper_s_inv": 7.715897547421366e-14,
+    "tau_Rb87_yr": 410685.6994831279,
+    "P_collapse_Rb87": 9.413395007854066e-17
+  },
+  "dilaton_2sig_de_bound": 3.7492636299150955e-05,
+  "dilaton_2sig_de_stanford": 0.00767670184327688,
+  "dilaton_2sig_de_llr": 0.0008663539766773549,
+  "ModelF_LEO_log10_nu": -119744.09878229466,
+  "one_loop_quantum_wep": {
+    "I_0_exact": 0.5,
+    "I_1_exact": 0.7853981633974485,
+    "M_UV_GeV": 8.458574930075061e+19,
+    "c_on_shell_rainbow_plus_seagull": -0.71875,
+    "c_on_shell_numerical_K1000": -0.7187502499997804,
+    "c_univ": -1.1290098598838323,
+    "kappa2_Muv2_over_32pi2": 15.278874536821956,
+    "delta_m_univ_over_m": -17.25000000000001,
+    "J_log_closed_form_rel_err_at_1e2": 8.996030495677444e-06,
+    "ward_4D_richardson_rel_diff": 0.0,
+    "max_delta_eta_WEP_1L_all_species": 0.0,
+    "species": {
+      "Ti48": {
+        "label": "48Ti",
+        "m_GeV": 44.66322920146393,
+        "r_m_over_Muv": 5.280230957422941e-19,
+        "J_log_exact": 83.67029385637836,
+        "delta_m_univ_over_m": -17.25000000000001,
+        "delta_m_rad_over_m": -1.7821263897279673e-34,
+        "macro_self_grav_U_over_Mc2": 0.0,
+        "mg_over_mi_ren": 1.0,
+        "delta_eta_WEP_1L": 0.0
+      },
+      "Pt195": {
+        "label": "195Pt",
+        "m_GeV": 181.60855308864052,
+        "r_m_over_Muv": 2.1470348680475535e-18,
+        "J_log_exact": 80.8648878295411,
+        "delta_m_univ_over_m": -17.25000000000001,
+        "delta_m_rad_over_m": -2.8477348653922785e-33,
+        "macro_self_grav_U_over_Mc2": 0.0,
+        "mg_over_mi_ren": 1.0,
+        "delta_eta_WEP_1L": 0.0
+      },
+      "Rb85": {
+        "label": "85Rb",
+        "m_GeV": 79.09483133123481,
+        "r_m_over_Muv": 9.350845974066807e-19,
+        "J_log_exact": 82.52729989833877,
+        "delta_m_univ_over_m": -17.25000000000001,
+        "delta_m_rad_over_m": -5.512654978650515e-34,
+        "macro_self_grav_U_over_Mc2": 0.0,
+        "mg_over_mi_ren": 1.0,
+        "delta_eta_WEP_1L": 0.0
+      },
+      "Rb87": {
+        "label": "87Rb",
+        "m_GeV": 80.95538908165707,
+        "r_m_over_Muv": 9.570807110050472e-19,
+        "J_log_exact": 82.48079845491975,
+        "delta_m_univ_over_m": -17.25000000000001,
+        "delta_m_rad_over_m": -5.771801046714891e-34,
+        "macro_self_grav_U_over_Mc2": 0.0,
+        "mg_over_mi_ren": 1.0,
+        "delta_eta_WEP_1L": 0.0
+      },
+      "Earth": {
+        "label": "Earth (28Si-mean)",
+        "m_GeV": 26.060342038507915,
+        "r_m_over_Muv": 3.0809376584049077e-19,
+        "J_log_exact": 84.74776556337027,
+        "delta_m_univ_over_m": -17.25000000000001,
+        "delta_m_rad_over_m": -6.14547486573074e-35,
+        "macro_self_grav_U_over_Mc2": -4.1767867863032954e-10,
+        "mg_over_mi_ren": 1.0,
+        "delta_eta_WEP_1L": 0.0
+      },
+      "Moon": {
+        "label": "Moon (24Mg-silicate)",
+        "m_GeV": 22.34192488977927,
+        "r_m_over_Muv": 2.641334394324625e-19,
+        "J_log_exact": 85.05566505006198,
+        "delta_m_univ_over_m": -17.25000000000001,
+        "delta_m_rad_over_m": -4.533267918912509e-35,
+        "macro_self_grav_U_over_Mc2": -1.882912467913062e-11,
+        "mg_over_mi_ren": 1.0,
+        "delta_eta_WEP_1L": 0.0
+      }
+    }
+  },
+  "five_experiment_synthesis": [
+    {
+      "experiment": "MICROSCOPE (Ti-Pt, LEO, 2022)",
+      "observable": "WEP eta",
+      "measured": -1.5e-15,
+      "sigma": 2.7e-15,
+      "UPD_ModelF_pred": 0.0,
+      "pull_sigma": 0.5555555555555555,
+      "PASS": true
+    },
+    {
+      "experiment": "Eot-Wash (Be-Ti, torsion bal., 2008)",
+      "observable": "WEP eta",
+      "measured": 3e-14,
+      "sigma": 1.8e-13,
+      "UPD_ModelF_pred": 0.0,
+      "pull_sigma": -0.16666666666666666,
+      "PASS": true
+    },
+    {
+      "experiment": "Stanford Quantum Galileo (85Rb-87Rb, 2020)",
+      "observable": "Atom-interf WEP eta",
+      "measured": 1.6e-12,
+      "sigma": 5.2e-12,
+      "UPD_ModelF_pred": 0.0,
+      "pull_sigma": -0.3076923076923077,
+      "PASS": true
+    },
+    {
+      "experiment": "Lunar Laser Ranging (Earth-Moon, 2018)",
+      "observable": "SEP Nordtvedt eta_N",
+      "measured": -2e-05,
+      "sigma": 0.00011,
+      "UPD_ModelF_pred": 4e-07,
+      "pull_sigma": 0.18545454545454546,
+      "PASS": true
+    },
+    {
+      "experiment": "PSR J0337+1715 Triple Pulsar (NS-WD, 2020)",
+      "observable": "Strong-field |Delta_SEP|",
+      "measured": 5e-07,
+      "sigma": 1.8e-06,
+      "UPD_ModelF_pred": 3e-08,
+      "pull_sigma": 0.2611111111111111,
+      "PASS": true
+    }
+  ]
+}

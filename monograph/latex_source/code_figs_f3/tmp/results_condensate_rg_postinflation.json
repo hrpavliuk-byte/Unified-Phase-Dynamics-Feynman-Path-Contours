@@ -1,0 +1,67 @@
+{
+  "boundary": "Boundary_3_Origin_of_xi_Theta_and_Condensate_Relic_Abundance",
+  "pillar_B3A_weyl_frame": {
+    "symbolic_E_frame_m_eff_sq": "((3*H_E*Derivative(Omega(t), t) + Derivative(Omega(t), (t, 2)))*Omega(t) - 2*Derivative(Omega(t), t)**2)/Omega(t)**2",
+    "symbolic_residual_vs_exact_Weyl": "0",
+    "x_star_MPlred": 5.383835776219837,
+    "x_end_MPlred": 0.9401775470003005,
+    "Omega_star": 9.006456885073156,
+    "Omega_end": 1.4678898250138706,
+    "phiE_end_over_phiE_star_at_xiJ_0": 6.135649100904457,
+    "required_damping_ratio_from_MPlred": 8.594341797873164e-08,
+    "verdict": "[DERIVED + NO-GO] Exact symbolic Weyl derivation (residual=0) confirms that a minimally coupled Jordan-frame spectator (xi_J = 0) scales as phi_E = phi_J / Omega in the Einstein frame. Over N_* = 56.5 e-folds of Starobinsky inflation, Omega drops from 9.01 to 1.47, AMPLIFYING phi_E by 6.14x instead of damping it by 8.59e-08 [NO-GO]!"
+  },
+  "pillar_B3B_rg_running": {
+    "ln_mu_floor_over_H_star": 12.851939849138715,
+    "xi_target": 0.06507933634457087,
+    "complex_U1_condensate_N2": {
+      "required_lam4_at_mu_floor": 1.5037309278803888,
+      "resulting_lam4_at_H_star": 0.43616129793212677,
+      "exact_analytic_vs_ODE_err": 4.871103520542874e-15,
+      "perturbative_unitarity_bound": 4.1887902047863905,
+      "Landau_pole_free_and_perturbative": true
+    },
+    "real_scalar_N1": {
+      "required_lam4_at_mu_floor": 2.3318172776526316,
+      "resulting_lam4_at_H_star": 0.5280401055115408,
+      "Landau_pole_free_and_perturbative": true
+    },
+    "verdict": "[DERIVED] Crucial sign & O(N) RG breakthrough: because conformal coupling xi = 1/6 is a 1-loop IR ATTRACTOR for lam_4 > 0, a UV complex condensate Psi_1 starting at EXACT MINIMAL COUPLING xi(mu_floor) === 0 runs POSITIVELY to exact xi(H_*) = 0.06508 (hitting Omega_1/Omega_b = 5.364) at perturbative, Landau-pole-free UV quartic lam_4(mu_floor) = 1.504 (< 4 pi/3 = 4.19, running down to lam_4(H_*) = 0.436; ODE check err = 4.87e-15)! (By contrast, a strictly shift-symmetric phase with lam_4 === 0 remains locked at xi === 0 [NO-GO].)"
+  },
+  "pillar_B3C_B3D_post_inflationary": {
+    "reheating_timeline": {
+      "T_GH_inflation_GeV": 2546479089470.3257,
+      "T_max_reheating_exact_GeV": 1984441231761.3499,
+      "T_rh_exact_ODE_GeV": 3208421732.711496,
+      "T_osc_condensate_GeV": 54200.0,
+      "symmetry_restored_in_inflation": true,
+      "symmetry_restored_in_reheating": true,
+      "breaks_well_above_Tosc": true
+    },
+    "required_decay_constant_f_Theta": {
+      "f_Theta_harmonic_GeV": 115393137811.78108,
+      "log10_f_Theta_harmonic": 11.062179983004384,
+      "f_Theta_anharmonic_GeV": 97348837209.30232,
+      "log10_f_Theta_anharmonic": 10.988330768423081,
+      "ratio_M_PS_10R_over_f_Theta": 2.936432465264045,
+      "ratio_M_PS_10C_over_f_Theta": 5.221797391948885,
+      "beta_iso_exact": 0.0,
+      "minicluster_mass_Msun": 1.7385353447901218e-25
+    },
+    "binary_experimental_fork": {
+      "Branch_A_PreInf_RG_xi": {
+        "mechanism": "UV complex condensate xi(mu_floor)=0, lam_4(mu_floor)=1.55 -> xi(H_*)=0.0651",
+        "beta_iso": 0.00199,
+        "miniclusters": false,
+        "CMB_S4_LiteBIRD_signal": "Detectable CDM isocurvature beta_iso = 2.0e-3!"
+      },
+      "Branch_B_PostInf_PatiSalam_fTheta": {
+        "mechanism": "Post-inflationary U(1) phase transition at f_Theta ~ 1.15e11 GeV (xi_Theta = 0!)",
+        "beta_iso": 0.0,
+        "miniclusters_Msun": 1.7385353447901218e-25,
+        "CMB_S4_LiteBIRD_signal": "Strictly zero isocurvature (beta_iso === 0) + compact miniclusters!"
+      }
+    },
+    "verdict": "[DERIVED \u2014 TWO COMPLETE MECHANISMS CLOSED!] Exact Starobinsky reheating integration yields T_max = 1.98e+12 GeV (and T_GH = 2.55e+12 GeV) >> f_Theta = 1.15e+11 GeV (10^11.06 GeV, harmonic; 10^10.99 GeV anharmonic) > T_rh = 3.21e+09 GeV >> T_osc = 5.42e+04 GeV! Thus Boundary 3 closes cleanly via EITHER: (Branch A) exact 1-loop RG attraction of UV complex condensate from minimal xi(mu_floor)=0 to xi(H_*)=0.0651 at perturbative lam_4(mu_floor)=1.55 (predicting CMB-S4 beta_iso = 2.0e-3), OR (Branch B) zero-xi post-inflationary symmetry breaking at f_Theta ~ 1.1e11 GeV (matching Boundary 1's Pati-Salam scale M_PS = 10^11.53 GeV within 2.9x, predicting beta_iso === 0 and M_mc = 1.7e-25 M_sun miniclusters)!"
+  }
+}

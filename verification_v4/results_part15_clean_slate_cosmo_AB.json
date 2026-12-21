@@ -1,0 +1,237 @@
+{
+  "runtime_s": 137.77,
+  "Hypothesis_A_TopologicalVortices_Relaxation_Voids": {
+    "A1_core_checks": {
+      "g_lens_over_g_dyn": 1.0,
+      "c_GW_over_c_gamma": 1.0,
+      "Hughes_Drever_LIV": 0.0,
+      "Coma_r500_Mtot_over_Mb": 6.322,
+      "Coma_r500_sigma": -0.22,
+      "Bullet_optical_depth_sig0p3": 0.09,
+      "Bullet_passes": true,
+      "CMB_3rd_peak_and_LyAlpha": "PASS (exact cold dust w=0, cs^2=0, ZERO z_stiff!)"
+    },
+    "A2_live_SPARC_149_galaxies": {
+      "deterministic": {
+        "MOND_benchmark": {
+          "RAR_rms_all_dex": 0.13297,
+          "RAR_bias_all_dex": 0.0081,
+          "RAR_rms_dwarfs_dex": 0.18573,
+          "RAR_bias_dwarfs_dex": 0.03009,
+          "RAR_rms_massive_dex": 0.11215,
+          "RAR_chi2_red": 1.4833,
+          "BTFR_slope": 3.662,
+          "BTFR_scatter_logV_dex": 0.0295,
+          "BTFR_obs_minus_pred_rms_logV": 0.06,
+          "median_r1_kpc": 0.0
+        },
+        "NFW_median_SHMR": {
+          "RAR_rms_all_dex": 0.15601,
+          "RAR_bias_all_dex": -0.05633,
+          "RAR_rms_dwarfs_dex": 0.22652,
+          "RAR_bias_dwarfs_dex": -0.08463,
+          "RAR_rms_massive_dex": 0.12051,
+          "RAR_chi2_red": 2.0317,
+          "BTFR_slope": 3.687,
+          "BTFR_scatter_logV_dex": 0.02,
+          "BTFR_obs_minus_pred_rms_logV": 0.0717,
+          "median_r1_kpc": 0.0
+        },
+        "ISO_VORTEX_sig0p3_median": {
+          "RAR_rms_all_dex": 0.15401,
+          "RAR_bias_all_dex": -0.06018,
+          "RAR_rms_dwarfs_dex": 0.22164,
+          "RAR_bias_dwarfs_dex": -0.07738,
+          "RAR_rms_massive_dex": 0.12085,
+          "RAR_chi2_red": 1.9773,
+          "BTFR_slope": 3.684,
+          "BTFR_scatter_logV_dex": 0.0203,
+          "BTFR_obs_minus_pred_rms_logV": 0.0716,
+          "median_r1_kpc": 4.03
+        },
+        "ISO_VORTEX_sig1p0_median": {
+          "RAR_rms_all_dex": 0.15883,
+          "RAR_bias_all_dex": -0.00257,
+          "RAR_rms_dwarfs_dex": 0.23047,
+          "RAR_bias_dwarfs_dex": -0.00823,
+          "RAR_rms_massive_dex": 0.13111,
+          "RAR_chi2_red": 2.1316,
+          "BTFR_slope": 3.662,
+          "BTFR_scatter_logV_dex": 0.0249,
+          "BTFR_obs_minus_pred_rms_logV": 0.0713,
+          "median_r1_kpc": 8.6
+        }
+      },
+      "monte_carlo_halo_scatter": {
+        "NFW_MC30_scatter": {
+          "RAR_rms_all_mean": 0.17701,
+          "RAR_rms_dwarfs_mean": 0.25139,
+          "BTFR_scatter_logV_mean": 0.0517,
+          "BTFR_obs_minus_pred_rms_mean": 0.0851
+        },
+        "ISO_VORTEX_sig0p3_MC15": {
+          "RAR_rms_all_mean": 0.17164,
+          "RAR_rms_dwarfs_mean": 0.24473,
+          "BTFR_scatter_logV_mean": 0.0511,
+          "BTFR_obs_minus_pred_rms_mean": 0.0851
+        }
+      }
+    },
+    "A3_inhomogeneous_void_C_xt": {
+      "perturbative_optical_dC_over_C_KBC300Mpc": 0.0001065,
+      "KBC_linear_dH_over_H": 0.0514,
+      "KBC_dH0_km_s_Mpc": 3.46,
+      "Timescape_tracker_fv0": 0.762,
+      "Timescape_wall_void_clock_lapse": 1.381,
+      "Timescape_effective_q0_vs_LCDM_m0p53": -0.137,
+      "honest_void_verdict": "Perturbative optical capacity contrast Delta C/C ~ 1e-4 CANNOT replace Omega_Lambda = 0.69 (only shifts local H_0 by +3.5 km/s/Mpc inside a 300 Mpc KBC void). Non-perturbative Timescape curvature lapse produces mild apparent acceleration (q0 = -0.12 vs LCDM -0.53) WITHOUT dark energy, but STILL requires 6.3x collisionless mass at z = 1090 (CMB) where voids do not yet exist."
+    }
+  },
+  "Hypothesis_B1_Capped_EMOND_Coma_SPARC_S2": {
+    "Coma_Cluster_zero_DM_scan": {
+      "Pure_MOND_A1": {
+        "A_max": 1.0,
+        "phi0": 1e-05,
+        "Coma_250kpc_Mlens_over_Mb": 2.85,
+        "Coma_r500_1300kpc_Mlens_over_Mb": 3.69,
+        "Coma_r500_sigma_vs_6p5pm0p8": -3.51,
+        "phi_250kpc": 9.051e-05,
+        "phi_1300kpc": 7.249e-05
+      },
+      "Capped_EMOND_A3_phi1p5e-5": {
+        "A_max": 3.0,
+        "phi0": 1.5e-05,
+        "Coma_250kpc_Mlens_over_Mb": 4.49,
+        "Coma_r500_1300kpc_Mlens_over_Mb": 5.96,
+        "Coma_r500_sigma_vs_6p5pm0p8": -0.68,
+        "phi_250kpc": 0.0001476,
+        "phi_1300kpc": 0.000119
+      },
+      "Capped_EMOND_A4_phi1p5e-5": {
+        "A_max": 4.0,
+        "phi0": 1.5e-05,
+        "Coma_250kpc_Mlens_over_Mb": 5.1,
+        "Coma_r500_1300kpc_Mlens_over_Mb": 6.8,
+        "Coma_r500_sigma_vs_6p5pm0p8": 0.38,
+        "phi_250kpc": 0.0001693,
+        "phi_1300kpc": 0.0001367
+      },
+      "Capped_EMOND_A6_phi2p0e-5": {
+        "A_max": 6.0,
+        "phi0": 2e-05,
+        "Coma_250kpc_Mlens_over_Mb": 6.11,
+        "Coma_r500_1300kpc_Mlens_over_Mb": 8.2,
+        "Coma_r500_sigma_vs_6p5pm0p8": 2.12,
+        "phi_250kpc": 0.0002044,
+        "phi_1300kpc": 0.0001652
+      }
+    },
+    "SPARC_149_capped_EMOND_A3_phi1p5e5": {
+      "pure_MOND_rms_dex": 0.13297,
+      "capped_EMOND_rms_dex": 0.13234,
+      "capped_EMOND_bias_dex": 0.00674
+    },
+    "strong_field_and_Solar_System": {
+      "S2_pericenter_phi": 0.0003537,
+      "S2_dg_over_g_uncapped_exp": "CATASTROPHIC_OVERFLOW (> 1e10x GR)",
+      "S2_dg_over_g_capped_A3": 1.808e-10,
+      "Saturn_Q2_simple_MOND_no_screen_s_m2": 3.723e-23,
+      "Cassini_bound_s_m2": 3e-27,
+      "still_needs_Solar_System_screen_or_rapid_mu": true
+    }
+  },
+  "Hypothesis_B2_Bullet_PDE_WaveInertia": {
+    "PDE_results": {
+      "c_phi_1.0c": {
+        "c_phi_km_s": 299792.5,
+        "light_crossing_360kpc_Myr": 1.17,
+        "lensing_peak_x_kpc_at_150Myr": 4.0,
+        "observed_Bullet_galaxy_x_kpc": 360.0,
+        "kappa_at_gal360_over_kappa_at_gas0": 0.087,
+        "passes_Bullet_offset": false,
+        "GW170817_violation": "PASS (if c_phi == c)"
+      },
+      "c_phi_0.1c": {
+        "c_phi_km_s": 29979.2,
+        "light_crossing_360kpc_Myr": 11.74,
+        "lensing_peak_x_kpc_at_150Myr": 12.0,
+        "observed_Bullet_galaxy_x_kpc": 360.0,
+        "kappa_at_gal360_over_kappa_at_gas0": -0.003,
+        "passes_Bullet_offset": false,
+        "GW170817_violation": "CATASTROPHIC FAIL (|dc/c| = 0.900 vs 3e-15!)"
+      },
+      "c_phi_0.015c": {
+        "c_phi_km_s": 4496.9,
+        "light_crossing_360kpc_Myr": 78.28,
+        "lensing_peak_x_kpc_at_150Myr": 0.0,
+        "observed_Bullet_galaxy_x_kpc": 360.0,
+        "kappa_at_gal360_over_kappa_at_gas0": -0.179,
+        "passes_Bullet_offset": false,
+        "GW170817_violation": "CATASTROPHIC FAIL (|dc/c| = 0.985 vs 3e-15!)"
+      },
+      "c_phi_0.005c": {
+        "c_phi_km_s": 1499.0,
+        "light_crossing_360kpc_Myr": 234.83,
+        "lensing_peak_x_kpc_at_150Myr": 4.0,
+        "observed_Bullet_galaxy_x_kpc": 360.0,
+        "kappa_at_gal360_over_kappa_at_gas0": -0.153,
+        "passes_Bullet_offset": false,
+        "GW170817_violation": "CATASTROPHIC FAIL (|dc/c| = 0.995 vs 3e-15!)"
+      }
+    },
+    "exact_NoGo_summary": "Relativistic capacity waves (c_phi = c) re-equilibrate across 360 kpc in 1.17 Myr (128x faster than the 150 Myr Bullet collision), so the lensing peak snaps right back onto the shocked gas at x = 0! Slowing c_phi <= 0.015 c leaves a wave behind/radiating but destroys GW170817 by 14 orders of magnitude and triggers instantaneous UHECR Cherenkov \u2014 UNLESS the slow mode is a MASSIVE Lorentz-invariant field (v_g = p/m << c), which IS massive dark matter / topological solitons (Hypothesis A)!"
+  },
+  "Hypothesis_B3_CMB_ZeroDM_CAMB": {
+    "recombination_acceleration_check": {
+      "g_b_k3_z1090_m_s2": 6.71e-12,
+      "g_b_over_a0_const": 0.06,
+      "a0_of_z1090_cHz_2pi_m_s2": 1.453e-06,
+      "g_b_over_a0_of_z1090": 4.617e-06
+    },
+    "Planck2018_observed_ratios": {
+      "R_21": 0.454,
+      "R_31": 0.435,
+      "R_32": 0.958
+    },
+    "CAMB_LCDM_HypothesisA": {
+      "ell_1": 220,
+      "D_1_muK2": 5757.3,
+      "ell_2": 536,
+      "D_2_muK2": 2600.3,
+      "ell_3": 814,
+      "D_3_muK2": 2544.9,
+      "R_21_D2_over_D1": 0.4516,
+      "R_31_D3_over_D1": 0.442,
+      "R_32_D3_over_D2": 0.9787,
+      "sigma_R31": 1.4,
+      "sigma_R32": 1.9
+    },
+    "CAMB_ZeroDM_BaryonOnly_HypothesisB": {
+      "ell_1": 294,
+      "D_1_muK2": 14120.1,
+      "ell_2": 771,
+      "D_2_muK2": 5498.7,
+      "ell_3": 1210,
+      "D_3_muK2": 2908.1,
+      "R_21_D2_over_D1": 0.3894,
+      "R_31_D3_over_D1": 0.206,
+      "R_32_D3_over_D2": 0.5289,
+      "sigma_R31": -45.8,
+      "sigma_R32": -39.0
+    },
+    "CAMB_HeavyBaryons_NoDM_control": {
+      "ell_1": 299,
+      "D_1_muK2": 21476.5,
+      "ell_2": 766,
+      "D_2_muK2": 3470.5,
+      "ell_3": 1169,
+      "D_3_muK2": 1457.3,
+      "R_21_D2_over_D1": 0.1616,
+      "R_31_D3_over_D1": 0.0679,
+      "R_32_D3_over_D2": 0.4199,
+      "sigma_R21": -73.1,
+      "sigma_R31": -73.4
+    },
+    "CMB_NoGo_verdict": "LIVE CAMB 2.0.5 PROVES: Even though g_b(k3, z_*=1090) = 0.06 a_0 is below a_0, without a pressureless photon-uncoupled gravitational potential well at z=1090, pure baryon cosmology shifts ell_1 from 220 to ~295 and crashes R_31 and R_32 by > 30 sigma; merely increasing baryon mass/loading crushes R_21 and R_31 by > 50 sigma!"
+  }
+}
