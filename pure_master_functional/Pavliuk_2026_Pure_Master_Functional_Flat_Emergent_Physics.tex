@@ -1,0 +1,194 @@
+\documentclass[aps,prd,onecolumn,11pt,nofootinbib,superscriptaddress,showkeys]{revtex4-2}
+
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\linespread{1.15}
+\setlength{\parskip}{3pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Psimod}{\mathbf{\Psi}_{\mathrm{mod}}}
+\newcommand{\Psizero}{\mathbf{\Psi}_{0}}
+\newcommand{\Kfour}{\mathcal{K}_{4}}
+\newcommand{\smin}{s_{\min}}
+\newcommand{\rflr}{r_{\mathrm{floor}}}
+\newcommand{\lP}{\ell_{P}}
+\newcommand{\MPl}{M_{\mathrm{Pl}}}
+\newcommand{\TPl}{T_{\mathrm{Pl}}}
+\newcommand{\wLW}{w_{\mathrm{LW2}}}
+\newcommand{\wpos}{w_{\mathrm{pos4}}}
+\newcommand{\SLW}{\mathcal{S}_{\mathrm{LW2}}}
+\newcommand{\muLW}{\mu_{\mathrm{LW2}}}
+
+\input{numbers_pure_mf.tex}
+
+\begin{document}
+
+\title{First-Principles Derivation of Flat-Space Emergent Gravity, Nonlinear Cell-Saturated Black Holes, Gauge Confinement, Internal Time, and the Standard Model from the Modified Graded Path-Contour Master-Functional}
+
+\author{H.~Pavliuk}
+\thanks{ORCID: \href{https://orcid.org/0009-0000-0899-3463}{0009-0000-0899-3463}. Independent Researcher.}
+\affiliation{Independent Research Program on Unified Phase Dynamics of Feynman Path Contours}
+
+\date{December 22, 2026}
+
+\begin{abstract}
+We present a complete, strictly bottom-up nine-sector derivation and live computational plus formal verification of emergent gravitation, nonlinear astrophysical regular black holes, non-Abelian confinement, area-law entropy, internal relational time, and the Standard Model gauge--flavor spectrum directly from the modified flat-complex graded path-contour master-functional $\Psimod[\Sigma]$ on a strictly flat four-dimensional $D_4$ Voronoi--Delaunay complex $\Kfour \subset \mathbb{R}^4$ with \emph{strictly one} fundamental dimensional parameter $\smin$. Zero continuum equations of general relativity, curved manifolds ($R_{\mu\nu\rho\sigma}$ or $S^4$), Newtonian gravitation, external coordinate time, or phenomenological black-hole metrics are imported. Across nine first-principles computation sectors, we establish: (1)~exact fourth-rank $SO(4)$ isotropy ($\eta_{D_4}=\PmEtaDFour$), strict discrete Osterwalder--Schrader reflection positivity ($\mathrm{OS2}$), and a contour-weight uniqueness theorem proving that the oscillatory phase-interference weight $\wLW(u)=1-\cos u-\frac{1}{2}u\sin u$ is uniquely selected over ghost-ridden positive $1/k^{10}$ weights; (2)~strictly flat-$\mathbb{R}^4$ massless shear waves ($h_+,h_\times$) with attraction threshold $N_g=3$ ($N_G=\PmFlatNgThreeLw\to 48$), three-point gravitational-wave/photon Shapiro identity $c_{\mathrm{GW}}(C_0)\equiv c_\gamma(C_0)=C_0^2 c_0$, $1/r^2$ fall ($\alpha=\PmFallAlpha$), weak equivalence ($\eta=\PmWepEta$), and flat-space optical light bending ($\theta\to 4GM/b$); (3)~singularity-free flat-space regular black holes directly from $\wLW$ smearing plus the exact parameter-free derivation of nonlinear cell-occupancy saturation ($\rho\le\rho_{\mathrm{sat}}=\MPl/\rflr^3=\PmNlRhoSat\,\rho_{\mathrm{Pl}}$), deriving Markov's scaling $r_{\mathrm{core}}\propto M^{\PmNlMarkovExp}$, locking $K_{\mathrm{nl}}(0)\equiv \PmNlKsat\,\lP^{-4}$ ($O(M^0)$) across all 48 decades up to M87* ($6.5\times 10^9\,M_\odot$), placing the inner horizon $L_{\mathrm{dS}}=\PmNlLdS\,\lP$ strictly inside the discrete $\mathbb{Z}_3$ floor $\rflr=\PmRFloorZThree\,\lP$, and producing smooth Hawking turnover ($M_{\min}^{\mathrm{nl}}=\PmNlMmin\,\MPl$, $T_{\max}^{\mathrm{nl}}=\PmNlTmax\,\TPl\to 0$) with EHT-compatible shadows; (4)~live 4D $SU(3)_c$ confinement ($\sigma>0, m_{0^{++}}>0$), exact $\mathbb{Z}_3$ SVD area-law entropy fixing $\rflr=\sqrt{4\ln 3}\,\lP=\PmShieldDerived\sqrt{\smin}$, unitary Bell entanglement ($\mathcal{C}=\PmConcMax, \Gamma_{\mathrm{collapse}}\equiv 0$), and timeless Schr\"odinger evolution plus two-clock dilation ($\mathrm{d}\langle\tau_2\rangle/\mathrm{d}\tau_1=\PmTwoClkRate$); and (5)~the Standard Model sector: unique six-anomaly charge quantization, open-holonomy Higgs doublet ($\rho_0=1$), two-loop $(\alpha_{\mathrm{em}},\sin^2\theta_W,\alpha_s,\lambda_H)$ running and $D$-broken $SO(10)\to\mathrm{PS}$ closure ($\tau_p=10^{\PmSoTenTaup}\,\mathrm{yr}$), the universal $SO(10)$ sensitivity no-go ($|\partial A_1/\partial\xi_0|\ge 792$), negligible muon $(g-2)$ shift ($\PmGtwoShift$), modular $A_4$ Casimir stabilization at $\tau_*=\omega$ ($-A_0^{\mathrm{SM}}=+62$), Koide charged leptons ($Q=\PmKoideQ$), unified six-decade fermion masses, CKM, and DESI~DR2-safe Normal-Ordering PMNS neutrinos ($\sum m_\nu=\PmPmnsSumMnu\,\mathrm{eV}$) at a single frozen modulus $\tau_q$, and axion-free Strong CP cancellation ($\bar\theta_{\mathrm{tree}}\equiv 0$). All 19 universal algebraic theorems (25 audited declarations) and 77 exact rational cross-sector bounds are machine-checked live in pure Lean~4.36.0 with zero \texttt{sorry}, zero warnings, and zero custom axioms.
+\end{abstract}
+
+\keywords{emergent gravity; flat-space optical medium; Feynman path contours; nonlinear cell saturation; regular black holes; $SU(3)$ confinement; relational time; Standard Model flavor; modular $A_4$; Lean 4 formal verification}
+
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
+
+\input{sections/sec01_intro_axioms.tex}
+\input{sections/sec02_propagator_d4_uniqueness.tex}
+\input{sections/sec03_flat_emergent_gravity.tex}
+\input{sections/sec04_flat_regular_black_holes.tex}
+\input{sections/sec05_su3_entropy_entanglement.tex}
+\input{sections/sec06_timeless_clocks.tex}
+\input{sections/sec07_sm_anomalies_couplings_higgs.tex}
+\input{sections/sec08_sm_flavor_ckm_pmns_strongcp.tex}
+\input{sections/sec09_lean4_open_conclusions.tex}
+
+\appendix
+\input{sections/appA_flat_bloch_and_pde.tex}
+\input{sections/appB_rge_and_modular_a4.tex}
+
+\section*{Data Availability Statement}
+All nine first-principles Python computation modules, consolidated JSON verification outputs, deterministic six-figure and 112-macro generators, and the standalone Lean~4.36.0 formal proof and rational-ledger suite are self-contained and reproducible locally under \texttt{python -u -I -W error::RuntimeWarning} and \texttt{lean} (v4.36.0). Companion archival releases of the broader Unified Phase Dynamics program are permanently indexed under Zenodo Concept DOIs~\cite{Pavliuk_UPD_Monograph,Pavliuk_UWVD_Treatise,Pavliuk_SingleAction,Pavliuk_UEG,Pavliuk_EC1}.
+
+\begingroup
+\def\bibfont{\footnotesize\raggedright}
+\setlength{\bibsep}{1pt}
+\begin{thebibliography}{99}
+
+\bibitem{Pavliuk_UPD_Monograph}
+H.~Pavliuk, \emph{Unified Phase Dynamics of Feynman Path Contours: Deductive Derivation of Fundamental Physical Laws and Resolution of the Dark Matter Problem}, Zenodo Concept DOI: \href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}.
+
+\bibitem{Pavliuk_UWVD_Treatise}
+H.~Pavliuk, \emph{Unified Wave-Vortex Dynamics on Four-Dimensional Voronoi--Delaunay Complexes}, Zenodo Concept DOI: \href{https://doi.org/10.5281/zenodo.24966404}{10.5281/zenodo.24966404}.
+
+\bibitem{Pavliuk_SingleAction}
+H.~Pavliuk, \emph{Single-Action Emergent Gravity and Optical-Metric Phenomenology from Path-Contour Phase Dynamics}, Zenodo Concept DOI: \href{https://doi.org/10.5281/zenodo.24799502}{10.5281/zenodo.24799502}.
+
+\bibitem{Pavliuk_UEG}
+H.~Pavliuk, \emph{Universal Emergent Gravitation from Path-Contour Vacuum Polarization}, Zenodo Concept DOI: \href{https://doi.org/10.5281/zenodo.24348874}{10.5281/zenodo.24348874}.
+
+\bibitem{Pavliuk_EC1}
+H.~Pavliuk, \emph{Experimentum Crucis 1: Cryogenic Optomechanical and Gravitationally Induced Entanglement Protocols}, Zenodo Concept DOI: \href{https://doi.org/10.5281/zenodo.24339964}{10.5281/zenodo.24339964}.
+
+\bibitem{OsterwalderSchrader1973}
+K.~Osterwalder and R.~Schrader, ``Axioms for Euclidean Green's Functions,'' \emph{Commun.\ Math.\ Phys.} \textbf{31}, 83--112 (1973).
+
+\bibitem{AnselmiPiva2018}
+D.~Anselmi and M.~Piva, ``Quantum Gravity, Fakeons and Microcausality,'' \emph{JHEP} \textbf{11}, 021 (2018).
+
+\bibitem{Sakharov1967}
+A.~D.~Sakharov, ``Vacuum Quantum Fluctuations in Curved Space and the Theory of Gravitation,'' \emph{Sov.\ Phys.\ Dokl.} \textbf{12}, 1040--1041 (1968) [\emph{Dokl.\ Akad.\ Nauk SSSR} \textbf{177}, 70--71 (1967)].
+
+\bibitem{Visser2002}
+M.~Visser, ``Sakharov's Induced Gravity: A Modern Perspective,'' \emph{Mod.\ Phys.\ Lett.\ A} \textbf{17}, 977--991 (2002).
+
+\bibitem{GW170817}
+B.~P.~Abbott \emph{et~al.} (LIGO Scientific, Virgo, Fermi-GBM, and INTEGRAL Collaborations), ``Gravitational Waves and Gamma-Rays from a Binary Neutron Star Merger: GW170817 and GRB~170817A,'' \emph{Astrophys.\ J.\ Lett.} \textbf{848}, L13 (2017).
+
+\bibitem{EHT_SgrA_2022}
+K.~Akiyama \emph{et~al.} (Event Horizon Telescope Collaboration), ``First Sagittarius~A* Event Horizon Telescope Results.\ VI.\ Testing the Black Hole Metric,'' \emph{Astrophys.\ J.\ Lett.} \textbf{930}, L17 (2022).
+
+\bibitem{Markov1982}
+M.~A.~Markov, ``Limiting Density of Matter as a Universal Law of Nature,'' \emph{JETP Lett.} \textbf{36}, 265--267 (1982).
+
+\bibitem{Wilson1974}
+K.~G.~Wilson, ``Confinement of Quarks,'' \emph{Phys.\ Rev.\ D} \textbf{10}, 2445--2459 (1974).
+
+\bibitem{Creutz1980}
+M.~Creutz, ``Monte Carlo Study of Quantized $SU(2)$ Gauge Theory,'' \emph{Phys.\ Rev.\ D} \textbf{21}, 2308--2315 (1980).
+
+\bibitem{KitaevPreskill2006}
+A.~Kitaev and J.~Preskill, ``Topological Entanglement Entropy,'' \emph{Phys.\ Rev.\ Lett.} \textbf{96}, 110404 (2006).
+
+\bibitem{Bose2017}
+S.~Bose \emph{et~al.}, ``Spin Entanglement Witness for Quantum Gravity,'' \emph{Phys.\ Rev.\ Lett.} \textbf{119}, 240401 (2017).
+
+\bibitem{MarlettoVedral2017}
+C.~Marletto and V.~Vedral, ``Gravitationally Induced Entanglement between Two Massive Particles is Sufficient Evidence of Quantum Effects in Gravity,'' \emph{Phys.\ Rev.\ Lett.} \textbf{119}, 240402 (2017).
+
+\bibitem{PageWootters1983}
+D.~N.~Page and W.~K.~Wootters, ``Evolution without Evolution: Dynamics Described by Stationary Observables,'' \emph{Phys.\ Rev.\ D} \textbf{27}, 2885--2892 (1983).
+
+\bibitem{BombelliHensonSorkin2009}
+L.~Bombelli, J.~Henson, and R.~D.~Sorkin, ``Discreteness without Symmetry Breaking: A Theorem,'' \emph{Mod.\ Phys.\ Lett.\ A} \textbf{24}, 2579--2587 (2009).
+
+\bibitem{Minahan1990}
+J.~A.~Minahan, P.~Ramond, and R.~C.~Warner, ``Comment on Anomaly Cancellation in the Standard Model,'' \emph{Phys.\ Rev.\ D} \textbf{41}, 715--716 (1990).
+
+\bibitem{PDG2024}
+S.~Navas \emph{et~al.} (Particle Data Group), ``Review of Particle Physics,'' \emph{Phys.\ Rev.\ D} \textbf{110}, 030001 (2024).
+
+\bibitem{MachacekVaughn1984}
+M.~E.~Machacek and M.~T.~Vaughn, ``Two-Loop Renormalization Group Equations in a General Quantum Field Theory.\ I--III,'' \emph{Nucl.\ Phys.\ B} \textbf{222}, 83 (1983); \textbf{236}, 221 (1984); \textbf{249}, 70 (1985).
+
+\bibitem{Buttazzo2013}
+D.~Buttazzo \emph{et~al.}, ``Investigating the Near-Criticality of the Higgs Boson,'' \emph{JHEP} \textbf{12}, 089 (2013).
+
+\bibitem{EliasMiro2012}
+J.~Elias-Mir\'o \emph{et~al.}, ``Stabilization of the Electroweak Vacuum by a Scalar Threshold Effect,'' \emph{JHEP} \textbf{06}, 031 (2012).
+
+\bibitem{SuperK2020}
+A.~Takenaka \emph{et~al.} (Super-Kamiokande Collaboration), ``Search for Proton Decay via $p \to e^+\pi^0$ and $p \to \mu^+\pi^0$ with an Enlarged Fiducial Volume in Super-Kamiokande I--IV,'' \emph{Phys.\ Rev.\ D} \textbf{102}, 112011 (2020).
+
+\bibitem{Feruglio2017}
+F.~Feruglio, ``Are Neutrino Masses Modular Forms?'' in \emph{From My Vast Repertoire}, World Scientific (2019), arXiv:1706.08749.
+
+\bibitem{FroggattNielsen1979}
+C.~D.~Froggatt and H.~B.~Nielsen, ``Hierarchy of Quark Masses, Cabibbo Angles and CP Violation,'' \emph{Nucl.\ Phys.\ B} \textbf{147}, 277--298 (1979).
+
+\bibitem{Koide1983}
+Y.~Koide, ``A Fermion-Boson Composite Model of Quarks and Leptons,'' \emph{Phys.\ Lett.\ B} \textbf{120}, 161--165 (1983).
+
+\bibitem{GeorgiJarlskog1979}
+H.~Georgi and C.~Jarlskog, ``A New Lepton-Quark Mass Relation in a Unified Theory,'' \emph{Phys.\ Lett.\ B} \textbf{86}, 297--300 (1979).
+
+\bibitem{Weinberg1979}
+S.~Weinberg, ``Baryon- and Lepton-Nonconserving Processes,'' \emph{Phys.\ Rev.\ Lett.} \textbf{43}, 1566--1570 (1979).
+
+\bibitem{Esteban2024}
+I.~Esteban \emph{et~al.}, ``NuFIT-6.0: Updated Global Analysis of Three-Flavor Neutrino Oscillations,'' \emph{JHEP} \textbf{12}, 216 (2024).
+
+\bibitem{DESIDR2}
+DESI Collaboration, ``DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints,'' arXiv:2503.14738 (2025).
+
+\bibitem{LEGEND2021}
+N.~Abgrall \emph{et~al.} (LEGEND Collaboration), ``LEGEND-1000 Preconceptual Design Report,'' arXiv:2107.11462 (2021).
+
+\bibitem{DUNE2020}
+B.~Abi \emph{et~al.} (DUNE Collaboration), ``Deep Underground Neutrino Experiment (DUNE), Far Detector Technical Design Report,'' arXiv:2002.03005 (2020).
+
+\bibitem{HyperK2018}
+K.~Abe \emph{et~al.} (Hyper-Kamiokande Proto-Collaboration), ``Hyper-Kamiokande Design Report,'' arXiv:1805.04163 (2018).
+
+\bibitem{VafaWitten1984}
+C.~Vafa and E.~Witten, ``Parity Conservation in Quantum Chromodynamics,'' \emph{Phys.\ Rev.\ Lett.} \textbf{53}, 535--536 (1984).
+
+\bibitem{Abel2020}
+C.~Abel \emph{et~al.} (nEDM Collaboration), ``Measurement of the Permanent Electric Dipole Moment of the Neutron,'' \emph{Phys.\ Rev.\ Lett.} \textbf{124}, 081803 (2020).
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

@@ -1,0 +1,31 @@
+{
+  "lean_version": "4.36.0",
+  "formal_proofs": {
+    "file": "PsiMod_Formal_Proofs.lean",
+    "sha256_16": "c3596adcfe1a6a17",
+    "exit_code": 0,
+    "elapsed_sec": 3.3,
+    "audited_declarations": 25,
+    "zero_axiom_declarations": 10,
+    "bad_axioms": [],
+    "has_sorry": false,
+    "warnings_count": 0,
+    "passed": true,
+    "stderr_tail": ""
+  },
+  "rational_ledger": {
+    "file": "PsiMod_Ledger_Checks.lean",
+    "sha256_16": "1d401d9dd0456bbd",
+    "exit_code": 0,
+    "elapsed_sec": 2.95,
+    "audited_declarations": 10,
+    "zero_axiom_declarations": 9,
+    "bad_axioms": [],
+    "has_sorry": false,
+    "warnings_count": 0,
+    "passed": true,
+    "stderr_tail": ""
+  },
+  "total_rational_checks": 77,
+  "ALL_PASSED": true
+}

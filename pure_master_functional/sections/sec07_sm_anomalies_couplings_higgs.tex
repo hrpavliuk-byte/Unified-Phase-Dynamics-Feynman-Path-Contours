@@ -1,0 +1,130 @@
+% ============================================================================
+\section{Standard Model Gauge Anomalies, Holonomy Higgs, Running Couplings, \texorpdfstring{$SO(10)$}{SO(10)} Closure, and Lepton \texorpdfstring{$(g-2)$}{(g-2)}}
+\label{sec:sm_anomalies_couplings}
+% ============================================================================
+
+We now extend the bottom-up derivation from gravitation and $SU(3)_c$ confinement into the precision electroweak and gauge-coupling sector of the Standard Model (Sector~8): electric charge quantization, the open-holonomy Higgs doublet, two-loop running of $(\alpha_{\mathrm{em}}, \sin^2\theta_W, \alpha_s, \lambda_H)$ up to $M_{\mathrm{UV}} = \sqrt{48}\,\MPl$, $D$-broken $SO(10) \to \mathrm{Pati\text{--}Salam}$ Killing-weight unification, the universal $SO(10)$ scalar-compensation sensitivity no-go theorem, vacuum stability and the open two-loop hierarchy residual, and the exact one-loop $\wLW$ muon $(g-2)$ asymptotic bound.
+
+\subsection{Six-Anomaly Charge Quantization (15-Weyl Uniqueness vs.\ 16-Weyl $B-L$ Flat Direction)}
+\label{subsec:six_anomalies}
+
+Consistency of the chiral fermion determinant in Eq.~\eqref{eq:psi_mod_def} under local $SU(3)_c \times SU(2)_L \times U(1)_Y$ gauge holonomies, Witten's global $\pi_4(SU(2))=\mathbb{Z}_2$ homotopy transformation, and flat-space optical-metric diffeomorphisms imposes six simultaneous anomaly equations on the left-handed Weyl multiplet $Q_L(\mathbf{3},\mathbf{2},Y_Q)$, $u_L^c(\bar{\mathbf{3}},\mathbf{1},Y_u)$, $d_L^c(\bar{\mathbf{3}},\mathbf{1},Y_d)$, $L_L(\mathbf{1},\mathbf{2},Y_L)$, $e_L^c(\mathbf{1},\mathbf{1},Y_e)$~\cite{Minahan1990}:
+\begin{align}
+\label{eq:six_anomalies}
+[SU(3)_c]^3 &= 0, \qquad N_{\mathrm{doublets}} = N_c + 1 = 4 \equiv 0 \pmod 2, \nonumber\\
+[SU(3)_c]^2 U(1)_Y:\quad & 2 Y_Q + Y_u + Y_d = 0, \qquad
+[SU(2)_L]^2 U(1)_Y:\quad 3 Y_Q + Y_L = 0, \nonumber\\
+[\mathrm{grav}]^2 U(1)_Y:\quad & 6 Y_Q + 3 Y_u + 3 Y_d + 2 Y_L + Y_e = 0, \nonumber\\
+[U(1)_Y]^3:\quad & 6 Y_Q^3 + 3 Y_u^3 + 3 Y_d^3 + 2 Y_L^3 + Y_e^3 = 0.
+\end{align}
+
+\begin{theorem}[15-Weyl Hypercharge Uniqueness \& 16-Weyl Majorana Charge Lock; Lean~4 \texttt{thm13}, \texttt{thm14a}, \texttt{thm14b}]
+\label{thm:six_anomalies}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=2pt]
+\item Solving the linear traces of Eq.~\eqref{eq:six_anomalies} fixes $Y_L = -3Y_Q$, $Y_u + Y_d = -2Y_Q$, and $Y_e = 6Y_Q$. Substituting into the cubic trace factors $18 Y_Q(8 Y_Q^2 + Y_u Y_d) = 0$; for any chiral solution ($Y_Q \neq 0$), Vieta's theorem locks $\{Y_u, Y_d\} = \{-4Y_Q, +2Y_Q\}$ uniquely. Normalizing $Y_Q = +1/6$ yields
+\begin{equation}
+\label{eq:hypercharge_sol}
+(Y_Q, Y_u, Y_d, Y_L, Y_e) = \left(+\frac{1}{6},\; -\frac{2}{3},\; +\frac{1}{3},\; -\frac{1}{2},\; +1\right),
+\end{equation}
+quantizing $Q = T_3 + Y \in \{+\frac{2}{3}, -\frac{1}{3}, 0, -1\}$ and enforcing exact neutron neutrality ($Q_u + 2 Q_d = 0$) and hydrogen neutrality ($2 Q_u + Q_d + Q_e = 0$; numerical residual $\PmAnomErr$).
+\item Adjoining a $16$th conjugate right-handed neutrino $\nu_L^c(\mathbf{1}, \mathbf{1}, Y_\nu)$ opens the exact one-parameter $B-L$ flat direction $Y_f(\alpha) = Y_f^{\mathrm{SM}} + \alpha(B-L)_f$ (all three cubic $B-L$ cross-traces cancel identically, residual $\PmBlErr$). Gauge invariance of the Majorana mass operator $\mathcal{L}_M = -\frac{1}{2} M_R \overline{\nu_R^c}\nu_R + \mathrm{h.c.}$ enforces $2 Y_\nu = 2\alpha = 0 \implies \alpha = 0$ over any ordered field, uniquely restoring electric charge quantization.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Open Dual-Vortex Holonomy Higgs Doublet and Exact Tree Custodial Symmetry}
+\label{subsec:holonomy_higgs}
+
+By Theorem~\ref{thm:ng3_window}, eliminating the elementary complex electroweak Higgs doublet ($N_s = 0$) flips the minimal 15-Weyl flat-$\mathbb{R}^4$ supertrace negative to $A_1 = 45 - 48 = -3 < 0$, rendering emergent gravity repulsive. Inside the discrete gauge complex $\Kfour$, an \emph{open} electroweak link-product holonomy chain $U_{\gamma_{x,y_0}} = \mathcal{P}\exp\bigl(i\int_{\gamma_{x,y_0}}[g_2 W_\mu^a \frac{\sigma^a}{2} + \frac{1}{2}g_Y B_\mu]\,\mathrm{d}x^\mu\bigr)$ connecting a fixed infrared reference vacuum anchor $y_0$ (carrying constant spinor $v_0 = (0,1)^T$) to $x$ transforms covariantly at its free endpoint as an exact $(\mathbf{2}, +1/2)$ electroweak doublet:
+\begin{equation}
+\label{eq:open_holonomy_higgs}
+H(x) = \mu_0\,U_{\gamma_{x,y_0}}\,v_0 \;\longmapsto\; g(x)\,H(x) \quad \text{under } g(x)\in SU(2)_L\times U(1)_Y,
+\end{equation}
+whereas any closed loop trace $\mathrm{Tr}(U_{\gamma_{x,x}})$ is an exact gauge singlet. Across 200 Haar-random $SU(2)_L\times U(1)_Y$ gauge-transformation trials (Part~8B), the closed-loop singlet residual is $6.28\times 10^{-16}$ and the open-chain doublet covariance residual is $\PmHolDoubErr$.
+
+Condensation at $\langle H\rangle = (0, v/\sqrt{2})^T$ ($v = \PmVew\,\mathrm{GeV}$ from $G_F = (\sqrt{2}v^2)^{-1}$) diagonalizes the $4\times 4$ gauge-boson mass-squared matrix $|D_\mu\langle H\rangle|^2$ into an identically massless photon ($m_\gamma \equiv 0$), $m_W = \frac{1}{2}g_2 v$, $m_Z = \frac{1}{2}\sqrt{g_2^2 + g_Y^2}\,v$, tree Higgs quartic $\lambda_H^{\mathrm{tree}} = m_H^2/(2v^2) = \PmLamTree$ (for PDG~2024 $m_H = 125.20\,\mathrm{GeV}$~\cite{PDG2024}), and exact tree-level custodial $SU(2)_V$ symmetry $\rho_0 \equiv m_W^2/(m_Z^2\cos^2\theta_W) = \PmRhoCust$ (proved universally over any ordered field in Lean~4 \texttt{thm18b}).
+
+\subsection{Two-Loop Gauge \& Higgs RGEs, \texorpdfstring{$SO(10) \to \mathrm{PS}$}{SO(10) -> PS} Killing-Weight Unification, and Universal No-Go}
+\label{subsec:rge_so10}
+
+Integrating the coupled two-loop $\overline{\mathrm{MS}}$ Standard Model renormalization-group equations~\cite{MachacekVaughn1984,Buttazzo2013} for $(g_1, g_2, g_3, y_t, \lambda_H)$ ($g_1 = \sqrt{5/3}\,g_Y$, one-loop slopes $(b_1, b_2, b_3) = (+\frac{41}{10}, -\frac{19}{6}, -7)$ verified in Lean~4 \texttt{thm17}) via \texttt{DOP853} from $\mu = m_t = 172.57\,\mathrm{GeV}$ up to $\mu_{\mathrm{floor}}^{\mathbb{Z}_3} = 5.824\times 10^{18}\,\mathrm{GeV}$ and $M_{\mathrm{UV}} = \sqrt{48}\,\MPl = 8.459\times 10^{19}\,\mathrm{GeV}$ (round-trip precision $\PmRgRtErr$) establishes five quantitative benchmarks (Fig.~\ref{fig:sm_couplings} and Table~\ref{tab:sm_sector8}):
+\begin{enumerate}[leftmargin=1.9em,itemsep=3pt]
+\item \textbf{Precision low-energy gauge couplings:} Five-flavor decoupling down to $M_Z = 91.1876\,\mathrm{GeV}$ and QED vacuum polarization to $q^2 \to 0$ match PDG~2024~\cite{PDG2024}: $\alpha_{\mathrm{em}}^{-1}(0) = \PmAlphaEmZero$, $\alpha_{\mathrm{em}}^{-1}(M_Z) = \PmAlphaEmMz$ (PDG: $127.951$), $\sin^2\theta_W(M_Z) = \PmSinTwoTw$ (PDG: $0.23122$), and $\alpha_s(M_Z) = \PmAlphaS$ (PDG: $0.1180$).
+\item \textbf{Honest exclusion of naive $1:1:1$ Voronoi gauge matching:} Running pure-SM couplings up to the $\mathbb{Z}_3$ discrete floor yields $(\alpha_1^{-1}, \alpha_2^{-1}, \alpha_3^{-1})|_{\mu_{\mathrm{floor}}} = (33.67, 48.83, 52.09)$, a $\PmSmSpread\%$ spread ruling out bare single-stiffness $1:1:1$ holonomy matching on $\Kfour$ (because $\mathfrak{u}(1)_Y \oplus \mathfrak{su}(2)_L \oplus \mathfrak{su}(3)_c$ is semi-simple rather than simple).
+\item \textbf{Exact Killing-weight unification via $D$-broken $SO(10) \to \mathrm{Pati\text{--}Salam}$:} Embedding $\mathcal{G}_{\mathrm{SM}}$ inside the simple unified gauge bundle $SO(10)$ (where $\mathbf{16}_F$ unifies all 15 SM Weyl modes plus $\nu_R$) collapses all three independent Killing weights into a single coupling $\alpha_{\mathrm{GUT}}^{-1}$. Breaking discrete left--right $D$-parity above an intermediate Pati--Salam scale $M_{\mathrm{PS}}$ with $\Phi(\mathbf{1}, \mathbf{2}, \mathbf{2})_{\mathbb{C}} + \Delta_R(\mathbf{10}, \mathbf{1}, \mathbf{3})_{\mathbb{C}} + \Sigma(\mathbf{15}, \mathbf{1}, \mathbf{1})_{\mathbb{R}}$ yields exact one-loop Dynkin slopes $(b_{4c}, b_{2L}, b_{2R}) = (-7, -3, +\frac{11}{3})$ (verified in Lean~4 \texttt{thm17}) and exact two-loop three-coupling unification (residual $4.11\times 10^{-12}$) at
+\begin{equation}
+\label{eq:so10_ps_closure}
+M_{\mathrm{PS}} = 10^{\PmSoTenLogMps}\,\mathrm{GeV},
+\quad
+M_{\mathrm{GUT}} = 10^{\PmSoTenLogMgut}\,\mathrm{GeV},
+\quad
+\alpha_{\mathrm{GUT}}^{-1} = \PmSoTenAgut,
+\quad
+\tau_p(p\to e^+\pi^0) = 10^{\PmSoTenTaup}\,\mathrm{yr},
+\end{equation}
+comfortably clearing the Super-Kamiokande bound $\tau_p > 10^{34.38}\,\mathrm{yr}$~\cite{SuperK2020} while aligning $M_{\mathrm{PS}}$ directly with the intermediate electroweak instability and Type-I seesaw window ($10^{10.6}$--$10^{11.4}\,\mathrm{GeV}$).
+\item \textbf{Universal $SO(10)$ scalar-compensation sensitivity no-go theorem:} Because the double-quartic $\wLW$ induced-gravity threshold integral is UV-dominated near $M_{\mathrm{UV}}$, heavy $SO(10)$ multiplets ($N_v = 45$ gauge vectors, $N_W = 48$ Weyl fermions of $3\times \mathbf{16}_F$) do not decouple from $A_1(M_{\mathrm{UV}})$. Writing $A_1(M_{\mathrm{UV}}) = N_{\mathrm{eff}}(1 - 6\xi_0) + 48 - 180 = N_{\mathrm{eff}}(1 - 6\xi_0) - 132$ proves:
+
+\begin{theorem}[Universal $SO(10)$ Scalar-Compensation Sensitivity No-Go; Lean~4 \texttt{thm16}, \texttt{thm16b}]
+\label{thm:so10_nogo}
+Over any ordered field, any $SO(10)$ scalar sector achieving attractive emergent gravity $A_1(M_{\mathrm{UV}}) \ge 0$ at $0 \le \xi_0 < \frac{1}{6}$ satisfies $N_{\mathrm{eff}} \ge 132/(1 - 6\xi_0) \ge 132$, enforcing the universal sensitivity floor
+\begin{equation}
+\label{eq:so10_nogo_floor}
+\left|\frac{\partial A_1(M_{\mathrm{UV}})}{\partial\xi_0}\right| = 6 N_{\mathrm{eff}} \ge 792
+\qquad \bigl(\ge 798 \text{ for } A_1 \ge +1\bigr).
+\end{equation}
+Crucially, attractive gravity itself requires \emph{zero} $\xi$-tuning: canonical $\mathbf{10}_{\mathbb{C}} + \mathbf{126}_{\mathbb{C}}$ ($N_s = 272$) gives $A_1|_{\xi_0=0} = +140 > 0$ automatically, while minimal gauged $U(1)_{B-L}$ ($+3\nu_R + Z'_{B-L} + \Phi_R$) slashes boundary sensitivity by $136\times$ down to $|\partial A_1/\partial\xi_0| = 12$ while retaining exact $A_1 = +1$ ($N_G = 48$) at $\xi_{\Phi_R} = 1/12$.
+\end{theorem}
+
+\item \textbf{Two-loop Higgs vacuum stability, Veltman suppression, and honest open two-loop hierarchy residual:} Pure-SM two-loop running sends $\lambda_H(\mu)$ through zero at $\mu_{\mathrm{inst}} = 10^{\PmMuInstLog}\,\mathrm{GeV}$ ($\lambda_{\min} = -0.01066$, Fubini--Lipatov bounce $S_B = 2469$, cosmological lifetime $\log_{10}(\tau_{\mathrm{EW}}/t_0) = \PmTauEwLog \gg 1$~\cite{Buttazzo2013}). Integrating out the heavy $B-L$/Pati--Salam seesaw scalar $\Phi_R$ at $M_{\mathrm{PS}}$ injects a positive portal shift $\Delta\lambda_H = +\PmDlamPortal$~\cite{EliasMiro2012}, restoring absolute stability and Multiple-Point Criticality. Under $G_{\mathrm{LW}}^{(2)}(k_E)$, the one-loop quadratically sensitive Higgs integral is strictly UV-finite,
+\begin{equation}
+\label{eq:jquad_lw2}
+J_{\mathrm{quad}}^{\mathrm{LW2}}
+= \int \frac{\mathrm{d}^4 k_E}{(2\pi)^4}\,\frac{1}{k_E^2(1 + k_E^4/M_{\mathrm{UV}}^4)^2}
+= \frac{M_{\mathrm{UV}}^2}{16\pi^2}\,I_1
+= \frac{M_{\mathrm{UV}}^2}{64\pi},
+\end{equation}
+while two-loop running suppresses the Veltman combination $C_{\mathrm{Velt}}(\mu) = 6\lambda_H + \frac{9}{4}g_2^2 + \frac{3}{4}g_Y^2 - 6y_t^2$ by $\PmVeltSupp\times$ (from $-3.424$ at $m_t$ down to $-0.139$ at $M_{\mathrm{UV}}$). We disclose candidly, however, that finite two-loop $\wLW$-regulated threshold corrections still leave an irreducible open electroweak hierarchy residual $\sqrt{|\delta m_H^{2,(2\mathrm{L})}|} \simeq M_{\mathrm{UV}}/(32\pi^2) = \PmTwoLoopRes\,\mathrm{GeV}$.
+\end{enumerate}
+
+\subsection{Exact One-Loop \texorpdfstring{$\wLW$}{w\_LW2} Charged-Lepton \texorpdfstring{$(g-2)$}{(g-2)} Asymptotic Residue}
+\label{subsec:lepton_g2}
+
+Inserting the 4D cell-occupancy / saturation filter $F_{\mathrm{LW}}^{(2)}(q^2) = (1 + q^4/M_{\mathrm{UV}}^4)^{-2}$ into the one-loop Euclidean QED Pauli form-factor integral for a charged lepton of mass $m_\ell$ ($r \equiv m_\ell/M_{\mathrm{UV}}$) gives the normalized Schwinger ratio $a_\ell(r)/(\alpha_{\mathrm{em}}/2\pi) = \int_0^1 \mathrm{d}x \int_0^\infty \mathrm{d}y\,\frac{4x^2(1-x)y}{(y+x^2)^3(1+r^4 y^2)^2}$ (verified at $r=0$ to $0.999998$). Direct numerical integration across $r \in \{0.1, 0.05, 0.02\}$ reveals an exact quadratic UV asymptotic residue (fitted exponent $\PmGtwoExp$) coming from $y \sim r^{-2}$:
+\begin{equation}
+\label{eq:g2_residue}
+\Delta a_\ell^{\mathrm{LW2}}
+= \frac{\alpha_{\mathrm{em}}}{2\pi}\left[\int_0^1 4x^2(1-x)\,\mathrm{d}x\right]\!\left[\int_0^\infty \frac{1-(1+u^2)^{-2}}{u^2}\,\mathrm{d}u\right] r^2
+= \frac{\alpha_{\mathrm{em}}}{8}\left(\frac{m_\ell}{M_{\mathrm{UV}}}\right)^2.
+\end{equation}
+Evaluating Eq.~\eqref{eq:g2_residue} at $M_{\mathrm{UV}} = \sqrt{48}\,\MPl$ yields $\Delta a_\mu^{\mathrm{LW2}} = \PmGtwoShift$ ($\Delta a_e^{\mathrm{LW2}} = 3.33\times 10^{-50}$, $\Delta a_\tau^{\mathrm{LW2}} = 4.03\times 10^{-43}$)---34 orders of magnitude below the $10^{-11}$ Fermilab~2025 precision, ensuring complete agreement with the lattice-QCD hadronic vacuum-polarization consensus.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig5_sm_couplings_so10_higgs_g2.pdf}
+\caption{Standard Model gauge couplings, $SO(10)\to\mathrm{PS}$ Killing-weight closure, and two-loop Higgs audit from $\Psimod[\Sigma]$ (Sector~8). (a)~Two-loop $\overline{\mathrm{MS}}$ SM gauge running $(\alpha_1^{-1},\alpha_2^{-1},\alpha_3^{-1})$ up to $\mu_{\mathrm{floor}}^{\mathbb{Z}_3}$ and $M_{\mathrm{UV}}$, highlighting exact $D$-broken $SO(10)\to\mathrm{Pati\text{--}Salam}$ unification ($\alpha_{\mathrm{GUT}}^{-1}=\PmSoTenAgut$ at $M_{\mathrm{GUT}}=10^{\PmSoTenLogMgut}\,\mathrm{GeV}$, Super-K-safe $\tau_p=10^{\PmSoTenTaup}\,\mathrm{yr}$). (b)~Two-loop Higgs quartic running $\lambda_H(\mu)$, $\Phi_R$ portal stabilization ($\Delta\lambda_H=+\PmDlamPortal$), $24.6\times$ Veltman suppression, $SO(10)$ $|\partial A_1/\partial\xi_0|\ge 792$ no-go, $\Delta a_\mu^{\mathrm{LW2}}=\PmGtwoShift$, and the transparent open two-loop hierarchy residual.}
+\label{fig:sm_couplings}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Quantitative summary of Sector~8 Standard Model gauge anomalies, open-holonomy Higgs doublet, two-loop running couplings, $SO(10)\to\mathrm{PS}$ unification, and lepton $(g-2)$ directly from $\Psimod[\Sigma]$.}
+\label{tab:sm_sector8}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}cc>{\raggedright\arraybackslash}X@{}}
+\toprule
+Sector~8 Observable & $\Psimod[\Sigma]$ Result & PDG~2024 / Bound & Epistemic Classification \\
+\midrule
+15-Weyl anomalies & Resid.\ $\PmAnomErr$; $Q\in\{+\frac{2}{3},-\frac{1}{3},0,-1\}$ & Exact ($0$) & Derived (Lean~4 \texttt{thm13}) \\
+16-Weyl $B-L$ lock & Resid.\ $\PmBlErr$; $M_R\neq 0\Rightarrow\alpha=0$ & Exact ($0$) & Derived (Lean~4 \texttt{thm14a/b}) \\
+Open-holonomy Higgs & Doublet err $\PmHolDoubErr$; $\rho_0=\PmRhoCust$ & $\rho_0=1$ tree & Derived (Lean~4 \texttt{thm18b}) \\
+$\alpha_{\mathrm{em}}^{-1}(0),\;\alpha_{\mathrm{em}}^{-1}(M_Z)$ & $\PmAlphaEmZero,\; \PmAlphaEmMz$ & $137.036,\; 127.951$ & 2-loop $\overline{\mathrm{MS}}$ RGE matching \\
+$\sin^2\theta_W(M_Z),\;\alpha_s(M_Z)$ & $\PmSinTwoTw,\; \PmAlphaS$ & $0.23122,\; 0.1180$ & 2-loop $\overline{\mathrm{MS}}$ RGE matching \\
+$SO(10)\to\mathrm{PS}$ closure & $M_{\mathrm{PS}}=10^{\PmSoTenLogMps}$, $\alpha_{\mathrm{GUT}}^{-1}=\PmSoTenAgut$ & $\tau_p=10^{\PmSoTenTaup}>10^{34.38}\,\mathrm{yr}$ & Single-Killing UV closure \\
+$SO(10)$ sensitivity no-go & $|\partial A_1/\partial\xi_0|\ge 792$ ($U(1)_{B-L}$: $12$) & $A_1|_{\xi_0=0}=+140>0$ & Proven theorem (Lean~4 \texttt{thm16}) \\
+2L Higgs / Veltman & $\mu_{\mathrm{inst}}=10^{\PmMuInstLog}\,\mathrm{GeV}$; $C_{\mathrm{Velt}}$ $\PmVeltSupp\times$ & $\log_{10}\tau_{\mathrm{EW}}/t_0=\PmTauEwLog$ & Open 2L res.\ $\PmTwoLoopRes\,\mathrm{GeV}$ \\
+Muon $(g-2)$ $\wLW$ shift & $\Delta a_\mu^{\mathrm{LW2}}=\PmGtwoShift$ ($r^{\PmGtwoExp}$) & $<10^{-11}$ (Fermilab) & Exact 1-loop UV matching \\
+\bottomrule
+\end{tabularx}
+\end{table}

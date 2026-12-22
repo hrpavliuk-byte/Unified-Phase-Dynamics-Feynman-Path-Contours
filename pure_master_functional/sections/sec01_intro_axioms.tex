@@ -1,0 +1,79 @@
+% ============================================================================
+\section{Introduction, Epistemological Standard, and the Modified Master-Functional}
+\label{sec:intro}
+% ============================================================================
+
+A recurring methodological flaw across candidate frameworks for quantum gravity and fundamental unification is the silent importation of macroscopic equations---such as the continuum Einstein--Hilbert action, curved-manifold heat-kernel expansions on $S^4$, phenomenological Hayward or Bardeen black-hole profiles, an external Schr\"odinger coordinate time $t$, or unmotivated flavor textures---under the guise of a first-principles microscopic derivation. Within the autonomous research program of Unified Phase Dynamics of Feynman Path Contours~\cite{Pavliuk_UPD_Monograph,Pavliuk_UWVD_Treatise,Pavliuk_SingleAction,Pavliuk_UEG,Pavliuk_EC1}, all fundamental physical laws are postulated to descend deductively from a single universal path-contour functional $\mathbf{\Psi}[\Sigma]$ defined over the unified gauge--spinor holonomy group $\mathcal{G} = U(1)_Y \times SU(2)_L \times SU(3)_c \times \mathrm{Spin}(3,1)$ on a discrete four-dimensional Voronoi--Delaunay cell complex $\Kfour$.
+
+The goal of the present treatise is to subject that foundational claim to a complete, zero-trust, strictly bottom-up derivation and quantitative audit across all nine core sectors of gravitational, quantum, gauge, black-hole, and Standard Model physics. We enforce two uncompromising operational rules throughout:
+\begin{enumerate}[leftmargin=1.9em,itemsep=3pt]
+\item \textbf{Zero borrowed macroscopic equations:} No continuum Einstein tensor $G_{\mu\nu}$, no curved-manifold Ricci scalar $R$ or $S^4$ background, no Newtonian inverse-square potential, no geodesic equation, no external-time Schr\"odinger equation, and no phenomenological regular black-hole ansatz may be inserted anywhere as an input. Every dynamical law and every numerical observable is computed directly from discrete path sums, Bloch transfer matrices, Metropolis holonomy integrals, singular-value decompositions (SVDs), radial nonlinear partial differential equations (PDEs), renormalization-group flows, or modular Voronoi forms descending from the master-functional itself.
+\item \textbf{Strictly flat microscopic substrate:} Curved spacetime is \emph{not} a primitive ontological entity in this framework. Both gravitation and time are emergent properties of a strictly flat four-dimensional cell complex $\Kfour \subset \mathbb{R}^4$: gravitation arises from spatial gradients of local 4D cell-occupancy response $C(x)$ (equivalently, process-induced reduction of free vacuum wave capacity) and volume-preserving transverse cell shear $h_{ij}(x)$, while time emerges purely relationally from internal clock contours inside a static timeless state $\hat{\mathcal{H}}_{\mathrm{tot}}|\Psimod\rangle = 0$.
+\end{enumerate}
+
+\subsection{The Four Mathematical Obstructions of a Naive Path-Contour Functional}
+\label{subsec:four_obstructions}
+
+Before stating the modified master-functional, it is instructive to record precisely why a naive bosonic Markovian path-contour functional $\Psizero[\Sigma] = \sum_{\Gamma\subset\Kfour}\exp(-S_{\mathrm{bare}}[\Gamma])$ fails when subjected to a zero-trust test. Direct computation exposes four independent mathematical obstructions:
+\begin{itemize}[leftmargin=1.9em,itemsep=3pt]
+\item \textbf{Obstruction~1 (All-loop UV finiteness vs.\ continuum reflection positivity):} A strictly positive Markovian path sum on $\Kfour$ obeys Osterwalder--Schrader reflection positivity ($\mathrm{OS2}$)~\cite{OsterwalderSchrader1973}, yet its continuum two-point propagator decays only as $G(k_E^2) \sim k_E^{-2}$, leaving multi-loop quantum gravity diagrams ultraviolet divergent. Conversely, any continuum propagator decaying faster than $k_E^{-2}$ obeys a superconvergence sum rule forcing its K\"all\'en--Lehmann spectral weight to change sign and violating continuum $\mathrm{OS2}$. Even worse, as we prove in Sec.~\ref{sec:propagator_uniqueness}, every strictly positive finite-exponential contour-length weight achieving $k_E^{-10}$ falloff (such as $\wpos(u)=(1-e^{-u})^4$) necessarily generates real negative-residue Ostrogradsky ghost poles on the Lorentzian timelike axis.
+\item \textbf{Obstruction~2 (Sign of emergent flat-space gravity):} Summing purely bosonic gauge contours over the 12 Standard Model gauge vectors induces a \emph{negative} flat-space transverse shear stiffness ($A_1 = -48 < 0$), yielding repulsive antigravity ($G < 0$). Attractive gravity requires a graded fermion--boson sum satisfying $A_1(N_g) > 0$.
+\item \textbf{Obstruction~3 (Redundancy of a second dimensional scale):} Treating the discrete Voronoi coherence floor $\rflr \sim 2\lP$ as an independent second dimensional postulate alongside the ultraviolet saturation area $\smin$ breaks single-scale economy unless $\rflr/\sqrt{\smin}$ is fixed dynamically by the master-functional itself.
+\item \textbf{Obstruction~4 (Nonlinear three-point gravitational-wave self-coupling and macroscopic black-hole core saturation):} Linear two-point shear polarization in flat vacuum does not automatically establish either (a) that gravitational waves and photons share identical Shapiro time delays inside an inhomogeneous occupancy potential $C(x)$ (as demanded by GW170817~\cite{GW170817} and the Strong Equivalence Principle), or (b) that macroscopic astrophysical black holes ($M \gg \MPl$) maintain a mass-independent central tidal invariant $K(0) = O(M^0)$ rather than growing as $(M/\MPl)^2\lP^{-4}$.
+\end{itemize}
+
+\subsection{Axiomatic Definition of \texorpdfstring{$\Psimod[\Sigma]$}{Psi\_mod[Sigma]} and Honest Input-Parameter Ledger}
+\label{subsec:psi_mod_axiom}
+
+All four obstructions are resolved simultaneously within a single flat-complex microscopic functional possessing \emph{strictly one} fundamental dimensional scale $\smin$ (the elementary 4D cell-saturation area, alongside unit conversion constants $c_0, \hbar$). We define the \textbf{Modified Flat-Complex Graded Path-Contour Master-Functional} $\Psimod[\Sigma]$ on the strictly flat 4D $D_4$ Voronoi--Delaunay complex $\Kfour \subset \mathbb{R}^4$ by:
+\begin{equation}
+\label{eq:psi_mod_def}
+\begin{aligned}
+\ln \Psimod\bigl[C, h_{ij}; U_\ell\bigr]
+&= \sum_{s \in \mathcal{S}_{\mathrm{SM}}} (-1)^{F_s}
+  \int_{0}^{\infty} \frac{\mathrm{d}\tau}{\tau}\,
+  \wLW\!\left(\frac{\tau}{\smin}\right)\,
+  \mathrm{Tr}_{s}\!\left[\,
+    \sum_{\Gamma \in \Kfour(\tau)}
+    \mathcal{W}_{\Kfour}\bigl(\Gamma; C, h_{ij}\bigr)\,
+    \mathcal{P}e^{\oint_{\Gamma} A\cdot\mathrm{d}x}
+  \right] \\
+&\quad + \sum_{\Box \subset \Kfour} \frac{\beta}{3}\,\mathrm{Re}\,\mathrm{Tr}\,U_{\Box},
+\end{aligned}
+\end{equation}
+governed by four explicit structural axioms:
+\begin{enumerate}[leftmargin=1.9em,itemsep=3pt]
+\item \textbf{Flat $D_4$ Voronoi--Delaunay complex $\Kfour \subset \mathbb{R}^4$:} Elementary nearest-neighbor transitions run along the $z=24$ root vectors of the flat 4D $D_4$ root lattice (the unique maximally isotropic 4D circumcentric Voronoi--Delaunay tessellation). Its discrete horizon face area $a_{\mathrm{face}} = \rflr^2$ is \emph{not} an independent input: in Sec.~\ref{sec:gauge_entropy}, exact SVD cut entropy of $\mathbb{Z}_3 \subset SU(3)_c$ holonomies locks $\rflr = \sqrt{4\ln 3}\,\lP = \sqrt{192\ln 3}\,\sqrt{\smin} = \PmShieldDerived\,\sqrt{\smin}$.
+\item \textbf{Graded gauge--matter species bundle $\mathcal{S}_{\mathrm{SM}}$:} The species trace runs with spin-statistics grading $(-1)^{F_s}$ over the minimal anomaly-free multiplet of $\mathcal{G}_{\mathrm{SM}} = U(1)_Y \times SU(2)_L \times SU(3)_c$ ($4$ real Higgs scalars of an open-holonomy doublet, $15 N_g$ left-handed Weyl fermions, and $12$ transverse gauge 1-forms). As shown in Secs.~\ref{sec:flat_gravity} and~\ref{sec:sm_anomalies_couplings}, anomaly cancellation uniquely quantizes all electric charges, while intersecting attractive flat-space gravity ($G > 0$) with $SU(3)_c$ asymptotic freedom restricts $3 \le N_g \le 8$, with $N_g = 3$ selected as the minimal admissible flux quantum.
+\item \textbf{Uniquely selected contour-length interference weight $\wLW$:} The dimensionless proper-length measure is
+\begin{equation}
+\label{eq:w_lw2_def}
+\wLW(u) = 1 - \cos u - \frac{1}{2} u \sin u,
+\qquad u \equiv \frac{\tau}{\smin},
+\end{equation}
+whose Laplace transform generates the 4D cell-occupancy / saturation filter $F_{\mathrm{LW}}^{(2)}(k_E^2) = (1 + \smin^2 k_E^4)^{-2}$ (quantized via the symmetric Anselmi average-continuation contour prescription~\cite{AnselmiPiva2018}, known in QFT as the fakeon prescription, without introducing any asymptotic massive particle).
+\item \textbf{Flat-space cell-occupancy kinematics and timeless constraint:} Local real matter occupancy modulates the flat-space edge weight $\mathcal{W}_{\Kfour}(\Gamma; C, h_{ij})$ through temporal step rescaling $\mathrm{d}\tau_{\mathrm{eff}} = C(x)\,\mathrm{d}t$, spatial step rescaling $\mathrm{d}\ell_{\mathrm{eff}} = C(x)^{-1}\mathrm{d}\mathbf{x}$, traceless volume-preserving spatial shear $h_{ij}(x)$ ($\det(\delta_{ij}+h_{ij})=1$), and finite single-cell occupancy capacity $f(x) \equiv \rho(x)/\rho_{\mathrm{sat}} \in (0,1)$. Closed-contour quantum states obey the static timeless constraint $\hat{\mathcal{H}}_{\mathrm{tot}}|\Psimod\rangle = 0$ with zero external coordinate time.
+\end{enumerate}
+
+To maintain complete scientific transparency, Table~\ref{tab:input_audit} lists every genuine microscopic input of $\Psimod[\Sigma]$ alongside the complete nine-sector cascade of derived outputs and explicitly distinguishes exact first-principles derivations from single-modulus $\mathcal{O}(1)$ flavor closures and remaining open ultraviolet residuals.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Complete zero-trust input-versus-output audit of the modified flat-complex master-functional $\Psimod[\Sigma]$ across all nine sectors. Strictly one fundamental dimensional constant ($\smin$, besides unit conversions $c_0,\hbar$) enters the microscopic axioms.}
+\label{tab:input_audit}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Category & Microscopic Input / Status & Emergent Laws \& Derived Outputs \\
+\midrule
+\textbf{Dimensional scale (1)} & $\smin$ (4D cell-saturation area) & $G = 48\smin c_0^3/\hbar$ ($\lP^2 = 48\smin$), $M_{\mathrm{UV}}=\sqrt{48}\,\MPl$, $\rflr=\sqrt{4\ln 3}\,\lP=\PmShieldDerived\sqrt{\smin}$, $\rho_{\mathrm{sat}}=\MPl/\rflr^3=\PmNlRhoSat\,\rho_{\mathrm{Pl}}$ \\
+\textbf{Discrete geometry (1)} & Flat 4D $D_4$ Voronoi complex ($z=24$) & Exact $O(k^4)$ $SO(4)$ isotropy ($\eta_{D_4}=\PmEtaDFour$), strict discrete OS2 ($\PmOsTwoDFour$), modular tetrahedral symmetry $\Gamma_3 \simeq A_4$ on flat torus slices \\
+\textbf{Gauge--matter bundle} & $\mathcal{G}_{\mathrm{SM}}$ ($N_v=12, N_s=4$), $N_g=3$ & Unique electric charges $\{+\frac{2}{3},-\frac{1}{3},0,-1\}$, attractive flat gravity ($A_1=+1$), 2 massless shear waves ($h_+,h_\times$), $c_{\mathrm{GW}}\equiv c_\gamma$, $1/r^2$ fall, $\theta=4GM/b$, PPN $\beta=\gamma=1$ \\
+\textbf{Contour weight} & $\wLW(u)=1-\cos u-\frac{1}{2}u\sin u$ (uniquely selected) & All-loop UV finiteness ($\omega\le -2$), zero real heavy ghosts, regular de~Sitter BH core, nonlinear saturation $K(0)\equiv \PmNlKsat\,\lP^{-4}$ ($O(M^0)$ up to M87*), Hawking turnover ($M_{\min}^{\mathrm{nl}}=\PmNlMmin\,\MPl$), $\Delta a_\mu^{\mathrm{LW2}}=\PmGtwoShift$ \\
+\textbf{Non-Abelian \& quantum} & $\beta$ ($SU(3)_c$ lattice scale); $\hat{\mathcal{H}}_{\mathrm{tot}}|\Psimod\rangle=0$ & Color confinement ($\sigma>0$), $0^{++}$ mass gap, exact $\mathbb{Z}_3$ area law $S=(N_\partial-1)\ln 3$, unitary Bell concurrence $\mathcal{C}=1$ ($\Gamma_{\mathrm{collapse}}\equiv 0$), emergent Schr\"odinger \& 2-clock dilation \\
+\textbf{SM couplings \& flavor} & $SO(10)\to\mathrm{PS}$ UV embedding; $\mathcal{O}(1)$ $A_4$ Yukawa prefactors & $\alpha_{\mathrm{em}}^{-1}(0)=\PmAlphaEmZero$, $\sin^2\theta_W=\PmSinTwoTw$, $\alpha_s=\PmAlphaS$, $\tau_p=10^{\PmSoTenTaup}\,\mathrm{yr}$, custodial $\rho_0=1$, Koide $Q=\PmKoideQ$, 6-decade masses + CKM + PMNS ($\sum m_\nu=\PmPmnsSumMnu\,\mathrm{eV}$), axion-free $\bar\theta_{\mathrm{tree}}\equiv 0$ \\
+\textbf{Explicit open residuals} & Recorded transparently (Sec.~\ref{sec:lean_open}) & Finite 2-loop Higgs hierarchy residual ($\PmTwoLoopRes\,\mathrm{GeV}$); non-perturbative Lorentzian $SO(3,1)$ sprinkling; continuum $12^4$ $D_4$ $SU(3)$ MC; microscopic derivation of $\mathcal{O}(1)$ $A_4$ prefactors \\
+\bottomrule
+\end{tabularx}
+\end{table}

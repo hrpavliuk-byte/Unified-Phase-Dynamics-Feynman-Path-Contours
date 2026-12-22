@@ -1,0 +1,52 @@
+% ============================================================================
+\section{Internal Time, Unitary Schr\"odinger Evolution, and Two-Clock Gravitational Dilation}
+\label{sec:timeless}
+% ============================================================================
+
+Because no external coordinate time $t$ exists anywhere in Eq.~\eqref{eq:psi_mod_def}, all temporal evolution must emerge relationally from the static timeless constraint $\hat{\mathcal{H}}_{\mathrm{tot}}|\Psimod\rangle = 0$ via the Page--Wootters mechanism~\cite{PageWootters1983} (Sector~5).
+
+\subsection{Emergent Unitary Schr\"odinger Equation from \texorpdfstring{$\hat{\mathcal{H}}_{\mathrm{tot}}|\Psimod\rangle = 0$}{H\_tot |Psi\_mod> = 0}}
+\label{subsec:timeless_schrodinger}
+
+Decompose the static closed-contour Hilbert space into an internal clock register $C$ ($N_C$ discrete clock ticks $\tau_k = k\,\Delta\tau$, $\Delta\tau = T/N_C$, $T = 12.0$) and a spatial lattice system $S$ ($N_S = 16$ sites with hopping Hamiltonian $\hat{H}_S$), subject to the static zero-energy constraint
+\begin{equation}
+\label{eq:pw_constraint}
+\bigl(\hat{H}_C \otimes \mathbb{I}_S + \mathbb{I}_C \otimes \hat{H}_S\bigr)|\Psimod\rangle = 0,
+\qquad \hat{H}_C = -i\hbar\,\frac{\partial}{\partial\tau}.
+\end{equation}
+Conditioning the static physical state on clock tick $|\tau_k\rangle$ defines the relational system amplitude $|\psi(\tau_k)\rangle \equiv \langle\tau_k|\Psimod\rangle$. Testing the central finite-difference Schr\"odinger residual
+\begin{equation}
+\label{eq:schrodinger_fd}
+\varepsilon_{\mathrm{FD}}(N_C)
+\equiv \frac{\left\|i\,\frac{|\psi(\tau_{k+1})\rangle - |\psi(\tau_{k-1})\rangle}{2\Delta\tau} - \hat{H}_S|\psi(\tau_k)\rangle\right\|}{\|\hat{H}_S|\psi(\tau_k)\rangle\|}
+\end{equation}
+directly on the exact nullspace of Eq.~\eqref{eq:pw_constraint} across $N_C \in \{16, 32, 64, 128, 256\}$ yields residuals $\{1.48\times 10^{-2},\; 3.73\times 10^{-3},\; 9.34\times 10^{-4},\; 2.34\times 10^{-4},\; \PmSchResLast\}$, scaling strictly as $N_C^{-\PmSchConv}$ (exact $O(\Delta\tau^2)$ convergence to the continuous unitary Schr\"odinger equation $i\hbar\partial_\tau|\psi\rangle = \hat{H}_S|\psi\rangle$) while maintaining global norm-unitarity drift $7.77\times 10^{-16}$ across every tick.
+
+\subsection{Timeless Two-Clock Gravitational Time Dilation and Quantum Clock Jitter}
+\label{subsec:two_clock_dilation}
+
+To prove that gravitational time dilation requires neither curved spacetime nor external coordinate time, consider two independent internal clock contours on flat $\mathbb{R}^4$: a distant reference clock $C_1$ (where free vacuum cell capacity is $C = 1$) and a local clock $C_2$ immersed in a flat-space cell-occupancy shift $\delta w = 0.15$ ($C_{\mathrm{loc}} = 1 - \delta w = 0.85$). Because local cell occupancy rescales the proper oscillation energy of clock~$C_2$ by $C_{\mathrm{loc}}$, the strictly timeless constraint reads
+\begin{equation}
+\label{eq:two_clock_wdw}
+\bigl(\hat{H}_1 + C_{\mathrm{loc}}\,\hat{H}_2\bigr)|\Psimod\rangle = 0.
+\end{equation}
+
+\begin{theorem}[Timeless Relational Gravitational Time Dilation; Lean~4 \texttt{thm11}]
+\label{thm:timeless_dilation}
+Over any ordered commutative field, the static zero-energy constraint $E_1 + C_{\mathrm{loc}} E_2 = 0$ implies the exact algebraic phase factorization
+\begin{equation}
+\label{eq:two_clock_factorization}
+E_1\tau_1 + E_2\tau_2 = E_2\bigl(\tau_2 - C_{\mathrm{loc}}\tau_1\bigr),
+\end{equation}
+which locks the conditional probability peak of clock~$C_2$ given reference reading $\tau_1$ strictly along $\langle\tau_2\rangle(\tau_1) = C_{\mathrm{loc}}\tau_1$ with zero external time parameter.
+\end{theorem}
+
+Constructing a Gaussian-weighted physical nullspace state with energy dispersion $\sigma_E$, $|\Psimod\rangle = \int \mathrm{d}E_2\,g(E_2)\,|{-C_{\mathrm{loc}}E_2}\rangle_1 |E_2\rangle_2$, and computing the conditional probability distribution $P(\tau_2|\tau_1) = |\langle\tau_1,\tau_2|\Psimod\rangle|^2$ directly yields:
+\begin{equation}
+\label{eq:two_clock_result}
+\frac{\mathrm{d}\langle\tau_2\rangle}{\mathrm{d}\tau_1} = \PmTwoClkRate
+\quad (\text{rel.\ err.\ } \PmTwoClkErr \text{ vs.\ } C_{\mathrm{loc}}=0.85),
+\qquad
+\sigma_{\tau_2} = \PmTwoClkSigma \equiv \frac{1}{\sqrt{2}\,\sigma_E}.
+\end{equation}
+Thus gravitational time dilation emerges purely as a quantum correlation between internal clocks on flat $\mathbb{R}^4$, accompanied by an irreducible relational quantum clock jitter $\sigma_{\tau_2} = 1/(\sqrt{2}\sigma_E)$ fixed by the clock energy bandwidth.

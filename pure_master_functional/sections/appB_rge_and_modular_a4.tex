@@ -1,0 +1,106 @@
+% ============================================================================
+\section{Two-Loop SM / Pati--Salam RGEs and Explicit Modular \texorpdfstring{$A_4$}{A4} (\texorpdfstring{$\Gamma_3$}{Gamma3}) Flavor Construction}
+\label{app:rge_modular_a4}
+% ============================================================================
+
+This appendix records the exact two-loop Standard Model and $D$-broken Pati--Salam RGEs integrated in Sec.~\ref{sec:sm_anomalies_couplings} (Sector~8), together with the explicit Dedekind-$\eta$ modular-form basis, $\mathbb{Z}_3^{ST}$ alignment operators, and full six-decade fermion mass, CKM, and neutrino benchmark ledger at frozen $\tau_q$ from Sec.~\ref{sec:sm_flavor_strongcp} (Sector~9).
+
+\subsection{Coupled Two-Loop SM and \texorpdfstring{$D$}{D}-Broken Pati--Salam Renormalization-Group Equations}
+\label{app_sub:rge_equations}
+
+With $t \equiv \ln\mu$, $g_1 \equiv \sqrt{5/3}\,g_Y$, and $(g_1, g_2, g_3, y_t, \lambda_H)$ defined in the $\overline{\mathrm{MS}}$ scheme~\cite{MachacekVaughn1984,Buttazzo2013}, the two-loop Standard Model gauge flows integrated via \texttt{DOP853} from $\mu = m_t = 172.57\,\mathrm{GeV}$ up to $M_{\mathrm{UV}} = \sqrt{48}\,\MPl = 8.459\times 10^{19}\,\mathrm{GeV}$ obey
+\begin{equation}
+\label{eq:app_sm_gauge_rge}
+\frac{\mathrm{d}g_i}{\mathrm{d}t}
+= \frac{g_i^3}{16\pi^2}\,b_i
++ \frac{g_i^3}{(16\pi^2)^2}\!\left(\sum_{j=1}^{3} B_{ij}^{\mathrm{SM}} g_j^2 - c_i^t\,y_t^2\right),
+\end{equation}
+where the exact one-loop slopes, two-loop gauge matrix, and top-Yukawa couplings are
+\begin{equation}
+\label{eq:app_sm_beta_coeffs}
+b^{\mathrm{SM}} = \!\left(+\frac{41}{10},\; -\frac{19}{6},\; -7\right),
+\quad
+B^{\mathrm{SM}} = \begin{pmatrix}
+  \frac{199}{50} & \frac{27}{10} & \frac{44}{5} \\[2pt]
+  \frac{9}{10} & \frac{35}{6} & 12 \\[2pt]
+  \frac{11}{10} & \frac{9}{2} & -26
+\end{pmatrix},
+\quad
+c^t = \!\left(\frac{17}{10},\; \frac{3}{2},\; 2\right).
+\end{equation}
+Simultaneously, the top Yukawa and Higgs quartic coupling evolve via the full two-loop Buttazzo--Degrassi--Giardino--Giudice--Sala--Salvio--Strumia equations~\cite{Buttazzo2013}, whose leading one-loop terms read
+\begin{align}
+\label{eq:app_yt_lam_1loop}
+\frac{\mathrm{d}y_t}{\mathrm{d}t} &= \frac{y_t}{16\pi^2}\!\left(\frac{9}{2}y_t^2 - 8 g_3^2 - \frac{9}{4}g_2^2 - \frac{17}{12}g_Y^2\right) + \beta_{y_t}^{(2\mathrm{L})}, \\
+\frac{\mathrm{d}\lambda_H}{\mathrm{d}t} &= \frac{1}{16\pi^2}\!\left[24\lambda_H^2 - 3\lambda_H(g_Y^2 + 3 g_2^2) + \frac{3}{8}\bigl(g_Y^4 + 2 g_Y^2 g_2^2 + 3 g_2^4\bigr) + 12\lambda_H y_t^2 - 6 y_t^4\right] + \beta_{\lambda}^{(2\mathrm{L})},
+\end{align}
+with boundary matching at $\mu = m_t = 172.57\,\mathrm{GeV}$ ($m_H = 125.20\,\mathrm{GeV}$, $\alpha_s(M_Z) = 0.1180$~\cite{PDG2024}): $g_Y(m_t) = 0.35830$, $g_2(m_t) = 0.64779$, $g_3(m_t) = 1.16660$, $y_t(m_t) = 0.93286$, and $\lambda_H(m_t) = 0.12617$. Decoupling the top quark below $m_t$ shifts the five-flavor one-loop slopes to $(b_1^{(5)}, b_2^{(5)}, b_3^{(5)}) = (\frac{53}{15}, -\frac{11}{3}, -\frac{23}{3})$, matching $\alpha_{\mathrm{em}}^{-1}(M_Z) = \frac{5}{3}\alpha_1^{-1} + \alpha_2^{-1} = \PmAlphaEmMz$, $\sin^2\theta_W(M_Z) = \alpha_2^{-1}/\alpha_{\mathrm{em}}^{-1} = \PmSinTwoTw$, and $\alpha_s(M_Z) = \PmAlphaS$.
+
+Above the intermediate Pati--Salam threshold $M_{\mathrm{PS}} = 10^{\PmSoTenLogMps}\,\mathrm{GeV}$, the gauge bundle enlarges to $SU(4)_c \times SU(2)_L \times SU(2)_R$ with three chiral $\mathbf{16}_F = (\mathbf{4}, \mathbf{2}, \mathbf{1}) \oplus (\bar{\mathbf{4}}, \mathbf{1}, \mathbf{2})$ fermion families and $D$-broken minimal Higgs content $\Phi(\mathbf{1}, \mathbf{2}, \mathbf{2})_{\mathbb{C}} + \Delta_R(\mathbf{10}, \mathbf{1}, \mathbf{3})_{\mathbb{C}} + \Sigma(\mathbf{15}, \mathbf{1}, \mathbf{1})_{\mathbb{R}}$. Evaluating the exact Dynkin indices yields one-loop slopes (verified over $\mathbb{Q}$ in Lean~4 \texttt{thm17}) and exact tree matching conditions at $\mu = M_{\mathrm{PS}}$:
+\begin{equation}
+\label{eq:app_ps_matching}
+b^{\mathrm{PS}} = \!\left(-7,\; -3,\; +\frac{11}{3}\right),
+\qquad
+\alpha_{4c}^{-1} = \alpha_3^{-1},
+\quad
+\alpha_{2L}^{-1} = \alpha_2^{-1},
+\quad
+\alpha_{2R}^{-1} = \frac{5}{3}\alpha_1^{-1} - \frac{2}{3}\alpha_3^{-1},
+\end{equation}
+closing all three couplings onto a single $SO(10)$ Killing weight $\alpha_{\mathrm{GUT}}^{-1} = \PmSoTenAgut$ at $M_{\mathrm{GUT}} = 10^{\PmSoTenLogMgut}\,\mathrm{GeV}$ with two-loop matching residual $4.11\times 10^{-12}$ and proton lifetime $\tau_p = 10^{\PmSoTenTaup}\,\mathrm{yr}$.
+
+\subsection{Explicit \texorpdfstring{$\Gamma_3 \simeq A_4$}{Gamma3 = A4} Modular Forms, \texorpdfstring{$\mathbb{Z}_3^{ST}$}{Z3-ST} Alignment, and Complete Spectrum Ledger}
+\label{app_sub:a4_modular_explicit}
+
+On a flat 2D torus slice of the 4D $D_4$ Voronoi complex with complex modulus $\tau$ ($\operatorname{Im}\tau > 0$), the weight-2 modular triplet $Y_{\mathbf{3}}^{(2)}(\tau) = (Y_1(\tau), Y_2(\tau), Y_3(\tau))^T$ of $\Gamma_3 \simeq A_4$ is given exactly by logarithmic derivatives of the Dedekind eta function $\eta(\tau) = q^{1/24}\prod_{n=1}^{\infty}(1 - q^n)$ ($q \equiv e^{2\pi i\tau}$)~\cite{Feruglio2017}:
+\begin{align}
+\label{eq:app_a4_eta}
+Y_1(\tau) &= \frac{i}{2\pi}\!\left[
+  \frac{\eta'(\tau/3)}{\eta(\tau/3)} + \frac{\eta'((\tau+1)/3)}{\eta((\tau+1)/3)}
+  + \frac{\eta'((\tau+2)/3)}{\eta((\tau+2)/3)} - 27\,\frac{\eta'(3\tau)}{\eta(3\tau)}
+\right] = 1 + 12 q + 36 q^2 + O(q^3), \nonumber\\
+Y_2(\tau) &= -\frac{i}{\pi}\!\left[
+  \frac{\eta'(\tau/3)}{\eta(\tau/3)} + \omega^2\,\frac{\eta'((\tau+1)/3)}{\eta((\tau+1)/3)}
+  + \omega\,\frac{\eta'((\tau+2)/3)}{\eta((\tau+2)/3)}
+\right] = -6 q^{1/3}\bigl(1 + 7 q + 8 q^2 + O(q^3)\bigr), \nonumber\\
+Y_3(\tau) &= -\frac{i}{\pi}\!\left[
+  \frac{\eta'(\tau/3)}{\eta(\tau/3)} + \omega\,\frac{\eta'((\tau+1)/3)}{\eta((\tau+1)/3)}
+  + \omega^2\,\frac{\eta'((\tau+2)/3)}{\eta((\tau+2)/3)}
+\right] = -18 q^{2/3}\bigl(1 + 2 q + 5 q^2 + O(q^3)\bigr),
+\end{align}
+where $\omega \equiv e^{2\pi i/3}$ and $Y_2^2 + 2 Y_1 Y_3 \equiv 0$. Higher-weight $A_4$ multiplets entering Eqs.~\eqref{eq:a4_yukawa_matrices}--\eqref{eq:a4_yukawa_matrices_u} are constructed purely algebraically from $Y_{\mathbf{3}}^{(2)}$:
+\begin{equation}
+\label{eq:app_a4_higher}
+\begin{aligned}
+E_4(\tau) &\equiv Y_{\mathbf{1}}^{(4)} = Y_1^2 + 2 Y_2 Y_3, \qquad
+Y_{\mathbf{1}'}^{(4)}(\tau) = Y_3^2 + 2 Y_1 Y_2, \\
+Y_{\mathbf{3}}^{(4)}(\tau) &= \bigl(Y_1^2 - Y_2 Y_3,\; Y_3^2 - Y_1 Y_2,\; Y_2^2 - Y_1 Y_3\bigr)^T, \\
+Y_{\mathbf{3},a}^{(6)}(\tau) &= E_4(\tau)\,Y_{\mathbf{3}}^{(2)}(\tau), \qquad
+Y_{\mathbf{3},b}^{(6)}(\tau) = Y_{\mathbf{1}'}^{(4)}(\tau)\,\bigl(Y_3,\; Y_1,\; Y_2\bigr)^T.
+\end{aligned}
+\end{equation}
+In the canonical Feruglio triplet basis ($\rho(T) = \mathrm{diag}(1, \omega, \omega^2)$ and $\rho(S)_{ij} = \frac{2}{3} - \delta_{ij}$), the row contractions $\mathbf{r}_{\mathbf{1}}(v) = (v_1, v_3, v_2)$, $\mathbf{r}_{\mathbf{1}''}(v) = (v_2, v_1, v_3)$, and $\mathbf{r}_{\mathbf{1}'}(v) = (v_3, v_2, v_1)$ project all three rows of $M_d(\omega)$ and $M_u(\omega)$ onto the exact $+1$ left-eigenvector of $\rho(ST)$ (numerical alignment error $7.10\times 10^{-14}$), proving rank-1 collapse at $\tau_* = \omega$ and automatic $1:|u|:|u|^2$ (down/lepton) and $1:|u|^2:|u|^4$ (up-quark) scaling near $\omega$. Table~\ref{tab:app_full_sm_ledger} consolidates the complete twelve-fermion mass spectrum and mixing ledger at the single frozen modulus $\tau_q = \PmTauQRe + \PmTauQIm\,i$ ($|u_q| = \PmAbsUQ$).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Complete twelve-fermion mass spectrum (six quarks, three charged leptons, three Normal-Ordering active neutrinos) and CKM/PMNS benchmark ledger at frozen $\tau_q = \PmTauQRe + \PmTauQIm\,i$ (Sector~9), compared with PDG~2024~\cite{PDG2024} and NuFIT~6.0~\cite{Esteban2024}.}
+\label{tab:app_full_sm_ledger}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}cc>{\raggedright\arraybackslash}X@{}}
+\toprule
+Fermion / Mixing & $\Psimod[\Sigma]$ Prediction & PDG~2024 / NuFIT~6.0 & Sector~9 Origin \\
+\midrule
+$m_e$ (Koide / $\tau_q$) & $0.51096\,\mathrm{MeV}$ & $0.51100\,\mathrm{MeV}$ & Algebraic $\mathbb{Z}_3$ Koide ($\PmKoideMeErr\%$) \\
+$m_\mu$ (Koide / $\tau_q$) & $105.652\,\mathrm{MeV}$ & $105.658\,\mathrm{MeV}$ & Algebraic $\mathbb{Z}_3$ Koide ($\PmKoideMmuErr\%$) \\
+$m_\tau$ (anchor) & $1776.93\,\mathrm{MeV}$ & $1776.93\,\mathrm{MeV}$ & Charged-lepton scale ($Q=\PmKoideQ$) \\
+$m_u, m_c, m_t(M_Z)$ & $1.27\,\mathrm{MeV},\,0.620,\,171.3\,\mathrm{GeV}$ & $1.27\,\mathrm{MeV},\,0.619,\,171.3\,\mathrm{GeV}$ & $A_4$ $1:|u|^2:|u|^4$ at $\tau_q$ \\
+$m_d, m_s, m_b(M_Z)$ & $3.56,\,50.8\,\mathrm{MeV},\,2.85\,\mathrm{GeV}$ & $2.70,\,53.4\,\mathrm{MeV},\,2.85\,\mathrm{GeV}$ & $A_4$ $1:|u|:|u|^2$ ($\mathrm{RMS}=\PmQuarkRms$\,dex) \\
+$\nu_1, \nu_2, \nu_3$ (cpx $\tau_q$) & $2.42,\; 8.99,\; 50.19\,\mathrm{meV}$ & NO, $\sum m_\nu < 64\,\mathrm{meV}$ & Frozen $\tau_q$ $N^c\sim\mathbf{3}$ ($\sum=\PmPmnsSumMnu\,\mathrm{eV}$) \\
+$\nu_1, \nu_2, \nu_3$ (gCP) & $0.14,\; 8.54,\; 50.13\,\mathrm{meV}$ & NO, zero free phases & Strict gCP ($\sum=\PmGcpSumMnu\,\mathrm{eV}$) \\
+$m_{\beta\beta}$ (cpx / gCP) & $\PmPmnsMbb$ / $\PmGcpMbb\,\mathrm{meV}$ & $<10\,\mathrm{meV}$ (LEGEND) & Testable null $0\nu\beta\beta$ prediction \\
+$r_{\Delta m^2}$ & $0.02981$ / $0.02901$ & $0.02981$ (NuFIT~6.0) & Frozen $\tau_q$ Type-I seesaw \\
+$J_{\mathrm{CP}}^{\mathrm{CKM}}, J_{\mathrm{CP}}^{\mathrm{PMNS}}$ & $\PmCkmJcp,\; -0.01658$ & $3.08\times 10^{-5},\; -0.0166$ & Complex $\tau_q$ spontaneous CP \\
+\bottomrule
+\end{tabularx}
+\end{table}
