@@ -1,0 +1,157 @@
+{
+  "title": "Three-Body Problem Numerical Audit: Newton vs 1PN EIH vs Psi_mod[Sigma]",
+  "selftest0_sympy_eih_verification": {
+    "sympy_euler_lagrange_1pn_max_abs_diff": 2.220446049250313e-16,
+    "sympy_euler_lagrange_1pn_rel_diff": 1.058771685013302e-14,
+    "verified": true
+  },
+  "scenario1_figure_eight_ir_and_1pn": {
+    "T_period_Newton": 6.32591398,
+    "r_min_pair_Newton": 0.6905279121615461,
+    "Newton_2period_closure_err": 7.864245705258464e-08,
+    "Newton_rel_energy_drift": 2.899027154451332e-12,
+    "Psi_mod_IR_sqrt_smin": 0.02,
+    "Psi_mod_IR_v_min": 24.41384846440089,
+    "Psi_mod_IR_max_pos_diff_vs_Newton": 8.79659232355332e-09,
+    "Psi_mod_IR_rel_energy_drift": 2.9050649973793507e-12,
+    "EIH_1PN_c": 15.0,
+    "EIH_1PN_max_pos_shift_vs_Newton": 1.1001642777063723,
+    "EIH_1PN_rel_energy_drift_O_c_minus4": 0.00033320442053439705,
+    "Psi_mod_1PN_vs_GR_EIH_IR_diff": 1.325974515091267e-07
+  },
+  "scenario2_pythagorean_chaotic": {
+    "t_end": 10.0,
+    "Newton_r_min": 0.014311292607055395,
+    "Newton_peak_accel": 24412.200673524803,
+    "Newton_rel_energy_drift": 7.261035292749713e-11,
+    "Psi_mod_sqrt_smin": 0.05,
+    "Psi_mod_r_min": 0.031499258053830984,
+    "Psi_mod_peak_accel": 171.41817013230548,
+    "Psi_mod_rel_energy_drift": 3.230567092555041e-12,
+    "Psi_mod_chaotic_divergence_at_t10": 3.464881113014997,
+    "EIH_c": 100.0,
+    "EIH_r_min": 0.028056790733869887,
+    "EIH_rel_energy_drift": 0.019974667508495067,
+    "EIH_chaotic_divergence_at_t10": 1.4385604998275034
+  },
+  "scenario3_symmetric_triple_collision_uv": {
+    "R0": 1.0,
+    "t_coll_Newton_exact": 1.4617906943750603,
+    "Newton_stopped_at_R_1e_4": {
+      "t_stop": 1.4617900739532979,
+      "rel_err_vs_exact_t_coll": 4.2442585302866983e-07,
+      "speed_at_R_1e_4": 107.45162019227226,
+      "accel_at_R_1e_4": 57735026.90592729,
+      "status": "SINGULAR BLOW-UP (v -> inf, a -> inf at finite t_coll)"
+    },
+    "Psi_mod_smooth_triple_pass": {
+      "sqrt_smin": 0.08,
+      "t_first_origin_crossing": 1.4678347772727762,
+      "v_max_analytical": 3.4790157862072246,
+      "v_max_numerical": 3.478879017024137,
+      "v_max_rel_err": 3.9312607786959087e-05,
+      "accel_at_exact_R0_origin": 0.0,
+      "max_finite_accel": 23.164490270373463,
+      "rebound_min_R_signed": -0.9999997370250375,
+      "rebound_symmetry_err": 2.6297496247273955e-07,
+      "max_rel_energy_drift_over_4_bounces": 8.069899841002334e-11,
+      "status": "SINGULARITY-FREE SMOOTH ELASTIC BOUNCE THROUGH R = 0"
+    },
+    "LW2_form_factor_core_overshoot": {
+      "mu_LW2_max": 1.2367318127174707,
+      "v_at_max": 3.718,
+      "overshoot_pct": 23.67318127174707
+    }
+  },
+  "scenario4_yoshida4_symplectic_audit": {
+    "Burrau_Yoshida4_dt_5e_4": {
+      "Newton_max_rel_dE": 478222.60652758623,
+      "Newton_status": "BLOW-UP / LOSS OF ENERGY CONSERVATION",
+      "Psi_mod_sqrt_smin": 0.05,
+      "Psi_mod_max_rel_dE": 3.8604953297390984e-07,
+      "Psi_mod_status": "STABLE SYMPLECTIC PASS (ZERO KS REGULARIZATION)",
+      "stability_improvement_factor": 1238759707449.0068
+    },
+    "TripleCollision_Yoshida4_dt_1e_3_4passes": {
+      "Newton_max_rel_dE": 972.938107423309,
+      "Newton_status": "CATASTROPHIC SINGULAR BLOW-UP",
+      "Psi_mod_sqrt_smin": 0.08,
+      "Psi_mod_max_rel_dE": 3.060474484753169e-08,
+      "Psi_mod_status": "SMOOTH 4-PASS ELASTIC BOUNCE (ZERO KS REGULARIZATION)",
+      "stability_improvement_factor": 31790433551.0831
+    }
+  },
+  "scenario5_plummer_vs_lw2_softening": {
+    "matched_F_max_in_1_over_smin": 0.08559570022010819,
+    "matched_Plummer_eps_over_sqrt_smin": 2.1205478770435153,
+    "static_IR_accuracy_table": [
+      {
+        "r_over_sqrt_smin": 5.0,
+        "err_Plummer": 0.2197220187248402,
+        "err_Psi_mod_LW2": 0.23151692288653813,
+        "LW2_accuracy_gain_x": 0.9490538142324983
+      },
+      {
+        "r_over_sqrt_smin": 10.0,
+        "err_Plummer": 0.06384881526935271,
+        "err_Psi_mod_LW2": 0.0241436538507791,
+        "LW2_accuracy_gain_x": 2.644538215465359
+      },
+      {
+        "r_over_sqrt_smin": 15.0,
+        "err_Plummer": 0.02924632480492162,
+        "err_Psi_mod_LW2": 0.0016401712736380247,
+        "LW2_accuracy_gain_x": 17.831262670544792
+      },
+      {
+        "r_over_sqrt_smin": 20.0,
+        "err_Plummer": 0.016628822147484845,
+        "err_Psi_mod_LW2": 8.228161525969391e-05,
+        "LW2_accuracy_gain_x": 202.09644760863807
+      },
+      {
+        "r_over_sqrt_smin": 25.0,
+        "err_Plummer": 0.010695885574417696,
+        "err_Psi_mod_LW2": 3.216810792183722e-06,
+        "LW2_accuracy_gain_x": 3324.9967950887244
+      },
+      {
+        "r_over_sqrt_smin": 30.0,
+        "err_Plummer": 0.007448003386535507,
+        "err_Psi_mod_LW2": 9.61717447900412e-08,
+        "LW2_accuracy_gain_x": 77444.81919087283
+      }
+    ],
+    "live_Figure8_2period_orbit_test": {
+      "sqrt_smin": 0.025,
+      "matched_eps_Plummer": 0.053013696926087886,
+      "r_min_over_sqrt_smin": 27.621199999999998,
+      "Plummer_max_orbit_err_vs_Newton": 0.13415661465041775,
+      "Psi_mod_LW2_max_orbit_err_vs_Newton": 2.946170902369548e-06,
+      "live_orbit_accuracy_gain_x": 45535.92411849502
+    }
+  },
+  "scenario6_sun_earth_moon_20yr_1pn_j2": {
+    "T_years": 20.0,
+    "dt_days": 0.05,
+    "n_steps": 146100,
+    "max_rel_energy_drift_20yr": 1.36068849921827e-13,
+    "end_rel_energy_drift_20yr": 9.193841210934256e-14,
+    "lunar_sidereal_period_days": 27.09302,
+    "lunar_sidereal_NASA_days": 27.32166,
+    "lunar_3body_apsidal_period_yr": 8.956,
+    "lunar_apsidal_NASA_yr": 8.85,
+    "lunar_3body_nodal_regression_period_yr": 18.834,
+    "lunar_nodal_NASA_yr": 18.61,
+    "de_Sitter_geodetic_precession_Moon_node_arcsec_cy": 1.7091,
+    "de_Sitter_exact_GR_arcsec_cy": 1.9193,
+    "de_Sitter_rel_err_pct": 10.952,
+    "Earth_perihelion_1PN_arcsec_cy": 4.0156,
+    "Earth_perihelion_exact_GR_arcsec_cy": 3.8388,
+    "Earth_J2_node_rate_arcsec_yr": -14.26,
+    "Earth_J2_perigee_rate_arcsec_yr": 8.02,
+    "LLR_SEP_Nordtvedt_eta_N": 0.0,
+    "v_EarthMoon_over_sqrt2smin_phys": 1.1651426997916214e+44,
+    "anomalous_UV_LLR_polarization_mm": 0.0
+  }
+}

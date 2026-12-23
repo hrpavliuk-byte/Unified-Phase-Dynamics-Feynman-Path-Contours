@@ -1,0 +1,31 @@
+{
+  "lean_version": "4.36.0",
+  "formal_proofs": {
+    "file": "M4D_NBody_Formal_Proofs.lean",
+    "sha256_16": "fe113c99e690f381",
+    "exit_code": 0,
+    "elapsed_sec": 7.98,
+    "audited_declarations": 7,
+    "zero_axiom_declarations": 3,
+    "bad_axioms": [],
+    "has_sorry": false,
+    "warnings_count": 0,
+    "passed": true,
+    "stderr_tail": ""
+  },
+  "rational_ledger": {
+    "file": "M4D_NBody_Ledger_Checks.lean",
+    "sha256_16": "9ddffe6d4ddd5f1e",
+    "exit_code": 0,
+    "elapsed_sec": 5.22,
+    "audited_declarations": 7,
+    "zero_axiom_declarations": 6,
+    "bad_axioms": [],
+    "has_sorry": false,
+    "warnings_count": 0,
+    "passed": true,
+    "stderr_tail": ""
+  },
+  "total_rational_checks": 34,
+  "ALL_PASSED": true
+}

@@ -1,0 +1,143 @@
+{
+  "title": "Past 10,000-Year (8000 BCE -> J2000) 3D 9-Body Solar System Simulation from Psi_mod[Sigma]",
+  "run_stats": {
+    "T_years": -10000.0,
+    "dt_days": -0.75,
+    "n_steps": 4870000,
+    "Newton_wall_sec": 21.92,
+    "Newton_max_rel_dE": 7.1796767686367076e-09,
+    "Newton_end_rel_dE": 8.001697657020515e-11,
+    "Newton_rel_dL": 4.4432944463871294e-13,
+    "Psi_mod_wall_sec": 74.76,
+    "Psi_mod_max_rel_dE": 7.187280067452716e-09,
+    "Psi_mod_end_rel_dE": 6.77424608654911e-11,
+    "Psi_mod_rel_dL": 1.5668831740708263e-10
+  },
+  "earth_holocene_orbital_summary": {
+    "e_8000BCE": 0.01944,
+    "e_J2000": 0.01671,
+    "insolation_contrast_8000BCE_pct": 8.09,
+    "insolation_contrast_J2000_pct": 6.91,
+    "earth_perihelion_shift_10kyr_deg": 31.17
+  },
+  "inner_planets_past10kyr_relativistic_precession": {
+    "Mercury": {
+      "shift_at_8000BCE_vs_J2000_arcsec": -4277.22,
+      "shift_at_8000BCE_vs_J2000_deg": -1.1881,
+      "rel_rate_arcsec_cy": 42.7665,
+      "GR_analytical_arcsec_cy": 42.9805,
+      "rel_diff_vs_GR_pct": 0.4979
+    },
+    "Venus": {
+      "shift_at_8000BCE_vs_J2000_arcsec": -655.5,
+      "shift_at_8000BCE_vs_J2000_deg": -0.1821,
+      "rel_rate_arcsec_cy": 6.6416,
+      "GR_analytical_arcsec_cy": 8.6245,
+      "rel_diff_vs_GR_pct": 22.9917
+    },
+    "Earth": {
+      "shift_at_8000BCE_vs_J2000_arcsec": -323.78,
+      "shift_at_8000BCE_vs_J2000_deg": -0.0899,
+      "rel_rate_arcsec_cy": 3.2083,
+      "GR_analytical_arcsec_cy": 3.8387,
+      "rel_diff_vs_GR_pct": 16.4218
+    },
+    "Mars": {
+      "shift_at_8000BCE_vs_J2000_arcsec": -140.1,
+      "shift_at_8000BCE_vs_J2000_deg": -0.0389,
+      "rel_rate_arcsec_cy": 1.4022,
+      "GR_analytical_arcsec_cy": 1.3509,
+      "rel_diff_vs_GR_pct": 3.8038
+    }
+  },
+  "all_8_planets_past10kyr": {
+    "Mercury": {
+      "e_at_J2000": 0.20564,
+      "e_at_8000BCE": 0.20669,
+      "e_min_past10kyr": 0.20523,
+      "e_max_past10kyr": 0.20669,
+      "inc_at_J2000_deg": 7.005,
+      "inc_at_8000BCE_deg": 7.3456,
+      "a_min_AU": 0.3871,
+      "a_max_AU": 0.3871,
+      "max_e_diff_Psi_vs_Newton": 1.4e-05
+    },
+    "Venus": {
+      "e_at_J2000": 0.00678,
+      "e_at_8000BCE": 0.01114,
+      "e_min_past10kyr": 0.00676,
+      "e_max_past10kyr": 0.01118,
+      "inc_at_J2000_deg": 3.3947,
+      "inc_at_8000BCE_deg": 3.1565,
+      "a_min_AU": 0.72333,
+      "a_max_AU": 0.72336,
+      "max_e_diff_Psi_vs_Newton": 3e-06
+    },
+    "Earth": {
+      "e_at_J2000": 0.01671,
+      "e_at_8000BCE": 0.01944,
+      "e_min_past10kyr": 0.01669,
+      "e_max_past10kyr": 0.01946,
+      "inc_at_J2000_deg": 0.0,
+      "inc_at_8000BCE_deg": 1.3667,
+      "a_min_AU": 0.99998,
+      "a_max_AU": 1.00003,
+      "max_e_diff_Psi_vs_Newton": 1e-06
+    },
+    "Mars": {
+      "e_at_J2000": 0.09339,
+      "e_at_8000BCE": 0.08419,
+      "e_min_past10kyr": 0.08417,
+      "e_max_past10kyr": 0.09355,
+      "inc_at_J2000_deg": 1.8497,
+      "inc_at_8000BCE_deg": 2.4609,
+      "a_min_AU": 1.5236,
+      "a_max_AU": 1.52386,
+      "max_e_diff_Psi_vs_Newton": 3e-06
+    },
+    "Jupiter": {
+      "e_at_J2000": 0.04839,
+      "e_at_8000BCE": 0.03079,
+      "e_min_past10kyr": 0.03062,
+      "e_max_past10kyr": 0.04872,
+      "inc_at_J2000_deg": 1.3044,
+      "inc_at_8000BCE_deg": 1.7046,
+      "a_min_AU": 5.20021,
+      "a_max_AU": 5.20375,
+      "max_e_diff_Psi_vs_Newton": 0.0
+    },
+    "Saturn": {
+      "e_at_J2000": 0.05386,
+      "e_at_8000BCE": 0.07695,
+      "e_min_past10kyr": 0.0493,
+      "e_max_past10kyr": 0.0814,
+      "inc_at_J2000_deg": 2.486,
+      "inc_at_8000BCE_deg": 1.7785,
+      "a_min_AU": 9.46889,
+      "a_max_AU": 9.54358,
+      "max_e_diff_Psi_vs_Newton": 0.0
+    },
+    "Uranus": {
+      "e_at_J2000": 0.04726,
+      "e_at_8000BCE": 0.05136,
+      "e_min_past10kyr": 0.04172,
+      "e_max_past10kyr": 0.05975,
+      "inc_at_J2000_deg": 0.7726,
+      "inc_at_8000BCE_deg": 0.9587,
+      "a_min_AU": 19.06967,
+      "a_max_AU": 19.28629,
+      "max_e_diff_Psi_vs_Newton": 1e-06
+    },
+    "Neptune": {
+      "e_at_J2000": 0.00859,
+      "e_at_8000BCE": 0.00532,
+      "e_min_past10kyr": 0.0001,
+      "e_max_past10kyr": 0.01464,
+      "inc_at_J2000_deg": 1.77,
+      "inc_at_8000BCE_deg": 1.7515,
+      "a_min_AU": 29.88719,
+      "a_max_AU": 30.27833,
+      "max_e_diff_Psi_vs_Newton": 1e-06
+    }
+  }
+}

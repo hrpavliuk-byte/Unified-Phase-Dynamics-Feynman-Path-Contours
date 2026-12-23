@@ -1,0 +1,158 @@
+{
+  "title": "10,000-Year 3D 9-Body Solar System Symplectic Audit from Psi_mod[Sigma]",
+  "integrator": "Symplectic 4th-Order Yoshida + Time-Reversible Implicit-Midpoint 1PN EIH (Numba @njit)",
+  "numba_eih_self_test_rel_err": 1.4333062872467787e-16,
+  "run_stats": {
+    "T_years": 10000.0,
+    "dt_days": 0.5,
+    "n_steps": 7305000,
+    "Newton_wall_sec": 31.61,
+    "Newton_max_rel_dE": 1.4338469507354008e-09,
+    "Newton_final_rel_dE": 3.2473880513073275e-10,
+    "Newton_rel_dL": 3.5550443469489007e-13,
+    "Psi_mod_wall_sec": 131.98,
+    "Psi_mod_max_rel_dE": 1.4331258257508785e-09,
+    "Psi_mod_final_rel_dE": 3.004892559113363e-10,
+    "Psi_mod_rel_dL": 2.0752216024697558e-10
+  },
+  "inner_planets_10kyr_relativistic_precession": {
+    "Mercury": {
+      "planetary_rate_arcsec_cy": -651.21,
+      "cumulative_10kyr_rel_advance_arcsec": 4260.93,
+      "cumulative_10kyr_rel_advance_deg": 1.1836,
+      "rel_rate_arcsec_cy": 42.6111,
+      "GR_analytical_arcsec_cy": 42.9805,
+      "rel_diff_vs_GR_pct": 0.8595
+    },
+    "Venus": {
+      "planetary_rate_arcsec_cy": -602.72,
+      "cumulative_10kyr_rel_advance_arcsec": 747.03,
+      "cumulative_10kyr_rel_advance_deg": 0.2075,
+      "rel_rate_arcsec_cy": 7.569,
+      "GR_analytical_arcsec_cy": 8.6245,
+      "rel_diff_vs_GR_pct": 12.2389
+    },
+    "Earth": {
+      "planetary_rate_arcsec_cy": 1223.77,
+      "cumulative_10kyr_rel_advance_arcsec": 446.17,
+      "cumulative_10kyr_rel_advance_deg": 0.1239,
+      "rel_rate_arcsec_cy": 4.4358,
+      "GR_analytical_arcsec_cy": 3.8387,
+      "rel_diff_vs_GR_pct": 15.5552
+    },
+    "Mars": {
+      "planetary_rate_arcsec_cy": 1552.78,
+      "cumulative_10kyr_rel_advance_arcsec": 132.82,
+      "cumulative_10kyr_rel_advance_deg": 0.0369,
+      "rel_rate_arcsec_cy": 1.3268,
+      "GR_analytical_arcsec_cy": 1.3509,
+      "rel_diff_vs_GR_pct": 1.7803
+    }
+  },
+  "all_8_planets_10kyr_stability_and_periods": {
+    "Mercury": {
+      "completed_orbits_10kyr": 41519.95,
+      "T_Psi_mod_days": 87.9698,
+      "T_NASA_JPL_days": 87.9691,
+      "T_rel_diff_pct": 0.0007,
+      "a_min_AU": 0.3871,
+      "a_max_AU": 0.3871,
+      "e_min": 0.20563,
+      "e_max": 0.20757,
+      "inc_min_deg": 6.4657,
+      "inc_max_deg": 7.005,
+      "max_e_diff_Psi_vs_Newton": 3e-06
+    },
+    "Venus": {
+      "completed_orbits_10kyr": 16254.65,
+      "T_Psi_mod_days": 224.7049,
+      "T_NASA_JPL_days": 224.701,
+      "T_rel_diff_pct": 0.0017,
+      "a_min_AU": 0.72333,
+      "a_max_AU": 0.72336,
+      "e_min": 0.00331,
+      "e_max": 0.00683,
+      "inc_min_deg": 2.9994,
+      "inc_max_deg": 3.3947,
+      "max_e_diff_Psi_vs_Newton": 2e-06
+    },
+    "Earth": {
+      "completed_orbits_10kyr": 9999.73,
+      "T_Psi_mod_days": 365.2599,
+      "T_NASA_JPL_days": 365.256,
+      "T_rel_diff_pct": 0.0011,
+      "a_min_AU": 0.99998,
+      "a_max_AU": 1.00003,
+      "e_min": 0.01145,
+      "e_max": 0.01677,
+      "inc_min_deg": 0.0,
+      "inc_max_deg": 1.1791,
+      "max_e_diff_Psi_vs_Newton": 2e-06
+    },
+    "Mars": {
+      "completed_orbits_10kyr": 5316.57,
+      "T_Psi_mod_days": 687.0032,
+      "T_NASA_JPL_days": 686.98,
+      "T_rel_diff_pct": 0.0034,
+      "a_min_AU": 1.52358,
+      "a_max_AU": 1.52385,
+      "e_min": 0.09339,
+      "e_max": 0.10137,
+      "inc_min_deg": 0.8012,
+      "inc_max_deg": 1.8497,
+      "max_e_diff_Psi_vs_Newton": 4e-06
+    },
+    "Jupiter": {
+      "completed_orbits_10kyr": 843.34,
+      "T_Psi_mod_days": 4330.9842,
+      "T_NASA_JPL_days": 4332.59,
+      "T_rel_diff_pct": 0.0371,
+      "a_min_AU": 5.20013,
+      "a_max_AU": 5.20374,
+      "e_min": 0.04723,
+      "e_max": 0.05829,
+      "inc_min_deg": 1.2742,
+      "inc_max_deg": 1.4523,
+      "max_e_diff_Psi_vs_Newton": 0.0
+    },
+    "Saturn": {
+      "completed_orbits_10kyr": 341.98,
+      "T_Psi_mod_days": 10680.2956,
+      "T_NASA_JPL_days": 10759.22,
+      "T_rel_diff_pct": 0.7336,
+      "a_min_AU": 9.46913,
+      "a_max_AU": 9.54425,
+      "e_min": 0.01572,
+      "e_max": 0.05605,
+      "inc_min_deg": 2.2805,
+      "inc_max_deg": 2.5263,
+      "max_e_diff_Psi_vs_Newton": 0.0
+    },
+    "Uranus": {
+      "completed_orbits_10kyr": 119.37,
+      "T_Psi_mod_days": 30598.7799,
+      "T_NASA_JPL_days": 30685.4,
+      "T_rel_diff_pct": 0.2823,
+      "a_min_AU": 19.06763,
+      "a_max_AU": 19.28523,
+      "e_min": 0.03958,
+      "e_max": 0.05692,
+      "inc_min_deg": 0.6501,
+      "inc_max_deg": 0.7728,
+      "max_e_diff_Psi_vs_Newton": 1e-06
+    },
+    "Neptune": {
+      "completed_orbits_10kyr": 60.79,
+      "T_Psi_mod_days": 60081.6265,
+      "T_NASA_JPL_days": 60189.0,
+      "T_rel_diff_pct": 0.1784,
+      "a_min_AU": 29.8868,
+      "a_max_AU": 30.28271,
+      "e_min": 0.00013,
+      "e_max": 0.01507,
+      "inc_min_deg": 1.77,
+      "inc_max_deg": 1.7979,
+      "max_e_diff_Psi_vs_Newton": 1e-06
+    }
+  }
+}

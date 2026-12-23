@@ -1,0 +1,154 @@
+{
+  "title": "First-Principles Analysis of w_LW2(u) from Quantum Phase of 4D Self-Avoiding Contours",
+  "test1_symbolic_4d_dual_plane_exclusion": {
+    "sin_conv_sin": "-t*cos(t)/2 + sin(t)/2",
+    "sin_conv_cos": "u*sin(u)/2",
+    "triple_conv_equals_wLW2": true,
+    "two_plane_exclusion_equals_wLW2": true,
+    "laplace_decomposition": {
+      "L_all": "1/z",
+      "L_blocked_plane_plus": "z/(z**2 + 1)",
+      "L_blocked_plane_minus": "I/(4*(z + I)**2) - I/(4*(z - I)**2)",
+      "L_survivors": "1/(z**5 + 2*z**3 + z)"
+    },
+    "anisotropic_bound_to_SO4_limit_exact": true,
+    "taylor_series_O_u8": "u**8/13440 - u**6/360 + u**4/24",
+    "leading_power_u4_coeff": "1/24",
+    "dimension_ladder": {
+      "D2_n1_w": "1 - cos(u)",
+      "D2_n1_L": "1/(z**3 + z)",
+      "D4_n2_w": "-u*sin(u)/2 - cos(u) + 1",
+      "D4_n2_L": "1/(z**5 + 2*z**3 + z)",
+      "D6_n3_w": "u**2*cos(u)/8 - 5*u*sin(u)/8 - cos(u) + 1",
+      "D6_n3_L": "1/(z**7 + 3*z**5 + 3*z**3 + z)"
+    }
+  },
+  "test2_3_d4_saw_enumeration_and_spin4_mc": {
+    "D4_exact_enumeration_L0_to_4": {
+      "all_walks_24_pow_L": {
+        "0": 1,
+        "1": 24,
+        "2": 576,
+        "3": 13824,
+        "4": 331776
+      },
+      "non_backtracking_walks": {
+        "0": 1,
+        "1": 24,
+        "2": 552,
+        "3": 12696,
+        "4": 292008
+      },
+      "self_avoiding_walks_SAW": {
+        "0": 1,
+        "1": 24,
+        "2": 552,
+        "3": 12504,
+        "4": 281112
+      },
+      "closed_SAW_polygons": {
+        "3": 192,
+        "4": 2256
+      },
+      "classical_SAW_fraction_positive": {
+        "0": 1.0,
+        "1": 1.0,
+        "2": 0.958333,
+        "3": 0.904514,
+        "4": 0.847295
+      }
+    },
+    "D4_Spin4_bivector_isotropy": {
+      "mean_b_plus_sq": 0.7499999999999998,
+      "mean_b_minus_sq": 0.7499999999999998,
+      "mean_b_plus_dot_b_minus": 0.0,
+      "exact_SO4_chiral_degeneracy": true
+    },
+    "MC_D4_SAW_random_Spin4_turns": {
+      "N_walks": 8000,
+      "L_max": 28,
+      "alpha_turn": 0.35,
+      "saw_survival_at_L10": 0.539375,
+      "saw_survival_at_L20": 0.2445,
+      "avg_Spin4_trace_L1_to_L10": [
+        1.0,
+        0.9762,
+        0.95416,
+        0.93342,
+        0.91286,
+        0.89299,
+        0.87392,
+        0.85474,
+        0.8377,
+        0.81958
+      ],
+      "min_avg_Spin4_trace": 0.5579140947325141,
+      "random_turn_sign_flip": false,
+      "honest_physical_diagnosis": "Randomly oriented SU(2)_+ x SU(2)_- turns along an unconstrained 4D D_4 SAW undergo diffusive Gaussian dephasing (monotone exponential decay exp(-D_rot L)) rather than coherent oscillations. Coherent oscillations w_LW2(u) = 1 - cos(u) - (u/2) sin(u) require a COHERENT (non-random-sign) proper-time phase quantum exp(i tau / s_min) in BOTH degenerate orthogonal 2-planes of Spin(4) = SU(2)_+ x SU(2)_- (as proved in Test 1 & Test 4)!"
+    }
+  },
+  "test4_5state_coherent_cell_transfer_matrix": {
+    "exact_5state_solution": {
+      "v0_escaped_IR": "-u*sin(u)/2 - cos(u) + 1",
+      "v1_blocked_Pi_plus": "cos(u)",
+      "v2_transiting_Pi_plus": "sin(u)",
+      "v3_blocked_Pi_minus": "u*sin(u)/2",
+      "v4_transiting_Pi_minus": "-u*cos(u)/2 + sin(u)/2"
+    },
+    "v0_equals_w_LW2_identically": true,
+    "exact_amplitude_partition_v0_plus_v1_plus_v3_eq_1": true,
+    "eigenvalues_purely_imaginary": [
+      "+0.0e+00-1.0000i",
+      "+0.0e+00-1.0000i",
+      "+0.0e+00+0.0000i",
+      "+0.0e+00+1.0000i",
+      "+0.0e+00+1.0000i"
+    ],
+    "discrete_Cayley_transfer_max_err_u0_to_10": 3.884229565098707e-06,
+    "sample_points": {
+      "u=1.000": {
+        "v0_escaped_both_planes": 0.038962,
+        "v1_blocked_Pi_plus": 0.540302,
+        "v3_blocked_Pi_minus": 0.420735,
+        "sum_v0_v1_v3": 1.0,
+        "w_LW2_exact": 0.038962
+      },
+      "u=2.000": {
+        "v0_escaped_both_planes": 0.506849,
+        "v1_blocked_Pi_plus": -0.416147,
+        "v3_blocked_Pi_minus": 0.909297,
+        "sum_v0_v1_v3": 1.0,
+        "w_LW2_exact": 0.506849
+      },
+      "u=3.142": {
+        "v0_escaped_both_planes": 2.000639,
+        "v1_blocked_Pi_plus": -1.0,
+        "v3_blocked_Pi_minus": -0.00064,
+        "sum_v0_v1_v3": 1.0,
+        "w_LW2_exact": 2.00064
+      },
+      "u=5.000": {
+        "v0_escaped_both_planes": 3.113649,
+        "v1_blocked_Pi_plus": 0.283662,
+        "v3_blocked_Pi_minus": -2.39731,
+        "sum_v0_v1_v3": 1.0,
+        "w_LW2_exact": 3.113649
+      },
+      "u=6.283": {
+        "v0_escaped_both_planes": 0.000584,
+        "v1_blocked_Pi_plus": 1.0,
+        "v3_blocked_Pi_minus": -0.000584,
+        "sum_v0_v1_v3": 1.0,
+        "w_LW2_exact": 0.000582
+      },
+      "u=10.000": {
+        "v0_escaped_both_planes": 4.559173,
+        "v1_blocked_Pi_plus": -0.839072,
+        "v3_blocked_Pi_minus": -2.720101,
+        "sum_v0_v1_v3": 1.0,
+        "w_LW2_exact": 4.559177
+      }
+    },
+    "structural_explanation_of_jordan_block": "The 5-state generator M consists of TWO identical unitary 2D phase-oscillator blocks (eigenvalues +-i for Pi_+ and Pi_-) coupled strictly unidirectionally (Pi_+ -> Pi_- -> free IR) by non-revisiting cell-exclusion. Exact 4D SO(4) isotropy of the D_4 cell makes the two oscillators degenerate (omega_+ = omega_- = 1/s_min), forming a 2x2 Jordan block at +-i whose matrix exponential produces v_3 = (u/2) sin(u) and v_0 = 1 - cos(u) - (u/2) sin(u) === w_LW2(u) with exact partition conservation v_0 + v_1 + v_3 === 1!"
+  }
+}

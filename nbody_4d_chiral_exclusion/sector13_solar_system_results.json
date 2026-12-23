@@ -1,0 +1,145 @@
+{
+  "title": "100-Year 3D 9-Body Solar System Simulation from Psi_mod[Sigma]",
+  "vectorized_eih_self_test_rel_err": 2.930735940347238e-16,
+  "physical_scales": {
+    "sqrt_smin_phys_AU": 1.5594227190164034e-47,
+    "v_Mercury_perihelion_phys": 1.394322031559612e+46,
+    "UV_deviation_at_Mercury_phys": 0.0
+  },
+  "integration_100yr_stats": {
+    "Newton_nfev": 174593,
+    "Newton_wall_sec": 13.71,
+    "Newton_max_rel_dE": 2.400220761199693e-11,
+    "Newton_rel_dL": 9.233598801847265e-14,
+    "Psi_mod_nfev": 174653,
+    "Psi_mod_wall_sec": 47.28,
+    "Psi_mod_max_rel_dE_1PN": 2.402887257432934e-11,
+    "Psi_mod_rel_dL": 4.869811751122808e-10
+  },
+  "inner_planets_100yr_perihelion_precession": {
+    "Mercury": {
+      "planetary_Newton_precession_arcsec_cy": 529.383,
+      "total_Psi_mod_precession_arcsec_cy": 572.36,
+      "rel_precession_Psi_minus_Newton_arcsec_cy": 42.9764,
+      "exact_GR_analytical_arcsec_cy": 42.9805,
+      "abs_diff_vs_GR_arcsec_cy": 0.004,
+      "rel_diff_pct": 0.0094
+    },
+    "Venus": {
+      "planetary_Newton_precession_arcsec_cy": -21.257,
+      "total_Psi_mod_precession_arcsec_cy": -12.617,
+      "rel_precession_Psi_minus_Newton_arcsec_cy": 8.6396,
+      "exact_GR_analytical_arcsec_cy": 8.6245,
+      "abs_diff_vs_GR_arcsec_cy": 0.0151,
+      "rel_diff_pct": 0.175
+    },
+    "Earth": {
+      "planetary_Newton_precession_arcsec_cy": 1179.926,
+      "total_Psi_mod_precession_arcsec_cy": 1183.778,
+      "rel_precession_Psi_minus_Newton_arcsec_cy": 3.8512,
+      "exact_GR_analytical_arcsec_cy": 3.8387,
+      "abs_diff_vs_GR_arcsec_cy": 0.0125,
+      "rel_diff_pct": 0.3269
+    },
+    "Mars": {
+      "planetary_Newton_precession_arcsec_cy": 1601.055,
+      "total_Psi_mod_precession_arcsec_cy": 1602.407,
+      "rel_precession_Psi_minus_Newton_arcsec_cy": 1.3514,
+      "exact_GR_analytical_arcsec_cy": 1.3509,
+      "abs_diff_vs_GR_arcsec_cy": 0.0005,
+      "rel_diff_pct": 0.037
+    }
+  },
+  "all_8_planets_orbital_periods": {
+    "Mercury": {
+      "T_Psi_mod_days": 87.9819,
+      "T_NASA_JPL_days": 87.9691,
+      "rel_diff_pct": 0.0146
+    },
+    "Venus": {
+      "T_Psi_mod_days": 224.7098,
+      "T_NASA_JPL_days": 224.701,
+      "rel_diff_pct": 0.0039
+    },
+    "Earth": {
+      "T_Psi_mod_days": 365.2602,
+      "T_NASA_JPL_days": 365.256,
+      "rel_diff_pct": 0.0012
+    },
+    "Mars": {
+      "T_Psi_mod_days": 686.7614,
+      "T_NASA_JPL_days": 686.98,
+      "rel_diff_pct": 0.0318
+    },
+    "Jupiter": {
+      "T_Psi_mod_days": 4333.4696,
+      "T_NASA_JPL_days": 4332.59,
+      "rel_diff_pct": 0.0203
+    },
+    "Saturn": {
+      "T_Psi_mod_days": 10592.8192,
+      "T_NASA_JPL_days": 10759.22,
+      "rel_diff_pct": 1.5466
+    },
+    "Uranus": {
+      "T_Psi_mod_days": 31038.7768,
+      "T_NASA_JPL_days": 30685.4,
+      "rel_diff_pct": 1.1516
+    },
+    "Neptune": {
+      "T_Psi_mod_days": 59734.1604,
+      "T_NASA_JPL_days": 60189.0,
+      "rel_diff_pct": 0.7557
+    }
+  },
+  "MESSENGER_Mercury_bound_on_l_eff": [
+    {
+      "l_eff_AU": 0.03,
+      "l_eff_million_km": 4.49,
+      "l_eff_over_r_perihelion_Merc": 0.0976,
+      "precession_arcsec_cy": 43.00131,
+      "shift_vs_GR_arcsec_cy": 0.0,
+      "within_MESSENGER_3sigma_0p0027": true
+    },
+    {
+      "l_eff_AU": 0.04,
+      "l_eff_million_km": 5.98,
+      "l_eff_over_r_perihelion_Merc": 0.1301,
+      "precession_arcsec_cy": 43.00131,
+      "shift_vs_GR_arcsec_cy": -4.061712914449345e-06,
+      "within_MESSENGER_3sigma_0p0027": true
+    },
+    {
+      "l_eff_AU": 0.05,
+      "l_eff_million_km": 7.48,
+      "l_eff_over_r_perihelion_Merc": 0.1626,
+      "precession_arcsec_cy": 43.01271,
+      "shift_vs_GR_arcsec_cy": 0.011401175645929129,
+      "within_MESSENGER_3sigma_0p0027": false
+    },
+    {
+      "l_eff_AU": 0.06,
+      "l_eff_million_km": 8.98,
+      "l_eff_over_r_perihelion_Merc": 0.1951,
+      "precession_arcsec_cy": 42.325,
+      "shift_vs_GR_arcsec_cy": -0.6763098209039455,
+      "within_MESSENGER_3sigma_0p0027": false
+    },
+    {
+      "l_eff_AU": 0.08,
+      "l_eff_million_km": 11.97,
+      "l_eff_over_r_perihelion_Merc": 0.2602,
+      "precession_arcsec_cy": -201.59459,
+      "shift_vs_GR_arcsec_cy": -244.59589960681637,
+      "within_MESSENGER_3sigma_0p0027": false
+    },
+    {
+      "l_eff_AU": 0.1,
+      "l_eff_million_km": 14.96,
+      "l_eff_over_r_perihelion_Merc": 0.3252,
+      "precession_arcsec_cy": -3846.62284,
+      "shift_vs_GR_arcsec_cy": -3889.6241530616203,
+      "within_MESSENGER_3sigma_0p0027": false
+    }
+  ]
+}

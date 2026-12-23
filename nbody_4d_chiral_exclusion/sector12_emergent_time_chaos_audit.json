@@ -1,0 +1,80 @@
+{
+  "title": "Zero-Trust Audit: Does Emergent Time & Emergent Gravity Eliminate 3-Body Chaos?",
+  "testA_classical_emergent_clock_dilation": {
+    "delta0": 1e-07,
+    "t_end": 10.0,
+    "tau_em_end": 9.811284437010626,
+    "avg_clock_rate_C": 0.9811284437010626,
+    "min_local_clock_rate_C": 0.7908226996356311,
+    "phase_sep_at_t10": 0.000263365314147961,
+    "amplification_factor_sep_over_delta0": 2633.65314147961,
+    "finite_time_lyapunov_coord_t": 0.8703507614230561,
+    "finite_time_lyapunov_emergent_tau": 0.8854752959925904,
+    "ratio_lam_tau_over_lam_t": 1.0173775163300887,
+    "expected_1_over_avg_C": 1.0192345420419666,
+    "honest_verdict": "Emergent gravitational clock slowing d(tau) = C(r) dt rescales the classical Lyapunov exponent as lambda_tau ~= lambda_t / <C> > 0 (here strictly larger in proper time because <C> < 1!). By itself, classical emergent time dilation does NOT eliminate classical trajectory chaos unless a horizon freezes C -> 0."
+  },
+  "testB_timeless_page_wootters_vs_classical_chaos": {
+    "classical_henon_heiles": {
+      "dx_pert": 0.005,
+      "t_max": 28.0,
+      "classical_lyapunov_exponent_lam_L": 0.22883678607342292,
+      "classical_max_dist": 4.274492188470906,
+      "classical_amplification_factor": 854.8984376941812
+    },
+    "timeless_PW_semiclassical_hbar_0p08": {
+      "hbar_eff": 0.08,
+      "initial_overlap": 0.9999218780516782,
+      "max_overlap_drift_over_all_clock_ticks": 6.740163982499325e-13,
+      "quantum_state_lyapunov_exponent": 0.0,
+      "initial_centroid_dist": 0.005000000000000782,
+      "max_centroid_dist": 0.0075287840450743064,
+      "centroid_amplification_vs_delta0": 1.5057568090148612,
+      "classical_amplification_same_delta0": 854.8984376941812,
+      "suppression_factor_cl_over_qm": 567.7533268160993
+    },
+    "timeless_PW_planckian_hbar_0p40": {
+      "hbar_eff": 0.4,
+      "initial_overlap": 0.9999843751220698,
+      "max_overlap_drift_over_all_clock_ticks": 6.611378111642807e-13,
+      "quantum_state_lyapunov_exponent": 0.0,
+      "initial_centroid_dist": 0.004999999999999671,
+      "max_centroid_dist": 0.004999999999999671,
+      "centroid_amplification_vs_delta0": 0.9999999999999343,
+      "classical_amplification_same_delta0": 854.8984376941812,
+      "suppression_factor_cl_over_qm": 854.8984376942374
+    }
+  },
+  "testC_ehrenfest_time_scale_table": [
+    {
+      "system": "Planck 3-body core (M = 1 M_Pl, R = 10 l_P)",
+      "S_over_hbar": "3.16e+00",
+      "t_Ehrenfest_in_Lyapunov_times": 1.15,
+      "regime": "PURE QUANTUM (zero classical chaotic folds before wavepacket smears!)"
+    },
+    {
+      "system": "Micro-BH 3-body (M = 100 M_Pl, R = 1000 l_P)",
+      "S_over_hbar": "3.16e+04",
+      "t_Ehrenfest_in_Lyapunov_times": 10.36,
+      "regime": "MESOSCOPIC QUANTUM-CLASSICAL CROSSOVER"
+    },
+    {
+      "system": "Nanosphere 3-body (M = 1e-18 kg, R = 1e-6 m)",
+      "S_over_hbar": "7.75e-02",
+      "t_Ehrenfest_in_Lyapunov_times": 0.0,
+      "regime": "PURE QUANTUM (S < hbar: classical trajectories do not exist!)"
+    },
+    {
+      "system": "3-Asteroid cluster (M = 1e12 kg, R = 1e6 m)",
+      "S_over_hbar": "7.75e+49",
+      "t_Ehrenfest_in_Lyapunov_times": 114.87,
+      "regime": "CLASSICAL CHAOS ACTIVE for many Lyapunov times (t << t_E)"
+    },
+    {
+      "system": "Solar-mass 3-star system (M = M_sun, R = 1 AU)",
+      "S_over_hbar": "8.40e+79",
+      "t_Ehrenfest_in_Lyapunov_times": 184.03,
+      "regime": "CLASSICAL CHAOS ACTIVE for many Lyapunov times (t << t_E)"
+    }
+  ]
+}

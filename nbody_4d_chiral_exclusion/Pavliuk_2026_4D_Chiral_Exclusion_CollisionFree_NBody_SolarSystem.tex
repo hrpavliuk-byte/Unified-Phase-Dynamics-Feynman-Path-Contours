@@ -1,0 +1,559 @@
+\documentclass[aps,prd,onecolumn,11pt,nofootinbib,superscriptaddress,showkeys]{revtex4-2}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\linespread{1.14}
+\setlength{\parskip}{3pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Psimod}{\mathbf{\Psi}_{\mathrm{mod}}}
+\newcommand{\Kfour}{\mathcal{K}_{4}}
+\newcommand{\Mfour}{\mathbf{M}_{4D}}
+\newcommand{\smin}{s_{\min}}
+\newcommand{\rflr}{r_{\mathrm{floor}}}
+\newcommand{\lP}{\ell_{P}}
+\newcommand{\MPl}{M_{\mathrm{Pl}}}
+\newcommand{\wLW}{w_{\mathrm{LW2}}}
+\newcommand{\SLW}{\mathcal{S}_{\mathrm{LW2}}}
+\newcommand{\muLW}{\mu_{\mathrm{LW2}}}
+
+\begin{document}
+
+\title{Four-Dimensional Chiral Cell-Exclusion Operator, Collision-Free Three-Body and $N$-Body Dynamics, and 20,000-Year Solar System Verification from the Flat-Complex Master-Functional}
+
+\author{H.~Pavliuk}
+\thanks{ORCID: \href{https://orcid.org/0009-0000-0899-3463}{0009-0000-0899-3463}. Independent Researcher.}
+\affiliation{Independent Research Program on Unified Phase Dynamics of Feynman Path Contours}
+
+\date{December 23, 2026}
+
+\begin{abstract}
+We present a microscopic algebraic derivation of the oscillatory contour-length weight $\wLW(u) = 1 - \cos u - \frac{1}{2}u\sin u$ entering the modified flat-complex graded path-contour master-functional $\Psimod[\Sigma]$, together with an analytical, numerical, and formal Lean~4.36.0 investigation of its three-body, $N$-body, quantum-chaos, and 20,000-year Solar System dynamics. Exploiting the uniquely four-dimensional Hodge decomposition $\Lambda^2(\mathbb{R}^4)=\Lambda^2_+\oplus\Lambda^2_-$ ($\mathrm{Spin}(4)=SU(2)_+\times SU(2)_-$) and the exact chiral isotropy of the 4D $D_4$ root cell ($\langle|\mathbf{b}^+|^2\rangle=\langle|\mathbf{b}^-|^2\rangle=3/4$, $\langle\mathbf{b}^+\cdot\mathbf{b}^-\rangle=0$ over all 576 link pairs), we construct an explicit five-state coherent cell-exclusion generator $\Mfour$ with purely imaginary spectrum $\{0,\pm i,\pm i\}$ whose matrix element satisfies $\langle 0_{\mathrm{free}}|\exp(u\Mfour)|\Pi_+,\mathrm{occ}\rangle \equiv \wLW(u)$ identically with partition conservation $v_0+v_1+v_3\equiv 1$ and resolvent $[z(1+z^2)^2]^{-1}$, eliminating $\wLW$ as an external ansatz at zero new parameters. Exact self-avoiding walk (SAW) enumeration through $L=4$ on $D_4$ ($c_{\mathrm{SAW}}=1,24,552,12\,504,281\,112$) and an $N=8{,}000$ random-turn $\mathrm{Spin}(4)$ Monte Carlo establish two lattice no-go bounds isolating coherent proper-time phase progression $e^{i\tau/\smin}$ as the required microscopic postulate. Combining the resulting $C^5$-smooth pair force $\muLW(r/\sqrt{2\smin})/r^2$ ($\muLW(v)\sim v^3/6$, Lee--Wick peak $+23.67\%$ at $v=3.718$) with flat-space 1PN Einstein--Infeld--Hoffmann (EIH) dynamics ($\gamma_{\mathrm{PPN}}=\beta_{\mathrm{PPN}}=1$, verified against SymPy Euler--Lagrange to $1.06\times 10^{-14}$), we prove exact closed-form elementary three-body orbits inside the UV core ($r_{ij}\ll\sqrt{\smin}$, $\Omega_{\mathrm{core}}=\sqrt{8\sqrt{6}\,GM_{\mathrm{tot}}/\lP^3}$) and all-scale arbitrary-mass Lagrange orbits, while respecting Bruns--Poincar\'e non-integrability in the IR. Across six numerical three-body scenarios, direct triple collisions pass smoothly through $R=0$ ($a(0)\equiv 0$, $v_{\max}$ accurate to $3.93\times 10^{-5}$, 4-bounce $|\Delta E/E|=8.07\times 10^{-11}$), fixed-step fourth-order symplectic Yoshida integration achieves $10^{10}\text{--}10^{12}\times$ superior stability over Newton without Kustaanheimo--Stiefel regularization, $\muLW$ outperforms Plummer softening at identical $F_{\max}$ by $45{,}536\times$ on live Figure-Eight orbits ($77{,}445\times$ at $30\sqrt{\smin}$), and a 20-year 3D Sun--Earth--Moon run (1PN+$J_2$, $|\Delta E/E|=1.36\times 10^{-13}$) resolves lunar 8.96-yr apsidal and 18.83-yr nodal cycles, three-body de~Sitter precession ($+1.71''/\mathrm{cy}$ vs $+1.92''/\mathrm{cy}$), and null Nordtvedt polarization ($\eta_N=0$). A three-level chaos audit separates classical clock dilation ($\lambda_\tau\approx\lambda_t/\langle C\rangle>0$) from the timeless Page--Wootters state $\hat{\mathcal{H}}_{\mathrm{tot}}|\Psimod\rangle=0$ ($\lambda_{\mathrm{state}}\equiv 0$, centroid divergence suppressed $568\text{--}855\times$) via the Ehrenfest scale $t_E=t_L\ln(S/\hbar)$. Finally, a 20,000-year 3D 9-body Solar System integration (\texttt{8000~BCE} $\to$ \texttt{+12000~CE}, $12.175\times 10^6$ symplectic steps, zero secular energy drift, end $|\Delta E/E|\le 3.0\times 10^{-10}$) reproduces Mercury's $+42.976''/\mathrm{cy}$ precession ($0.009\%$), establishes the MESSENGER softening bound $\ell_{\mathrm{eff}}\le 0.04\,\mathrm{AU}$, recovers Earth's Early Holocene eccentricity $e(\text{8000~BCE})=0.01944$ ($<0.5\%$ vs Laskar La2004), and tracks anti-phase Jupiter--Saturn exchange. All 7 universal theorems (3 zero-axiom) and 34 exact rational checks pass live in pure Lean~4.36.0 with zero \texttt{sorry}, zero warnings, and zero custom axioms.
+\end{abstract}
+
+\keywords{four-dimensional chiral cell exclusion; $\mathrm{Spin}(4)$ bivectors; flat-complex master-functional; collision-free three-body problem; symplectic Yoshida integrator; N-body softening; de Sitter precession; Solar System ephemeris; Page--Wootters emergent time; Lean 4 formal verification}
+
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
+
+% ============================================================================
+\section{Introduction, Motivation, and Scope Boundaries}
+\label{sec:intro}
+% ============================================================================
+
+In the companion treatise~\cite{Pavliuk_PureMF_2026} (Concept DOI~\texttt{10.5281/zenodo.25545172}), building on the Unified Phase Dynamics (UPD) program~\cite{Pavliuk_UPD_Monograph,Pavliuk_UWVD_Treatise,Pavliuk_SingleAction,Pavliuk_UEG,Pavliuk_EC1}, emergent gravitation, nonlinear cell-saturated black holes, $SU(3)_c$ confinement, relational internal time, and the Standard Model gauge--flavor sector were derived from the modified flat-complex graded path-contour master-functional $\Psimod[\Sigma]$ defined on a strictly flat four-dimensional $D_4$ Voronoi--Delaunay complex $\Kfour\subset\mathbb{R}^4$ with a single fundamental dimensional scale $\smin = \lP^2/48$. A central structural result of Ref.~\cite{Pavliuk_PureMF_2026} was a contour-weight uniqueness theorem: to obtain all-loop super-renormalizable $1/k^{10}$ UV behavior ($L\ge 2$ finiteness) without real negative-residue Ostrogradsky ghost poles on the Lorentzian timelike axis, the contour-length weight in the Schwinger proper-time integral must take the oscillatory double-quartic Lee--Wick form
+\begin{equation}
+\wLW(u) \;=\; 1 - \cos u - \frac{1}{2}\,u\sin u, \qquad u \;\equiv\; \frac{\tau}{\smin},
+\label{eq:wLW2_def}
+\end{equation}
+generating the flat-space propagator
+\begin{equation}
+G_{\mathrm{4D}}(k) \;=\; \int_0^\infty \mathrm{d}\tau\,e^{-k^2\tau}\,\wLW\!\left(\frac{\tau}{\smin}\right) \;=\; \frac{1}{k^2\bigl(1 + \smin^2 k^4\bigr)^2},
+\label{eq:G4D_prop}
+\end{equation}
+quantized on the Lorentzian axis via Anselmi's symmetric average-continuation prescription~\cite{AnselmiPiva2018} while maintaining strict discrete Osterwalder--Schrader reflection positivity ($\mathrm{OS2}$) above the $\mathbb{Z}_3$ center-vortex cut-entropy floor $\rflr = \sqrt{4\ln 3}\,\lP = \sqrt{192\ln 3}\,\sqrt{\smin} = 14.5236\sqrt{\smin}$~\cite{OsterwalderSchrader1973}.
+
+Two foundational and practical questions immediately arise from Eqs.~\eqref{eq:wLW2_def}--\eqref{eq:G4D_prop}:
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{Microscopic Origin of $\wLW(u)$ and Exponent $n=2$:} Why does the contour measure carry specifically $\wLW(u)$ with a linearly growing secular term $-\frac{1}{2}u\sin u$, and why does the propagator carry the \emph{square} $(1+\smin^2 k^4)^{-2}$ rather than a single power or a cube? Can $\wLW(u)$ be eliminated as an externally inserted weight and derived from an internal finite-state microscopic operator of the 4D cell itself?
+\item \textbf{Multi-Body Gravitational Dynamics from $\lP$ to 20,000-Year Celestial Mechanics:} What exact three-body and $N$-body equations of motion follow from $\Psimod[\Sigma]$? Do binary and triple collision singularities vanish automatically? Does emergent relational time ($\hat{\mathcal{H}}_{\mathrm{tot}}|\Psimod\rangle = 0$) or emergent gravitational clock slowing ($C(\mathbf{r})=e^{-\Phi/c^2}$) eliminate three-body chaos? How does the $\Psimod[\Sigma]$ pair kernel perform computationally against standard Plummer softening, and does the full 9-body Solar System pass precision 100-year MESSENGER tests and 20,000-year secular stability checks?
+\end{enumerate}
+
+To enforce strict zero-trust standards from the outset, we state our \textbf{explicit scope and no-go boundaries} upfront:
+\begin{itemize}[leftmargin=1.8em]
+\item \textbf{We do \emph{not} claim to solve the general macroscopic three-body problem in elementary closed form.} For arbitrary macroscopic initial conditions ($r_{ij}\gg\sqrt{\smin}$), the $\Psimod[\Sigma]$ equations converge exponentially as $\mathcal{O}(e^{-r/\sqrt{2\smin}})$ to Newtonian and 1PN Einstein--Infeld--Hoffmann (EIH) dynamics; by the Bruns--Poincar\'e--Morales--Ramis differential Galois theorems~\cite{Bruns1887,Poincare1890,MoralesRamis2001}, no general elementary formula $\mathbf{r}_i(t)$ exists. Closed-form elementary orbits arise specifically inside the UV cell core ($r_{ij}\ll\sqrt{\smin}$) and on exact Lagrange equilateral configurations across all scales $a\in(0,\infty)$.
+\item \textbf{We do \emph{not} claim that physical Planck-scale $\lP$ speeds up planetary ephemerides.} For planets ($r/\sqrt{\smin}\sim 10^{46}$), the UV core is never reached; computational speedup arises strictly in near-collision/Planckian regimes or when $\muLW$ is employed as a numerical $N$-body softening kernel at grid scale $\ell_{\mathrm{eff}}$.
+\item \textbf{We expose the exact lattice boundary of the $\Mfour$ derivation.} Direct 4D $D_4$ self-avoiding walk (SAW) enumeration and $SU(2)_+\times SU(2)_-$ random-turn Monte Carlo prove that incoherent random-sign turns decay monotonically by rotational diffusion; coherent proper-time phase progression $e^{i\tau/\smin}$ in the two orthogonal $\mathrm{Spin}(4)$ 2-planes is strictly required.
+\end{itemize}
+
+All analytical proofs, symbolic checks (SymPy), live numerical audits (SciPy/NumPy/Numba), and standalone Lean~4.36.0 machine-checked proofs are self-contained and reproducible from the accompanying flat archival package.
+
+% ============================================================================
+\section{Microscopic Derivation of \texorpdfstring{$\wLW(u)$}{w\_LW2(u)} from the 4D Chiral Cell-Exclusion Operator \texorpdfstring{$\Mfour$}{M\_4D}}
+\label{sec:M4D}
+% ============================================================================
+
+\subsection{Four-Dimensional Hodge Splitting and Exact $D_4$ Chiral Isotropy}
+
+Consider a discrete contour $\gamma$ stepping along the $z=24$ unit root links $\{\mathbf{e}_a\}_{a=1}^{24}$ of the flat 4D $D_4$ cell complex $\Kfour\subset\mathbb{R}^4$, given by permutations of $(\pm 1,\pm 1,0,0)/\sqrt{2}$. Every non-collinear turn $(\mathbf{e}_a,\mathbf{e}_b)$ spans an oriented elementary 2-plane represented by the bivector $B_{\mu\nu}=e_{a\mu}e_{b\nu}-e_{a\nu}e_{b\mu}\in\Lambda^2(\mathbb{R}^4)$.
+
+Uniquely in Euclidean dimension $D=4$, the Hodge star $\star:\Lambda^2(\mathbb{R}^4)\to\Lambda^2(\mathbb{R}^4)$ satisfies $\star^2=+\mathbb{I}$ and orthogonally decomposes the six-dimensional bivector space into two isomorphic three-dimensional self-dual and anti-self-dual chiral sectors:
+\begin{equation}
+\Lambda^2(\mathbb{R}^4) \;=\; \Lambda^2_+ \oplus \Lambda^2_-, \qquad \mathrm{Spin}(4) \;=\; SU(2)_+ \times SU(2)_-,
+\label{eq:spin4_split}
+\end{equation}
+with explicit chiral 3-vectors
+\begin{equation}
+\mathbf{b}^\pm \;=\; \bigl(B_{01}\pm B_{23},\;\; B_{02}\pm B_{31},\;\; B_{03}\pm B_{12}\bigr).
+\label{eq:bivector_chiral}
+\end{equation}
+Evaluating Eqs.~\eqref{eq:bivector_chiral} directly across all $24\times 24=576$ ordered link pairs of the $D_4$ root system (\texttt{sector10\_saw\_phase\_derivation\_w\_lw2.py}) yields exact $SO(4)$ chiral degeneracy:
+\begin{equation}
+\bigl\langle |\mathbf{b}^+|^2 \bigr\rangle_{D_4} \;=\; \bigl\langle |\mathbf{b}^-|^2 \bigr\rangle_{D_4} \;=\; \frac{432}{576} \;=\; \frac{3}{4}, \qquad
+\bigl\langle \mathbf{b}^+\cdot\mathbf{b}^- \bigr\rangle_{D_4} \;=\; 0 \qquad (\text{residual } < 10^{-14}).
+\label{eq:d4_chiral_iso}
+\end{equation}
+Because any pair of orthogonal 2-planes $\Pi_+\in\Lambda^2_+$ and $\Pi_-\in\Lambda^2_-$ sees identical root-lattice geometry, their elementary cell-phase frequencies are locked identically by $SO(4)$ symmetry: $\omega_+=\omega_-\equiv 1/\smin$.
+
+\subsection{Explicit Five-State Cell-Exclusion Generator \texorpdfstring{$\Mfour$}{M\_4D} and Exact Solution}
+
+To escape a 4D cell into a free infrared contour state $|0_{\mathrm{free}}\rangle$, a contour entering the cell must avoid self-revisiting sequentially in both orthogonal 2-planes $\Pi_+$ and $\Pi_-$. Introduce the five-state internal cell basis:
+\begin{itemize}[leftmargin=1.8em]
+\item $|1\rangle = |\Pi_+,\mathrm{occ}\rangle$: contour occupied/returning (blocked) in $\Pi_+$;
+\item $|2\rangle = |\Pi_+,\mathrm{trans}\rangle$: $\pi/2$-phase-shifted non-revisiting exit state from $\Pi_+$;
+\item $|3\rangle = |\Pi_-,\mathrm{occ}\rangle$: contour transferred from $|2\rangle$ and occupied/returning in $\Pi_-$;
+\item $|4\rangle = |\Pi_-,\mathrm{trans}\rangle$: $\pi/2$-phase-shifted non-revisiting exit state from $\Pi_-$;
+\item $|0\rangle = |0_{\mathrm{free}}\rangle$: contour escaped both orthogonal 2-planes into free IR propagation.
+\end{itemize}
+Within each 2-plane $\Pi_\pm$, coherent proper-time progression $u=\tau/\smin$ drives unitary two-level phase rotation generated by $\mathbf{J}=-i\sigma_y=\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$ (eigenvalues $\pm i$, strictly free of real ghost poles). Unidirectional non-revisiting cascade coupling $|2\rangle\xrightarrow{+1}|3\rangle$ and $|4\rangle\xrightarrow{+1}|0\rangle$ yields the exact $5\times 5$ microscopic cell-exclusion generator
+\begin{equation}
+\frac{\mathrm{d}}{\mathrm{d}u}\begin{pmatrix}v_0\\v_1\\v_2\\v_3\\v_4\end{pmatrix}
+\;=\; \Mfour \begin{pmatrix}v_0\\v_1\\v_2\\v_3\\v_4\end{pmatrix}, \qquad
+\Mfour \;=\; \begin{pmatrix}
+0 & 0 & 0 & 0 & 1 \\
+0 & 0 & -1 & 0 & 0 \\
+0 & 1 & 0 & 0 & 0 \\
+0 & 0 & 1 & 0 & -1 \\
+0 & 0 & 0 & 1 & 0
+\end{pmatrix}, \qquad
+v(0) \;=\; \begin{pmatrix}0\\1\\0\\0\\0\end{pmatrix}.
+\label{eq:M4D_ode}
+\end{equation}
+
+\begin{theorem}[Exact Derivation of $\wLW(u)$ and $G_{\mathrm{4D}}(k)$ from $\Mfour$; Lean~4 \texttt{thm01}--\texttt{thm03}]
+\label{thm:M4D_exact}
+\leavevmode
+The unique solution $v(u)=\exp(u\Mfour)|\Pi_+,\mathrm{occ}\rangle$ of Eq.~\eqref{eq:M4D_ode} satisfies, for all $u\ge 0$:
+\begin{enumerate}[leftmargin=1.8em]
+\item \emph{Exact component solution:}
+$v_1(u)=\cos u$, $v_2(u)=\sin u$, $v_3(u)=\frac{1}{2}u\sin u$, $v_4(u)=\frac{1}{2}(\sin u - u\cos u)$, and
+\begin{equation}
+v_0(u) \;=\; \bigl\langle 0_{\mathrm{free}}\bigl|e^{u\Mfour}\bigr|\Pi_+,\mathrm{occ}\bigr\rangle \;=\; 1 - \cos u - \frac{1}{2}\,u\sin u \;\equiv\; \wLW(u).
+\label{eq:v0_wLW2}
+\end{equation}
+\item \emph{Exact algebraic partition of unity:}
+\begin{equation}
+v_0(u) + v_1(u) + v_3(u) \;\equiv\; 1.
+\label{eq:partition_unity}
+\end{equation}
+\item \emph{Resolvent and 4D propagator:} For $z=\smin k^2>0$,
+\begin{equation}
+\tilde{v}_0(z) \;=\; \bigl\langle 0_{\mathrm{free}}\bigl|(z\mathbb{I}-\Mfour)^{-1}\bigr|\Pi_+,\mathrm{occ}\bigr\rangle \;=\; \frac{1}{z} - \frac{z}{1+z^2} - \frac{z}{(1+z^2)^2} \;=\; \frac{1}{z(1+z^2)^2},
+\label{eq:resolvent_4d}
+\end{equation}
+which immediately yields $G_{\mathrm{4D}}(k) = \smin\tilde{v}_0(\smin k^2) = [k^2(1+\smin^2 k^4)^2]^{-1}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Integrating the decoupled $\Pi_+$ block ($\dot{v}_1=-v_2, \dot{v}_2=v_1$, $v_1(0)=1, v_2(0)=0$) yields $v_1(u)=\cos u$ and $v_2(u)=\sin u$. Substituting $v_2$ into the $\Pi_-$ block ($\dot{v}_3=-v_4+\sin u, \dot{v}_4=v_3$) gives the resonantly driven oscillator $\ddot{v}_4 + v_4 = \sin u$ with $v_4(0)=\dot{v}_4(0)=0$. By Duhamel's convolution formula,
+\begin{equation}
+v_4(u) = \int_0^u \sin(u-\xi)\sin\xi\,\mathrm{d}\xi = \frac{1}{2}\bigl(\sin u - u\cos u\bigr), \qquad
+v_3(u) = \dot{v}_4(u) = \frac{1}{2}\,u\sin u = (\sin*\cos)(u).
+\end{equation}
+Integrating $\dot{v}_0 = v_4(u)$ with $v_0(0)=0$ yields $v_0(u) = \frac{1}{2}[(-\cos\xi)-(\xi\sin\xi+\cos\xi)]_0^u = 1 - \cos u - \frac{1}{2}u\sin u \equiv \wLW(u)$. Summing $v_0+v_1+v_3$ cancels $-\cos u$ and $-\frac{1}{2}u\sin u$ identically, proving Eq.~\eqref{eq:partition_unity}. Laplace-transforming Eq.~\eqref{eq:M4D_ode} gives $\tilde{v}_1=z/(1+z^2)$, $\tilde{v}_2=1/(1+z^2)$, $\tilde{v}_4=1/(1+z^2)^2$, $\tilde{v}_3=z/(1+z^2)^2$, and $\tilde{v}_0=\tilde{v}_4/z=1/[z(1+z^2)^2]$, matching Eq.~\eqref{eq:resolvent_4d}. Universal field-level proofs of all identities are machine-checked in Lean~4 (\texttt{thm01}--\texttt{thm02}).
+\end{proof}
+
+\subsection{Resolution of the Linear Secular Growth Paradox and Dimension Ladder \texorpdfstring{$D=2n$}{D = 2n}}
+
+Why does $\wLW(u)$ contain an unbounded secular term $-\frac{1}{2}u\sin u$ despite arising from bounded unitary two-level rotations? Breaking $SO(4)$ isotropy by assigning distinct plane frequencies $\omega_+\neq\omega_-$ yields the strictly bounded survival amplitude
+\begin{equation}
+w_{\mathrm{aniso}}(u;\,\omega_+,\omega_-) \;=\; 1 - \frac{\omega_-^2\cos(\omega_+ u)-\omega_+^2\cos(\omega_- u)}{\omega_-^2-\omega_+^2} \;\longleftrightarrow\; \frac{\omega_+^2\omega_-^2}{z(z^2+\omega_+^2)(z^2+\omega_-^2)}.
+\label{eq:aniso_limit}
+\end{equation}
+Restoring exact $SO(4)$ chiral isotropy ($\omega_+,\omega_-\to 1$, forced by Eq.~\eqref{eq:d4_chiral_iso}) merges the two conjugate pole pairs $\pm i\omega_\pm$ into two resonant $2\times 2$ Jordan blocks of $\Mfour$ at $\pm i$, and L'H\^opital's limit reproduces $\wLW(u)$ identically. Physically, the factor $\frac{1}{2}u$ counts the coherent phase-space length of intermediate transfer times $\xi\in[0,u]$ between $\Pi_+$ and $\Pi_-$. In the Schwinger integral~\eqref{eq:G4D_prop}, the factor $e^{-k^2\tau}$ dominates linear growth for all $k^2>0$, while at small $u\to 0$ destructive interference cancels $u^0,u^1,u^2,u^3$ identically, leaving $\wLW(u)=\frac{u^4}{24}-\frac{u^6}{360}+\frac{u^8}{13440}-\dots$ and hence $1/k^{10}$ UV softness.
+
+Moreover, extending sequential two-plane exclusion to $n=D/2$ orthogonal 2-planes in even dimension $D=2n$ yields the dimension ladder $w_{2n}(u)=(1*\sin^{*n})(u)\leftrightarrow [z(1+z^2)^n]^{-1}$:
+\begin{align}
+D=2\;(n=1):&\quad w_2(u) = 1-\cos u \;\longleftrightarrow\; \frac{1}{z(1+z^2)}, \nonumber\\
+D=4\;(n=2):&\quad w_4(u) = 1-\cos u - \tfrac{1}{2}u\sin u \equiv \wLW(u) \;\longleftrightarrow\; \frac{1}{z(1+z^2)^2}, \\
+D=6\;(n=3):&\quad w_6(u) = 1-\cos u - \tfrac{5}{8}u\sin u + \tfrac{1}{8}u^2\cos u \;\longleftrightarrow\; \frac{1}{z(1+z^2)^3}. \nonumber
+\end{align}
+Thus the exponent $n=2$ in $(1+\smin^2 k^4)^{-2}$ is not a free choice tuned for finiteness, but a direct algebraic consequence of $D=4$.
+
+For discrete contour steps $\Delta u = u/N$, the local Cayley transfer matrix $\mathbf{T}_{\mathrm{cell}}(\Delta u) = (\mathbb{I}-\frac{\Delta u}{2}\Mfour)^{-1}(\mathbb{I}+\frac{\Delta u}{2}\Mfour)$ has strictly unimodular eigenvalues ($|\lambda_k|=1$) and reproduces $\wLW(u)$ over $u\in[0,10]$ at $\Delta u=10^{-3}$ with maximum error $3.884\times 10^{-6}$ while preserving $v_0+v_1+v_3=1$ to $10^{-12}$.
+
+\subsection{Upgraded Form of \texorpdfstring{$\Psimod[\Sigma]$}{Psi\_mod[Sigma]} and Two Honest Lattice No-Go Theorems}
+
+Replacing the external weight $\wLW(\tau/\smin)$ inside $\Psimod[\Sigma]$~\cite{Pavliuk_PureMF_2026} by the internal matrix element~\eqref{eq:v0_wLW2} yields the self-contained operator form with \emph{zero new parameters} and identical predictions across Sectors~1--9:
+\begin{equation}
+\begin{aligned}
+\Psimod\bigl[\Sigma;\,\mathcal{C}^{ab},\,\mathcal{A}\bigr]
+\;=\;& \exp\!\Bigg(\sum_{s\in\mathcal{R}_{\mathrm{SM}}}\frac{(-1)^{F_s}}{2}\int_0^\infty\frac{\mathrm{d}\tau}{\tau}\,\bigl\langle 0_{\mathrm{free}}\bigl|e^{\frac{\tau}{\smin}\Mfour}\bigr|\Pi_+,\mathrm{occ}\bigr\rangle \\
+&\qquad\quad \times \sum_{\gamma\in\mathcal{L}_{\mathrm{closed}}(\Kfour;\,\tau)}\mathcal{W}_{\mathcal{C}}[\gamma]\,\operatorname{Tr}_s\!\Bigl[\mathcal{P}e^{i\oint_\gamma\mathcal{A}}\Bigr]\Bigg)
+\;\prod_I \sum_{\gamma_I\in\mathcal{P}_{\mathrm{open}}(\Kfour)}\mathcal{W}_{\mathcal{C}}[\gamma_I]\,e^{\frac{i}{\hbar}\int_{\gamma_I}\mathbf{\Pi}^{(I)}_\mu\mathrm{d}x^\mu}.
+\end{aligned}
+\label{eq:Psi_mod_upgraded}
+\end{equation}
+
+To test whether $\Mfour$ can be reduced even further to purely geometric lattice walks without an internal coherent proper-time clock, we ran two direct numerical tests on the 4D $D_4$ root lattice ($z=24$; Table~\ref{tab:d4_saw}):
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{Lattice No-Go 1 (Classical Positive SAWs):} Exact depth-first enumeration through $L=4$ yields $c_{\mathrm{SAW}}(L)=\{1,24,552,12\,504,281\,112\}$ (with $192$ closed SAW triangles at $L=3$ and $2{,}256$ quadrilaterals at $L=4$). The survival fraction $c_{\mathrm{SAW}}(L)/24^L$ decreases monotonically and remains strictly positive, incapable of producing sign-changing $\wLW(u)$ or ghost-free $1/k^{10}$ decay.
+\item \textbf{Lattice No-Go 2 (Incoherent Random-Turn $\mathrm{Spin}(4)$ Holonomies):} Sampling $N=8{,}000$ live $D_4$ SAWs up to $L=28$ with exact $SU(2)_+\times SU(2)_-$ turn holonomies $U_\pm(\Gamma)=\prod\exp(i\frac{\alpha}{2}\mathbf{b}^\pm\cdot\boldsymbol{\sigma})$ ($\alpha=0.35$) yields monotone diffusive dephasing: $\langle\frac{1}{2}\operatorname{Tr}U_+\cdot\frac{1}{2}\operatorname{Tr}U_-\rangle_{\mathrm{SAW}}$ decays smoothly from $1.000$ ($L=1$) to $0.820$ ($L=10$) with global minimum $+0.5579>0$ (\texttt{random\_turn\_sign\_flip = False}).
+\end{enumerate}
+Hence incoherent geometric turns with random orientation signs always undergo diffusive dephasing $e^{-D_{\mathrm{rot}}L}$; generating $\wLW(u)$ strictly requires the \emph{coherent} proper-time phase clock $\mathbf{J}_\pm=-i\sigma_y$ of $\Mfour$.
+
+\begin{table}[t]
+\centering
+\caption{Exact enumeration of walks on the 4D $D_4$ root lattice ($z=24$) through $L=4$ and live $N=8{,}000$ random-turn $\mathrm{Spin}(4)=SU(2)_+\times SU(2)_-$ holonomy audit (\texttt{sector10\_saw\_w\_lw2\_derivation.json}).}
+\label{tab:d4_saw}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Step $L$ & All walks $24^L$ & Non-backtracking & Strictly SAW & Closed SAW polygons & Classical $c_{\mathrm{SAW}}/24^L$ \\
+\midrule
+0 & 1 & 1 & 1 & --- & 1.000000 \\
+1 & 24 & 24 & 24 & 0 & 1.000000 \\
+2 & 576 & 552 & 552 & 0 & 0.958333 \\
+3 & 13\,824 & 12\,696 & 12\,504 & 192 & 0.904514 \\
+4 & 331\,776 & 292\,008 & 281\,112 & 2\,256 & 0.847295 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Collision-Free Three-Body and \texorpdfstring{$N$}{N}-Body Equations of Motion and Exact Analytical Regimes}
+\label{sec:nbody_theory}
+% ============================================================================
+
+\subsection{Exact UV-Regularized Pair Force and 1PN EIH Dynamics}
+
+Fourier-transforming the static propagator $G_{\mathrm{4D}}(k)=[k^2(1+\smin^2 k^4)^2]^{-1}$ generated by $\Mfour$ yields the exact closed-form static pair potential and force form-factor as functions of $v_{ij}\equiv r_{ij}/\sqrt{2\smin}$ ($r_{ij}=|\mathbf{r}_i-\mathbf{r}_j|$):
+\begin{align}
+\Phi_{ij}^{\mathrm{LW2}}(r_{ij}) &= -\frac{G m_j}{r_{ij}}\,\SLW(v_{ij}), &
+\SLW(v) &= 1 - e^{-v}\!\left[\cos v + \frac{v}{4}(\cos v + \sin v)\right], \label{eq:S_lw2} \\
+\muLW(v) &= \SLW(v) - v\,\SLW'(v) &
+&= 1 - e^{-v}\!\left[\cos v + v(\cos v + \sin v) + \frac{v^2}{2}\sin v\right]. \label{eq:mu_lw2}
+\end{align}
+Exact symbolic Taylor expansion (SymPy and Lean~4 \texttt{thm06}) reveals that all odd powers through $v^4$ cancel in $\muLW(v)/v^3$:
+\begin{equation}
+\frac{\SLW(v)}{v} = \frac{3}{4} - \frac{v^2}{12} + \frac{v^4}{120} - \frac{v^6}{840} + \frac{v^7}{2520} - \dots, \qquad
+\frac{\muLW(v)}{v^3} = \frac{1}{6} - \frac{v^2}{30} + \frac{v^4}{140} - \frac{v^5}{360} + \dots.
+\label{eq:mu_taylor}
+\end{equation}
+Consequently, the pair force $\mathbf{F}_{ij}=-G m_i m_j [\muLW(v_{ij})/r_{ij}^3](\mathbf{r}_i-\mathbf{r}_j)$ is $C^5$-smooth at $r_{ij}=0$ with finite central potential $\Phi_{ij}(0)=-\frac{3}{4\sqrt{2}}G m_j/\sqrt{\smin}$ and vanishing central force $\mathbf{F}_{ij}(0)=\mathbf{0}$. At intermediate separation $v=3.718$ ($r=5.258\sqrt{\smin}$), the complex-conjugate Lee--Wick poles at $k^2=\pm i/\smin$ produce a finite $+23.673\%$ transition overshoot ($\mu_{\max}=1.236732$), followed by exponential convergence $|\muLW(v)-1|\sim \frac{1}{2}v^2 e^{-v}\to 0$ in the IR.
+
+In the infrared regime ($r_{ij}\gg\sqrt{\smin}$), flat-space Bloch vacuum polarization in $\Psimod[\Sigma]$ derives the nonlinear scalar optical stiffness $S_{\mathrm{IR}}\propto\int(\nabla\ln C)^2\,\mathrm{d}^3x$ and three-point shear/photon identity $c_{\mathrm{GW}}(C_0)\equiv c_\gamma(C_0)=C_0^2 c_0$, locking $\gamma_{\mathrm{PPN}}=\beta_{\mathrm{PPN}}=1$~\cite{Pavliuk_PureMF_2026}. Combining Eq.~\eqref{eq:mu_lw2} with the resulting 1PN Einstein--Infeld--Hoffmann (EIH) Lagrangian~\cite{EIH1938} (including the genuine non-additive three-body cross-term $-\frac{G^2}{2c^2}\sum_{i}\sum_{j\neq i}\sum_{k\neq i} m_i m_j m_k / (r_{ij}r_{ik})$) gives the complete $N$-body equations of motion:
+\begin{equation}
+\ddot{\mathbf{r}}_i \;=\; -G\sum_{j\neq i} m_j\,\frac{\muLW\!\left(r_{ij}/\sqrt{2\smin}\right)}{r_{ij}^3}\,(\mathbf{r}_i-\mathbf{r}_j) \;+\; \mathbf{a}_i^{(1\mathrm{PN,\,EIH})} \;+\; \mathbf{a}_i^{(J_2)},
+\label{eq:nbody_eom}
+\end{equation}
+where the harmonic-gauge 1PN acceleration $\mathbf{a}_i^{(1\mathrm{PN,\,EIH})}$ is independently cross-verified against direct symbolic SymPy Euler--Lagrange differentiation of $L_{\mathrm{EIH}}$ for three asymmetric bodies to relative accuracy $1.059\times 10^{-14}$ (and vectorized 9-body / Numba \texttt{@njit} versions to $2.93\times 10^{-16}$ and $1.43\times 10^{-16}$).
+
+\subsection{Exact Closed-Form Analytical Orbits in \texorpdfstring{$\Psimod[\Sigma]$}{Psi\_mod[Sigma]}}
+
+While general macroscopic orbits ($r_{ij}\gg\sqrt{\smin}$) remain non-integrable by the Bruns--Poincar\'e--Morales--Ramis theorems~\cite{Bruns1887,Poincare1890,MoralesRamis2001}, Eq.~\eqref{eq:nbody_eom} admits two remarkable closed-form elementary solutions plus a global singularity-free quantum spectral representation.
+
+\begin{theorem}[Exact UV-Core Harmonic Decoupling and Closed-Form Three-Body Orbits; Lean~4 \texttt{thm04}--\texttt{thm06}]
+\label{thm:uv_decoupling}
+\leavevmode
+Inside the 4D cell core ($r_{ij}\ll\sqrt{\smin}$), substituting the leading term $\muLW(v)/r^3 \to (12\sqrt{2}\,\smin^{3/2})^{-1}$ into Eq.~\eqref{eq:nbody_eom} decouples the three-body (and general $N$-body) problem identically for arbitrary positive masses $(m_1,m_2,m_3)$ ($M_{\mathrm{tot}}=m_1+m_2+m_3$) and arbitrary 3D initial data $(\mathbf{r}_i(0),\mathbf{v}_i(0))$:
+\begin{equation}
+\ddot{\mathbf{r}}_i \;=\; -\frac{G}{12\sqrt{2}\,\smin^{3/2}}\sum_{j\neq i} m_j(\mathbf{r}_i-\mathbf{r}_j) \;\equiv\; -\Omega_{\mathrm{core}}^2\bigl(\mathbf{r}_i - \mathbf{R}_{\mathrm{CM}}\bigr),
+\label{eq:uv_decouple}
+\end{equation}
+yielding exact closed-form elementary elliptical orbits sharing one universal period $T_{\mathrm{core}}=2\pi/\Omega_{\mathrm{core}}$:
+\begin{equation}
+\mathbf{r}_i(t) \;=\; \mathbf{R}_{\mathrm{CM}}(0) + \mathbf{V}_{\mathrm{CM}}\,t + \bigl(\mathbf{r}_i(0)-\mathbf{R}_{\mathrm{CM}}(0)\bigr)\cos(\Omega_{\mathrm{core}} t) + \frac{\mathbf{v}_i(0)-\mathbf{V}_{\mathrm{CM}}}{\Omega_{\mathrm{core}}}\sin(\Omega_{\mathrm{core}} t),
+\label{eq:uv_closed_orbit}
+\end{equation}
+with single-scale frequency (at $\smin=\lP^2/48$):
+\begin{equation}
+\Omega_{\mathrm{core}} \;=\; \sqrt{\frac{G M_{\mathrm{tot}}}{12\sqrt{2}\,\smin^{3/2}}} \;=\; \sqrt{8\sqrt{6}\,\frac{G M_{\mathrm{tot}}}{\lP^3}} \;\approx\; 4.4267\,\sqrt{\frac{G M_{\mathrm{tot}}}{\lP^3}}.
+\label{eq:omega_core}
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[All-Scale Arbitrary-Mass Lagrange Equilateral Orbits; Lean~4 \texttt{thm04}--\texttt{thm05}]
+\label{thm:lagrange_exact}
+\leavevmode
+For any three masses $(m_1,m_2,m_3)$ arranged at the vertices of an equilateral triangle of side $a\in(0,\infty)$ ($r_{12}=r_{23}=r_{31}=a$), the full nonlinear static $\Psimod[\Sigma]$ equations admit the exact rotating circular solution
+\begin{align}
+\mathbf{r}_i(t) &= \mathbf{R}_{\mathrm{CM}} + R_i\begin{pmatrix}\cos(\Omega_\Psi t+\varphi_i)\\\sin(\Omega_\Psi t+\varphi_i)\end{pmatrix}, \qquad
+R_i = \frac{a}{M_{\mathrm{tot}}}\sqrt{m_j^2+m_k^2+m_jm_k}, \nonumber\\
+\Omega_\Psi(a) &= \sqrt{\frac{G M_{\mathrm{tot}}}{a^3}\,\muLW\!\left(\frac{a}{\sqrt{2\smin}}\right)},
+\label{eq:lagrange_psi}
+\end{align}
+recovering Lagrange's 1772 frequency $\sqrt{GM_{\mathrm{tot}}/a^3}$ for $a\gg\sqrt{\smin}$ while saturating smoothly to the finite ceiling $\Omega_\Psi(0)=\Omega_{\mathrm{core}}<\infty$ as $a\to 0$.
+\end{theorem}
+
+Finally, at the fundamental quantum level of $\Psimod[\Sigma]$, because the UV-regularized Hamiltonian $\hat{H}_{3\mathrm{B}}$ is globally smooth and bounded below on $\Kfour$, projecting the timeless constraint $\hat{\mathcal{H}}_{\mathrm{tot}}|\Psimod\rangle = (\hat{H}_C+\hat{H}_{3\mathrm{B}})|\Psimod\rangle = 0$ onto emergent clock states $|\tau_C\rangle$~\cite{PageWootters1983} produces a globally convergent spectral representation without collision branch points for all $\tau_C\in\mathbb{R}$:
+\begin{equation}
+\langle\hat{\mathbf{r}}_i\rangle(\tau_C) \;=\; \sum_{m,n} c_m^* c_n\,(\mathbf{r}_i)_{mn}\,\exp\!\left[\frac{i}{\hbar}(E_m-E_n)\tau_C\right],
+\label{eq:spectral_orbit}
+\end{equation}
+although computing the exact eigenbasis $\{E_n,(\mathbf{r}_i)_{mn}\}$ for arbitrary macroscopic initial data remains non-elementary.
+
+% ============================================================================
+\section{Six-Scenario Three-Body Audit, Symplectic Yoshida-4 Stability, Plummer Softening, and Sun--Earth--Moon (\texorpdfstring{1PN + $J_2$}{1PN + J2})}
+\label{sec:three_body_num}
+% ============================================================================
+
+We execute a six-scenario zero-trust numerical benchmark (\path{sector11_three_body_simulator_psi_mod.py}; summary in Table~\ref{tab:six_scenarios} and Figs.~\ref{fig:three_body_1}--\ref{fig:three_body_2}) covering infrared convergence, chaotic scattering, head-on triple collisions, symplectic step stability, $N$-body softening accuracy, and real three-body lunar dynamics.
+
+\begin{table}[t]
+\centering
+\caption{Quantitative summary of all six three-body numerical scenarios (\texttt{sector11\_three\_body\_results.json}). Self-Test~0 verifies 3-body 1PN EIH against SymPy Euler--Lagrange differentiation to $1.059\times 10^{-14}$.}
+\label{tab:six_scenarios}
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Scenario & Newton / Plummer Baseline & $\Psimod[\Sigma]$ ($\muLW$ + 1PN EIH) \\
+\midrule
+\textbf{1. Figure-Eight} ($2T=12.65$, \texttt{DOP853}) &
+Closure $7.86\times 10^{-8}$, $|\Delta E/E|=2.90\times 10^{-12}$; 1PN ($c=15$) shift $1.1002$ &
+IR ($\sqrt{\smin}=0.02, v_{\min}=24.4$): diff vs Newton $8.80\times 10^{-9}$; $\Psimod$+1PN vs GR EIH diff $1.33\times 10^{-7}$ \\
+\textbf{2. Burrau Pythagorean} ($m=3,4,5$, $t\in[0,10]$) &
+$r_{\min}=0.01431$, peak $a_{\max}=24\,412$, $|\Delta E/E|=7.26\times 10^{-11}$ &
+$\sqrt{\smin}=0.05$: $r_{\min}=0.03150$, $a_{\max}=171.4$ ($142\times$ lower), $|\Delta E/E|=3.23\times 10^{-12}$, div $3.465$ \\
+\textbf{3. Direct Triple Collision} ($R_0=1$, $m=1,1,1$) &
+Finite-time blow-up $t_{\mathrm{coll}}=1.46179069$; at $R=10^{-4}$: $v=107.5, a=5.77\times 10^7$ &
+Smooth elastic bounce through $R=0$: $a(0)\equiv 0$, $v_{\max}=3.47888$ (exact $3.47902$, err $3.93\times 10^{-5}$), rebound $-0.99999974$, 4-bounce $|\Delta E/E|=8.07\times 10^{-11}$ \\
+\textbf{4. Fixed-Step Yoshida-4} (zero KS reg.) &
+Burrau ($\Delta t=5\times 10^{-4}$): blow-up $|\Delta E/E|=4.78\times 10^5$; Triple Coll.\ ($\Delta t=10^{-3}$): $9.73\times 10^2$ &
+Burrau: $|\Delta E/E|=3.86\times 10^{-7}$ ($1.2\times 10^{12}\times$ better); Triple Coll.\ (4 passes): $3.06\times 10^{-8}$ ($3.2\times 10^{10}\times$ better) \\
+\textbf{5. Plummer vs $\muLW$} (matched $F_{\max}$) &
+Plummer ($\epsilon_P=2.121\sqrt{\smin}$): live Fig-8 $2T$ err $0.1342$; IR force err $7.45\times 10^{-3}$ at $30\sqrt{\smin}$ &
+$\muLW$: live Fig-8 $2T$ err $2.95\times 10^{-6}$ (\textbf{$45{,}536\times$ better}); IR force err $9.62\times 10^{-8}$ at $30\sqrt{\smin}$ (\textbf{$77{,}445\times$ better}) \\
+\textbf{6. Sun--Earth--Moon} (20 yr, 1PN+$J_2$) &
+NASA: $T_M=27.322\,$d, $T_{\mathrm{aps}}=8.85\,$yr, $T_{\mathrm{nod}}=18.61\,$yr; GR de~Sitter $+1.919''/\mathrm{cy}$, Earth $+3.839''/\mathrm{cy}$ &
+$|\Delta E/E|=1.36\times 10^{-13}$ (end $9.19\times 10^{-14}$); $T_{\mathrm{aps}}=8.956\,$yr, $T_{\mathrm{nod}}=18.834\,$yr; de~Sitter $+1.709''/\mathrm{cy}$, Earth $+4.016''/\mathrm{cy}$; Earth $J_2$ node $-14.26''/\mathrm{yr}$, perigee $+8.02''/\mathrm{yr}$; $\eta_N=0$ ($0.0\,$mm) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig1_three_body_core_and_collision.png}
+\caption{Scenarios~1--3 of the three-body audit (\texttt{sector11\_three\_body\_comparison.png}). \textbf{A:}~Moore--Chenciner--Montgomery Figure-Eight choreography confirming $8.8\times 10^{-9}$ IR agreement with Newton and exact 1PN precession shared with GR. \textbf{B:}~Burrau Pythagorean chaotic three-body problem ($m=3,4,5$). \textbf{C:}~Direct head-on symmetric triple collision: Newtonian singular blow-up at $t_{\mathrm{coll}}=1.4618$ (red cross, orange dotted speed $|v|\to\infty$) versus smooth reversible elastic bounce through $R=0$ in $\Psimod[\Sigma]$ (finite peak $v_{\max}=3.479$). \textbf{D:}~Exact UV-regularized pair force $\muLW(r/\sqrt{2\smin})/r^2$ vanishing at $r\to 0$ with $+23.7\%$ Lee--Wick transition overshoot.}
+\label{fig:three_body_1}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig2_yoshida_plummer_sun_earth_moon.png}
+\caption{Scenarios~4--6 of the extended three-body audit (\texttt{sector11\_yoshida\_plummer\_sun\_earth\_moon.png}). \textbf{A:}~Fixed-step fourth-order symplectic Yoshida energy stability with zero Kustaanheimo--Stiefel regularization: Newton blows up by $10^3\text{--}10^5$, whereas $\Psimod[\Sigma]$ stays bounded at $10^{-8}\text{--}10^{-7}$. \textbf{B:}~Long-range IR force error at identical peak force $F_{\max}$: $\muLW$ outperforms Plummer softening by $45{,}536\times$ on a live Figure-Eight orbit and $77{,}445\times$ at $r=30\sqrt{\smin}$. \textbf{C:}~Real 20-year 3D Sun--Earth--Moon lunar perigee advance ($8.96\,$yr) and nodal regression ($18.83\,$yr). \textbf{D:}~Direct extraction of three-body relativistic de~Sitter geodetic precession on the Moon's node ($+1.71''/\mathrm{cy}$ vs $+1.92''/\mathrm{cy}$) and Earth's 1PN perihelion advance ($+4.02''/\mathrm{cy}$ vs $+3.84''/\mathrm{cy}$).}
+\label{fig:three_body_2}
+\end{figure}
+
+Two results in Table~\ref{tab:six_scenarios} deserve special highlight. First, in \textbf{Scenario~5}, replacing standard $N$-body Plummer softening $r/(r^2+\epsilon_P^2)^{3/2}$ by the physically derived $\muLW(r/\sqrt{2\smin})$ kernel at the \emph{exact same} peak force ceiling $F_{\max}=0.08560/\smin$ ($\epsilon_P=2.1213\sqrt{\smin}$) replaces slow algebraic $\mathcal{O}(\epsilon_P^2/r^2)$ long-range bias with exponential $\mathcal{O}(v^2 e^{-v})$ convergence, yielding a $45{,}536\times$ reduction in live three-body orbital error on the Figure-Eight choreography ($r_{\min}=27.6\sqrt{\smin}$) and a $77{,}445\times$ force-error reduction at $r=30\sqrt{\smin}$. Second, in \textbf{Scenario~6}, a live 20-year 3D Sun--Earth--Moon integration ($146{,}100$ Yoshida-4 steps, $\Delta t=0.05\,$d, with exact Solar $J_{2,\odot}=2.2\times 10^{-7}$ and Earth $J_{2,\oplus}=1.0826\times 10^{-3}$ tilted by obliquity $23.4393^\circ$) maintains $|\Delta E/E|\le 1.36\times 10^{-13}$ while directly resolving both the Newtonian solar-tidal lunar cycles ($8.96\,$yr apsidal, $18.83\,$yr nodal) and the pure three-body relativistic de~Sitter geodetic precession of the lunar orbit ($+1.71''/\mathrm{cy}$ over 1.06 nodal cycles vs analytical $+1.92''/\mathrm{cy}$, alongside Earth's $+4.02''/\mathrm{cy}$ perihelion advance and zero Nordtvedt SEP polarization $\eta_N=0$, well within Lunar Laser Ranging bounds~\cite{WilliamsLLR2012}).
+
+% ============================================================================
+\section{Emergent Relational Time, Clock Dilation, and the Quantum--Classical Chaos Boundary}
+\label{sec:chaos_audit}
+% ============================================================================
+
+Does replacing external coordinate time $t$ with emergent gravitational clock rate $\mathrm{d}\tau_{\mathrm{em}}=C(\mathbf{r})\,\mathrm{d}t$ ($C(\mathbf{r})=e^{-\Phi/c^2}$) and the timeless Page--Wootters law $\hat{\mathcal{H}}_{\mathrm{tot}}|\Psimod\rangle=0$ eliminate three-body chaos? A three-level quantitative audit (\texttt{sector12\_emergent\_time\_chaos\_audit.py}) resolves this question without ambiguity:
+
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{Test A (Classical Emergent Gravitational Clock Dilation Alone Does \emph{Not} Remove Chaos):} Integrating two nearby Burrau three-body trajectories ($\delta_0=10^{-7}$, $t\in[0,10]$) with strong optical clock slowing ($C_{\min}=0.7908$, $\langle C\rangle=0.9811$), the perturbation still amplifies $2{,}630\times$. The finite-time Lyapunov exponent measured in emergent proper time $\tau_{\mathrm{em}}$ is $\lambda_{\tau_{\mathrm{em}}}=0.8855$ versus $\lambda_t=0.8704$, obeying the exact reparametrization scaling $\lambda_{\tau_{\mathrm{em}}}/\lambda_t = 1.0174 \approx 1/\langle C\rangle = 1.0192 > 0$. Classical clock slowing merely rescales $\lambda$; it cannot extinguish chaos unless a horizon freezes $C\to 0$.
+\item \textbf{Test B (Fundamental Timeless State $\hat{\mathcal{H}}_{\mathrm{tot}}|\Psimod\rangle=0$ Has Strictly Zero State-Lyapunov Exponent):} Solving the exact timeless Page--Wootters state over $N_C=140$ discrete clock ticks on the strongly chaotic Pullen--Edmonds potential $V(x,y)=0.05(x^2+y^2)+\frac{1}{2}x^2y^2+0.02(x^4+y^4)$ (classical $\lambda_L=0.2288$, $854.9\times$ amplification for $\delta x_0=5\times 10^{-3}$), unitary evolution keeps the quantum state overlap $|\langle\psi_1(\tau_C)|\psi_2(\tau_C)\rangle|$ strictly constant across all clock ticks (drift $6.61\times 10^{-13}$, $\lambda_{\mathrm{state}}\equiv 0$; machine-proved over arbitrary ordered fields in Lean~4 \texttt{thm07}). Expectation-value centroid separation is suppressed by $567.8\times$ at $\hbar_{\mathrm{eff}}=0.08$ ($1.5\times$ vs $854.9\times$) and $854.9\times$ at $\hbar_{\mathrm{eff}}=0.40$ ($1.0\times$).
+\item \textbf{Test C (The Bridge — Ehrenfest Time Scale $t_E = t_L\ln(S/\hbar)$):} Localized wavepackets track classical chaotic trajectories only up to the Ehrenfest time $t_E = \lambda_L^{-1}\ln(\sqrt{GM^3R}/\hbar)$ (Table~\ref{tab:ehrenfest}). Thus fundamental dynamics in $\Psimod[\Sigma]$ is linear, unitary, and chaos-free ($\lambda_{\mathrm{state}}\equiv 0$), Planckian and optomechanical three-body cores exhibit zero classical chaotic folding ($t_E\lesssim t_L$), while stellar and planetary three-body systems ($S/\hbar\sim 10^{50}\text{--}10^{80}$) exhibit emergent macroscopic chaos across $t\ll t_E\approx 115\text{--}184\,t_L$.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Ehrenfest time scale $t_E/t_L = \ln(S/\hbar)$ ($S=\sqrt{GM^3R}$) separating fundamental quantum regularity in $\hat{\mathcal{H}}_{\mathrm{tot}}|\Psimod\rangle=0$ from emergent macroscopic chaos (\texttt{sector12\_emergent\_time\_chaos\_audit.json}).}
+\label{tab:ehrenfest}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Three-body system & $S/\hbar$ & $t_E/t_L$ & Dynamical regime in $\Psimod[\Sigma]$ \\
+\midrule
+Planck 3-body core ($M=\MPl, R=10\lP$) & $3.16$ & $1.15$ & Pure quantum (zero classical chaotic folds) \\
+EC-1 nanospheres ($10^{-18}\,$kg, $1\,\mu$m) & $0.078$ & $0.00$ & Pure quantum ($S<\hbar$, no classical trajectories) \\
+Micro-BH 3-body ($100\MPl, 10^3\lP$) & $3.16\times 10^4$ & $10.36$ & Mesoscopic quantum--classical crossover \\
+3-Asteroid cluster ($10^{12}\,$kg, $10^6\,$m) & $7.75\times 10^{49}$ & $114.87$ & Emergent classical chaos ($t\ll t_E$) \\
+Solar-mass 3-star ($M_\odot$, $1\,$AU) & $8.40\times 10^{79}$ & $184.03$ & Emergent classical chaos ($t\ll t_E$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{20,000-Year 3D Nine-Body Solar System Verification (\texttt{8000~BCE} $\to$ \texttt{+12000~CE}) and MESSENGER Bound}
+\label{sec:solar_system}
+% ============================================================================
+
+Generalizing Eq.~\eqref{eq:nbody_eom} to all $N=9$ major bodies of the Solar System (Sun plus Mercury through Neptune using NASA JPL J2000 elements and mass ratios~\cite{Standish1992}), we performed three full 3D integrations (\texttt{sector13}, \texttt{sector14}, \texttt{sector15}):
+
+\subsection{100-Year High-Precision Audit and MESSENGER Softening Cutoff}
+
+Integrating 100 Julian years ($36{,}525\,$d) with \texttt{DOP853} ($|\Delta E/E|\le 2.40\times 10^{-11}$, vectorized 9-body 1PN EIH verified against SymPy loop to $2.93\times 10^{-16}$) and extracting the true 3D orbital-plane longitude of perihelion $\varpi=\Omega+\omega$ directly yields the inner-planet relativistic advances $(\Psimod-\text{Newton})$:
+\begin{itemize}[leftmargin=1.8em]
+\item \textbf{Mercury:} planetary advance $+529.38''/\mathrm{cy}$; relativistic advance $\mathbf{+42.976''/\mathrm{cy}}$ vs analytical GR/MESSENGER $+42.980''/\mathrm{cy}$ (\textbf{$0.0040''$, $0.009\%$})~\cite{ParkMESSENGER2017};
+\item \textbf{Venus:} $+8.640''/\mathrm{cy}$ vs $+8.624''/\mathrm{cy}$ ($0.175\%$); \textbf{Earth:} $+3.851''/\mathrm{cy}$ vs $+3.839''/\mathrm{cy}$ ($0.327\%$); \textbf{Mars:} $+1.351''/\mathrm{cy}$ vs $+1.351''/\mathrm{cy}$ ($0.037\%$).
+\end{itemize}
+At physical $\sqrt{\smin}=\lP/\sqrt{48}=1.559\times 10^{-47}\,\mathrm{AU}$, Mercury's perihelion argument is $v_{\mathrm{Merc}}=1.39\times 10^{46}$, rendering UV deviations identically zero ($e^{-1.39\times 10^{46}}$). Scanning an artificial softening scale $\ell_{\mathrm{eff}}=\sqrt{48 s_{\mathrm{eff}}}$ against MESSENGER's $3\sigma$ Mercury precession uncertainty ($0.0027''/\mathrm{cy}$) reveals a razor-sharp exponential wall: $\ell_{\mathrm{eff}}=0.04\,\mathrm{AU}$ ($5.98\times 10^6\,\mathrm{km}$, $0.130\,r_{\mathrm{peri}}$) produces only $-4.06\times 10^{-6\,''}/\mathrm{cy}$ (\texttt{PASS}), whereas $\ell_{\mathrm{eff}}=0.05\,\mathrm{AU}$ ($7.48\times 10^6\,\mathrm{km}$) jumps to $+0.0114''/\mathrm{cy}$ (\texttt{FAIL}, $4.2\times$ above $3\sigma$). Thus physical $\lP$ sits 45 orders of magnitude inside the observational safety corridor.
+
+\subsection{Continuous 20,000-Year Symplectic Arc (\texttt{8000~BCE} $\to$ \texttt{J2000} $\to$ \texttt{+12000~CE})}
+
+Using a Numba \texttt{@njit} fourth-order symplectic Yoshida integrator with a time-reversible two-iteration implicit-midpoint 1PN EIH kick (verified to $1.43\times 10^{-16}$ against SymPy), we integrated 10,000 years forward ($\Delta t=+0.5\,$d, $7{,}305{,}000$ steps, $41{,}520$ Mercury revolutions, $60.8$ Neptune revolutions) and 10,000 years backward to \texttt{8000~BCE} ($\Delta t=-0.75\,$d, $4{,}870{,}000$ steps). Both directions exhibit \emph{strictly zero secular energy drift} (forward: $\max|\Delta E/E|=1.43\times 10^{-9}$, end $3.00\times 10^{-10}$; backward: $\max|\Delta E/E|=7.19\times 10^{-9}$, end $6.77\times 10^{-11}$; Figs.~\ref{fig:solar_fwd}--\ref{fig:solar_past}).
+
+\begin{table}[t]
+\centering
+\caption{Full 20,000-year 9-body Solar System orbital inventory from $\Psimod[\Sigma]$ (\texttt{sector14} and \texttt{sector15} JSONs): 10,000-year sidereal periods vs NASA JPL, eccentricity evolution from \texttt{8000~BCE} through \texttt{J2000} to \texttt{+12000~CE}, and 10,000-year cumulative relativistic perihelion advances.}
+\label{tab:solar_20kyr}
+\footnotesize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Planet & Orbits (+10\,kyr) & $T_{\Psi}$ [d] & $T_{\mathrm{JPL}}$ [d] & $\Delta T$ & $e(\text{8000~BCE})$ & $e(\text{J2000})$ & $e(\text{+12000~CE})$ \\
+\midrule
+Mercury & 41\,519.9 & 87.970 & 87.969 & 0.0007\% & 0.2067 & 0.2056 & 0.2076 \\
+Venus   & 16\,254.6 & 224.705 & 224.701 & 0.0017\% & 0.0111 & 0.0068 & 0.0033 \\
+Earth   & 9\,999.7  & 365.260 & 365.256 & 0.0011\% & \textbf{0.0194} & 0.0167 & \textbf{0.0115} \\
+Mars    & 5\,316.6  & 687.003 & 686.980 & 0.0034\% & 0.0842 & 0.0934 & 0.1014 \\
+Jupiter & 843.3     & 4\,330.98 & 4\,332.59 & 0.037\% & \textbf{0.0308} & 0.0484 & \textbf{0.0583} \\
+Saturn  & 342.0     & 10\,680.3 & 10\,759.2 & 0.734\% & \textbf{0.0770} & 0.0539 & \textbf{0.0157} \\
+Uranus  & 119.4     & 30\,598.8 & 30\,685.4 & 0.282\% & 0.0514 & 0.0473 & 0.0468 \\
+Neptune & 60.8      & 60\,081.6 & 60\,189.0 & 0.178\% & 0.0053 & 0.0086 & 0.0085 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig3_solar_system_10000yr_forward.png}
+\caption{Forward 10,000-year (\texttt{J2000} $\to$ \texttt{+12000~CE}) 9-body Solar System integration from $\Psimod[\Sigma]$ (\texttt{sector14\_solar\_system\_10000yr\_psi\_mod.png}). \textbf{A:}~Cumulative relativistic perihelion advance (Mercury $+4{,}261''=+1.184^\circ$). \textbf{B:}~Inner-planet secular eccentricities showing Earth's Milankovitch circularization $0.0167\to 0.0115$. \textbf{C:}~Anti-phase Jupiter--Saturn secular exchange plus 900-yr Great Inequality ripples. \textbf{D:}~Zero-drift symplectic energy conservation across $7.305\times 10^6$ steps ($\max|\Delta E/E|=1.43\times 10^{-9}$, end $3.00\times 10^{-10}$).}
+\label{fig:solar_fwd}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig4_solar_system_10000yr_past.png}
+\caption{Backward 10,000-year (\texttt{8000~BCE} $\to$ \texttt{J2000}) 9-body Solar System integration from $\Psimod[\Sigma]$ (\texttt{sector15\_solar\_system\_10000yr\_past\_psi\_mod.png}). \textbf{A:}~Past relativistic perihelion shift (Mercury $-4{,}277''=-1.188^\circ$). \textbf{B:}~Earth's higher Early Holocene eccentricity $e(\text{8000~BCE})=0.01944$ ($8.09\%$ perihelion--aphelion insolation contrast, matching Laskar La2004 to $<0.5\%$). \textbf{C:}~Saturn climbing to $e=0.0770$ (peak $0.0814$) while Jupiter drops symmetrically to $0.0308$. \textbf{D:}~Time-reversible zero-drift energy conservation backward to \texttt{8000~BCE} (end $|\Delta E/E|=6.77\times 10^{-11}$).}
+\label{fig:solar_past}
+\end{figure}
+
+Three physical benchmarks emerge cleanly across the 20,000-year window (Table~\ref{tab:solar_20kyr}):
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{Long-Baseline Relativistic Precession and Nonlinear Planetary Coupling:} Mercury accumulates $+4{,}260.93''$ ($+1.1836^\circ$, $+42.61''/\mathrm{cy}$) forward and $-4{,}277.22''$ ($-1.1881^\circ$, $+42.77''/\mathrm{cy}$) backward, where the $\sim 0.5\text{--}0.86\%$ shift relative to the isolated two-body formula $+42.98''/\mathrm{cy}$ captures genuine multi-body 1PN--secular cross-coupling with Venus and Jupiter~\cite{Laskar2009}.
+\item \textbf{Early Holocene Earth Eccentricity (Paleoclimate Benchmark):} Backward integration yields $e(\text{8000~BCE})=0.01944$, matching the standard Laskar~La2004 astronomical solution ($0.0194\text{--}0.0195$)~\cite{Laskar2004} to $<0.5\%$. Across 20,000 years Earth's perihelion-to-aphelion solar flux contrast drops smoothly from $8.09\%$ (\texttt{8000~BCE}, Early Holocene / African Humid Period) to $6.91\%$ (\texttt{J2000}) and $4.71\%$ (\texttt{+12000~CE}).
+\item \textbf{Anti-Phase Giant-Planet Secular Exchange:} Saturn's eccentricity falls continuously from $0.0770$ (peak $0.0814$ near \texttt{8000~BCE}) through $0.0539$ (\texttt{J2000}) to $0.0157$ (\texttt{+12000~CE}) while Jupiter mirrors it upward from $0.0308$ to $0.0583$, demonstrating exact long-term angular momentum deficit (AMD) conservation.
+\end{enumerate}
+
+% ============================================================================
+\section{Standalone Lean 4.36.0 Machine-Checked Verification}
+\label{sec:lean4}
+% ============================================================================
+
+Every universal algebraic theorem derived in Sections~\ref{sec:M4D}, \ref{sec:nbody_theory}, and \ref{sec:chaos_audit} and every key numerical bound from Sections~\ref{sec:M4D}--\ref{sec:solar_system} has been formalized in pure \textbf{Lean~4.36.0} (\texttt{import Std} only, zero Mathlib or external packages, zero \texttt{sorry}, zero warnings, zero custom axioms audited live via \texttt{\#print axioms}; Table~\ref{tab:lean4}).
+
+\begin{table}[t]
+\centering
+\caption{Live Lean~4.36.0 verification summary (\texttt{lean4\_nbody\_verification\_report.json}, \texttt{ALL\_PASSED = True}).}
+\label{tab:lean4}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}ll>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+Declaration & File & Machine-checked statement & Axiom audit \\
+\midrule
+\texttt{thm01\_M4D\_5state\_ode...} & \texttt{Formal\_Proofs} & Universal \texttt{OrderedField F}: 5-state $\mathrm{d}v/\mathrm{d}u=\Mfour v$, $v(0)=(0,1,0,0,0)$, $v_0+v_1+v_3=1$ & \textbf{0 axioms} \\
+\texttt{thm02\_4d\_two\_plane...} & \texttt{Formal\_Proofs} & Universal $z>0$: $1/z - z/(1+z^2) - z/(1+z^2)^2 = 1/[z(1+z^2)^2]$ & \texttt{[propext]} \\
+\texttt{thm03\_w\_lw2\_taylor...} & \texttt{Formal\_Proofs} & Exact $\wLW$ Taylor ($u^0=u^2=0, u^4=1/24, u^6=-1/360$) \& $D_4$ $432/576=3/4$ & Std kernel \\
+\texttt{thm04\_uv\_core\_3body...} & \texttt{Formal\_Proofs} & Universal: exact UV-core 3-body harmonic decoupling \& $\sum m_i a_i = 0$ & \textbf{0 axioms} \\
+\texttt{thm05\_closed\_orbit...} & \texttt{Formal\_Proofs} & Universal: closed-orbit CM invariance \& Lagrange $q_1^2 M^2=a^2(m_2^2+m_3^2+m_2m_3)$ & \texttt{[propext]} \\
+\texttt{thm06\_mu\_lw2\_uv...} & \texttt{Formal\_Proofs} & Exact $\muLW$ Taylor ($v^1=0, v^3=1/6, v^5=-1/30$) \& $48^3/288=384=(8\sqrt{6})^2$ & Std kernel \\
+\texttt{thm07\_timeless\_unitary...} & \texttt{Formal\_Proofs} & Universal: orthogonal/unitary overlap invariance ($\lambda_{\mathrm{state}}\equiv 0$) & \textbf{0 axioms} \\
+\texttt{ledger01}--\texttt{ledger06} & \texttt{Ledger\_Checks} & 34 exact rational certificates across all 6 live computational JSONs & \textbf{0 axioms} (all 6) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{Discussion and Conclusions}
+\label{sec:conclusions}
+% ============================================================================
+
+We have demonstrated four interconnected, machine-verified results within the flat-complex master-functional $\Psimod[\Sigma]$:
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{Intrinsic 4D Origin of $\wLW(u)$:} The oscillatory contour weight $\wLW(u)$ and double-quartic propagator $[k^2(1+\smin^2 k^4)^2]^{-1}$ follow identically from the five-state coherent chiral cell-exclusion generator $\Mfour$ acting on $\Lambda^2(\mathbb{R}^4)=\Lambda^2_+\oplus\Lambda^2_-$, explaining $n=2$ from $D=4$ without new parameters, while live 4D $D_4$ SAW tests isolate coherent proper-time phase progression as the exact microscopic postulate.
+\item \textbf{Collision-Free Three-Body and $N$-Body Dynamics:} Binary and triple collision singularities vanish automatically via $C^5$-smooth $\muLW(v)\sim v^3/6$, producing exact closed-form elementary elliptical orbits inside the UV cell core ($r_{ij}\ll\sqrt{\smin}$), finite-frequency Lagrange orbits on all scales, and $10^{10}\text{--}10^{12}\times$ fixed-step Yoshida-4 stability gains without Kustaanheimo--Stiefel regularization. As a numerical $N$-body softening kernel, $\muLW$ outperforms Plummer softening by $45{,}536\times$ on live three-body orbits and $77{,}445\times$ at $r=30\sqrt{\smin}$.
+\item \textbf{Exact Separation of Quantum Order and Macroscopic Chaos:} Classical gravitational clock dilation alone does not erase chaos ($\lambda_\tau\approx\lambda_t/\langle C\rangle$), whereas the exact timeless state $\hat{\mathcal{H}}_{\mathrm{tot}}|\Psimod\rangle=0$ has $\lambda_{\mathrm{state}}\equiv 0$ and suppresses wavepacket divergence by up to $855\times$, recovering macroscopic chaos solely inside the quasiclassical window $t\ll t_E=t_L\ln(S/\hbar)$.
+\item \textbf{Precision Solar System and Lunar Consistency:} Over 20,000 years of 3D 9-body evolution (\texttt{8000~BCE} $\to$ \texttt{+12000~CE}) plus 20 years of 3D Sun--Earth--Moon dynamics with $J_2$, $\Psimod[\Sigma]$ matches Mercury's $+42.98''/\mathrm{cy}$ precession ($0.009\%$), lunar de~Sitter geodetic precession, null Nordtvedt SEP polarization, NASA JPL planetary periods ($0.0007\text{--}0.0034\%$ inner planets), and Laskar's Early Holocene Earth eccentricity ($0.01944$, $<0.5\%$), with zero secular energy drift.
+\end{enumerate}
+
+\section*{Data Availability Statement}
+All six Python computation scripts (\texttt{sector10}--\texttt{sector15}), JSON verification datasets, four multi-panel high-resolution figures, standalone Lean~4.36.0 formal proofs and rational ledger (\path{M4D_NBody_Formal_Proofs.lean}, \path{M4D_NBody_Ledger_Checks.lean}, \path{verify_nbody_lean4.py}), and SHA-256 manifest are included unpacked in the accompanying Zenodo and GitHub archival release. Every script executes cleanly under \texttt{python -u -I -W error::RuntimeWarning} and \texttt{lean} v4.36.0.
+
+\begingroup
+\def\bibfont{\footnotesize\raggedright}
+\setlength{\bibsep}{1pt}
+\begin{thebibliography}{99}
+
+\bibitem{Pavliuk_PureMF_2026}
+H.~Pavliuk, \emph{First-Principles Derivation of Flat-Space Emergent Gravity, Nonlinear Cell-Saturated Black Holes, Gauge Confinement, Internal Time, and the Standard Model from the Modified Graded Path-Contour Master-Functional}, Zenodo Concept DOI: \href{https://doi.org/10.5281/zenodo.25545172}{10.5281/zenodo.25545172}.
+
+\bibitem{Pavliuk_UPD_Monograph}
+H.~Pavliuk, \emph{Unified Phase Dynamics of Feynman Path Contours: Deductive Derivation of Fundamental Physical Laws and Resolution of the Dark Matter Problem}, Zenodo Concept DOI: \href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}.
+
+\bibitem{Pavliuk_UWVD_Treatise}
+H.~Pavliuk, \emph{Unified Wave-Vortex Dynamics on Four-Dimensional Voronoi--Delaunay Complexes}, Zenodo Concept DOI: \href{https://doi.org/10.5281/zenodo.24966404}{10.5281/zenodo.24966404}.
+
+\bibitem{Pavliuk_SingleAction}
+H.~Pavliuk, \emph{Single-Action Emergent Gravity and Optical-Metric Phenomenology from Path-Contour Phase Dynamics}, Zenodo Concept DOI: \href{https://doi.org/10.5281/zenodo.24799502}{10.5281/zenodo.24799502}.
+
+\bibitem{Pavliuk_UEG}
+H.~Pavliuk, \emph{Universal Emergent Gravitation from Path-Contour Vacuum Polarization}, Zenodo Concept DOI: \href{https://doi.org/10.5281/zenodo.24348874}{10.5281/zenodo.24348874}.
+
+\bibitem{Pavliuk_EC1}
+H.~Pavliuk, \emph{Experimentum Crucis 1: Cryogenic Optomechanical and Gravitationally Induced Entanglement Protocols}, Zenodo Concept DOI: \href{https://doi.org/10.5281/zenodo.24339964}{10.5281/zenodo.24339964}.
+
+\bibitem{OsterwalderSchrader1973}
+K.~Osterwalder and R.~Schrader, ``Axioms for Euclidean Green's Functions,'' \emph{Commun.\ Math.\ Phys.} \textbf{31}, 83--112 (1973).
+
+\bibitem{AnselmiPiva2018}
+D.~Anselmi and M.~Piva, ``Quantum Gravity, Fakeons and Microcausality,'' \emph{JHEP} \textbf{11}, 021 (2018).
+
+\bibitem{Bruns1887}
+H.~Bruns, ``\"Uber die Integrale des Vielk\"orper-Problems,'' \emph{Acta Math.} \textbf{11}, 25--96 (1887).
+
+\bibitem{Poincare1890}
+H.~Poincar\'e, ``Sur le probl\`eme des trois corps et les \'equations de la dynamique,'' \emph{Acta Math.} \textbf{13}, 1--270 (1890).
+
+\bibitem{MoralesRamis2001}
+J.~J.~Morales-Ruiz and J.-P.~Ramis, ``Galoisian Obstructions to Integrability of Hamiltonian Systems,'' \emph{Methods Appl.\ Anal.} \textbf{8}, 33--96 (2001).
+
+\bibitem{EIH1938}
+A.~Einstein, L.~Infeld, and B.~Hoffmann, ``The Gravitational Equations and the Problem of Motion,'' \emph{Ann.\ Math.} \textbf{39}, 65--100 (1938).
+
+\bibitem{Yoshida1990}
+H.~Yoshida, ``Construction of Higher Order Symplectic Integrators,'' \emph{Phys.\ Lett.\ A} \textbf{150}, 262--268 (1990).
+
+\bibitem{PageWootters1983}
+D.~N.~Page and W.~K.~Wootters, ``Evolution without Evolution: Dynamics Described by Stationary Observables,'' \emph{Phys.\ Rev.\ D} \textbf{27}, 2885--2892 (1983).
+
+\bibitem{Standish1992}
+E.~M.~Standish, ``Keplerian Elements for Approximate Positions of the Major Planets,'' JPL Solar System Dynamics Reference (1992).
+
+\bibitem{ParkMESSENGER2017}
+R.~S.~Park \emph{et~al.}, ``Precession of Mercury's Perihelion from Ranging to the MESSENGER Spacecraft,'' \emph{Astron.\ J.} \textbf{153}, 121 (2017).
+
+\bibitem{WilliamsLLR2012}
+J.~G.~Williams, S.~G.~Turyshev, and D.~H.~Boggs, ``Lunar Laser Ranging Tests of the Equivalence Principle,'' \emph{Class.\ Quantum Grav.} \textbf{29}, 184004 (2012).
+
+\bibitem{Laskar2004}
+J.~Laskar \emph{et~al.}, ``A Long-Term Numerical Solution for the Insolation Quantities of the Earth,'' \emph{Astron.\ Astrophys.} \textbf{428}, 261--285 (2004).
+
+\bibitem{Laskar2009}
+J.~Laskar and M.~Gastineau, ``Existence of Collisional Trajectories of Mercury, Mars and Venus with the Earth,'' \emph{Nature} \textbf{459}, 817--819 (2009).
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

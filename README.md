@@ -2,13 +2,14 @@
 
 **Author:** H. Pavliuk (Hryhorii Pavliuk, ORCID: [0009-0000-0899-3463](https://orcid.org/0009-0000-0899-3463))  
 **Permanent Monograph Concept DOI:** [10.5281/zenodo.24747001](https://doi.org/10.5281/zenodo.24747001)  
-**Active 6-Work Zenodo Portfolio (Permanent Concept DOIs):**
+**Active 7-Work Zenodo Portfolio (Permanent Concept DOIs):**
 - Consolidated UPD Monograph v4.0.0: [10.5281/zenodo.24747001](https://doi.org/10.5281/zenodo.24747001)
 - Unified Wave--Vortex Dynamics (UWVD) v5.0.0: [10.5281/zenodo.24966404](https://doi.org/10.5281/zenodo.24966404)
 - Single-Action Emergent Gravity v4.0.0: [10.5281/zenodo.24799502](https://doi.org/10.5281/zenodo.24799502)
 - Universal Emergent Gravitation v6.0.0: [10.5281/zenodo.24348874](https://doi.org/10.5281/zenodo.24348874)
 - Experimentum Crucis 1 v7.0.0: [10.5281/zenodo.24339964](https://doi.org/10.5281/zenodo.24339964)
-- First-Principles Derivation from the Modified Master-Functional ($\mathbf{\Psi}_{\mathrm{mod}}[\Sigma]$, v1.0.0, 40 pp.): [10.5281/zenodo.25545172](https://doi.org/10.5281/zenodo.25545172) ([PDF](pure_master_functional/Pavliuk_2026_Pure_Master_Functional_Flat_Emergent_Physics.pdf))  
+- First-Principles Derivation from the Modified Master-Functional ($\mathbf{\Psi}_{\mathrm{mod}}[\Sigma]$, v1.0.0, 40 pp.): [10.5281/zenodo.25545172](https://doi.org/10.5281/zenodo.25545172) ([PDF](pure_master_functional/Pavliuk_2026_Pure_Master_Functional_Flat_Emergent_Physics.pdf))
+- 4D Chiral Cell-Exclusion Operator, Collision-Free Three-Body & N-Body Dynamics, and 20,000-Year Solar System Verification (v1.0.0, 18 pp.): [10.5281/zenodo.25551988](https://doi.org/10.5281/zenodo.25551988) ([PDF](nbody_4d_chiral_exclusion/Pavliuk_2026_4D_Chiral_Exclusion_CollisionFree_NBody_SolarSystem.pdf))  
 **Repository:** [https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours](https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours)
 
 ## Release Summary (Version 4.0.0 — Author Decision AD-090)
