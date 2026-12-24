@@ -1,0 +1,80 @@
+{
+  "edition": "UPD Monograph v5.0.0 Canonical Draft",
+  "date": "2026-12-23",
+  "lean_version": "4.36.0",
+  "files": {
+    "v4_formal": {
+      "file": "UPD_v4_0_0_AD090_Formal_Proofs.lean",
+      "sha256_16": "5016e36302c04996",
+      "exit_code": 0,
+      "elapsed_sec": 7.75,
+      "audited_declarations": 12,
+      "zero_axiom_declarations": 1,
+      "sorry_count": 0,
+      "warning_count": 0,
+      "error_count": 0,
+      "bad_axioms": [],
+      "PASS": true,
+      "tail": []
+    },
+    "v4_ledger": {
+      "file": "UPD_v4_0_0_AD090_Ledger.lean",
+      "sha256_16": "7bee85b5f13c3b27",
+      "exit_code": 0,
+      "elapsed_sec": 3.93,
+      "audited_declarations": 9,
+      "zero_axiom_declarations": 8,
+      "sorry_count": 0,
+      "warning_count": 0,
+      "error_count": 0,
+      "bad_axioms": [],
+      "PASS": true,
+      "tail": [],
+      "ledger_checks_count": 88
+    },
+    "v5_formal": {
+      "file": "UPD_v5_0_0_Canonical_Formal_Proofs.lean",
+      "sha256_16": "2ae02fab8c678702",
+      "exit_code": 0,
+      "elapsed_sec": 4.36,
+      "audited_declarations": 8,
+      "zero_axiom_declarations": 1,
+      "sorry_count": 0,
+      "warning_count": 0,
+      "error_count": 0,
+      "bad_axioms": [],
+      "PASS": true,
+      "tail": []
+    },
+    "v5_ledger": {
+      "file": "UPD_v5_0_0_Canonical_Ledger.lean",
+      "sha256_16": "98b0f2a1e9e9651b",
+      "exit_code": 0,
+      "elapsed_sec": 3.27,
+      "audited_declarations": 4,
+      "zero_axiom_declarations": 4,
+      "sorry_count": 0,
+      "warning_count": 0,
+      "error_count": 0,
+      "bad_axioms": [],
+      "PASS": true,
+      "tail": [],
+      "ledger_checks_count": 49
+    }
+  },
+  "total_universal_theorems": 20,
+  "total_ledger_declarations": 13,
+  "total_audited_declarations": 33,
+  "total_zero_axiom_declarations": 14,
+  "total_exact_rational_checks": 137,
+  "v5_source_json_fingerprints": {
+    "sector10_m4d": "904197ceb547da2f",
+    "sector13_ss100": "8338ec86a6e377d1",
+    "sector14_ss10k_fwd": "6d468bb21271d86b",
+    "sector15_ss10k_past": "2832d6b60e3cded7",
+    "gaia_dr3_mw": "3c6355eefe535244",
+    "sector16_a4_wprg": "46770c2d1fb67af5"
+  },
+  "cyrillic_hits": [],
+  "ALL_PASSED": true
+}

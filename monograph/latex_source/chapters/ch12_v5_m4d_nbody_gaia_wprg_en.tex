@@ -1,0 +1,299 @@
+% ==============================================================================
+% CHAPTER 12 — VERSION 5.0.0 CANONICAL CLOSURES:
+%   1. Lattice-as-Mathematical-Description Ontology & Emergent Spacetime
+%   2. Microscopic 4D Chiral Cell-Exclusion Operator M_4D (w_LW2 & n=2 from D=4)
+%   3. Collision-Free Three-Body/N-Body Dynamics & 20,000-Year Solar System
+%   4. Live 4,002-Star ESA Gaia DR3 6D Milky Way Audit (+/- 500 Myr)
+%   5. Sector 16 First-Principles Closures & Honest No-Go Bounds (WP_RG, A4, Lambda)
+%   6. Upgraded Lean 4.36.0 Formal Verification Suite (v5.0.0: 20 theorems, 137 checks)
+% ==============================================================================
+
+\chapter[Canonical Ontology, \texorpdfstring{$\mathbf{M}_{4D}$}{M\_4D}, Ephemerides, Gaia~DR3, and \texttt{WP\_RG}]{Canonical Flat-Complex Ontology, 4D Chiral Operator \texorpdfstring{$\mathbf{M}_{4D}$}{M\_4D}, 20,000-Year Ephemerides, Live Gaia~DR3 Milky Way Audit, and RG-Unified Closures}
+\label{ch:v5_canonical_closures}
+
+This chapter consolidates the Version~\VFourVersion{} theoretical, observational, and formally verified extensions of Unified Phase Dynamics~\cite{PavliukPsiMod2026,PavliukNBody2026}. Six advances are integrated into one self-contained deductive ledger: (i)~the canonical ontological clarification separating the mathematical $D_4$ discretization mesh from physical emergent spacetime produced by matter contours alongside the dimensionless formulation ($\tilde{G} = 48$); (ii)~the constructive five-state 4D chiral cell-exclusion operator representation $\mathbf{M}_{4D}$ on $\mathrm{Spin}(4) = SU(2)_+ \times SU(2)_-$ reproducing $w_{\mathrm{LW2}}(u)$ and $n=2$; (iii)~collision-free three-body/$N$-body mechanics, emergent-time chaos bounds, and a continuous $20{,}000$-year 3D nine-body Solar System integrity audit (\texttt{8000~BCE} $\to$ \texttt{+12000~CE}); (iv)~a live $4{,}002$-star ESA Gaia~DR3 6D Milky Way orbital audit ($\pm 500\,\mathrm{Myr}$) confronting pure baryons against \texttt{UPD} hidden-sector cored halos and $\Lambda$CDM cusps; (v)~Sectors~16--17C first-principles closures and honest no-go theorems for the dark sector (supertrace neutrality $\Delta A_1 = \Delta(-A_0) = 0$, bare closed \texttt{WP3\_Born} overclosure no-go, and canonical \texttt{WP\_RG} + DR), modular $A_4$ Yukawa prefactors, the UV-finite one-loop vacuum integral $I_{\mathrm{vac}} = \VFiveIvacExact$, the pure-induced $SU(3)_c$ no-go, and the exact two-loop $\mathbf{M}_{4D}$ sunset Higgs threshold; and (vi)~upgraded live Lean~4.36.0 machine verification certifying $\VFiveLeanUnivThms$ universal ordered-field theorems and $\VFiveLeanChecks$ exact rational checks across eleven live JSON datasets.
+
+% ==============================================================================
+\section{Canonical Ontology: The 4D \texorpdfstring{$D_4$}{D\_4} Mesh as Mathematical Description Only}
+\label{sec:ch12_canonical_ontology}
+
+A recurring source of confusion in discrete approaches to quantum gravity is conflating a computational regularization lattice with a literal physical crystal embedded in vacuum. In Version~\VFourVersion{}, the ontology of the modified flat-complex master-functional $\mathbf{\Psi}_{\mathrm{mod}}[\Sigma]$~\cite{PavliukPsiMod2026} is fixed unambiguously:
+
+\begin{keyresult}{Version \VFourVersion{} Ontological Principle: Mathematical Mesh vs.\ Physical Matter Contours}
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{The 4D $D_4$ complex is strictly a mathematical description:} The flat four-dimensional $D_4$ Voronoi--Delaunay complex $\mathcal{K}_4 \subset \mathbb{R}^4$ ($z = 24$ nearest-neighbor root links) is an optimal computational discretization mesh---analogous to lattice QCD regularization---selected solely because it is the minimal 4D tessellation preserving exact continuum $SO(4)$ fourth-rank isotropy through $\mathcal{O}(k^4)$ ($\eta_{D_4} = \PsiModEtaDFour$). It is \emph{not} a literal crystalline lattice in physical vacuum. Consequently, there are no preferred crystalline sky axes and no tree-level $\mathcal{O}(E/E_P)$ crystalline Lorentz violation (consistent with LHAASO, Fermi-LAT, and Hughes--Drever constraints).
+  \item \textbf{Single Lorentz-invariant dimensional scale:} Physical reality resides in the graded path-contour functional $\mathbf{\Psi}_{\mathrm{mod}}[\Sigma]$ equipped with a single fundamental Lorentz-invariant Schwinger proper-time / cell-saturation area scale,
+  \begin{equation}
+  \begin{aligned}
+    s_{\min} &\;=\; \frac{\ell_P^2}{48} \;\approx\; 5.442 \times 10^{-72}\,\mathrm{m}^2,
+    \qquad
+    \sqrt{s_{\min}} \;=\; \frac{\ell_P}{\sqrt{48}} \;\approx\; 2.333 \times 10^{-36}\,\mathrm{m},\\
+    M_{\mathrm{UV}} &\;=\; \frac{\hbar c_0}{\sqrt{s_{\min}}} \;=\; \sqrt{48}\,M_{\mathrm{Pl}} \;\approx\; 8.459 \times 10^{19}\,\mathrm{GeV}.
+  \end{aligned}
+    \label{eq:ch12_smin_canon}
+  \end{equation}
+  Passing to natural dimensionless contour variables $\xi^\mu \equiv x^\mu/\sqrt{s_{\min}}$, $u \equiv \tau/s_{\min}$, $\tilde{\mathbf{\Pi}}_\mu \equiv (\sqrt{s_{\min}}/\hbar)\mathbf{\Pi}_\mu$, and $\tilde{\Box} \equiv s_{\min}\Box$ sets all three SI reference scales identically to unity ($\tilde{\hbar} \equiv \tilde{c}_0 \equiv \tilde{s}_{\min} \equiv 1$), eliminating dimensional constants from the fundamental equation and turning the induced gravitational constant into an exact integer ($A_1^{\mathrm{SM}} = +1$, $I_1 = \pi/4$):
+  \begin{equation}
+    \tilde{G} = \frac{12\pi}{A_1^{\mathrm{SM}} I_1} = 48,
+    \quad
+    \frac{1}{16\pi\tilde{G}} = \frac{1}{768\pi},
+    \quad
+    \tilde{\ell}_P = 4\sqrt{3} \approx 6.9282,
+    \quad
+    \tilde{r}_{\mathrm{floor}} = \sqrt{192\ln 3} \approx 14.5236.
+    \label{eq:ch12_G_tilde_48}
+  \end{equation}
+  \item \textbf{Physical spacetime is produced by matter contours:} There is no bare Einstein--Hilbert action. Gravitational shear stiffness $G = 48\,s_{\min} c_0^3 / \hbar$ requires $N_g \ge 3$ matter generations ($A_1(N_g) > 0$, whereas pure gauge bosons give $A_1 = -48 < 0$); local matter occupancy modulates free capacity $C(x) < 1$ to generate physical rulers $\mathrm{d}\ell_{\mathrm{eff}} = C(x)^{-1}\mathrm{d}\mathbf{x}$ and clock rates $\mathrm{d}\tau_{\mathrm{eff}} = C(x)\,\mathrm{d}t$; time emerges purely relationally inside $\hat{\mathcal{H}}_{\mathrm{tot}}|\mathbf{\Psi}_{\mathrm{mod}}\rangle = 0$; and nonlinear cell saturation inside black holes enforces Markov's finite core volume $V_{\mathrm{core}} = M/\rho_{\mathrm{sat}} = (M/M_{\mathrm{Pl}})\,r_{\mathrm{floor}}^3$ (Chapter~\ref{ch:regular_black_holes_qnm}).
+\end{enumerate}
+\end{keyresult}
+
+Treating $\mathcal{K}_4$ strictly as a mathematical mesh imposes three transparent continuum translation bridges on the three sectors that originally employed $D_4$ cell language~\cite{PavliukPsiMod2026}:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Horizon entropy ($r_{\mathrm{floor}} = \sqrt{4\ln 3}\,\ell_P = \PsiModRFloorLP\,\ell_P$):} The discrete count $N_\partial$ in $S_{\mathrm{BH}} = (N_\partial - 1)\ln 3$ counts independent $\mathbb{Z}_3$ entanglement / vortex-flux channels piercing the horizon rather than literal crystal facets.
+  \item \textbf{Ultraviolet unitarity ($F_{\mathrm{LW}}^{(2)}(k_E^2) = (1 + s_{\min}^2 k_E^4)^{-2}$):} Because continuum propagators falling faster than $k_E^{-2}$ violate naive continuum OS2 (Theorem~\ref{thm:ch1_os2_nogo}), UV ghost-freeness inside $\mathbf{\Psi}_{\mathrm{mod}}[\Sigma]$ arises autonomously from the real proper-time Schwinger contour generated by the internal 4D chiral operator $\mathbf{M}_{4D}$ (zero real timelike poles and exact conjugate residue antisymmetry $\mathrm{Res}(Q_2) = -\overline{\mathrm{Res}(Q_1)} \implies \mathrm{Im}\,\mathcal{I}_{\mathbf{\Psi}} \equiv 0$) together with non-perturbative nonlinear cell-saturation shielding ($M_{\min}^{\mathrm{nl}} = \PsiModMminNl\,M_{\mathrm{Pl}} = 0.0955\,M_{\mathrm{UV}}$, forming regular black-hole cores $10.5\times$ below $M_{\mathrm{UV}}$), rather than from a literal crystalline wall.
+  \item \textbf{Modular flavor symmetry ($A_4 \simeq \Gamma_3$):} The tetrahedral 3-simplex realization on $D_4$ serves as a mesh regularization representation; the continuum target is deriving $A_4$ directly from the braiding/linking topology of three chiral matter-contour generations.
+\end{itemize}
+
+Equally important is distinguishing linear UV force softening from nonlinear cell saturation and fermionic Pauli exclusion (Table~\ref{tab:ch12_three_tiers}). In the weak-field pair sector, the exact force form-factor $\mu_{\mathrm{LW2}}(v) \ge 0$ is strictly non-negative for all $r > 0$ ($\mu_{\mathrm{LW2}} \sim v^3/6 \to 0$ as $r \to 0$, peak $+23.67\%$ at $v = 3.718$): there is \emph{zero} pair antigravity, so colliding test masses pass smoothly through $r = 0$. Genuine effective gravitational repulsion arises only in the nonlinear cell-saturation regime ($\rho \le \rho_{\mathrm{sat}} = \PsiModRhoSat\,\rho_{\mathrm{Pl}}$, $p = -\rho c_0^2 \implies \rho + 3p/c_0^2 = -2\rho < 0$; Lean~4 Theorem~\texttt{V5.15}), which acts universally on both bosons and fermions at $10^{-35}\,\mathrm{m}$---twenty-four orders of magnitude below atomic Pauli exclusion.
+
+\begin{table}[!htbp]
+\centering
+\caption[Three-tier collapse-protection hierarchy inside $\mathbf{\Psi}_{\mathrm{mod}}$]{Three-tier collapse-protection hierarchy inside $\mathbf{\Psi}_{\mathrm{mod}}[\Sigma]$, separating spin-selective fermionic Pauli exclusion ($\mathrm{Spin}(4)$ spin-$1/2$ exchange phase $-1$) from Planck-scale gravitational cell saturation.}
+\label{tab:ch12_three_tiers}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Protection Tier} & \textbf{Length Scale} & \textbf{Microscopic Mechanism in $\mathbf{\Psi}_{\mathrm{mod}}$} & \textbf{Physical Systems Supported} \\
+\midrule
+1. Atomic / QED & $10^{-10}\text{--}10^{-12}\,\mathrm{m}$ & $\mathrm{Spin}(4)$ spin-$1/2$ exchange phase $-1$ (electron Pauli exclusion; absent for bosons) & Atoms, condensed matter, white dwarfs \\
+2. Nuclear / QCD & $\sim 10^{-15}\,\mathrm{m}$ & Neutron Pauli exclusion + $SU(3)_c$ strong vector repulsion (Chapter~\ref{ch:hadronic}) & Atomic nuclei, neutron stars up to $M_{\mathrm{TOV}}$ \\
+3. Planck / BH core & $\sim \ell_P \approx 10^{-35}\,\mathrm{m}$ & Chiral operator $\mathbf{M}_{4D}$ + nonlinear cell saturation $\rho \le \rho_{\mathrm{sat}}$ ($p = -\rho c_0^2$, $\rho + 3p/c_0^2 = -2\rho < 0$) & Regular black-hole cores ($K_{\mathrm{nl}}(0) \equiv \PsiModKsat\,\ell_P^{-4}$ across $48$ decades) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Constructive 5-State Operator Representation \texorpdfstring{$\mathbf{M}_{4D}$}{M\_4D} for \texorpdfstring{$w_{\mathrm{LW2}}(u)$}{w\_LW2(u)}}
+\label{sec:ch12_m4d_operator}
+
+In Chapters~\ref{ch:foundations_time}--\ref{ch:emergent_gravity_wep}, the double-quartic cell-saturation filter $F_{\mathrm{LW}}^{(2)}(k_E^2) = (1 + s_{\min}^2 k_E^4)^{-2}$ and its Schwinger contour weight $w_{\mathrm{LW2}}(u) = 1 - \cos u - \frac{1}{2}u\sin u$ were selected by absence of real heavy Ostrogradsky ghosts and all-loop UV finiteness. Rather than claiming an unconditional microscopic derivation from unconstrained random walks, Work~\#7~\cite{PavliukNBody2026} establishes an explicit \emph{constructive 5-state operator representation} $\mathbf{M}_{4D}$ linking the exponent $n = 2$ directly to the four-dimensional chiral Hodge decomposition $\Lambda^2(\mathbb{R}^4) = \Lambda^2_+ \oplus \Lambda^2_-$ under an explicitly isolated coherent proper-time phase postulate $e^{i\tau/s_{\min}}$.
+
+Uniquely in dimension $D = 4$, the space of two-forms splits under the Hodge star into self-dual and anti-self-dual bivector subspaces, $\Lambda^2(\mathbb{R}^4) = \Lambda^2_+ \oplus \Lambda^2_-$ ($\mathrm{Spin}(4) = SU(2)_+ \times SU(2)_-$). Exhaustive enumeration over all $24 \times 24 = 576$ ordered nearest-neighbor link pairs $(e_a, e_b)$ on $D_4$ proves exact chiral isotropy (certified in Lean~4 Theorem~\texttt{V5.13}):
+\begin{equation}
+  \bigl\langle |\mathbf{b}^+|^2 \bigr\rangle \;=\; \bigl\langle |\mathbf{b}^-|^2 \bigr\rangle \;=\; \frac{432}{576} \;=\; \VFiveBivectorIso,
+  \qquad
+  \bigl\langle \mathbf{b}^+ \cdot \mathbf{b}^- \bigr\rangle \;\equiv\; 0.
+  \label{eq:ch12_chiral_iso}
+\end{equation}
+In the continuum limit on $SO(4)$, Eq.~\eqref{eq:ch12_chiral_iso} holds identically without any physical lattice. Coupling the free contour sector $|0_{\mathrm{free}}\rangle$ sequentially through the self-dual ($|\Pi_+\rangle$) and anti-self-dual ($|\Pi_-\rangle$) cell-exclusion channels yields an explicit five-state coherent generator $\mathbf{M}_{4D}$ with purely imaginary spectrum $\{0, \pm i, \pm i\}$ (a pair of $2\times 2$ Jordan blocks originating directly from the two degenerate chiral planes $\Lambda^2_+$ and $\Lambda^2_-$):
+\begin{equation}
+  \langle 0_{\mathrm{free}} | \exp(u\,\mathbf{M}_{4D}) | \Pi_+, \mathrm{occ} \rangle
+  \;=\; 1 - \cos u - \frac{1}{2} u \sin u \;\equiv\; w_{\mathrm{LW2}}(u),
+  \qquad
+  v_0(u) + v_1(u) + v_3(u) \;\equiv\; 1,
+  \label{eq:ch12_m4d_identity}
+\end{equation}
+whose Laplace resolvent $\mathcal{L}[w_{\mathrm{LW2}}](z) = [z(1 + z^2)^2]^{-1}$ explains the double-quartic power $n = 2$ directly from $D = 4$ (discrete Cayley transfer max error $\VFiveCayleyErr$ on $u \in [0, 10]$). Two candid $D_4$ lattice no-go proofs accompany this derivation~\cite{PavliukNBody2026}: exact self-avoiding walk (SAW) enumeration through $L = 4$ ($c_{\mathrm{SAW}} = 1, 24, 552, 12{,}504, 281{,}112$) and an $N = 8{,}000$ random-turn $\mathrm{Spin}(4)$ Monte Carlo ($\min\mathrm{Tr} = \VFiveSawMcMinTrace > 0$) prove that incoherent random-sign turns decay monotonically, isolating coherent proper-time phase progression $e^{i\tau/s_{\min}}$ as the exact microscopic postulate behind Eq.~\eqref{eq:ch12_m4d_identity}.
+
+% ==============================================================================
+\section{Collision-Free \texorpdfstring{$N$}{N}-Body Dynamics and 20,000-Year Solar System Verification}
+\label{sec:ch12_nbody_solar}
+
+Combining the $C^5$-smooth pair force $\mu_{\mathrm{LW2}}(r/\sqrt{2 s_{\min}})/r^2$ derived from Eq.~\eqref{eq:ch12_m4d_identity} with flat-space 1PN Einstein--Infeld--Hoffmann (EIH) interactions ($\gamma_{\mathrm{PPN}} = \beta_{\mathrm{PPN}} = 1$, verified against symbolic SymPy Euler--Lagrange differentiation to $\VFiveEihSympyErr$) establishes four quantitative results across three-body, chaos, and Solar System scales~\cite{PavliukNBody2026} (Figs.~\ref{fig:ch12_three_body}--\ref{fig:ch12_solar_past} and Table~\ref{tab:ch12_nbody_solar}):
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{Exact UV core integrability vs.\ IR chaos:} Inside the UV core ($r_{ij} \ll \sqrt{s_{\min}}$), the pair force linearizes to $\mu_{\mathrm{LW2}}(v)/v^3 = \frac{1}{6} - \frac{v^2}{30} + \mathcal{O}(v^4)$, reducing the arbitrary-mass three-body problem to decoupled harmonic oscillators with closed-form elementary elliptical orbits of universal frequency
+  \begin{equation}
+    \Omega_{\mathrm{core}} \;=\; \sqrt{\frac{G M_{\mathrm{tot}}}{12\sqrt{2}\,s_{\min}^{3/2}}} \;=\; \sqrt{8\sqrt{6}\,\frac{G M_{\mathrm{tot}}}{\ell_P^3}},
+    \label{eq:ch12_omega_core}
+  \end{equation}
+  while preserving all-scale Lagrange equilateral solutions and strictly respecting Bruns--Poincar\'e non-integrability in the Newtonian infrared.
+  \item \textbf{Singularity-free triple collisions and $\VFivePlummerGainLive\times$ Plummer advantage:} Direct head-on symmetric triple collisions pass smoothly through $R = 0$ ($a(0) \equiv 0$, 4-bounce $|\Delta E/E| = \VFiveTripleBounceDE$), fixed-step symplectic Yoshida-4 integration achieves $10^{10}\text{--}10^{12}\times$ superior stability over Newton without Kustaanheimo--Stiefel regularization, and at identical peak force ceiling $F_{\max}$ on smooth orbits ($r \gg \sqrt{s_{\mathrm{eff}}}$), $\mu_{\mathrm{LW2}}$ beats standard Plummer softening by $\VFivePlummerGainLive\times$ on live Figure-Eight trajectories ($\VFivePlummerGainIR\times$ at $30\sqrt{s_{\mathrm{eff}}}$).
+  \item \textbf{Three-level emergent-time chaos boundary and Sun--Earth--Moon 1PN+$J_2$:} Classical gravitational clock slowing merely rescales positive Lyapunov exponents ($\lambda_\tau \approx \lambda_t/\langle C\rangle > 0$), whereas exact timeless Page--Wootters evolution $\hat{\mathcal{H}}_{\mathrm{tot}}|\mathbf{\Psi}_{\mathrm{mod}}\rangle = 0$ preserves constant state overlap ($\lambda_{\mathrm{state}} \equiv 0$, suppressing centroid divergence $568\text{--}855\times$) up to the Ehrenfest scale $t_E = t_L \ln(S/\hbar)$. A live 20-year 3D Sun--Earth--Moon integration ($|\Delta E/E| = 1.36\times 10^{-13}$) reproduces lunar $8.96$-yr apsidal and $18.83$-yr nodal cycles, three-body relativistic de~Sitter precession ($\VFiveDeSitterPrec''/\mathrm{cy}$ vs.\ $\VFiveDeSitterGR''/\mathrm{cy}$), Earth $J_2$ shifts, and null Nordtvedt SEP polarization ($\eta_N = 0$).
+  \item \textbf{Continuous 20,000-year 3D nine-body Solar System arc (\texttt{8000~BCE} $\to$ \texttt{J2000} $\to$ \texttt{+12000~CE}):} Integrating all eight planets plus the Sun across $\VFiveSolarStepsM\times 10^6$ symplectic Yoshida-4 steps achieves zero secular energy drift (end $|\Delta E/E| \le \VFiveSolarEndDE$), reproduces Mercury's relativistic perihelion advance at $\VFiveMercuryPrec''/\mathrm{cy}$ vs.\ GR/MESSENGER $\VFiveMercuryGR''/\mathrm{cy}$ ($\VFiveMercuryErrPct\%$), proves a razor-sharp MESSENGER $3\sigma$ softening wall $\ell_{\mathrm{eff}} \le \VFiveMessengerWallAU\,\mathrm{AU}$ ($5.98\times 10^6\,\mathrm{km}$; physical $\ell_P$ sits $45$ orders inside), matches NASA JPL inner-planet periods to $0.0007\text{--}0.0034\%$, recovers Earth's Early Holocene eccentricity $e(\text{8000~BCE}) = \VFiveEarthHoloceneEcc$ ($< 0.5\%$ vs.\ Laskar La2004~\cite{Laskar2004}), and tracks anti-phase Jupiter--Saturn secular exchange. \emph{Scope disclosure:} because $\ell_P / r_{\mathrm{AU}} \sim 10^{-46}$, the 20,000-year Solar System integration serves strictly as a numerical integrity and non-destruction verification of standard 1PN Einstein--Infeld--Hoffmann General Relativity, not as a test distinguishing UPD from GR.
+\end{enumerate}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig_v5_three_body_core_and_collision.png}
+  \caption[Collision-free three-body dynamics from $\mathbf{M}_{4D}$ / $\mathbf{\Psi}_{\mathrm{mod}}$]{Collision-free three-body verification of the $\mathbf{M}_{4D}$-derived pair kernel $\mu_{\mathrm{LW2}}(r/\sqrt{2 s_{\min}})$~\cite{PavliukNBody2026}: smooth UV-core regularization of Burrau's chaotic problem and direct head-on triple collision ($a(0) \equiv 0$, four-bounce $|\Delta E/E| = \VFiveTripleBounceDE$, zero singularities).}
+  \label{fig:ch12_three_body}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig_v5_solar_system_10000yr_past.png}
+  \caption[Backward 10,000-year Solar System integration to Early Holocene 8000 BCE]{Backward $10{,}000$-year symplectic Yoshida-4 integration of the 3D nine-body Solar System from \texttt{J2000} to \texttt{8000~BCE} ($4.87\times 10^6$ steps, end $|\Delta E/E| = 6.77\times 10^{-11}$)~\cite{PavliukNBody2026}, recovering Earth's Early Holocene eccentricity $e(\text{8000~BCE}) = \VFiveEarthHoloceneEcc$ ($< 0.5\%$ vs.\ Laskar La2004~\cite{Laskar2004}) and anti-phase Jupiter--Saturn exchange.}
+  \label{fig:ch12_solar_past}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption[Summary of 3-body, Sun--Earth--Moon, and 20,000-year Solar System verification benchmarks]{Quantitative ledger of the $\mathbf{M}_{4D}$ three-body, Sun--Earth--Moon, and $20{,}000$-year nine-body Solar System audit~\cite{PavliukNBody2026}.}
+\label{tab:ch12_nbody_solar}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Dynamical Benchmark} & \textbf{$\mathbf{\Psi}_{\mathrm{mod}}$ / $\mathbf{M}_{4D}$ Result} & \textbf{Observational / GR Target} & \textbf{Status} \\
+\midrule
+SymPy 1PN EIH Euler--Lagrange check & Rel.\ diff.\ $\VFiveEihSympyErr$ & Exact EIH ($0$) & Verified \\
+Direct triple collision (4 bounces) & $a(0)\equiv 0$, $|\Delta E/E|=\VFiveTripleBounceDE$ & Newton diverges ($t_{\mathrm{coll}}<\infty$) & Singularity-free \\
+Smooth orbit softening ($\mu_{\mathrm{LW2}}$ vs.\ Plummer) & $\VFivePlummerGainLive\times$ live ($\VFivePlummerGainIR\times$ IR) & Matched $F_{\max}$ & Verified \\
+3D Sun--Earth--Moon de~Sitter & $\VFiveDeSitterPrec''/\mathrm{cy}$, $\eta_N = 0$ & $\VFiveDeSitterGR''/\mathrm{cy}$, $|\eta_N|<4\times 10^{-4}$ & Verified \\
+100-yr Mercury precession & $\VFiveMercuryPrec''/\mathrm{cy}$ ($\VFiveMercuryErrPct\%$) & $\VFiveMercuryGR''/\mathrm{cy}$ (MESSENGER) & Pass ($45$ orders safe) \\
+20,000-yr Earth Holocene (\texttt{8000~BCE}) & $e = \VFiveEarthHoloceneEcc$, end $|\Delta E/E| \le \VFiveSolarEndDE$ & Laskar La2004 ($<0.5\%$)~\cite{Laskar2004} & Verified \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Live 4,002-Star ESA Gaia~DR3 6D Milky Way Orbital Audit (\texorpdfstring{$\pm 500\,\mathrm{Myr}$}{+/- 500 Myr})}
+\label{sec:ch12_gaia_dr3_mw}
+
+To confront the infrared gravitational architecture of Version~\VFourVersion{} against genuine six-dimensional Galactic stellar kinematics without synthetic mocks, we queried the official ESA Gaia~DR3 TAP archive (\texttt{gaiadr3.gaia\_source}) for an unbiased, high-precision sample of $\VFiveGaiaNStars$ real 6D stars ($2{,}000$ Solar-neighborhood/disk stars, $1{,}500$ long-range $2\text{--}12.5\,\mathrm{kpc}$ giants, $500$ high-velocity halo/retrograde stars with speeds up to $468.7\,\mathrm{km\,s}^{-1}$, plus named benchmarks including Kapteyn's Star \texttt{4810594479418041856} and Barnard's Star \texttt{4472832130942575872}, spanning $R \in [5.49, 14.59]\,\mathrm{kpc}$) alongside the Sun. Transforming every star from ICRS to the GRAVITY~2019 / Bennett--Bovy~2019 right-handed Galactocentric frame ($R_\odot = 8.178\,\mathrm{kpc}$, $z_\odot = 20.8\,\mathrm{pc}$, $\mathbf{v}_\odot = (12.9, 245.6, 7.78)\,\mathrm{km\,s}^{-1}$) matches Gaia's published Galactic coordinates $(l, b)$ to maximum error $\VFiveGaiaLBErr$ across all $\VFiveGaiaNStars$ stars.
+
+All $4{,}003$ orbits were integrated both backward ($-500\,\mathrm{Myr}$) and forward ($+500\,\mathrm{Myr}$, $1.0\,\mathrm{Gyr}$ total span, $120\times 10^6$ fourth-order symplectic Yoshida steps at $\Delta t = 0.10\,\mathrm{Myr}$, median $|\Delta E/E| = \VFiveGaiaMedDE$, max $|\Delta L_z/L_z| = \VFiveGaiaMaxDLz$, exact round-trip reversibility $\VFiveGaiaRoundTrip\,\mathrm{kpc}$) across three gravitational potentials sharing the identical McMillan~2017~\cite{McMillan2017} Milky Way baryon budget ($M_b = 7.20\times 10^{10}\,M_\odot$ plus $\mu_{\mathrm{LW2}}$-regularized Sgr~A$^*$):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Model~1 (Pure Baryons, $\mathbf{\Psi}_{\mathrm{mod}}$ without dark halo):} Direct test of whether UV-regularized flat-space gravity alone can sustain the Milky Way.
+  \item \textbf{Model~2 (Canonical \texttt{UPD} + $\mathbf{\Psi}_{\mathrm{mod}}$, SIDM cored halo benchmark):} Same baryons plus the McMillan~2017 virial halo ($M_{200} = 1.30\times 10^{12}\,M_\odot$, $r_s = 19.83\,\mathrm{kpc}$) with gravothermal core radius $r_c = \VFiveGaiaRcKpc\,\mathrm{kpc}$ ($\sigma_T/m = \VFiveGaiaSigMW\,\mathrm{cm}^2\,\mathrm{g}^{-1}$ at $v_{\mathrm{eff}} = 124.7\,\mathrm{km\,s}^{-1}$, $\tau_{\mathrm{gt}} = 0.0678$, representative of the canonical \texttt{WP\_RG} + DR cored halo family). \emph{Scope disclosure:} this 6D Milky Way audit validates halo stability and tests cored SIDM against cuspy NFW, while remaining observationally degenerate with generic velocity-dependent SIDM models.
+  \item \textbf{Model~3 (Standard $\Lambda$CDM cuspy NFW, $r_c = 0$):} Identical baryons and $(M_{200}, r_s)$ with zero self-interaction core, providing an apples-to-apples core-vs.-cusp test.
+\end{enumerate}
+
+The live results (Table~\ref{tab:ch12_gaia_dr3_mw} and Figs.~\ref{fig:ch12_gaia_rot}--\ref{fig:ch12_gaia_orbits}) establish three quantitative conclusions:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Empirical necessity of the dark halo on live Gaia~DR3 stars:} Without the dark halo, $v_c(R_\odot)$ plunges to $\VFiveGaiaVcBar\,\mathrm{km\,s}^{-1}$ (far beneath the live Gaia~DR3 Jeans disk curve of $228.6\text{--}233.7\,\mathrm{km\,s}^{-1}$), $\VFiveGaiaUnboundBar/\VFiveGaiaNStars$ ($\VFiveGaiaUnboundPct\%$) of all real stars---including $\VFiveGaiaOuterPct\%$ of the outer disk ($R > 12\,\mathrm{kpc}$), $\VFiveGaiaHaloPct\%$ of halo stars, and Barnard's Star ($v_{\mathrm{tot}} = 282.7\,\mathrm{km\,s}^{-1}$)---become unbound ($E > 0$), $1{,}478$ stars escape past $50\,\mathrm{kpc}$ within $500\,\mathrm{Myr}$, disk median eccentricity blows up to $e = \VFiveGaiaEccBar$, and even the Sun is flung to $47.8\,\mathrm{kpc}$ ($e = 0.708$).
+  \item \textbf{Complete binding and solar realism in canonical \texttt{UPD}:} Model~2 keeps $100\%$ ($4{,}002/4{,}002$, $0.0\%$ unbound) of all real Gaia~DR3 stars bound, reproduces the live Gaia~DR3 rotation curve ($v_c(R_\odot) = \VFiveGaiaVcUpd\,\mathrm{km\,s}^{-1}$), maintains a cold circular thin disk ($e_{\mathrm{med}} = \VFiveGaiaEccUpd$), and tracks the Sun smoothly over $r \in [8.11, 9.95]\,\mathrm{kpc}$ ($T_{\mathrm{orb}} = \VFiveGaiaSunTMyr\,\mathrm{Myr}$, $2.005$ orbits in $500\,\mathrm{Myr}$, $z_{\max} = \VFiveGaiaSunZmaxPc\,\mathrm{pc}$, $T_z = \VFiveGaiaSunTzMyr\,\mathrm{Myr}$).
+  \item \textbf{Testable core-vs.-cusp precession signal for Gaia~DR4/DR5:} Across all $\VFiveGaiaPlungers$ real inner-plunging Gaia~DR3 halo stars ($r_{\mathrm{peri}} < 2.5\,\mathrm{kpc}$), the cored $r_c = \VFiveGaiaRcKpc\,\mathrm{kpc}$ ASIDM potential shifts orbital precession relative to cuspy NFW by a median $500\,\mathrm{Myr}$ separation of $\VFiveGaiaCoreCuspMed\,\mathrm{kpc}$ (90th percentile $\VFiveGaiaCoreCuspPninety\,\mathrm{kpc}$, azimuthal phase shift $8.46^\circ$ median / $103.9^\circ$ at p90); for Kapteyn's Star ($r_{\mathrm{peri}} = 0.83\,\mathrm{kpc}$), the separation reaches $\VFiveGaiaKapteynSep\,\mathrm{kpc}$ (Fig.~\ref{fig:ch12_gaia_orbits}(c)).
+\end{itemize}
+
+\begin{scopecomment}{Honest Boundary on Chaotic Softened Sub-Clusters}
+In an auxiliary $20\,\mathrm{Myr}$ self-gravitating $N$-body test of the $100$ nearest real Gaia~DR3 stars (minimum pair spacing $5.44\,\mathrm{pc}$, packet mass $10^4\,M_\odot$, softening $\sqrt{s_{\mathrm{eff}}} = 0.25\,\mathrm{pc}$ vs.\ matched-$F_{\max}$ Plummer $\varepsilon_P = 0.438\,\mathrm{pc}$), close chaotic encounters inside the softening core limit the $\mu_{\mathrm{LW2}}$ RMS advantage to $1.1\times$ ($0.808\,\mathrm{pc}$ vs.\ $0.879\,\mathrm{pc}$). Thus the $45{,}536\text{--}77{,}445\times$ superiority of $\mu_{\mathrm{LW2}}$ over Plummer applies specifically to smooth long-range orbital regimes ($r \gg \sqrt{s_{\mathrm{eff}}}$), not to chaotic close-encounter cores.
+\end{scopecomment}
+
+\begin{table}[!htbp]
+\centering
+\caption[Live 4,002-star ESA Gaia DR3 6D Milky Way 3D orbital comparison ($\pm 500\,\mathrm{Myr}$)]{Live $\VFiveGaiaNStars$-star ESA Gaia~DR3 6D Milky Way orbital audit ($\pm 500\,\mathrm{Myr}$, $120\times 10^6$ Yoshida-4 steps, ICRS $\to (l,b)$ error $\VFiveGaiaLBErr$).}
+\label{tab:ch12_gaia_dr3_mw}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Milky Way Observable (Live ESA Gaia~DR3)} & \textbf{Model~1: Pure Baryons} & \textbf{Model~2: UPD SIDM Core ($r_c = \VFiveGaiaRcKpc\,\mathrm{kpc}$)} & \textbf{Model~3: $\Lambda$CDM NFW} \\
+\midrule
+$v_c(R_\odot = 8.178\,\mathrm{kpc})$ (Gaia~DR3: $228.6\text{--}233.7\,\mathrm{km\,s}^{-1}$) & $\VFiveGaiaVcBar\,\mathrm{km\,s}^{-1}$ & $\VFiveGaiaVcUpd\,\mathrm{km\,s}^{-1}$ & $\VFiveGaiaVcNfw\,\mathrm{km\,s}^{-1}$ \\
+Derived dark halo core radius $r_c$ & --- & $\VFiveGaiaRcKpc\,\mathrm{kpc}$ (0 fit) & $0$ (cusp) \\
+Unbound real Gaia~DR3 stars ($E > 0$) & $\VFiveGaiaUnboundBar/\VFiveGaiaNStars$ ($\VFiveGaiaUnboundPct\%$) & $\mathbf{0/\VFiveGaiaNStars}$ ($\mathbf{0.0\%}$) & $0/\VFiveGaiaNStars$ ($0.0\%$) \\
+Outer disk ($R > 12\,\mathrm{kpc}$) unbound & $\VFiveGaiaOuterPct\%$ & $\mathbf{0.0\%}$ & $0.0\%$ \\
+Thin-disk median 1-Gyr eccentricity $e$ & $\VFiveGaiaEccBar$ & $\mathbf{\VFiveGaiaEccUpd}$ & $0.116$ \\
+Sun orbit ($r_{\mathrm{peri}}\text{--}r_{\mathrm{apo}}$, $T_{\mathrm{orb}}$, $T_z$) & $8.16\text{--}47.79\,\mathrm{kpc}$, $1193\,\mathrm{Myr}$ & $8.11\text{--}9.95\,\mathrm{kpc}$, $\VFiveGaiaSunTMyr / \VFiveGaiaSunTzMyr\,\mathrm{Myr}$ & $8.10\text{--}9.60\,\mathrm{kpc}$, $239\,\mathrm{Myr}$ \\
+Barnard's Star ($282.7\,\mathrm{km\,s}^{-1}$) & Unbound ($>84\,\mathrm{kpc}$) & Bound ($6.33\text{--}15.06\,\mathrm{kpc}$) & Bound \\
+Kapteyn's Star ($r_{\mathrm{peri}} = 0.83\,\mathrm{kpc}$) vs.\ NFW & $r_{\mathrm{apo}} = 8.46\,\mathrm{kpc}$ & $\Delta r_{500} = \VFiveGaiaKapteynSep\,\mathrm{kpc}$ & Reference \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fig_v5_gaia_dr3_rotation_and_escape.png}
+  \caption[Live ESA Gaia DR3 rotation curve and binding energy across 4,002 real 6D stars]{Live ESA Gaia~DR3 ($\VFiveGaiaNStars$ real 6D stars) Milky Way test: (a)~empirical Jeans disk rotation curve ($2{,}946$ disk stars) vs.\ the \texttt{UPD} cored SIDM Milky Way halo ($r_c = \VFiveGaiaRcKpc\,\mathrm{kpc}$; originally integrated at the pre-Sector-17C benchmark \texttt{WP3\_Born} and shared identically by canonical \texttt{WP\_RG} + DR of Section~\ref{sec:ch12_supertrace_wprg}), NFW, and pure baryons; (b)~specific orbital energy histogram exposing $\VFiveGaiaUnboundPct\%$ unbound escape without a dark halo vs.\ $0.0\%$ in \texttt{UPD}; (c)~Galactocentric footprint of all three Gaia~DR3 sub-samples; (d)~1-Gyr thin-disk eccentricity stability.}
+  \label{fig:ch12_gaia_rot}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fig_v5_gaia_dr3_3d_orbits_core_vs_cusp.png}
+  \caption[3D $\pm 500\,\mathrm{Myr}$ orbits of real Gaia DR3 stars and core-vs.-cusp precession]{Real ESA Gaia~DR3 3D orbits over $-500 \to +500\,\mathrm{Myr}$: (a)~Sun, Kapteyn's Star, and outer-disk giant in \texttt{UPD}; (b)~forward $+500\,\mathrm{Myr}$ drift/escape without a dark halo; (c)~core-vs.-cusp apsidal precession on Kapteyn's Star ($\Delta r_{500} = \VFiveGaiaKapteynSep\,\mathrm{kpc}$, $r_{\mathrm{peri}} = 0.83\,\mathrm{kpc}$); (d)~Sun's sinusoidal Galactic plane crossings ($z_{\max} = \VFiveGaiaSunZmaxPc\,\mathrm{pc}$, $T_z = \VFiveGaiaSunTzMyr\,\mathrm{Myr}$).}
+  \label{fig:ch12_gaia_orbits}
+\end{figure}
+
+% ==============================================================================
+\section{First-Principles Closures and Strict No-Go Bounds of Sectors~16--17C}
+\label{sec:ch12_sector16_closures}
+
+To reduce remaining calibrated parameters without hiding obstructions, Sectors~16--17C audit the dark sector, flavor normalization, vacuum energy, gauge induction, and two-loop Higgs naturalness directly from $\mathbf{\Psi}_{\mathrm{mod}}[\Sigma]$:
+
+\subsection{Supertrace Neutrality, RG-Unified \texttt{WP\_RG}, Overclosure No-Go of Bare \texttt{WP3\_Born}, and Dark Radiation}
+\label{sec:ch12_supertrace_wprg}
+
+\begin{theorem}[Exact Supertrace and Gravitational-Stiffness Neutrality of Minimal Dark $U(1)_d$]
+\label{thm:ch12_dark_neutrality}
+Inside $\mathbf{\Psi}_{\mathrm{mod}}[\Sigma]$ (where $A_1 = N_{\mathrm{Weyl}} + N_s - 4 N_v$ sets induced gravitational stiffness $\tilde{G} = 48$ and $-A_0 = N_F - N_B = +62$ stabilizes $\tau_* = \omega$), appending the minimal strictly decoupled ($\epsilon \equiv 0$) dark holonomy bundle $\mathcal{G}_{\mathrm{dark}} = U(1)_d$ ($N_v = 1$) with one dark Dirac fermion $V$ ($N_{\mathrm{Weyl}} = 2$, $4$ real fermionic DoF) and one complex dark Higgs $\phi_d$ ($N_s = 2$; $3$ massive vector $+$ $1$ radial Higgs $= 4$ real bosonic DoF) yields exact zero shift on both invariants (machine-checked with zero axioms in Lean~4 Theorem~\texttt{V5.16}):
+\begin{equation}
+  \Delta A_1 \;=\; 2 + 2 - 4(1) \;\equiv\; 0,
+  \qquad
+  \Delta(-A_0) \;=\; 4 - (3 + 1) \;\equiv\; 0,
+  \label{eq:ch12_dark_neutral}
+\end{equation}
+preserving $G = 48\,s_{\min} c_0^3/\hbar$ and $\tau_* = \omega$ identically. Conversely, pure non-Abelian dark $SU(2)_d$ ($N_v = 3 \implies A_1 = -11 < 0$) and $SU(3)_d$ ($N_v = 8 \implies A_1 = -31 < 0$) invert the sign of flat-space gravity (antigravity no-go).
+\end{theorem}
+
+Running $U(1)_d$ down at one loop ($b_d = \frac{4}{3} + \frac{1}{3} = \frac{5}{3}$, Lean~4 Theorem~\texttt{V5.17}) from the effective ultraviolet reference coupling $\alpha_{\mathrm{UV}}^{-1}(M_{\mathrm{UV}}) \approx 40.7$ (explicitly distinguished from the two-loop $D$-broken Pati--Salam value $\alpha_{\mathrm{GUT}}^{-1} = \VTwoThreePsTenCAlphaGut$ at $M_{\mathrm{GUT}} = 10^{\VTwoThreePsTenCLogMgut}\,\mathrm{GeV}$ in the optional GUT comparison of Section~\ref{sec:sa_so10_closure}) excludes perturbative \texttt{WP3\_Born} at unit dark charge ($Q_d = 1$ requires $Q_d = 0.136$) and isolates the canonical RG-unified benchmark \texttt{WP\_RG}: $\alpha_d^{\mathrm{RG}} = \VFiveWpRgAlphaD$ at $m_V = \VFiveWpRgMvGeV\,\mathrm{GeV}$ (calibrated asymmetry benchmark $\eta_V/\eta_B = 1/16$, corresponding in the optional $SO(10)$ comparison to one dark charge per $\mathbf{16}$-spinor) and $m_{\mathrm{med}} = 8.0\text{--}\VFiveWpRgMmedMeV\,\mathrm{MeV}$. Across all $149$ live SPARC galaxies, \texttt{WP\_RG} achieves gravothermal RAR scatter $\VFiveWpRgSparcDex\,\mathrm{dex}$ (dwarfs $\VFiveWpRgDwarfDex\,\mathrm{dex}$), outperforming both \texttt{WP3\_Born} ($\VFourSparcGtRar\,\mathrm{dex}$) and NFW ($\VFourSparcNfwRar\,\mathrm{dex}$), while clearing relaxed clusters ($\sigma_T/m(1000) = \VFiveWpRgSigCluster\,\mathrm{cm}^2\,\mathrm{g}^{-1} \ll 0.10$), Bullet Cluster ($\VFiveWpRgSigBullet\,\mathrm{cm}^2\,\mathrm{g}^{-1}$), LZ~2024 ($\epsilon \equiv 0$), and CMB annihilation (symmetric residual $\VFiveWpRgSymRes$, $99.65\%$ pure ADM; Table~\ref{tab:ch12_wprg_compare}).
+
+Crucially, however, the cosmological relic audit of \textbf{Sector~17C} proves a strict \emph{overclosure no-go} for any strictly closed ($\epsilon \equiv 0$) dark sector lacking a massless decay channel: stable dark mediators $A'_d$ ($10\,\mathrm{MeV}$, $\Omega_{A'} h^2 = 3{,}853$) and the conformal radial dark scalon $\phi_d$ ($0.922\,\mathrm{MeV}$, $\Omega_{\phi_d} h^2 = 631.5$ even after $3\to 2$ cannibalization at $x_f = 15$) catastrophically overclose the Universe, excluding bare closed \texttt{WP3\_Born} without dark radiation. Appending the massless supertrace-neutral dark-radiation multiplet $\mathrm{DR} = U(1)_{\mathrm{rad}} + \nu_d + \chi_d$ ($\Delta A_1 \equiv \Delta(-A_0) \equiv 0$) eliminates overclosure identically via fast decay $A'_d, \phi_d \to \mathrm{DR}$, rules out symmetric post-inflationary reheating ($\xi_{\mathrm{reh}} = 1 \Rightarrow \Delta N_{\mathrm{eff}} = 0.5060 > 0.28$), and predicts asymmetric $R^2$-scalaron reheating $\xi_{\mathrm{reh}} < 0.863$ with a CMB-S4-testable signal $\Delta N_{\mathrm{eff}} = 0.0316\text{--}0.1215$ ($4.05\sigma$ at $\xi_{\mathrm{reh}} = 0.70$).
+
+\begin{table}[!htbp]
+\centering
+\caption[Head-to-head comparison of canonical \texttt{WP\_RG} + DR vs.\ excluded closed \texttt{WP3\_Born} and NFW on live SPARC and clusters]{Comparison of the canonical supertrace-neutral dark sector \texttt{WP\_RG} + DR against bare closed \texttt{WP3\_Born} (excluded by Sector~17C overclosure without DR) and $\Lambda$CDM NFW across 149 live SPARC galaxies and cluster limits.}
+\label{tab:ch12_wprg_compare}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Dark Sector Benchmark} & \textbf{$(m_V,\, m_{\mathrm{med}},\, \alpha_d)$} & \textbf{SPARC 149 RAR} & \textbf{Dwarfs RMS} & \textbf{$\sigma_T/m\,(1000)$} & \textbf{Bullet $\sigma_T/m$} & \textbf{Free Params} \\
+\midrule
+\textbf{\texttt{WP\_RG} + DR (canonical)} & $(\VFiveWpRgMvGeV\,\mathrm{GeV},\,\VFiveWpRgMmedMeV\,\mathrm{MeV},\,\VFiveWpRgAlphaD^{\mathrm{RG}})$ & $\mathbf{\VFiveWpRgSparcDex\,\mathrm{dex}}$ & $\mathbf{\VFiveWpRgDwarfDex}$ & $\VFiveWpRgSigCluster\,\mathrm{cm}^2/\mathrm{g}$ & $\VFiveWpRgSigBullet$ & $2$ ($m_V, m_{\mathrm{med}}$) \\
+\texttt{WP3\_Born} (no DR, excl.\ 17C) & $(8.0\,\mathrm{GeV},\,7.0\,\mathrm{MeV},\,3.5\times 10^{-4})$ & $\VFourSparcGtRar\,\mathrm{dex}$ & $\VFourSparcGtDwarfRms$ & $\VFourSigTThousand\,\mathrm{cm}^2/\mathrm{g}$ & $\VFourSigTBullet$ & $3\text{--}4$ (overcloses) \\
+$\Lambda$CDM Cuspy NFW & Collisionless ($\sigma_T/m \equiv 0$) & $\VFourSparcNfwRar\,\mathrm{dex}$ & $0.233$ & $0$ & $0$ & $0$ (cusp tension) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Modular \texorpdfstring{$A_4$}{A\_4} Audit, \texorpdfstring{$I_{\mathrm{vac}} = 1/4$}{I\_vac = 1/4}, Induced-\texorpdfstring{$\alpha_{\mathrm{GUT}}$}{alpha\_GUT} No-Go, and Exact 2-Loop \texorpdfstring{$\mathbf{M}_{4D}$}{M\_4D} Higgs Threshold}
+\label{sec:ch12_a4_and_lambda}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{Zero-free-$a_i$ K\"ahler hierarchy vs.\ Same-Prefactor CKM Alignment Theorem:} Evaluating the exact $w_{\mathrm{LW2}}$ proper-time moments $(M_2, M_4, M_6) = (1/4, 3/4, 5/2)$ and canonical K\"ahler normalization $(2\,\mathrm{Im}\,\omega)^{-k/2} = (1, 1/\sqrt{3}, 1/3)$ at $\tau_* = \omega$ with \emph{zero} free $a_i$ reproduces all four quark mass ratios across six decades to $\mathrm{RMS} = \VFiveAFourKahlerRms\,\mathrm{dex}$ ($|u| = 0.01024$). However, exact same-prefactor alignment ($a_{u,i} \equiv a_{d,i}$, Lean~4 Theorem~\texttt{V5.19}) collapses $V_{\mathrm{CKM}}$ ($J_{\mathrm{CP}} = 2.46\times 10^{-14}$). In the optional GUT comparison, activating discrete $SO(10)$/Georgi--Jarlskog Clebsch--Gordan integers $\{1/3, 1, 3\}$ and a single $\mathbb{Z}_3$ phase $-120^\circ$ (zero continuous $a_i$) cuts the 8-observable quark+CKM error threefold to $\VFiveAFourCgRms\,\mathrm{dex}$ ($m_d/m_b$ to $2.4\%$, $V_{ub} = 0.00304$, $J_{\mathrm{CP}} = 5.17\times 10^{-6}$). Reaching $1\%$ precision strictly requires non-holomorphic K\"ahler-metric corrections $K_{I\bar{J}}(\tau,\bar\tau)$~\cite{ChenRamosRatz2019}.
+  \item \textbf{UV-finite one-loop vacuum integral ($I_{\mathrm{vac}} \equiv 1/4$) and unimodular decoupling:} Integrating the one-loop $w_{\mathrm{LW2}}$ Schwinger vacuum density yields the exact closed form (checked numerically to $\VFiveIvacErr$ and in Lean~4 Theorem~\texttt{V5.18}):
+  \begin{equation}
+    I_{\mathrm{vac}} = \int_0^\infty \frac{1 - \cos u - \frac{1}{2}u\sin u}{u^3}\,\mathrm{d}u \equiv \VFiveIvacExact,
+    \quad
+    \rho_{\mathrm{vac}}^{\mathrm{1-loop}} = \frac{62}{32\pi^2 s_{\min}^2}\cdot\frac{1}{4} = \frac{1116}{\pi^2}\,M_{\mathrm{Pl}}^4 = +\VFiveRhoVacOneLoop\,M_{\mathrm{Pl}}^4.
+    \label{eq:ch12_ivac_exact}
+  \end{equation}
+  Because $-A_0^{\mathrm{SM}} = +62 \neq 0$ (required to stabilize $\tau_* = \omega$), Eq.~\eqref{eq:ch12_ivac_exact} remains $125$ orders above $\rho_\Lambda^{\mathrm{obs}} = 1.20\times 10^{-123}\,M_{\mathrm{Pl}}^4$, proving that UV finiteness alone does not explain $\Lambda$. Instead, unimodular volume preservation ($\det(\delta_{ij} + h_{ij}) = 1$) decouples the $+\VFiveRhoVacOneLoop\,M_{\mathrm{Pl}}^4$ constant from gravitating, while the infrared Hubble 4-volume Sorkin fluctuation scale~\cite{Sorkin1997} $(\ell_P/R_H)^2 = \VFiveSorkinScale\,M_{\mathrm{Pl}}^4$ matches the observed magnitude within $\VFiveSorkinRatio\times$ (leaving the exact fraction $\Omega_\Lambda = 0.7000$ independent of cosmic age $t_0$ honestly \texttt{[OPEN]}).
+  \item \textbf{Pure-induced non-Abelian gauge-field no-go (Sector~17A):} The exact $a_2$ heat-kernel integral with weight $w_{\mathrm{LW2}}$ evaluates to $I_2(\epsilon) = \frac{1}{2}\ln(1+\epsilon^{-2}) - \frac{1}{2}(1+\epsilon^2)^{-1}$ (verified to $3.46\times 10^{-12}$). Across the entire physical window $3 \le N_g \le 8$ (attractive gravity $A_1 > 0$ and QCD confinement $b_3 < 0$), setting $g_{\mathrm{bare}}^{-2} = 0$ induces wrong-sign (ghost) kinetic terms for $SU(2)_L$ ($\alpha_2^{-1} = -20.72$) and $SU(3)_c$ ($\alpha_3^{-1} = -45.81$), while generating only $45.5\%$ of the observed $U(1)_Y$ coupling $\alpha_1^{-1}(M_Z)$ ($26.83$ vs.\ $59.02$). Minimal $SO(10)$ avoids a sub-$M_{\mathrm{UV}}$ Landau pole ($M_L = 10^{32.5}\,\mathrm{GeV}$), whereas a gravitational UV fixed point reproduces $\alpha_1^{-1}(M_{\mathrm{UV}}) = 31.91$ at natural one-loop strength $f_g = 1.614/(16\pi^2)$.
+  \item \textbf{Electroweak hierarchy $\tilde{v}_{\mathrm{EW}} = 2.911\times 10^{-18}$ and exact 2-loop $\mathbf{M}_{4D}$ sunset threshold (Sectors~17B--17C):} Two-loop SM running approaches simultaneous Veltman criticality ($C_{\mathrm{Velt}}(M_{\mathrm{UV}}) = 0$ at $m_t = 169.93\,\mathrm{GeV}$) and MPP ($\lambda(M_{\mathrm{UV}}) = 0 \Rightarrow m_H = 128.87\,\mathrm{GeV}$), and conformal Coleman--Weinberg symmetry breaking in \texttt{WP\_RG} $U(1)_d$ ($\lambda_\phi(M_{\mathrm{UV}}) = 0.1030 \approx g_{\mathrm{UV}}^2/3 \Rightarrow v_d = 20.3\,\mathrm{MeV}, m_{\mathrm{med}} = 10\,\mathrm{MeV}$) and $\mathrm{SM} + U(1)_{B-L}$ ($\lambda_\Phi(M_{\mathrm{UV}}) = 0.1158 \Rightarrow v_{B-L} = 10\,\mathrm{TeV} \to v_{\mathrm{EW}} = 246.2\,\mathrm{GeV}$) dynamically generates hierarchies of $10^{-18}\text{--}10^{-22}$ from $\mathcal{O}(0.1)$ dimensionless couplings (logarithmic sensitivity $72.4$). However, direct 4D hyperspherical evaluation of the exact two-loop sunset integral for the $\mathbf{M}_{4D}$ propagator yields a strictly positive value $J_2^{\mathrm{sun}} = +3.71775\times 10^{-5}\,M_{\mathrm{UV}}^2 = +0.92708\,M_{\mathrm{UV}}^2/(16\pi^2)^2$ ($S^3$ quadrature test to $5.55\times 10^{-17}$, convergence $5.0\times 10^{-5}$), generating uncanceled two-loop Higgs mass thresholds $\delta m_H^{(2)} = 3.724\times 10^{17}\,\mathrm{GeV}$ (double tadpole $1.505\times 10^{18}\,\mathrm{GeV}$). Thus the ghost-free $\mathbf{M}_{4D}$ kernel guarantees UV finiteness and $\mathrm{Im}\,\mathcal{I}_{\mathbf{\Psi}} \equiv 0$, but does \emph{not} resolve radiative naturalness of $\tilde{v}_{\mathrm{EW}}$, which remains honestly open.
+\end{enumerate}
+
+% ==============================================================================
+\section{Upgraded Lean~4.36.0 Formal Verification Ledger and Open Frontiers}
+\label{sec:ch12_lean4_v5}
+
+All algebraic identities and rational numerical thresholds across Sections~\ref{sec:ch12_canonical_ontology}--\ref{sec:ch12_sector16_closures} have been formalized and live-executed in pure Lean~4.36.0 (\texttt{import Std}, zero \texttt{sorry}, zero warnings, zero custom axioms; Table~\ref{tab:ch12_lean4_v5}), expanding this chapter's monograph verification suite to $\mathbf{\VFiveLeanUnivThms}$ universal ordered-field theorems and $\mathbf{\VFiveLeanChecks}$ exact rational threshold checks across $11$ canonical JSON datasets (\texttt{ALL\_PASSED = true}, combined with the $42$ core and archived JSON registries of Chapters~1--11 in Appendix~\ref{app:sec_lean4} for a treatise-wide total of $53$ JSON datasets; the Sectors~17A--17C no-go bounds and two-loop sunset threshold are separately verified in the companion dimensionless-functional Lean~4 suite \texttt{DimensionlessPsiMod\_Formal\_Proofs.lean} / \texttt{Ledger.lean}: $8$ additional theorems and $58$ checks, kept distinct from Table~\ref{tab:ch12_lean4_v5}). As disclosed in Appendix~\ref{app:sec_lean4}, Lean~4.36.0 checks algebraic identities and rational threshold inequalities on pre-computed Python JSON outputs and does \emph{not} re-execute floating-point ODE/PDE/CAMB/TOV integrators.
+
+\begin{table}[!htbp]
+\centering
+\caption[Upgraded Version 5.0.0 Lean 4.36.0 formal verification ledger (20 universal theorems, 137 rational checks)]{Live Lean~4.36.0 kernel verification ledger for Chapter~\ref{ch:v5_canonical_closures} (\texttt{ALL\_PASSED = true}, $0$ \texttt{sorry}, $0$ warnings, $0$ custom axioms; part of the treatise-wide $53$-JSON accounting with Appendix~\ref{app:sec_lean4}).}
+\label{tab:ch12_lean4_v5}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.3cm}ccc>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Lean~4.36.0 Module} & \textbf{Decls} & \textbf{Zero-Ax.} & \textbf{Checks} & \textbf{Certified Scope} \\
+\midrule
+{\scriptsize\texttt{UPD\_v4\_0\_0\_AD090\_}\newline\texttt{Formal\_Proofs.lean}} & $12$ & $1$ & --- & Exact IR GR, Sen $+106/45$, $SO(4)$, OS2, Yukawa SIDM, portal no-go, QGEM, KBC/$S_8$ \\
+{\scriptsize\texttt{UPD\_v4\_0\_0\_AD090\_}\newline\texttt{Ledger.lean}} & $9$ & $8$ & $88$ & Core live JSON rational threshold checks \\
+{\scriptsize\texttt{UPD\_v5\_0\_0\_Canonical\_}\newline\texttt{Formal\_Proofs.lean}} & $\mathbf{8}$ & $\mathbf{1}$ & --- & \textbf{\texttt{V5.13}--\texttt{V5.20}:} $\mathbf{M}_{4D}$ isotropy, $s_{\min}=\ell_P^2/48$, BH saturation \texttt{V5.15}, $\Delta A_1=\Delta A_0=0$, $U(1)_d$ RG, $I_{\mathrm{vac}}=1/4$, $A_4$ CKM alignment, Gaia binding \\
+{\scriptsize\texttt{UPD\_v5\_0\_0\_Canonical\_}\newline\texttt{Ledger.lean}} & $\mathbf{4}$ & $\mathbf{4}$ & $\mathbf{49}$ & \textbf{Canonical live JSON ledgers:} Sector~10 ($\mathbf{M}_{4D}$), Sectors~13--15 (20-kyr Solar System), 4,002-star Gaia~DR3, Sector~16 (\texttt{WP\_RG}, $A_4$, $\Lambda$) \\
+\midrule
+\textbf{Chapter~12 Suite} & $\mathbf{\VFiveLeanTotalDecls}$ & $\mathbf{\VFiveLeanZeroAxDecls}$ & $\mathbf{\VFiveLeanChecks}$ & \textbf{11 canonical JSONs (+ 42 Chs.~1--11 = 53 total), \texttt{ALL\_PASSED = true}} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Four well-defined mathematical frontiers remain explicitly open for future investigation: (1)~a non-perturbative Lorentzian $SO(3,1)$ causal-sprinkling measure~\cite{BombelliHensonSorkin2009}; (2)~a non-perturbative FRG determination of the gravitational anomalous dimension $f_g$ anchoring $\alpha_{\mathrm{UV}}$; (3)~first-principles derivation and radiative protection of the electroweak and dark symmetry-breaking hierarchies ($\tilde{v}_{\mathrm{EW}} = 2.911\times 10^{-18}$, $m_V \approx 80.5\,\mathrm{GeV}$, $m_{\mathrm{med}} \approx 10\,\mathrm{MeV}$) against the two-loop threshold $\delta m_H^{(2)} = 3.724\times 10^{17}\,\mathrm{GeV}$, plus non-holomorphic K\"ahler-metric corrections for $1\%$ modular $A_4$ accuracy; and (4)~first-principles determination of the exact dark-energy fraction $\Omega_\Lambda = 0.7000$ independent of cosmic age $t_0$.
+\FloatBarrier
