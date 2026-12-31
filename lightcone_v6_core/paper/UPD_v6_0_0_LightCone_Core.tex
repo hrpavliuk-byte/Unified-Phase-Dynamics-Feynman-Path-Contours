@@ -1,0 +1,575 @@
+% ==============================================================================
+% UNIFIED PHASE DYNAMICS OF LIGHT-CONE FEYNMAN PATH CONTOURS (VERSION 6.0.0)
+% Core Theoretical Architecture Paper (English Master, Standalone LaTeX)
+%
+% Supersedes the v5.0.0 pure-Sakharov G_bare^{-1}=0 / N_G=48 / A_1=+1 closure
+% (Zenodo 10.5281/zenodo.25587748) with:
+%   1. Light-cone path-density kinematics (C(x), g_{0i}, h_{ij}),
+%   2. Intrinsic bare light-cone channel stiffness 1/G_bare > 0,
+%   3. Geometric bare-vacuum decoupling on null vectors (g_{ab} k^a k^b = 0),
+%   4. Zero-fine-tuning 1-loop naturalness window (M_UV ~ 3.0-4.5 M_Pl),
+%   5. Independent effective M_4D / G_LW^(2) UV regularization.
+% ==============================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newsavebox{\updbox}
+
+\newenvironment{keyresult}[1]{%
+  \par\medskip\noindent
+  \begin{lrbox}{\updbox}%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
+      \textbf{#1}\par\smallskip\small
+}{%
+    \end{minipage}%
+  \end{lrbox}%
+  \fcolorbox{blue!40!black}{blue!4!white}{\usebox{\updbox}}%
+  \par\medskip
+}
+
+\newenvironment{scopecomment}[1]{%
+  \par\medskip\noindent
+  \begin{lrbox}{\updbox}%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
+      \textbf{Scope \& Epistemic Boundary --- #1}\par\smallskip\small
+}{%
+    \end{minipage}%
+  \end{lrbox}%
+  \fcolorbox{gray!60!black}{gray!6!white}{\usebox{\updbox}}%
+  \par\medskip
+}
+
+\title{\textbf{Unified Phase Dynamics of Light-Cone Feynman Path Contours (Version 6.0.0):}\\[4pt]
+\large Bare Light-Cone Channel Stiffness, Path-Density Metric Architecture $(C, g_{0i}, h_{ij})$,\\
+Elimination of the $N_G = 48$ / $A_1 = +1$ Fine-Tuning, and Independent $\mathbf{M}_{4D}$ Ultraviolet Regularization}
+
+\author{Hryhorii Pavliuk (H.~Pavliuk)\\
+\small Independent Researcher $\cdot$ ORCID: \href{https://orcid.org/0009-0000-0899-3463}{0009-0000-0899-3463}\\
+\small Permanent Concept DOI: \href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001} $\cdot$ Supersedes v5.0.0 (\href{https://doi.org/10.5281/zenodo.25587748}{10.5281/zenodo.25587748})}
+
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present the Version~6.0.0 foundational revision of \emph{Unified Phase Dynamics of Feynman Path Contours} (UPD), surgically replacing the fragile one-loop pure-Sakharov closure ($G_{\mathrm{bare}}^{-1} \equiv 0$, $N_G \equiv \ell_P^2 / s_{\min} = 48$, $A_1^{\mathrm{tot}}(M_{\mathrm{UV}}) = +1$) of Version~5.0.0 with a structurally stable, two-scale \textbf{Light-Cone Path-Density and Bare-Stiffness Architecture}.
+First, we ground gravitational kinematics in the local light-cone structure ($g_{\mu\nu} k^\mu k^\nu = 0$) and Feynman path-occupancy modulation: around massive sources, increased path density simultaneously slows internal state-processing clocks ($d\tau_{\mathrm{eff}} = C\,dt$) and lengthens spatial traversal ($d\ell_{\mathrm{eff}} = C^{-1}\,d\mathbf{x}$). We prove symbolically and numerically that time dilation alone ($\gamma = 0$) recovers Newtonian free fall yet fails solar light deflection by an exact factor of two ($0.8756''$ vs.\ $1.7512''$) and underpredicts Mercury's perihelion advance ($14.33''\text{--}21.49''/\mathrm{cy}$ vs.\ $42.98''/\mathrm{cy}$), whereas dual light-cone scaling yields $c_{\mathrm{eff}} = C^2 c_0$, $\gamma_{\mathrm{PPN}} = \beta_{\mathrm{PPN}} = 1$, and exact weak-field General Relativity; passing transverse-traceless gravitational waves ($g_{00} \equiv -1$, $c_x / c_y = 1 - h + \mathcal{O}(h^2)$) independently demonstrate that full gravitational dynamics also requires directional frame-dragging ($g_{0i}$) and anisotropic quadrupole shear ($h_{ij}$).
+Second, by formulating gravitational dynamics on null bundles via the Raychaudhuri equation equipped with an intrinsic \emph{bare} light-cone channel stiffness $1/G_{\mathrm{bare}} > 0$ (equivalently realized at tree level by the $\sigma = +1$ MacDowell--Mansouri Cartan action), bare vacuum energy $-\rho_{\mathrm{vac}} g_{\mu\nu}$ decouples geometrically ($g_{\mu\nu} k^\mu k^\nu \equiv 0$) without an ad-hoc unimodular delta constraint, while the physical Newton constant obeys $M_{\mathrm{Pl,phys}}^2 = M_{\mathrm{Pl,bare}}^2 + (A_1^{\mathrm{tot}}/48)\,M_{\mathrm{UV}}^2$.
+Third, decoupling the rational double-quartic $\mathbf{M}_{4D}$ ultraviolet regulator $G_{\mathrm{LW}}^{(2)}(k) = [k^2(1 + s_{\min}^2 k^4)^2]^{-1}$ from the artificial integer $N_G = 48$ opens a wide zero-fine-tuning naturalness window $M_{\mathrm{UV}} \in [3.0, 4.5]\,M_{\mathrm{Pl}}$ (canonical anchor $M_{\mathrm{UV}} = 3.5\,M_{\mathrm{Pl}} = 4.273 \times 10^{19}\,\mathrm{GeV}$): for the minimal baseline $\mathrm{SM} + 3\nu_R + U(1)_{B-L} + \Phi_R$ at strictly minimal scalar couplings ($\xi_H = \xi_{\Phi_R} = 0$, $A_1 = +2$), gravity remains strictly attractive across the entire renormalization-group range $\xi_H \in [0, 1/6]$, non-Abelian dark gauge sectors ($SU(2)_d$, $SU(3)_d$) are freed from the v5.0.0 antigravity no-go, all-loop UV super-renormalizability ($\omega = 10 - 6L < 0$ for $L \ge 2$) and 1--2-loop optical-theorem unitarity remain intact, and the complex-pole scale stays shielded $5.29\times$ above regular black-hole saturation ($M_{\min}^{\mathrm{nl}} = 0.6618\,M_{\mathrm{Pl}}$) with sub-Planckian micro-acausality $\tau_{\mathrm{acausal}} = 0.404\,t_P$.
+All analytical identities and numerical bounds are independently certified by an accompanying Python/SymPy suite (residual $\le 9.3 \times 10^{-14}$) and a zero-axiom Lean~4.36.0 formal proof ledger (\texttt{0 sorry}, \texttt{0 warnings}, \texttt{0 custom axioms}).
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% ==============================================================================
+\section{Introduction: Diagnosis of the v5.0.0 \texorpdfstring{$N_G = 48$}{N\_G = 48} Bottleneck}
+\label{sec:intro}
+
+In Version~5.0.0 of \emph{Unified Phase Dynamics of Feynman Path Contours} (UPD, Zenodo record \texttt{10.5281/zenodo.25587748}~\cite{PavliukUPD500}), gravitation was formulated under a strict pure-Sakharov induction postulate~\cite{Sakharov1968}: zero bare Einstein--Hilbert stiffness ($G_{\mathrm{bare}}^{-1} \equiv 0$), a single dimensional proper-time area scale $s_{\min}$, and a double-quartic continuum ultraviolet regulator
+\begin{equation}
+  G_{\mathrm{LW}}^{(2)}(k) \;=\; \frac{F_{\mathrm{LW}}^{(2)}(k^2)}{k^2},
+  \qquad
+  F_{\mathrm{LW}}^{(2)}(k^2) \;=\; \frac{1}{\bigl(1 + s_{\min}^2 k^4\bigr)^2},
+  \label{eq:v6_glw2_intro}
+\end{equation}
+whose first Seeley--DeWitt Mellin moment evaluates to $I_1 = \int_0^\infty (1 + x^2)^{-2}\,dx = \pi/4$. Equating the one-loop Standard Model heat-kernel coefficient $a_1 = A_1 / 6$ directly to $(16\pi G)^{-1}$ produced the rigid relation
+\begin{equation}
+  \frac{\ell_P^2}{s_{\min}} \;=\; N_G \;=\; \frac{12\pi}{A_1^{\mathrm{tot}} I_1} \;=\; \frac{48}{A_1^{\mathrm{tot}}}.
+  \label{eq:v6_v5_ng}
+\end{equation}
+Fixing $A_1^{\mathrm{tot}}(M_{\mathrm{UV}}) = A_1^{\mathrm{SM}} = N_s + N_{\mathrm{Weyl}} - 4 N_v = 4 + 45 - 48 = +1$ yielded the integer multiplicity $N_G = \tilde{G} = 48$, $s_{\min} = \ell_P^2/48$, and $M_{\mathrm{UV}} = \sqrt{48}\,M_{\mathrm{Pl}} \approx 8.459 \times 10^{19}\,\mathrm{GeV}$.
+
+While visually economical, closer inspection exposes four structural vulnerabilities that stem directly from enforcing $G_{\mathrm{bare}}^{-1} \equiv 0$ and locking $N_G = 48$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Knife-edge sign-flip instability under renormalization-group (RG) running:} For the minimal Standard Model spectrum, $A_1(\xi_H) = 4(1 - 6\xi_H) + 45 - 48 = 1 - 24\xi_H$. Because the Higgs non-minimal curvature coupling $\xi_H(\mu)$ runs under RG evolution, any drift above $\xi_H = 1/24 \approx 0.0417$ flips $A_1 < 0$, inverting Newton's constant into ghost-ridden antigravity.
+  \item \textbf{Unnatural heavy-threshold fine-tuning:} Under Eq.~\eqref{eq:v6_glw2_intro}, heavy ultraviolet multiplets well below $M_{\mathrm{UV}}$ (such as right-handed neutrinos $\nu_R$ and the $U(1)_{B-L}$ breaking scalar $\Phi_R$) do not decouple from the induced-$G$ loop integral. Retaining $A_1^{\mathrm{tot}}(M_{\mathrm{UV}}) = +1$ in v5.0.0 required imposing an unexplained boundary matching condition $\Delta A_1^{\mathrm{heavy}}(M_{\mathrm{UV}}) = 0$---tuning $\xi_{\Phi_R}^* = 1/12$ in minimal $U(1)_{B-L}$ and triggering severe boundary sensitivity $|\partial A_1 / \partial \xi_0| \ge 792$ in $SO(10)$ embeddings---while simultaneously forcing the dark sector (\texttt{WP\_RG} + DR) to satisfy $\Delta A_1^{\mathrm{dark}} \equiv 0$ and banning pure non-Abelian dark gauge groups ($SU(2)_d$, $SU(3)_d$).
+  \item \textbf{Omission of the spin-2 self-loop:} Although the canonical action $S_{\mathrm{UPD}}$ contains a propagating dynamical spin-2 field whose loops are integrated at two loops (the Goroff--Sagnotti integral), the one-loop sum $A_1 = N_s + N_{\mathrm{Weyl}} - 4 N_v$ omits the gauge-fixed spin-2 metric and diffeomorphism-ghost loop contribution~\cite{ChristensenDuff1979}. Once included, the exact integer $48$ ceases to be invariant or gauge-independent.
+  \item \textbf{Conflation of gravitational kinematics with spin-counting:} Physically, weak-field gravitational attraction, universal free fall, and gravitational clock slowing arise from the modulation of local light-cone propagation and internal phase accumulation---not from a delicate cancellation $49 - 48 = +1$ among particle spins.
+\end{enumerate}
+
+The purpose of Version~6.0.0 is to separate what is physically robust in UPD from what was an artifact of $G_{\mathrm{bare}}^{-1} \equiv 0$. We rebuild the theoretical core on three cleaner pillars:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Pillar I (Section~\ref{sec:kinematics}):} Light-cone Feynman path-density kinematics $(C, g_{0i}, h_{ij})$, establishing precisely what scalar internal-clock slowing captures and why full relativistic gravity requires dual time-and-path scaling ($c_{\mathrm{eff}} = C^2 c_0$), directional flow ($g_{0i}$), and transverse-traceless shear ($h_{ij}$).
+  \item \textbf{Pillar II (Sections~\ref{sec:lightcone_dynamics}--\ref{sec:naturalness}):} Light-cone Raychaudhuri dynamics with an \emph{intrinsic bare channel stiffness} $1/G_{\mathrm{bare}} > 0$ (or equivalently the $\sigma = +1$ Cartan MacDowell--Mansouri tree-level term), giving geometric bare-vacuum decoupling ($g_{\mu\nu} k^\mu k^\nu \equiv 0$) and a broad zero-fine-tuning renormalization window $M_{\mathrm{UV}} \in [3.0, 4.5]\,M_{\mathrm{Pl}}$ free of $N_G = 48$ and $A_1 = +1$.
+  \item \textbf{Pillar III (Sections~\ref{sec:uv_m4d}--\ref{sec:verification}):} Retention of the rational double-quartic $\mathbf{M}_{4D}$ operator $G_{\mathrm{LW}}^{(2)}(k)$ as an \emph{independent} effective ultraviolet regulator decoupled from $N_G = 48$, preserving all-loop UV finiteness ($L \ge 2$), regular pair potentials, and strong-field black-hole shielding while candidly preserving all mathematical scope boundaries (OS2 violation, $>2$-loop unitarity, Lorentzian light-cone measure).
+\end{itemize}
+
+% ==============================================================================
+\section{Light-Cone Path-Density Kinematics: Capacity \texorpdfstring{$C(x)$}{C(x)}, Frame Dragging \texorpdfstring{$g_{0i}$}{g\_0i}, and Shear \texorpdfstring{$h_{ij}$}{h\_ij}}
+\label{sec:kinematics}
+
+\subsection{Feynman Path-Phase Accumulation and Emergent Newtonian Attraction}
+
+Microscopically, massless gauge and chiral fermionic excitations propagate along the local null cone $ds^2 = g_{\mu\nu}(x)\,dx^\mu dx^\nu = 0$. Massive particles of rest mass $m$ acquire nonzero proper time $d\tau > 0$ through repeated chiral/internal transitions (analogous to Feynman's checkerboard zigzag~\cite{FeynmanHibbs1965} and Higgs/QCD mass generation), accumulating an internal quantum phase along any timelike worldline $\gamma$:
+\begin{equation}
+  \varphi[\gamma] \;=\; -\frac{m c_0^2}{\hbar}\int_\gamma d\tau.
+  \label{eq:v6_phase}
+\end{equation}
+In the path-density interpretation of gravitation, localized matter-energy raises the local occupancy of Feynman path channels in its neighborhood, slowing the rate at which any probe system processes its internal quantum state relative to an asymptotic clock at spatial infinity. Denote the resulting dimensionless local \emph{path-processing capacity} by $C(\mathbf{r}) \in (0, 1]$, with $C(\mathbf{r}) \to 1$ as $|\mathbf{r}| \to \infty$ and
+\begin{equation}
+  d\tau_{\mathrm{eff}} \;=\; C(\mathbf{r})\,dt,
+  \qquad
+  C(\mathbf{r}) \;=\; 1 + \frac{\Phi(\mathbf{r})}{c_0^2} + \mathcal{O}\!\left(\frac{\Phi^2}{c_0^4}\right),
+  \qquad
+  \Phi(\mathbf{r}) \;=\; -\frac{G M}{r} < 0.
+  \label{eq:v6_capacity}
+\end{equation}
+
+For any slow massive probe ($v = |d\mathbf{x}/dt| \ll c_0$), expanding the proper-time phase~\eqref{eq:v6_phase} yields
+\begin{equation}
+  \varphi[\gamma]
+  \;=\; -\frac{m c_0^2}{\hbar}\int dt\; C(\mathbf{r})\sqrt{1 - \frac{v^2}{c_{\mathrm{eff}}^2}}
+  \;\approx\; \frac{1}{\hbar}\int dt\left(-m c_0^2 - m \Phi(\mathbf{r}) + \frac{1}{2}m v^2\right).
+  \label{eq:v6_newton_phase}
+\end{equation}
+Constructive interference of neighboring Feynman paths ($\delta\varphi[\gamma] = 0$) immediately produces the Newtonian equation of motion,
+\begin{equation}
+  \frac{d^2\mathbf{r}}{dt^2} \;=\; -c_0^2\,\nabla C(\mathbf{r}) \;=\; -\nabla\Phi(\mathbf{r}) \;=\; -\frac{G M}{r^2}\,\hat{\mathbf{r}}.
+  \label{eq:v6_newton_eom}
+\end{equation}
+Crucially, two fundamental features emerge directly from Eq.~\eqref{eq:v6_newton_eom} with \emph{zero} appeal to spin-counting supertraces:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Refractive attraction:} Wavepackets bend toward regions of higher path occupancy (lower $C(\mathbf{r})$, slower internal clock rate), in direct analogy with optical refraction toward higher refractive index.
+  \item \textbf{Automatic Weak Equivalence Principle (WEP):} Because $C(\mathbf{r})$ rescales the internal processing rate universally, the mass $m$ cancels identically between the inertial term $\frac{1}{2}mv^2$ and the potential term $-m\Phi(\mathbf{r})$, guaranteeing composition-independent free fall.
+\end{enumerate}
+
+\subsection{Why Time Dilation Alone Fails by a Factor of Two: Dual Light-Cone Scaling (\texorpdfstring{$c_{\mathrm{eff}} = C^2 c_0$}{c\_eff = C\^{}2 c\_0})}
+
+A critical empirical boundary separates naive scalar time-dilation models from relativistic gravitation. Consider a light ray ($ds^2 = 0$) traversing a static spherically symmetric potential $\Phi(r) = -GM/r$ ($u \equiv GM / (c_0^2 r) > 0$):
+
+\begin{proposition}[Factor-of-Two Deflection Obstruction and Dual Path-Density Scaling]
+\label{prop:v6_deflection_doubling}
+Compare two weak-field metrics sharing the identical gravitational clock rate $d\tau_{\mathrm{eff}} = C(r)\,dt$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Time dilation only (flat spatial rulers, $d\ell_{\mathrm{eff}} = d\mathbf{x}$, $\gamma_{\mathrm{PPN}} = 0$):}
+  \begin{equation}
+    ds^2 \;=\; -C(r)^2 c_0^2 dt^2 + d\mathbf{x}^2 \;=\; 0
+    \quad\Longrightarrow\quad
+    c_{\mathrm{eff}}(r) \;=\; \left|\frac{d\mathbf{x}}{dt}\right| \;=\; C(r)\,c_0 \;\approx\; c_0(1 - u).
+    \label{eq:v6_time_only}
+  \end{equation}
+  Applying Fermat's stationary-phase principle $\delta \int n(r)\,ds = 0$ with $n(r) = c_0 / c_{\mathrm{eff}} \approx 1 + u$ yields a solar-limb deflection angle
+  \begin{equation}
+    \Delta\theta_{\mathrm{time\text{-}only}} \;=\; \frac{2 G M_\odot}{c_0^2 R_\odot} \;=\; 0.8756'',
+    \label{eq:v6_theta_half}
+  \end{equation}
+  reproducing Einstein's 1911 half-value and underpredicting both VLBI/Cassini observations ($1.7512''$, $\gamma_{\mathrm{PPN}} = 1 \pm 2.3\times 10^{-5}$) by an exact factor of $2$ and Mercury's perihelion advance ($14.33''/\mathrm{cy}$ for $\beta = 1$ or $21.49''/\mathrm{cy}$ for $C = 1 - u$, $\beta = 1/2$, versus the observed $42.98''/\mathrm{cy}$).
+  \item \textbf{Dual light-cone path-density scaling ($d\tau_{\mathrm{eff}} = C\,dt$ and $d\ell_{\mathrm{eff}} = C^{-1}\,d\mathbf{x}$, $\gamma_{\mathrm{PPN}} = 1$):} When elevated path density simultaneously slows local state processing by $C$ and lengthens spatial traversal by $C^{-1}$ (keeping the local invariant light speed fixed at $d\ell_{\mathrm{eff}}/d\tau_{\mathrm{eff}} \equiv c_0$ while preserving the 2D light-cone area scaling $d\tau_{\mathrm{eff}}\,d\ell_{\mathrm{eff}} = dt\,d\mathbf{x}$), the metric takes the isotropic form
+  \begin{equation}
+    ds^2 \;=\; -C(r)^2 c_0^2 dt^2 + C(r)^{-2} d\mathbf{x}^2 \;=\; 0
+    \quad\Longrightarrow\quad
+    c_{\mathrm{eff}}(r) \;=\; \left|\frac{d\mathbf{x}}{dt}\right| \;=\; C(r)^2 c_0 \;\approx\; c_0(1 - 2u).
+    \label{eq:v6_dual_scaling}
+  \end{equation}
+  The effective refractive index doubles to $n(r) = C(r)^{-2} \approx 1 + 2u$, yielding the exact 1PN General Relativistic solar deflection, Shapiro time delay, and Mercury perihelion advance:
+  \begin{equation}
+    \Delta\theta_{\mathrm{dual}} \;=\; \frac{4 G M_\odot}{c_0^2 R_\odot} \;=\; 1.7512'',
+    \qquad
+    \Delta\varpi_{\mathrm{Mercury}} \;=\; 42.9806''/\mathrm{cy}.
+    \label{eq:v6_theta_full}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[1PN vs.\ 2PN Precision: Exponential Capacity vs.\ Exact Isotropic Schwarzschild]
+\label{rem:v6_2pn_iso}
+Choosing the exponential capacity profile $C(r) = e^{-u} = e^{\Phi/c_0^2}$ in Eq.~\eqref{eq:v6_dual_scaling} gives $-g_{00} = e^{-2u} = 1 - 2u + 2u^2 - \frac{4}{3}u^3 + \dots$ and $g_{rr} = e^{2u} = 1 + 2u + 2u^2 + \frac{4}{3}u^3 + \dots$. Comparing against the exact isotropic Schwarzschild solution of Einstein's field equations,
+\begin{align}
+  -g_{00}^{\mathrm{iso}} &\;=\; \left(\frac{1 - u/2}{1 + u/2}\right)^2 \;=\; 1 - 2u + 2u^2 - \frac{3}{2}u^3 + \dots, \nonumber\\
+  g_{rr}^{\mathrm{iso}} &\;=\; \left(1 + \frac{u}{2}\right)^4 \;=\; 1 + 2u + \frac{3}{2}u^2 + \frac{1}{2}u^3 + \dots,
+  \label{eq:v6_iso_schwarz}
+\end{align}
+shows that the single-function ansatz $C = e^{-u}$ matches General Relativity \emph{identically} through $\mathcal{O}(u^2)$ in $g_{00}$ (exact $\beta_{\mathrm{PPN}} = 1$) and through $\mathcal{O}(u)$ in $g_{rr}$ (exact $\gamma_{\mathrm{PPN}} = 1$), differing only at 2PN spatial curvature ($\delta g_{rr}^{\mathrm{2PN}} = -\frac{1}{2}u^2$). Full nonlinear agreement at 2PN and beyond is enforced automatically once the metric obeys the light-cone Einstein equations derived in Section~\ref{sec:lightcone_dynamics}.
+\end{remark}
+
+\subsection{Why Full Relativistic Gravity Requires Frame Dragging (\texorpdfstring{$g_{0i}$}{g\_0i}) and Transverse Shear (\texorpdfstring{$h_{ij}$}{h\_ij})}
+
+Even with dual scaling $(C, C^{-1})$, an isotropic scalar capacity field $C(x)$ cannot represent the full gravitational field. Two direct observational phenomena require expanding the path-density geometry to all ten components of a symmetric tensor $g_{\mu\nu}$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Gravitomagnetic path flow ($g_{0i} = -N_i$):} A rotating source with angular momentum $\mathbf{J}$ induces an azimuthal asymmetry between prograde and retrograde null paths on the light cone, encoded by the shift vector $g_{0i} \propto (\mathbf{J}\times\mathbf{r})_i / r^3$ and confirmed by Gravity Probe~B and LAGEOS~\cite{Everitt2011}.
+  \item \textbf{Transverse-traceless gravitational waves ($h_{ij}$):} A plane gravitational wave propagating along the $z$-axis in transverse-traceless (TT) gauge carries the line element
+  \begin{equation}
+    ds^2 \;=\; -c_0^2 dt^2 + \bigl(1 + h(t - z/c_0)\bigr)\,dx^2 + \bigl(1 - h(t - z/c_0)\bigr)\,dy^2 + dz^2.
+    \label{eq:v6_ligo_tt}
+  \end{equation}
+  Here \textbf{local clocks do not slow down at all} ($g_{00} \equiv -1$), and the spatial volume element is preserved to linear order ($\det g_{ij} = 1 - h^2 = 1 + \mathcal{O}(h^2)$). Instead, the wave induces a pure spin-2 quadrupole anisotropy of the light cone between orthogonal transverse directions:
+  \begin{equation}
+    \frac{c_x}{c_y} \;=\; \sqrt{\frac{1 - h}{1 + h}} \;=\; 1 - h + \frac{1}{2}h^2 + \mathcal{O}(h^3).
+    \label{eq:v6_ligo_aniso}
+  \end{equation}
+  Laser interferometers (LIGO/Virgo/KAGRA) directly measure this pure spatial-path redistribution at constant clock rate, proving empirically that gravitational path modulation decomposes into three geometric sectors: isotropic capacity $C(x)$, directional flow $g_{0i}(x)$, and anisotropic transverse shear $h_{ij}(x)$.
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\caption{Empirical hierarchy of light-cone path-density metric sectors (all numerical values verified by \texttt{verify\_upd\_v6\_core.py}).}
+\label{tab:v6_metric_sectors}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Metric Sector} & \textbf{Physical Meaning} & \textbf{Empirical Test} & \textbf{Result / Requirement} \\
+\midrule
+Clock slowing only ($C$, $\gamma=0$) & Internal state processing slows ($d\tau = C\,dt$) & Free fall, GPS, Solar limb, Mercury & Newton + WEP pass; \textbf{fails} light ($0.8756''$) \& Mercury ($14.33\text{--}21.49''/\mathrm{cy}$). \\
+Dual scaling ($C$ \& $C^{-1}$, $\gamma=1$) & Slowed clocks + lengthened paths ($c_{\mathrm{eff}} = C^2 c_0$) & Cassini, VLBI, Mercury 1PN & \textbf{Passes:} exact $1.7512''$ ($2\times$ doubling) and $42.9806''/\mathrm{cy}$. \\
+Path flow ($g_{0i}$) & Co-/counter-rotating light-cone asymmetry & Gravity Probe~B, LAGEOS, GINGER & Reproduces Lense--Thirring frame dragging. \\
+Transverse shear ($h_{ij}$, spin-2) & Quadrupole light-cone anisotropy ($g_{00} \equiv -1$) & LIGO/Virgo/KAGRA, GW170817 & Explains $c_x/c_y = 1 - h + \mathcal{O}(h^2)$ at constant clock rate ($c_T \equiv c_0$). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Light-Cone Raychaudhuri Dynamics, Bare Channel Stiffness, and Automatic \texorpdfstring{$\Lambda$}{Lambda}-Decoupling}
+\label{sec:lightcone_dynamics}
+
+Kinematics tells us how test particles and light rays move once the metric $(C, g_{0i}, h_{ij})$ is given. To determine \emph{how matter sources the path-density profile} (why $1 - C \propto GM/r$ propagates across empty space with stiffness $1/G$), we turn directly to the geometry of null bundles on the light cone.
+
+\subsection{Hawking--Malament Reconstruction and Null-Bundle Focusing}
+
+By the Hawking--Malament theorem~\cite{HawkingKingMcCarthy1976,Malament1977}, the causal structure defined by all local light cones ($g_{\mu\nu} k^\mu k^\nu = 0$) uniquely determines the spacetime metric up to a single local conformal volume factor $\sqrt{-g}$ (9 of 10 metric components). Consider any affinely parametrized congruence of null Feynman rays with tangent vector $k^\mu = dx^\mu / d\lambda$ ($k_\mu k^\mu = 0$) sweeping out a local causal horizon (light-sheet) with two-dimensional transverse cross-sectional area element $\delta A$. The fractional rate of change of transverse area, $\theta \equiv \frac{1}{\delta A}\frac{d(\delta A)}{d\lambda}$, obeys the exact geometric Raychaudhuri equation:
+\begin{equation}
+  \frac{d\theta}{d\lambda} \;=\; -\frac{1}{2}\theta^2 - \sigma_{ab}\sigma^{ab} + \omega_{ab}\omega^{ab} - R_{\mu\nu} k^\mu k^\nu,
+  \label{eq:v6_raychaudhuri}
+\end{equation}
+where $\sigma_{ab}$ is the transverse-traceless spin-2 shear tensor of the light bundle and $\omega_{ab} = 0$ for hypersurface-orthogonal null generators.
+
+\subsection{Intrinsic Bare Light-Cone Channel Stiffness \texorpdfstring{$1/G_{\mathrm{bare}}$}{1/G\_bare} and Trace-Free Einstein Equations}
+
+Rather than attempting to conjure the gravitational stiffness $1/G$ out of zero bare coupling via a fragile one-loop spin cancellation ($G_{\mathrm{bare}}^{-1} = 0$, $A_1 = 49 - 48 = +1$), Version~6.0.0 posits an \textbf{intrinsic bare transverse channel density} on every local light-sheet:
+\begin{equation}
+  \eta_{\mathrm{bare}} \;\equiv\; \frac{c_0^3}{4 \hbar G_{\mathrm{bare}}} \;=\; \frac{\ln d_{\mathrm{ch}}}{a_{\perp,\mathrm{bare}}} \;>\; 0,
+  \label{eq:v6_eta_bare}
+\end{equation}
+representing the bare entropy (or quantum-channel capacity) per unit transverse light-cone area (with $d_{\mathrm{ch}} = 3$ recovering the $\mathbb{Z}_3$ horizon-channel area $a_{\perp} = 4\ln 3\,\ell_P^2$ of v5.0.0 as a physical bare area scale rather than an auxiliary multiple of $\ell_P^2/48$). After incorporating finite one-loop quantum entanglement/matter renormalization (Section~\ref{sec:naturalness}, Susskind--Uglum~\cite{SusskindUglum1994}), the dressed horizon entropy density becomes $\eta_{\mathrm{phys}} = c_0^3 / (4\hbar G_{\mathrm{phys}})$.
+
+Following Jacobson's local light-cone equilibrium derivation~\cite{Jacobson1995} (and Bousso's covariant light-sheet bound~\cite{Bousso1999}), choose a local Rindler causal horizon through any spacetime event $p$ with vanishing initial expansion and shear ($\theta|_p = \sigma_{ab}|_p = 0$). The heat flux across the null sheet is $\delta Q = \int T_{\mu\nu} k^\mu k^\nu (-\kappa\lambda)\,d\lambda\,dA$ at Unruh temperature $T = \hbar \kappa / (2\pi c_0 k_B)$, while integrating Eq.~\eqref{eq:v6_raychaudhuri} gives $\delta A = -\int R_{\mu\nu} k^\mu k^\nu \lambda\,d\lambda\,dA$. Enforcing the local Clausius relation $\delta S = \eta_{\mathrm{phys}}\,\delta A = \delta Q / T$ for \emph{every} null vector $k^\mu$ at every point $p$ yields
+\begin{equation}
+  R_{\mu\nu} k^\mu k^\nu \;=\; \frac{8\pi G_{\mathrm{phys}}}{c_0^4}\,T_{\mu\nu} k^\mu k^\nu
+  \qquad \forall\,k^\mu \text{ with } g_{\mu\nu} k^\mu k^\nu = 0.
+  \label{eq:v6_null_einstein}
+\end{equation}
+
+\begin{theorem}[Geometric Bare-Vacuum Decoupling on the Light Cone]
+\label{thm:v6_lambda_decoupling}
+Because $g_{\mu\nu} k^\mu k^\nu \equiv 0$ identically for every null generator $k^\mu$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item Any pure vacuum-energy shift $T_{\mu\nu} \mapsto T_{\mu\nu} - \rho_{\mathrm{vac}} g_{\mu\nu}$ leaves Eq.~\eqref{eq:v6_null_einstein} strictly invariant:
+  \begin{equation}
+    \bigl(T_{\mu\nu} - \rho_{\mathrm{vac}} g_{\mu\nu}\bigr) k^\mu k^\nu \;=\; T_{\mu\nu} k^\mu k^\nu.
+    \label{eq:v6_vac_null}
+  \end{equation}
+  \item Requiring Eq.~\eqref{eq:v6_null_einstein} to hold across the entire local light cone implies that $R_{\mu\nu} - \frac{8\pi G_{\mathrm{phys}}}{c_0^4} T_{\mu\nu} = f(x)\,g_{\mu\nu}$ for a scalar function $f(x)$; taking the trace eliminates $f(x)$ into the \textbf{trace-free Einstein equations}:
+  \begin{equation}
+    R_{\mu\nu} - \frac{1}{4} g_{\mu\nu} R \;=\; \frac{8\pi G_{\mathrm{phys}}}{c_0^4}\left(T_{\mu\nu} - \frac{1}{4} g_{\mu\nu} T\right).
+    \label{eq:v6_tracefree}
+  \end{equation}
+  \item Applying the contracted Bianchi identity $\nabla^\mu(R_{\mu\nu} - \frac{1}{2}g_{\mu\nu}R) \equiv 0$ together with covariant stress-energy conservation $\nabla^\mu T_{\mu\nu} = 0$ forces $\partial_\nu\bigl(R + \frac{8\pi G_{\mathrm{phys}}}{c_0^4} T\bigr) = 0$, recovering the full Einstein field equations with the cosmological constant $\Lambda$ appearing strictly as an \textbf{integration constant}, decoupled from bare loop zero-point energy $\rho_{\mathrm{vac}}^{\mathrm{1-loop}}$ without requiring an ad-hoc functional delta constraint $\delta(\det e - \omega_0)$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Covariant Tree-Level Realization: \texorpdfstring{$\sigma = +1$}{sigma = +1} MacDowell--Mansouri Cartan Action and Light-Cone Gauge}
+
+At the level of a covariant path-integral action, the intrinsic bare stiffness $1/G_{\mathrm{bare}} > 0$ is realized directly by promoting the $\sigma = +1$ de~Sitter Cartan connection $\mathbf{A}_\mu^{\mathrm{grav}} \in \mathfrak{so}(4,1)$ already established in Chapter~1 of v5.0.0~\cite{MacDowellMansouri1977,PavliukUPD500}:
+\begin{equation}
+  S_{\mathrm{bare}}^{\mathrm{MM}}
+  \;=\; \kappa_{\mathrm{MM}}\int d^4x\,\epsilon_{abcd}\,\epsilon^{\mu\nu\rho\sigma}\,F^{ab}{}_{\mu\nu} F^{cd}{}_{\rho\sigma}
+  \;=\; \kappa_{\mathrm{MM}}\int d^4x\left[\mathcal{G}_{\mathrm{GB}} - \frac{16}{r_0^2}\,e\,R(\omega) + \frac{96}{r_0^4}\,e\right],
+  \label{eq:v6_mm_bare}
+\end{equation}
+identifying the bare gravitational stiffness $(16\pi G_{\mathrm{bare}})^{-1} = 16\kappa_{\mathrm{MM}} / r_0^2$ (with two independent parameters: length scale and dimensionless coupling $\kappa_{\mathrm{MM}}$, matching the two-scale architecture below). Furthermore, in light-cone coordinates $x^\pm = (c_0 t \pm z)/\sqrt{2}$, $x_\perp = (x, y)$, solving the eight non-dynamical metric constraints algebraically reduces the path integral of $S_{\mathrm{bare}}$ to the two physical helicity-$\pm 2$ transverse shear polarizations $(h_+, h_\times)$~\cite{Goroff1986,Mandelstam1983}, confirming exact two-polarization spin-2 propagation ($c_T \equiv c_0$) with zero Faddeev--Popov ghosts in the infrared.
+
+% ==============================================================================
+\section{One-Loop Renormalization and the Zero-Fine-Tuning Naturalness Window}
+\label{sec:naturalness}
+
+\subsection{Exact Renormalization Relation Replacing \texorpdfstring{$N_G = 48$}{N\_G = 48}}
+
+Evaluating the one-loop heat-kernel effective action of matter, gauge, and gauge-fixed gravitational fluctuations regulated by the independent double-quartic $\mathbf{M}_{4D}$ form factor $F_{\mathrm{LW}}^{(2)}(k_E^2) = (1 + s_{\min}^2 k_E^4)^{-2}$ (with $M_{\mathrm{UV}} \equiv \hbar c_0 / \sqrt{s_{\min}}$ and $I_1 = \pi/4$, $I_0 = 1/2$) adds a finite renormalization shift to the bare stiffness:
+\begin{equation}
+  \frac{1}{G_{\mathrm{phys}}}
+  \;=\; \frac{1}{G_{\mathrm{bare}}} + \frac{A_1^{\mathrm{tot}} I_1}{12\pi\,s_{\min}}
+  \quad\Longleftrightarrow\quad
+  M_{\mathrm{Pl,phys}}^2 \;=\; M_{\mathrm{Pl,bare}}^2 + \frac{A_1^{\mathrm{tot}}}{48}\,M_{\mathrm{UV}}^2,
+  \label{eq:v6_renorm}
+\end{equation}
+where
+\begin{equation}
+  A_1^{\mathrm{tot}} \;=\; \sum_{\text{scalars}} (1 - 6\xi_i) + N_{\mathrm{Weyl}} - 4 N_v + A_1^{\mathrm{grav}}(\alpha_{\mathrm{gauge}}).
+  \label{eq:v6_a1_tot}
+\end{equation}
+Equation~\eqref{eq:v6_renorm} marks the decisive architectural departure from Version~5.0.0:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item The factor $1/48 = I_1 / (12\pi)$ is no longer a magic integer locking $s_{\min}$ to $\ell_P^2 / 48$; it is merely the ordinary one-loop suppression coefficient of the chosen regulator $F_{\mathrm{LW}}^{(2)}$ (scaling cleanly as $I_1 / (12\pi)$ for any other regulator).
+  \item The gauge-fixed spin-2 graviton loop $A_1^{\mathrm{grav}}$ is accommodated consistently by absorbing its finite scheme-dependent contribution into $M_{\mathrm{Pl,bare}}^2$, just as in standard higher-derivative quantum gravity~\cite{Stelle1977,Anselmi2017}.
+  \item The UV cutoff scale $M_{\mathrm{UV}} \equiv \kappa_{\mathrm{UV}} M_{\mathrm{Pl,phys}}$ is an \textbf{independent physical parameter}, decoupled from particle-counting cancellations.
+\end{itemize}
+
+\subsection{Zero-Fine-Tuning Naturalness Window, RG Stability, and Abolition of the Dark Antigravity No-Go}
+
+Define the dimensionless cutoff ratio $\kappa_{\mathrm{UV}} \equiv M_{\mathrm{UV}} / M_{\mathrm{Pl,phys}}$. Two physical requirements bound $\kappa_{\mathrm{UV}}$ from above and below without fine-tuning:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Lower bound (strong-field regular BH shielding):} Nonlinear black-hole core saturation forms at $M_{\min}^{\mathrm{nl}} = 0.6618\,M_{\mathrm{Pl,phys}}$ (Chapter~8 / Chapter~12 of~\cite{PavliukUPD500}). Keeping the complex-pole scale $M_{\mathrm{UV}}$ safely above nonlinear collapse saturation and keeping the micro-acausal precursor $\tau_{\mathrm{acausal}} = \sqrt{2}\,t_P / \kappa_{\mathrm{UV}}$ strictly sub-Planckian requires $\kappa_{\mathrm{UV}} \gtrsim 3.0$.
+  \item \textbf{Upper bound (zero radiative fine-tuning):} Requiring the bare stiffness $M_{\mathrm{Pl,bare}}^2 > 0$ to remain positive without cancelling a much larger one-loop shift demands (for $A_1^{\mathrm{tot}} > 0$):
+  \begin{equation}
+    \kappa_{\mathrm{UV}} \;<\; \kappa_{\mathrm{UV}}^{\max} \;\equiv\; \sqrt{\frac{48}{A_1^{\mathrm{tot}}}}.
+    \label{eq:v6_nat_ceiling}
+  \end{equation}
+\end{enumerate}
+
+Consider the canonical UV matter baseline of UPD, $\mathrm{SM} + 3\nu_R + U(1)_{B-L} + \Phi_R$ ($N_s = 6$, $N_{\mathrm{Weyl}} = 48$, $N_v = 13$), evaluated at \textbf{strictly minimal curvature couplings} $\xi_H = \xi_{\Phi_R} = 0$ (completely discarding the v5.0.0 fine-tuning $\xi_{\Phi_R}^* = 1/12$!). Its exact matter supertrace is
+\begin{equation}
+  A_1^{\mathrm{SM}+3\nu_R+B\text{-}L} \;=\; 6 + 48 - 4(13) \;=\; +2
+  \quad\Longrightarrow\quad
+  \kappa_{\mathrm{UV}}^{\max} \;=\; \sqrt{24} \;=\; 4.8990.
+  \label{eq:v6_a1_bl}
+\end{equation}
+Table~\ref{tab:v6_naturalness} audits the entire naturalness band $\kappa_{\mathrm{UV}} \in [3.0, 4.5]$ and establishes three quantitative stability theorems (machine-checked in Lean~4 Theorem~\texttt{V6.3}):
+
+\begin{table}[!htbp]
+\centering
+\caption{Zero-fine-tuning naturalness window for $\mathrm{SM} + 3\nu_R + U(1)_{B-L} + \Phi_R$ ($\xi_H = \xi_{\Phi_R} = 0$, $A_1 = +2$; no $\xi_{\Phi_R}^* = 1/12$ tuning). Canonical v6.0.0 anchor highlighted in bold.}
+\label{tab:v6_naturalness}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$\kappa_{\mathrm{UV}} = M_{\mathrm{UV}}/M_{\mathrm{Pl}}$ & 1-Loop Frac.\ $\frac{A_1}{48}\kappa_{\mathrm{UV}}^2$ & Bare Frac.\ $\frac{M_{\mathrm{Pl,bare}}^2}{M_{\mathrm{Pl}}^2}$ & $\frac{M_{\mathrm{Pl,bare}}}{M_{\mathrm{Pl}}}$ & Shielding $\frac{M_{\mathrm{UV}}}{M_{\min}^{\mathrm{nl}}}$ & $\tau_{\mathrm{acausal}} / t_P$ & Sign-Flip-Free on $\xi_H \in [0, \frac{1}{6}]$? \\
+\midrule
+$3.0$ & $37.50\%$ & $62.50\%$ & $0.7906$ & $4.533\times$ & $0.4714$ & \textbf{Yes} ($M_{\mathrm{phys}}^2/M_{\mathrm{bare}}^2 \in [0.625, 1.375]$) \\
+$\mathbf{3.5}$ & $\mathbf{51.04\%}$ & $\mathbf{48.96\%}$ & $\mathbf{0.6997}$ & $\mathbf{5.289\times}$ & $\mathbf{0.4041}$ & \textbf{Yes} ($M_{\mathrm{phys}}^2/M_{\mathrm{bare}}^2 \in [0.490, 1.510]$) \\
+$4.0$ & $66.67\%$ & $33.33\%$ & $0.5774$ & $6.044\times$ & $0.3536$ & \textbf{Yes} ($M_{\mathrm{phys}}^2/M_{\mathrm{bare}}^2 \in [0.333, 1.667]$) \\
+$4.5$ & $84.38\%$ & $15.62\%$ & $0.3953$ & $6.800\times$ & $0.3143$ & \textbf{Yes} ($M_{\mathrm{phys}}^2/M_{\mathrm{bare}}^2 \in [0.156, 1.844]$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{keyresult}{Canonical v6.0.0 Naturalness Anchor ($\kappa_{\mathrm{UV}} = 3.5$, $M_{\mathrm{UV}} = 4.273 \times 10^{19}\,\mathrm{GeV}$)}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Equipollent bare/loop split (zero fine-tuning):} At $\kappa_{\mathrm{UV}} = 3.5$ with $A_1 = +2$, the bare light-cone channel stiffness supplies $48.96\%$ ($M_{\mathrm{Pl,bare}} = 0.6997\,M_{\mathrm{Pl,phys}}$) and the one-loop matter sector supplies $51.04\%$, eliminating both $N_G = 48$ and the $\xi_{\Phi_R}^* = 1/12$ tuning.
+  \item \textbf{Complete immunity to RG sign-flips across $\xi_H \in [0, 1/6]$:} Holding $M_{\mathrm{Pl,bare}}$ fixed and running $\xi_H(\mu)$ continuously from minimal ($\xi_H = 0$, $A_1 = +2$) all the way to conformal coupling ($\xi_H = 1/6$, $A_1 = -2$), the ratio $M_{\mathrm{Pl,phys}}^2 / M_{\mathrm{Pl,bare}}^2$ stays strictly positive across $[0.4896, 1.5104]$---completely eliminating v5.0.0's antigravity catastrophe at $\xi_H = 1/24 \approx 0.0417$.
+  \item \textbf{Abolition of the non-Abelian dark antigravity no-go:} Appending pure dark $SU(2)_d$ ($A_1^{\mathrm{tot}} = -10$) or $SU(3)_d$ ($A_1^{\mathrm{tot}} = -30$) simply requires $M_{\mathrm{Pl,bare}} = 1.8847\,M_{\mathrm{Pl,phys}}$ or $2.9422\,M_{\mathrm{Pl,phys}}$ at $\kappa_{\mathrm{UV}} = 3.5$---strictly positive, with zero antigravity ghost and no mandatory $\Delta A_1^{\mathrm{dark}} = 0$ restriction on dark-matter model building (while \texttt{WP\_RG} + DR and zero-BSM extremal regular BH remnants both remain viable phenomenological options).
+  \item \textbf{Preserved strong-field shielding and sub-Planckian micro-acausality:} $M_{\mathrm{UV}} / M_{\min}^{\mathrm{nl}} = 5.289\times$ and $\tau_{\mathrm{acausal}} = 0.4041\,t_P < t_P$.
+\end{enumerate}
+\end{keyresult}
+
+\begin{remark}[Honest Trade-Off: What v6.0.0 Voluntarily Gives Up]
+\label{rem:v6_tradeoff}
+Introducing $1/G_{\mathrm{bare}} > 0$ is not a free lunch, and v6.0.0 states the exact cost candidly:
+(i)~gravitation is no longer purely emergent without a fundamental spin-2 field; it becomes a higher-derivative / Lee--Wick quantum gravity theory with an intrinsic bare light-cone stiffness;
+(ii)~the parameter count in the gravitational sector rises from one ($s_{\min}$) to two independent scales ($G_{\mathrm{phys}}, M_{\mathrm{UV}}$); and
+(iii)~the v5.0.0 claim that $A_1(N_g) > 0$ uniquely derives $N_g \ge 3$ fermion generations is retired, since $M_{\mathrm{Pl,bare}}^2 > 0$ supports attractive gravity for any $N_g \ge 0$.
+In return, the theory gains full RG stability, spin-2 loop consistency, and freedom from heavy-sector and dark-sector fine-tuning.
+\end{remark}
+
+% ==============================================================================
+\section{Independent Effective Ultraviolet Completion via \texorpdfstring{$\mathbf{M}_{4D}$}{M\_4D} and \texorpdfstring{$G_{\mathrm{LW}}^{(2)}(k)$}{G\_LW\^{}(2)(k)}}
+\label{sec:uv_m4d}
+
+\subsection{The Canonical Two-Scale Covariant Action \texorpdfstring{$S_{\mathrm{UPD,v6}}$}{S\_UPD,v6}}
+
+Combining the bare+renormalized Einstein--Hilbert core (Section~\ref{sec:lightcone_dynamics}--\ref{sec:naturalness}) with the independent ten-derivative ultraviolet curvature operator $\mathcal{F}_{\mathrm{UV}}(\Box)$ governed by $s_{\min} = (\hbar c_0 / M_{\mathrm{UV}})^2$ ($M_{\mathrm{UV}} = \kappa_{\mathrm{UV}} M_{\mathrm{Pl,phys}}$, decoupled from $48$) yields the Version~6.0.0 effective action:
+\begin{multline}
+  S_{\mathrm{UPD,v6}}
+  \;=\; \frac{c_0^3}{16\pi G_{\mathrm{phys}}}\int d^4x\,\sqrt{-g}\left[
+    R - 2\Lambda
+    + C_{\mu\nu\rho\sigma}\mathcal{F}_{\mathrm{UV}}(\Box)C^{\mu\nu\rho\sigma}
+    - \frac{1}{3}R\,\mathcal{F}_{\mathrm{UV}}(\Box)R
+  \right] \\
+  + S_{\mathrm{SM}+3\nu_R+U(1)_{B-L}} + S_{\mathrm{dark}},
+  \label{eq:v6_action}
+\end{multline}
+where
+\begin{equation}
+  \mathcal{F}_{\mathrm{UV}}(\Box) \;=\; s_{\min}^2 \Box + \frac{1}{2} s_{\min}^4 \Box^3,
+  \qquad
+  \sqrt{s_{\min}} \;=\; \frac{\ell_P}{\kappa_{\mathrm{UV}}}
+  \quad (\kappa_{\mathrm{UV}} = 3.5 \text{ canonical}).
+  \label{eq:v6_fuv}
+\end{equation}
+Notice that Eq.~\eqref{eq:v6_action} retains the exact infrared and intermediate structure of v5.0.0 while replacing the rigid relation $s_{\min} = \ell_P^2 / 48$ with the independent natural-window scale $\kappa_{\mathrm{UV}} \in [3.0, 4.5]$.
+
+\begin{theorem}[Unified Linearized Spin-2 / Spin-0 Factorization, Exact $\Psi \equiv \Phi$, and All-Loop Finiteness]
+\label{thm:v6_linear_and_finiteness}
+Expanding Eq.~\eqref{eq:v6_action} around flat Minkowski spacetime $g_{\mu\nu} = \eta_{\mu\nu} + h_{\mu\nu}$ establishes three exact properties (symbolically verified to zero residual):
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Identical spin-2 and static spin-0 factorization:} Because the Ricci-scalar polynomial is weighted by $-\frac{1}{3}$ relative to the Weyl-squared polynomial, both Barnes--Rivers projectors $P^{(2)}$ and $P^{(0\text{-}s)}$ acquire the exact same polynomial factor
+  \begin{equation}
+    1 + 2 k^2 \mathcal{F}_{\mathrm{UV}}(-k^2)
+    \;=\; 1 + 2 s_{\min}^2 k^4 + s_{\min}^4 k^8
+    \;=\; \bigl(1 + s_{\min}^2 k^4\bigr)^2,
+    \label{eq:v6_br_factor}
+  \end{equation}
+  yielding $G_{\mathrm{LW}}^{(2)}(k) = [k^2(1 + s_{\min}^2 k^4)^2]^{-1}$ for transverse-traceless tensor modes ($c_T \equiv c_0$ on the null cone $k^2 = 0$) and static Lagrangian $\mathcal{L}_{\mathrm{stat}}^{(2)} = -\Psi k^2(2\Phi - \Psi)(1 + s_{\min}^2 k^4)^2$, whose variation with respect to $\Psi$ locks $\Psi \equiv \Phi$ ($\gamma_{\mathrm{PPN}} \equiv 1$) identically at all momenta $k$ with zero extra propagating scalar ghost.
+  \item \textbf{All-loop UV super-renormalizability for $L \ge 2$:} Because the highest-derivative operator in Eq.~\eqref{eq:v6_action} carries $2r = 10$ derivatives (both in propagators $\sim k^{-10}$ and in maximum-derivative vertices $\sim k^{10}$), the superficial degree of divergence of an $L$-loop diagram ($L = I - V + 1$) obeys the Asorey--L\'opez--Shapiro power-counting law~\cite{AsoreyLopezShapiro1997}:
+  \begin{equation}
+    \omega(L) \;=\; 4L + 10 V - 10 I \;=\; 10 - 6L.
+    \label{eq:v6_power_counting}
+  \end{equation}
+  At $L = 1$, $\omega(1) = +4$ renormalizes $G_{\mathrm{bare}}^{-1}$, $\Lambda$, and curvature-squared counterterms; for \textbf{every multi-loop order $L \ge 2$}, $\omega(2) = -2 < 0$, $\omega(3) = -8 < 0$, $\omega(L) < 0$ is strictly UV-finite, eliminating the two-loop Goroff--Sagnotti counterterm~\cite{Goroff1986} identically.
+  \item \textbf{Constructive 5-state $\mathbf{M}_{4D}$ operator origin of $n = 2$:} On the 4D Hodge splitting $\Lambda^2(\mathbb{R}^4) = \Lambda^2_+ \oplus \Lambda^2_-$, the 5-state chiral generator $\mathbf{M}_{4D}$ with spectrum $\{0, \pm i, \pm i\}$ generates $w_{\mathrm{LW2}}(u) = 1 - \cos u - \frac{1}{2}u\sin u$, whose exact Laplace transform $\mathcal{L}[w_{\mathrm{LW2}}](s) = [s(1+s^2)^2]^{-1}$ links the double-quartic exponent $n = 2$ to $D = 4$ (under the explicitly isolated coherent proper-time phase postulate $e^{i\tau/s_{\min}}$~\cite{PavliukUPD500}).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Closed-Form Regular Pair Potential, Force Factor, and Laboratory Suppression}
+
+Evaluating the 3D static Fourier transform of $G_{\mathrm{LW}}^{(2)}(q) = [q^2(1 + s_{\min}^2 q^4)^2]^{-1}$ via double-pole residue calculus in the upper half $q$-plane ($q_1 = e^{i\pi/4}/\sqrt{s_{\min}}$, $q_2 = e^{3i\pi/4}/\sqrt{s_{\min}}$) yields the exact closed-form regular Newtonian potential and pair force factor in terms of $v \equiv r / \sqrt{2 s_{\min}} = (\kappa_{\mathrm{UV}} / \sqrt{2})\,(r / \ell_P)$:
+\begin{align}
+  f(v) \;\equiv\; \frac{V_{\mathrm{LW}}^{(2)}(r)}{-G_{\mathrm{phys}} m_1 m_2 / r}
+  &\;=\; 1 - e^{-v}\!\left[\cos v + \frac{v}{4}\bigl(\cos v + \sin v\bigr)\right]
+  \;=\; \frac{3}{4}v - \frac{1}{12}v^3 + \mathcal{O}(v^5), \label{eq:v6_pot_closed}\\
+  \mu_{\mathrm{LW2}}(v) \;\equiv\; f(v) - v\,f'(v)
+  &\;=\; 1 - e^{-v}\!\left[\cos v + v\bigl(\cos v + \sin v\bigr) + \frac{v^2}{2}\sin v\right]
+  \;=\; \frac{v^3}{6} - \frac{v^5}{30} + \mathcal{O}(v^7). \label{eq:v6_mu_closed}
+\end{align}
+Direct numerical quadrature verifies Eq.~\eqref{eq:v6_pot_closed} across $v \in [0.1, 8.0]$ to maximum error $9.30 \times 10^{-14}$. Key physical consequences include:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Zero point singularity and zero pair antigravity:} $V_{\mathrm{LW}}^{(2)}(0) = -\frac{3}{4\sqrt{2}}\,\frac{G_{\mathrm{phys}} m_1 m_2}{\sqrt{s_{\min}}}$ is finite, the gravitational acceleration vanishes smoothly at the origin ($a(r) \propto r \to 0$), and $\mu_{\mathrm{LW2}}(v) \ge 0$ everywhere (attaining a gentle $+23.673\%$ overshoot at $v = 3.7181$ before decaying exponentially to $1$).
+  \item \textbf{Negligible sub-Planckian corrections:} At the canonical benchmark $\kappa_{\mathrm{UV}} = 3.5$ ($M_{\mathrm{UV}} = 4.273 \times 10^{19}\,\mathrm{GeV}$), the quartic form-factor shift $2(E/M_{\mathrm{UV}})^4$ equals $2.304 \times 10^{-62}$ at the LHC ($E = 14\,\mathrm{TeV}$) and $1.755 \times 10^{-164}$ at LIGO ($100\,\mathrm{Hz}$), leaving all accelerator, Solar System, Gaia~DR3, and gravitational-wave observables strictly indistinguishable from General Relativity in the infrared.
+  \item \textbf{1--2-loop optical-theorem unitarity:} Under symmetric proper-time contour projection of the four complex-conjugate poles at $k^2 = \pm i M_{\mathrm{UV}}^2$ ($\mathcal{A}_{\mathbf{\Psi}}(s) = \frac{1}{2}[\mathcal{A}(s+i\epsilon) + \mathcal{A}(s-i\epsilon)]_{\text{heavy cuts}}$, Lee--Wick / fakeon prescription~\cite{LeeWick1969,Anselmi2017}), all heavy-pole discontinuities vanish identically through two loops ($\operatorname{Im}\mathcal{A}_{\mathbf{\Psi}}^{\mathrm{heavy}} \equiv 0$, $S^\dagger S = \mathbf{1}$).
+\end{itemize}
+
+% ==============================================================================
+\section{Migration Ledger (v5.0.0 \texorpdfstring{$\to$}{->} v6.0.0) and Candid Open Frontiers}
+\label{sec:migration_and_frontiers}
+
+Table~\ref{tab:v6_migration} summarizes the exact architectural transition from Version~5.0.0 to Version~6.0.0, sharply delineating what has been retired, what has been upgraded, and what remains intact.
+
+\begin{table}[!htbp]
+\centering
+\caption{Complete architectural migration ledger from UPD v5.0.0~\cite{PavliukUPD500} to UPD v6.0.0 (Light-Cone \& Bare-Stiffness Core).}
+\label{tab:v6_migration}
+\footnotesize
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Component} & \textbf{Version 5.0.0 Status} & \textbf{v6.0.0 Action} & \textbf{Version 6.0.0 Formulation} \\
+\midrule
+Bare Newton stiffness $1/G_{\mathrm{bare}}$ & $G_{\mathrm{bare}}^{-1} \equiv 0$ (pure 1-loop Sakharov induction) & \textbf{Upgraded} & Intrinsic bare light-cone channel stiffness $1/G_{\mathrm{bare}} > 0$ ($\sigma=+1$ Cartan / Jacobson). \\
+Integer $N_G = \tilde{G} = 48$ & Rigid lock $s_{\min} = \ell_P^2 / 48$ & \textbf{Retired} & Independent natural window $M_{\mathrm{UV}} = \kappa_{\mathrm{UV}} M_{\mathrm{Pl}}$, $\kappa_{\mathrm{UV}} \in [3.0, 4.5]$ (anchor $3.5$). \\
+Supertrace tuning $A_1 = +1$ & Forced $\xi_{\Phi_R}^* = 1/12$, $\Delta A_1^{\mathrm{dark}} = 0$, $SO(10)$ sensitivity crisis & \textbf{Retired} & Strictly minimal $\xi_H = \xi_{\Phi_R} = 0$ ($A_1 = +2$); RG-stable across $\xi_H \in [0, 1/6]$. \\
+$N_g \ge 3$ ``derivation'' & Claimed from $A_1(N_g) > 0$ & \textbf{Retired} & $M_{\mathrm{Pl,bare}}^2 > 0$ decouples attractive gravity from fermion generation count. \\
+Dark $SU(2)_d, SU(3)_d$ & Excluded by antigravity no-go ($A_1 < 0$) & \textbf{Lifted} & Viable with $M_{\mathrm{Pl,bare}} = 1.88\text{--}2.94\,M_{\mathrm{Pl,phys}} > 0$. \\
+Bare $\Lambda$-decoupling & Functional delta $\delta(\det e - \omega_0)$ & \textbf{Upgraded} & Automatic geometric identity $g_{\mu\nu} k^\mu k^\nu \equiv 0$ on the light cone. \\
+Weak-field kinematics & Scalar $C(x)$ + shear $h_{ij}(x)$ & \textbf{Clarified} & Explicit proof of $c_{\mathrm{eff}} = C^2 c_0$ doubling, $g_{0i}$ frame dragging, and LIGO TT $g_{00}\equiv -1$. \\
+$\mathbf{M}_{4D}$ / $G_{\mathrm{LW}}^{(2)}$ UV sector & Coupled to $N_G = 48$ & \textbf{Retained (decoupled)} & Independent effective regulator: $\omega = 10-6L < 0$ ($L\ge 2$), $\Psi \equiv \Phi$, $5.29\times$ BH shielding. \\
+IR phenomenology & Exact GR + \texttt{WP\_RG}+DR / BH remnants / QGEM & \textbf{Retained intact} & All Solar System, Gaia~DR3, SPARC, Planck+DESI, regular BH, and QGEM results preserved. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{scopecomment}{Four Open Mathematical Frontiers Honestly Retained in Version 6.0.0}
+Retiring $N_G = 48$ and $A_1 = +1$ removes all artificial fine-tuning from the gravitational stiffness relation, but does \emph{not} claim to resolve four deep open problems of quantum gravity that remain explicitly flagged:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Euclidean OS2 reflection positivity:} By the K\"all\'en--Lehmann obstruction, \emph{any} analytic Euclidean propagator decaying faster than $p^{-2}$---including $G_{\mathrm{LW}}^{(2)}(p) \sim p^{-10}$---violates Euclidean OS2 at $M_{\mathrm{UV}}$.
+  \item \textbf{Non-perturbative Lorentzian unitarity beyond two loops:} Symmetric $\mathbf{M}_{4D}$ contour projection is verified through two loops; an all-order non-perturbative unitarity proof in dynamical curved spacetimes (e.g., evaporating black holes) remains open, physically buffered by nonlinear BH core saturation $5.29\times$ below $M_{\mathrm{UV}}$ and accompanied by sub-Planckian micro-acausality $\tau_{\mathrm{acausal}} = 0.404\,t_P$.
+  \item \textbf{Lorentz-invariant $SO(3,1)$ light-cone discretization:} Unlike Euclidean $D_4$, no regular four-dimensional mesh preserves non-compact $SO(3,1)$ boost invariance along the light cone. Constructing a finite-valence Lorentz-invariant causal-diamond measure (resolving the infinite nearest-neighbor valence of Poisson causal sets~\cite{Bombelli1987}) remains an open mathematical frontier.
+  \item \textbf{Ultraviolet origin of $1/G_{\mathrm{bare}}$ and IR degeneracy:} Just as in standard effective quantum gravity, $(G_{\mathrm{phys}}, M_{\mathrm{UV}})$ are two empirical inputs, and below $M_{\mathrm{UV}}$ the infrared predictions of $S_{\mathrm{UPD,v6}}$ coincide with General Relativity (distinguishable only in strong-field black-hole horizons, dark-sector probes, or Planck-scale scattering).
+\end{enumerate}
+\end{scopecomment}
+
+% ==============================================================================
+\section{Symbolic Python and Machine-Checked Lean 4.36.0 Verification}
+\label{sec:verification}
+
+Every analytical identity and quantitative benchmark in Version~6.0.0 is backed by two independent verification artifacts in the accompanying repository:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Symbolic \& Numerical Verification Suite:}\\
+    \nolinkurl{verify_upd_v6_core.py} $\to$ \nolinkurl{upd_v6_verification_results.json}. Uses SymPy~1.14, NumPy~2.5, and SciPy~1.18 to verify all four modules with zero failures: (i)~factor-of-2 solar light deflection ($0.8756''$ vs.\ $1.7512''$), isotropic Schwarzschild 1PN/2PN series matching, and Mercury perihelion shifts; (ii)~exact null-vector vacuum decoupling and LIGO TT clock invariance ($g_{00} = -1$, $c_x/c_y = 1 - h + \frac{1}{2}h^2$); (iii)~exact Mellin moments ($I_1 = \pi/4$, $I_0 = 1/2$), Laplace transform of $w_{\mathrm{LW2}}$, naturalness benchmarks across $\kappa_{\mathrm{UV}} \in [3.0, 4.5]$, RG stability over $\xi_H \in [0, 1/6]$, and dark $SU(2)_d$/$SU(3)_d$ positivity; and (iv)~exact Barnes--Rivers factorization, $\Psi \equiv \Phi$, residue derivation of $f(v)$ and $\mu_{\mathrm{LW2}}(v)$ (Fourier quadrature agreement to $9.30 \times 10^{-14}$), non-negativity ($\mu_{\mathrm{LW2}} \ge 0$), and $\omega = 10 - 6L$.
+  \item \textbf{Zero-Axiom Lean~4.36.0 Formal Proofs \& Computational Ledger:}\\
+    \nolinkurl{UPD_v6_0_0_Formal_Proofs.lean}, \nolinkurl{UPD_v6_0_0_Canonical_Ledger.lean}, and\\
+    \nolinkurl{lean4_v6_0_0_verification_report.json}. Both Lean modules compile standalone under pure Lean~4.36.0 core (\texttt{import Std}, \textbf{zero \texttt{sorry}}, \textbf{zero warnings}, \textbf{zero custom axioms}), certifying six universal ordered-field theorems (\texttt{V6.1}--\texttt{V6.6}) together with 26 exact rational threshold checks over the live JSON output (pure kernel \texttt{by decide}, zero axioms):
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item \texttt{V6.1}: Dual light-cone speed doubling ($c_{\mathrm{eff,dual}}/c_{\mathrm{eff,time}} = C$ and 1PN deflection doubling $2u/u = 2$);
+    \item \texttt{V6.2}: Exact geometric vacuum-energy decoupling on any null vector ($g(k,k)=0 \Rightarrow (T - \rho_{\mathrm{vac}} g)(k,k) = T(k,k)$);
+    \item \texttt{V6.3}: Bare-stiffness naturalness window ($0 < \kappa_{\mathrm{UV}}^2 < 48/A_1 \Rightarrow M_{\mathrm{Pl,bare}}^2 > 0$) and full sign-flip immunity across $\xi_H \in [0, 1/6]$ for $A_1 \in [-2, +2]$;
+    \item \texttt{V6.4}: Exact abolition of the dark $SU(2)_d$ / $SU(3)_d$ antigravity no-go ($A_1 < 0 \Rightarrow M_{\mathrm{Pl,bare}}^2 > M_{\mathrm{Pl,phys}}^2 > 0$);
+    \item \texttt{V6.5}: LIGO TT spatial determinant identity $(1+h)(1-h) = 1 - h^2$ and quadrupole anisotropy at constant clock rate ($g_{00} = -1$);
+    \item \texttt{V6.6}: Independent $\mathbf{M}_{4D}$ Barnes--Rivers factorization $1 + 2k^2(s^2 k^2 + \frac{1}{2}s^4 k^6) = (1 + s^2 k^4)^2$, static $\Psi = \Phi$ lock, and all-loop power counting $\omega = 10 - 6L < 0$ for all integers $L \ge 2$.
+  \end{itemize}
+\end{enumerate}
+
+\emph{Epistemic clarification on Lean~4:} As emphasized throughout UPD, Lean~4 certifies universal algebraic identities, ordered-field inequalities, and exact arithmetic theorems without custom axioms; it does not prove non-perturbative continuum quantum field theory existence or all-loop curved-space Lorentzian unitarity.
+
+% ==============================================================================
+\begin{thebibliography}{99}
+\small
+\bibitem{PavliukUPD500}
+H.~Pavliuk, \emph{Unified Phase Dynamics of Feynman Path Contours: Consolidated 494-Page Research Treatise (Version 5.0.0)}, Zenodo (2026), DOI: \href{https://doi.org/10.5281/zenodo.25587748}{10.5281/zenodo.25587748} (Concept DOI: \href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}).
+
+\bibitem{Sakharov1968}
+A.~D.~Sakharov, \emph{Vacuum quantum fluctuations in curved space and the theory of gravitation}, Sov.\ Phys.\ Dokl.\ \textbf{12} (1968) 1040.
+
+\bibitem{FeynmanHibbs1965}
+R.~P.~Feynman and A.~R.~Hibbs, \emph{Quantum Mechanics and Path Integrals}, McGraw--Hill, New York (1965).
+
+\bibitem{HawkingKingMcCarthy1976}
+S.~W.~Hawking, A.~R.~King, and P.~J.~McCarthy, \emph{A new topology for curved space-time which incorporates the causal, differential, and conformal structures}, J.\ Math.\ Phys.\ \textbf{17} (1976) 174.
+
+\bibitem{Malament1977}
+D.~B.~Malament, \emph{The class of continuous timelike curves determines the topology of spacetime}, J.\ Math.\ Phys.\ \textbf{18} (1977) 1399.
+
+\bibitem{Jacobson1995}
+T.~Jacobson, \emph{Thermodynamics of spacetime: The Einstein equation of state}, Phys.\ Rev.\ Lett.\ \textbf{75} (1995) 1260.
+
+\bibitem{Bousso1999}
+R.~Bousso, \emph{A covariant entropy conjecture}, JHEP \textbf{07} (1999) 004.
+
+\bibitem{SusskindUglum1994}
+L.~Susskind and J.~Uglum, \emph{Black hole entropy in canonical quantum gravity and superstring theory}, Phys.\ Rev.\ D \textbf{50} (1994) 2700.
+
+\bibitem{MacDowellMansouri1977}
+S.~W.~MacDowell and F.~Mansouri, \emph{Unified geometric theory of gravity and supergravity}, Phys.\ Rev.\ Lett.\ \textbf{38} (1977) 739.
+
+\bibitem{Mandelstam1983}
+S.~Mandelstam, \emph{Light-cone superspace and the ultraviolet finiteness of the $N=4$ model}, Nucl.\ Phys.\ B \textbf{213} (1983) 149.
+
+\bibitem{ChristensenDuff1979}
+S.~M.~Christensen and M.~J.~Duff, \emph{Quantizing gravity with a cosmological constant}, Nucl.\ Phys.\ B \textbf{170} (1980) 480.
+
+\bibitem{Stelle1977}
+K.~S.~Stelle, \emph{Renormalization of higher-derivative quantum gravity}, Phys.\ Rev.\ D \textbf{16} (1977) 953.
+
+\bibitem{LeeWick1969}
+T.~D.~Lee and G.~C.~Wick, \emph{Negative metric and the unitarity of the $S$-matrix}, Nucl.\ Phys.\ B \textbf{9} (1969) 209.
+
+\bibitem{Anselmi2017}
+D.~Anselmi, \emph{On the quantum field theory of the gravitational interactions}, JHEP \textbf{06} (2017) 086.
+
+\bibitem{AsoreyLopezShapiro1997}
+M.~Asorey, J.~L.~L\'opez, and I.~L.~Shapiro, \emph{Some remarks on high derivative quantum gravity}, Int.\ J.\ Mod.\ Phys.\ A \textbf{12} (1997) 5711.
+
+\bibitem{Goroff1986}
+M.~H.~Goroff and A.~Sagnotti, \emph{The ultraviolet behavior of Einstein gravity}, Nucl.\ Phys.\ B \textbf{266} (1986) 709.
+
+\bibitem{Everitt2011}
+C.~W.~F.~Everitt et al., \emph{Gravity Probe B: Final results of a space experiment to test General Relativity}, Phys.\ Rev.\ Lett.\ \textbf{106} (2011) 221101.
+
+\bibitem{Bombelli1987}
+L.~Bombelli, J.~Lee, D.~Meyer, and R.~D.~Sorkin, \emph{Space-time as a causal set}, Phys.\ Rev.\ Lett.\ \textbf{59} (1987) 521.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,112 @@
+{
+  "version": "6.0.0",
+  "architecture": "Light-Cone Path-Density & Bare-Stiffness UPD (Zero N_G=48, Zero A_1=+1)",
+  "module_1_lightcone_deflection": {
+    "c_eff_time_only": "C*c0",
+    "c_eff_dual": "C**2*c0",
+    "g00_iso_series": "-3*u**3/2 + 2*u**2 - 2*u + 1",
+    "g00_exp_series": "-4*u**3/3 + 2*u**2 - 2*u + 1",
+    "grr_iso_series": "u**3/2 + 3*u**2/2 + 2*u + 1",
+    "grr_exp_series": "4*u**3/3 + 2*u**2 + 2*u + 1",
+    "g00_2pn_diff": "0",
+    "grr_2pn_diff": "-u**2/2",
+    "solar_deflection_time_only_arcsec": 0.875595,
+    "solar_deflection_dual_gr_arcsec": 1.75119,
+    "solar_deflection_ratio": 2.0,
+    "mercury_gr_arcsec_cy": 42.9806,
+    "mercury_time_only_beta1_arcsec_cy": 14.3269,
+    "mercury_time_only_beta_half_arcsec_cy": 21.4903,
+    "status": "PASS"
+  },
+  "module_2_raychaudhuri_ligo": {
+    "null_norm_check": "0",
+    "bare_vacuum_contraction_on_lightcone": "0",
+    "ligo_tt_g00": -1,
+    "ligo_tt_spatial_det": "1 - h**2",
+    "ligo_tt_cx_over_cy_series": "h**2/2 - h + 1",
+    "status": "PASS"
+  },
+  "module_3_bare_stiffness_naturalness": {
+    "I1_exact": "pi/4",
+    "I0_exact": "1/2",
+    "c_1loop_exact": "A1/48",
+    "A1_SM_xi0": 1,
+    "A1_SM_3nuR_xi0": 4,
+    "A1_SM_BL_PhiR_xi0": 2,
+    "M_UV_max_natural_A1_eq_2_over_M_Pl": 4.899,
+    "M_UV_max_natural_A1_eq_4_over_M_Pl": 3.4641,
+    "v5_xi_H_sign_flip_threshold": 0.041667,
+    "benchmarks": [
+      {
+        "kappa_uv_M_UV_over_M_Pl": 3.0,
+        "loop_fraction_A1_eq_2": 0.375,
+        "bare_fraction_A1_eq_2": 0.625,
+        "M_Pl_bare_over_M_Pl_phys": 0.7906,
+        "shielding_M_UV_over_M_min_nl": 4.533,
+        "tau_acausal_over_t_P": 0.4714,
+        "fixed_bare_phys_sq_xi0": 1.375,
+        "fixed_bare_phys_sq_xi_conformal": 0.625,
+        "sign_flip_free_across_xi_0_to_1_6": true
+      },
+      {
+        "kappa_uv_M_UV_over_M_Pl": 3.5,
+        "loop_fraction_A1_eq_2": 0.5104,
+        "bare_fraction_A1_eq_2": 0.4896,
+        "M_Pl_bare_over_M_Pl_phys": 0.6997,
+        "shielding_M_UV_over_M_min_nl": 5.289,
+        "tau_acausal_over_t_P": 0.4041,
+        "fixed_bare_phys_sq_xi0": 1.5104,
+        "fixed_bare_phys_sq_xi_conformal": 0.4896,
+        "sign_flip_free_across_xi_0_to_1_6": true
+      },
+      {
+        "kappa_uv_M_UV_over_M_Pl": 4.0,
+        "loop_fraction_A1_eq_2": 0.6667,
+        "bare_fraction_A1_eq_2": 0.3333,
+        "M_Pl_bare_over_M_Pl_phys": 0.5774,
+        "shielding_M_UV_over_M_min_nl": 6.044,
+        "tau_acausal_over_t_P": 0.3536,
+        "fixed_bare_phys_sq_xi0": 1.6667,
+        "fixed_bare_phys_sq_xi_conformal": 0.3333,
+        "sign_flip_free_across_xi_0_to_1_6": true
+      },
+      {
+        "kappa_uv_M_UV_over_M_Pl": 4.5,
+        "loop_fraction_A1_eq_2": 0.8438,
+        "bare_fraction_A1_eq_2": 0.1562,
+        "M_Pl_bare_over_M_Pl_phys": 0.3953,
+        "shielding_M_UV_over_M_min_nl": 6.8,
+        "tau_acausal_over_t_P": 0.3143,
+        "fixed_bare_phys_sq_xi0": 1.8438,
+        "fixed_bare_phys_sq_xi_conformal": 0.1562,
+        "sign_flip_free_across_xi_0_to_1_6": true
+      }
+    ],
+    "SU2d_bare_MPl_ratio_at_kappa3p5": 1.8847,
+    "SU3d_bare_MPl_ratio_at_kappa3p5": 2.9422,
+    "status": "PASS"
+  },
+  "module_4_uv_m4d_potential": {
+    "barnes_rivers_factor_exact": "k**8*smin**4 + 2*k**4*smin**2 + 1",
+    "static_potential_solution_Psi": "Phi",
+    "f_potential_analytic_v": "(-sqrt(2)*v*sin(v + pi/4)/4 + exp(v) - cos(v))*exp(-v)",
+    "mu_force_analytic_v": "(-v**2*sin(v)/2 - sqrt(2)*v*sin(v + pi/4) + exp(v) - cos(v))*exp(-v)",
+    "f_taylor_small_v": "-v**3/12 + 3*v/4",
+    "mu_taylor_small_v": "-v**5/30 + v**3/6",
+    "max_fourier_numeric_error": 9.303668946358812e-14,
+    "min_mu_on_0_to_20": 1.1102119224504212e-16,
+    "peak_v_mu": 3.7181,
+    "peak_mu": 1.236732,
+    "peak_overshoot_pct": 23.673,
+    "M_UV_GeV_at_kappa3p5": 4.2731e+19,
+    "lhc_14TeV_fractional_shift": 2.304e-62,
+    "ligo_100Hz_fractional_shift": 1.755e-164,
+    "all_loop_omega_10_minus_6L": {
+      "1": 4,
+      "2": -2,
+      "3": -8,
+      "4": -14
+    },
+    "status": "PASS"
+  }
+}

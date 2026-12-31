@@ -1,0 +1,69 @@
+{
+  "edition": "UPD Light-Cone & Bare-Stiffness Core v6.0.0",
+  "date": "2026-12-31",
+  "lean_version": "4.36.0",
+  "files": {
+    "v6_formal": {
+      "filename": "UPD_v6_0_0_Formal_Proofs.lean",
+      "sha256": "d7cb73caabe468a165149f7df7bb9660a08d8c60fb5b63a6d410d876da7b9463",
+      "declarations": 6,
+      "warnings": 0,
+      "sorry_count": 0,
+      "axioms": {
+        "UPDv6LightCone.v600_dual_lightcone_speed_and_deflection_doubling": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UPDv6LightCone.v600_null_vector_vacuum_decoupling": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UPDv6LightCone.v600_bare_stiffness_naturalness_and_rg_stability": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UPDv6LightCone.v600_dark_nonabelian_antigravity_nogo_abolished": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UPDv6LightCone.v600_ligo_tt_wave_clock_invariance_and_quadrupole_anisotropy": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UPDv6LightCone.v600_independent_m4d_barnes_rivers_and_all_loop_finiteness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "v6_ledger": {
+      "filename": "UPD_v6_0_0_Canonical_Ledger.lean",
+      "sha256": "1ac85442b837be6040716591923e0169f1abdce3e931f6a68d93a8d444935689",
+      "declarations": 4,
+      "warnings": 0,
+      "sorry_count": 0,
+      "axioms": {
+        "UPDv6CanonicalLedger.ledger_v6_module1_lightcone_deflection": [],
+        "UPDv6CanonicalLedger.ledger_v6_module2_raychaudhuri_ligo": [],
+        "UPDv6CanonicalLedger.ledger_v6_module3_bare_stiffness_naturalness": [],
+        "UPDv6CanonicalLedger.ledger_v6_module4_uv_m4d_potential": []
+      }
+    }
+  },
+  "total_universal_theorems": 6,
+  "total_ledger_declarations": 4,
+  "total_audited_declarations": 10,
+  "total_zero_axiom_declarations": 4,
+  "total_exact_rational_checks": 26,
+  "v6_source_json_fingerprints": {
+    "upd_v6_core": "a0ce15664857662a"
+  },
+  "cyrillic_hits": {},
+  "ALL_PASSED": true
+}
