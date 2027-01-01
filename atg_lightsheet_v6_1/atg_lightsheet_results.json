@@ -1,0 +1,110 @@
+{
+  "version": "6.1.0-note",
+  "title": "Local Spectral Stability of Light-Sheet Information Channels and the CAT(0) Curvature Obstruction",
+  "module_1_mean_width_area_vs_perimeter": {
+    "rayleigh_E_norm_G2": "sqrt(2)*sqrt(pi)/2",
+    "cauchy_half_perimeter_prefactor": "1/2",
+    "W_disk_B2_R": "pi*R",
+    "W_unit_equilateral_triangle_numeric": 1.5,
+    "W_unit_equilateral_triangle_exact": 1.5,
+    "area_to_perimeter_scaling_ratio": "R/sqrt(a_perp)",
+    "status": "PASS"
+  },
+  "module_2_multipartite_vs_bipartite": {
+    "cut_rank_checks": {
+      "d=3": {
+        "Y_cut_ranks": [
+          3,
+          3,
+          3
+        ],
+        "U_cut_ranks": [
+          3,
+          3,
+          3
+        ]
+      },
+      "d=4": {
+        "Y_cut_ranks": [
+          4,
+          4,
+          4
+        ],
+        "U_cut_ranks": [
+          4,
+          4,
+          4
+        ]
+      },
+      "d=5": {
+        "Y_cut_ranks": [
+          5,
+          5,
+          5
+        ],
+        "U_cut_ranks": [
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "exact_crossover_d": 25,
+    "check_d24_lhs_vs_rhs": [
+      13824,
+      14283
+    ],
+    "check_d25_lhs_vs_rhs": [
+      15625,
+      15552
+    ],
+    "gap_bits_at_d25": 0.003378,
+    "gap_bits_at_d100": 0.958984,
+    "asymptotic_price_ratio_Y_over_U": 1.5,
+    "status": "PASS"
+  },
+  "module_3_cat0_horizon_obstruction": {
+    "equatorial_S2_exact_violation": "R_H**2*phi**2/4",
+    "octant_S2_violation_over_RH2": 0.61685,
+    "small_patch_S2_series": "7*th**6/360 + th**4/12",
+    "small_patch_S2_th4_coeff": "1/12",
+    "small_patch_H3_series": "7*chi**6/360 - chi**4/12",
+    "small_patch_H3_chi4_coeff": "-1/12",
+    "S2_violation_samples": {
+      "th=0.1": 8e-06,
+      "th=0.5": 0.005511,
+      "th=1.0": 0.100926,
+      "th=1.5707963267948966": 0.61685
+    },
+    "H3_strict_CAT0_samples": {
+      "chi=0.1": -8e-06,
+      "chi=0.5": -0.004906,
+      "chi=1.0": -0.064924,
+      "chi=2.0": -0.515319
+    },
+    "status": "PASS"
+  },
+  "module_4_z3_singlet_and_steiner": {
+    "epsilon3_bipartite_cut_ranks": [
+      3,
+      3,
+      3
+    ],
+    "epsilon3_bipartite_entropy_bits": [
+      1.5849625007,
+      1.5849625007,
+      1.5849625007
+    ],
+    "log2_3_exact": 1.5849625007,
+    "ln_3_exact": 1.0986122887,
+    "epsilon3_gaussian_cut_integral_per_L_bits": 2.37744375,
+    "steiner_Y_length_per_L": 1.73205081,
+    "atg_half_perimeter_per_L": 1.5,
+    "ratio_atg_to_steiner": 0.8660254,
+    "gap_atg_below_steiner_pct": 13.3975,
+    "epsilon3_real_rank5_residual": 5.693679837678159e-16,
+    "atg_thm_B1_logistic_integral": 0.69314718056,
+    "ln_2_exact": 0.69314718056,
+    "status": "PASS"
+  }
+}

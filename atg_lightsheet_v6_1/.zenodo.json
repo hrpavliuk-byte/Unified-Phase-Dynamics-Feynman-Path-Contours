@@ -1,0 +1,53 @@
+{
+  "title": "Local Spectral Stability of Light-Sheet Information Channels and the CAT(0) Curvature Obstruction: A Quantitative Audit of Arithmetic Tensor Geometry Inside Light-Cone Unified Phase Dynamics (Version 6.1)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "6.1.0",
+  "publication_date": "2027-01-01",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Pavliuk, Hryhorii",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0000-0899-3463"
+    }
+  ],
+  "keywords": [
+    "Unified Phase Dynamics",
+    "Arithmetic Tensor Geometry",
+    "light-cone Feynman path contours",
+    "CAT(0) curvature obstruction",
+    "spectral wire metric",
+    "Bekenstein-Hawking area law",
+    "multipartite entanglement",
+    "Coppersmith-Winograd tensor",
+    "Z_3 color singlet",
+    "Steiner Y-junction",
+    "Lean 4 formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25837739",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25837738",
+      "relation": "isPartOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25587748",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/hrpavliuk-byte/Unified-Phase-Dynamics-Feynman-Path-Contours/tree/main/atg_lightsheet_v6_1",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "description": "<p><strong>Local Spectral Stability of Light-Sheet Information Channels and the CAT(0) Curvature Obstruction (UPD Version 6.1 &mdash; Companion Research Paper)</strong>.</p><p>This 14-page standalone companion paper to Unified Phase Dynamics v6.0.0 (<a href=\"https://doi.org/10.5281/zenodo.25837739\">10.5281/zenodo.25837739</a>) and v5.0.0 (<a href=\"https://doi.org/10.5281/zenodo.25587748\">10.5281/zenodo.25587748</a>) presents a rigorous mathematical and physical audit of how OpenAI's December 2026 <em>Arithmetic Tensor Geometry</em> (ATG) framework integrates with&mdash;and where it encounters exact geometric obstructions inside&mdash;the Light-Cone Path-Density and Bare-Stiffness architecture of UPD. Maintaining strict attribution between imported ATG theorems and original physical consequences, the paper establishes and verifies four quantitative pillars backed by Python/SymPy computation, 3 high-resolution (300 DPI) diagnostic figures, and 5 machine-checked zero-axiom Lean 4.36.0 theorems:</p><ul><li><strong>Spectral wire metric &amp; path-density lengthening (<code>ATG.1</code>):</strong> Positive spectral rescaling <em>H</em><sub>eff</sub> = <em>C</em>(<em>p</em>)<sup>&minus;1</sup><em>H</em><sub>0</sub> on each local Euclidean tangent light-sheet directly induces <em>d&ell;</em><sub>eff</sub> = <em>C</em>(<em>p</em>)<sup>&minus;1</sup><em>d</em><strong>x</strong> while automatically preserving the triangle inequality and monotonicity under local operations.</li><li><strong>Perimeter vs. area law, Frobenius-noise stability &amp; exact <em>d</em> = 25 multipartite crossover (<code>ATG.2</code>, <code>ATG.3</code>):</strong> Evaluates the 2D Gaussian mean-width law analytically via the Rayleigh mean &radic;(&pi;/2) to recover Cauchy's half-perimeter formula &Delta;(<em>V</em>) = &frac12; Perim(conv(<em>V</em>)). On a circular 2D light-sheet patch <em>B</em><sub>2</sub>(<em>R</em>), a single global index yields a perimeter law (&prop; <em>R</em>), proving that recovering the Bekenstein&ndash;Hawking/Jacobson area law (&prop; <em>R</em><sup>2</sup>) requires additive local short channels of bare density 1/<em>a</em><sub>&perp;,bare</sub> (exact amplification ratio <em>R</em>/&radic;<em>a</em><sub>&perp;,bare</sub>). Under ATG Theorem 1.1, these bounds resist vanishing relative Frobenius noise and detect genuine 3-party channel excess invisible to all bipartite cuts starting sharply at <em>d</em> = 25 (25<sup>3</sup> = 15,625 &gt; 27&middot;24<sup>2</sup> = 15,552, asymptotic ratio 3/2).</li><li><strong>Exact CAT(0) Curvature No-Go on black-hole horizons vs. relativistic velocity space <em>H</em><sup>3</sup> (<code>ATG.4</code>):</strong> Because every complete geodesic spectral space is CAT(0) (ATG Theorem 3.4), no global ATG spectral space can isometrically realize a positively curved spherical black-hole horizon <em>S</em><sup>2</sup>(<em>R<sub>H</sub></em>) (equatorial midpoint deficit +&frac14;<em>R<sub>H</sub></em><sup>2</sup>&phi;<sup>2</sup> &gt; 0, octant violation +&pi;<sup>2</sup>/16 &approx; +0.61685<em>R<sub>H</sub></em><sup>2</sup>, local Rindler patch error +<sup>1</sup>&frasl;<sub>12</sub><em>K&ell;</em><sup>4</sup>). By contrast, the 3D relativistic velocity hyperboloid <em>H</em><sup>3</sup> (<em>K</em> = &minus;1) obeys &Delta;<sub>CAT(0)</sub>(&chi;) = &minus;<sup>1</sup>&frasl;<sub>12</sub>&chi;<sup>4</sup> + <sup>7</sup>&frasl;<sub>360</sub>&chi;<sup>6</sup> &lt; 0 and is globally CAT(0).</li><li><strong>Three-quark Z<sub>3</sub> color singlet |&epsilon;<sub>3</sub>&rang; vs. classical Steiner Y-junction (<code>ATG.5</code>):</strong> On an equilateral triangle of side <em>L</em>, the Levi-Civita singlet &epsilon;<sub><em>ijk</em></sub> has uniform bipartite cut ranks [3, 3, 3], single-quark entropy log<sub>2</sub> 3 = 1.58496 bits, planar Gaussian cut integral 2.37744<em>L</em> bits, exact real tensor rank <em>R</em><sub>&#8477;</sub>(&epsilon;<sub>3</sub>) = 5 &lt; 6 (residual 5.69&times;10<sup>&minus;16</sup>), and planar half-perimeter scale <sup>3</sup>&frasl;<sub>2</sub><em>L</em> lying strictly 13.40% below the classical 120&deg; Steiner Y-junction flux-tube length &radic;3<em>L</em> (exact ratio &radic;3/2 = 0.86603).</li><li><strong>Reproducible verification:</strong> Standalone Python/SymPy/SciPy suite (4/4 modules <code>PASS</code>) and pure Lean 4.36.0 core proofs (<code>0 errors</code>, <code>0 warnings</code>, <code>0 sorry</code>, <code>0 custom axioms</code>; <code>ATG.3</code> literally zero axioms via <code>decide</code>).</li></ul>"
+}

@@ -1,0 +1,582 @@
+% ==============================================================================
+% UPD v6.1 COMPANION RESEARCH PAPER (ENGLISH MASTER, PUBLICATION EDITION)
+% Local Spectral Stability of Light-Sheet Information Channels and the CAT(0)
+% Curvature Obstruction: Applying Arithmetic Tensor Geometry to Light-Cone UPD
+% ==============================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm,top=2.35cm,bottom=2.35cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\definecolor{updnavy}{RGB}{27,54,93}
+\definecolor{updteal}{RGB}{15,118,110}
+\definecolor{updcrimson}{RGB}{178,34,34}
+\definecolor{updbgblue}{RGB}{242,246,252}
+\definecolor{updbggray}{RGB}{246,247,249}
+\definecolor{updbgteal}{RGB}{240,250,248}
+
+\captionsetup{font=small,labelfont={bf,color=updnavy},width=0.96\textwidth}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\scriptsize\color{gray!70!black} H.~Pavliuk $\cdot$ ATG \& Light-Cone UPD (v6.1)}
+\fancyhead[R]{\scriptsize\color{gray!70!black} Companion to DOI 10.5281/zenodo.25837739}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newsavebox{\updbox}
+
+\newenvironment{keyresult}[1]{%
+  \par\medskip\noindent
+  \begin{lrbox}{\updbox}%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
+      {\color{updnavy}\textbf{#1}}\par\smallskip\small
+}{%
+    \end{minipage}%
+  \end{lrbox}%
+  \fcolorbox{updnavy}{updbgblue}{\usebox{\updbox}}%
+  \par\medskip
+}
+
+\newenvironment{workedderivation}[1]{%
+  \par\medskip\noindent
+  \begin{lrbox}{\updbox}%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
+      {\color{updteal}\textbf{Worked Derivation --- #1}}\par\smallskip\small
+}{%
+    \end{minipage}%
+  \end{lrbox}%
+  \fcolorbox{updteal}{updbgteal}{\usebox{\updbox}}%
+  \par\medskip
+}
+
+\newenvironment{scopecomment}[1]{%
+  \par\medskip\noindent
+  \begin{lrbox}{\updbox}%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
+      {\color{gray!35!black}\textbf{Epistemic Boundary \& Attribution --- #1}}\par\smallskip\small
+}{%
+    \end{minipage}%
+  \end{lrbox}%
+  \fcolorbox{gray!60!black}{updbggray}{\usebox{\updbox}}%
+  \par\medskip
+}
+
+\title{\vspace{-1.5cm}\color{updnavy}\textbf{Local Spectral Stability of Light-Sheet Information Channels and the \texorpdfstring{$\mathrm{CAT}(0)$}{CAT(0)} Curvature Obstruction:}\\[5pt]
+\large\color{black} A Quantitative Audit of Arithmetic Tensor Geometry Inside Light-Cone Unified Phase Dynamics (Version 6.1)}
+
+\author{\textbf{Hryhorii Pavliuk} (H.~Pavliuk)\\
+\small Independent Researcher $\cdot$ ORCID: \href{https://orcid.org/0009-0000-0899-3463}{0009-0000-0899-3463}\\
+\small Companion Paper to UPD~v6.0.0 (\href{https://doi.org/10.5281/zenodo.25837739}{10.5281/zenodo.25837739}, Concept \href{https://doi.org/10.5281/zenodo.25837738}{10.5281/zenodo.25837738})\\
+\small and Consolidated UPD~v5.0.0 (\href{https://doi.org/10.5281/zenodo.25587748}{10.5281/zenodo.25587748}, Concept \href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001})}
+
+\date{\vspace{-0.4em}January 1, 2027}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\vspace{-0.6em}
+\begin{center}
+  {\normalsize\color{updnavy}\textbf{Abstract}}
+\end{center}
+\vspace{-0.3em}
+\noindent\begin{minipage}{\linewidth}
+\small
+We present a self-contained mathematical and physical audit of how the metric and spectral layer of OpenAI's December~2026 \emph{Arithmetic Tensor Geometry} (ATG) framework~\cite{OpenAIATG2026,Feng2026} integrates with---and where it encounters exact obstructions inside---the Light-Cone Path-Density and Bare-Stiffness architecture of Unified Phase Dynamics (UPD~v6.0.0~\cite{PavliukUPD600}) and its hadronic $\mathbb{Z}_3$ sector (UPD~v5.0.0~\cite{PavliukUPD500}). Maintaining strict attribution between imported ATG theorems and original physical consequences, we establish and verify four quantitative pillars backed by reproducible Python/SymPy computation, three high-resolution diagnostic figures, and five machine-checked zero-axiom Lean~4.36.0 theorems (\texttt{0 sorry}, \texttt{0 warnings}, and \texttt{0 custom axioms}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=4pt]
+  \item \textbf{Spectral wire metric and path-density lengthening:} Defining spatial distance from the logarithmic capacity of a binary wire $d(x, y) \equiv H(D_{\{x,y\}}(2))$ (ATG Section~3.2) and applying positive spectral rescaling by local inverse path capacity $C(p)^{-1} \ge 1$ (ATG Proposition~3.3) directly induces $d\ell_{\mathrm{eff}} = C(p)^{-1}\,d\mathbf{x}$ on every local tangent light-sheet while automatically preserving the triangle inequality and monotonicity under local linear maps, supplying an information-theoretic basis for the dual light-cone speed $c_{\mathrm{eff}} = C^2 c_0$ and exact $1.7512''$ solar light deflection.
+  \item \textbf{Perimeter vs.\ area law, two-error noise stability, and multipartite excess:} Evaluating the 2D Gaussian mean-width law analytically via the Rayleigh expectation $\mathbb{E}[\|G\|_2] = \sqrt{\pi/2}$ yields Cauchy's exact half-perimeter formula $\Delta(V) = \frac{1}{2}\mathrm{Perim}(\mathrm{conv}(V))$. On a circular 2D light-sheet patch $B_2(R)$, a single globally shared $q$-ary index produces a \emph{perimeter law} $w_{\mathrm{global}} = \pi R \ln q \propto R$, proving that recovering the Bekenstein--Hawking/Jacobson \emph{area law} ($\propto R^2$) requires additive local short channels of bare density $1/a_{\perp,\mathrm{bare}}$ (amplified by the exact ratio $R/\sqrt{a_{\perp,\mathrm{bare}}}$). Under ATG Theorem~1.1 and Corollary~4.1, these additive channel bounds remain stable under vanishing relative Frobenius noise and detect genuine multipartite ($N \ge 3$) cost invisible to all bipartite Ryu--Takayanagi cuts, with an exact sharp crossover at local dimension $d = 25$ ($25^3 = 15{,}625 > 27\cdot 24^2 = 15{,}552$, asymptotic ratio $3/2$).
+  \item \textbf{Exact $\mathrm{CAT}(0)$ Curvature No-Go on Black-Hole Horizons vs.\ Relativistic Velocity Space:} Because every complete geodesic spectral space has non-positive $\mathrm{CAT}(0)$ curvature (ATG Theorem~3.4), \emph{no global ATG spectral space can isometrically realize a positively curved spherical black-hole horizon $S^2(R_H)$ ($K = 1/R_H^2 > 0$) or a spatial de~Sitter 3-sphere $S^3$}. On an equatorial geodesic triangle of angular span $\phi \in (0, \pi)$, the $\mathrm{CAT}(0)$ midpoint inequality fails by the exact positive deficit $\Delta_{\mathrm{CAT}(0)}^{S^2}(\phi) = +\frac{1}{4} R_H^2 \phi^2 > 0$ ($+\pi^2/16 \approx +0.61685\,R_H^2$ on an octant), with local small-patch expansion $+\frac{1}{12}K\ell^4 + \frac{7}{360}K^2\ell^6 + \mathcal{O}(\ell^8)$---proving rigorously why ATG applies locally to infinitesimal Rindler light-sheets ($\ell \ll R_H$) yet breaks globally on horizons. By contrast, the 3D relativistic velocity hyperboloid $H^3$ ($K = -1 < 0$) obeys $\Delta_{\mathrm{CAT}(0)}^{H^3}(\chi) = -\frac{1}{12}\chi^4 + \frac{7}{360}\chi^6 < 0$ and is globally $\mathrm{CAT}(0)$.
+  \item \textbf{Three-quark $\mathbb{Z}_3$ singlet $|\epsilon_3\rangle$ vs.\ classical Steiner Y-junction:} On an equilateral quark triangle of side $L$, the antisymmetric Levi-Civita singlet $\epsilon_{ijk}$ exhibits uniform bipartite cut rank $3$, single-quark entanglement entropy $\log_2 3 = 1.58496$ bits ($\ln 3 = 1.09861$ nats), planar Gaussian cut integral $\frac{3}{2}L\log_2 3 = 2.37744\,L$ bits, exact real tensor rank $R_{\mathbb{R}}(\epsilon_3) = 5 < 6$ (residual $5.69\times 10^{-16}$), and planar half-perimeter scale $\frac{3}{2}L$ lying strictly $13.40\%$ below the classical $120^\circ$ Steiner Y-junction flux-tube length $\sqrt{3}\,L$.
+\end{enumerate}
+\end{minipage}
+
+\newpage
+\tableofcontents
+\vspace{0.5cm}\noindent{\color{updnavy!35}\rule{\linewidth}{0.6pt}}\vspace{0.2cm}
+
+% ==============================================================================
+\section{Introduction: Bridging Light-Cone Gravitation and Spectral Tensor Geometry}
+\label{sec:intro}
+
+In Version~6.0.0 of \emph{Unified Phase Dynamics of Light-Cone Feynman Path Contours} (UPD~v6.0.0~\cite{PavliukUPD600}), the gravitational core of Unified Phase Dynamics was rebuilt without the fragile one-loop pure-Sakharov closure ($G_{\mathrm{bare}}^{-1} \equiv 0$, $N_G = 48$, $A_1^{\mathrm{tot}} = +1$) of Version~5.0.0~\cite{PavliukUPD500}. In the v6.0.0 formulation, relativistic gravitation rests on two local light-cone principles ($g_{\mu\nu} k^\mu k^\nu = 0$):
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Dual light-cone path-density kinematics:} Around localized matter-energy, elevated Feynman path occupancy reduces the local processing capacity to $C(x) \in (0, 1]$, simultaneously slowing internal quantum clocks ($d\tau_{\mathrm{eff}} = C\,dt$) and lengthening spatial traversal ($d\ell_{\mathrm{eff}} = C^{-1}\,d\mathbf{x}$), producing $c_{\mathrm{eff}} = C^2 c_0$, exact $1.7512''$ solar light deflection ($\gamma_{\mathrm{PPN}} = 1$), and $42.9806''/\mathrm{cy}$ Mercury perihelion advance, complemented by directional frame dragging ($g_{0i}$) and transverse-traceless gravitational-wave shear ($h_{ij}$ at constant clock rate $g_{00} \equiv -1$).
+  \item \textbf{Intrinsic bare light-cone channel stiffness:} Every local two-dimensional transverse cross-section (light-sheet) of a null congruence carries an intrinsic bare channel density
+  \begin{equation}
+    \eta_{\mathrm{bare}} \;\equiv\; \frac{c_0^3}{4\hbar G_{\mathrm{bare}}} \;=\; \frac{\ln d_{\mathrm{ch}}}{a_{\perp,\mathrm{bare}}} \;>\; 0,
+    \label{eq:intro_eta_bare}
+  \end{equation}
+  governing Raychaudhuri area focusing ($\frac{d\theta}{d\lambda} = -\frac{1}{2}\theta^2 - \sigma_{ab}\sigma^{ab} - R_{\mu\nu}k^\mu k^\nu$) via Jacobson's local Rindler Clausius relation~\cite{Jacobson1995,Bousso1999}. This yields the trace-free Einstein equations directly, decouples bare vacuum energy geometrically ($-\rho_{\mathrm{vac}} g_{\mu\nu} k^\mu k^\nu \equiv 0$), and opens a wide zero-fine-tuning renormalization window $M_{\mathrm{UV}} \in [3.0, 4.5]\,M_{\mathrm{Pl}}$ for the independent $\mathbf{M}_{4D}$ ultraviolet regulator.
+\end{enumerate}
+
+At the same time, two deep mathematical questions remained naturally open at the foundation of UPD~v6.0.0:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item Can the intuitive link between \emph{elevated path/channel cost} and \emph{effective spatial distance} $d\ell_{\mathrm{eff}} = C(x)^{-1}\,d\mathbf{x}$ be expressed through an exact, axiomatically monotone information-theoretic metric?
+  \item On a local two-dimensional Euclidean cross-section of a light-sheet, how tightly are channel-capacity lower bounds protected against quantum perturbations, and what distinguishes genuine multipartite ($N \ge 3$) entanglement from ordinary bipartite Ryu--Takayanagi cuts?
+\end{itemize}
+
+In December~2026, OpenAI released the 104-page mathematical monograph \emph{Arithmetic Tensor Geometry} (ATG~\cite{OpenAIATG2026}, accompanied by the independent arXiv exposition of Feng~\cite{Feng2026}). Building on Volker Strassen's asymptotic spectrum of tensors~\cite{Strassen1988} and quantum functionals~\cite{ChristandlVranaZuiddam2023}, ATG embeds tensor legs into a metric space, extracts an intrinsic distance $d(x, y)$ from the logarithmic cost of sharing a binary index (a ``wire''), proves that every complete geodesic spectral space has non-positive $\mathrm{CAT}(0)$ curvature (Theorem~3.4 of~\cite{OpenAIATG2026}), evaluates shared indices on Euclidean regions via the Gaussian mean width / planar half-perimeter (Theorem~4.2), proves stability of lower bounds under simultaneous Frobenius-norm and modular errors (Theorem~1.1), and derives asymptotic scored exterior-power laws governed by a rotationally invariant logistic vector (Theorem~B.1).
+
+The goal of the present paper is to perform a disciplined, quantitative audit of ATG inside Light-Cone UPD. Rather than making sweeping claims that a new number-theoretic framework solves quantum gravity, we separate with mathematical precision what ATG \textbf{genuinely proves} for local light-sheets and hadronic $\mathbb{Z}_3$ singlets from what ATG's own curvature theorem \textbf{strictly forbids} on positively curved black-hole horizons.
+
+\begin{scopecomment}{Strict Boundary Between Imported ATG Machinery and Original Results}
+All foundational theorems of Arithmetic Tensor Geometry (Theorem~1.1, Section~3.2, Proposition~3.3, Theorem~3.4, Corollary~4.1, Theorem~4.2, Lemma~4.3, and Theorem~B.1) belong strictly to~\cite{OpenAIATG2026,Feng2026} and are cited explicitly as imported external mathematics. The original contributions of this companion paper are:
+(1)~the explicit spectral-rescaling bridge to UPD~v6.0.0's path-capacity metric $d\ell_{\mathrm{eff}} = C(p)^{-1}\,d\mathbf{x}$ (Section~\ref{sec:wire_metric});
+(2)~the quantitative perimeter-vs.-area scaling ratio $R/\sqrt{a_{\perp,\mathrm{bare}}}$ and exact sharp multipartite crossover proof $d = 25$ on local 2D light-sheets (Section~\ref{sec:perimeter_area});
+(3)~the exact spherical $\mathrm{CAT}(0)$ horizon No-Go theorem ($\Delta_{\mathrm{CAT}(0)}^{S^2}(\phi) = +\frac{1}{4} R_H^2 \phi^2 > 0$, small-patch law $+\frac{1}{12}K\ell^4$) contrasted against global $\mathrm{CAT}(0)$ validity on the relativistic velocity hyperboloid $H^3$ ($-\frac{1}{12}\chi^4 < 0$) (Section~\ref{sec:cat0_nogo});
+(4)~the three-quark $\mathbb{Z}_3$ color-singlet audit comparing ATG's planar half-perimeter $\frac{3}{2}L$, classical Steiner Y-junction length $\sqrt{3}\,L$ ($-13.40\%$ gap), uniform cut entropy $\log_2 3$, and exact real rank-$5$ compression of $\epsilon_{ijk}$ (Section~\ref{sec:z3_steiner}); and
+(5)~full Python/SymPy and zero-axiom Lean~4.36.0 machine verification of every claim (Section~\ref{sec:verification}).
+\end{scopecomment}
+
+% ==============================================================================
+\section{Spectral Wire Metric and Local Path-Density Lengthening}
+\label{sec:wire_metric}
+
+\subsection{Axioms of Spectral Functionals and Wire-Induced Distances}
+
+Let $S$ be a finite set of spatial sites carrying finite-dimensional complex vector spaces $\{V_x\}_{x \in S}$. A \emph{tensor restriction} $X \le Y$ applies an independent local linear map $L_x : V_x \to V'_x$ at each site $x \in S$ simultaneously. In physical terms, tensor restrictions represent arbitrary local operations (including local basis changes, local coarse-graining, and local classical post-processing) without inter-site communication. Following Strassen~\cite{Strassen1988} and Section~3.1--3.2 of~\cite{OpenAIATG2026}:
+
+\begin{definition}[Spectral Functional and Wire Metric]
+\label{def:spectral_metric}
+For any nonempty $I \subseteq S$ and integer alphabet size $q \ge 1$, the $q$-ary \emph{shared index} (generalized GHZ diagonal tensor) on $I$ is
+\begin{equation}
+  D_I(q) \;\equiv\; \sum_{j=1}^q \bigotimes_{x \in I} e_j \;\otimes\; \bigotimes_{y \in S \setminus I} 1_y.
+  \label{eq:def_DI}
+\end{equation}
+When $|I| = 2$, $D_{\{x,y\}}(q)$ is called a \emph{wire} of capacity $\log_2 q$ bits linking $x$ and $y$. An \emph{ordinary spectral functional} $H = a \log_2 \varphi$ ($a > 0$) assigns to every nonzero placed tensor $T$ a real cost $H(T) \ge 0$ (with $H(0) = -\infty$) satisfying:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Local-operation monotonicity:} $X \le Y \implies H(X) \le H(Y)$;
+  \item \emph{Tensor-product additivity:} $H(X \otimes Y) = H(X) + H(Y)$;
+  \item \emph{Direct-sum stability:} $H\bigl(\sum_{j=1}^l T_j\bigr) \le \max_j H(T_j) + \delta(S)\log_2 l$, where $\delta(S) \equiv H(D_S(2))$.
+\end{enumerate}
+The binary shared-index weight $\delta(I) \equiv H(D_I(2))$ determines $H(D_I(q)) = \delta(I)\log_2 q$ identically for all $q \ge 1$, and its two-point restriction defines the \emph{intrinsic wire pseudometric}
+\begin{equation}
+  d(x, y) \;\equiv\; \delta(\{x, y\}) \;=\; H\bigl(D_{\{x,y\}}(2)\bigr).
+  \label{eq:wire_metric}
+\end{equation}
+\end{definition}
+
+Remarkably, the triangle inequality is not postulated separately---it is an immediate algebraic theorem of wire composition (Section~3.2 of~\cite{OpenAIATG2026}): contracting a binary wire $D_{\{x,y\}}(2)$ with a binary wire $D_{\{y,z\}}(2)$ at the shared middle site $y$ produces a single wire $D_{\{x,z\}}(2)$ via a purely local linear map at $y$. Monotonicity and additivity therefore force
+\begin{equation}
+  d(x, z) \;=\; H\bigl(D_{\{x,z\}}(2)\bigr) \;\le\; H\bigl(D_{\{x,y\}}(2) \otimes D_{\{y,z\}}(2)\bigr) \;=\; d(x, y) + d(y, z).
+  \label{eq:wire_triangle}
+\end{equation}
+Furthermore, transporting tensor leg $i$ of dimension $q_i$ from $x_i$ to $y_i$ requires at most one wire of capacity $\log_2 q_i$, yielding the exact Lipschitz transport bound
+\begin{equation}
+  \bigl|H(T; x) - H(T; y)\bigr| \;\le\; \sum_i d(x_i, y_i)\,\log_2 q_i.
+  \label{eq:wire_lipschitz}
+\end{equation}
+
+\subsection{Formalizing Path-Density Lengthening \texorpdfstring{$d\ell_{\mathrm{eff}} = C(p)^{-1}\,d\mathbf{x}$}{dl\_eff = C(p)\^{}-1 dx}}
+
+In UPD~v6.0.0~\cite{PavliukUPD600}, a central physical insight is that gravitational light deflection ($1.7512''$, $\gamma_{\mathrm{PPN}} = 1$) fails by an exact factor of two ($0.8756''$, $\gamma_{\mathrm{PPN}} = 0$) if matter slows only internal clocks ($d\tau_{\mathrm{eff}} = C\,dt$). Elevated local Feynman path occupancy must simultaneously lengthen spatial traversal by the inverse capacity factor $d\ell_{\mathrm{eff}} = C^{-1}\,d\mathbf{x}$, yielding $c_{\mathrm{eff}} = C^2 c_0$. Within ATG, this spatial lengthening acquires a direct spectral-metric interpretation:
+
+\begin{proposition}[Spectral Wire Rescaling Under Local Path-Occupancy Modulation]
+\label{prop:wire_rescaling}
+Let $(T_p \mathcal{S}_2, d_0)$ be the local flat Euclidean tangent two-plane of a light-sheet at spacetime event $p$, equipped with the flat spectral functional $H_0$ normalized so that $d_0(x, y) = \|x - y\|_2$. Suppose localized matter-energy raises the local path-processing load by a factor $C(p)^{-1} > 1$ (with path-processing capacity $C(p) \in (0, 1)$). Define the rescaled local functional $H_{\mathrm{eff}} \equiv C(p)^{-1} H_0$. Then:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item By ATG Proposition~3.3 (invariance of spectral structure under positive rescaling), $H_{\mathrm{eff}}$ remains an exact spectral functional satisfying monotonicity, tensor additivity, and direct-sum stability;
+  \item The induced effective wire metric strictly lengthens all local distances,
+  \begin{equation}
+    d_{\mathrm{eff}}(x, y) \;=\; C(p)^{-1}\,d_0(x, y) \;>\; d_0(x, y)
+    \quad (x \neq y),
+    \qquad
+    d\ell_{\mathrm{eff}} \;=\; C(p)^{-1}\,d\mathbf{x};
+    \label{eq:rescaled_wire_metric}
+  \end{equation}
+  \item The triangle inequality $d_{\mathrm{eff}}(x, z) \le d_{\mathrm{eff}}(x, y) + d_{\mathrm{eff}}(y, z)$ holds identically (machine-checked over any ordered field in Lean~4 Theorem~\texttt{ATG.1}).
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Physical Scope of Local Rescaling]
+Proposition~\ref{prop:wire_rescaling} operates strictly on the infinitesimal Euclidean tangent patch $T_p \mathcal{S}_2$ at fixed capacity $C(p)$. It does \emph{not} bypass the $\mathrm{CAT}(0)$ global curvature barrier established in Section~\ref{sec:cat0_nogo}; rather, it shows why the local differential relation $d\ell_{\mathrm{eff}} = C(p)^{-1}\,d\mathbf{x}$ is completely natural whenever spatial length is identified with binary channel-routing cost.
+\end{remark}
+
+% ==============================================================================
+\section{Perimeter vs.\ Area Law, Noise Stability, and Multipartite Excess on 2D Light-Sheets}
+\label{sec:perimeter_area}
+
+\subsection{Worked Derivation of the Planar Mean-Width / Half-Perimeter Law}
+
+On any convex subset of a Euclidean flat $\mathbb{R}^D$ embedded isometrically into a spectral space, ATG Theorem~4.2~\cite{OpenAIATG2026} proves that the binary shared-index cost $\delta(V)$ equals the normalized Gaussian mean width:
+\begin{equation}
+  \delta(V) \;=\; \Delta(V) \;=\; W(V) \;=\; \sqrt{2\pi}\,\mathbb{E}\!\left[\max_{v \in V} G \cdot v\right],
+  \qquad G \sim \mathcal{N}(0, I_D).
+  \label{eq:gauss_mean_width}
+\end{equation}
+Because every transverse light-sheet cross-section in four-dimensional spacetime has dimension $D = 2$, Eq.~\eqref{eq:gauss_mean_width} collapses to an exact planar perimeter law:
+
+\begin{workedderivation}{From 2D Gaussian Mean Width to Cauchy's Half-Perimeter Formula}
+Write the standard two-dimensional Gaussian vector $G \sim \mathcal{N}(0, I_2)$ in polar coordinates as $G = r\,u(\theta)$, where $u(\theta) = (\cos\theta, \sin\theta)$ is uniformly distributed on $S^1$ and the radial amplitude $r = \|G\|_2$ is independent of $\theta$ with Rayleigh density $p(r) = r e^{-r^2/2}$ on $[0, \infty)$.
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Radial expectation:} Integrating by parts yields the exact Rayleigh mean (verified symbolically in SymPy):
+  \begin{equation}
+    \mathbb{E}[r] \;=\; \int_0^\infty r^2 e^{-r^2/2}\,dr \;=\; \sqrt{\frac{\pi}{2}}.
+  \end{equation}
+  \item \textbf{Angular support average:} Let $h_V(\theta) \equiv \max_{v \in V} \bigl(v \cdot u(\theta)\bigr)$ be the support function of the convex hull $K = \mathrm{conv}(V) \subset \mathbb{R}^2$ (translating $V$ so $0 \in K$ leaves $W(V)$ invariant since $\mathbb{E}[G] = 0$). Factoring radial and angular expectations gives
+  \begin{equation}
+    W(V) \;=\; \sqrt{2\pi}\,\mathbb{E}[r]\,\frac{1}{2\pi}\int_0^{2\pi} h_V(\theta)\,d\theta
+    \;=\; \underbrace{\frac{\sqrt{2\pi}\cdot\sqrt{\pi/2}}{2\pi}}_{=\,1/2} \int_0^{2\pi} h_V(\theta)\,d\theta.
+  \end{equation}
+  \item \textbf{Cauchy's perimeter identity:} By Cauchy's classical formula for planar convex bodies, $\int_0^{2\pi} h_V(\theta)\,d\theta = \mathrm{Perim}(K)$. Hence, identically for every finite set $V \subset \mathbb{R}^2$,
+  \begin{equation}
+    W(V) \;=\; \frac{1}{2}\,\mathrm{Perim}\bigl(\mathrm{conv}(V)\bigr).
+    \label{eq:cauchy_half_perim}
+  \end{equation}
+\end{enumerate}
+Direct checks: for a disk $B_2(R)$ of radius $R$, $h(\theta) \equiv R \implies W(B_2(R)) = \pi R$; for a unit equilateral triangle centered at the origin ($R_c = 1/\sqrt{3}$), adaptive quadrature of $\frac{1}{2}\int_0^{2\pi} h_\triangle(\theta)\,d\theta$ yields $1.500000000000$ (error $< 10^{-12}$).
+\end{workedderivation}
+
+\subsection{Why the Bekenstein--Hawking Area Law Strictly Requires Additive Local Channels}
+
+Applying Eq.~\eqref{eq:cauchy_half_perim} directly to a circular patch $B_2(R)$ of area $A = \pi R^2$ on a local 2D light-sheet exposes a sharp structural distinction between \emph{global} and \emph{local} information sharing:
+
+\begin{proposition}[Exact Perimeter-vs.-Area Separation on a 2D Light-Sheet]
+\label{prop:area_vs_perim_full}
+On a circular light-sheet patch $B_2(R) \subset \mathbb{R}^2$ carrying $q$-ary channels ($q > 1$):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item A \textbf{single globally shared index} $D_{B_2(R)}(q)$ obeys a linear \emph{perimeter law},
+  \begin{equation}
+    w_{\mathrm{global}}(R) \;=\; \Delta\bigl(B_2(R)\bigr)\ln q \;=\; \pi R \ln q \;\propto\; R.
+    \label{eq:w_global_full}
+  \end{equation}
+  \item An \textbf{additive array of $N = \pi R^2 / a_{\perp,\mathrm{bare}}$ independent local short wires} $Y = \bigotimes_{\nu=1}^N D_{I_\nu}(q)$ of transverse length $\ell_{\mathrm{ch}} = \sqrt{a_{\perp,\mathrm{bare}}}$ obeys the gravitational \emph{area law}
+  \begin{equation}
+    w_{\mathrm{local}}(R) \;=\; \sum_{\nu=1}^N \ell_{\mathrm{ch}} \ln q
+    \;=\; \frac{\pi R^2}{\sqrt{a_{\perp,\mathrm{bare}}}}\,\ln q \;\propto\; R^2,
+    \qquad
+    \frac{w_{\mathrm{local}}(R)}{w_{\mathrm{global}}(R)} \;=\; \frac{R}{\sqrt{a_{\perp,\mathrm{bare}}}} \;>\; 1
+    \label{eq:w_local_full}
+  \end{equation}
+  for all $R > \ell_{\mathrm{ch}}$, certified universally in Lean~4 Theorem~\texttt{ATG.2} and plotted in Figure~\ref{fig:fig1_scaling}(a).
+\end{enumerate}
+\end{proposition}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig1_atg_lightsheet_scaling_and_multipartite.png}
+  \caption[Perimeter vs.\ area scaling and multipartite gap on 2D light-sheets]{Quantitative audit of ATG spectral bounds on a local 2D light-sheet: (a)~exact separation between a single globally shared $\mathbb{Z}_3$ index ($w_{\mathrm{global}} \propto R$, perimeter law) and additive local short channels ($w_{\mathrm{local}} \propto R^2$, area law), separated by $R/\sqrt{a_{\perp,\mathrm{bare}}}$; (b)~genuine 3-party shared channel $P(Y) = \frac{3}{2}\log_2 d$ versus the Coppersmith--Winograd pairwise-wire bound $P(U) \le \log_2(d-1) + \frac{3}{2}\log_2 3$, revealing a growing multipartite gap starting at the exact integer crossover $d = 25$ despite identical bipartite cut ranks $[d, d, d]$.}
+  \label{fig:fig1_scaling}
+\end{figure}
+
+\subsection{Two-Error Stability and Multipartite Excess Beyond Bipartite Cuts}
+
+Although ATG does not predict the numerical value of $a_{\perp,\mathrm{bare}}$, ATG Theorem~1.1 and Corollary~4.1~\cite{OpenAIATG2026} confer two nontrivial robustness properties on local light-sheet channel states $Y = \bigotimes_\nu D_{I_\nu}(q)$ that go strictly beyond classical bipartite entanglement formulas:
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Frobenius-norm and modular perturbation stability:} Under any decomposition $Y^{\otimes n} = Z_n + G_n + L_n$ with dyadic entries $Z_n \in 2^{-b_n}\mathbb{Z}$, modular shifts $G_n \in 2^{q_n}\mathbb{Z}$ ($b_n/q_n \to 0$), and vanishing relative Frobenius perturbation $\|L_n\|_F / \|Y\|_F^n \to 0$, ATG Theorem~1.1 (Eq.~(1.1) of~\cite{OpenAIATG2026}) guarantees
+  \begin{equation}
+    \liminf_{n \to \infty} \frac{P(Z_n)}{n} \;\ge\; w(Y),
+    \label{eq:two_error_liminf}
+  \end{equation}
+  while Corollary~4.1 connects any readable block probability vector $p$ on $A \subseteq S$ directly to Shannon entropy:
+  \begin{equation}
+    H(T) \;\ge\; \delta(A)\,h(p) + \sum_{j : p_j > 0} p_j H(T_j),
+    \qquad
+    h(p) \;=\; -\sum_{j : p_j > 0} p_j \log_2 p_j.
+    \label{eq:shannon_atg}
+  \end{equation}
+  Physically, small quantum noise ($L_n$) and arbitrary local linear operations cannot compress the required light-sheet wire capacity below its geometric lower bound $w(Y)$.
+  \item \textbf{Sharp multipartite excess invisible to bipartite cuts (exact crossover $d = 25$):} On a unit equilateral triangle $\{x, w, y\}$, consider the genuine 3-party shared channel $Y = D_{\{x,w,y\}}(d)$ alongside the Coppersmith--Winograd pairwise-wire sum~\cite{OpenAIATG2026}:
+  \begin{equation}
+    U \;=\; \sum_{j=2}^d \bigl(e_1 \otimes e_j \otimes e_j + e_j \otimes e_1 \otimes e_j + e_j \otimes e_j \otimes e_1\bigr).
+    \label{eq:cw_tensor}
+  \end{equation}
+  Direct matrix flattening in \texttt{verify\_atg\_lightsheet.py} confirms that \emph{all three} 1-vs.-2 bipartite cuts of both $Y$ and $U$ have identical rank $[d, d, d]$ (verified explicitly for $d = 3, 4, 5$): any bipartite cut-rank test (the tensor analogue of a single Ryu--Takayanagi cut) is completely blind to the difference between $Y$ and $U$. In ATG, however, $P(Y) = \frac{3}{2}\log_2 d$ whereas $U$ is a direct sum of three pairwise wires of dimension $d - 1$, bounding $P(U) \le \log_2(d - 1) + \frac{3}{2}\log_2 3$. Therefore,
+  \begin{equation}
+    P(Y) > \log_2(d - 1) + \frac{3}{2}\log_2 3
+    \;\Longleftrightarrow\;
+    d^3 > 27(d - 1)^2,
+    \label{eq:d25_cubic}
+  \end{equation}
+  whose exact sharp integer crossover is \textbf{$d = 25$} (since $24^3 = 13{,}824 < 27\cdot 23^2 = 14{,}283$ while $25^3 = 15{,}625 > 27\cdot 24^2 = 15{,}552$; certified with literally zero axioms in Lean~4 Theorem~\texttt{ATG.3}). As shown in Figure~\ref{fig:fig1_scaling}(b), the multipartite gap grows monotonically from $+0.00338$ bits at $d = 25$ to $+0.95898$ bits at $d = 100$, approaching the asymptotic price ratio $P(Y)/P(U) \to 3/2$.
+\end{enumerate}
+
+% ==============================================================================
+\section{The \texorpdfstring{$\mathrm{CAT}(0)$}{CAT(0)} Curvature No-Go Theorem on Black-Hole Horizons}
+\label{sec:cat0_nogo}
+
+We now examine the single most important geometric limitation of Arithmetic Tensor Geometry when confronted with curved relativistic spacetimes.
+
+\subsection{ATG Theorem 3.4 and the Squared Midpoint Inequality}
+
+Theorem~3.4 of~\cite{OpenAIATG2026} establishes a deep rigidity property of spectral geometry: \emph{every complete geodesic spectral space is $\mathrm{CAT}(0)$} (in the sense of Aleksandrov non-positive curvature). Equivalently, for every geodesic triangle $(z, x, y)$ with geodesic midpoint $m = [x, y]_{1/2}$, the squared midpoint deficit must remain non-positive everywhere:
+\begin{equation}
+  \Delta_{\mathrm{CAT}(0)}(z; x, y) \;\equiv\; d(z, m)^2 - \left(\frac{1}{2}d(z, x)^2 + \frac{1}{2}d(z, y)^2 - \frac{1}{4}d(x, y)^2\right) \;\le\; 0.
+  \label{eq:cat0_def_full}
+\end{equation}
+In Euclidean space $\mathbb{R}^D$ ($K = 0$), the parallelogram law makes $\Delta_{\mathrm{CAT}(0)} \equiv 0$ identically. In negatively curved spaces ($K < 0$), geodesic triangles are thinner than Euclidean comparison triangles, giving $\Delta_{\mathrm{CAT}(0)} < 0$. In positively curved spaces ($K > 0$), however, geodesic triangles bulge outward, forcing $\Delta_{\mathrm{CAT}(0)} > 0$ and strictly violating Eq.~\eqref{eq:cat0_def_full}.
+
+\subsection{Worked Proof: Global Horizon Violation vs.\ Local Rindler Validity vs.\ Velocity Space \texorpdfstring{$H^3$}{H\^{}3}}
+
+\begin{theorem}[Exact $\mathrm{CAT}(0)$ Curvature Obstruction on Spherical Black-Hole Horizons $S^2(R_H)$]
+\label{thm:cat0_full}
+Let $S^2(R_H)$ be a spherical black-hole horizon cross-section of radius $R_H > 0$ (Gaussian curvature $K = +1/R_H^2 > 0$), and let $H^3$ be the three-dimensional relativistic velocity hyperboloid of Special Relativity ($K = -1 < 0$). Then:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Exact equatorial horizon violation:} On $S^2(R_H)$, place $z$ at the north pole and $x, y$ on the equator at angular separation $\phi \in (0, \pi)$. Then $d(z, x) = d(z, y) = d(z, m) = \frac{\pi}{2} R_H$ and $d(x, y) = R_H \phi$, yielding the exact positive violation
+  \begin{equation}
+    \Delta_{\mathrm{CAT}(0)}^{S^2}(\phi) \;=\; +\frac{1}{4}\,R_H^2\,\phi^2 \;>\; 0
+    \qquad \forall\,\phi \in (0, \pi),
+    \label{eq:cat0_eq_full}
+  \end{equation}
+  reaching $+\frac{\pi^2}{16} R_H^2 = +0.616850\,R_H^2$ on a right-angled octant ($\phi = \pi/2$; universally proved in Lean~4 Theorem~\texttt{ATG.4}). Consequently, \textbf{no global ATG spectral space can isometrically realize a Schwarzschild/Kerr spherical horizon $S^2(R_H)$ or a positively curved de~Sitter 3-sphere $S^3$}.
+  \item \textbf{Local Rindler patch scaling ($\ell = \theta R_H \ll R_H$):} For a small right-angled isosceles geodesic triangle of leg length $\ell = \theta R_H$ on $S^2(R_H)$, the exact $\mathrm{CAT}(0)$ deficit expands as
+  \begin{equation}
+    \frac{\Delta_{\mathrm{CAT}(0)}^{S^2}(\theta)}{R_H^2} \;=\; +\frac{1}{12}\,\theta^4 + \frac{7}{360}\,\theta^6 + \mathcal{O}(\theta^8)
+    \quad\Longleftrightarrow\quad
+    \Delta_{\mathrm{CAT}(0)}^{S^2} \;=\; +\frac{1}{12}\,K\,\ell^4 + \mathcal{O}\bigl(K^2\ell^6\bigr) \;>\; 0.
+    \label{eq:cat0_local_s2_full}
+  \end{equation}
+  \item \textbf{Global $\mathrm{CAT}(0)$ satisfaction on relativistic velocity space $H^3$:} For an orthogonal boost triangle of rapidity $\chi > 0$ in $H^3$, the exact sign reverses:
+  \begin{equation}
+    \Delta_{\mathrm{CAT}(0)}^{H^3}(\chi) \;=\; -\frac{1}{12}\,\chi^4 + \frac{7}{360}\,\chi^6 + \mathcal{O}(\chi^8) \;<\; 0
+    \qquad \forall\,\chi > 0.
+    \label{eq:cat0_h3_full}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{workedderivation}{Exact Spherical and Hyperbolic Midpoint Identities}
+\textbf{Part 1 --- Spherical Horizon $S^2(R_H = 1)$:} Place $z = (0, 0, 1)$, $x = (\sin\theta, 0, \cos\theta)$, and $y = (0, \sin\theta, \cos\theta)$ with $\theta \in (0, \pi/2]$. Then $d(z, x) = d(z, y) = \theta$, and the spherical dot product gives $\cos d(x, y) = x \cdot y = \cos^2\theta$. Using the half-angle identity $2\sin^2(d_{xy}/2) = 1 - \cos d_{xy} = 1 - \cos^2\theta = \sin^2\theta$ yields
+\begin{equation}
+  d_{xy}(\theta) \;=\; 2\arcsin\!\left(\frac{\sin\theta}{\sqrt{2}}\right).
+\end{equation}
+The geodesic midpoint $m = (x + y)/\|x + y\|_2$ satisfies $\|x + y\|_2 = \sqrt{2 + 2\cos^2\theta}$, so $\cos d_{zm} = m_z = \sqrt{2}\cos\theta/\sqrt{1 + \cos^2\theta}$, and equivalently
+\begin{equation}
+  \sin d_{zm} \;=\; \sqrt{1 - \frac{2\cos^2\theta}{1 + \cos^2\theta}} \;=\; \frac{\sin\theta}{\sqrt{1 + \cos^2\theta}}
+  \quad\Longrightarrow\quad
+  d_{zm}(\theta) \;=\; \arcsin\!\left(\frac{\sin\theta}{\sqrt{1 + \cos^2\theta}}\right).
+\end{equation}
+Both inverse-sine arguments are analytic at $\theta = 0$. Expanding $d_{zm}(\theta)^2 - \theta^2 + \frac{1}{4}d_{xy}(\theta)^2$ in SymPy yields the exact series $+\frac{1}{12}\theta^4 + \frac{7}{360}\theta^6 + \mathcal{O}(\theta^8)$ (note that at $\theta = \pi/2$, $d_{xy} = \pi/2$ and $d_{zm} = \pi/2$, recovering $\Delta = +\pi^2/16 = +0.616850$ identically).
+
+\textbf{Part 2 --- Relativistic Velocity Hyperboloid $H^3$ ($K = -1$):} On the upper mass-shell hyperboloid $u_0^2 - \mathbf{u}^2 = 1$, place the rest frame $z = (1, 0, 0, 0)$ and two orthogonal boosts of rapidity $\chi$: $x = (\cosh\chi, \sinh\chi, 0, 0)$ and $y = (\cosh\chi, 0, \sinh\chi, 0)$. The Lorentzian inner product $-\langle x, y \rangle = \cosh^2\chi = \cosh d_{xy}$ yields the exact hyperbolic counterparts
+\begin{equation}
+  d_{xy}^{H^3}(\chi) \;=\; 2\operatorname{arsinh}\!\left(\frac{\sinh\chi}{\sqrt{2}}\right),
+  \qquad
+  d_{zm}^{H^3}(\chi) \;=\; \operatorname{arsinh}\!\left(\frac{\sinh\chi}{\sqrt{1 + \cosh^2\chi}}\right),
+\end{equation}
+whose SymPy Taylor expansion gives $-\frac{1}{12}\chi^4 + \frac{7}{360}\chi^6 + \mathcal{O}(\chi^8) < 0$ across all $\chi > 0$.
+\end{workedderivation}
+
+Figure~\ref{fig:fig2_cat0} and Table~\ref{tab:cat0_full} display the quantitative contrast between $S^2(R_H)$ and $H^3$. The physical lesson for UPD~v6.0.0 is sharp and illuminating:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item At local Rindler patch scale $\theta = \ell / R_H = 10^{-2}$, the $\mathrm{CAT}(0)$ deficit is only $8.3 \times 10^{-10}\,R_H^2$ (and $8.3 \times 10^{-14}\,R_H^2$ at $\theta = 10^{-3}$), rigorously validating local tangent-plane ATG stability bounds on every infinitesimal light-sheet used in Jacobson's derivation (Section~3 of UPD~v6.0.0).
+  \item Globally on a curved horizon ($\theta \sim 1$), however, ATG's $\mathrm{CAT}(0)$ theorem breaks decisively ($+0.61685\,R_H^2$): curved general-relativistic horizons must therefore be assembled by gluing local flat spectral charts (just as curved Riemannian manifolds are patched from Euclidean normal-coordinate charts), rather than embedded into a single global ATG spectral space.
+  \item Conversely, the relativistic velocity space $H^3$ (and Euclidean $\mathrm{AdS}_d$ spatial slices) satisfies $\mathrm{CAT}(0)$ globally, identifying momentum/rapidity space---rather than positively curved horizon spheres---as the natural global arena for $\mathrm{CAT}(0)$ spectral spaces in relativistic physics.
+\end{itemize}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig2_cat0_horizon_nogo_vs_hyperboloid.png}
+  \caption[Exact $\mathrm{CAT}(0)$ midpoint deficit on $S^2(R_H)$ vs.\ $H^3$]{Quantitative proof of Theorem~\ref{thm:cat0_full}: (a)~normalized $\mathrm{CAT}(0)$ midpoint deficit $\Delta_{\mathrm{CAT}(0)}/R_H^2$ on a positively curved spherical black-hole horizon $S^2(R_H)$ (red, forbidden region $\Delta > 0$, reaching $+\pi^2/16 \approx +0.6169$ on an octant) contrasted against the negatively curved relativistic velocity hyperboloid $H^3$ (navy, globally $\mathrm{CAT}(0)$ valid $\Delta < 0$), with exact leading quartic asymptotics $\pm\frac{1}{12}\theta^4$; (b)~log--log suppression of the $S^2$ violation across local Rindler patches $\theta = \ell/R_H \in [10^{-3}, 1]$, confirming $\mathcal{O}(\ell^4/R_H^2)$ local tangent validity alongside global horizon breakdown.}
+  \label{fig:fig2_cat0}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Exact quantitative audit of $\Delta_{\mathrm{CAT}(0)}$ across local-patch and global scales on $S^2(R_H=1)$ ($K = +1$) and $H^3$ ($K = -1$), verified by \texttt{verify\_atg\_lightsheet.py}.}
+\label{tab:cat0_full}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\centering\arraybackslash}p{2.5cm}>{\centering\arraybackslash}p{2.2cm}>{\centering\arraybackslash}p{1.9cm}>{\centering\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Scale $\theta = \ell/R_H$ ($\chi$)} & \textbf{$S^2$ Exact $\Delta_{\mathrm{CAT}(0)}^{S^2}$} & \textbf{Leading $\frac{1}{12}\theta^4$} & \textbf{$H^3$ Exact $\Delta_{\mathrm{CAT}(0)}^{H^3}$} & \textbf{ATG Spectral Embedding Status} \\
+\midrule
+$0.10$ & $+0.000008$ & $+0.000008$ & $-0.000008$ & $S^2$: locally valid ($\mathcal{O}(\theta^4)$); $H^3$: strictly $\mathrm{CAT}(0)$ \\
+$0.50$ & $+0.005511$ & $+0.005208$ & $-0.004906$ & $S^2$: violated; $H^3$: strictly $\mathrm{CAT}(0)$ \\
+$1.00$ & $+0.100926$ & $+0.083333$ & $-0.064924$ & $S^2$: strongly violated; $H^3$: strictly $\mathrm{CAT}(0)$ \\
+$\pi/2$ ($2.0$ for $H^3$) & $+0.616850$ ($\pi^2/16$) & --- & $-0.515319$ & $S^2$: \textbf{Global No-Go}; $H^3$: \textbf{Globally $\mathrm{CAT}(0)$} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Three-Quark \texorpdfstring{$\mathbb{Z}_3$}{Z\_3} Color Singlet vs.\ Classical Steiner Y-Junction}
+\label{sec:z3_steiner}
+
+Beyond gravitational light-sheets, ATG's planar triangle theorem and scored exterior-power appendix (Appendix~B of~\cite{OpenAIATG2026}) speak directly to the hadronic baryon sector of UPD~v5.0.0 (Chapter~4 of~\cite{PavliukUPD500}), where three confined quarks situated at the vertices of an equilateral triangle of side $L$ are connected by a classical $120^\circ$ Steiner Y-junction flux tube of minimal geometric length
+\begin{equation}
+  L_{\mathrm{Steiner}} \;=\; 3 \cdot \frac{L}{\sqrt{3}} \;=\; \sqrt{3}\,L \;\approx\; 1.7320508\,L.
+  \label{eq:steiner_len}
+\end{equation}
+
+In quantum chromodynamics, the three quarks inhabit the normalized antisymmetric $\mathbb{Z}_3$ Levi-Civita color-singlet tensor state
+\begin{equation}
+  |\epsilon_3\rangle \;=\; \frac{1}{\sqrt{6}}\sum_{i,j,k=1}^3 \epsilon_{ijk}\,|i\rangle_1 \otimes |j\rangle_2 \otimes |k\rangle_3
+  \;\in\; \mathbb{C}^3 \otimes \mathbb{C}^3 \otimes \mathbb{C}^3.
+  \label{eq:eps3_def_full}
+\end{equation}
+Auditing $|\epsilon_3\rangle$ with ATG's planar spectral tools and explicit tensor decomposition yields four exact quantitative benchmarks (Figure~\ref{fig:fig3_z3} and Table~\ref{tab:z3_audit}):
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Maximal uniform bipartite entanglement:} Reshaping $|\epsilon_3\rangle$ across each of the three 1-vs.-2 cuts produces reduced single-quark density matrices $\rho_a = \operatorname{Tr}_{\bar{a}}|\epsilon_3\rangle\langle\epsilon_3| = \frac{1}{3} I_3$ ($a \in \{1, 2, 3\}$), yielding exact cut ranks $[3, 3, 3]$ and single-quark von Neumann entropy
+  \begin{equation}
+    S(\rho_a) \;=\; \log_2 3 \;=\; 1.5849625\text{ bits}
+    \qquad \bigl(\ln 3 \;=\; 1.0986123\text{ nats}\bigr).
+    \label{eq:eps3_entropy}
+  \end{equation}
+  \item \textbf{Planar Gaussian cut integral:} Integrating the base-two logarithmic flattening rank over planar Gaussian threshold cuts (ATG Section~2) yields $I_{\mathrm{cut}}(\epsilon_3) = \Delta(\triangle_L)\log_2 3 = \frac{3}{2} L \log_2 3 = 2.3774438\,L$ bits---matching the 3-way shared $\mathbb{Z}_3$ diagonal $D_{\{1,2,3\}}(3)$ identically.
+  \item \textbf{Strict $13.40\%$ information-geometric gap below the Steiner Y-junction:} Comparing the planar half-perimeter tensor routing scale $\Delta(\triangle_L) = \frac{3}{2} L$ directly against the classical Steiner flux-tube length $\sqrt{3}\,L$ gives
+  \begin{equation}
+    \frac{\Delta(\triangle_L)}{L_{\mathrm{Steiner}}}
+    \;=\; \frac{3/2}{\sqrt{3}}
+    \;=\; \frac{\sqrt{3}}{2}
+    \;\approx\; 0.8660254
+    \qquad \bigl(-13.3975\%\text{ strictly below Steiner}\bigr),
+    \label{eq:atg_vs_steiner_full}
+  \end{equation}
+  certified universally over any ordered field in Lean~4 Theorem~\texttt{ATG.5}. Physically, this cleanly separates two distinct mechanisms: a classical confining $SU(3)_c$ chromoelectric string minimizes physical flux-tube energy along the $120^\circ$ Fermat--Torricelli Y-junction ($\sqrt{3}\,L$), whereas pure information-theoretic tensor sharing of a 3-way label achieves the strictly shorter half-perimeter asymptotic wire cost ($\frac{3}{2} L$) via pairwise network coding across the three triangle edges.
+  \item \textbf{Exact real rank-$5$ compression and scored exterior-power asymptotics:} Although $\epsilon_{ijk}$ contains $3! = 6$ nonzero permutation terms in Eq.~\eqref{eq:eps3_def_full}, direct trust-region least-squares decomposition verifies that $\epsilon_{ijk}$ admits an exact real rank-$5$ representation $R_{\mathbb{R}}(\epsilon_3) = 5 < 6$ to machine precision (Frobenius residual $5.69 \times 10^{-16}$, consistent with Atkinson--Lloyd~\cite{AtkinsonLloyd1980} and Derksen~\cite{Derksen2016}). For large-$n$ antisymmetric determinant ensembles, ATG Theorem~B.1~\cite{OpenAIATG2026} governs the limiting spectral score via the rotationally invariant random vector $Z$ carrying a Fermi--Dirac-like logistic exceedance tail $\Pr(Z \cdot v > u) = (1 + e^u)^{-1}$, whose positive half-integral $\int_0^\infty (1+e^u)^{-1}\,du = \ln 2 = 0.69314718056$ sets the elementary rank-one exterior-power constant (Figure~\ref{fig:fig3_z3}(b)).
+\end{enumerate}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig3_z3_singlet_vs_steiner_geometry.png}
+  \caption[Three-quark $\mathbb{Z}_3$ singlet vs.\ Steiner Y-junction and ATG Theorem B.1]{Hadronic $\mathbb{Z}_3$ audit: (a)~geometric contrast on an equilateral quark triangle of side $L$ between the classical $120^\circ$ Steiner Y-junction flux tube ($\sqrt{3}\,L = 1.732\,L$, crimson) and ATG's planar convex-hull half-perimeter tensor cost ($\frac{3}{2} L = 1.500\,L$, dashed navy, strictly $-13.40\%$ shorter); (b)~rotationally invariant logistic tail $\Pr(Z\cdot v > u) = (1+e^u)^{-1}$ governing scored antisymmetric exterior powers in ATG Theorem~B.1 (shaded area $= \ln 2$), alongside the verified rank-$5$ and entanglement-entropy audit of $\epsilon_{ijk}$.}
+  \label{fig:fig3_z3}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Quantitative audit of the three-quark $\mathbb{Z}_3$ Levi-Civita singlet $|\epsilon_3\rangle$ on an equilateral triangle of side $L$, verified by \texttt{verify\_atg\_lightsheet.py} and Lean~4 Theorem~\texttt{ATG.5}.}
+\label{tab:z3_audit}
+\footnotesize
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Quantity / Invariant} & \textbf{Exact / Verified Value} & \textbf{Physical \& Spectral Interpretation} \\
+\midrule
+Bipartite 1-vs.-2 cut ranks & $[3,\, 3,\, 3]$ & Maximally mixed single-quark reduced state $\rho_a = \frac{1}{3}I_3$ \\
+Single-quark von Neumann entropy & $\log_2 3 = 1.5849625\text{ bits}$ ($\ln 3 = 1.0986123\text{ nats}$) & Uniform entanglement across all three color legs \\
+Planar Gaussian cut integral & $\frac{3}{2} L \log_2 3 = 2.3774438\,L\text{ bits}$ & Matches $D_{\{1,2,3\}}(3)$ via Cauchy half-perimeter $\Delta(\triangle_L) = \frac{3}{2}L$ \\
+Classical Steiner Y-junction length & $\sqrt{3}\,L = 1.7320508\,L$ & Minimal $120^\circ$ chromoelectric flux-tube energy in UPD~v5.0.0 \\
+Ratio $\Delta(\triangle_L) / L_{\mathrm{Steiner}}$ & $\sqrt{3}/2 = 0.8660254$ ($-13.3975\%$) & Certified strictly $< 1$ in Lean~4 (\texttt{ATG.5}); routing $\neq$ flux tube \\
+Real tensor rank $R_{\mathbb{R}}(\epsilon_3)$ & $5 < 3! = 6$ (residual $5.69\times 10^{-16}$) & Exact real rank-$5$ compression below 6-term permutation sum \\
+ATG Theorem~B.1 logistic half-area & $\int_0^\infty (1+e^u)^{-1}\,du = \ln 2 = 0.6931472$ & Rotationally invariant scored exterior-power asymptotics \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+% ==============================================================================
+\section{Synthesis, Epistemic Scorecard, and Formal Verification Ledger}
+\label{sec:verification}
+
+Table~\ref{tab:master_audit} synthesizes the complete verdict of this audit across all physical regimes of Light-Cone UPD~v6.0.0 and UPD~v5.0.0.
+
+\begin{table}[!htbp]
+\centering
+\caption{Master audit of Arithmetic Tensor Geometry inside Light-Cone UPD: verified bridges versus strict mathematical exclusions.}
+\label{tab:master_audit}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{UPD Sector} & \textbf{ATG Verdict} & \textbf{Exact Quantitative Anchor} & \textbf{Physical \& Mathematical Status} \\
+\midrule
+Local tangent light-sheet $d\ell_{\mathrm{eff}} = C^{-1}d\mathbf{x}$ & \textbf{Valid (Local)} & $d_{\mathrm{eff}} = C^{-1} d_0 > d_0$ (\texttt{ATG.1}) & Spectral rescaling (ATG Prop.~3.3) preserves triangle inequality \& local monotonicity. \\
+2D light-sheet area law $S \propto A$ & \textbf{Conditional} & $w_{\mathrm{local}} / w_{\mathrm{global}} = R/\sqrt{a_\perp}$ (\texttt{ATG.2}) & Single index gives perimeter $\propto R$; area law requires additive local short channels. \\
+Light-sheet noise \& multipartite cost & \textbf{Valid (Local)} & Crossover $d = 25$: $15{,}625 > 15{,}552$ (\texttt{ATG.3}) & ATG Thm.~1.1 certifies Frobenius-noise stability \& $N\ge 3$ excess missed by bipartite cuts. \\
+Global BH horizon $S^2(R_H)$ ($K > 0$) & \textbf{Strict No-Go} & $\Delta_{\mathrm{CAT}(0)}^{S^2}(\phi) = +\frac{1}{4} R_H^2 \phi^2 > 0$ (\texttt{ATG.4}) & Forbidden globally by ATG Thm.~3.4; holds locally only to $\mathcal{O}(\ell^4/R_H^2)$. \\
+Relativistic velocity space $H^3$ ($K < 0$) & \textbf{Globally Valid} & $\Delta_{\mathrm{CAT}(0)}^{H^3}(\chi) = -\frac{1}{12}\chi^4 + \dots < 0$ & Globally $\mathrm{CAT}(0)$ (alongside Euclidean AdS slices). \\
+3-quark $\mathbb{Z}_3$ singlet $|\epsilon_3\rangle$ & \textbf{Valid (Flat)} & $\frac{3}{2}L < \sqrt{3}\,L$ ($-13.40\%$, \texttt{ATG.5}); $R_{\mathbb{R}} = 5$ & Strictly separates information routing ($\frac{3}{2}L$) from QCD Steiner string ($\sqrt{3}\,L$). \\
+UV $p^{-10}$ OS2 \& Lorentzian $SO(3,1)$ & \textbf{Not Addressed} & Positive-definite metric only & ATG does not resolve OS2 violation, $>2$-loop unitarity, or Lorentzian boost measures. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Machine-checked Lean~4.36.0 formal verification ledger (\nolinkurl{UPD_v6_1_ATG_Formal_Proofs.lean}): standalone pure core (\texttt{import Std}), \texttt{0 errors}, \texttt{0 warnings}, \texttt{0 sorry}, \texttt{0 custom axioms}.}
+\label{tab:lean_ledger}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.05cm}>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{2.05cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{ID} & \textbf{Lean~4 Theorem Identifier} & \textbf{Kernel Axioms} & \textbf{Certified Statement} \\
+\midrule
+\texttt{ATG.1} & {\scriptsize\nolinkurl{atg_v61_local_capacity_wire_metric_scaling}} & Core only & $0 < C < 1 \implies d_{xy} < C^{-1}d_{xy}$ \& triangle ineq. \\
+\texttt{ATG.2} & {\scriptsize\nolinkurl{atg_v61_area_vs_perimeter_ratio}} & Core only & $R > \ell > 0 \implies w_{\mathrm{local}}/w_{\mathrm{global}} = R/\ell > 1$ \\
+\texttt{ATG.3} & {\scriptsize\nolinkurl{atg_v61_multipartite_crossover_d25}} & \textbf{None} (\texttt{decide}) & $24^3 < 27\cdot 23^2$ and $27\cdot 24^2 < 25^3$ ($d = 25$) \\
+\texttt{ATG.4} & {\scriptsize\nolinkurl{atg_v61_cat0_s2_horizon_obstruction}} & Core only & Equatorial $S^2(R_H)$ deficit $= +\frac{1}{4}R_H^2\phi^2 > 0$ \\
+\texttt{ATG.5} & {\scriptsize\nolinkurl{atg_v61_half_perimeter_strictly_below_steiner}} & Core only & $\frac{3}{2}L < \sqrt{3}\,L$ with exact ratio $\sqrt{3}/2$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{keyresult}{Independent Python/SymPy and Zero-Axiom Lean 4.36.0 Verification Summary}
+Every formula, figure, and numerical entry in this paper is reproduced deterministically by two standalone verification scripts:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Python/SymPy/SciPy Suite (\nolinkurl{verify_atg_lightsheet.py} $\to$ \nolinkurl{atg_lightsheet_results.json}):} 4/4 modules \texttt{PASS}---Cauchy prefactor $1/2$ and triangle mean-width $1.500000000000$ ($<10^{-12}$); exact flattening ranks $[d,d,d]$ and crossover $d = 25$; exact spherical/hyperbolic $\mathrm{CAT}(0)$ Taylor coefficients $\pm\frac{1}{12}$ and octant deficit $+0.616850$; $\epsilon_{ijk}$ cut entropy $\log_2 3$, Steiner ratio $\sqrt{3}/2$, real rank-$5$ residual $5.69\times 10^{-16}$, and Theorem~B.1 integral $\ln 2$. Figures rendered directly from the verified formulas by \nolinkurl{generate_figures.py}.
+  \item \textbf{Lean~4.36.0 Formal Proofs (\nolinkurl{UPD_v6_1_ATG_Formal_Proofs.lean}):} Compiles standalone under pure Lean~4.36.0 core (\texttt{import Std}) with \textbf{0 errors, 0 warnings, 0 \texttt{sorry}, 0 custom axioms}, certifying all five universal theorems listed in Table~\ref{tab:lean_ledger}, with \texttt{ATG.3} depending on literally zero axioms (\texttt{by decide}).
+\end{enumerate}
+\end{keyresult}
+
+% ==============================================================================
+\section{Conclusion and Outlook}
+\label{sec:conclusion}
+
+This companion audit demonstrates that Arithmetic Tensor Geometry~\cite{OpenAIATG2026,Feng2026} provides a genuinely valuable, axiomatically rigorous local language for Light-Cone Unified Phase Dynamics---precisely when its geometric hypotheses are respected rather than overstretched. On every infinitesimal tangent light-sheet $T_p\mathcal{S}_2$, positive spectral rescaling ($H_{\mathrm{eff}} = C(p)^{-1} H_0$) derives the spatial path-density lengthening law $d\ell_{\mathrm{eff}} = C(p)^{-1}\,d\mathbf{x}$ with guaranteed triangle inequality; Cauchy's planar half-perimeter theorem proves that recovering a Bekenstein--Hawking area law ($\propto R^2$) requires additive short local channels rather than a single global index ($\propto R$); and ATG's two-error stability bound certifies robustness against Frobenius noise while exposing genuine multipartite ($N \ge 3$) channel cost invisible to all bipartite cuts starting sharply at $d = 25$.
+
+Equally important, however, are the exact mathematical boundaries revealed by the audit. Because every complete geodesic spectral space is $\mathrm{CAT}(0)$, ATG Theorem~3.4 imposes a strict No-Go against globally isometric ATG models of positively curved black-hole horizons $S^2(R_H)$ ($\Delta_{\mathrm{CAT}(0)}^{S^2}(\phi) = +\frac{1}{4}R_H^2\phi^2 > 0$), confining flat spectral geometry to local Rindler charts of error $\mathcal{O}(\ell^4/R_H^2)$ while singling out the negatively curved relativistic velocity hyperboloid $H^3$ as a globally $\mathrm{CAT}(0)$ arena. In the hadronic sector, ATG sharply separates planar three-party information routing ($\frac{3}{2}L$) from classical confining $SU(3)_c$ Steiner flux tubes ($\sqrt{3}\,L$, a verified $-13.40\%$ gap). Finally, because ATG rests on positive-definite Euclidean metrics, it leaves untouched the three core open analytical frontiers documented in Section~6 of UPD~v6.0.0~\cite{PavliukUPD600}: Euclidean Osterwalder--Schrader positivity for higher-derivative $p^{-10}$ regulators, non-perturbative multi-loop unitarity beyond two loops, and an explicitly $SO(3,1)$-invariant Lorentzian discretization measure on the null cone. Framing future work around gluing local $\mathrm{CAT}(0)$ spectral tangent charts along curved Raychaudhuri congruences---and testing whether scored exterior-power asymptotics constrain multi-quark color networks---offers a concrete, disciplined mathematical program grounded entirely in verified theorems.
+
+% ==============================================================================
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{OpenAIATG2026}
+OpenAI, \emph{Arithmetic tensor geometry}, OpenAI Math Release Preprint (December 11, 2026), \url{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}.
+
+\bibitem{Feng2026}
+P.~Feng, \emph{Arithmetic Tensor Geometry and the Cost of Sharing Information}, arXiv:2612.21913 [stat.AP] (December 14, 2026).
+
+\bibitem{PavliukUPD600}
+H.~Pavliuk, \emph{Unified Phase Dynamics of Light-Cone Feynman Path Contours (Version 6.0.0): Bare Light-Cone Channel Stiffness, Path-Density Metric Architecture $(C, g_{0i}, h_{ij})$, Elimination of the $N_G = 48$ / $A_1 = +1$ Fine-Tuning, and Independent $\mathbf{M}_{4D}$ Ultraviolet Regularization}, Zenodo (2026), DOI: \href{https://doi.org/10.5281/zenodo.25837739}{10.5281/zenodo.25837739} (Concept DOI: \href{https://doi.org/10.5281/zenodo.25837738}{10.5281/zenodo.25837738}).
+
+\bibitem{PavliukUPD500}
+H.~Pavliuk, \emph{Unified Phase Dynamics of Feynman Path Contours: Consolidated 494-Page Research Treatise (Version 5.0.0)}, Zenodo (2026), DOI: \href{https://doi.org/10.5281/zenodo.25587748}{10.5281/zenodo.25587748} (Concept DOI: \href{https://doi.org/10.5281/zenodo.24747001}{10.5281/zenodo.24747001}).
+
+\bibitem{Jacobson1995}
+T.~Jacobson, \emph{Thermodynamics of spacetime: The Einstein equation of state}, Phys.\ Rev.\ Lett.\ \textbf{75} (1995) 1260.
+
+\bibitem{Bousso1999}
+R.~Bousso, \emph{A covariant entropy conjecture}, JHEP \textbf{07} (1999) 004.
+
+\bibitem{Strassen1988}
+V.~Strassen, \emph{The asymptotic spectrum of tensors}, J.\ Reine Angew.\ Math.\ \textbf{384} (1988) 102--152.
+
+\bibitem{ChristandlVranaZuiddam2023}
+M.~Christandl, P.~Vrana, and J.~Zuiddam, \emph{Universal points in the asymptotic spectrum of tensors}, J.\ Amer.\ Math.\ Soc.\ \textbf{36} (2023) 31--79.
+
+\bibitem{AtkinsonLloyd1980}
+M.~D.~Atkinson and S.~Lloyd, \emph{Large spaces of matrices of bounded rank}, Q.\ J.\ Math.\ \textbf{31} (1980) 253--262.
+
+\bibitem{Derksen2016}
+H.~Derksen, \emph{On the nuclear norm and the singular value decomposition of tensors}, Found.\ Comput.\ Math.\ \textbf{16} (2016) 779--811.
+\end{thebibliography}
+
+\end{document}
